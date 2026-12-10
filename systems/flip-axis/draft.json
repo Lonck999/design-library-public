@@ -1,0 +1,863 @@
+{
+  "slug": "flip-axis",
+  "source": {
+    "url": "https://www.apple.com/ae-ar/",
+    "title": "‏Apple (الإمارات)",
+    "capturedAt": "2026-11-22T19:08:26.413Z",
+    "style": "direction-mirrored",
+    "note": "書寫方向鏡像：apple ae-ar 方向 token 層（--r-sk-start/end、logical-factor ±1、safe-area-inset-start/end 由 env 對調），補邏輯屬性碰不到的 translate/env/float/transform-origin；圖示翻面 scaleX(-1)；icon+字 bidi 隔離"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-11-22T19:12:21.958Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "light",
+    "pageBackground": "#FFFFFF",
+    "pageBackgroundFrom": "body",
+    "pageBackgroundImage": "none",
+    "pageInk": "#1D1D1F",
+    "bodyContrast": 16.83
+  },
+  "palette": [
+    {
+      "hex": "#F5F5F7",
+      "hsl": {
+        "h": 240,
+        "s": 11.1,
+        "l": 96.5
+      },
+      "usedAs": [
+        "card-bg",
+        "background",
+        "text",
+        "button-bg"
+      ],
+      "weight": 1450,
+      "contrastOnPageBg": 1.09,
+      "isNeutral": true
+    },
+    {
+      "hex": "#000000",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+      },
+      "usedAs": [
+        "text",
+        "card-bg",
+        "button-text"
+      ],
+      "weight": 1320,
+      "contrastOnPageBg": 21,
+      "isNeutral": true
+    },
+    {
+      "hex": "#822704",
+      "hsl": {
+        "h": 17,
+        "s": 94,
+        "l": 26.3
+      },
+      "usedAs": [
+        "background",
+        "card-bg"
+      ],
+      "weight": 1146,
+      "contrastOnPageBg": 9.37,
+      "isNeutral": false
+    },
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "button-text",
+        "text"
+      ],
+      "weight": 910,
+      "contrastOnPageBg": 1,
+      "isNeutral": true
+    },
+    {
+      "hex": "#0071E3",
+      "hsl": {
+        "h": 210,
+        "s": 100,
+        "l": 44.5
+      },
+      "usedAs": [
+        "button-bg",
+        "background"
+      ],
+      "weight": 908,
+      "contrastOnPageBg": 4.7,
+      "isNeutral": false
+    },
+    {
+      "hex": "#0066CC",
+      "hsl": {
+        "h": 210,
+        "s": 100,
+        "l": 40
+      },
+      "usedAs": [
+        "button-text",
+        "text",
+        "border"
+      ],
+      "weight": 505,
+      "contrastOnPageBg": 5.57,
+      "isNeutral": false
+    },
+    {
+      "hex": "#2997FF",
+      "hsl": {
+        "h": 209,
+        "s": 100,
+        "l": 58
+      },
+      "usedAs": [
+        "button-text",
+        "text",
+        "border"
+      ],
+      "weight": 430,
+      "contrastOnPageBg": 3.02,
+      "isNeutral": false
+    },
+    {
+      "hex": "#161617",
+      "hsl": {
+        "h": 240,
+        "s": 2.2,
+        "l": 8.8
+      },
+      "usedAs": [
+        "background",
+        "button-bg"
+      ],
+      "weight": 415,
+      "contrastOnPageBg": 18.08,
+      "isNeutral": true
+    },
+    {
+      "hex": "#1D1D1F",
+      "hsl": {
+        "h": 240,
+        "s": 3.3,
+        "l": 11.8
+      },
+      "usedAs": [
+        "background",
+        "text"
+      ],
+      "weight": 163,
+      "contrastOnPageBg": 16.83,
+      "isNeutral": true
+    },
+    {
+      "hex": "#424245",
+      "hsl": {
+        "h": 240,
+        "s": 2.2,
+        "l": 26.5
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 1,
+      "contrastOnPageBg": 10.01,
+      "isNeutral": true
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#0071E3",
+      "hsl": {
+        "h": 210,
+        "s": 100,
+        "l": 44.5
+      },
+      "usedAs": [
+        "button-bg",
+        "background"
+      ]
+    },
+    {
+      "hex": "#0066CC",
+      "hsl": {
+        "h": 210,
+        "s": 100,
+        "l": 40
+      },
+      "usedAs": [
+        "button-text",
+        "text",
+        "border"
+      ]
+    },
+    {
+      "hex": "#2997FF",
+      "hsl": {
+        "h": 209,
+        "s": 100,
+        "l": 58
+      },
+      "usedAs": [
+        "button-text",
+        "text",
+        "border"
+      ]
+    },
+    {
+      "hex": "#822704",
+      "hsl": {
+        "h": 17,
+        "s": 94,
+        "l": 26.3
+      },
+      "usedAs": [
+        "background",
+        "card-bg"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "\"SF Pro AR Text\", \"SF Pro Gulf\", \"SF Pro Display\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "monoStack": null,
+    "allStacks": [
+      {
+        "stack": "\"SF Pro AR Text\", \"SF Pro Gulf\", \"SF Pro Display\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "count": 85
+      },
+      {
+        "stack": "\"SF Pro AR Display\", \"SF Pro Gulf\", \"SF Pro Display\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "count": 21
+      },
+      {
+        "stack": "\"SF Pro TC\", \"HanHei TC\", \"SF Pro Text\", \"Myriad Set Pro\", system-ui, -apple-system, \"system-ui\", \"Segoe UI\", \"SF Pro Icons\", \"Apple Legacy Icons\", \"PingFang TC\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "count": 3
+      }
+    ],
+    "elements": {
+      "h2": {
+        "fontFamily": "\"SF Pro AR Display\", \"SF Pro Gulf\", \"SF Pro Display\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "fontSize": "56px",
+        "fontWeight": "600",
+        "lineHeight": "60px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.07
+      },
+      "h3": {
+        "fontFamily": "\"SF Pro AR Text\", \"SF Pro Gulf\", \"SF Pro Display\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.67
+      },
+      "p": {
+        "fontFamily": "\"SF Pro AR Text\", \"SF Pro Gulf\", \"SF Pro Display\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.67
+      },
+      "a": {
+        "fontFamily": "\"SF Pro AR Text\", \"SF Pro Gulf\", \"SF Pro Display\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "lineHeight": "25px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.47
+      },
+      "li": {
+        "fontFamily": "\"SF Pro AR Text\", \"SF Pro Gulf\", \"SF Pro Display\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "lineHeight": "25px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.47
+      },
+      "body": {
+        "fontFamily": "\"SF Pro AR Text\", \"SF Pro Gulf\", \"SF Pro Display\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "lineHeight": "25px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.47
+      }
+    }
+  },
+  "spacing": {
+    "base": null,
+    "baseConfidence": null,
+    "steps": [
+      2,
+      8,
+      9.6,
+      11,
+      12,
+      24,
+      40,
+      53,
+      56,
+      60
+    ],
+    "sampleCount": 12,
+    "sampleWeight": 234,
+    "measured": false,
+    "reason": "最佳候選 8 的整除率僅 0.23（< 0.5），這批數值不構成等差尺標 —— 可能是 clamp(rem) 之類的流體尺標",
+    "containerMaxWidth": 1024
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 1,
+    "steps": [
+      0,
+      8,
+      11
+    ],
+    "sampleCount": 3,
+    "sampleWeight": 474,
+    "measured": true,
+    "hasPill": true,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "台灣",
+        "backgroundColor": "#161617",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "11px",
+        "padding": "0px 14px 0px 14px",
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "3px solid rgba(255, 255, 255, 0.08)",
+        "boxShadow": null,
+        "transition": "background-color 0.24s cubic-bezier(0.4, 0, 0.6, 1), border-color 0.24s cubic-bezier(0.4, 0, 0.6, 1)",
+        "contrast": 15.31,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "繼續",
+        "backgroundColor": "#F5F5F7",
+        "backgroundImage": null,
+        "textColor": "#000000",
+        "borderRadius": "8px",
+        "padding": "8px 15px 8px 15px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 19.29,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "تسوّق لشراء الهدايا",
+        "backgroundColor": "#0071E3",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "pill/full",
+        "padding": "11px 21px 11px 21px",
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 4.7,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "تسوّق لشراء الهدايا",
+        "backgroundColor": "#0071E3",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "pill/full",
+        "padding": "11px 21px 11px 21px",
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 4.7,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "اشتر",
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "textColor": "#0066CC",
+        "borderRadius": "pill/full",
+        "padding": "11px 21px 11px 21px",
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(0, 102, 204)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 5.57,
+        "contrastBasis": "page-background"
+      },
+      {
+        "sample": "اشتر",
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "textColor": "#2997FF",
+        "borderRadius": "pill/full",
+        "padding": "11px 21px 11px 21px",
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(41, 151, 255)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 3.02,
+        "contrastBasis": "page-background"
+      },
+      {
+        "sample": "اعرف المزيد",
+        "backgroundColor": "#0071E3",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "pill/full",
+        "padding": "8px 15px 8px 15px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 4.7,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "اشتر",
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "textColor": "#0066CC",
+        "borderRadius": "pill/full",
+        "padding": "8px 15px 8px 15px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(0, 102, 204)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 5.57,
+        "contrastBasis": "page-background"
+      },
+      {
+        "sample": "اشتر",
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "textColor": "#2997FF",
+        "borderRadius": "pill/full",
+        "padding": "8px 15px 8px 15px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(41, 151, 255)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 3.02,
+        "contrastBasis": "page-background"
+      }
+    ],
+    "cards": [
+      {
+        "backgroundColor": "#822704",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "56px 0px 63px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#F5F5F7",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "56px 0px 63px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#000000",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "56px 0px 63px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#F5F5F7",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "53px 0px 60px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#000000",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "53px 0px 60px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#F5F5F7",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "53px 0px 60px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#F5F5F7",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "53px 0px 60px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#F5F5F7",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "53px 0px 60px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#F5F5F7",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "53px 0px 60px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#000000",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      }
+    ]
+  },
+  "signature": {
+    "notes": [
+      "hover/active 有位移或縮放（實體按壓感）",
+      "原站有 30 組自訂 CSS 動畫（globalnav-chevron-slide-in-hover, globalnav-chevron-hover-off, globalnav-flyout-slide-forward-next, globalnav-flyout-slide-forward-previous, globalnav-flyout-slide-back-previous, globalnav-flyout-slide-back-next, globalnav-scrim-height-change, globalnav-fade-in, globalnav-search-fade, globalnav-search-fade-and-slide, globalnav-search-fade-and-slide-to-close, globalnav-search-slide-top-to-bottom, globalnav-search-slide-bottom-to-top, globalnav-search-input-intro, globalnav-search-input-outro, segment-out, progress-indicator-animating, dotnav-shift-start-1, dotnav-shift-end-1, dotnav-shift-start-2, dotnav-shift-end-2, dotnav-shift-start-3, dotnav-shift-end-3, dotnav-shift-start-expand, dotnav-shift-end-expand, dotnav-become-visible, dotnav-become-invisible, dotnav-timed-animation, dotnav-timed-dot-expand, dotnav-timed-dot-shrink）——可完整複製，務必寫進特徵 CSS",
+      "⚠ 頁面含 canvas/video（0/3）——那是程式繪圖或影片，不是設計系統的一部分",
+      "存在全圓角（pill）元件"
+    ],
+    "css": {
+      "transitions": [
+        "color | 0.32s | cubic-bezier(0.4, 0, 0.6, 1)",
+        "opacity | 0.4s | ease",
+        "width | 0.25s | linear",
+        "background-color | 0.24s | cubic-bezier(0.4, 0, 0.6, 1)"
+      ],
+      "interactionStates": [
+        {
+          "selector": "#globalnav .globalnav-item .globalnav-submenu-trigger-button:focus-visible .globalnav-submenu-button-icon",
+          "declarations": {
+            "opacity": "1"
+          }
+        },
+        {
+          "selector": "#globalnav .globalnav-item.globalnav-item-flyout-open .globalnav-submenu-trigger-button:focus-visible .globaln",
+          "declarations": {
+            "opacity": "1",
+            "transform": "scaleY(-1)"
+          }
+        },
+        {
+          "selector": "#globalnav .globalnav-link:hover, #globalnav .globalnav-link:focus-visible",
+          "declarations": {
+            "color": "var(--r-globalnav-color-hover)",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": "#globalnav .globalnav-link:focus",
+          "declarations": {
+            "outline-color": "initial",
+            "outline-style": "none",
+            "outline-width": "initial"
+          }
+        },
+        {
+          "selector": "#globalnav .globalnav-link:focus-visible",
+          "declarations": {
+            "outline-color": "",
+            "outline-style": "",
+            "outline-width": "",
+            "outline-offset": "var(--sk-focus-offset, 1px)"
+          }
+        },
+        {
+          "selector": "#globalnav .globalnav-menutrigger-button:hover",
+          "declarations": {
+            "opacity": "1"
+          }
+        },
+        {
+          "selector": "#globalnav .globalnav-submenu-link:hover, #globalnav .globalnav-submenu-link:focus-visible",
+          "declarations": {
+            "color": "var(--r-globalnav-color-hover)",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": "#globalnav .globalnav-submenu-link:focus",
+          "declarations": {
+            "outline-color": "initial",
+            "outline-style": "none",
+            "outline-width": "initial"
+          }
+        },
+        {
+          "selector": "#globalnav .globalnav-submenu-link:focus-visible",
+          "declarations": {
+            "outline-color": "",
+            "outline-style": "",
+            "outline-width": "",
+            "outline-offset": "var(--sk-focus-offset, 1px)"
+          }
+        },
+        {
+          "selector": "#globalnav .globalnav-searchresults-list-link:hover, #globalnav .globalnav-searchresults-list-link:focus-visib",
+          "declarations": {
+            "background-color": "var(--r-globalnav-search-list-item-hover-background)",
+            "color": "var(--r-globalnav-search-list-item-hover-color)",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": "#globalnav .globalnav-searchresults-list-link:focus-visible",
+          "declarations": {
+            "outline-color": "",
+            "outline-style": "",
+            "outline-width": "",
+            "outline-offset": "var(--sk-focus-offset, 1px)"
+          }
+        },
+        {
+          "selector": "#globalmessage-segment .globalmessage-segment-link:hover",
+          "declarations": {
+            "text-decoration-line": "underline",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".globalnav-bag-wrapper:hover .globalnav-link-bag, .globalnav-bag-wrapper:focus[data-focus-method=\"key\"] .globa",
+          "declarations": {
+            "color": "var(--r-globalnav-color-hover)",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": "#globalnav-bag .ac-bag-flyout-container .ac-gn-bagview-nav-link:hover, #globalnav-bag .ac-bag-flyout-container",
+          "declarations": {
+            "color": "rgb(0, 0, 0)"
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "globalnav-chevron-slide-in-hover",
+          "css": "@keyframes globalnav-chevron-slide-in-hover { \n  0% { opacity: 0; transform: translate(-4px); }\n  100% { opacity: 1; transform: translate(0px); }\n}"
+        },
+        {
+          "name": "globalnav-chevron-hover-off",
+          "css": "@keyframes globalnav-chevron-hover-off { \n  0% { opacity: 1; transform: scale(1); }\n  100% { opacity: 0; transform: scale(0.8); }\n}"
+        },
+        {
+          "name": "globalnav-flyout-slide-forward-next",
+          "css": "@keyframes globalnav-flyout-slide-forward-next { \n  0% { opacity: 0; transform: translate(8px); }\n  100% { opacity: 1; transform: translate(0px); }\n}"
+        },
+        {
+          "name": "globalnav-flyout-slide-forward-previous",
+          "css": "@keyframes globalnav-flyout-slide-forward-previous { \n  0% { opacity: 1; transform: translate(0px); }\n  100% { opacity: 0; transform: translate(-8px); }\n}"
+        },
+        {
+          "name": "globalnav-flyout-slide-back-previous",
+          "css": "@keyframes globalnav-flyout-slide-back-previous { \n  0% { opacity: 1; transform: translate(0px); }\n  100% { opacity: 0; transform: translate(8px); }\n}"
+        },
+        {
+          "name": "globalnav-flyout-slide-back-next",
+          "css": "@keyframes globalnav-flyout-slide-back-next { \n  0% { opacity: 0; transform: translate(-8px); }\n  100% { opacity: 1; transform: translate(0px); }\n}"
+        },
+        {
+          "name": "globalnav-scrim-height-change",
+          "css": "@keyframes globalnav-scrim-height-change { \n  0% { height: var(--r-globalnav-previous-flyout-height); }\n  100% { height: var(--r-globalnav-next-flyout-height); }\n}"
+        },
+        {
+          "name": "globalnav-fade-in",
+          "css": "@keyframes globalnav-fade-in { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": "#globalnav .globalnav-link-chevron",
+          "animation": "0.24s cubic-bezier(0.4, 0, 0.6, 1) 0s 1 normal both running globalnav-chevron-hover-off"
+        },
+        {
+          "selector": "#globalnav.globalnav-with-submenu-open .globalnav-link-chevron",
+          "animation": "0.24s cubic-bezier(0.4, 0, 0.6, 1) 0s 1 normal both running globalnav-chevron-hover-off"
+        },
+        {
+          "selector": "#globalnav.globalnav-with-menu-open:not(.globalnav-animating) .globalnav-link:hover .globalnav-link-chevron, #globalnav.globalnav-with-menu-",
+          "animation": "0.24s cubic-bezier(0.4, 0, 0.6, 1) 0s 1 normal both running globalnav-chevron-slide-in-hover"
+        },
+        {
+          "selector": ".globalnav-with-submenu-open #globalnav.globalnav-with-menu-open:not(.globalnav-animating) .globalnav-link:hover .globalnav-link-chevron, .g",
+          "animation": "0.24s cubic-bezier(0.4, 0, 0.6, 1) 0s 1 normal both running globalnav-chevron-hover-off"
+        },
+        {
+          "selector": "#globalnav .globalnav-menu.globalnav-item-flyout-change-next > .globalnav-flyout .globalnav-link-text",
+          "animation": "globalnav-flyout-slide-back-next"
+        },
+        {
+          "selector": "#globalnav .globalnav-menu.globalnav-item-flyout-change-previous > .globalnav-flyout .globalnav-link-text",
+          "animation": "globalnav-flyout-slide-forward-previous"
+        },
+        {
+          "selector": "#globalnav .globalnav-item-flyout-change-previous .globalnav-item-flyout-change-next .globalnav-flyout",
+          "animation": "globalnav-flyout-slide-forward-next"
+        },
+        {
+          "selector": "#globalnav .globalnav-item-flyout-change-next .globalnav-item-flyout-change-previous .globalnav-flyout",
+          "animation": "globalnav-flyout-slide-back-previous"
+        },
+        {
+          "selector": "#globalnav .globalnav-item-flyout-change-previous .globalnav-submenu",
+          "animation": "globalnav-scrim-height-change"
+        },
+        {
+          "selector": "#globalnav .globalnav-item-flyout-change-previous .globalnav-submenu .globalnav-submenu-content",
+          "animation": "globalnav-fade-in"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 30,
+      "frameworkKeyframes": 0,
+      "jsLibs": [],
+      "svgCount": 53,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 98,
+    "colorVars": {
+      "--r-globalnav-background-opened": "#fafafc",
+      "--r-globalnav-background-opened-dark": "#161617",
+      "--sk-focus-color": "#0071e3",
+      "--sk-focus-color-alt": "rgb(0, 0, 0)",
+      "--sk-body-text-color": "rgb(29, 29, 31)",
+      "--sk-headline-text-color": "rgb(29, 29, 31)",
+      "--sk-body-background-color": "rgb(255, 255, 255)",
+      "--sk-body-link-color": "rgb(0, 102, 204)",
+      "--sk-glyph": "rgb(0, 0, 0)",
+      "--sk-glyph-gray": "rgb(29, 29, 31)",
+      "--sk-glyph-gray-alpha": "rgba(0, 0, 0, 0.88)",
+      "--sk-glyph-gray-secondary": "rgb(110, 110, 115)",
+      "--sk-glyph-gray-secondary-alpha": "rgba(0, 0, 0, 0.56)",
+      "--sk-glyph-gray-secondary-alt": "rgb(66, 66, 69)",
+      "--sk-glyph-gray-secondary-alt-alpha": "rgba(0, 0, 0, 0.72)",
+      "--sk-glyph-gray-tertiary": "rgb(134, 134, 139)",
+      "--sk-glyph-gray-tertiary-alpha": "rgba(0, 0, 0, 0.48)",
+      "--sk-glyph-blue": "rgb(0, 102, 204)",
+      "--sk-glyph-orange": "rgb(182, 68, 0)",
+      "--sk-glyph-green": "rgb(0, 128, 9)",
+      "--sk-glyph-red": "rgb(227, 0, 0)",
+      "--sk-fill": "rgb(255, 255, 255)",
+      "--sk-fill-secondary": "rgb(250, 250, 252)",
+      "--sk-fill-tertiary": "rgb(245, 245, 247)",
+      "--sk-fill-gray": "rgb(29, 29, 31)",
+      "--sk-fill-gray-alpha": "rgba(0, 0, 0, 0.88)",
+      "--sk-fill-gray-secondary": "rgb(134, 134, 139)",
+      "--sk-fill-gray-secondary-alpha": "rgba(0, 0, 0, 0.48)",
+      "--sk-fill-gray-tertiary": "rgb(210, 210, 215)",
+      "--sk-fill-gray-tertiary-alpha": "rgba(0, 0, 0, 0.16)",
+      "--sk-fill-gray-quaternary": "rgb(232, 232, 237)",
+      "--sk-fill-gray-quaternary-alpha": "rgba(0, 0, 0, 0.08)",
+      "--sk-fill-blue": "rgb(0, 113, 227)",
+      "--sk-fill-orange": "rgb(245, 99, 0)",
+      "--sk-fill-orange-secondary": "rgb(255, 249, 244)",
+      "--sk-fill-green": "rgb(3, 161, 14)",
+      "--sk-fill-green-secondary": "rgb(245, 255, 246)",
+      "--sk-fill-red": "rgb(227, 0, 0)",
+      "--sk-fill-red-secondary": "rgb(255, 242, 244)",
+      "--sk-fill-yellow": "rgb(255, 224, 69)"
+    }
+  },
+  "warnings": [
+    "🔴 間距基數【未測得】：最佳候選 8 的整除率僅 0.23（< 0.5），這批數值不構成等差尺標 —— 可能是 clamp(rem) 之類的流體尺標。樣本 12 個（加權 234）。寫 DESIGN.md 時 spacing.base 留空，不要填推測值",
+    "2 個按鈕文字對比低於 WCAG AA 4.5:1"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

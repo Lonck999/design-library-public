@@ -1,0 +1,32 @@
+/* ══════════════════════════════════════════════════════════════
+   Tally Column — 字、間距、欄寬
+   字型不內嵌（.no-webfonts）：CNN Sans Display 是 CNN 自有字型 ⇒ 名字留在堆疊前段，
+   沒裝的機器落到原站自己的後備（helveticaneue, Helvetica, Arial）。導言用 Noto Serif → Georgia（原站堆疊）。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --tc-font: "CNN Sans Display", cnn_sans_display, helveticaneue, Helvetica, Arial, sans-serif;
+  --tc-serif: "Noto Serif", noto_serif, Georgia, "Times New Roman", serif;
+
+  /* 字級（原站 computed） */
+  --tc-fs-2xs: 0.625rem;  /* 10/12 圖說 credit */
+  --tc-fs-xs: 0.75rem;    /* 12 */
+  --tc-fs-sm: 0.875rem;   /* 14/20 次要標題、導言、label、按鈕 */
+  --tc-fs-md: 1rem;       /* 16/20 區塊標題（大寫、0.5px 字距） */
+  --tc-fs-lg: 1.25rem;    /* 20/26 頭條標題 */
+  --tc-lh-2xs: 0.75rem;
+  --tc-lh-sm: 1.25rem;
+  --tc-lh-lg: 1.625rem;
+
+  /* 間距（原站 --theme-semantic-space-*：sm 4／md 8／lg 16／xl 24） */
+  --tc-sp-1: 0.25rem;
+  --tc-sp-2: 0.5rem;
+  --tc-sp-3: 0.75rem;
+  --tc-sp-4: 1rem;
+  --tc-sp-5: 1.5rem;
+  --tc-sp-6: 2rem;
+  --tc-sp-7: 3rem;
+
+  --tc-radius-media: 4px;   /* --semantic-radius-md：圖片 */
+  --tc-radius-btn: 8px;     /* Sign in */
+  --tc-page-max: 86rem;     /* 原站內容最寬 1376 */
+}

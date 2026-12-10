@@ -1,0 +1,75 @@
+/* ==========================================================
+   Doodle Frame — Colors
+   拆解自 getpapercss.com（capturedAt 2026-09-03）
+
+   原站 48 個 CSS 變數，命名法是「語意 × 明度階」：
+     --<role>          主色（用在邊框）
+     --<role>-light    淡色（用在底色）
+     --<role>-text     深色（用在文字）
+
+   🔴 這三階不是隨便切的，是為了同一個色彩角色能同時
+      當邊框、當底、當字，而且組合起來對比一定過關。
+      實測所有彩色按鈕都是「-light 底 + -text 字 + 主色框」，
+      沒有任何一顆是「飽和底 + 白字」——
+      因為手繪風的紙感靠的是「紙是白的，墨是深的」。
+   ========================================================== */
+
+:root {
+  /* ---------- 墨色（primary）----------
+     #41403E 不是純黑，是偏暖的深灰 —— 鉛筆/簽字筆在紙上的顏色。
+     實測 body 文字與所有邊框都用它，對紙白對比 10.36。 */
+  --df-primary:            #41403E;
+  --df-primary-light:      #CDCCCB;
+  --df-primary-text:       #272625;
+  --df-primary-shaded-50:  #C1C0BD;
+  --df-primary-shaded-70:  #F2F2F2;
+
+  /* ---------- 連結藍（secondary）----------
+     #0B74D5 對紙白 4.69（AA 過關）。原站唯一的彩色文字。 */
+  --df-secondary:          #0B74D5;
+  --df-secondary-light:    #D8EBFD;
+  --df-secondary-text:     #085AA5;
+
+  /* ---------- 語意色 ----------
+     ⚠ --df-success / --df-warning / --df-danger 只能當「邊框」與
+       「-light 底色的搭配框線」，不可當文字色：
+       實測 --df-warning #DDCD45 對紙白只有 1.79。
+       要當文字一律用 -text 版。 */
+  --df-success:            #86A361;
+  --df-success-light:      #D5DFC8;
+  --df-success-text:       #4A5A35;
+
+  --df-warning:            #DDCD45;
+  --df-warning-light:      #F5F0C6;
+  --df-warning-text:       #746A15;
+
+  --df-danger:             #A7342D;
+  --df-danger-light:       #F0CBC9;
+  --df-danger-text:        #7F2722;
+
+  --df-muted:              #868E96;
+  --df-muted-light:        #E6E7E9;
+  --df-muted-text:         #6C757D;
+  /* 🔴 --df-muted-text (#6C757D) 放在 --df-muted-light (#E6E7E9) 上
+     實測對比只有 3.79，未達 WCAG AA 的 4.5。
+     原站的 muted 按鈕與標籤就是這個組合 —— 這是**原站本身的無障礙缺陷**，
+     不是拆解失誤。
+     本 bundle 改用原站另一個既有的第一方 token --muted-dark (#313538)
+     當「muted 底上的文字色」，實測對比 10.0。
+     ⚠ 不是把 --df-muted-text 刪掉：它在白底上實測 4.69，是合格且有用的，
+       錯的是它被用在 muted-light 底上（G-8：值沒錯，錯的是它指的對象）。 */
+  --df-muted-dark:         #313538;
+  --df-muted-on-light:     var(--df-muted-dark);
+
+  /* ---------- 紙 ---------- */
+  --df-paper:              #FFFFFF;
+  --df-paper-edge:         #CDCCCB;   /* .paper 的 1px 外框，比墨色淡 */
+  --df-ink:                var(--df-primary);
+  --df-tint:               rgba(0, 0, 0, 0.03);  /* card-header/footer 的極淡底 */
+
+  /* ---------- 陰影色 ----------
+     🔴 陰影是「紙離開桌面」的柔影，不是 neo-brutalism 的硬位移影。
+        兩者的 alpha 差很多：靜止 0.2、hover 0.3（更近更濃）。 */
+  --df-shadow-color:       rgba(0, 0, 0, 0.2);
+  --df-shadow-color-hover: rgba(0, 0, 0, 0.3);
+}

@@ -1,0 +1,165 @@
+/* ==========================================================
+   Soft Relief — Spacing, Radius, Shadow, Motion
+
+   ⚠ 陰影就是這套系統的全部。
+     三個數字的意義：
+       偏移 = 光源角度與凸起高度
+       模糊 = 柔軟度（不要低於偏移的 2 倍，否則變硬陰影）
+       色差 = 立體強度
+
+   ⚠ 光源永遠從左上來：
+       左上 = 亮陰影（負偏移）
+       右下 = 暗陰影（正偏移）
+     整頁所有元件都必須遵守。只要有一個反過來，
+     整體的立體錯覺會瞬間崩掉。
+   ========================================================== */
+
+:root {
+  /* ---------- 間距 ----------
+     原站實測基數 4px（信心 0.89，尺標很規律） */
+  --space-2xs: 4px;
+  --space-xs:  8px;
+  --space-sm:  12px;
+  --space-md:  16px;
+  --space-lg:  20px;
+  --space-xl:  24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+  --space-4xl: 70px;
+
+  --container-max: 1120px;
+  --container-narrow: 720px;
+
+  /* ---------- 圓角 ----------
+     ⚠ 圓角要大。小圓角配柔陰影會顯得髒 ——
+        邊角的陰影漸層擠在一起，看起來像沒對齊。 */
+  --radius-sm:  3px;    /* 只用於標籤、程式碼這類小元件 */
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --radius-xl:  24px;   /* 卡片、面板的標準值 */
+  --radius-2xl: 50px;   /* 大方塊，原站首頁那塊 */
+  --radius-pill: 9999px;
+
+  /* ---------- 陰影：凸起 ----------
+     🔴 --shadow-raised 是**原站首頁那塊的實測值**，一個數字都沒有動：
+
+       rgb(190,190,190)  20px  20px 60px 0px,
+       rgb(255,255,255) -20px -20px 60px 0px
+
+     這組在 capture 的陰影統計裡出現 4 次，是全站唯一的陰影 ——
+     整個 neumorphism.io 只用這一組值，其他元素 boxShadow 都是 none。
+
+     對應原站的 CSS 變數：
+       positionX 20px / positionXOpposite -20px
+       positionY 20px / positionYOpposite -20px
+       blur 60px / darkColor #bebebe / lightColor #ffffff
+
+     ⚠️ 「Opposite」那兩個變數就是新擬態的定義本身 ——
+        **同一個偏移量的正負兩份，缺一份就不是新擬態，只是普通投影。** */
+  --shadow-raised:
+     20px  20px 60px var(--color-shadow-dark),
+    -20px -20px 60px var(--color-shadow-light);
+
+  --shadow-raised-sm:
+     5px  5px 15px var(--color-shadow-dark),
+    -5px -5px 15px var(--color-shadow-light);
+
+  --shadow-raised-lg:
+     24px  24px 70px var(--color-shadow-dark),
+    -24px -24px 70px var(--color-shadow-light);
+
+  /* ---------- 陰影：凹陷 ----------
+     只加 inset，方向和顏色都不變。
+     光源沒有移動，只是表面凹下去了。 */
+  --shadow-inset:
+    inset  20px  20px 60px var(--color-shadow-dark),
+    inset -20px -20px 60px var(--color-shadow-light);
+
+  --shadow-inset-sm:
+    inset  5px  5px 15px var(--color-shadow-dark),
+    inset -5px -5px 15px var(--color-shadow-light);
+
+  --shadow-inset-xs:
+    inset  4px  4px 8px var(--color-shadow-dark),
+    inset -4px -4px 8px var(--color-shadow-light);
+
+  /* ---------- 原站畫廊實測到的另外兩組 ----------
+     🔴 這兩組是 2026-08-29 重建時從新的 7 個按鈕樣本裡補進來的。
+        它們不是首頁產生器的輸出，是畫廊裡使用者投稿元件的實際值，
+        但**兩者都嚴格遵守「正負兩份對稱」的規則**，可以直接用。 */
+
+  /* .button「Click me」實測：
+       rgb(197,197,197)  6px  6px 12px 0px,
+       rgb(255,255,255) -6px -6px 12px 0px
+     ⚠ 注意它的暗色是 #C5C5C5 不是 #BEBEBE —— 因為它的底是 #E8E8E8。
+       **陰影色永遠跟著自己的底色推導，不是全站共用一組。** */
+  --shadow-raised-md:
+     6px  6px 12px var(--color-shadow-dark),
+    -6px -6px 12px var(--color-shadow-light);
+
+  /* .neu-button「Press me」實測 —— 原站唯一的 inset 按鈕：
+       rgb(188,188,188)  4px  4px 10px 0px inset,
+       rgb(255,255,255) -4px -4px 10px 0px inset
+     這是「按鈕預設就是凹的」那種設計，配 border-radius 50px。 */
+  --shadow-inset-btn:
+    inset  4px  4px 10px var(--color-shadow-dark),
+    inset -4px -4px 10px var(--color-shadow-light);
+
+  /* ---------- 動效 ----------
+     Material 標準曲線，平順沒有彈跳 */
+  --easing:        cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-fast:   0.15s var(--easing);
+  --motion-normal: 0.2s var(--easing);
+
+  /* ---------- 觸控目標 ---------- */
+  --touch-min: 44px;
+}
+
+/* ==========================================================
+   版面
+
+   ⚠ 陰影範圍大（60px 模糊），元件之間要留足夠間距，
+     否則相鄰元件的陰影會互相干擾，看起來髒髒的。
+     建議最小間距 = 陰影偏移 × 1.5
+   ========================================================== */
+.ds-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-xl);
+}
+.ds-container--narrow { max-width: var(--container-narrow); }
+
+.ds-stack { display: grid; gap: var(--space-2xl); }   /* 大間距是必要的 */
+.ds-row {
+  display: flex; align-items: center;
+  gap: var(--space-md); flex-wrap: wrap;
+}
+
+/* ==========================================================
+   斷點：680px —— 這是 probe-responsive **實測會換版**的那一個
+
+   原站 CSS 宣告了 8 個斷點（max-680 有 12 條規則、min-768 有 6 條、
+   min-1280 有 6 條、min-640 / min-1024 各 4 條、max-950 有 4 條、
+   min-1700 有 3 條、max-410 有 3 條），
+   但**前後 1px 真的改了版面的只有 680px**：一行欄數 2 → 3（div.preview）。
+
+   ⚠ 本 bundle 舊版用的是 640px，與原站實測的 680px 不一致。
+     改成 680px 對齊實測值 —— 這也剛好是陰影需要降級的點：
+     20px 偏移 + 60px 模糊在 680px 以下會佔掉太多空間。
+   ========================================================== */
+@media (max-width: 680px) {
+  /* 小螢幕上等比縮小陰影，否則會佔掉太多空間 */
+  :root {
+    --shadow-raised:
+       10px  10px 30px var(--color-shadow-dark),
+      -10px -10px 30px var(--color-shadow-light);
+    --shadow-inset:
+      inset  10px  10px 30px var(--color-shadow-dark),
+      inset -10px -10px 30px var(--color-shadow-light);
+  }
+  .ds-container { padding: 0 var(--space-md); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,154 @@
+/* Spatial Stage — 一般元件
+ * 值全部來自 captures/cssbattle/computed.json 實測。
+ */
+
+/* ── 按鈕 ────────────────────────────────────────────
+ * 實測三種：黃色主行動、藍色次行動、中性灰。
+ * 共同：圓角 40px（pill）、padding 11.2px 16px、16px/600、ls 0.2px
+ * hover 實測是 background-color 換色 ＋ transform scale —— 有按壓感。
+ */
+.ss-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ss-space-xs);
+  padding: var(--ss-space-md) var(--ss-space-lg);
+  border: 0;
+  border-radius: var(--ss-radius-pill);
+  font-family: inherit;
+  font-size: var(--ss-text-a);
+  font-weight: var(--ss-weight-strong);
+  letter-spacing: var(--ss-ls-tight);
+  line-height: var(--ss-lh-tight);
+  cursor: pointer;
+  transition: transform var(--ss-dur-base) var(--ss-ease),
+              background-color var(--ss-dur-base) var(--ss-ease);
+}
+
+/* 主行動：黃底深字，對比 15.50 ✓AAA */
+.ss-btn--primary { background: var(--ss-accent); color: var(--ss-accent-ink); }
+.ss-btn--primary:hover { transform: scale(1.04); }
+.ss-btn--primary:active { transform: scale(0.98); }
+
+/* 次行動：藍底白字，對比 5.96 ✓AA */
+.ss-btn--action { background: var(--ss-action); color: var(--ss-action-ink); }
+.ss-btn--action:hover { transform: scale(1.04); }
+.ss-btn--action:active { transform: scale(0.98); }
+
+/* 中性：#323F4A 底白字，對比 10.77 ✓AAA */
+.ss-btn--neutral { background: var(--ss-neutral-btn); color: var(--ss-ink-strong); }
+.ss-btn--neutral:hover { transform: scale(1.04); }
+.ss-btn--neutral:active { transform: scale(0.98); }
+
+/* 大尺寸（實測 Play Game：18px / padding 11.2px 22.4px）*/
+.ss-btn--lg { padding: var(--ss-space-md) 22.4px; font-size: 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-btn, .ss-btn:hover, .ss-btn:active { transform: none; }
+}
+
+/* ── 卡片 ────────────────────────────────────────────
+ * 實測兩種：
+ *   A 玻璃卡：94.5deg 漸層 ＋ backdrop-filter: blur(20px)，圓角 16
+ *   B 描邊卡：2px solid #27313A，圓角 16，padding 9.6px
+ */
+.ss-card {
+  padding: var(--ss-space-xl);
+  border: 2px solid var(--ss-edge);
+  border-radius: var(--ss-radius-lg);
+  background: var(--ss-surface);
+}
+
+.ss-card--glass {
+  border: 0;
+  background: var(--ss-glass);
+  -webkit-backdrop-filter: var(--ss-glass-blur);
+  backdrop-filter: var(--ss-glass-blur);
+  box-shadow: var(--ss-shadow-amb);
+}
+
+.ss-card--outline {
+  padding: var(--ss-space-sm);
+  background: transparent;
+}
+
+/* 內凹卡：3px 深色邊 ＋ inset 高光（實測 border: 3px solid rgb(17,18,23)）*/
+.ss-card--inset {
+  border: 3px solid var(--ss-edge-deep);
+  border-radius: var(--ss-radius-sm);
+  box-shadow: var(--ss-shadow-inset-1);
+}
+
+/* ── 標籤 / 藥丸 ─────────────────────────────────── */
+.ss-pill {
+  display: inline-block;
+  padding: var(--ss-space-2xs) var(--ss-space-md);
+  border-radius: var(--ss-radius-pill);
+  background: var(--ss-neutral-btn);
+  color: var(--ss-ink-strong);
+  font-size: 14px;
+  font-weight: var(--ss-weight-strong);
+  letter-spacing: var(--ss-ls-tight);
+}
+.ss-pill--accent { background: var(--ss-accent); color: var(--ss-accent-ink); }
+
+/* ── 分區標籤（h3 的角色）────────────────────────── */
+.ss-label {
+  font-size: var(--ss-text-h3);
+  font-weight: var(--ss-weight-strong);
+  text-transform: uppercase;
+  letter-spacing: var(--ss-ls-label);
+  color: var(--ss-ink-mute);
+}
+
+/* ── 表單 ──────────────────────────────────────── */
+.ss-input {
+  width: 100%;
+  padding: var(--ss-space-sm) var(--ss-space-md);
+  border: 2px solid var(--ss-edge);
+  border-radius: var(--ss-radius-sm);
+  background: var(--ss-surface);
+  color: var(--ss-ink);
+  font-family: inherit;
+  font-size: var(--ss-text-a);
+  letter-spacing: var(--ss-ls-tight);
+}
+.ss-input::placeholder { color: var(--ss-ink-mute); }
+.ss-input:focus-visible {
+  border-color: var(--ss-accent);
+  outline: none;
+}
+
+.ss-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ss-space-2xs);
+}
+
+/* ── 連結 ──────────────────────────────────────── */
+.ss-link {
+  color: var(--ss-ink);
+  font-size: var(--ss-text-a);
+  font-weight: var(--ss-weight-strong);
+  letter-spacing: var(--ss-ls-tight);
+  text-decoration: none;
+}
+.ss-link:hover, .ss-link:focus-visible { text-decoration: underline; }
+
+/* ── 磚塊內文（Tile 元件用）──────────────────────── */
+.ss-tile__title {
+  margin: var(--ss-space-sm) 0 0;
+  font-size: var(--ss-text-h2);
+  color: var(--ss-ink-strong);
+}
+.ss-tile__body {
+  margin: var(--ss-space-xs) 0 0;
+  color: var(--ss-ink-mute);
+  font-size: var(--ss-text-a);
+}
+
+/* ── 計數器列（Counter 元件用）───────────────────── */
+.ss-counter {
+  display: flex;
+  gap: var(--ss-space-2xs);
+  align-items: center;
+}

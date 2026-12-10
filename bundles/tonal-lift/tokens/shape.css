@@ -1,0 +1,66 @@
+/* ==========================================================
+   Tonal Lift — Shape & Spacing（形狀尺標與間距）
+   拆解自 beercss.com（Beer CSS 5.0.3，capturedAt 2026-09-05）
+
+   ## 形狀是有尺標的，不是每個元件各自決定
+
+   實測擷取到的圓角分布（captures/beercss/computed.json）：
+
+     0px   2792 次   ← 版面容器、圖片
+     32px   292 次   ← 大卡片、對話框
+     20px   187 次
+     8px    156 次
+     4px    138 次
+     12px   121 次
+     16px    81 次
+     28px    70 次
+
+   八個值全部落在 4 的倍數上，且**沒有任何一個奇數值** ——
+   這證明它是一把尺標，不是隨手填的。
+
+   🔴 M3 的形狀尺標對應「元件的份量」，不是「想要多圓」：
+     extra-small (4px)  → 小標記、進度條
+     small       (8px)  → chip、小按鈕
+     medium     (12px)  → 卡片（原站 article 實測 .75rem = 12px）
+     large      (16px)  → 大卡片、側邊面板
+     extra-large(28px)  → 對話框、底部面板
+     full       (999px) → 膠囊按鈕、FAB、頭像
+
+   ⚠ 常見誤用：把 full 用在卡片上。膠囊形狀在 M3 裡是
+     「可點擊的獨立物件」的訊號，用在不可點的容器上會誤導。
+   ========================================================== */
+
+:root {
+  /* ---------- 基準單位 ----------
+     實測原站 --size: 1rem，所有 rem 值以此為基準。
+     改這一個值可以整體縮放系統（原站的設計意圖）。 */
+  --tl-size: 1rem;
+
+  /* ---------- 形狀尺標 ---------- */
+  --tl-shape-xs:    .25rem;   /*  4px */
+  --tl-shape-sm:    .5rem;    /*  8px */
+  --tl-shape-md:    .75rem;   /* 12px — 卡片預設 */
+  --tl-shape-lg:    1rem;     /* 16px */
+  --tl-shape-xl:    1.75rem;  /* 28px — 對話框 */
+  --tl-shape-full:  62.5rem;  /* 膠囊 */
+
+  /* ---------- 間距尺標 ----------
+     extract.mjs 實測間距基數 = 8，信心 0.94（尺標 2/4/8/16/20/24）。
+     ⚠ 信心 0.94 很高，代表這套系統的間距**確實**照 8 的倍數走，
+       不是我推論出來的。 */
+  --tl-space-xs:  .25rem;   /*  4px */
+  --tl-space-sm:  .5rem;    /*  8px */
+  --tl-space-md:  1rem;     /* 16px */
+  --tl-space-lg:  1.5rem;   /* 24px */
+  --tl-space-xl:  2rem;     /* 32px */
+  --tl-space-2xl: 3rem;     /* 48px */
+}
+
+/* ---------- 形狀工具類 ---------- */
+.tl-round-xs   { border-radius: var(--tl-shape-xs); }
+.tl-round-sm   { border-radius: var(--tl-shape-sm); }
+.tl-round-md   { border-radius: var(--tl-shape-md); }
+.tl-round-lg   { border-radius: var(--tl-shape-lg); }
+.tl-round-xl   { border-radius: var(--tl-shape-xl); }
+.tl-round-full { border-radius: var(--tl-shape-full); }
+.tl-round-none { border-radius: 0; }

@@ -1,0 +1,165 @@
+/* ==========================================================
+   Midnight Precision — Typography
+
+   ⚠ 最具識別度的是「字距與字重的組合」：
+
+       h1  64px / 510 / -0.022em / line-height 1
+       h2  48px / 510 / -0.022em / line-height 1
+
+     字級越大，字距收得越緊。這是專業排版的做法 ——
+     大字不收字距會顯得鬆散業餘。
+
+     line-height: 1 讓大標題成為一個緊密的視覺塊體。
+   ========================================================== */
+
+:root {
+  /* ---------- 標題 ---------- */
+  --text-h1:      4rem;        /* 64px，原站實測 */
+  --text-h1-lh:   1;
+  --text-h1-w:    510;         /* ⚠ 不是打錯，可變字體的中間值 */
+  --text-h1-ls:   -0.022em;    /* = -1.408px @ 64px */
+
+  --text-h2:      3rem;        /* 48px */
+  --text-h2-lh:   1;
+  --text-h2-w:    510;
+  --text-h2-ls:   -0.022em;
+
+  --text-h3:      1.25rem;     /* 20px */
+  --text-h3-lh:   1.33;
+  --text-h3-w:    590;
+  --text-h3-ls:   -0.012em;
+
+  --text-h4:      1rem;        /* 16px */
+  --text-h4-lh:   1.75;        /* ⚠ 原站實測 16px/28px = 1.75，不是 1.5 */
+  --text-h4-w:    590;
+
+  /* ---------- 內文 ---------- */
+  --text-lead:    1.5rem;      /* 24px，副標／導言，原站實測 */
+  --text-lead-lh: 1.33;
+  --text-lead-ls: -0.012em;
+
+  --text-body:    1rem;        /* 16px */
+  --text-body-lh: 1.5;
+  --text-body-w:  400;
+
+  --text-sm:      0.875rem;    /* 14px */
+  --text-sm-lh:   1.71;
+
+  /* ---------- 介面 ---------- */
+  --text-ui:      0.8125rem;   /* 13px，原站按鈕實測 */
+  --text-ui-lh:   1.4;
+  --text-ui-w:    510;
+
+  /* ---------- 程式碼 ---------- */
+  --text-code:    0.875rem;    /* 14px，原站實測 */
+  --text-code-lh: 1.71;
+
+  --measure: 42rem;
+}
+
+/* ==========================================================
+   排版樣式
+
+   🔴 h1 / h2 改成「階梯式」，不再用 clamp()。
+
+     probe-responsive 2026-08-29 實測原站 h1：
+       390px → 38px      640px 換版 → 56px
+       768px → 56px     1024px 換版 → 64px
+       1440px → 64px
+
+     原本的 `clamp(2.25rem, 6vw, 4rem)` 在 768px 會算出 46px，
+     **比實測的 56px 少了 10px** —— 流體縮放看起來合理，
+     但原站根本不是流體，是在 640 / 1024 兩個斷點上跳階。
+     這裡改成照實測跳階。
+
+   ⚠ 字距用 em，所以字級跳階時字距比例自動跟著，不需要另外調。
+   ⚠ h2 原站只量到桌機的 48px，行動版**沒有量到** ——
+     下面 h2 的兩個小尺寸是**補的**，依 h1 的比例縮放。
+   ========================================================== */
+
+.ds-h1 {
+  font-family: var(--font-sans);
+  font-size: 2.375rem;              /* 38px，實測 @390 */
+  line-height: var(--text-h1-lh);
+  font-weight: var(--text-h1-w);
+  letter-spacing: var(--text-h1-ls);
+  color: var(--color-ink);
+  margin: 0 0 var(--space-lg);
+  text-wrap: balance;
+}
+@media (min-width: 640px)  { .ds-h1 { font-size: 3.5rem; } }   /* 56px，實測 */
+@media (min-width: 1024px) { .ds-h1 { font-size: var(--text-h1); } }  /* 64px，實測 */
+
+.ds-h2 {
+  font-family: var(--font-sans);
+  font-size: 1.75rem;               /* 28px —— 補的，原站行動版未量到 */
+  line-height: var(--text-h2-lh);
+  font-weight: var(--text-h2-w);
+  letter-spacing: var(--text-h2-ls);
+  color: var(--color-ink);
+  margin: var(--space-xxl) 0 var(--space-lg);
+  text-wrap: balance;
+}
+@media (min-width: 640px)  { .ds-h2 { font-size: 2.5rem; } }   /* 40px —— 補的 */
+@media (min-width: 1024px) { .ds-h2 { font-size: var(--text-h2); } }  /* 48px，實測 */
+
+.ds-h3 {
+  font-family: var(--font-sans);
+  font-size: var(--text-h3);
+  line-height: var(--text-h3-lh);
+  font-weight: var(--text-h3-w);
+  letter-spacing: var(--text-h3-ls);
+  color: var(--color-ink);
+  margin: var(--space-xl) 0 var(--space-sm);
+}
+
+.ds-h4 {
+  font-family: var(--font-sans);
+  font-size: var(--text-h4);
+  line-height: var(--text-h4-lh);
+  font-weight: var(--text-h4-w);
+  color: var(--color-ink);
+  margin: var(--space-lg) 0 var(--space-xs);
+}
+
+/* 導言：比內文大一階，色階降一級 */
+.ds-lead {
+  font-size: var(--text-lead);
+  line-height: var(--text-lead-lh);
+  letter-spacing: var(--text-lead-ls);
+  color: var(--color-ink-3);
+  max-width: var(--measure);
+  margin: 0 0 var(--space-xl);
+  text-wrap: pretty;
+}
+
+.ds-prose {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  color: var(--color-ink-2);
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+.ds-prose p { margin: 0 0 var(--space-lg); }
+
+.ds-prose a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-ink-4);
+  transition: text-decoration-color var(--motion-fast);
+}
+.ds-prose a:hover { text-decoration-color: var(--color-ink); }
+
+.ds-prose code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.ds-muted { color: var(--color-ink-3); }
+.ds-dim   { color: var(--color-ink-4-text); font-size: var(--text-sm); }

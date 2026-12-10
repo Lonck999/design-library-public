@@ -1,0 +1,20 @@
+/* ══════════════════════════════════════════════════════════════
+   Tucked Label — 單一入口
+   拆解自 en.wikipedia.org/wiki/Typography（Vector 2022 ＋ Codex），擷取 2026-11-22。
+   風格分類 visually-hidden —— 第 2 份。
+
+   > 圖示按鈕的名字永遠寫在按鈕裡：<span 圖示></span><span>名字</span>。
+   > 「只剩圖示」是父層的修飾類 .tl-btn--icon-only，由結構選擇器 `> span + span` 把第二個 span 收進 1px ——
+   > 拿掉修飾類，同一份 markup 就是有字的按鈕。名字只有一個來源（內容），不另寫 aria-label；title 只是描述。
+   > 隱藏的宣告全 bundle 只有一份，三個角色（圖示按鈕的標籤、引用回連的說明、未聚焦的 skip link）共用一串選擇器。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css     Codex 淺色 token（computed 值，不是樣式表最後那份 night）
+   2. tokens/scale.css      字級、按鈕 32／22、圖示 20／12、圓角 2px、斷點 1120
+   3. tokens/hidden.css     🔴 本份識別度：唯一的隱藏規則
+   4. components/layout.css 按鈕、圖示（mask）、頁首、目錄、標題列、引用、頁尾、斷點、forced-colors
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/hidden.css");
+@import url("components/layout.css");

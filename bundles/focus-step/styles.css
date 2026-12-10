@@ -1,0 +1,28 @@
+/* ══════════════════════════════════════════════════════════════
+   Focus Step — 單一入口
+   拆解自 ashgrove.bdgr-demo.co.uk（Badger Commerce 的時裝 demo，Atelier 主題 on Nova），擷取 2026-12-01（只做淺色）。
+   風格分類 focal-framed —— 第 2 份（第 1 份 subject-hold）。capture slug ashgrove-focal。
+
+   > 焦點是兩個 class，不是一段 style：fs-fx-NN fs-fy-NN，每軸 21 格（5% 一格）、兩軸各自獨立。
+   > 同一對變數同時餵 <img> 的 object-position 與背景圖的 background-position —— 讀取端全 bundle 只有兩條。
+   > 變數用 @property 註冊 inherits: false：class 放錯在外層，裡面的圖不會被拖走。
+
+   ── 跟 subject-hold 的分工 ────────────────────────────────────
+   subject-hold：焦點是連續值、寫在 inline style（--focal: 64.9% 0.5%），只收 <img>／<video>，主角是「框比例 token」。
+   focus-step ：焦點是量化的 class token（無 inline style、可被 CSP／樣式棘輪擋 style="" 的環境用），
+                兩軸分開、背景圖也走同一套，主角是「焦點本身的表示法」。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/fonts.css       Instrument Serif 400（標題）＋ Hanken Grotesk 400/500/600（內文）
+   2. tokens/colors.css      Atelier :root --at-* 色票
+   3. tokens/scale.css       字級、間距、框的尺寸（hero 100svh−72、band 70vh、輪播 620／300、4:5、16:9）
+   4. tokens/focus.css       🔴 本份識別度：42 條焦點 class ＋ 兩條讀取端 ＋ @property 註冊
+   5. components/scenes.css  背景照片的網址（也是 class）
+   6. components/layout.css  頁首、hero、商品卡、四種框、band、輪播、journal、頁尾（0 處取景屬性）
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/fonts.css");
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/focus.css");
+@import url("components/scenes.css");
+@import url("components/layout.css");

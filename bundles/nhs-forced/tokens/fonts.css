@@ -1,0 +1,37 @@
+/* ══════════════════════════════════════════════════════════════
+   NHS Forced — 字型
+   🔴 本 bundle **刻意零載入 web font**（見同層 .no-webfonts）
+
+   原站實測字體堆疊：
+     `"Frutiger W01", arial, sans-serif`   （378 次，正文與標題）
+     monospace 堆疊                        （1855 次，但那是程式碼範例頁的
+                                            <code> 區塊，不是頁面字體）
+
+   ⚠ 為什麼不內嵌 Frutiger（已查證，不是印象）：
+     **Frutiger 是 Monotype 的商用授權字型**，NHS 是付費的被授權方 ——
+     NHS 與 Monotype 的授權合約公開在 UK Contracts Finder 上，
+     明列 Frutiger Bold / Light / Roman 的 web page content 授權範圍。
+     Monotype 官方的實作指引也寫明：web font 授權**不允許**
+     把字型檔發布到公開 CDN 或讓未授權第三方取用。
+     → 內嵌進這個 repo（有版控、會推上 GitHub）等於再散布，不做。
+
+   ⚠ 為什麼 primaryStack 抓成 monospace（extract 的報告有誤導性）：
+     擷取頁是元件文件頁，滿頁都是程式碼範例，
+     所以 monospace 的出現次數（1855）壓過 Frutiger（378）。
+     🔴 **次數最高的堆疊不等於頁面字體** ——
+        實際 h1/h2/p/button/li 的 fontFamily 全部是 Frutiger（逐元素查證過）。
+        這裡以逐元素的值為準，不採用 allStacks 的第一名。
+
+   所以：fallback 到原站堆疊的第二順位 arial，並保留完整堆疊。
+   audit-fonts.mjs 不得補 web font，也不得改寫堆疊（見 .no-webfonts）。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* 完整保留原站堆疊：有授權 Frutiger 的環境會用它，沒有的落到 Arial。
+     ⚠ 不要把 "Frutiger W01" 拿掉 —— 那會讓有授權的人也用不到。 */
+  --nf-font-sans: "Frutiger W01", arial, helvetica, sans-serif;
+
+  /* 原站的 <code> 堆疊，原樣保留 */
+  --nf-font-mono: menlo, "Cascadia Mono", "Segoe UI Mono", consolas,
+                  "Liberation Mono", monospace;
+}

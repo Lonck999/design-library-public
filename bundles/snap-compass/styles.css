@@ -1,0 +1,143 @@
+/* ══════════════════════════════════════════════════════════════
+   Snap Compass — 基底
+   拆解自 chrome.dev/carousel（horizontal/cards），擷取 2026-10-05
+   風格分類 ua-generated-ui —— 第 2 份（2/2）
+
+   主張：**「現在在第幾張」這件事，由每一張自己回答。**
+
+   ── 這一份與第 1 份（agent-reel / utilitybend）的分界 ──────────
+
+   第 1 份講的是「控件由溢出長出來」——
+   瀏覽器依**容器**的溢出狀態生成方向鍵並自己算 disabled。
+
+   本份講的是下一層：**容器裡的每一項各自知道自己有沒有被 snap 住。**
+
+     .carousel__slide { container-type: scroll-state; }
+
+     @container not scroll-state(snapped: inline) {
+       & figcaption { transform: translateY(100%); }
+     }
+
+   🔴 讀法：**每一張卡片各自是一個容器**，
+      各自回答「我現在是不是被吸附在位的那一張」。
+      沒有任何一段程式碼在「算現在是第幾張」——
+      連「現在是第幾張」這個概念都不存在，
+      只有五張卡片各自知道自己的狀態。
+
+   ⚠️ 對照第 1 份的 `scroll-state(stuck: top)`：那是問容器「黏住了沒」，
+      一個容器一個答案。本份是 `snapped: inline`，**N 個項目 N 個答案**，
+      而且答案隨捲動連續變化 —— 這是 scroll-state 的另一種用法，
+      不是同一個機制的第二個樣本。
+
+   ── 實測證據（全部來自 CDP，不是讀 CSS 推論的）────────────────
+
+   `scripts/_uc-live-2026-10-05.mjs`：
+     9 個 UA 偽元素真的算繪出來 ——
+       ::scroll-button(right/left/up/down)  各 44x44
+       ::scroll-marker × 5                  各 14x14
+     content 實測為 "arrow_forward" / "Scroll Right" 這種
+     「圖示 / 無障礙名稱」的雙值寫法，
+     圓點的 content 是 "" / attr(data-label)，
+     實測讀出五個真實投影片名：
+       Cyber Jumper · Jam Strut · Mechanical Love ·
+       Waiting Patiently · New Beginnings Are Beautiful
+
+   `scripts/_uc-end-2026-10-05.mjs`（🔴 兩個方向都量到端點才下結論）：
+       起點 scrollLeft=251/2411
+         ::scroll-button(left)  opacity .25  cursor not-allowed
+         ::scroll-button(right) opacity 1    cursor pointer
+       逐步捲到底 scrollLeft=2161/2411
+         ::scroll-button(left)  opacity 1    cursor pointer
+         ::scroll-button(right) opacity .25  cursor not-allowed
+     ⇒ disabled 完全對調，真的由 UA 依「還能不能往那個方向捲」算出來。
+     ⚠️ 第一次用 `scrollLeft = scrollWidth` 想跳到底時被
+        `scroll-snap-type: x mandatory` 拉回 2144/2411（**沒真的到底**），
+        right 鍵自然還是 pointer —— 只量那一次會以為機制不成立。
+        要一步一步 scrollBy 到真的不能再動。
+
+   全站 **0 個 IntersectionObserver、0 個 addEventListener('scroll')**。
+
+   ── 🔴 來源誠實度（G-7）────────────────────────────────────
+
+   `scripts/_uc-openprops-2026-10-05.mjs` 拿 Open Props 正本比對：
+     602 個自訂屬性有 **555 個（92%）是 Open Props 預設**，第一方只有 47 個。
+     25 組 keyframes 有 23 組是借來的；accent #663399 就是 rebeccapurple。
+
+   ⇒ **色票與動畫不是這份的識別度，本 bundle 不那樣呈現。**
+     `valtown` 正是因為同樣的比例（272/283 是 Tailwind 預設）被否決。
+     本份成立的理由是：機制層實測 **100% 第一方**
+     （scroll-button / scroll-marker / scroll-marker-group / anchor-name /
+      position-anchor / target-current / scroll-state 在 Open Props 命中 0）。
+
+   ⚠️ extract.mjs 的 signature 欄要求「21 組動畫務必寫進特徵 CSS」——
+      **刻意不照做**，那是污染。真第一方的只有 `scale-in-and-out`
+      與 `offscreen-inert` 兩組，前者確實重要（掛在 ::scroll-marker 上）。
+
+   ── preflight 的兩條 WARN 都已實測處置（G-3）────────────────
+
+   WARN① 按鈕樣本只有 2 個（<5）→ **不是 G-7 的 shadow DOM 漏抓**。
+     實測 DOM 裡 37 個按鈕候選、0 個自訂元素、0 個 shadowRoot。
+     樣本少是這個分類的**正確現象**：真控件是偽元素，沒有 DOM 節點。
+
+   WARN② 1 個按鈕對比 3.67 < 4.5 → **誤報**。
+     那顆是站方 SVG logo 的 `<a>`，`innerText` 為空字串，
+     文字全來自 SVG `<title>`/`<desc>` 的無障礙名稱
+     （「CSS Logo」「A purple square with rounded corners…」）。
+     畫面上不存在任何文字 ⇒ 沒有文字對比可言。
+     根因是 extract.mjs 用 textContent 取樣。
+     ⚠️ 與 KNOWN-ISSUES 2026-10-03 那條（透明底沒往上找祖先）**根因不同**，
+        不要混成同一條。
+   ══════════════════════════════════════════════════════════════ */
+
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/fonts.css");
+@import url("components/layout.css");
+@import url("components/components.css");
+
+/* ---------- 基底 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--sc-surface-0);
+  color: var(--sc-ink-1);
+  font-family: var(--sc-font-sans);
+  font-size: var(--sc-text-s);
+  line-height: var(--sc-leading-body);
+  /* 🔴 不寫 @media (prefers-color-scheme) —— color-scheme 已在 :root，
+     light-dark() 會自己挑。見 README「為什麼不寫兩套規則」。 */
+}
+
+:where(a) { color: var(--sc-accent); }
+
+:where(:focus-visible) {
+  outline: 2px solid var(--sc-accent);
+  outline-offset: 2px;
+}
+
+.sc-skip {
+  position: absolute; inset-inline-start: -9999px;
+  background: var(--sc-surface-2); color: var(--sc-ink-1);
+  padding: var(--sc-space-2xs) var(--sc-space-s);
+  border-radius: var(--sc-radius-2); z-index: 10;
+}
+.sc-skip:focus { inset-inline-start: var(--sc-space-s); inset-block-start: var(--sc-space-s); }
+
+.sc-container {
+  max-inline-size: var(--sc-measure);
+  margin-inline: auto;
+  padding-inline: var(--sc-space-s);
+}
+
+/* ---------- 字體層級 ---------- */
+.sc-h1 { font-size: var(--sc-text-l); font-weight: var(--sc-weight-black);
+         line-height: var(--sc-leading-tight); margin-block: 0 var(--sc-space-s); }
+.sc-h2 { font-size: var(--sc-text-xl); font-weight: var(--sc-weight-black);
+         line-height: var(--sc-leading-tight); margin-block: var(--sc-space-xl) var(--sc-space-s); }
+.sc-h3 { font-size: var(--sc-text-m); font-weight: var(--sc-weight-black);
+         line-height: var(--sc-leading-tight); margin-block: 0 var(--sc-space-2xs); }
+.sc-prose { margin-block: 0 var(--sc-space-s); max-inline-size: 65ch; }
+.sc-lede { font-size: var(--sc-text-m); color: var(--sc-ink-2); max-inline-size: 55ch; }
+.sc-small { font-size: var(--sc-text-2xs); color: var(--sc-ink-2); }
+.sc-mono { font-family: var(--sc-font-mono); font-size: var(--sc-text-2xs); }

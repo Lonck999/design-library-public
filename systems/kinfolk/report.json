@@ -1,0 +1,291 @@
+{
+  "slug": "kinfolk",
+  "verifiedAt": "2026-10-07T20:12:53.246Z",
+  "source": "Home - Kinfolk",
+  "baseline": {
+    "frozen": true,
+    "capturedAt": "2026-09-09T14:01:14.082Z",
+    "ageDays": 28,
+    "updateCount": 0
+  },
+  "scores": {
+    "色彩基準": "2/2",
+    "原站主色覆蓋": "4/4",
+    "排版": "3/3（4 項原站無對應樣本，無法驗證）",
+    "圓角": "通過",
+    "特徵CSS": "3/3"
+  },
+  "issues": [],
+  "detail": {
+    "colorChecks": [
+      {
+        "item": "頁面底色",
+        "original": "#FFFFFF",
+        "reproduced": "#FFFFFF",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "item": "頁面文字色",
+        "original": "#000000",
+        "reproduced": "#000000",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "originalColorCoverage": [
+      {
+        "originalColor": "#DBDED5",
+        "nearestToken": "secondary",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#FFFFFF",
+        "nearestToken": "background",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#F7F7F7",
+        "nearestToken": "neutral",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#000000",
+        "nearestToken": "primary",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "typography": [
+      {
+        "item": "display",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "50px",
+          "fontWeight": "400",
+          "lineHeight": 1.04
+        },
+        "reproduced": {
+          "fontSize": "50px",
+          "fontWeight": "400",
+          "lineHeight": 1.04
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h1",
+        "matchedAgainst": "h3",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對且字級差距大：原站沒有這個階層的樣本",
+        "original": {
+          "fontSize": "32px",
+          "fontWeight": "400",
+          "lineHeight": 1.19
+        },
+        "reproduced": {
+          "fontSize": "40px",
+          "fontWeight": "400",
+          "lineHeight": 1.1
+        },
+        "fontSizeDiffPct": 25,
+        "lineHeightDiff": -0.09,
+        "weightMatch": true,
+        "ok": null
+      },
+      {
+        "item": "h2",
+        "matchedAgainst": "h3",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "32px",
+          "fontWeight": "400",
+          "lineHeight": 1.19
+        },
+        "reproduced": {
+          "fontSize": "32px",
+          "fontWeight": "400",
+          "lineHeight": 1.19
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h3",
+        "matchedAgainst": "h1",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對且字級差距大：原站沒有這個階層的樣本",
+        "original": {
+          "fontSize": "20px",
+          "fontWeight": "400",
+          "lineHeight": 0.85
+        },
+        "reproduced": {
+          "fontSize": "24px",
+          "fontWeight": "400",
+          "lineHeight": 1.25
+        },
+        "fontSizeDiffPct": 20,
+        "lineHeightDiff": 0.4,
+        "weightMatch": true,
+        "ok": null
+      },
+      {
+        "item": "body",
+        "matchedAgainst": "p",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": "原站 body 族有 p 15px / li 20px / body 20px，取最接近的 p",
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "lineHeight": 1.33
+        },
+        "reproduced": {
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "lineHeight": 1.33
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "small",
+        "matchedAgainst": "button",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對跨語意族（caption → interactive）：原站沒有這個階層的樣本，比對基準不成立",
+        "original": {
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "lineHeight": null
+        },
+        "reproduced": {
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "lineHeight": 1.4
+        },
+        "fontSizeDiffPct": -2.5,
+        "lineHeightDiff": null,
+        "weightMatch": true,
+        "ok": null
+      },
+      {
+        "item": "body-xs",
+        "matchedAgainst": "p",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對且字級差距大：原站沒有這個階層的樣本",
+        "original": {
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "lineHeight": 1.33
+        },
+        "reproduced": {
+          "fontSize": "11px",
+          "fontWeight": "400",
+          "lineHeight": 1.4
+        },
+        "fontSizeDiffPct": -26.7,
+        "lineHeightDiff": 0.07,
+        "weightMatch": true,
+        "ok": null
+      }
+    ],
+    "radius": {
+      "originalDominant": [
+        "0px",
+        "2px"
+      ],
+      "reproduced": [
+        "0px"
+      ],
+      "originalAllZero": false,
+      "reproducedAllZero": true,
+      "svgShapedCount": 0,
+      "ok": true,
+      "note": null
+    },
+    "components": [
+      {
+        "item": "button",
+        "reproducedBg": "#000000",
+        "nearestOriginalBg": "#000000",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "0px"
+      },
+      {
+        "item": "button-primary",
+        "reproducedBg": "#000000",
+        "nearestOriginalBg": "#000000",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "0px"
+      }
+    ],
+    "signatureCSS": [
+      {
+        "feature": "hover/focus 狀態",
+        "present": true,
+        "applied": null,
+        "ok": true
+      },
+      {
+        "feature": "互動位移 transform",
+        "present": true,
+        "applied": null,
+        "ok": true
+      },
+      {
+        "feature": "元件邊框",
+        "present": true,
+        "applied": true,
+        "ok": true
+      }
+    ]
+  },
+  "files": {
+    "probe": "probe.html",
+    "probeScreenshot": "probe.png",
+    "originalScreenshot": "../../captures/kinfolk/viewport.png"
+  }
+}

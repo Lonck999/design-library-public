@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundry Grid — Type Foundry Home</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  /* 這頁示範完整版面，不是元件展示板。
+     所有版面都用 14 欄網格與實測的四種跨度。 */
+  .hero { padding: var(--space-4xl) 0 var(--space-3xl); }
+  .list-row {
+    display: grid;
+    grid-template-columns: repeat(14, 1fr);
+    gap: var(--space-xl);
+    padding: var(--space-md) 0;
+    border-top: 1px solid var(--color-border);
+    align-items: baseline;
+  }
+  .list-row:hover { color: var(--color-ink); }
+  .list-row a { color: inherit; }
+  .foot { padding: var(--space-4xl) 0; color: var(--color-ink-muted-aa); font-size: var(--text-sm); }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="fg-btn" style="position:fixed;bottom:16px;left:16px;z-index:999;font-size:12px;min-height:auto;padding:6px 12px">Theme</button>
+
+<a class="fg-skip" href="#main">Skip to main content</a>
+
+<div class="fg-container">
+  <header class="fg-header">
+    <div class="fg-col-side">Foundry Grid</div>
+    <div class="fg-col-main"><nav class="fg-nav" id="navSlot"></nav></div>
+  </header>
+</div>
+
+<main id="main" class="fg-container">
+
+  <!-- Hero：展示字佔滿，語意 h1 仍是 16px -->
+  <section class="hero">
+    <h1 class="fg-h1" style="color:var(--color-ink-muted-aa);margin-bottom:var(--space-lg)">
+      Independent Type Foundry
+    </h1>
+    <div id="hero"></div>
+  </section>
+
+  <!-- 2 欄側標 + 12 欄主欄：原站最常見的版面 -->
+  <section class="fg-grid" style="margin-bottom:var(--space-4xl)">
+    <div class="fg-col-side"><span class="fg-meta">About</span></div>
+    <div class="fg-col-main">
+      <p class="fg-prose" style="max-width:62ch">
+        We design and publish retail typefaces, and take on custom commissions
+        for brands who need a voice of their own. Every family ships with
+        extensive language support and variable versions.
+        <a href="#">Read our approach</a>.
+      </p>
+      <div class="kit-row" id="heroBtns"></div>
+    </div>
+  </section>
+
+  <hr class="fg-rule">
+
+  <!-- 字體清單：14 欄，2 欄名稱 + 9 欄描述 + 3 欄狀態 -->
+  <section style="margin-bottom:var(--space-4xl)">
+    <div class="fg-grid" style="margin-bottom:var(--space-lg)">
+      <div class="fg-col-side"><span class="fg-meta">Retail</span></div>
+      <div class="fg-col-main"><h2 class="fg-h2">Typefaces</h2></div>
+    </div>
+    <div id="typeList"></div>
+  </section>
+
+  <hr class="fg-rule">
+
+  <!-- 對半分：7 + 7 -->
+  <section class="fg-grid" style="margin-bottom:var(--space-4xl)">
+    <div class="fg-col-half-l">
+      <h2 class="fg-h2" style="margin-bottom:var(--space-md)">Trial fonts</h2>
+      <p class="fg-prose">
+        Trial fonts let you use the fonts for mockups in all your favourite
+        design apps, free of charge.
+      </p>
+      <div id="trialBtn"></div>
+    </div>
+    <div class="fg-col-half-r">
+      <h2 class="fg-h2" style="margin-bottom:var(--space-md)">Newsletter</h2>
+      <div id="signup"></div>
+    </div>
+  </section>
+
+  <hr class="fg-rule">
+
+  <!-- 專案卡片 -->
+  <section style="margin-bottom:var(--space-4xl)">
+    <div class="fg-grid" style="margin-bottom:var(--space-lg)">
+      <div class="fg-col-side"><span class="fg-meta">In use</span></div>
+      <div class="fg-col-main"><h2 class="fg-h2">Selected work</h2></div>
+    </div>
+    <div class="fg-grid" id="work"></div>
+  </section>
+
+  <hr class="fg-rule">
+
+  <footer class="foot fg-grid">
+    <div class="fg-col-side">© 2026</div>
+    <div class="fg-col-main">
+      Foundry Grid is a design system extracted from grillitype.com.
+      Typefaces shown are placeholders — the original GT families are
+      commercial and not redistributed here.
+    </div>
+  </footer>
+
+</main>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var FG = window.FoundryGrid;
+  FG.theme.restore();
+  document.getElementById('themeBtn').addEventListener('click', function () { FG.theme.toggle(); });
+
+  document.getElementById('navSlot').outerHTML = FG.Nav({
+    links: [
+      { text: 'Typefaces', href: '#', current: true },
+      { text: 'Free Trials', href: '#' },
+      { text: 'Commissions', href: '#' },
+      { text: 'Blog', href: '#' },
+      { text: 'Information', href: '#' }
+    ]
+  });
+
+  document.getElementById('hero').innerHTML =
+    FG.Specimen({ text: 'Handgloves', size: 'xl' });
+
+  document.getElementById('heroBtns').innerHTML =
+    FG.Button({ label: 'Browse typefaces', variant: 'primary', href: '#' }) +
+    ' ' + FG.Button({ label: 'Download trials', href: '#' });
+
+  var families = [
+    { name: 'GT Alpina',   desc: 'A serif with calligraphic roots and a sharp, modern finish.', tag: 'Variable' },
+    { name: 'GT Maru',     desc: 'Round, friendly, and built for screens of every size.',       tag: 'Variable' },
+    { name: 'GT Haptik',   desc: 'A grotesque designed to be read by touch as well as sight.',  tag: 'Retail' },
+    { name: 'GT Pressura', desc: 'Industrial, sturdy, made for logistics and packaging.',       tag: 'Retail' },
+    { name: 'GT Flexa',    desc: 'Wide range of widths in a single variable family.',           tag: 'Variable' }
+  ];
+  document.getElementById('typeList').innerHTML = families.map(function (f) {
+    return '<div class="list-row">' +
+      '<div style="grid-column:1/3"><a href="#">' + f.name + '</a></div>' +
+      '<div style="grid-column:3/12">' + f.desc + '</div>' +
+      '<div style="grid-column:12/15;text-align:right">' + FG.Tag(f.tag) + '</div>' +
+      '</div>';
+  }).join('');
+
+  document.getElementById('trialBtn').innerHTML =
+    FG.Button({ label: 'Download trial fonts', href: '#' });
+
+  document.getElementById('signup').innerHTML =
+    FG.Field({ label: 'Email', type: 'email', placeholder: 'user@example.com',
+               hint: 'Occasional notes on new releases. No more than six a year.' }) +
+    '<div style="height:var(--space-md)"></div>' +
+    FG.Checkbox({ label: 'I agree to the privacy policy' }) +
+    '<div style="height:var(--space-md)"></div>' +
+    FG.Button({ label: 'Subscribe' });
+
+  document.getElementById('work').innerHTML = [
+    { span: '1/6',   title: 'Museu Terra', body: 'Rebranding a 1988 cultural center in Tarragona.', meta: 'GT Alpina' },
+    { span: '6/11',  title: 'Farshad Farzankia', body: 'Studio identity and exhibition print.', meta: 'GT Maru' },
+    { span: '11/15', title: 'Swiss Center for Design and Health', body: 'Wayfinding and signage.', meta: 'GT Haptik' }
+  ].map(function (w) {
+    return '<div style="grid-column:' + w.span + '">' +
+      FG.Card({ title: w.title, body: w.body, meta: w.meta, href: '#' }) + '</div>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

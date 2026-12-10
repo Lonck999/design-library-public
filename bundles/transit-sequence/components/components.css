@@ -1,0 +1,350 @@
+/* Transit Sequence — 元件
+ * 拆解自 chriscoyier.net（擷取 2026-09-25）
+ * 所有數值皆為 computed 實測，出處標在各段註解。
+ */
+
+/* ==========================================================
+   卡片（.ts-cell）
+   ----------------------------------------------------------
+   實測：padding 32px 四邊等距／radius 6.4px／
+        border 1px solid（淺白／深 #333）／兩層陰影。
+
+   🔴 這個站的卡片**沒有自己的底色變數** —— 它是從頁面底色
+      推導出來的（原站用 relative color syntax 加減 0.05 明度）。
+      所以卡片不是「一個有顏色的盒子」，是「比底色亮一階的區域」。
+      換主題時它會自己跟著走，不需要第二組值。
+   ========================================================== */
+.ts-cell {
+  container: cell / inline-size;
+  background: var(--ts-surface);
+  color: var(--ts-ink);
+  padding: var(--ts-space-3xl);
+  border: 1px solid var(--ts-hairline);
+  border-radius: var(--ts-radius-md);
+  box-shadow: var(--ts-shadow);
+}
+.ts-cell > :last-child { margin-block-end: 0; }
+
+/* 巢狀卡片（留言的回覆）用較淺的陰影，且不參與傾斜 */
+.ts-cell .ts-cell {
+  box-shadow: var(--ts-shadow-sm);
+  padding: var(--ts-space-xl);
+}
+
+/* ==========================================================
+   按鈕（.ts-button）
+   ----------------------------------------------------------
+   實測：黑底白字／radius 40px（pill）／
+        box-shadow inset 0 1px 2px -1px #fff（上緣白色高光）／
+        transition transform 0.1s／transform-origin center bottom。
+
+   🔴 這顆按鈕的互動不是變色，是**被壓扁**：
+        hover  scaleY(0.9)  scaleX(0.97)
+        active scaleY(0.85) scaleX(0.97)
+      縱向壓得比橫向多，原點在底部 —— 像一顆實體按鍵被壓下去。
+      顏色從頭到尾沒變。
+
+   ⚠ 這是「實體隱喻」而不是「狀態指示」。
+     如果為了無障礙再補一個變色的 hover，就會變成兩套訊號互相打架。
+     這裡的做法是：形變給滑鼠使用者，`:focus-visible` 的外框給鍵盤使用者。
+   ========================================================== */
+.ts-button {
+  display: inline-block;
+  background: var(--ts-btn-bg);
+  color: var(--ts-btn-ink);
+  font-family: var(--ts-font-sans);
+  font-size: var(--ts-text-body);
+  border: 0;
+  border-radius: var(--ts-radius-pill);
+  box-shadow: var(--ts-btn-gloss);
+  padding: var(--ts-space-3xs) 2rem var(--ts-space-xs);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transform-origin: center bottom;
+  transition: transform var(--ts-dur-press);
+}
+.ts-button:hover,
+.ts-button:focus { transform: var(--ts-press-hover); }
+.ts-button:active { transform: var(--ts-press-active); }
+.ts-button:focus-visible {
+  outline: 3px solid var(--ts-focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-button { transition: none; }
+  .ts-button:hover, .ts-button:focus, .ts-button:active { transform: none; }
+}
+
+/* ----------------------------------------------------------
+   分裂按鈕（.ts-split）
+   一顆按鈕被切成「主動作」＋「更多選項」兩半。
+   實測：左半 radius 40px 0 0 40px／右半 0 40px 40px 0，
+        中間 1px 分隔線用 color-mix 從 Canvas 推導（會隨主題走）。
+
+   🔴 左右兩半的內距**不對稱**（實測）：
+        main   5.6px 17.6px 7.2px 20px
+        toggle 4.8px 10.4px 6.4px
+      左邊多 20px 是因為 pill 的圓弧要留出視覺邊距，
+      改成對稱的話文字會貼著弧線。
+   ---------------------------------------------------------- */
+.ts-split {
+  display: inline-flex;
+  align-items: stretch;
+  position: relative;
+}
+.ts-split__main {
+  border-radius: var(--ts-radius-pill) 0 0 var(--ts-radius-pill);
+  padding: var(--ts-space-3xs) 17.6px var(--ts-space-sm) 20px;
+  font-family: var(--ts-font-serif);
+}
+.ts-split__toggle {
+  display: grid;
+  place-items: center;
+  border-radius: 0 var(--ts-radius-pill) var(--ts-radius-pill) 0;
+  padding: var(--ts-space-3xs) 10.4px var(--ts-space-xs);
+  border-inline-start: 1px solid
+    color-mix(in srgb, Canvas 35%, transparent);
+  margin-inline-start: -1px;
+}
+
+/* 下拉選單：用原生 popover ＋ anchor positioning
+ * ⚠ 原站用 `position-area: block-end span-end`，
+ *   包在 @supports 裡 —— 不支援時它是一般的 popover（置中顯示），
+ *   仍然可用。照抄這個結構。 */
+.ts-split__menu {
+  margin: 0;
+  padding: var(--ts-space-2xs);
+  border: 1px solid var(--ts-hairline);
+  border-radius: var(--ts-radius-md);
+  background: var(--ts-surface);
+  color: var(--ts-ink);
+  box-shadow: var(--ts-shadow);
+  min-inline-size: 11rem;
+}
+@supports (position-area: block-end) {
+  .ts-split__menu {
+    inset: auto;
+    margin-block-start: var(--ts-space-2xs);
+    position-area: block-end span-end;
+    position-try-fallbacks: flip-block, flip-inline;
+  }
+}
+.ts-split__item {
+  display: block;
+  inline-size: 100%;
+  padding: var(--ts-space-sm) var(--ts-space-lg);
+  border: 0;
+  border-radius: var(--ts-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ts-split__item:hover,
+.ts-split__item:focus-visible {
+  background: color-mix(in srgb, CanvasText 10%, transparent);
+}
+
+/* ==========================================================
+   引文（.ts-quote）
+   ----------------------------------------------------------
+   🔴 這個站的引文**用等寬字**而不是襯線字，而且縮小到 0.8rem。
+      那是刻意的：引文在這裡的角色是「別人說的話（原文照錄）」，
+      不是「值得放大的金句」。
+      ⚠ 這跟大多數部落格的引文樣式相反，不要順手改成大字斜體。
+
+   實測：font-variation-settings "wght" 300／font-style: normal
+        （連 <em> 與 <cite> 都被壓回 normal）。
+        出處行用 "wght" 700, "slnt" -1 —— 那個 -1 度的傾斜
+        是變數軸而非 italic，幅度小到像是印刷上的錯位。
+   ========================================================== */
+.ts-quote {
+  container: cell / inline-size;
+  background: var(--ts-surface);
+  border: 1px solid var(--ts-hairline);
+  border-radius: var(--ts-radius-sm);
+  box-shadow: var(--ts-shadow);
+  padding: 2rem;
+  margin-inline: 0;
+  margin-block: 2rem;
+  font-family: var(--ts-font-mono);
+  font-size: var(--ts-text-quote);
+  line-height: var(--ts-lh-quote);
+}
+.ts-quote,
+.ts-quote em,
+.ts-quote cite {
+  font-style: normal;
+  font-variation-settings: var(--ts-var-light);
+}
+.ts-quote cite {
+  font-size: var(--ts-text-small);
+  font-variation-settings: var(--ts-var-cite);
+}
+.ts-quote cite::before {
+  content: "— ";
+  padding-inline-start: 1rem;
+}
+.ts-quote > :last-child { margin-block-end: 0; }
+
+/* ==========================================================
+   meta 標籤（.ts-meta）
+   實測：0.8rem／大寫／字距 0.2rem／font-weight 300
+   ========================================================== */
+.ts-meta {
+  font-family: var(--ts-font-sans);
+  font-weight: 300;
+  text-transform: uppercase;
+  font-size: var(--ts-text-meta);
+  letter-spacing: var(--ts-ls-meta);
+  margin-block-end: var(--ts-space-3xs);
+  color: var(--ts-ink-mute);
+}
+
+/* ==========================================================
+   搜尋框（.ts-search）
+   ----------------------------------------------------------
+   🔴 放大鏡圖示平常是**看不見的**（opacity 0 + translate 1.25rem），
+      只有 :focus-within 時才滑進來。
+      緩動用 --ts-ease-bounce（原站 --search-bounce）——
+      一條 16 段的 linear()，彈兩下才停。
+
+   ⚠ 這個細節很容易在移植時被簡化成 `transition: opacity .3s`，
+      那會把它變成一個普通的淡入。彈跳本身就是那個站的性格。
+   ========================================================== */
+.ts-search {
+  overflow: hidden;
+  max-inline-size: 550px;
+  margin-inline: auto;
+  margin-block-start: var(--ts-space-3xs);
+  position: relative;
+  border: 1px solid light-dark(rgb(187, 187, 187), #7e7e7e);
+  border-radius: var(--ts-radius-md);
+}
+.ts-search:focus-within {
+  border-color: light-dark(rgb(92, 92, 92), #d1d1d1);
+}
+.ts-search__input {
+  background: none;
+  border: 0;
+  color: var(--ts-ink);
+  font: inherit;
+  padding: var(--ts-space-3xs) 2.5rem var(--ts-space-3xs) var(--ts-space-3xs);
+  outline: none;
+  inline-size: 100%;
+}
+.ts-search__icon {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  position: absolute;
+  right: var(--ts-space-3xs);
+  top: 0.35rem;
+  font-size: 1.4rem;
+  cursor: pointer;
+  opacity: 0;
+  translate: 1.25rem 0;
+  pointer-events: none;
+  transition-property: opacity, translate;
+  transition-duration: 0.58s;
+  transition-timing-function: var(--ts-ease-bounce);
+}
+.ts-search:focus-within .ts-search__icon {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-search__icon {
+    transition-duration: var(--ts-dur-tap);
+    transition-timing-function: ease;
+  }
+}
+
+/* ==========================================================
+   對話框（.ts-dialog）
+   ----------------------------------------------------------
+   實測用了四個較新的特性，原站全部有寫，照抄：
+     transition-behavior: allow-discrete  → display/overlay 可過渡
+     @starting-style                       → 開啟時有起始狀態可動
+     ::backdrop 的 backdrop-filter          → 背景模糊 4px
+     transition: display/overlay allow-discrete
+
+   🔴 沒有 `allow-discrete` 的話，dialog 會「瞬間出現再淡入」——
+      因為 display 從 none 變成 block 是離散的，預設不參與過渡。
+      這是原生 dialog 動畫最常見的破綻。
+   ========================================================== */
+.ts-dialog {
+  margin: auto;
+  inline-size: min(90vw, 42ch);
+  max-block-size: min(85vh, 100%);
+  padding: 2rem;
+  border: 1px solid light-dark(white, black);
+  border-radius: var(--ts-radius-md);
+  background: var(--ts-surface);
+  color: var(--ts-ink);
+  box-shadow: var(--ts-shadow);
+  opacity: 0;
+  transform: scale(0.96) translateY(0.5rem);
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: var(--ts-dur-tint);
+  transition-timing-function: ease;
+  transition-behavior: allow-discrete;
+}
+.ts-dialog[open] {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+@starting-style {
+  .ts-dialog[open] {
+    opacity: 0;
+    transform: scale(0.96) translateY(0.5rem);
+  }
+}
+.ts-dialog::backdrop {
+  background-color: transparent;
+  backdrop-filter: blur(0);
+  transition: display var(--ts-dur-tint) allow-discrete,
+              overlay var(--ts-dur-tint) allow-discrete,
+              background-color var(--ts-dur-tint) ease,
+              backdrop-filter var(--ts-dur-tint) ease;
+}
+.ts-dialog[open]::backdrop {
+  background-color: light-dark(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55));
+  backdrop-filter: blur(4px);
+}
+@starting-style {
+  .ts-dialog[open]::backdrop {
+    background-color: transparent;
+    backdrop-filter: blur(0);
+  }
+}
+.ts-dialog__title {
+  font-family: var(--ts-font-serif);
+  font-size: 1.66rem;
+  margin: -2rem -2rem 1rem;
+  background: var(--ts-ink);
+  color: var(--ts-surface);
+  padding: var(--ts-space-3xs) var(--ts-space-xl);
+  border-radius: var(--ts-radius-md) var(--ts-radius-md) 0 0;
+}
+.ts-dialog__close {
+  position: absolute;
+  top: var(--ts-space-md);
+  right: var(--ts-space-md);
+  background: var(--ts-surface);
+  color: var(--ts-ink);
+  border: 0;
+  padding: 1px 6px;
+  cursor: pointer;
+}
+.ts-dialog__close:hover,
+.ts-dialog__close:focus-visible { color: #d00; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-dialog { transform: none; transition-duration: var(--ts-dur-tap); }
+  @starting-style { .ts-dialog[open] { transform: none; } }
+}

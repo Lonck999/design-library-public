@@ -1,0 +1,58 @@
+/* ══════════════════════════════════════════════════════════════
+   Hairline Mark — 色彩（兩套主題）
+   值全部來自 textualist.org /css/tokens.css 與 _hm-orig.json computed（擷取 2026-11-16）。
+   切換機制：照原站 prefers-color-scheme；另加 [data-theme] 讓使用者／測試能強制。
+   🔴 原站 dark 規則還把「空心字的描邊色」從 --ink 換成 --muted ——
+      不是因為 ink 不夠亮（#EDE4D4 對 #1A1510 是 14.6:1），是暗底上細線會「發光」，
+      降一階亮度讓空心字跟亮底時一樣安靜。本份把它做成 token（--hm-outline），不另寫規則。
+   ══════════════════════════════════════════════════════════════ */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --hm-paper:     #F5F0E8;
+  --hm-paper-rgb: 245, 240, 232;
+  --hm-ink:       #0E0B09;
+  --hm-muted:     #2E2A26;
+  --hm-red:       #C41A1A;
+  --hm-red-tint:  rgb(196 26 26 / .25);   /* 星號填色：25% 紅 */
+  --hm-rule:      rgb(14 11 9 / .12);
+  --hm-rule-strong: rgb(14 11 9 / .25);
+  --hm-code-bg:   rgb(14 11 9 / .05);
+  --hm-grain-blend: multiply;
+  --hm-grain-opacity: .3;
+  --hm-outline:   var(--hm-ink);          /* 🔴 空心字的描邊色（亮底＝ink）*/
+  --hm-red-text:  var(--hm-red);          /* 紅色「文字」（專案名、hover）；亮底 5.27:1 */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --hm-paper:     #1A1510;
+    --hm-paper-rgb: 26, 21, 16;
+    --hm-ink:       #EDE4D4;
+    --hm-muted:     #B5A898;
+    --hm-red:       #D44030;
+    --hm-red-tint:  rgb(212 64 48 / .25);
+    --hm-rule:      rgb(237 228 212 / .1);
+    --hm-rule-strong: rgb(237 228 212 / .18);
+    --hm-code-bg:   rgb(237 228 212 / .06);
+    --hm-grain-blend: soft-light;
+    --hm-grain-opacity: .15;
+    --hm-outline:   var(--hm-muted);      /* 🔴 暗底＝muted，不是 ink */
+    --hm-red-text:  #E05A48;              /* 🔴 背離原站：#D44030 對暗紙 3.95，21.6px 斜體專案名不到 4.5 → 4.94 */
+  }
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --hm-paper:     #1A1510;
+  --hm-paper-rgb: 26, 21, 16;
+  --hm-ink:       #EDE4D4;
+  --hm-muted:     #B5A898;
+  --hm-red:       #D44030;
+  --hm-red-tint:  rgb(212 64 48 / .25);
+  --hm-rule:      rgb(237 228 212 / .1);
+  --hm-rule-strong: rgb(237 228 212 / .18);
+  --hm-code-bg:   rgb(237 228 212 / .06);
+  --hm-grain-blend: soft-light;
+  --hm-grain-opacity: .15;
+  --hm-outline:   var(--hm-muted);
+  --hm-red-text:  #E05A48;
+}

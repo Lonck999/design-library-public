@@ -1,0 +1,89 @@
+/* ══════════════════════════════════════════════════════════════
+   Stroke Ink — 🔴 本份識別度：圖示怎麼畫，由 CSS 決定
+   拆解自 lucide.dev，擷取 2026-11-07。分類 css-painted-icon 第 1 份。
+
+   原站線上實測（scripts/_si-live-2026-11-07.mjs，/icons/ 頁 336 個可調圖示）：
+     .lucide-icon.customizable { color: var(--customize-color, currentColor);
+                                 stroke-width: var(--customize-strokeWidth, 2);
+                                 width: calc(var(--customize-size, 24) * 1px); … }
+     html.non-scaling-stroke .lucide-icon.customizable {
+       stroke-width: calc(var(--customize-strokeWidth, 2) * 24 / var(--customize-size, 24)); }
+   而 <svg> 上**仍然寫著** stroke-width="2" 屬性 —— CSS 規則壓過 SVG 展示屬性
+   （展示屬性的權重比任何作者樣式都低），所以屬性只在 CSS 沒載入時當退路。
+
+   ── 四個旋鈕，全部掛在祖先上，圖示自己不知道 ──
+     --si-icon-px      圖示邊長（純數字，單位 px）；預設 24
+     --si-stroke       筆畫粗細（viewBox 單位）；預設 2
+     .si-fixed-stroke  切成「螢幕上的線寬固定」：sw × 24 ÷ size
+     color             圖示色 ＝ currentColor ＝ 它所在文字的顏色
+
+   🔴 紅線
+     1. 圖示**不准**有自己的顏色 token。改色＝改那段文字的 color。
+        這樣 hover、disabled、forced-colors、callout 換色全部免費跟上。
+     2. --si-icon-px 是**純數字**不是長度 —— 它要同時拿去算寬度（×1px）
+        和算筆畫補償（÷ 它）。寫成 24px 會讓 calc 變成 長度÷長度，整條宣告失效。
+     3. 筆畫補償的 24 是 viewBox 寬，不是預設尺寸 —— 兩者剛好相等是 Lucide 的設計；
+        換一套 viewBox 不同的圖示，要改 --si-viewbox。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --si-icon-px: 24;
+  --si-stroke: 2;
+  --si-viewbox: 24;
+  --si-stroke-min: .5;   /* 原站 customizer 範圍：strokeWidth 0.5–3（JS clamp）、size 16–256 */
+  --si-stroke-max: 3;
+}
+
+.si-icon {
+  /* 尺寸由旋鈕算出來；原站 max 3rem 是 customizer 預覽格的上限，不收進通用元件 */
+  inline-size: calc(var(--si-icon-px) * 1px);
+  block-size: calc(var(--si-icon-px) * 1px);
+  flex: none;
+  vertical-align: middle;
+
+  /* 🔴 顏色：跟字 */
+  color: inherit;
+  stroke: currentColor;
+  fill: none;
+
+  /* 🔴 線寬：旋鈕；clamp 到原站 customizer 的 0.5–3 */
+  stroke-width: clamp(var(--si-stroke-min), var(--si-stroke), var(--si-stroke-max));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  overflow: visible;     /* 粗筆畫的圓端點不要被 viewBox 切掉 */
+  transition: color var(--si-ease), stroke-width var(--si-ease);
+}
+
+/* 🔴 螢幕線寬固定：圖示放大時，筆畫在 viewBox 裡等比變細，畫到螢幕上一樣粗。
+      原站用 calc 而不是 vector-effect —— 本份照做，理由見 README（_si-claims ⑥ 兩者實測相等）。 */
+.si-fixed-stroke .si-icon,
+.si-icon.si-fixed-stroke {
+  stroke-width: calc(clamp(var(--si-stroke-min), var(--si-stroke), var(--si-stroke-max)) * var(--si-viewbox) / var(--si-icon-px));
+}
+
+/* 少數圖示有實心小點（palette 的四個色點）：markup 寫 fill="currentColor" 屬性，
+   一樣跟字。不要在這裡寫 .si-icon * { fill: … } —— 會把線稿圖示整個塗實。 */
+
+/* 尺寸階：給元件用的具名尺寸（原站實測：nav 圖示鈕 20、特色卡 24、hero 圖示牆 40–50、customizer 16–48）*/
+.si-icon--16 { --si-icon-px: 16; }
+.si-icon--20 { --si-icon-px: 20; }
+.si-icon--24 { --si-icon-px: 24; }
+.si-icon--32 { --si-icon-px: 32; }
+.si-icon--48 { --si-icon-px: 48; }
+
+/* 跟字級走的圖示：1em 見方，筆畫用固定模式才不會在小字裡細到看不見 */
+.si-icon--text { inline-size: 1.25em; block-size: 1.25em; }
+
+/* 高對比：本份**不寫** forced-colors 規則 —— 也不需要。
+   實測（_si-claims ⑨＋負向控制 fchex）：Chrome 156 在 forced-colors 下會把 SVG 的 stroke 強制畫成系統字色，
+   **連作者寫死 stroke: #3C3C43 也一樣被蓋掉**（畫面全是系統色，computed stroke 卻仍回作者色）。
+   唯一會破壞它的是 forced-color-adjust: none —— ⑨ 守的是這個。 */
+
+/* 列印：線稿不要因為「省墨」被印成灰；跟字一起變黑 */
+@media print {
+  .si-icon { color: inherit; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .si-icon { transition: none; }
+}

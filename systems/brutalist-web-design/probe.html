@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="ink"><style>
+:root {
+  --color-primary: #00449E;
+  --color-secondary: #001B44;
+  --color-tertiary: #CDECFF;
+  --color-neutral: #F4F4F4;
+  --color-ink: #111111;
+  --color-inkStrong: #000000;
+  --color-surface: #FFFFFF;
+  --color-border: #333333;
+  --color-borderSubtle: #CCCCCC;
+  --color-navy: #001B44;
+  --color-inkDark: #DDDDDD;
+  --color-bgDark: #111111;
+  --rounded-none: 0px;
+  --space-xs: 5.25px;
+  --space-sm: 10.5px;
+  --space-md: 15.75px;
+  --space-lg: 21px;
+  --space-xl: 26.25px;
+  --space-xxl: 52.5px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #F4F4F4;
+  color: #111111;
+  font-family: "Helvetica", system-ui, sans-serif;
+  font-size: 1.3125rem;
+  line-height: 1.5;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: "Helvetica", system-ui, sans-serif; font-size: 6.5625rem; font-weight: 700; line-height: 1.0; }
+[data-typo="h2"] { font-family: "Helvetica", system-ui, sans-serif; font-size: 2.953rem; font-weight: 700; line-height: 1.0; }
+[data-typo="h2-sub"] { font-family: "Helvetica", system-ui, sans-serif; font-size: 2rem; font-weight: 700; line-height: 1.0; }
+[data-typo="h3"] { font-family: "Helvetica", system-ui, sans-serif; font-size: 1.64rem; font-weight: 700; line-height: 1.5; }
+[data-typo="h4"] { font-family: "Helvetica", system-ui, sans-serif; font-size: 1.3125rem; font-weight: 700; line-height: 1.5; letter-spacing: -0.05em; }
+[data-typo="body-md"] { font-family: "Helvetica", system-ui, sans-serif; font-size: 1.3125rem; font-weight: 400; line-height: 1.5; }
+[data-typo="code"] { font-family: "monospace", system-ui, sans-serif; font-size: 1.3125rem; font-weight: 400; line-height: 1.5; }
+[data-comp="link"] { color: #00449E; font-size: 1.3125rem; font-family: "Helvetica", system-ui, sans-serif; font-weight: 400; }
+[data-comp="link-hover"] { color: #001B44; }
+[data-comp="page"] { background-color: #F4F4F4; color: #111111; border-radius: 0px; padding: 21px; }
+[data-comp="figure"] { background-color: #F4F4F4; color: #111111; border-radius: 0px; padding: 10px; }
+[data-comp="input"] { background-color: #FFFFFF; color: #000000; border-radius: 0px; padding: 5px; }
+[data-comp="heading-rule"] { background-color: #CCCCCC; color: #111111; }
+[data-comp="page-dark"] { background-color: #111111; color: #DDDDDD; border-radius: 0px; padding: 21px; }
+[data-comp="link-dark"] { color: #CDECFF; font-size: 1.3125rem; font-family: "Helvetica", system-ui, sans-serif; font-weight: 400; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+/* 淺色（預設）：深藍連結 */
+a, .link, [data-comp="link"] {
+  color: #00449E;
+  text-decoration: underline;      /* 絕對不要拿掉 */
+}
+a:hover, [data-comp="link"]:hover { color: #001B44; }
+a:visited { color: #5E2CA5; }
+
+/* 深色：淺藍連結。⚠ 不是把深藍調亮，是另一組實測值 */
+@media (prefers-color-scheme: dark) {
+  a, .link, [data-comp="link"] { color: #CDECFF; }
+  .nested-links a:hover,
+  [data-comp="link"]:hover { color: #96CCFF; }
+  a:visited { color: #A463F2; }
+}
+
+/* 焦點用虛線框——瀏覽器的原始語彙 */
+.link:focus, [data-comp="link"]:focus {
+  outline: 1px dotted currentColor;
+}
+
+/* 與頁面明暗相反的區塊上的連結 */
+.hover-navy:hover, .hover-navy:focus { color: #001B44; }
+.hover-bg-navy:hover { background-color: #001B44; }
+
+
+[data-comp="page"] {
+  max-width: 672px;         /* 實測行寬。714px 是含內距的外框 */
+  margin: 0 auto;
+  background: #F4F4F4;      /* ⚠ 淺色是原站預設 */
+  color: #111111;
+  font-family: Helvetica, sans-serif;
+  font-size: 21px;
+  line-height: 1.5;
+  border-radius: 0;
+}
+@media (prefers-color-scheme: dark) {
+  [data-comp="page"] { background: #111111; color: #DDDDDD; }
+}
+
+/* h1 在 480px 換版（probe-responsive 唯一的有效斷點） */
+h1 { font-size: 63px; font-weight: 700; line-height: 1; }
+@media (min-width: 480px) { h1 { font-size: 105px; } }
+
+h2 { font-size: 47.25px; font-weight: 700; line-height: 1; }  /* 大標 */
+h2.sub { font-size: 32px; font-weight: 700; line-height: 1; } /* 章節標題，內頁主力 */
+h4 { font-size: 21px; font-weight: 700; letter-spacing: -1.05px; }
+
+
+img:focus, figure:focus-within,
+[data-comp="figure"] {
+  box-shadow: rgba(0,0,0,.2) 4px 4px 8px 0;        /* 淺色模式 */
+}
+@media (prefers-color-scheme: dark) {
+  img:focus, figure:focus-within,
+  [data-comp="figure"] { box-shadow: rgba(255,255,255,.4) 0 0 4px 2px; }
+}
+
+
+/* 只有兩種 transition，都很克制 */
+a { transition: background-color .15s ease-in-out; }
+figure img { transition: transform .25s ease-out; }
+
+
+[data-comp="input"] {
+  background: #FFFFFF;
+  color: #000000;
+  border-radius: 0;
+  padding: 5px;
+}
+/* 不要重繪 checkbox / radio / select — 用系統原生的 */
+
+
+:root {
+  --color-bg:  #F4F4F4;
+  --color-ink: #111111;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg:  #111111;
+    --color-ink: #DDDDDD;
+  }
+}
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#00449E"></i><b>primary</b><code>#00449E</code></div>
+<div class="sw"><i style="background:#001B44"></i><b>secondary</b><code>#001B44</code></div>
+<div class="sw"><i style="background:#CDECFF"></i><b>tertiary</b><code>#CDECFF</code></div>
+<div class="sw"><i style="background:#F4F4F4"></i><b>neutral</b><code>#F4F4F4</code></div>
+<div class="sw"><i style="background:#111111"></i><b>ink</b><code>#111111</code></div>
+<div class="sw"><i style="background:#000000"></i><b>inkStrong</b><code>#000000</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>surface</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#333333"></i><b>border</b><code>#333333</code></div>
+<div class="sw"><i style="background:#CCCCCC"></i><b>borderSubtle</b><code>#CCCCCC</code></div>
+<div class="sw"><i style="background:#001B44"></i><b>navy</b><code>#001B44</code></div>
+<div class="sw"><i style="background:#DDDDDD"></i><b>inkDark</b><code>#DDDDDD</code></div>
+<div class="sw"><i style="background:#111111"></i><b>bgDark</b><code>#111111</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2-sub</span><span data-typo="h2-sub">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h4</span><span data-typo="h4">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body-md</span><span data-typo="body-md">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">code</span><span data-typo="code">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">link</span><span data-comp="link" class="chip">link</span></div>
+<div class="row"><span class="label">link-hover</span><span data-comp="link-hover" class="chip">link-hover</span></div>
+<div class="row"><span class="label">page</span><span data-comp="page" class="chip">page</span></div>
+<div class="row"><span class="label">figure</span><span data-comp="figure" class="chip">figure</span></div>
+<div class="row"><span class="label">input</span><span data-comp="input" class="chip">input</span></div>
+<div class="row"><span class="label">heading-rule</span><span data-comp="heading-rule" class="chip">heading-rule</span></div>
+<div class="row"><span class="label">page-dark</span><span data-comp="page-dark" class="chip">page-dark</span></div>
+<div class="row"><span class="label">link-dark</span><span data-comp="link-dark" class="chip">link-dark</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

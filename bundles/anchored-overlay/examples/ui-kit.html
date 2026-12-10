@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-color-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anchored Overlay — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 這頁自己的示範版面，不屬於 bundle */
+  .demo { padding: 48px 0 160px; }
+  .demo h2 { margin-top: 48px; border-bottom: 1px solid var(--ao-border-muted); padding-bottom: 8px; }
+  .demo__note { color: var(--ao-fg-muted); font-size: 14px; max-width: 70ch; }
+  .demo__stage {
+    display: flex; gap: 48px; flex-wrap: wrap;
+    padding: 64px 32px; margin-block: 24px;
+    background: var(--ao-bg-muted); border-radius: var(--ao-radius-m);
+    justify-content: center;
+  }
+  code { font-family: var(--ao-font-mono); font-size: 13px;
+         background: var(--ao-bg-muted); padding: 2px 6px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<header class="ao-header">
+  <strong>Anchored Overlay</strong>
+  <span class="ao-tag">21 類 · 第 1 份</span>
+  <div style="margin-left:auto" class="ao-row">
+    <button class="ao-btn" id="theme-toggle" type="button">切換深色</button>
+  </div>
+</header>
+
+<main class="ao-container demo">
+
+  <h1>Anchored Overlay</h1>
+  <p class="demo__note">
+    浮層定位由「錨定關係」而非座標算出。拆解自 GitHub Primer 出貨的 CSS。
+    <strong>把視窗縮到很窄或把觸發器捲到邊緣</strong>，看浮層自己換位置 ——
+    那是 <code>position-try-fallbacks</code> 在工作，沒有任何 JavaScript 參與定位。
+  </p>
+
+  <h2>1 · 四個方向（① 貼邊 ＋ ② 翻面）</h2>
+  <p class="demo__note">
+    每個方向都宣告了「貼哪兩條邊」與「放不下時往哪翻」。
+    下拉選單用 <code>flip-block</code>（上下互換），側邊選單用 <code>flip-inline</code>（左右互換）。
+  </p>
+  <div class="demo__stage">
+    <span class="ao-anchor-scope">
+      <button class="ao-btn ao-anchor" style="--ao-anchor-name: --a1"
+              popovertarget="ov1" type="button">往下開 ▾</button>
+      <div popover id="ov1" class="ao-overlay ao-overlay--w-small ao-overlay--h-small"
+           style="--ao-anchor-name: --a1" data-side="bottom" data-align="start">
+        <ul class="ao-menu">
+          <li class="ao-menu__item">重新命名<span class="ao-menu__shortcut">⌘R</span></li>
+          <li class="ao-menu__item">複製連結<span class="ao-menu__shortcut">⌘L</span></li>
+          <li class="ao-menu__item">加入書籤<span class="ao-menu__shortcut">⌘D</span></li>
+          <li><hr class="ao-menu__divider"></li>
+          <li class="ao-menu__item">刪除<span class="ao-menu__shortcut">⌫</span></li>
+        </ul>
+      </div>
+    </span>
+
+    <span class="ao-anchor-scope">
+      <button class="ao-btn ao-anchor" style="--ao-anchor-name: --a2"
+              popovertarget="ov2" type="button">往上開 ▴</button>
+      <div popover id="ov2" class="ao-overlay ao-overlay--w-small"
+           style="--ao-anchor-name: --a2" data-side="top" data-align="start">
+        <ul class="ao-menu">
+          <li class="ao-menu__item">最近開啟</li>
+          <li class="ao-menu__item">我的最愛</li>
+          <li class="ao-menu__item">封存</li>
+        </ul>
+      </div>
+    </span>
+
+    <span class="ao-anchor-scope">
+      <button class="ao-btn ao-anchor" style="--ao-anchor-name: --a3"
+              popovertarget="ov3" type="button">往右開 ▸</button>
+      <div popover id="ov3" class="ao-overlay ao-overlay--w-xsmall"
+           style="--ao-anchor-name: --a3" data-side="right">
+        <ul class="ao-menu">
+          <li class="ao-menu__item">子項目 A</li>
+          <li class="ao-menu__item">子項目 B</li>
+        </ul>
+      </div>
+    </span>
+
+    <span class="ao-anchor-scope">
+      <button class="ao-btn ao-anchor" style="--ao-anchor-name: --a4"
+              popovertarget="ov4" type="button">◂ 往左開</button>
+      <div popover id="ov4" class="ao-overlay ao-overlay--w-xsmall"
+           style="--ao-anchor-name: --a4" data-side="left">
+        <ul class="ao-menu">
+          <li class="ao-menu__item">子項目 C</li>
+          <li class="ao-menu__item">子項目 D</li>
+        </ul>
+      </div>
+    </span>
+  </div>
+
+  <h2>2 · 對齊修飾子（貼哪一條垂直線）</h2>
+  <div class="demo__stage">
+    <span class="ao-anchor-scope">
+      <button class="ao-btn ao-anchor" style="--ao-anchor-name: --b1"
+              popovertarget="ovb1" type="button">靠左 start</button>
+      <div popover id="ovb1" class="ao-overlay ao-overlay--w-medium ao-overlay--condensed"
+           style="--ao-anchor-name: --b1" data-side="bottom" data-align="start">
+        浮層左緣對齊觸發器左緣
+      </div>
+    </span>
+    <span class="ao-anchor-scope">
+      <button class="ao-btn ao-anchor" style="--ao-anchor-name: --b2"
+              popovertarget="ovb2" type="button">置中 center</button>
+      <div popover id="ovb2" class="ao-overlay ao-overlay--w-small ao-overlay--condensed"
+           style="--ao-anchor-name: --b2" data-side="bottom" data-align="center">
+        中線對齊
+      </div>
+    </span>
+    <span class="ao-anchor-scope">
+      <button class="ao-btn ao-anchor" style="--ao-anchor-name: --b3"
+              popovertarget="ovb3" type="button">靠右 end</button>
+      <div popover id="ovb3" class="ao-overlay ao-overlay--w-medium ao-overlay--condensed"
+           style="--ao-anchor-name: --b3" data-side="bottom" data-align="end">
+        浮層右緣對齊觸發器右緣
+      </div>
+    </span>
+  </div>
+
+  <h2>3 · 浮層尺寸：兩組正交的具名尺標</h2>
+  <p class="demo__note">
+    <code>width</code> 五階（xsmall 12rem → xlarge 60rem）、
+    <code>height</code> 四階（small 16rem → xlarge 37.5rem），互相獨立可任意組合。
+    描述一個浮層是「medium × small」兩個字，不是四個數字。
+  </p>
+  <div class="demo__stage">
+    <span class="ao-anchor-scope">
+      <button class="ao-btn ao-anchor" style="--ao-anchor-name: --c1"
+              popovertarget="ovc1" type="button">xsmall × small</button>
+      <div popover id="ovc1" class="ao-overlay ao-overlay--w-xsmall ao-overlay--h-small"
+           style="--ao-anchor-name: --c1" data-side="bottom">12rem × 16rem</div>
+    </span>
+    <span class="ao-anchor-scope">
+      <button class="ao-btn ao-anchor" style="--ao-anchor-name: --c2"
+              popovertarget="ovc2" type="button">medium × large</button>
+      <div popover id="ovc2" class="ao-overlay ao-overlay--w-medium ao-overlay--h-large"
+           style="--ao-anchor-name: --c2" data-side="bottom">30rem × 27rem</div>
+    </span>
+    <span class="ao-anchor-scope">
+      <button class="ao-btn ao-anchor" style="--ao-anchor-name: --c3"
+              popovertarget="ovc3" type="button">large × medium</button>
+      <div popover id="ovc3" class="ao-overlay ao-overlay--w-large ao-overlay--h-medium"
+           style="--ao-anchor-name: --c3" data-side="bottom">40rem × 20rem</div>
+    </span>
+  </div>
+
+  <h2>4 · 陰影四階（與尺寸尺標同構）</h2>
+  <p class="demo__note">
+    每階都是「1px 實邊界線 + 模糊投影」。切到深色看 ——
+    邊界線從半透明變實色，因為深色底上投影幾乎看不見，
+    <strong>換主題換掉的是哪一半在工作</strong>。
+  </p>
+  <div class="demo__stage" style="background:var(--ao-bg)">
+    <div class="ao-card ao-overlay--elev-small"  style="width:150px">small</div>
+    <div class="ao-card ao-overlay--elev-medium" style="width:150px">medium</div>
+    <div class="ao-card ao-overlay--elev-large"  style="width:150px">large</div>
+    <div class="ao-card ao-overlay--elev-xlarge" style="width:150px">xlarge</div>
+  </div>
+
+  <h2>5 · Tooltip（最小的錨定浮層）</h2>
+  <div class="demo__stage">
+    <span class="ao-anchor-scope">
+      <button class="ao-btn ao-btn--icon ao-anchor" style="--ao-anchor-name: --t1"
+              popovertarget="tip1" type="button" aria-label="說明">?</button>
+      <span popover id="tip1" class="ao-tooltip" style="--ao-anchor-name: --t1"
+            role="tooltip">這是一個錨定 tooltip，最多 250px 寬</span>
+    </span>
+    <span class="ao-anchor-scope">
+      <button class="ao-btn ao-anchor" style="--ao-anchor-name: --t2"
+              popovertarget="tip2" type="button">較長的說明</button>
+      <span popover id="tip2" class="ao-tooltip" style="--ao-anchor-name: --t2"
+            role="tooltip">超過 250px 就換行，並且 word-wrap 會斷開長字串而不是撐破浮層</span>
+    </span>
+  </div>
+
+  <h2>6 · 模態對話框（top layer，不吃 z-index）</h2>
+  <p class="demo__note">
+    模態不錨定任何東西 —— 它對齊的是視窗。
+    <code>&lt;dialog&gt;</code> 開啟後跳到 top layer，
+    <strong>完全不參與 z-index 比較</strong>，所以不會被任何
+    <code>z-index: 9999</code> 蓋住。
+  </p>
+  <div class="demo__stage">
+    <button class="ao-btn ao-btn--primary" onclick="document.getElementById('dlg1').showModal()">開啟對話框</button>
+    <button class="ao-btn" onclick="document.getElementById('dlg2').showModal()">slide-up 變體</button>
+    <div style="position:relative;z-index:9999;padding:8px 12px;background:var(--ao-tooltip-bg);color:var(--ao-tooltip-fg);border-radius:var(--ao-radius-s);font-size:13px">
+      我的 z-index 是 9999
+    </div>
+  </div>
+
+  <dialog id="dlg1" class="ao-dialog ao-overlay--w-medium">
+    <h3 style="margin-top:0">刪除這個儲存庫？</h3>
+    <p class="demo__note">這個動作無法復原。請輸入儲存庫名稱以確認。</p>
+    <label class="ao-label" for="confirm">儲存庫名稱</label>
+    <input class="ao-input" id="confirm" placeholder="owner/repo">
+    <div class="ao-row" style="justify-content:flex-end;margin-top:24px">
+      <button class="ao-btn" onclick="this.closest('dialog').close()">取消</button>
+      <button class="ao-btn ao-btn--primary" onclick="this.closest('dialog').close()">確認刪除</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg2" class="ao-dialog ao-dialog--slide-up ao-overlay--w-small">
+    <h3 style="margin-top:0">從下方滑入</h3>
+    <p class="demo__note">原站有四種入場動作，各對應一種對話框用途。</p>
+    <button class="ao-btn" onclick="this.closest('dialog').close()">關閉</button>
+  </dialog>
+
+  <h2>7 · 基礎元件</h2>
+  <div class="demo__stage" style="background:var(--ao-bg);justify-content:flex-start">
+    <div class="ao-stack" style="width:260px">
+      <div class="ao-row">
+        <button class="ao-btn">Default</button>
+        <button class="ao-btn ao-btn--primary">Primary</button>
+        <button class="ao-btn ao-btn--icon">＋</button>
+      </div>
+      <div>
+        <label class="ao-label" for="in1">輸入框</label>
+        <input class="ao-input" id="in1" value="1,234 筆">
+      </div>
+      <div class="ao-row">
+        <span class="ao-tag">v2.1.0</span>
+        <span class="ao-tag">128 顆星</span>
+        <a class="ao-link" href="#">一個連結</a>
+      </div>
+    </div>
+    <div class="ao-card" style="width:280px">
+      <h3 style="margin:0 0 8px;font-size:18px">卡片</h3>
+      <p style="margin:0;color:var(--ao-fg-muted);font-size:14px">
+        圓角 8px、1px 邊框。標題用可變字型的 480 軸值。
+      </p>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  /* 🔴 唯一的 JS：主題切換。定位完全沒有 JS 參與。 */
+  document.getElementById('theme-toggle').addEventListener('click', e => {
+    const html = document.documentElement;
+    const dark = html.dataset.colorMode === 'dark';
+    html.dataset.colorMode = dark ? 'light' : 'dark';
+    e.target.textContent = dark ? '切換深色' : '切換淺色';
+  });
+</script>
+</body>
+</html>

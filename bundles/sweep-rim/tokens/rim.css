@@ -1,0 +1,109 @@
+/* ══════════════════════════════════════════════════════════════
+   Sweep Rim — 環與掃入（本份的主角；全 bundle 唯一一條「挖空遮罩」宣告在這裡）
+
+   一顆按鈕身上有兩層、讀同一組顏料 token：
+     ::before  環  ＝ 漸層 ＋ padding 當環寬 ＋ 兩層遮罩 exclude 挖掉中央 ＋ border-radius: inherit
+     ::after   掃入 ＝ 漸層 ＋ clip-path 從左往右打開（hover／鍵盤聚焦）
+   hover 時環淡出、另一組顏料從左掃入填滿 —— 原站 sentry.io 的 .btn-new.secondary-* 就是這個動作。
+
+   🔴 顏料是「語意角色」，不是元件的固定色：
+     --sw-sunrise／--sw-dusk 是兩組色標（原站逐字），放在 :root、永遠不在子樹改。
+     表面（[data-surface]）決定誰扮演哪個角色：
+       --sw-near  在這個表面上看得清的那一組（深色表面＝sunrise、淺色表面＝dusk）
+       --sw-far   反過來那一組
+     環讀 near；主按鈕掃入讀 near；次按鈕掃入讀 far。
+     ⇒ 同一段 markup 放到淺色面板裡，環與掃入自己換色，不用另一個 class。
+
+   ⚠ 漸層在「讀取端」組（::before／::after 自己寫 linear-gradient(角度, var(--sw-near))），
+     不在 :root 先組好一條 --sw-ring-paint —— var() 在宣告處就解析，
+     根上組好的漸層會把根的表面（深色）的 near 固定下來，淺色面板裡的環就換不了色（負向控制 root-paint 量這件事）。
+
+   原站：環 8 種變體 × 2 份樣式表 ＝ 16 條規則，每條都把漸層寫死在規則裡；
+         掃入的漸層又在宿主規則裡寫一次（與環的角度、停點不同）；
+         .top-navigation.dark-mode 的環在同一份樣式表裡寫了兩次、顏料相反；
+         原站 :root 已有 --background-image-gradient-gold，.btn-new.gold::before 卻把同一條漸層逐字再寫一次。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 環寬：原站 --b: .125rem（宿主上宣告、::before padding: var(--b)） ── */
+  --sw-rim-w: .125rem;
+
+  /* ── 顏料：色標（逐字抄原站；只有色與位置，不含角度） ─────────── */
+  --sw-sunrise: rgb(250, 127, 170) 0%, rgb(255, 150, 145) 50%, rgb(255, 178, 135) 100%;  /* 原站 secondary-dark 的環（深色頁上實際生效的那一條）*/
+  --sw-dusk:    rgb(200, 56, 82) 0%, rgb(180, 64, 146) 50%, rgb(106, 95, 193) 100%;      /* 原站 secondary-light／top-navigation 的環 */
+  --sw-gold:    #ffb287 0%, #ffc36a 50%, #fedb4b 100%;                                     /* 原站 --background-image-gradient-gold（不隨表面換角色）*/
+
+  /* ── 角度：原站環 11deg、掃入 120deg ───────────────────────── */
+  --sw-ring-angle: 11deg;
+  --sw-sweep-angle: 120deg;
+
+  --sw-dur: .2s;   /* 原站 ::before transition: opacity .2s；宿主 background-position .2s */
+}
+
+/* ── 表面決定角色（只宣告色標的指派，不組漸層） ───────────────── */
+[data-surface="dark"]  { --sw-near: var(--sw-sunrise); --sw-far: var(--sw-dusk); }
+[data-surface="light"] { --sw-near: var(--sw-dusk);    --sw-far: var(--sw-sunrise); }
+
+/* 不隨表面換角色的顏料：原站 .btn-new.gold（環與填色都是金，字一律 #1F1633）。
+   ⚠ 只給主按鈕用：次按鈕的字是表面字色，深色表面上白字配金色掃入對比不足（主張 S9 量）。 */
+.sw-pigment--gold { --sw-near: var(--sw-gold); --sw-far: var(--sw-gold); }
+
+/* ── 宿主 ──────────────────────────────────────────────────────
+   宿主自己帶一圈透明框，框寬＝環寬（原站 .btn-new 的 border: .125rem solid transparent）；
+   環與掃入都 inset 到框的外緣 ⇒ 環剛好蓋在框上，forced-colors 下框變成系統色、位置跟環一樣。 */
+.sw-rim,
+.sw-sweep {
+  position: relative;
+  isolation: isolate;
+  border: var(--sw-rim-w) solid transparent;
+}
+
+/* ── 環：全 bundle 唯一一條挖空遮罩 ─────────────────────────── */
+.sw-rim::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--sw-rim-w));
+  z-index: -1;
+  border-radius: inherit;
+  padding: var(--sw-rim-w);
+  background: linear-gradient(var(--sw-ring-angle), var(--sw-near)) border-box;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;              /* 舊 WebKit：只認非標準的 xor */
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: opacity var(--sw-dur);
+}
+
+/* ── 掃入：讀 --sw-sweep（變體只指定它讀 near 還是 far） ────────── */
+.sw-sweep::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--sw-rim-w));
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(var(--sw-sweep-angle), var(--sw-sweep));
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+  transition: clip-path var(--sw-dur) ease-out;
+}
+.sw-sweep:is(:hover, :focus-visible)::after { clip-path: inset(0); }
+
+/* 掃入時環讓位（原站 .secondary-dark:hover::before { opacity: 0 }）*/
+.sw-rim.sw-sweep:is(:hover, :focus-visible)::before { opacity: 0; }
+
+/* ── 變體：只指定「掃入讀哪個角色」與平時的底 ───────────────── */
+.sw-btn--primary   { --sw-sweep: var(--sw-near); background-color: var(--sw-solid); color: var(--sw-on-solid); }
+.sw-btn--secondary { --sw-sweep: var(--sw-far);  background-color: transparent;     color: var(--sw-ink); }
+
+/* ── 使用者偏好 ─────────────────────────────────────────────
+   forced-colors：漸層是作者色，系統色模式下關掉環與掃入；宿主那圈透明框改成系統色（位置＝原本的環）。 */
+@media (forced-colors: active) {
+  .sw-rim::before,
+  .sw-sweep::after { display: none; }
+  .sw-rim,
+  .sw-sweep { border-color: ButtonText; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sw-rim::before,
+  .sw-sweep::after { transition: none; }
+}

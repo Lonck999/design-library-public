@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radix Input — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { padding: var(--ri-space-6) var(--ri-space-4); }
+  .kit { max-width: var(--ri-container); margin-inline: auto; }
+  .kit > section { margin-block: var(--ri-space-9); }
+  .kit h2 {
+    font-size: var(--ri-text-2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ri-text-muted);
+    border-bottom: 1px solid var(--ri-border);
+    padding-bottom: var(--ri-space-2);
+    margin-bottom: var(--ri-space-5);
+  }
+  .kit h3 { font-size: var(--ri-text-3); margin-block: var(--ri-space-5) var(--ri-space-3); }
+  .specimen {
+    display: flex; flex-wrap: wrap; gap: var(--ri-space-4);
+    align-items: center;
+  }
+  .note {
+    font-family: var(--ri-font-mono);
+    font-size: var(--ri-text-1);
+    color: var(--ri-text-muted);
+    margin-top: var(--ri-space-2);
+  }
+  /* 量尺：把命中區的實際高度畫出來 */
+  .ruler {
+    display: inline-grid; gap: var(--ri-space-2);
+    justify-items: start;
+  }
+  .ruler__bar {
+    block-size: var(--ri-hit-min);
+    inline-size: 10rem;
+    background: var(--ri-accent-a6);
+    box-shadow: var(--ri-ring-inset-accent);
+    border-radius: var(--ri-radius-2);
+    display: grid; place-items: center;
+    font-family: var(--ri-font-mono);
+    font-size: var(--ri-text-1);
+    color: var(--ri-text);
+  }
+  .swatches { display: flex; flex-wrap: wrap; gap: var(--ri-space-3); }
+  .sw { display: grid; gap: var(--ri-space-1); font-size: var(--ri-text-1); }
+  .sw i {
+    display: block; inline-size: 5rem; block-size: 3rem;
+    border-radius: var(--ri-radius-3);
+    box-shadow: var(--ri-ring-inset);
+  }
+  .sw code { font-family: var(--ri-font-mono); color: var(--ri-text-muted); }
+  .radii { display: flex; flex-wrap: wrap; gap: var(--ri-space-3); }
+  .radii i {
+    display: grid; place-items: center;
+    inline-size: 4.5rem; block-size: 4.5rem;
+    background: var(--ri-surface-bg-alt);
+    box-shadow: var(--ri-ring-inset);
+    font-family: var(--ri-font-mono); font-size: var(--ri-text-1);
+    color: var(--ri-text-muted);
+  }
+</style>
+</head>
+<body>
+<main class="kit">
+
+  <h1>Radix Input — UI Kit</h1>
+  <p>
+    🔴 <strong>這一頁的大部分元件在兩種裝置上尺寸不同。</strong>
+    用桌機與觸控裝置分別打開，或在 DevTools 按 ⌘⇧M 切換 ——
+    下面的量尺會從 28px 跳到 44px。
+  </p>
+
+  <!-- ══════════ 能力 ══════════ -->
+  <section>
+    <h2>① 當下偵測到的裝置能力</h2>
+    <div class="ri-capability">
+      <div class="ri-capability__row ri-cap-hover">
+        <span class="ri-capability__key">@media (hover:)</span>
+        <span class="ri-capability__val"></span>
+      </div>
+      <div class="ri-capability__row ri-cap-point">
+        <span class="ri-capability__key">@media (pointer:)</span>
+        <span class="ri-capability__val"></span>
+      </div>
+      <div class="ri-capability__row ri-cap-any">
+        <span class="ri-capability__key">any-pointer 判定</span>
+        <span class="ri-capability__val"></span>
+      </div>
+      <div class="ri-capability__row ri-cap-hit">
+        <span class="ri-capability__key">--ri-hit-min</span>
+        <span class="ri-capability__val"></span>
+      </div>
+    </div>
+    <p class="note">這四個值由 CSS 的 content 填 —— 沒有任何 JavaScript。</p>
+
+    <h3>命中區量尺</h3>
+    <div class="ruler">
+      <div class="ruler__bar">block-size: var(--ri-hit-min)</div>
+    </div>
+    <p class="note">細指標 28px ／ 粗指標 44px ／ 混合裝置 40px ／ 無指標 44px</p>
+  </section>
+
+  <!-- ══════════ 按鈕 ══════════ -->
+  <section>
+    <h2>② 按鈕（三個變體）</h2>
+    <div class="specimen">
+      <button class="ri-btn ri-btn--solid">Solid</button>
+      <button class="ri-btn ri-btn--soft">Soft</button>
+      <button class="ri-btn ri-btn--outline">Outline</button>
+      <button class="ri-btn ri-btn--solid" disabled>Disabled</button>
+    </div>
+    <p class="note">
+      hover 位移來自 --ri-hover-lift（細指標 1px、粗指標 0）；
+      按下去的光暈來自 --ri-press-halo-width（粗指標 .5em、細指標 0）。
+      🔴 三個變體的高度完全相同 —— 邊框用 inset 陰影不用 border，所以不佔版面。
+    </p>
+  </section>
+
+  <!-- ══════════ 卡片 ══════════ -->
+  <section>
+    <h2>③ 卡片</h2>
+    <div class="ri-grid">
+      <div class="ri-card">
+        <h3 class="ri-card__title">靜態卡片</h3>
+        <p class="ri-card__body">邊框是 inset 0 0 0 1px，不是 border。</p>
+      </div>
+      <a class="ri-card ri-card--link" href="#">
+        <h3 class="ri-card__title">可點卡片</h3>
+        <p class="ri-card__body">整塊都是命中區。按下去光暈貼著圓角往內長。</p>
+      </a>
+      <div class="ri-card">
+        <h3 class="ri-card__title">徽章</h3>
+        <p class="ri-card__body">
+          <span class="ri-badge">預設</span>
+          <span class="ri-badge ri-badge--accent">accent</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 表單 ══════════ -->
+  <section>
+    <h2>④ 表單</h2>
+    <div class="ri-stack" style="max-width: 28rem">
+      <div class="ri-field">
+        <label class="ri-label" for="k-text">文字欄位</label>
+        <input class="ri-input" id="k-text" type="text" placeholder="placeholder">
+      </div>
+      <div class="ri-field">
+        <label class="ri-label" for="k-select">下拉</label>
+        <select class="ri-select" id="k-select">
+          <option>選項一</option>
+          <option>選項二</option>
+        </select>
+      </div>
+      <div class="ri-field">
+        <label class="ri-label" for="k-area">多行</label>
+        <textarea class="ri-textarea" id="k-area"></textarea>
+      </div>
+      <div class="ri-check-row">
+        <input class="ri-check" id="k-check" type="checkbox" checked>
+        <label class="ri-label" for="k-check">accent-color 著色的原生控件</label>
+      </div>
+      <p class="ri-hint">欄位高度跟著 --ri-hit-min 走。</p>
+      <p class="ri-error">錯誤訊息用 --ri-danger-11。</p>
+    </div>
+    <p class="note">
+      🔴 label 的按壓光暈與按鈕不同（.75em / -0.6em vs .5em / 0）——
+      它是一行文字沒有自己的底色，光暈要更大才看得見，但也要縮進來才不會蓋到旁邊。
+    </p>
+  </section>
+
+  <!-- ══════════ 分頁籤 ══════════ -->
+  <section>
+    <h2>⑤ 分頁籤</h2>
+    <div class="ri-tabs">
+      <button class="ri-tab" aria-selected="true">目前</button>
+      <button class="ri-tab">第二頁</button>
+      <button class="ri-tab">第三頁</button>
+    </div>
+  </section>
+
+  <!-- ══════════ 手勢 ══════════ -->
+  <section>
+    <h2>⑥ 手勢與捲動</h2>
+    <h3>橫向拖曳（touch-action: pan-y）</h3>
+    <div class="ri-pan-area">
+      <div style="display:flex; gap:var(--ri-space-3); padding-block:var(--ri-space-2)">
+        <div class="ri-card" style="flex:0 0 10rem">一</div>
+        <div class="ri-card" style="flex:0 0 10rem">二</div>
+        <div class="ri-card" style="flex:0 0 10rem">三</div>
+        <div class="ri-card" style="flex:0 0 10rem">四</div>
+        <div class="ri-card" style="flex:0 0 10rem">五</div>
+      </div>
+    </div>
+    <p class="note">往下滑仍能捲動整頁 —— 縱軸留給瀏覽器。</p>
+
+    <h3>內部捲動（overscroll-behavior-y: contain）</h3>
+    <div class="ri-scroll-area">
+      <p>捲到底時整頁不會跟著往下衝。</p>
+      <p>scrollbar-gutter: stable 讓空間先留好，內容變長時左右不跳動。</p>
+      <p>scrollbar-width 與 scrollbar-color 是標準屬性。</p>
+      <p>本 bundle 的 ::-webkit-scrollbar 用了 0 處（原站 10 處）。</p>
+      <p>捲軸是版面的一部分，不是裝飾。</p>
+    </div>
+  </section>
+
+  <!-- ══════════ Tooltip ══════════ -->
+  <section>
+    <h2>⑦ 純 hover 元件的替代路徑</h2>
+    <div class="ri-tooltip-wrap">
+      <span>擷取範圍</span>
+      <button class="ri-tooltip-trigger" aria-describedby="k-tip">ⓘ</button>
+      <span class="ri-tooltip" id="k-tip" role="tooltip">
+        5 個頁面 / 8 個 media query / 雙主題 819 個變數
+      </span>
+    </div>
+    <p class="ri-tooltip-fallback">
+      擷取範圍：5 個頁面 / 8 個 media query / 雙主題 819 個變數
+    </p>
+    <p class="note">
+      不能 hover 的裝置上觸發器不存在，但同樣的資訊用常駐文字給出來 ——
+      🔴 只藏不補等於那個資訊消失了。
+    </p>
+    <p>
+      <span class="ri-hover-only ri-badge">這個徽章只在能 hover 的裝置上存在</span>
+    </p>
+  </section>
+
+  <!-- ══════════ 色彩 ══════════ -->
+  <section>
+    <h2>⑧ 色彩</h2>
+    <div class="swatches">
+      <div class="sw"><i style="background:var(--ri-page-bg)"></i><code>--ri-page-bg</code></div>
+      <div class="sw"><i style="background:var(--ri-surface-bg)"></i><code>--ri-surface-bg</code></div>
+      <div class="sw"><i style="background:var(--ri-surface-bg-alt)"></i><code>--ri-surface-bg-alt</code></div>
+      <div class="sw"><i style="background:var(--ri-solid-bg)"></i><code>--ri-solid-bg</code></div>
+      <div class="sw"><i style="background:var(--ri-solid-bg-hover)"></i><code>--ri-solid-bg-hover</code></div>
+      <div class="sw"><i style="background:var(--ri-link)"></i><code>--ri-link</code></div>
+      <div class="sw"><i style="background:var(--ri-danger-11)"></i><code>--ri-danger-11</code></div>
+    </div>
+    <h3>🔴 alpha 階（按壓光暈專用，不可換成實色）</h3>
+    <div class="swatches">
+      <div class="sw"><i style="background:var(--ri-gray-a4)"></i><code>--ri-gray-a4</code></div>
+      <div class="sw"><i style="background:var(--ri-gray-a6)"></i><code>--ri-gray-a6</code></div>
+      <div class="sw"><i style="background:var(--ri-accent-a4)"></i><code>--ri-accent-a4</code></div>
+      <div class="sw"><i style="background:var(--ri-accent-a6)"></i><code>--ri-accent-a6</code></div>
+    </div>
+    <p class="note">
+      光暈的 outline 畫在元件邊界內側，會疊在元件底色上面 ——
+      用實色會把底下的文字蓋掉，用 alpha 才能透出下層。
+    </p>
+  </section>
+
+  <!-- ══════════ 圓角 ══════════ -->
+  <section>
+    <h2>⑨ 圓角（實測基數 8，有 pill）</h2>
+    <div class="radii">
+      <i style="border-radius:var(--ri-radius-1)">3</i>
+      <i style="border-radius:var(--ri-radius-2)">4</i>
+      <i style="border-radius:var(--ri-radius-3)">6</i>
+      <i style="border-radius:var(--ri-radius-4)">8</i>
+      <i style="border-radius:var(--ri-radius-5)">12</i>
+      <i style="border-radius:var(--ri-radius-pill)">pill</i>
+    </div>
+  </section>
+
+  <!-- ══════════ 排版 ══════════ -->
+  <section>
+    <h2>⑩ 排版（字型零載入 —— 原站正文本來就是系統字體）</h2>
+    <h1 style="font-size:var(--ri-text-9); letter-spacing:var(--ri-tracking-9)">標題一</h1>
+    <h2 style="font-size:var(--ri-text-7); letter-spacing:var(--ri-tracking-7); border:0; text-transform:none; color:var(--ri-text)">標題二</h2>
+    <h3>標題三</h3>
+    <p>正文段落。字級 20px、行高 1.4、最大寬 68ch。</p>
+    <p><a href="#">連結</a>、<code>行內程式碼</code>、<small>小字</small></p>
+    <p class="note">
+      🔴 h1 的負字距寫成 -0.059em 不是 -3.9px ——
+      原站實測 -3.9px 是在 66px 字級下，寫死 px 的話小字級會把字擠在一起。
+    </p>
+  </section>
+
+</main>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+/* ══════════════════════════════════════════════════════════════
+   Paint Budget — 尺標 / 字體 / 圓角 / 動態
+   拆解自 csswizardry.com，擷取 2026-10-13。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 間距：原站的四個具名階（實測字面值，不是推測的倍數） ────
+     extract 報 base=4 信心 0.94 但樣本只有 4 個，而原站 CSS 裡
+     直接寫著四個具名變數 —— ✅ 採用原站的字面值，不用推測的階：
+        --spacing-unit--tiny   6px
+        --spacing-unit--small 12px
+        --spacing-unit        24px
+        --spacing-unit--large 48px
+     🔴 它們是 6 的倍數（6/12/24/48）不是 4 的倍數。
+        extract 推的 base=4 之所以「信心 0.94」，是因為 12/24/48 都能被 4 整除 ——
+        **能被整除不等於尺標的基數是它**（capline-trim 那份同型的坑）。
+     ⚠️ 24 是基準單位（行高也是 24px），所以間距與行高同格 —— 那是刻意的。 */
+  --pb-space-tiny: 6px;
+  --pb-space-small: 12px;
+  --pb-space: 24px;
+  --pb-space-large: 48px;
+
+  /* 版面寬度：實測 mainW 1100 / container 1344 */
+  --pb-measure: 38em;        /* 內文量測寬，實測 measure 840px @ 16px 基準 */
+  --pb-container: 1344px;
+
+  /* ── 字體 ────────────────────────────────────────────────
+     🔴 零 web font（見 .no-webfonts）。原站主字族就是 `system-ui`
+        （實測 allStacks 第一名 102 處），所以零載入在這一份
+        **不是妥協而是忠實還原**。
+     ⚠️ mono 原站寫 "Operator Mono"（商用零售字型，Hoefler&Co）——
+        堆疊完整保留讓有授權的環境用得到（拿掉是改原站資料，G-14），
+        但不內嵌字型檔（本 repo 有版控會推上 GitHub，內嵌等於再散布）。 */
+  --pb-font: system-ui, sans-serif;
+  --pb-font-mono: "Operator Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── 字級（實測值） ───────────────────────────────────────
+     ⚠️ h2 實測 22px **比 h3 的 24px 小**。那不是抓錯：
+        原站 h2 是區塊小標、h3 是文章標題，層級由位置與上下留白決定。
+        🔴 忠實保留，不硬拉開一階（同 nhs-forced 的 h2/h3 皆 22px）。 */
+  --pb-text-h1: 72px;         /* 390px 下 24px、768px 下 48px，見斷點 */
+  --pb-text-h2: 22px;
+  --pb-text-h3: 24px;
+  --pb-text-h4: 20px;
+  --pb-text-body: 16px;
+  --pb-text-small: 12px;
+  --pb-text-quote: 32px;
+
+  /* 行高：實測幾乎全站 24px —— 單一行高格 */
+  --pb-lh: 24px;
+  --pb-lh-tight: 1;           /* h1/h3 實測 lineHeightRatio 1 */
+  --pb-lh-quote: 1.4;
+
+  --pb-weight-light: 300;     /* 所有標題實測 300 */
+  --pb-weight-body: 400;
+  --pb-weight-bold: 600;
+
+  /* ── 圓角：實測只有 0 與 3px 兩階 ─────────────────────────
+     🔴 `hasPill: false` ——不可因為「現代站通常有 pill」就補一階。 */
+  --pb-radius: 0;
+  --pb-radius-ui: 3px;
+
+  /* ── 陰影：實測全站只有一組，而且是 inset ──────────────────
+     extract 的特徵欄說「使用 inset 陰影做內凹/立體邊框」—— 這條是對的，
+     原站唯一的陰影就是 `rgba(0,0,0,.1) 0 0 10px inset`。
+     🔴 不要補一組外陰影讓它「看起來現代」：這個站用邊框與三階底色分層。 */
+  --pb-shadow-inset: rgba(0, 0, 0, 0.1) 0 0 10px 0 inset;
+
+  /* ── 動態 ────────────────────────────────────────────────
+     實測原站 transition 為 0.2s ease，且 hover/active 有位移（實體按壓感）。*/
+  --pb-dur: 0.2s;
+  --pb-ease: ease;
+  --pb-press: 1px;            /* :active 下壓位移 */
+
+  /* ══════════════════════════════════════════════════════════
+     🔴 本份的識別度 token —— 渲染預算
+     ══════════════════════════════════════════════════════════
+
+     這四個值是「佔位尺寸」：告訴瀏覽器一塊還沒算的內容大概多高。
+
+     🔴 為什麼它必須是 token 而不是各元件自己挑：
+        `content-visibility: auto` 一開，那塊的高度在被捲到之前
+        **由 `contain-intrinsic-size` 決定**。猜太小 → 捲軸會在內容
+        進場時抽動；猜太大 → 捲軸一開始太長然後縮回去。
+        兩種都是版面跳動，而且**只在長頁面＋快速捲動時才看得出來**。
+
+     ⚠️ 原站的五個值不是隨便填的，它們對應五種內容的量級：
+        1000px → 整個 band（一個區塊帶）
+        1500px → 文章內頁的下半部
+         250px → 一段段落群
+         240px → 輪播的一頁
+         100px → 頁尾小字
+
+     🔴 `1px` 是**行內方向**（inline-size）的佔位值，不是打錯。
+        原站全部寫 `contain-intrinsic-size: 1px <高>` ——
+        行內方向交給容器撐（它是 block 元素，寬度由版面決定），
+        所以只有 block 方向需要猜。
+
+     ══════════════════════════════════════════════════════════
+     🔴 兩件實測出來的事，都與直覺相反（`_pb-cis-2026-10-13.mjs`）
+     ══════════════════════════════════════════════════════════
+
+     ⚠️ **我第一版在這裡寫錯了一句，留著當教訓。**
+        原本寫：「computed 解出的 `auto 1px auto 1000px` 前面那兩個
+        `auto` 是 `contain-intrinsic-size: auto` 的記憶語意」——
+        **那是推測，而且是錯的。**
+
+     ① **Chrome 的 computed 值一律補 `auto` 前綴，分不出作者有沒有寫它。**
+        最小夾具四個寫法，量 `getComputedStyle().containIntrinsicSize`：
+
+            CSS 寫的                        computed 量到的
+            1px 250px                  →   auto 1px auto 250px
+            auto 1px auto 250px        →   auto 1px auto 250px   ← 與上一行相同
+            250px                      →   auto 250px
+
+        🔴 所以**不能用 computed 值判斷「有沒有用記憶關鍵字」** ——
+           那兩種寫法在 computed 層完全一樣。要知道只能讀原始 CSS。
+
+     ② **佔位值管的是 content box，不含 padding。**
+        同一個 `1px 250px`，加上 `padding: 48px 0` 之後：
+
+            無 padding  → 盒高 250px
+            有 padding  → 盒高 **346px**（250 + 48×2）
+
+        🔴 所以「佔位 1000px」不等於「這塊會是 1000px 高」——
+           本份的 `.pb-band` 有 `padding-block: 48px`，
+           所以實際佔位高度是 1096px。
+        ⚠️ 這件事會讓「佔位值猜得準不準」的判斷整個偏掉：
+           以為猜 1000 剛好，實際進場時從 1096 掉到真值。
+
+     ③ **被算過一次之後，佔位值就不再生效了。**
+        同一個元素捲過去再回來，盒高從 250px（佔位）變成
+        500px（真實內容高）—— 而且**四種寫法都一樣**，
+        包含沒寫 `auto` 關鍵字的那個。
+        🔴 所以佔位值只影響「第一次還沒算到它」那一刻。 */
+  --pb-budget-band: 1000px;
+  --pb-budget-article: 1500px;
+  --pb-budget-group: 250px;
+  --pb-budget-pane: 240px;
+  --pb-budget-micro: 100px;
+}
+
+/* 🔴 降低動態偏好：原站有做，一併保留並擴及本份所有 transition。
+   ⚠️ 本份**不**關掉 content-visibility —— 它不是動畫，
+      關掉它不會減少動態，只會讓整頁一次算完（反而更卡）。
+      這個區分很重要：reduced-motion 要關的是「會動的東西」，
+      不是「延後算的東西」。 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --pb-dur: 0.01s;
+    --pb-press: 0;
+  }
+}

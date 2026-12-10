@@ -1,0 +1,102 @@
+/* ==========================================================================
+   neon-notebook — 尺度 token（間距 / 圓角 / 陰影 / 層級）
+   拆解自 nerdy.dev，擷取於 2026-09-17 CST。
+
+   間距基數：extract 實測 base=4px、信心 1.0、樣本 8
+   （尺標 2/4/8/10/16/20/32/80）。對照原站第一方 --size-* 定義為 rem-based
+   （.25rem/.5rem/1rem/1.25rem/1.5rem/1.75rem/2rem/3rem/4rem/5rem/7.5rem/10rem），
+   換算 16px 根字級後完全對得上 —— 這次沒有 KNOWN-ISSUES 說的 rem 失準問題
+   （因為根字級就是 16px，沒有浮點尾數）。
+   ========================================================================== */
+
+:root {
+  /* --- 間距（原站 --size-* 的 rem 值，非 px 統計值）-------------------- */
+  --nn-space-1:  0.25rem;   /*  4px */
+  --nn-space-2:  0.5rem;    /*  8px */
+  --nn-space-3:  1rem;      /* 16px */
+  --nn-space-4:  1.25rem;   /* 20px */
+  --nn-space-5:  1.5rem;    /* 24px */
+  --nn-space-6:  1.75rem;   /* 28px */
+  --nn-space-7:  2rem;      /* 32px */
+  --nn-space-8:  3rem;      /* 48px */
+  --nn-space-9:  4rem;      /* 64px */
+  --nn-space-10: 5rem;      /* 80px */
+  --nn-space-11: 7.5rem;    /* 120px */
+  --nn-space-12: 10rem;     /* 160px */
+
+  /* 流體間距（原站用 clamp，區塊之間的呼吸） */
+  --nn-space-fluid-3: clamp(1.5rem, 3vw, 2rem);
+  --nn-space-fluid-4: clamp(2rem, 4vw, 3rem);
+  --nn-space-fluid-5: clamp(4rem, 5vw, 5rem);
+
+  /* 版面左右留白（原站 --size-inline-1 的角色） */
+  --nn-inline-gutter: clamp(1rem, 4vw, 2rem);
+
+  /* --- 圓角 -----------------------------------------------------------
+     extract 實測 0 / 5 / 16 + pill。對上原站第一方：
+       --radius-2: 5px   --radius-3: 1rem   --radius-round: 1e5px */
+  --nn-radius-0: 0px;
+  --nn-radius-1: 2px;
+  --nn-radius-2: 5px;       /* 主要圓角：程式碼片段、tag */
+  --nn-radius-3: 1rem;      /* 卡片 */
+  --nn-radius-4: 2rem;
+  --nn-radius-5: 4rem;      /* 大圖 */
+  --nn-radius-round: 1e5px; /* pill / 圓形圖示鈕 */
+
+  /* --- 陰影 -----------------------------------------------------------
+     🔴 原站陰影是「HSL 色 + strength 階梯」的合成式，不是寫死的 rgba。
+     深色模式把 --nn-shadow-strength 從 1% 拉到 10%（見 colors.css），
+     同一組陰影定義在兩個主題下會自動變濃淡 —— 這是它可以只寫一次的原因。
+     ⚠ 不要把這些展開成固定 rgba，那會讓主題切換失效。 */
+  --nn-shadow-s-3: calc(var(--nn-shadow-strength) + 2%);
+  --nn-shadow-s-4: calc(var(--nn-shadow-strength) + 3%);
+  --nn-shadow-s-5: calc(var(--nn-shadow-strength) + 4%);
+  --nn-shadow-s-6: calc(var(--nn-shadow-strength) + 5%);
+  --nn-shadow-s-7: calc(var(--nn-shadow-strength) + 6%);
+  --nn-shadow-s-8: calc(var(--nn-shadow-strength) + 7%);
+
+  --nn-shadow-2:
+    0 3px 5px -2px hsl(var(--nn-shadow-color) / var(--nn-shadow-s-4)),
+    0 7px 14px -5px hsl(var(--nn-shadow-color) / var(--nn-shadow-s-6));
+
+  --nn-shadow-4:
+    0 -2px 5px 0 hsl(var(--nn-shadow-color) / var(--nn-shadow-s-3)),
+    0 1px 1px -2px hsl(var(--nn-shadow-color) / var(--nn-shadow-s-4)),
+    0 2px 2px -2px hsl(var(--nn-shadow-color) / var(--nn-shadow-s-4)),
+    0 5px 5px -2px hsl(var(--nn-shadow-color) / var(--nn-shadow-s-5)),
+    0 9px 9px -2px hsl(var(--nn-shadow-color) / var(--nn-shadow-s-6)),
+    0 16px 16px -2px hsl(var(--nn-shadow-color) / var(--nn-shadow-s-7));
+
+  --nn-shadow-5:
+    0 -1px 2px 0 hsl(var(--nn-shadow-color) / var(--nn-shadow-s-3)),
+    0 2px 1px -2px hsl(var(--nn-shadow-color) / var(--nn-shadow-s-4)),
+    0 5px 5px -2px hsl(var(--nn-shadow-color) / var(--nn-shadow-s-4)),
+    0 10px 10px -2px hsl(var(--nn-shadow-color) / var(--nn-shadow-s-5)),
+    0 20px 20px -2px hsl(var(--nn-shadow-color) / var(--nn-shadow-s-6)),
+    0 40px 40px -2px hsl(var(--nn-shadow-color) / var(--nn-shadow-s-8));
+
+  /* --- 層級 ------------------------------------------------------------ */
+  --nn-layer-1: 1;
+  --nn-layer-2: 2;   /* sticky 導覽列 */
+  --nn-layer-3: 3;   /* 進度條 */
+
+  /* --- 緩動 ------------------------------------------------------------
+     🔴 注意這裡的分工（本 bundle 的核心主張）：
+        這些 easing **只用在 transition**（hover、focus 等由時間驅動的互動）。
+        捲動驅動的動畫一律 linear —— 節奏由使用者的手指決定，
+        再疊 easing 會讓動作跟手對不上。見 motion.css。 */
+  --nn-ease-2: cubic-bezier(.25, 0, .4, 1);
+  --nn-ease-3: cubic-bezier(.25, 0, .3, 1);
+  --nn-ease-out-4: cubic-bezier(0, 0, .1, 1);
+  --nn-ease-elastic-3: cubic-bezier(.5, 1.25, .75, 1.25);
+  --nn-ease-spring-3: linear(
+    0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077,
+    1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%,
+    1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%,
+    0.997 69.8%, 1.003 76.9%, 1);
+
+  /* --- 版面 ------------------------------------------------------------ */
+  --nn-nav-height: 72px;          /* 原站實測 */
+  --nn-content-max: 50rem;        /* 文章欄寬（原站 .BlogDetail）*/
+  --nn-home-max: 1000px;          /* 首頁容器（extract 實測 containerMaxWidth）*/
+}

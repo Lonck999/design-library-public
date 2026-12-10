@@ -1,0 +1,61 @@
+/* ══════════════════════════════════════════════════════════════
+   Vacant Cell — 存在驅動（本份的識別度全在這支）
+
+   > **空不一定要藏。** 同一個「空」，原站給了三種不同的處置 ——
+   > 換外觀、收掉整塊、只拿掉跟內容綁定的那段間距。
+
+   原站三個落點（CDP 實測，scripts/_zp-origin-2026-10-21.mjs 15/15）：
+
+   | 落點 | 原站選擇器 | 空的時候 | 為什麼不是直接藏 |
+   |---|---|---|---|
+   | 上／下一篇 | `dl.nextprev dd:empty` | 🔴 **保留 332×175 的格子**，換 bg-alt＋not-allowed＋0.5em 圓角 | 兩欄 grid：藏掉一格，另一格會跑位；而「這裡沒有下一篇」本身就是資訊 |
+   | 文章目錄 | `table-of-contents:has(.top5:last-child, ol:empty) > *` | 標題與 ol 一起 display:none，元件盒高 0 | 🔴 **父層看子層** —— 空的是 ol，但該消失的是「On this Page」標題 |
+   | 文章列表標籤 | `.tags:empty` ＋ `.tags:not(:empty)::before` | 寬版**不藏**（點線引導仍在），只拿掉 0.5em 的 margin-right；窄版才 display:none | 點線是「標題 …… 標籤」的引導線，它屬於列，不屬於標籤 |
+
+   🔴 本檔是 :empty 規則的**唯一來源**。layout.css / components.css 不准出現 :empty
+      （由 scripts/_vc-claims-2026-10-21.mjs 主張群 ⑥ 守著）。
+
+   🔴🔴 同 presence-slot 的最大坑：**只有空白字元的元素不算 :empty**。
+        原站實測：在空的 dd 塞 "\n  " ⇒ 停用外觀消失、變回透明（看起來像版面壞了一格）。
+        components.bundle.js 的 auditWhitespaceSlots() 專抓這個。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── ① 空格換外觀：沒有上／下一篇時，格子還在，只是變成停用樣式 ──
+   原站逐字：background-color: var(--z-color-bg-alt); cursor: not-allowed; border-radius: .5em
+   ⚠️ 它沒有 aria —— 空 dd 對輔助技術本來就沒有內容可唸，停用外觀純粹是給眼睛看的。
+      dt 的「Newer >」標籤仍會被唸到；本份照原站不改（偏離會讓主張失去原站背書）。 */
+.vc-nextprev dd:empty {
+  background-color: var(--zp-bg-alt);
+  cursor: not-allowed;
+  border-radius: var(--zp-radius-2);
+}
+
+/* ── ② 父層看子層：目錄的 ol 是空的（或只剩標題）就整塊收掉 ──
+   原站逐字：table-of-contents:has(.top5:last-child, ol:empty) > * { display:none }
+   🔴 兩個條件是兩種空：
+      .top5:last-child —— 元件還沒升級／腳本沒跑，只有 SSR 的標題、根本沒有 ol
+      ol:empty         —— 腳本跑了，但頁面沒有任何 h2/h3 可以收
+   ⚠️ 原站把它包在 @media (width >= 61.25em) 的側欄裡；本份拿掉 media 讓元件自己成立，
+      版面要不要放側欄交給 layout.css。 */
+.vc-toc:has(.vc-toc__title:last-child, ol:empty) > * { display: none; }
+
+/* ── ③ 列表標籤：寬版保留點線引導，只拿掉跟標籤綁定的那段間距 ── */
+.vc-posts .vc-post .vc-tags {
+  flex-grow: 999;
+}
+.vc-posts .vc-post .vc-tags::before {
+  content: "";
+  border-bottom: 1px dotted var(--zp-border);
+  flex-grow: 999;
+  min-width: var(--zp-leader-min);
+}
+/* 🔴 間距只在有標籤時存在：點線與第一個標籤之間的 0.5em */
+.vc-posts .vc-post .vc-tags:not(:empty)::before {
+  margin-right: var(--zp-leader-gap);
+}
+/* 窄版：列不再是「標題 …… 標籤」一行，點線沒意義 ⇒ 空的就收掉 */
+@media (width < 45em) {
+  .vc-tags:empty { display: none; }
+}
+/* 列表以外的地方（文章頁 meta 等）：空就收掉 */
+.vc-tags:not(.vc-posts .vc-tags):empty { display: none; }

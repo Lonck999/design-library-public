@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweep Rim — UI kit</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../components/components.bundle.js" defer></script>
+</head>
+<body data-surface="dark">
+
+<header class="sw-head">
+  <div class="sw-wrap">
+    <a class="sw-logo" href="#">sweep/rim</a>
+    <nav class="sw-nav" aria-label="主要">
+      <details class="sw-menu">
+        <summary class="sw-btn sw-btn--silent">Product</summary>
+        <div class="sw-menu-panel" data-surface="light">
+          <ul>
+            <li><b>Error monitoring</b><span>Stack traces with the context around them</span></li>
+            <li><b>Tracing</b><span>Follow one request across services</span></li>
+            <li><b>Session replay</b><span>See what the user saw before it broke</span></li>
+          </ul>
+          <a class="sw-btn sw-btn--secondary sw-rim sw-sweep" href="#" data-host="menu">See all products</a>
+        </div>
+      </details>
+      <a class="sw-btn sw-btn--silent" href="#">Docs</a>
+      <a class="sw-btn sw-btn--silent" href="#">Pricing</a>
+    </nav>
+    <div class="sw-actions">
+      <a class="sw-btn sw-btn--secondary sw-rim sw-sweep" href="#" data-host="nav">Get demo</a>
+      <a class="sw-btn sw-btn--primary sw-sweep" href="#" data-host="nav-primary">Get started</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sw-hero">
+    <div class="sw-wrap">
+      <a class="sw-pill" href="#">New: the ring now reads its colour from the surface →</a>
+      <h1 class="sw-h1">One paint, <em>two</em> jobs</h1>
+      <p class="sw-lede">The outline is a masked gradient ring. On hover it steps aside and the other half of the pair sweeps in from the left. Which half is which depends on the surface the button sits on — not on the button.</p>
+      <div class="sw-cta">
+        <a class="sw-btn sw-btn--primary sw-sweep" href="#" data-host="hero-primary">Get started</a>
+        <a class="sw-btn sw-btn--secondary sw-rim sw-sweep" href="#" data-host="hero">Get demo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sw-section">
+    <div class="sw-wrap">
+      <p class="sw-kicker">Pigment roles</p>
+      <h2 class="sw-h2">The surface hands out the roles</h2>
+      <div class="sw-roles">
+        <div class="sw-role" data-surface="dark" id="role-dark">
+          <p class="sw-kicker">data-surface="dark"</p>
+          <dl>
+            <dt>--sw-near</dt><dd class="sw-chip-near"></dd>
+            <dt>--sw-far</dt><dd class="sw-chip-far"></dd>
+          </dl>
+          <div class="sw-cta">
+            <a class="sw-btn sw-btn--primary sw-sweep" href="#" data-host="role-dark-primary">Primary</a>
+            <a class="sw-btn sw-btn--secondary sw-rim sw-sweep" href="#" data-host="role-dark">Secondary</a>
+          </div>
+        </div>
+        <div class="sw-role" data-surface="light" id="role-light">
+          <p class="sw-kicker">data-surface="light"</p>
+          <dl>
+            <dt>--sw-near</dt><dd class="sw-chip-near"></dd>
+            <dt>--sw-far</dt><dd class="sw-chip-far"></dd>
+          </dl>
+          <div class="sw-cta">
+            <a class="sw-btn sw-btn--primary sw-sweep" href="#" data-host="role-light-primary">Primary</a>
+            <a class="sw-btn sw-btn--secondary sw-rim sw-sweep" href="#" data-host="role-light">Secondary</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sw-section">
+    <div class="sw-wrap">
+      <p class="sw-kicker">Same markup, other surface</p>
+      <h2 class="sw-h2">Flip the panel, not the button</h2>
+      <div class="sw-swap" id="swap-panel" data-surface="dark">
+        <div>
+          <h3 class="sw-h3">Contact sales</h3>
+          <p>This panel's buttons carry no colour classes. The toggle only rewrites <code>data-surface</code> on the panel.</p>
+          <button type="button" class="sw-switch" role="switch" aria-checked="false" data-sw-swap="swap-panel"><span class="sw-switch-track" aria-hidden="true"><span class="sw-switch-thumb"></span></span><span>Light surface</span></button>
+        </div>
+        <div class="sw-cta">
+          <a class="sw-btn sw-btn--secondary sw-rim sw-sweep" href="#" data-host="swap">Contact us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sw-section" data-surface="light">
+    <div class="sw-wrap">
+      <p class="sw-kicker">Light band</p>
+      <h2 class="sw-h2">Rings on white</h2>
+      <div class="sw-grid3">
+        <article class="sw-card">
+          <h3 class="sw-h3">Ring</h3>
+          <p>A pseudo-element filled with the near pigment, padded by the ring width, masked so only the padding shows.</p>
+        </article>
+        <article class="sw-card">
+          <h3 class="sw-h3">Sweep</h3>
+          <p>A second pseudo-element with the far pigment, clipped to zero width until hover or keyboard focus.</p>
+<pre class="sw-code"><span class="k">.sw-sweep</span>:hover::after {
+  clip-path: <span class="s">inset(0)</span>;
+}</pre>
+        </article>
+        <article class="sw-card">
+          <h3 class="sw-h3">Border</h3>
+          <p>The host keeps a transparent border the same width as the ring. In forced colours it becomes the visible edge.</p>
+        </article>
+      </div>
+      <div class="sw-cta sw-cta--after">
+        <a class="sw-btn sw-btn--primary sw-sweep" href="#" data-host="band-primary">Start free</a>
+        <a class="sw-btn sw-btn--secondary sw-rim sw-sweep" href="#" data-host="band">Read the docs</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sw-end">
+    <div class="sw-wrap">
+      <h2 class="sw-h2">Ship the fix, not the ring</h2>
+      <p class="sw-lede">Gold is the one pigment that ignores the surface: ring and sweep are both gold.</p>
+      <div class="sw-cta">
+        <a class="sw-btn sw-btn--primary sw-sweep sw-pigment--gold" href="#" data-host="gold-primary">Try it free</a>
+        <a class="sw-btn sw-btn--secondary sw-rim sw-sweep" href="#" data-host="end">Get a demo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="sw-foot">
+  <div class="sw-wrap">
+    <span>Sweep Rim — mask-ringed 2/2 · from sentry.io, 2026-12-05</span>
+    <span>Rubik · SIL OFL 1.1</span>
+  </div>
+</footer>
+</body>
+</html>

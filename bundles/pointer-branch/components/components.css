@@ -1,0 +1,269 @@
+/* ══════════════════════════════════════════════════════════════
+   Pointer Branch — 元件
+   拆解自 base-ui.com，擷取 2026-10-09。
+
+   🔴 本檔的元件**只寫「不分裝置都一樣」的部分**。
+      所有依裝置能力而異的樣式（hover / active 路徑、命中區、
+      輸入框字級、列表格線）全部在 tokens/input.css 的六個分支裡。
+
+   ⚠️ 這個分層本身就是本份與第 1 份的差別：
+      radix-input 讓元件讀 token（元件不知道能力存在）；
+      本份讓元件**只定義基線**，由分支檔補上兩條路徑
+      —— 元件也不知道能力存在，但「能力做了什麼」集中在一個檔案裡可以逐條比對。
+
+   ── 實測的按鈕語言（_pb-src-2026-10-09.mjs，逐一量真實類別）──
+   🔴 capture 的 sampleHealth 警告「按鈕只抽到 2 個但原始碼有 92 個線索」，
+      依 G-7 停下來查證，結果是 **capture 沒抓錯，是去重把它們塌成 2 個** ——
+      因為這個站的按鈕**全部是透明底**，dedupe key（底色|圓角|邊框寬）幾乎相同。
+
+      | 類別 | 數量 | 底色 | 圓角 | 內距 | 字級 | 高度 |
+      |---|---|---|---|---|---|---|
+      | `TypeRefTrigger` | 79 | 透明 | 4px | 0 | 13px | 20px |
+      | `GhostButton` | 36 | 透明 | 8px | 0 8px | 13px | 28px |
+      | `SideNavLink` | 55 | 透明 | 6px | 2px 8px | 14px | 28px |
+      | `DemoTab` | 8 | 透明 | 0 | 4px 12px 5px | 13px | 36px |
+      | `SearchTrigger` | 2 | 透明 | 8px | 4px 8px | 15px | 28px |
+
+   🔴 **「全部透明底」不是巧合，它就是這個站的按鈕語言**：
+      靜止狀態完全沒有外觀，**存在感全部來自互動回饋**。
+      ⇒ 這正是為什麼「hover 不能用時必須換一條路徑」在這個站特別關鍵：
+        一顆透明底、無邊框的按鈕，如果連按壓回饋都沒有，
+        在觸控裝置上**與純文字無法區分**。
+      ⚠️ 這條推論是本份選它當第 2 份的真正理由，比「5/5 全軸命中」更重要。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ══ 按鈕 ══════════════════════════════════════════════════
+   🔴 透明底、無邊框 —— 忠實還原原站。
+      外觀只在互動時出現（見 tokens/input.css 分支 ①②）。*/
+.pb-btn,
+[data-comp="button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pb-space-4);
+  padding: 0 var(--pb-space-8);
+  border: 0;
+  background-color: transparent;
+  color: var(--pb-ink);
+  font-family: inherit;
+  font-size: var(--pb-text-code);
+  font-weight: 400;
+  line-height: var(--pb-lh-tight);
+  text-align: left;
+  white-space: nowrap;
+  border-radius: var(--pb-radius-8);
+  user-select: none;
+  cursor: pointer;
+  outline: 0;
+  /* 🔴 過渡只給 hover 那一段（75ms + 25ms 延遲，實測原站值）。
+        按壓回饋在 input.css 的 :active 分支，那裡不過渡 ——
+        ⚠️ 按下去要立刻變，延遲會讓觸控感覺遲鈍。*/
+  transition: background-color var(--pb-dur-hover) var(--pb-ease) var(--pb-delay-hover);
+  /* min-height 由 input.css 的 pointer 分支決定（28px / 36px） */
+}
+
+.pb-btn[disabled],
+[data-comp="button"][disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* 主要按鈕：這個站唯一有實底的按鈕形式（反白） */
+.pb-btn--solid,
+[data-comp="button-solid"] {
+  background-color: var(--pb-ink);
+  color: var(--pb-bg);
+}
+
+/* ══ 圖示鈕 ════════════════════════════════════════════════
+   實測 .MobileNavClearSearch：24×24、圓形、透明底。
+   🔴 原站這一顆就是唯一寫了 `@media not (hover: hover)` 的元件 ——
+      因為它是**行動版專屬**的（清除搜尋），作者知道它會被手指點。
+   ⚠️ 面積小 ⇒ 用最重的那階底色（c3），見 input.css。*/
+.pb-icon-btn,
+[data-comp="icon-button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--pb-space-24);
+  height: var(--pb-space-24);
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--pb-ink);
+  border-radius: var(--pb-radius-pill);
+  cursor: pointer;
+  outline: 0;
+  transition: background-color var(--pb-dur-hover) var(--pb-ease) var(--pb-delay-hover);
+}
+
+.pb-icon-btn > svg,
+[data-comp="icon-button"] > svg {
+  pointer-events: none;
+  width: var(--pb-space-12);
+  height: var(--pb-space-12);
+}
+
+/* ══ 列表項 ════════════════════════════════════════════════
+   🔴 這是本份最重要的元件 —— 它同時展示三件事：
+      ① 格線在 (pointer: coarse) 下重新分配（不是放大）
+      ② 鋪底用 ::before 而不是 background-color
+      ③ hover 與 active 走不同路徑
+
+   ② 的理由（實測原站就是這樣做的）：
+      項目之間有 inset 的留白（`inset-inline: 0.25rem`），
+      直接上 background-color 會鋪到容器邊緣，壓掉那個留白。
+      ⇒ 用絕對定位的 ::before 鋪一塊比本體窄的底。*/
+.pb-item,
+[data-comp="item"] {
+  position: relative;
+  display: grid;
+  align-items: center;
+  z-index: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--pb-ink);
+  font-family: inherit;
+  font-weight: 400;
+  line-height: var(--pb-lh-tight);
+  white-space: nowrap;
+  text-decoration: none;
+  user-select: none;
+  cursor: pointer;
+  outline: 0;
+  /* font-size / min-height / grid-template-columns 由 input.css 的 pointer 分支決定 */
+}
+
+.pb-item::before,
+[data-comp="item"]::before {
+  content: "";
+  position: absolute;
+  inset-inline: var(--pb-space-4);   /* 🔴 比本體窄 —— 保住項目間的留白 */
+  inset-block: 0;
+  z-index: -1;
+  border-radius: var(--pb-radius-4);
+  background-color: var(--pb-c1);
+  opacity: 0;                        /* 由 input.css 的分支打開 */
+  pointer-events: none;
+  transition: opacity var(--pb-dur-hover) var(--pb-ease);
+}
+
+/* 選取狀態：與 hover / active 是不同的一層，任何裝置都有 */
+.pb-item[aria-selected="true"]::before,
+[data-comp="item"][aria-selected="true"]::before {
+  opacity: 1;
+  background-color: var(--pb-c2);
+}
+
+/* ══ 輸入框 ════════════════════════════════════════════════
+   🔴 字級由 input.css 的 **any-pointer** 分支決定（14px / 16px），
+      不是 pointer —— 理由見 input.css 分支 ④。*/
+.pb-field,
+[data-comp="field"] {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 var(--pb-space-8);
+  width: 100%;
+  max-width: 20rem;
+  height: 2rem;
+  border: var(--pb-border-w) solid var(--pb-ink);
+  border-radius: 0;
+  background-color: var(--pb-bg);
+  color: var(--pb-ink);
+  font-family: inherit;
+  font-weight: 400;
+  /* font-size / line-height 由 input.css 的 any-pointer 分支決定 */
+}
+
+.pb-field::placeholder,
+[data-comp="field"]::placeholder {
+  color: var(--pb-ink-muted);
+}
+
+.pb-field:focus,
+[data-comp="field"]:focus {
+  outline: 2px solid var(--pb-focus);
+  outline-offset: -1px;
+}
+
+/* ══ 連結 ══════════════════════════════════════════════════
+   🔴 底線的出現時機依能力而異（input.css 分支 ①②）：
+      能 hover ⇒ hover 時出現
+      不能 hover ⇒ **永久顯示**（否則「這是可點的」永遠傳達不到） */
+.pb-link,
+[data-comp="link"] {
+  color: var(--pb-link);
+  text-decoration-line: none;
+  text-decoration-color: var(--pb-ink-muted);
+  transition: text-decoration-color var(--pb-dur-hover) var(--pb-ease);
+}
+
+/* ══ 面板 ══════════════════════════════════════════════════ */
+.pb-panel,
+[data-comp="panel"] {
+  padding: var(--pb-space-16);
+  background-color: var(--pb-bg-subtle);
+  border: var(--pb-border-w) solid var(--pb-border);
+  border-radius: var(--pb-radius-12);
+}
+
+.pb-popup,
+[data-comp="popup"] {
+  padding: var(--pb-space-4);
+  background-color: var(--pb-bg-raised);
+  border: var(--pb-border-w) solid var(--pb-border);
+  border-radius: var(--pb-radius-8);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+}
+
+/* ══ 捲動容器 ══════════════════════════════════════════════
+   touch-action / overscroll-behavior 在 input.css（分支 ⑤）。
+   🔴 捲軸用標準屬性，不用 ::-webkit-scrollbar ——
+      原站實測有 6 處 ::-webkit-scrollbar（舊做法、只有 Blink），
+      本份 0 處，改用 scrollbar-width / scrollbar-color。
+      ⚠️ 本 bundle 的驗證腳本有一條反向斷言在數這件事。*/
+.pb-scroll-x, [data-comp="scroll-x"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pb-c3) transparent;
+}
+
+.pb-scroll-y, [data-comp="scroll-y"] {
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 16rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pb-c3) transparent;
+}
+
+/* ══ 🔴 能力顯示器 ══════════════════════════════════════════
+   本份的識別度**在一般瀏覽下完全看不見** ——
+   桌機看到一套、觸控看到另一套，而截圖只能拍其中一套。
+   所以必須有一個元件把當下偵測到的能力**直接寫在畫面上**。
+
+   🔴 用純 CSS 的 `content` ＋ 能力查詢做，**不用 JS**：
+      用 JS 顯示會削弱主張 —— 那變成「JS 偵測得到」
+      而不是「CSS 自己就知道」。
+   ⚠️ 這是本份補寫的東西，原站沒有。驗證腳本不對它的「值對不對」
+      做主張（它讀的是 input.css 的 token，那些 token 已被獨立驗過）。*/
+.pb-cap,
+[data-comp="cap"] {
+  display: grid;
+  gap: var(--pb-space-4);
+  padding: var(--pb-space-12) var(--pb-space-16);
+  background-color: var(--pb-bg-subtle);
+  border: var(--pb-border-w) solid var(--pb-border);
+  border-radius: var(--pb-radius-8);
+  font-family: var(--pb-font-mono);
+  font-size: var(--pb-text-code);
+  line-height: 20px;
+}
+
+.pb-cap > dt { color: var(--pb-ink-muted); }
+.pb-cap > dd { margin: 0; color: var(--pb-ink); }
+
+.pb-cap > dd[data-cap="hover"]::after   { content: var(--pb-cap-hover); }
+.pb-cap > dd[data-cap="pointer"]::after { content: var(--pb-cap-pointer); }
+.pb-cap > dd[data-cap="any"]::after     { content: var(--pb-cap-any); }

@@ -1,0 +1,181 @@
+/* ==========================================================
+   Fourfold Page Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → spacing → typography
+     （typography 用到 spacing 的 --gutter 與 colors 的 --action）
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/typography.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-block-size: 100%;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+html { overflow-x: clip; }   /* 實測原站原文 */
+
+/* ==========================================================
+   頁面骨架
+   實測原站：body { display: grid;
+                    grid-template: "alert" "banner" "main" 1fr "cta" "footer" / 100%; }
+
+   ⚠ 注意這裡是 **grid-area 具名區域**，跟版面的 --page-columns
+     是兩套不同的東西，不要混在一起：
+       - body 的具名區域 → 決定「上中下」的堆疊順序
+       - --page-columns  → 決定「左右」的欄位落點
+     每一條橫向區域自己再開一次 .ff-page-grid 去接全站格線。
+   ========================================================== */
+
+.ff-root {
+  display: grid;
+  grid-template:
+    "alert"  min-content
+    "banner" min-content
+    "main"   1fr
+    "cta"    min-content
+    "footer" min-content
+    / 100%;
+  min-block-size: 100dvh;
+}
+
+.ff-alert  { grid-area: alert; }
+.ff-banner { grid-area: banner; }
+.ff-main   { grid-area: main; margin-block-end: var(--spacer); }
+.ff-cta    { grid-area: cta; }
+.ff-footer { grid-area: footer; }
+
+/* ---------- 焦點樣式 ----------
+   實測原站用 outline: dotted + outline-offset: var(--quarter-shim)。
+   ⚠ 虛線描邊在深底上比實線好認（實色描邊會跟邊框混淆），
+     這是原站的選擇，不是預設值。 */
+:where(a, button, [data-btn], input, select, textarea, summary):focus-visible {
+  outline: medium dotted var(--action);
+  outline-offset: var(--quarter-shim);
+}
+
+/* ---------- 動態偏好 ----------
+   實測原站有 @media screen and (prefers-reduced-motion) 區塊。 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================
+   特徵 CSS —— schema 裝不下但決定識別度的東西
+   ========================================================== */
+
+/* ---------- 1. 轉場常數（實測原站 html{} 原文） ----------
+   🔴 --pop 用的是**回彈曲線** cubic-bezier(0.68, -0.55, 0.265, 1.55)，
+      那個負值讓陰影先縮進去再彈出來。
+      多數系統的 hover 是線性放大，這裡是「彈一下」。 */
+:root {
+  --fast: 150ms;
+  --mid:  300ms;
+  --slow: 3000ms;
+  --animate-colors: color 150ms ease-out,
+                    background-color 150ms ease-out,
+                    text-decoration-color 150ms ease-out;
+  --move: transform 300ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --pop:  box-shadow 150ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --fade: opacity 150ms ease-out;
+  --underline: text-decoration-thickness 150ms ease-out;
+}
+
+/* ---------- 2. 斜切角（實測原站 --clip-left / --clip-right） ----------
+   🔴 這是這個系統最顯眼的形狀特徵：區塊不是矩形，
+      而是**一邊被斜切掉一個角**。切角大小綁 --double-gutter，
+      所以它跟間距系統一起縮放，不會在小螢幕上變成巨大的斜邊。 */
+:root {
+  --clip-angle: var(--double-gutter);
+  --clip-space: calc(var(--clip-angle) + var(--gutter));
+  --clip-overlap: var(--page-margin);
+  --clip-left:  polygon(var(--clip-angle) 0, 100% 0, 100% 100%, 0 100%);
+  --clip-right: polygon(0 0, 100% 0, calc(100% - var(--clip-angle)) 100%, 0 100%);
+}
+
+.ff-clip-left  { clip-path: var(--clip-left);  padding-inline-start: var(--clip-space); }
+.ff-clip-right { clip-path: var(--clip-right); padding-inline-end: var(--clip-space); }
+
+/* ---------- 3. 內凹光環（實測 signature.shadows） ----------
+   原站量到兩種陰影，**都不是投影**：
+     rgba(238,244,246,0.4) 0 0 2.55px 0        ← 淺色光暈
+     rgb(222,148,185) 0 0 0 2.55px inset       ← 內描邊
+
+   🔴 整站沒有一個「往下投的黑影」。層次全靠光暈與內描邊做，
+      這是深底系統才成立的手法 —— 深底上黑影是看不見的。 */
+.ff-glow      { box-shadow: 0 0 var(--quarter-shim) var(--shadow); }
+.ff-glow-in   { box-shadow: 0 0 var(--quarter-shim) var(--shadow) inset; }
+.ff-ring      { box-shadow: 0 0 0 var(--quarter-shim) var(--accent) inset; }
+
+/* ---------- 4. 旋轉貼紙（實測 [data-block~="rotate"] { --rotate: -6deg }） ----------
+   ⚠ 這個系統允許元素歪掉。-3deg / -6deg 兩檔，用在特色卡片與標籤上。
+     配上斜切角，整體有種「手工貼上去」的感覺 —— 那是刻意的，
+     因為它抵銷了嚴謹格線帶來的冷硬感。 */
+.ff-rotate    { transform: rotate(var(--rotate, -3deg)); }
+.ff-rotate-lg { --rotate: -6deg; }
+
+/* ---------- 5. fadein-out（實測原站唯一一組自訂 keyframes） ----------
+   ⚠ extract 只抓到這一組，而且是第一方的（不帶任何套件前綴）。
+     用途是提示訊息：淡入、停留、淡出，3000ms 走完。 */
+@keyframes fadein-out {
+  0%   { opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.ff-flash { animation: fadein-out var(--slow) ease-out; }
+
+/* ---------- 6. 卡片內部的具名格線（實測 [data-card] 原文） ----------
+   🔴 連卡片內部都用具名線，而不是 flex：
+      grid-template: [post-start type-start] auto [type-end] 1fr [post-end]
+                   / [post-start] 1fr [type-start] auto [type-end post-end];
+      於是「角落的標籤」可以用 grid-area: type 精準落在右上，
+      不必靠 position: absolute。 */
+.ff-card {
+  display: grid;
+  grid-template:
+    [post-start type-start] auto [type-end] 1fr [post-end]
+    / [post-start] 1fr [type-start] auto [type-end post-end];
+  background: var(--bg-raised);
+  border-radius: var(--radius);
+  /* 靜止狀態就有一層很淡的光暈 —— 這是這個系統唯一的浮起手法，
+     整站沒有一個往下投的黑影（實測 signature.shadows 兩個都不是投影）。 */
+  box-shadow: 0 0 var(--quarter-shim) var(--shadow);
+  transition: var(--pop);
+}
+
+.ff-card:hover { box-shadow: 0 0 var(--gutter) var(--shadow); }
+
+.ff-card__flag {
+  grid-area: type;
+  place-self: start end;
+  margin: var(--half-shim) var(--quarter-shim);
+  padding: var(--quarter-shim) var(--shim);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-sans);
+  font-size: var(--xsmall);
+}
+
+.ff-card__body {
+  grid-area: post-start / post-start / post-end / post-end;
+  padding: var(--gutter);
+}

@@ -1,0 +1,29 @@
+# ⚠ 登入設定檔：含 cookie 與 session token，絕對不能 commit
+.design-library-profile/
+*-profile/
+chrome-profile/
+
+# 暫存
+/tmp/
+*.tmp
+_scout*.json
+_re*.json
+_t.json
+
+# 系統
+.DS_Store
+
+# 字型檔很大（bundle 裡的 assets/fonts 約 4MB/份）。
+# 要不要納入版控看用途：
+#   要 → 註解掉下面這行（bundle 才是完整可交付的）
+#   不要 → 保持註解，用 scripts/embed-fonts.mjs 重新產生
+# bundles/*/assets/fonts/
+
+# zip 可從目錄重新打包
+bundles/*.zip
+
+# hookify 規則（symlink 到 ~/.claude，本機工具設定不進版控）
+.claude/hookify.*.local.md
+
+# graphify 本機知識圖譜產物（不進版控）
+graphify-out/

@@ -1,0 +1,101 @@
+/* ══════════════════════════════════════════════════════════════
+   Gutter Hold — 基礎元素與版面
+   拆解自 ant.design，擷取 2026-10-16。
+   🔴 這個檔案**不碰邊界行為** —— 那些全在 tokens/boundary.css，
+      而且它必須在本檔之後載入（同特異性下後者勝）。
+   ══════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--gh-bg);
+  color: var(--gh-ink);
+  font-family: var(--gh-font);
+  font-size: var(--gh-text-base);
+  line-height: var(--gh-lh-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { margin: 0 0 var(--gh-space-4); }
+
+h1 {
+  font-size: var(--gh-text-h1);
+  line-height: var(--gh-lh-h1);
+  font-weight: var(--gh-weight-black);   /* 實測 900 */
+}
+h2 { font-size: var(--gh-text-lg); line-height: var(--gh-lh-lg); font-weight: var(--gh-weight-semibold); }
+h3 { font-size: var(--gh-text-base); line-height: var(--gh-lh-base); font-weight: var(--gh-weight-semibold); }
+
+p { margin: 0 0 var(--gh-space-4); }
+
+a {
+  color: var(--gh-link);
+  text-decoration: none;
+  transition: color var(--gh-dur) var(--gh-ease);
+}
+a:hover { color: var(--gh-link); text-decoration: underline; }
+
+/* 🔴 focus 環：原站實測 `box-shadow: 0 0 0 3px rgba(22,119,255,0.1)`
+      —— 但那個 alpha 0.1 在深色底上幾乎看不見。
+      本 bundle 改用 `outline`（不吃 box-shadow、在高對比模式下自動換成系統色），
+      並把寬度提到 2px。
+   ⚠️ 這是增補不是拆解：原站的焦點指示在深色模式下不足。 */
+:focus-visible {
+  outline: 2px solid var(--gh-primary);
+  outline-offset: 2px;
+}
+
+code, pre, kbd {
+  font-family: var(--gh-font-mono);
+  font-size: var(--gh-text-sm);
+}
+
+/* ── 版面 ─────────────────────────────────────────────────────── */
+.gh-container {
+  max-inline-size: var(--gh-container);
+  margin-inline: auto;
+  padding-inline: var(--gh-space-6);
+}
+
+.gh-stack > * + * { margin-block-start: var(--gh-space-4); }
+
+.gh-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gh-space-4);
+  align-items: center;
+}
+
+/* 原站唯一真的換版的斷點是 767~768（一行欄數 4 → 6，實測
+   probe-responsive 的 effectiveBreakpoints）。 */
+.gh-grid {
+  display: grid;
+  gap: var(--gh-space-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 768px) {
+  .gh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* sticky 頁首：anchor 落點補償的 80px 就是為它留的
+   （見 boundary.css 的 `[id] { scroll-margin-block-start }`） */
+.gh-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: var(--gh-space-4);
+  block-size: 64px;
+  padding-inline: var(--gh-space-6);
+  background: color-mix(in srgb, var(--gh-bg) 88%, transparent);
+  backdrop-filter: blur(8px);            /* 實測原站 blur(8px) */
+  border-block-end: 1px solid var(--gh-border);
+}
+
+.gh-main { padding-block: var(--gh-space-8); }
+
+/* 🔴 `--gh-anchor-offset` 與頁首高度必須同源，否則改了一邊
+      anchor 落點就會被蓋住，而那是個沒有錯誤訊息的 bug。 */
+:root { --gh-anchor-offset: 80px; }   /* 64px header ＋ 16px 呼吸 */

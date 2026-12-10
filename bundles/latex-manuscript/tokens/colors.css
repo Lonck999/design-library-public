@@ -1,0 +1,178 @@
+/* ============================================================
+   LaTeX Manuscript — 色彩 token
+   拆解自 https://latex.vercel.app/（LaTeX.css，2026-09-21 擷取）
+
+   ============================================================
+   🔴 這套系統的顏色幾乎不參與識別度
+
+   原站 25 個 CSS 變數裡，有 9 個是版面色、16 個是語法高亮色。
+   版面層真正在用的只有「紙、墨、線」三件事：
+
+     --lx-paper   紙        hsl(210 20% 98%)  #F9FAFB
+     --lx-ink     墨        hsl(0 5% 10%)     #1B1818
+     --lx-rule    分隔線    black / white（跟著主題翻）
+
+   識別度來自「文字怎麼被排出來」（見 tokens/typography.css），
+   不是來自色票。把顏色全部換成純黑白，這套系統一眼還是 LaTeX。
+
+   ⚠️ 因此**不要**幫這套系統加品牌色。
+   它有 accent 的位置（--lx-accent），但那是給「連結」與
+   「語法高亮」用的功能色，不是裝飾色。
+
+   ============================================================
+   實測數據（systems/latex-css/draft.json）
+
+     pageBackground  #F9FAFB（來源 body）
+     pageInk         #1B1818
+     bodyContrast    16.88   ← 遠高於 AAA 的 7.0
+     palette 權重前三：#1B1818(4540) #000000(2170) #F9FAFB(1296)
+
+   ⚠️ draft 的 accentCandidates 是 #A80000 / #BA2121 / #7D8F29 ——
+   那三個**全部來自 Prism 語法高亮**（--token-red / --token-lime），
+   不是版面色。照抄當主色會做出一個原站沒有的紅色系統。
+   這是 G-7 的形狀：數字是真的，但它量的不是版面。
+   → 本 bundle 的 accent 取原站真正的版面用色 --link-visited
+     hsl(0 100% 33%) = #A80000（已造訪連結），並明確標出用途。
+   ============================================================ */
+
+:root {
+  /* ---- 紙與墨（版面的全部）---- */
+  --lx-paper:        hsl(210 20% 98%);   /* #F9FAFB 原站 --body-bg-color */
+  --lx-ink:          hsl(0 5% 10%);      /* #1B1818 原站 --body-color */
+  --lx-ink-soft:     hsl(0 0% 32%);      /* 側註、圖說、腳註 */
+  --lx-ink-faint:    hsl(0 0% 45%);      /* 頁碼、metadata */
+
+  /* ---- 線（表格與分隔）---- */
+  --lx-rule:         hsl(0 0% 0%);       /* 原站 --table-border-color: black */
+  --lx-rule-faint:   hsl(0 0% 39%);      /* 原站 --footnotes-border-color */
+  --lx-rule-w-thin:  1.36px;             /* 原站 --border-width-thin（實值）*/
+  --lx-rule-w-thick: 2.27px;             /* 原站 --border-width-thick（實值）*/
+
+  /* ---- 功能色（不是裝飾色）---- */
+  --lx-link:         hsl(0 5% 10%);      /* 連結與正文同色，靠底線區分 */
+  --lx-link-visited: hsl(0 100% 33%);    /* #A80000 原站 --link-visited */
+  --lx-focus:        hsl(220 90% 52%);   /* 原站 --link-focus-outline */
+  --lx-mark:         hsl(55 55% 70%);    /* 原站 --sidenote-target-border-color */
+
+  /* ---- 面（碼區與鍵盤鍵）---- */
+  --lx-surface:      hsl(210 28% 93%);   /* 原站 --pre-bg-color */
+  --lx-surface-ink:  hsl(0 5% 10%);
+  --lx-kbd-bg:       hsl(210 5% 100%);
+  --lx-kbd-border:   hsl(210 5% 70%);
+
+  /* ---- 語法高亮（原站 Prism 主題，原值保留）---- */
+  --lx-code-teal:    #407F80;
+  --lx-code-grey:    #666666;
+  --lx-code-green:   #007F00;
+  --lx-code-lime:    #7D8F29;
+  --lx-code-brown:   #9A6E3A;
+  --lx-code-red:     #BA2121;
+  --lx-code-pink:    #BA6687;
+
+  /* ---- 證明符號的反轉濾鏡（原站 --proof-symbol-filter）---- */
+  --lx-symbol-filter: none;
+}
+
+/* ============================================================
+   深色：class 切換（.lx-dark）＋ 系統偏好（.lx-dark-auto）
+
+   🔴 原站是這兩個 class 並存的設計，本 bundle 照搬，理由在下面。
+
+   `.lx-dark`      使用者按了切換鈕 → 強制深色，不管系統偏好
+   `.lx-dark-auto` 掛在 <html> 上 → 只在系統為深色時才變深色
+
+   ⚠️ 為什麼不用 `@media (prefers-color-scheme: dark) :root`：
+   那樣使用者就**無法選擇淺色**了。文稿排版的使用情境
+   （長時間閱讀、列印）常常是使用者自己有偏好，
+   而系統偏好未必等於閱讀偏好。
+
+   ⚠️ probe-theme.mjs 回報 dualTheme: false，那是偵測器的已知限制
+   （它找 data-theme 屬性與 storage key，抓不到純 class 切換）。
+   實際證據：styles.css 有 `.latex-dark { --body-color: hsl(0 0% 86%) … }`
+   共 11 個變數的完整覆蓋。已用 scripts/verify-class-dark.mjs 實測兩套。
+
+   ⚠️ 深色的對比實測寫在 README「對比校正」那一節，
+   不是照抄原站的值 —— 原站 hsl(0 0% 86%) on hsl(0 0% 16%) = 10.4:1，
+   本 bundle 沿用（已達 AAA）。
+   ============================================================ */
+
+.lx-dark,
+.lx-dark-auto-dark {
+  --lx-paper:        hsl(0 0% 16%);     /* #292929 原站 --body-bg-color */
+  --lx-ink:          hsl(0 0% 86%);     /* #DBDBDB 原站 --body-color */
+  --lx-ink-soft:     hsl(0 0% 70%);
+  --lx-ink-faint:    hsl(0 0% 59%);
+
+  --lx-rule:         hsl(0 0% 100%);    /* 原站 --table-border-color: white */
+  --lx-rule-faint:   hsl(0 0% 59%);     /* 原站 --footnotes-border-color */
+
+  --lx-link:         hsl(0 0% 86%);
+  --lx-link-visited: hsl(196 80% 77%);  /* 原站深色的 --link-visited */
+  --lx-focus:        hsl(215 63% 73%);
+  --lx-mark:         hsl(0 0% 59%);
+
+  --lx-surface:      hsl(0 1% 25%);     /* 原站 --pre-bg-color */
+  --lx-surface-ink:  hsl(0 0% 86%);
+  --lx-kbd-bg:       hsl(0 0% 16%);
+  --lx-kbd-border:   hsl(210 5% 70%);
+
+  /* 語法高亮在深色底要提亮，否則 #007F00 on #292929 只有 2.1:1 */
+  --lx-code-teal:    #6FC0C1;
+  --lx-code-grey:    #A8A8A8;
+  --lx-code-green:   #5FBF5F;
+  --lx-code-lime:    #B8CC58;
+  --lx-code-brown:   #D0A070;
+  --lx-code-red:     #E8736F;
+  --lx-code-pink:    #E2A0B6;
+
+  --lx-symbol-filter: invert(80%);      /* 原站 --proof-symbol-filter */
+}
+
+@media (prefers-color-scheme: dark) {
+  .lx-dark-auto {
+    --lx-paper:        hsl(0 0% 16%);
+    --lx-ink:          hsl(0 0% 86%);
+    --lx-ink-soft:     hsl(0 0% 70%);
+    --lx-ink-faint:    hsl(0 0% 59%);
+
+    --lx-rule:         hsl(0 0% 100%);
+    --lx-rule-faint:   hsl(0 0% 59%);
+
+    --lx-link:         hsl(0 0% 86%);
+    --lx-link-visited: hsl(196 80% 77%);
+    --lx-focus:        hsl(215 63% 73%);
+    --lx-mark:         hsl(0 0% 59%);
+
+    --lx-surface:      hsl(0 1% 25%);
+    --lx-surface-ink:  hsl(0 0% 86%);
+    --lx-kbd-bg:       hsl(0 0% 16%);
+    --lx-kbd-border:   hsl(210 5% 70%);
+
+    --lx-code-teal:    #6FC0C1;
+    --lx-code-grey:    #A8A8A8;
+    --lx-code-green:   #5FBF5F;
+    --lx-code-lime:    #B8CC58;
+    --lx-code-brown:   #D0A070;
+    --lx-code-red:     #E8736F;
+    --lx-code-pink:    #E2A0B6;
+
+    --lx-symbol-filter: invert(80%);
+  }
+}
+
+/* 🔴 列印時一律回到紙本：白紙黑字，不管螢幕上是哪個主題。
+   文稿排版的終點常常真的是紙。 */
+@media print {
+  :root,
+  .lx-dark,
+  .lx-dark-auto {
+    --lx-paper:      #FFFFFF;
+    --lx-ink:        #000000;
+    --lx-ink-soft:   #333333;
+    --lx-ink-faint:  #555555;
+    --lx-rule:       #000000;
+    --lx-rule-faint: #666666;
+    --lx-surface:    #FFFFFF;
+    --lx-symbol-filter: none;
+  }
+}

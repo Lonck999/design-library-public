@@ -1,0 +1,509 @@
+{
+  "slug": "latex-css",
+  "source": {
+    "url": "https://latex.vercel.app/",
+    "title": "LaTeX.css — Make your website look like a LaTeX document",
+    "capturedAt": "2026-09-20T19:04:05.692Z",
+    "style": "typeset-flow",
+    "note": "LaTeX 文稿排版慣例：兩端對齊+自動斷字+首行縮排取代段距+80ch 行長+small-caps 定理環境。全庫 justify=0 hyphens=0"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-09-20T19:08:01.641Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "light",
+    "pageBackground": "#F9FAFB",
+    "pageBackgroundFrom": "body",
+    "pageBackgroundImage": "none",
+    "pageInk": "#1B1818",
+    "bodyContrast": 16.88
+  },
+  "palette": [
+    {
+      "hex": "#1B1818",
+      "hsl": {
+        "h": 0,
+        "s": 5.9,
+        "l": 10
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 4540,
+      "contrastOnPageBg": 16.88,
+      "isNeutral": true
+    },
+    {
+      "hex": "#000000",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+      },
+      "usedAs": [
+        "text",
+        "border",
+        "button-text"
+      ],
+      "weight": 2170,
+      "contrastOnPageBg": 20.1,
+      "isNeutral": true
+    },
+    {
+      "hex": "#F9FAFB",
+      "hsl": {
+        "h": 210,
+        "s": 20,
+        "l": 98
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 1296,
+      "contrastOnPageBg": 1,
+      "isNeutral": false
+    },
+    {
+      "hex": "#BA2121",
+      "hsl": {
+        "h": 0,
+        "s": 69.9,
+        "l": 42.9
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 850,
+      "contrastOnPageBg": 6.04,
+      "isNeutral": false
+    },
+    {
+      "hex": "#A80000",
+      "hsl": {
+        "h": 0,
+        "s": 100,
+        "l": 32.9
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 500,
+      "contrastOnPageBg": 7.54,
+      "isNeutral": false
+    },
+    {
+      "hex": "#7D8F29",
+      "hsl": {
+        "h": 71,
+        "s": 55.4,
+        "l": 36.1
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 420,
+      "contrastOnPageBg": 3.45,
+      "isNeutral": false
+    },
+    {
+      "hex": "#666666",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 40
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 420,
+      "contrastOnPageBg": 5.49,
+      "isNeutral": true
+    },
+    {
+      "hex": "#EFEFEF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 93.7
+      },
+      "usedAs": [
+        "button-bg"
+      ],
+      "weight": 300,
+      "contrastOnPageBg": 1.1,
+      "isNeutral": true
+    },
+    {
+      "hex": "#407F80",
+      "hsl": {
+        "h": 181,
+        "s": 33.3,
+        "l": 37.6
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 30,
+      "contrastOnPageBg": 4.4,
+      "isNeutral": false
+    },
+    {
+      "hex": "#008080",
+      "hsl": {
+        "h": 180,
+        "s": 100,
+        "l": 25.1
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 10,
+      "contrastOnPageBg": 4.57,
+      "isNeutral": false
+    },
+    {
+      "hex": "#DAA520",
+      "hsl": {
+        "h": 43,
+        "s": 74.4,
+        "l": 49
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 10,
+      "contrastOnPageBg": 2.14,
+      "isNeutral": false
+    },
+    {
+      "hex": "#6495ED",
+      "hsl": {
+        "h": 219,
+        "s": 79.2,
+        "l": 66.1
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 10,
+      "contrastOnPageBg": 2.84,
+      "isNeutral": false
+    },
+    {
+      "hex": "#AFB3B6",
+      "hsl": {
+        "h": 206,
+        "s": 4.6,
+        "l": 70
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 10,
+      "contrastOnPageBg": 2.02,
+      "isNeutral": true
+    },
+    {
+      "hex": "#636363",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 38.8
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 5,
+      "contrastOnPageBg": 5.75,
+      "isNeutral": true
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#A80000",
+      "hsl": {
+        "h": 0,
+        "s": 100,
+        "l": 32.9
+      },
+      "usedAs": [
+        "text"
+      ]
+    },
+    {
+      "hex": "#BA2121",
+      "hsl": {
+        "h": 0,
+        "s": 69.9,
+        "l": 42.9
+      },
+      "usedAs": [
+        "text"
+      ]
+    },
+    {
+      "hex": "#7D8F29",
+      "hsl": {
+        "h": 71,
+        "s": 55.4,
+        "l": 36.1
+      },
+      "usedAs": [
+        "text"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "\"Latin Modern\", Georgia, Cambria, \"Times New Roman\", Times, serif",
+    "monoStack": "Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+    "allStacks": [
+      {
+        "stack": "\"Latin Modern\", Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "count": 177
+      },
+      {
+        "stack": "Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+        "count": 134
+      },
+      {
+        "stack": "math",
+        "count": 2
+      }
+    ],
+    "elements": {
+      "h1": {
+        "fontFamily": "\"Latin Modern\", Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "fontSize": "40px",
+        "fontWeight": "700",
+        "lineHeight": "52px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.3
+      },
+      "h2": {
+        "fontFamily": "\"Latin Modern\", Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "fontSize": "27.2px",
+        "fontWeight": "700",
+        "lineHeight": "32px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.18
+      },
+      "h3": {
+        "fontFamily": "\"Latin Modern\", Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "fontSize": "22.4px",
+        "fontWeight": "700",
+        "lineHeight": "26px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.16
+      },
+      "h4": {
+        "fontFamily": "\"Latin Modern\", Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "fontSize": "19.2px",
+        "fontWeight": "700",
+        "lineHeight": "26px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.35
+      },
+      "p": {
+        "fontFamily": "\"Latin Modern\", Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.8
+      },
+      "a": {
+        "fontFamily": "\"Latin Modern\", Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "fontSize": "13.6px",
+        "fontWeight": "400",
+        "lineHeight": "20.4px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "button": {
+        "fontFamily": "\"Latin Modern\", Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.8
+      },
+      "code": {
+        "fontFamily": "Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+        "fontSize": "12.92px",
+        "fontWeight": "400",
+        "lineHeight": "19.38px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "pre": {
+        "fontFamily": "Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+        "fontSize": "13.6px",
+        "fontWeight": "400",
+        "lineHeight": "20.4px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "blockquote": {
+        "fontFamily": "\"Latin Modern\", Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.8
+      },
+      "small": {
+        "fontFamily": "\"Latin Modern\", Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "fontSize": "13.3333px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.8
+      },
+      "li": {
+        "fontFamily": "\"Latin Modern\", Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.8
+      },
+      "body": {
+        "fontFamily": "\"Latin Modern\", Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.8
+      }
+    }
+  },
+  "spacing": {
+    "base": 8,
+    "baseConfidence": 0.68,
+    "steps": [
+      2.60787,
+      2.99827,
+      3.69176,
+      3.692,
+      8,
+      12,
+      12.8,
+      13.6,
+      15.616
+    ],
+    "sampleCount": 9,
+    "sampleWeight": 343,
+    "measured": true,
+    "containerMaxWidth": 600
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 0.99,
+    "steps": [
+      0,
+      2,
+      4,
+      4.08
+    ],
+    "sampleCount": 4,
+    "sampleWeight": 2189,
+    "measured": true,
+    "hasPill": false,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "Toggle dark mode",
+        "backgroundColor": "#EFEFEF",
+        "backgroundImage": null,
+        "textColor": "#000000",
+        "borderRadius": "0px",
+        "padding": "1px 6px 1px 6px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "2px outset rgb(0, 0, 0)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 18.26,
+        "contrastBasis": "own-background"
+      }
+    ],
+    "cards": []
+  },
+  "signature": {
+    "notes": [],
+    "css": {
+      "interactionStates": [
+        {
+          "selector": "a:focus",
+          "declarations": {
+            "outline-offset": "2px",
+            "outline-color": "",
+            "outline-style": "",
+            "outline-width": ""
+          }
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 0,
+      "frameworkKeyframes": 0,
+      "jsLibs": [],
+      "svgCount": 0,
+      "verdict": "none — 未偵測到自訂動畫"
+    }
+  },
+  "originalCssVariables": {
+    "total": 25,
+    "colorVars": {
+      "--body-color": "hsl(0, 5%, 10%)",
+      "--body-bg-color": "hsl(210, 20%, 98%)",
+      "--link-visited": "hsl(0, 100%, 33%)",
+      "--link-focus-outline": "hsl(220, 90%, 52%)",
+      "--pre-bg-color": "hsl(210, 28%, 93%)",
+      "--kbd-bg-color": "hsl(210, 5%, 100%)",
+      "--kbd-border-color": "hsl(210, 5%, 70%)",
+      "--sidenote-target-border-color": "hsl(55, 55%, 70%)",
+      "--footnotes-border-color": "hsl(0, 0%, 39%)",
+      "--bg-color": "#F0F0F0",
+      "--token-teal": "#407f80",
+      "--token-black": "#000000",
+      "--token-grey": "#666666",
+      "--token-green": "#007f00",
+      "--token-lime": "#7d8f29",
+      "--token-brown": "#9a6e3a",
+      "--token-red": "#ba2121",
+      "--token-fuchsia": "#dd4a68",
+      "--token-orange": "#e90",
+      "--token-pink": "#BA6687"
+    }
+  },
+  "warnings": [
+    "沒抓到卡片樣本",
+    "間距基數 8px 信心偏低（0.68，樣本 9 個 / 加權 343），尺標可能不規則"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

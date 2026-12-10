@@ -1,0 +1,174 @@
+/* ==========================================================
+   Foundry Grid — Typography
+
+   🔴 **本系統最重要、也最反直覺的一件事：
+      語意標題（h1～h4）全部是 16px，跟內文一模一樣。**
+
+   probe-pages 在五個頁面實測 h1/h2/h4：
+     /                 h1 ×1 = 16px、h2 ×1  = 16px
+     /typefaces        h2 ×2  = 16px
+     /free-trial-fonts h2 ×2  = 16px
+     /commissions      h2 ×23 = 16px、h4 ×2 = 20px
+     /blog             h2 ×17 = 16px
+   capture 的 computed style 也一致：h1/h2/p/a/li/body 全是 16px/400。
+
+   這**不是抓錯**，是字體鑄造廠的刻意選擇：
+   標題階層用**位置與留白**表達（14 欄網格裡的欄位跨度），
+   不用字級表達。字級被保留給另一件事 —— 展示字體本身。
+
+   ⚠ 所以搬用這套系統時不要「順手把 h1 調大」。
+     一旦標題變大，它就變成一般的網站，而不是字體樣本展示頁。
+
+   ---------------------------------------------------------
+   展示字級：用 vw，不用 px
+   ---------------------------------------------------------
+   原站的大字**全部是視窗寬度的百分比**，不是固定 px，
+   而且三個斷點各有一組值（實測自 captures/grillitype/styles.css，
+   已逐一確認它們所屬的 @media 區塊）：
+
+   | class       | <600px      | ≥600px     | ≥1100px     |
+   |-------------|-------------|------------|-------------|
+   | .font-xl    | 10.375vw    | 5.1875vw   | 2.59375vw   |
+   | .font-xxl   | 10.375vw    | 5.1875vw   | 3.32vw      |
+   | .font-xxxl  | 10.375vw    | 5.1875vw   | 4.15vw      |
+   | .sample-l   | 10.375vw    | 5.1875vw   | 4.15vw      |
+   | .sample-xl  | 13.8333vw   | 5.1875vw   | 6.91667vw   |
+   | .sample-xxl | 13.8333vw   | 5.1875vw   | 14.4348vw   |
+
+   ⚠ 注意 ≥600px 那一欄**全部都是 5.1875vw** —— 平板寬度下
+     六個級距塌成同一個值。這是原站的真實行為，不是本檔的疏漏。
+     它的效果是：平板上所有大字一樣大，靠 14 欄網格的欄寬差異
+     製造層級，回到桌機才重新拉開字級。
+
+   ⚠ 為什麼是 5.1875 這種數字？**全部八個值都是 83 除以一個整數**
+     （這是算術事實，不是推測）：
+
+       10.375  = 83/8      13.8333 = 83/6       5.1875  = 83/16
+       2.59375 = 83/32     3.32    = 83/25      4.15    = 83/20
+       6.91667 = 83/12     14.4348 = 83/5.75
+
+     而 83 正是主容器佔視窗的百分比（probe-pages 五頁實測
+     mainRatio 全部 = 83）。
+
+     ⚠ 「所以字級是從容器寬推導出來的」是**推論**，不是實測 ——
+       原站沒有 CSS 變數（varCount: 0）可以證明這個意圖。
+       但除數幾乎全是 2 的因數與 5 的倍數（8/16/32、20/25），
+       這個巧合強到值得記下來：**要新增一級展示字時，
+       用 83/n 產生，別自己挑一個好看的 vw 值。**
+   ========================================================== */
+
+:root {
+  /* ---------- 唯一的語意字級 ----------
+     h1～h3、p、li、a、button 全部用這個。不是偷懶，見上方說明。 */
+  --text-body:     1rem;      /* 16px，實測 */
+  --text-body-lh:  1.375;     /* 22px / 16px，實測 p/a/li/body 皆為 22px */
+
+  /* h1 是唯一行高不同的：實測 lineHeight 28px（1.75），字級仍是 16px */
+  --text-h1-lh:    1.75;      /* 28px / 16px */
+
+  /* /commissions 的 h4 實測 20px —— 全站唯一比 16px 大的語意標題 */
+  --text-h4:       1.25rem;   /* 20px */
+  --text-h4-lh:    1.4;
+
+  /* 小字：CSS 裡實測有 12px 與 10px 各一處 */
+  --text-sm:       0.75rem;   /* 12px */
+  --text-xs:       0.625rem;  /* 10px */
+
+  /* ---------- 展示字級（行動優先，往上由 media query 覆蓋） ----------
+     ⚠ 順序刻意「先小後大」：沒有 media query 支援的環境
+       會拿到行動版的值，而不是塞爆畫面的桌機值。
+     ⚠ 這些值是 vw，會隨視窗連續縮放，**不要換成 px**。
+       換成 px 就失去「字體隨畫面呼吸」這個核心特性。 */
+  --display-xl:   10.375vw;
+  --display-xxl:  10.375vw;
+  --display-xxxl: 10.375vw;
+  --sample-l:     10.375vw;
+  --sample-xl:    13.8333vw;
+  --sample-xxl:   13.8333vw;
+
+  /* 展示字的共同設定，實測自 .font-xl / .font-xxl / .font-xxxl */
+  --display-lh: 1;
+  --display-ls: -0.015em;   /* 實測 letter-spacing: -0.015em */
+
+  /* ⚠ .sample-l / .sample-xl / .sample-xxl 實測**只有 line-height: 1，
+     沒有 letter-spacing** —— 字體樣張要呈現字體原本的字距，
+     不能替它加減。搬用時不要順手把 --display-ls 套上去。 */
+}
+
+/* ≥600px：六個展示級距全部塌成同一個值（原站行為，見檔頭說明） */
+@media only screen and (min-width: 600px) {
+  :root {
+    --display-xl:   5.1875vw;
+    --display-xxl:  5.1875vw;
+    --display-xxxl: 5.1875vw;
+    --sample-l:     5.1875vw;
+    --sample-xl:    5.1875vw;
+    --sample-xxl:   5.1875vw;
+  }
+}
+
+/* ≥1100px：桌機重新拉開級距 */
+@media only screen and (min-width: 1100px) {
+  :root {
+    --display-xl:   2.59375vw;
+    --display-xxl:  3.32vw;
+    --display-xxxl: 4.15vw;
+    --sample-l:     4.15vw;
+    --sample-xl:    6.91667vw;
+    --sample-xxl:   14.4348vw;
+  }
+}
+
+/* ==========================================================
+   語意類別
+   ========================================================== */
+
+/* 標題：字級與內文相同，靠字重與位置分層。
+   ⚠ 原站 h1/h2 實測 font-weight 都是 400（不是 700）。
+     這套系統連字重都不用來分層。 */
+.fg-h1 {
+  font-size: var(--text-body);
+  line-height: var(--text-h1-lh);
+  font-weight: 400;
+  margin: 0;
+}
+.fg-h2, .fg-h3 {
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  font-weight: 400;
+  margin: 0;
+}
+.fg-h4 {
+  font-size: var(--text-h4);
+  line-height: var(--text-h4-lh);
+  font-weight: 400;
+  margin: 0;
+}
+
+/* 內文 */
+.fg-prose {
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  margin: 0 0 var(--space-lg);
+}
+
+/* ---------- 展示字 ----------
+   ⚠ 用 display: block + overflow-wrap 讓超長字串不會撐破 14 欄網格。
+     原站 .sample-xxl 用 white-space: nowrap（實測），
+     那是因為它的內容是受控的樣張文字；一般內容請勿照抄，
+     否則行動裝置上會橫向溢出。 */
+.fg-display-xl   { font-size: var(--display-xl);   line-height: var(--display-lh); letter-spacing: var(--display-ls); margin: 0; }
+.fg-display-xxl  { font-size: var(--display-xxl);  line-height: var(--display-lh); letter-spacing: var(--display-ls); margin: 0; }
+.fg-display-xxxl { font-size: var(--display-xxxl); line-height: var(--display-lh); letter-spacing: var(--display-ls); margin: 0; }
+
+/* 字體樣張：不加字距，見上方說明 */
+.fg-sample-l   { font-size: var(--sample-l);   line-height: var(--display-lh); margin: 0; }
+.fg-sample-xl  { font-size: var(--sample-xl);  line-height: var(--display-lh); margin: 0; }
+.fg-sample-xxl { font-size: var(--sample-xxl); line-height: var(--display-lh); margin: 0; }
+
+/* 小字與次要資訊 */
+.fg-meta {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--color-ink-muted-aa);
+}

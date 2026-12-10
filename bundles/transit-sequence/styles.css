@@ -1,0 +1,152 @@
+/* Transit Sequence — 基底
+ * 拆解自 chriscoyier.net（擷取 2026-09-25）
+ * 主張：換頁不是兩張畫面互換，是同一批東西換了位置。
+ */
+@import url("./tokens/colors.css");
+@import url("./tokens/scale.css");
+@import url("./tokens/fonts.css");
+@import url("./components/components.css");
+@import url("./components/layout.css");
+@import url("./components/transitions.css");
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* 🔴 原站 `font-synthesis: none` —— 見 tokens/fonts.css：
+   * Instrument Serif 只有 400，宣告 900 也不會合成假粗體。 */
+  font-synthesis: none;
+  background: var(--ts-page);
+  /* 原站 `hanging-punctuation: first allow-end last` ——
+   * 行首標點掛到邊界外。Safari 支援，其他瀏覽器忽略，無副作用。 */
+  hanging-punctuation: first allow-end last;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    /* 讓 height:auto 可以過渡（原站有寫） */
+    interpolate-size: allow-keywords;
+  }
+  html:focus-within { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  position: relative;
+  overflow-x: clip;
+  color: var(--ts-ink);
+  font-family: var(--ts-font-sans);
+  font-size: var(--ts-text-body);
+  font-weight: var(--ts-weight-body);
+  line-height: var(--ts-lh-body);
+  overflow-wrap: break-word;
+}
+
+main { position: relative; z-index: 1; }
+
+/* ---------- 標題 ----------
+ * 🔴 行高 1.1、字距用 clamp 算式（字級越大收越緊，1rem 時歸零）。
+ *   h1/h2 宣告 900 是照抄原站，實際渲染 400（font-synthesis: none）。 */
+h1, h2, h3, h4, h5, h6 {
+  margin-block-start: 0;
+  font-family: var(--ts-font-serif);
+  line-height: var(--ts-lh-title);
+  text-wrap: balance;
+  letter-spacing: var(--ts-ls-title);
+}
+h1, h2 { font-weight: var(--ts-weight-black); }
+h1 { font-size: var(--ts-text-h1); margin: 0 0 var(--ts-space-xl); }
+h2 { font-size: var(--ts-text-h2); margin-block: var(--ts-space-xl) var(--ts-space-2xl); }
+h3 { font-size: var(--ts-text-h3); }
+h4 { font-size: var(--ts-text-h4); }
+@media (width < 600px) {
+  h1 { font-size: var(--ts-text-h1-sm); }
+}
+h3:not(:first-child) { margin-block: 3rem var(--ts-space-2xl); }
+
+/* ---------- 內文 ---------- */
+p { margin: 0 0 var(--ts-space-xl); text-wrap: pretty; }
+li, dd { text-wrap: pretty; }
+
+a {
+  color: var(--ts-link);
+  text-underline-offset: 2px;
+}
+/* 🔴 未 hover 時下底線是半透明的，hover 才變實 ——
+ *   實測 `color-mix(in srgb, currentColor, transparent 50%)`。
+ *   這讓整頁的連結不會變成一片藍色條紋。 */
+a:not(:is(:hover, :focus)) {
+  text-decoration-color: color-mix(in srgb, currentColor, transparent 50%);
+}
+a:focus-visible {
+  outline: 3px solid var(--ts-focus);
+  outline-offset: 2px;
+}
+
+/* 文章內的連結底線更細、offset 更大、透明度更高（75%） */
+.ts-article a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.ts-article a:not(:is(:hover, :focus)) {
+  text-decoration-color: color-mix(in srgb, currentColor, transparent 75%);
+}
+.ts-article :is(h1, h2, h3, h4, h5, h6) a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- 程式碼 ----------
+ * 實測：radius 4px／padding 1rem／永遠純黑底白字（不隨主題翻）。
+ * ⚠ 不隨主題翻是刻意的 —— 程式碼區塊在淺色主題下也是黑底，
+ *   它被當成「另一個媒介」而不是頁面的一部分。 */
+pre, code, kbd, samp { font-family: var(--ts-font-mono); }
+pre {
+  margin: 0 0 var(--ts-space-xl);
+  white-space: pre-wrap;
+  background: #000;
+  color: #fff;
+  border-radius: var(--ts-radius-sm);
+  padding: var(--ts-space-xl);
+}
+:is(p, li, dd) code { font-size: 91%; }
+
+/* ---------- 其他 ---------- */
+img, video, iframe {
+  display: block;
+  max-inline-size: 100%;
+  border-style: none;
+}
+hr {
+  margin: 2rem auto;
+  height: 4px;
+  border: 0;
+  width: 100px;
+  background: var(--ts-ink);
+}
+ul, ol, dl { margin: 0; padding: 0; list-style-position: inside; }
+:is(ul, ol, dl) :is(ul, ol, dl) { padding-inline-start: 2ch; }
+
+input, select, textarea, button { font: inherit; }
+textarea { field-sizing: content; min-block-size: 5lh; inline-size: 100%; }
+
+table { caption-side: bottom; border-collapse: collapse; }
+table :is(td, th) {
+  border: 1px solid var(--ts-hairline);
+  padding: var(--ts-space-md) var(--ts-space-xl);
+  word-break: normal;
+}
+
+:focus-visible { outline-offset: 2px; }
+:target { scroll-margin: 3rlh; }
+[hidden] { display: none !important; }
+
+.ts-visually-hidden:not(:focus):not(:active) {
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}

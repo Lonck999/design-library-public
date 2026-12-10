@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ebb Numeral — UI kit</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="en-head">
+  <a class="en-head__name" href="#top">Ebb Numeral</a>
+  <nav aria-label="Sections">
+    <ul class="en-head__nav" data-markers="none" role="list">
+      <li><a href="#latest">Latest</a></li>
+      <li><a href="#talks">Talks</a></li>
+      <li><a href="#prose">Prose</a></li>
+      <li><a href="#notes">Notes</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="en-main" id="top">
+  <div class="en-col">
+    <h1>Numbers that step back</h1>
+    <p class="en-lede">A marker can carry its own colour. Here the post numbers count down from the total, and each older one is a little quieter than the one above it — but never quieter than you can read.</p>
+
+    <div class="en-cta-row">
+      <button class="en-cta" type="button" data-fade-toggle aria-pressed="true">Fade on</button>
+      <a class="en-cta en-cta--secondary" href="#tokens">See the tokens</a>
+    </div>
+
+    <h2 id="latest">Latest posts</h2>
+    <ol class="en-posts" id="posts" data-markers="subtle fade hang" reversed start="246">
+      <li><a class="en-post__title" href="#top">Imports without a bundler</a> <time class="en-meta" datetime="2026-11-19">19 Nov 2026</time> <span class="en-meta en-meta--more">6 min</span></li>
+      <li><a class="en-post__title" href="#top">A statement for an election</a> <time class="en-meta" datetime="2026-11-11">11 Nov 2026</time> <span class="en-meta en-meta--more">3 min</span></li>
+      <li><a class="en-post__title" href="#top">Icons in web interfaces</a> <time class="en-meta" datetime="2026-10-11">11 Oct 2026</time> <span class="en-meta en-meta--more">19 min</span></li>
+      <li><a class="en-post__title" href="#top">The toggle you might not need</a> <time class="en-meta" datetime="2026-09-02">2 Sep 2026</time> <span class="en-meta en-meta--more">13 min</span></li>
+      <li><a class="en-post__title" href="#top">Two states are enough</a> <time class="en-meta" datetime="2026-08-06">6 Aug 2026</time> <span class="en-meta en-meta--more">10 min</span></li>
+      <li><a class="en-post__title" href="#top">Colour tokens in two tiers</a> <time class="en-meta" datetime="2026-07-14">14 Jul 2026</time> <span class="en-meta en-meta--more">8 min</span></li>
+      <li><a class="en-post__title" href="#top">Counting siblings in CSS</a> <time class="en-meta" datetime="2026-06-02">2 Jun 2026</time> <span class="en-meta en-meta--more">7 min</span></li>
+      <li><a class="en-post__title" href="#top">What a marker is allowed to do</a> <time class="en-meta" datetime="2026-05-18">18 May 2026</time> <span class="en-meta en-meta--more">5 min</span></li>
+      <li><a class="en-post__title" href="#top">Reversed lists and their numbers</a> <time class="en-meta" datetime="2026-04-03">3 Apr 2026</time> <span class="en-meta en-meta--more">4 min</span></li>
+      <li><a class="en-post__title" href="#top">Light, dark, and the mirror</a> <time class="en-meta" datetime="2026-03-09">9 Mar 2026</time> <span class="en-meta en-meta--more">9 min</span></li>
+      <li><a class="en-post__title" href="#top">Mixing colours instead of fading them</a> <time class="en-meta" datetime="2026-02-12">12 Feb 2026</time> <span class="en-meta en-meta--more">6 min</span></li>
+      <li><a class="en-post__title" href="#top">A floor for contrast</a> <time class="en-meta" datetime="2026-01-20">20 Jan 2026</time> <span class="en-meta en-meta--more">5 min</span></li>
+      <li><a class="en-post__title" href="#top">Registered properties, briefly</a> <time class="en-meta" datetime="2025-12-15">15 Dec 2025</time> <span class="en-meta en-meta--more">7 min</span></li>
+      <li><a class="en-post__title" href="#top">Tabular figures in lists</a> <time class="en-meta" datetime="2025-11-30">30 Nov 2025</time> <span class="en-meta en-meta--more">3 min</span></li>
+    </ol>
+
+    <h2 id="talks">Talks</h2>
+    <p>The same quiet marker colour, without the fade, on an unordered list:</p>
+    <ul data-markers="subtle">
+      <li>Design tokens that read as contrast tiers</li>
+      <li>Lists are typography</li>
+      <li>The cascade, one layer at a time</li>
+    </ul>
+
+    <div class="en-prose" id="prose">
+      <h2>In prose</h2>
+      <p>Inside an article, markers follow the text. Nothing about these lists is styled by a component:<sup><a href="#fn-1" id="fnref-1">1</a></sup></p>
+      <ul>
+        <li>The bullet takes the colour of the sentence</li>
+        <li>So does the bullet of a nested item
+          <ul>
+            <li>one level down, the browser picks the shape</li>
+          </ul>
+        </li>
+        <li>A token can change that in one place</li>
+      </ul>
+      <ol>
+        <li>Count from the top</li>
+        <li>Let the numbers be text-coloured</li>
+        <li>Keep them where the browser puts them</li>
+      </ol>
+      <p>Only lists that opt in with <code>data-markers</code> get their own marker colour.<sup><a href="#fn-2" id="fnref-2">2</a></sup></p>
+    </div>
+
+    <h2 id="tokens">Tokens</h2>
+    <div class="en-scroll">
+      <table class="en-tokens">
+        <thead><tr><th>Token</th><th>Value</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td><code>--en-marker-near</code></td><td><code>gray 30% / 80%</code></td><td>newest post number</td></tr>
+          <tr><td><code>--en-marker-far</code></td><td><code>gray 45% / 55%</code></td><td>floor: oldest still ≥ 4.5:1</td></tr>
+          <tr><td><code>--en-marker-ink</code></td><td><code>= far</code></td><td>static quiet markers, fallback</td></tr>
+          <tr><td><code>--en-marker-prose</code></td><td><code>currentColor</code></td><td>markers in running text</td></tr>
+          <tr><td><code>--en-fade-steps</code></td><td><code>10</code></td><td>items until the floor</td></tr>
+          <tr><td><code>--en-num-hang</code></td><td><code>2.09em</code></td><td>width of “246. ” in Vollkorn</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="en-notes" id="notes" aria-labelledby="notes-h">
+      <h2 id="notes-h">Notes</h2>
+      <ol role="list">
+        <li id="fn-1"><p>The original lets the alpha of each post number drop by five percent per item, so from the twentieth post on, the numbers are fully transparent. <a href="#fnref-1" aria-label="Back to reference 1">↩︎</a></p></li>
+        <li id="fn-2"><p>Footnote numbers are counters in their own grid column, right-aligned, so the note text lines up across lines and across notes. <a href="#fnref-2" aria-label="Back to reference 2">↩︎</a></p></li>
+      </ol>
+    </section>
+  </div>
+</main>
+<footer class="en-foot"><p>Ebb Numeral — a design-library bundle. Source: <a href="https://api.example.com/">lea.verou.me</a>.</p></footer>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

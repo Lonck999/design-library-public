@@ -1,0 +1,24 @@
+/* ══════════════════════════════════════════════════════════════
+   Seam Rank — 字型與尺標
+   字型：Bootstrap 框架的 --bs-body-font-family 系統堆疊（文件站另外疊了 Geist，本份不收，見 .no-webfonts）。
+   尺寸逐字取自原站 --bs-btn-input-*：min-height 2.375rem（38px）、padding .375rem .75rem、圓角 --bs-radius-5 .5rem、
+   邊框 1px、focus ring 3px、ring offset −1px（輸入框）／1px（按鈕）。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --sr-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans",
+             Arial, "PingFang TC", "Noto Sans TC", sans-serif;
+  --sr-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --sr-body: 1rem;  --sr-body-lh: 1.5;     /* --bs-body-font-size／-line-height */
+  --sr-sm: .875rem; --sr-xs: .75rem;       /* --bs-font-size-sm／-xs */
+  --sr-h1: 2rem;    --sr-h2: 1.25rem;      /* ⚠ 例頁標題自訂，不是原站值 */
+
+  --sr-border-w: 1px;                      /* --bs-border-width ＝ 相鄰元件互相壓住的量 */
+  --sr-radius: .5rem;                      /* --bs-radius-5（btn-input） */
+  --sr-radius-lg: .75rem;                  /* --bs-radius-7 */
+  --sr-control-h: 2.375rem;                /* --bs-btn-input-min-height */
+  --sr-pad-y: .375rem; --sr-pad-x: .75rem; /* --bs-btn-input-padding-y／-x */
+  --sr-ring-w: 3px;                        /* --bs-focus-ring-width */
+  --sr-space: .25rem;                      /* --bs-spacer-1 */
+  --sr-container: 60rem;
+}

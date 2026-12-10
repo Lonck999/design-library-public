@@ -1,0 +1,114 @@
+/* ==========================================================
+   Pixel Quest — Spacing, Radius, Breakpoints
+
+   ⚠ 間距基數是 4（不是常見的 8）。
+     像素字的字級跳動大（12 → 18 → 32 → 40），
+     需要更細的調節才對得齊。
+   ========================================================== */
+
+:root {
+  /* ---------- 間距（基數 4）---------- */
+  --space-2xs: 4px;
+  --space-xs:  8px;
+  --space-sm:  12px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+
+  --container: 1200px;
+  /* ⚠ 原站實測 containerMaxWidth 為 **1408px**（computed.json spacing）。
+     本 bundle 刻意用 1200px：1408 是 Tailwind `max-w-[88rem]` 的整頁寬，
+     用在文字型內容會超過舒適行寬。要完全對齊原站就把這行改成 1408px。
+     — 這是刻意的差異，不是抄漏。 */
+
+  /* ---------- 圓角 ----------
+     ⚠ 像素風元件用 0，一般 UI 元件用 4-8。
+        這跟字體分工是同一個邏輯：
+        遊戲感給外框，可用性給內容。 */
+  --radius-none: 0;        /* 像素按鈕、標籤 */
+  --radius-sm:   4px;      /* 卡片 */
+  --radius-md:   8px;      /* 圖片、大區塊 */
+  --radius-full: 9999px;   /* 篩選籤、難度徽章 */
+
+  /* ---------- 像素切角 ----------
+     ⚠ 2026-08-29 更正：初版的切角是「四角各切 4px 的 45 度斜邊」（8 個點），
+        那是猜的。原站實測的 clip-path 有 **21 個點**，
+        四角各是兩階的階梯（4px → 2px → 0），
+        因為點陣繪圖沒有斜線，只有一格一格的方塊。
+
+     下面這串逐字取自原站三顆 CTA 的 computed clip-path，
+     是「像素圓角」真正的樣子。 */
+  --pixel-notch: 4px;
+  --pq-pixel-corner: polygon(
+    4px 0, 4px 2px, 2px 2px, 2px 4px, 0 4px,
+    0 calc(100% - 4px), 2px calc(100% - 4px), 2px calc(100% - 2px),
+    4px calc(100% - 2px), 4px 100%,
+    calc(100% - 4px) 100%, calc(100% - 4px) calc(100% - 2px),
+    calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) calc(100% - 4px),
+    100% calc(100% - 4px), 100% 4px,
+    calc(100% - 2px) 4px, calc(100% - 2px) 2px,
+    calc(100% - 4px) 2px, calc(100% - 4px) 0
+  );
+
+  /* ---------- 動效 ----------
+     ⚠ --dur-press 由 .08s 改為 .1s ——
+        原站 5 顆按鈕的 transition 實測全部是
+        `transform 0.1s, background 0.1s`（computed.json motion 第 2、3 名）。 */
+  --dur-press:  .1s;       /* 按鈕按壓（實測） */
+  --dur-hover:  .2s;       /* 實測站內最常見的 transition：all .2s ease，55 筆 */
+  --dur-glow:   2s;        /* 發光呼吸 */
+  --dur-sky:    60s;       /* 背景捲動，很慢 */
+  --ease-out:   cubic-bezier(.2, .8, .3, 1);
+}
+
+/* ==========================================================
+   斷點
+
+   ⚠ 2026-08-29 更正：初版寫「課程列表在 768px 從 2 欄變 3 欄（原站實測）」——
+      **數字錯了**。probe-responsive 逐 px 掃描的結果是：
+
+        1024px → div.course-list 一行欄數 2 → 3
+
+      768px 在原站 CSS 裡宣告最多（min-768 有 53 條規則），
+      但它**不會改變課程列表的欄數** —— 宣告最多 ≠ 實際換版。
+      這正是 probe-responsive 存在的理由。
+
+   實測只有 1024px 一個真正換版的斷點；390 / 768 / 1440 三個寬度下
+   主容器都佔 100%、都沒有溢出、nav 都收起來。
+   ========================================================== */
+
+:root {
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;   /* ← 唯一實測會換版的斷點 */
+}
+
+/* 課程列表：實測 1024px 由 2 欄變 3 欄 */
+.pq-grid--courses {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 1024px) {
+  .pq-grid--courses { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 560px) {
+  .pq-grid--courses { grid-template-columns: 1fr; }
+}
+
+/* 行動裝置：像素字要縮更多 —— 它太寬，桌面字級會直接溢出 */
+@media (max-width: 768px) {
+  :root {
+    --text-display: 24px;
+    --text-h1:      20px;
+    --text-h2:      16px;
+    --text-h3:      16px;
+    --space-3xl:    40px;
+    --space-4xl:    56px;
+  }
+  /* 行動版標題允許更多字元數，否則會折成七八行 */
+  .pq-display, .pq-h1 { max-width: 100%; }
+}

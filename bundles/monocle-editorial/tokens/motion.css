@@ -1,0 +1,57 @@
+/**
+ * Monocle Editorial — Motion Tokens
+ * 
+ * 動畫節制，只有 hover 位移和淡入淡出。
+ * 預設開啟，reduced-motion 時完全關閉。
+ */
+
+:root {
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 250ms;
+  --motion-duration-slow: 400ms;
+  
+  --motion-ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --motion-ease-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* 減少動態：完全關閉動畫 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: 0ms;
+    --motion-duration-base: 0ms;
+    --motion-duration-slow: 0ms;
+  }
+  
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 淡入動畫 */
+@keyframes me-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 上滑淡入 */
+@keyframes me-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.me-animate-fade {
+  animation: me-fade-in var(--motion-duration-base) var(--motion-ease-out);
+}
+
+.me-animate-slide-up {
+  animation: me-slide-up var(--motion-duration-base) var(--motion-ease-out);
+}

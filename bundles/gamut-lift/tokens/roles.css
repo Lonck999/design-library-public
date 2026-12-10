@@ -1,0 +1,70 @@
+/* Gamut Lift — 角色 token 與尺標
+   元件只讀這一層（--gl-*）；--gl-* 只讀 tokens/gamut.css 的原站名字。
+   🔴 這個檔案與 components/ 都不寫任何顏色字面值、也不寫 color-gamut —— 分級只發生在 tokens/gamut.css。
+      （唯二的例外：--color-white／--color-black，它們是 Tailwind 的兩個常數，原站 --bg-base 讀它們；
+        黑白在兩個色域裡是同一個點，不需要分級。）*/
+:root {
+  --color-white: #fff;
+  --color-black: #000;
+
+  /* ── 字 ─────────────────────────────────────────────────────
+     原站：標題 Domaine（Klim，商用）、小標 ABC Favorit（Dinamo，商用）、內文 Inter、程式碼 Commit Mono。
+     商用字不打包 ⇒ 標題換 DM Serif Display（同為高反差窄襯線），程式碼換 Geist Mono；Inter 照用。 */
+  --gl-font-display: "DM Serif Display", "Iowan Old Style", Georgia, serif;
+  --gl-font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gl-font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --gl-h1: clamp(3rem, 2rem + 4.6vw, 6rem);        /* 原站 1440 寬 96/96，-0.01em */
+  --gl-h2: clamp(2.25rem, 1.4rem + 3.6vw, 4.8rem); /* 原站 76.8/76.8 */
+  --gl-h3: 1.25rem;                               /* 原站 20/20 */
+  --gl-lede: 1.125rem;                            /* 原站 p 18/27 */
+  --gl-body: 1rem;
+  --gl-small: .875rem;
+  --gl-micro: .75rem;                             /* 原站 a 12/16 */
+  --gl-code: .8125rem;
+  --gl-tracking-display: -.01em;
+
+  /* ── 尺標（draft.json：間距基數 4，[2,4,6,8,12,16,24,32,48,96]；圓角 [4,6,8,10,16,24]＋膠囊）── */
+  --gl-s1: 4px; --gl-s2: 8px; --gl-s3: 12px; --gl-s4: 16px; --gl-s5: 24px; --gl-s6: 32px; --gl-s7: 48px; --gl-s8: 96px;
+  --gl-r-sm: 6px; --gl-r-md: 8px; --gl-r-lg: 16px; --gl-r-xl: 24px; --gl-r-pill: 999px;
+  --gl-max: 1284px;                               /* draft.json containerMaxWidth */
+  --gl-gutter: clamp(16px, 4vw, 32px);
+  --gl-ease: cubic-bezier(.4, 0, .2, 1);          /* 原站按鈕 transition .2s 這條曲線 */
+
+}
+
+/* ── 顏色角色（全部是 var()，值隨主題與色域自己換）──
+   🔴 選擇器要把每個主題 class 都列進來，不能只寫 :root：
+      自訂屬性裡的 var() 在「宣告它的那個元素」上就解析完，往下繼承的是解析後的值。
+      只寫 :root ⇒ 深色頁裡一塊 .light-theme 孤島，--slate-a12 換成淺色了，--gl-text 卻還是根上算好的深色值。 */
+:root, .dark, .dark-theme, .light, .light-theme {
+  --gl-bg: var(--bg-base);
+  --gl-text: var(--slate-a12);
+  --gl-text-2: var(--slate-a11);
+  --gl-text-3: var(--slate-a11);                 /* 第一版 a10：深色 4.37、淺色 3.76，不到 4.5（主張 G11）⇒ 第三階字與第二階同色，層級改靠字級與字重 */
+  --gl-line: var(--slate-a6);
+  --gl-line-soft: var(--slate-a4);
+  --gl-fill: var(--slate-a2);
+  --gl-fill-2: var(--slate-a3);
+  --gl-brand: var(--bg-brand);
+  --gl-brand-hover: var(--bg-brand-hover);
+  --gl-on-brand: var(--text-on-brand);
+  --gl-focus: var(--blue-a10);                    /* 本份決定：原站 --ring-brand 是 gray-a4（深色 #caecff33），不到 3:1 */
+  --gl-shadow: 0 1px 3px var(--black-a2), 0 1px 2px var(--black-a1);
+
+  /* 狀態：每一種是同一個色相的三階（底 a3、框 a6、字 a12）—— 原站 Delivered／Bounced 徽章同一個組法
+     字第一版用 a11：淺色 blue 4.27、amber 4.25 疊在 a3 底上不到 4.5（主張 G11）⇒ 改 a12 */
+  --gl-ok-bg: var(--green-a3);   --gl-ok-line: var(--green-a6);   --gl-ok-ink: var(--green-a12);
+  --gl-err-bg: var(--red-a3);    --gl-err-line: var(--red-a6);    --gl-err-ink: var(--red-a12);
+  --gl-info-bg: var(--blue-a3);  --gl-info-line: var(--blue-a6);  --gl-info-ink: var(--blue-a12);
+  --gl-note-bg: var(--violet-a3); --gl-note-line: var(--violet-a6); --gl-note-ink: var(--violet-a12);
+  --gl-warn-bg: var(--amber-a3); --gl-warn-line: var(--amber-a6); --gl-warn-ink: var(--amber-a12);
+  /* 圖形（指標條、徽章圓點）不是字，用 a9（純色那一階），不受 4.5 限制 */
+  --gl-ok-mark: var(--green-a9); --gl-err-mark: var(--red-a9); --gl-info-mark: var(--blue-a9);
+
+  /* 程式碼上色（原站：字串偏橘、關鍵字偏灰藍）*/
+  --gl-syn-str: var(--amber-a11);
+  --gl-syn-kw: var(--violet-a11);
+  --gl-syn-fn: var(--blue-a11);
+  --gl-syn-num: var(--green-a11);
+  --gl-syn-cm: var(--slate-a11);                  /* 註解與行號也是字：a9 在淺色底不到 4.5 ⇒ a11＋斜體（程式碼本體改用 a12 拉開層級）*/
+}

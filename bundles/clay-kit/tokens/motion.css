@@ -1,0 +1,63 @@
+/* ==========================================================
+   Clay Kit — Motion
+
+   動畫風格：柔和、輕量，配合新擬態的「軟質」感
+   原站有 14 組動畫，這裡取常用的 transition 和 hover 效果
+
+   ⚠ 包含 prefers-reduced-motion 降級
+   ========================================================== */
+
+:root {
+  /* ---------- Transition 時長 ---------- */
+  --duration-fast:   150ms;
+  --duration-normal: 250ms;
+  --duration-slow:   400ms;
+
+  /* ---------- Easing ---------- */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in:      cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:     cubic-bezier(0, 0, 0.2, 1);
+  --ease-bounce:  cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* ---------- 組合 ---------- */
+  --transition-default: var(--duration-normal) var(--ease-default);
+  --transition-fast:    var(--duration-fast) var(--ease-default);
+  --transition-slow:    var(--duration-slow) var(--ease-out);
+}
+
+/* 原站的 floating 動畫（用於裝飾元素） */
+@keyframes ck-floating-lg {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(15px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes ck-floating-md {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(10px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes ck-floating-sm {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(5px); }
+  100% { transform: translateY(0); }
+}
+
+/* 按下狀態的陰影內陷 */
+@keyframes ck-press {
+  0%   { box-shadow: var(--shadow-raised); }
+  50%  { box-shadow: var(--shadow-inset); }
+  100% { box-shadow: var(--shadow-raised); }
+}
+
+/* prefers-reduced-motion 降級 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

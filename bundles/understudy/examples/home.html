@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understudy — Une</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<main class="us-page">
+  <header>
+    <h1 class="us-title">Le gouvernement présente un budget sous tension, l’Assemblée nationale s’apprête à un débat difficile</h1>
+    <p class="us-chapo">Le texte, qui prévoit des économies sur plusieurs ministères, doit être examiné à partir de la semaine prochaine. L’opposition dénonce un calendrier précipité.</p>
+    <p style="margin-top:var(--us-space-4)"><button type="button" class="us-btn us-btn--subscribe">S’abonner</button>
+      <button type="button" class="us-btn us-btn--ghost" data-toggle-theme>Mode sombre</button></p>
+  </header>
+
+  <div class="us-grid" style="margin-top:var(--us-space-6)">
+    <section>
+      <article class="us-card">
+        <span class="us-card__kicker us-card__kicker--live">En direct</span>
+        <h3 class="us-card__title"><a href="#">Budget 2027 : suivez le débat à l’Assemblée nationale</a></h3>
+        <p class="us-card__desc">Les députés examinent les premiers articles du projet de loi de finances.</p>
+      </article>
+      <article class="us-card">
+        <span class="us-card__kicker">International</span>
+        <h3 class="us-card__title"><a href="#">À Bruxelles, les Vingt-Sept cherchent un compromis sur l’énergie</a></h3>
+        <p class="us-card__desc">Les négociations se prolongent alors que plusieurs États réclament des garanties.</p>
+      </article>
+      <article class="us-card">
+        <span class="us-card__kicker">Culture</span>
+        <h3 class="us-card__title"><a href="#">Une rétrospective consacrée à la photographie de presse ouvre à Paris</a></h3>
+        <p class="us-card__desc">Plus de deux cents tirages retracent un siècle d’actualité.</p>
+      </article>
+    </section>
+    <aside>
+      <article class="us-card us-card--info">
+        <h3 class="us-card__title">Pourquoi ce texte ne saute pas</h3>
+        <p class="us-card__desc">Avant que la police web n’arrive, une police système redimensionnée par size-adjust et ascent-override occupe exactement la même place.</p>
+      </article>
+      <ul class="us-live-feed" style="margin-top:var(--us-space-6)">
+        <li><time>09:42</time>Le premier ministre s’exprime devant les députés</li>
+        <li><time>09:15</time>Ouverture de la séance publique</li>
+        <li><time>08:50</time>Les syndicats appellent à une mobilisation</li>
+      </ul>
+    </aside>
+  </div>
+</main>
+<script src="../components/components.bundle.js"></script>
+<script>
+  document.querySelector("[data-toggle-theme]").addEventListener("click", function () {
+    var h = document.documentElement;
+    h.dataset.colorMode = h.dataset.colorMode === "dark" ? "light" : "dark";
+  });
+</script>
+</body>
+</html>

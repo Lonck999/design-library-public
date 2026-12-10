@@ -1,0 +1,121 @@
+/* ==========================================================
+   Quiet Editorial — Typography
+
+   ⚠ 全站字重 400，沒有一個粗體字。
+
+     一般網站建立階層靠 font-weight: 700 和主色。
+     這套系統完全不用 —— 階層靠「換字體」與「字級落差」。
+
+   ⚠⚠ 這是硬規則。一個粗體字就會破壞整個安靜感。
+   ========================================================== */
+
+:root {
+  /* ---------- 字級 ---------- */
+  --text-display: 50px;
+  --text-h1:      40px;
+  --text-h2:      32px;
+  --text-h3:      24px;
+  --text-body:    15px;   /* ⚠ 原站數字，見下方說明 */
+  --text-btn:     15px;   /* 按鈕文字，實測三個樣本全是 15px */
+  --text-small:   13px;   /* 介面小字：原站 CSS 出現 179 次，是主要的介面級距 */
+  --text-xs:      11px;   /* ⚠ 原站只出現 2 次，主要是 bundle 自己的最小級距 */
+
+  /* ---------- 行高 ----------
+     ⚠ 反直覺：字級越大，行高比值越小。
+        50px 用 1.04（實際 52px），15px 用 1.33（實際 20px）。
+        大字用 1.4 會讓標題各行離太遠、散掉。 */
+  --leading-display: 1.04;
+  --leading-h1:      1.1;
+  --leading-h2:      1.19;
+  --leading-h3:      1.25;
+  --leading-body:    1.33;
+  --leading-loose:   1.6;   /* 長文用，見下方 */
+
+  /* ---------- 字距 ----------
+     小字要拉開才讀得清楚，大字要收緊才不鬆散 */
+  --tracking-display: -0.01em;
+  --tracking-body:    0;
+  --tracking-label:   0.08em;
+
+  /* ---------- 行寬 ---------- */
+  --measure: 34rem;
+  --measure-wide: 46rem;
+}
+
+/* ==========================================================
+   ⚠ 內文 15px 的適用邊界
+
+   15px 是原站的數字，忠實記錄在這裡。
+   但那個尺寸只適合圖說與短介紹，連續讀三分鐘以上會累。
+
+   要拿它寫長文的話，加上這個 class：
+   ========================================================== */
+
+.qe-longform {
+  --text-body: 17px;
+  --leading-body: var(--leading-loose);
+  --measure: 38rem;
+}
+
+/* ==========================================================
+   四套字的分工
+   ========================================================== */
+
+.qe-display, .qe-h1, .qe-h2, .qe-h3 {
+  font-family: var(--font-display);
+  font-weight: 400;             /* ⚠ 硬規則 */
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.qe-display {
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+}
+.qe-h1 { font-size: var(--text-h1); line-height: var(--leading-h1); letter-spacing: var(--tracking-display); }
+.qe-h2 { font-size: var(--text-h2); line-height: var(--leading-h2); }
+.qe-h3 { font-size: var(--text-h3); line-height: var(--leading-h3); }
+
+/* ---------- 內文：EB Garamond ---------- */
+.qe-text, .qe-prose {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: var(--leading-body);
+  color: var(--color-ink);
+  max-width: var(--measure);
+}
+
+.qe-prose p { margin: 0 0 1.2em; }
+.qe-prose p:last-child { margin-bottom: 0; }
+
+.qe-prose a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 0.5px;   /* 極細底線 */
+}
+.qe-prose a:hover { opacity: .6; }
+
+.qe-prose em { font-style: italic; }
+
+/* ---------- 介面文字：Inter，全大寫，字距拉開 ---------- */
+.qe-label,
+.qe-nav a,
+[data-comp="nav-link"] {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.qe-caption {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+}

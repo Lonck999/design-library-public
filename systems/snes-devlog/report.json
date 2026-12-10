@@ -1,0 +1,361 @@
+{
+  "slug": "snes-devlog",
+  "verifiedAt": "2026-10-07T20:13:42.552Z",
+  "source": "PIXEL DEV LOG — 超任 16-bit 風格技術部落格",
+  "baseline": {
+    "frozen": true,
+    "capturedAt": "2026-09-09T13:57:46.531Z",
+    "ageDays": 28,
+    "updateCount": 0
+  },
+  "scores": {
+    "色彩基準": "2/2",
+    "原站主色覆蓋": "2/2",
+    "排版": "4/4（5 項原站無對應樣本，無法驗證）",
+    "圓角": "通過",
+    "特徵CSS": "8/8"
+  },
+  "issues": [],
+  "detail": {
+    "colorChecks": [
+      {
+        "item": "頁面底色",
+        "original": "#16102B",
+        "reproduced": "#16102B",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "item": "頁面文字色",
+        "original": "#F2ECDD",
+        "reproduced": "#F2ECDD",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "originalColorCoverage": [
+      {
+        "originalColor": "#0A0716",
+        "nearestToken": "edge",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#FFE27A",
+        "nearestToken": "goldHigh",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "typography": [
+      {
+        "item": "h1",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對且字級差距大：原站沒有這個階層的樣本",
+        "original": {
+          "fontSize": "22px",
+          "fontWeight": "700",
+          "lineHeight": 1.7
+        },
+        "reproduced": {
+          "fontSize": "33px",
+          "fontWeight": "400",
+          "lineHeight": 1.35
+        },
+        "fontSizeDiffPct": 50,
+        "lineHeightDiff": -0.35,
+        "weightMatch": false,
+        "ok": null
+      },
+      {
+        "item": "h2",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "同標籤多用途，無法確定該比對哪一個",
+        "original": {
+          "fontSize": "22px",
+          "fontWeight": "700",
+          "lineHeight": 1.7
+        },
+        "reproduced": {
+          "fontSize": "26px",
+          "fontWeight": "400",
+          "lineHeight": 1.35
+        },
+        "fontSizeDiffPct": 18.2,
+        "lineHeightDiff": -0.35,
+        "weightMatch": false,
+        "ok": null
+      },
+      {
+        "item": "h3",
+        "matchedAgainst": "h3",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "22px",
+          "fontWeight": "700",
+          "lineHeight": 1.35
+        },
+        "reproduced": {
+          "fontSize": "22px",
+          "fontWeight": "400",
+          "lineHeight": 1.35
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": false,
+        "ok": true
+      },
+      {
+        "item": "ui-label",
+        "matchedAgainst": "a",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "ui-small",
+        "matchedAgainst": "button",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對跨語意族（caption → interactive）：原站沒有這個階層的樣本，比對基準不成立",
+        "original": {
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "lineHeight": null
+        },
+        "reproduced": {
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": 1.2
+        },
+        "fontSizeDiffPct": -10,
+        "lineHeightDiff": null,
+        "weightMatch": true,
+        "ok": null
+      },
+      {
+        "item": "body-md",
+        "matchedAgainst": "p",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "lineHeight": 1.75
+        },
+        "reproduced": {
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "lineHeight": 1.75
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "body-lg",
+        "matchedAgainst": "p",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "內文次級（body-sm/lg）在原站只擷到一種尺寸做代表",
+        "original": {
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "lineHeight": 1.75
+        },
+        "reproduced": {
+          "fontSize": "17px",
+          "fontWeight": "400",
+          "lineHeight": 1.8
+        },
+        "fontSizeDiffPct": 13.3,
+        "lineHeightDiff": 0.05,
+        "weightMatch": true,
+        "ok": null
+      },
+      {
+        "item": "body-sm",
+        "matchedAgainst": "p",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "lineHeight": 1.75
+        },
+        "reproduced": {
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "lineHeight": 1.75
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "code",
+        "matchedAgainst": "button",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對跨語意族（mono → interactive）：原站沒有這個階層的樣本，比對基準不成立",
+        "original": {
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "lineHeight": null
+        },
+        "reproduced": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.7
+        },
+        "fontSizeDiffPct": 5,
+        "lineHeightDiff": null,
+        "weightMatch": true,
+        "ok": null
+      }
+    ],
+    "radius": {
+      "originalDominant": [
+        "0px"
+      ],
+      "reproduced": [
+        "0px"
+      ],
+      "originalAllZero": true,
+      "reproducedAllZero": true,
+      "svgShapedCount": 0,
+      "ok": true,
+      "note": null
+    },
+    "components": [
+      {
+        "item": "button",
+        "reproducedBg": "#000000",
+        "nearestOriginalBg": null,
+        "deltaE": null,
+        "grade": "n/a",
+        "ok": null,
+        "radius": "0px"
+      },
+      {
+        "item": "button-primary",
+        "reproducedBg": "#F5C542",
+        "nearestOriginalBg": null,
+        "deltaE": null,
+        "grade": "n/a",
+        "ok": null,
+        "radius": "0px"
+      },
+      {
+        "item": "button-active",
+        "reproducedBg": "#211A41",
+        "nearestOriginalBg": null,
+        "deltaE": null,
+        "grade": "n/a",
+        "ok": null,
+        "radius": "0px"
+      }
+    ],
+    "signatureCSS": [
+      {
+        "feature": "inset 陰影",
+        "present": true,
+        "applied": true,
+        "ok": true
+      },
+      {
+        "feature": "box-shadow",
+        "present": true,
+        "applied": true,
+        "ok": true
+      },
+      {
+        "feature": "hover/focus 狀態",
+        "present": true,
+        "applied": null,
+        "ok": true
+      },
+      {
+        "feature": "互動位移 transform",
+        "present": true,
+        "applied": null,
+        "ok": true
+      },
+      {
+        "feature": "漸層",
+        "present": true,
+        "applied": true,
+        "ok": true
+      },
+      {
+        "feature": "body 背景圖層",
+        "present": true,
+        "applied": null,
+        "ok": true
+      },
+      {
+        "feature": "元件邊框",
+        "present": true,
+        "applied": true,
+        "ok": true
+      },
+      {
+        "feature": "steps() 動效",
+        "present": true,
+        "applied": null,
+        "ok": true
+      }
+    ]
+  },
+  "files": {
+    "probe": "probe.html",
+    "probeScreenshot": "probe.png",
+    "originalScreenshot": "../../captures/snes-devlog/viewport.png"
+  }
+}

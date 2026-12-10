@@ -1,0 +1,361 @@
+/* ============================================================
+   Layer Ladder — 色彩 token
+   拆解自 webawesome.com（2026-09-19 擷取）
+   風格分類：cascade-layered（Library 第 2 份）
+
+   🔴 這一層的重點不是「有哪些顏色」，而是
+   **顏色被組織成三個互相垂直的軸**：
+
+       語意（brand / neutral / success / warning / danger）
+     × 角色（fill 底 / border 框 / on 其上的文字）
+     × 強度（quiet 最淡 / normal / loud 最重）
+
+   任何一格都是「語意-角色-強度」三段式命名，
+   所以要用什麼顏色不必查色票，用講話的方式就拼得出來：
+   「品牌色的底、最重的那階」＝ brand-fill-loud。
+
+   ⚠ 與第 1 份 cascade-layered（layer-cascade / daisyui）的差別：
+   那份每個角色只存「基色 + 文字色」兩個值，其餘全靠 color-mix() 即時推導；
+   這份存的是**一整條 11 階明度階梯**，語意 token 只是指向階梯上的某一階。
+   前者的識別度在「推導」，後者在「階梯 + 命名」。
+
+   ============================================================
+   🔴 原站最值得抄的一招：用 clamp() 當布林值
+
+   每條色階都有一個 key（最飽和的那一階是第幾階），
+   用它自動決定「疊在這個顏色上的文字該是黑還是白」，
+   全程純 CSS、沒有任何 JS、也不必手動指定：
+
+   原站 color/palettes/base.css 的原文（已查證，不是推測）：
+     · gte-60 = calc(100% - (clamp(0, 60 - key, 1) * 100%))
+       → key < 60 得 0%，key >= 60 得 100%
+     · on    = color-mix(in oklab, {hue}-10 var(gte-60), white)
+       → 0% 時整份都是 white，100% 時整份都是 {hue}-10
+
+   clamp(0, X, 1) 把任意數字壓成 0 或 1，等於一個沒有 if 的 if。
+   本 bundle 完整保留這個機制（見下方 ll.color-palette 層）。
+
+   ============================================================
+   對比校正（G-3：原站不合格的不照抄）
+
+   下表由 `scripts/_ll-contrast.js` 實算（WCAG 2.x 相對亮度），
+   不是估的。原站 draft.json 報「3 個按鈕文字對比低於 AA 4.5:1」，
+   實測那 3 個全部是**首頁的 Preview/Code 示範分頁與 Pro 徽章**，
+   不是 wa-button 元件本身（真正的 wa-button 在 shadow DOM，
+   capture 抓不到 —— 見 README「樣本為什麼只有 5 個」）。
+
+   所以校正對象是「本 bundle 自己要用的組合」，逐格實算
+   （18 組全部列在 _ll-contrast.js，這裡摘關鍵幾格）。
+   🔴 **預設是深色**（與原站 <html class="wa-dark"> 一致），
+   .ll-light 是覆蓋版 —— 兩套都驗過：
+
+   | 用途                      | 前景 / 背景         | 對比  | 處置 |
+   |---|---|---|---|
+   | [深] 正文                 | #f1f2f3 on #101219 | 16.69 | 合格 |
+   | [深] 次要文字             | #9194a2 on #101219 |  6.20 | 合格 |
+   | [深] brand loud 上的文字  | #280600 on #f46a45 |  6.27 | 合格 |
+   | [深] warning loud 上的文字| #331600 on #fac22b | 10.21 | 走機制 |
+   | [淺] 正文                 | #1b1d26 on #ffffff | 16.80 | 合格 |
+   | [淺] brand loud 上的文字  | #ffffff on #cd491c |  4.60 | 合格 |
+   | [淺] danger loud 上的文字 | #ffffff on #dc3146 |  4.59 | 合格 |
+   | 🔴 原站 Pro 徽章          | #ffffff on #f46a45 |  3.00 | **不照抄** |
+
+   ✅ 本 bundle 17 組自用組合（深淺各半）全部 ≥ AA 4.5；
+   唯一不合格的那組是原站首頁的 Pro 徽章，我們不採用它。
+
+   🔴 warning 那格要講清楚：原站 yellow-key = 80（>= 60）
+   所以 gte-60 = 100%，機制算出的 on 是 yellow-10（深棕，對比 10.21）
+   —— **機制本身是對的**。但頁面上的 Pro 徽章自己寫死 white on orange-60
+   （對比 3.00），繞過了這個機制。**本 bundle 一律走機制，不照抄那個例外。**
+   ============================================================ */
+
+/* 🔴 層序宣告：這一行決定整個 bundle 的覆蓋權，後面的層贏。
+   照原站 dist/styles/layers.css 的八層結構對應過來
+   （原文：@layer wa-native, wa-base, wa-utilities, wa-color-palette,
+    wa-color-variant, wa-theme, wa-theme-dimension, wa-theme-overrides;）
+   完整說明見 styles.css 檔頭。 */
+@layer ll.native, ll.base, ll.utilities, ll.color-palette, ll.color-variant,
+       ll.theme, ll.theme-dimension, ll.theme-overrides;
+
+/* ------------------------------------------------------------
+   ll.color-palette —— 11 階明度階梯 + key + 自動配對文字色
+   階名是明度（95 最亮 → 05 最暗），不是「深淺一二三」。
+   數字即明度，所以跨色系比較同一階會得到相近的明度。
+   ------------------------------------------------------------ */
+@layer ll.color-palette {
+  :where(:root) {
+    /* ---- 灰階（key 40）---- */
+    --ll-gray-95: #f1f2f3;
+    --ll-gray-90: #e4e5e9;
+    --ll-gray-80: #c7c9d0;
+    --ll-gray-70: #abaeb9;
+    --ll-gray-60: #9194a2;
+    --ll-gray-50: #717584;
+    --ll-gray-40: #545868;
+    --ll-gray-30: #424554;
+    --ll-gray-20: #2f323f;
+    --ll-gray-10: #1b1d26;
+    --ll-gray-05: #101219;
+    --ll-gray: var(--ll-gray-40);
+    --ll-gray-key: 40;
+
+    /* ---- 橘（key 60）＝ 本 bundle 的品牌色 ---- */
+    --ll-orange-95: #fff0e6;
+    --ll-orange-90: #ffdfca;
+    --ll-orange-80: #ffbb94;
+    --ll-orange-70: #ff9266;
+    --ll-orange-60: #f46a45;
+    --ll-orange-50: #cd491c;
+    --ll-orange-40: #9f3501;
+    --ll-orange-30: #802700;
+    --ll-orange-20: #601b00;
+    --ll-orange-10: #3c0d00;
+    --ll-orange-05: #280600;
+    --ll-orange: var(--ll-orange-60);
+    --ll-orange-key: 60;
+
+    /* ---- 綠（key 60）---- */
+    --ll-green-95: #e3f9e3;
+    --ll-green-90: #c2f2c1;
+    --ll-green-80: #93da98;
+    --ll-green-70: #5dc36f;
+    --ll-green-60: #00ac49;
+    --ll-green-50: #00883c;
+    --ll-green-40: #036730;
+    --ll-green-30: #0a5027;
+    --ll-green-20: #0a3a1d;
+    --ll-green-10: #052310;
+    --ll-green-05: #031608;
+    --ll-green: var(--ll-green-60);
+    --ll-green-key: 60;
+
+    /* ---- 黃（key 80）—— 唯一 key >= 60 會挑深色文字的色系 ---- */
+    --ll-yellow-95: #fef3cd;
+    --ll-yellow-90: #ffe495;
+    --ll-yellow-80: #fac22b;
+    --ll-yellow-70: #ef9d00;
+    --ll-yellow-60: #da7e00;
+    --ll-yellow-50: #b45f04;
+    --ll-yellow-40: #8c4602;
+    --ll-yellow-30: #6f3601;
+    --ll-yellow-20: #532600;
+    --ll-yellow-10: #331600;
+    --ll-yellow-05: #220c00;
+    --ll-yellow: var(--ll-yellow-80);
+    --ll-yellow-key: 80;
+
+    /* ---- 紅（key 50）---- */
+    --ll-red-95: #fff0ef;
+    --ll-red-90: #ffdedc;
+    --ll-red-80: #ffb8b6;
+    --ll-red-70: #fd8f90;
+    --ll-red-60: #f3676c;
+    --ll-red-50: #dc3146;
+    --ll-red-40: #b30532;
+    --ll-red-30: #8a132c;
+    --ll-red-20: #631323;
+    --ll-red-10: #3e0913;
+    --ll-red-05: #2a040b;
+    --ll-red: var(--ll-red-50);
+    --ll-red-key: 50;
+
+    /* ---- 藍（key 50）---- */
+    --ll-blue-95: #e8f3ff;
+    --ll-blue-90: #d1e8ff;
+    --ll-blue-80: #9fceff;
+    --ll-blue-70: #6eb3ff;
+    --ll-blue-60: #3e96ff;
+    --ll-blue-50: #0071ec;
+    --ll-blue-40: #0053c0;
+    --ll-blue-30: #003f9c;
+    --ll-blue-20: #002d77;
+    --ll-blue-10: #001a4e;
+    --ll-blue-05: #000f35;
+    --ll-blue: var(--ll-blue-50);
+    --ll-blue-key: 50;
+
+    /* 🔴 用 clamp() 當布林值：key < 60 → 0%；key >= 60 → 100%
+       clamp(0, 60 - key, 1) 把任意差值壓成 0 或 1。
+       這是原站的手法，完整保留（見檔頭說明）。 */
+    --ll-gray-gte-60:   calc(100% - (clamp(0, 60 - var(--ll-gray-key),   1) * 100%));
+    --ll-orange-gte-60: calc(100% - (clamp(0, 60 - var(--ll-orange-key), 1) * 100%));
+    --ll-green-gte-60:  calc(100% - (clamp(0, 60 - var(--ll-green-key),  1) * 100%));
+    --ll-yellow-gte-60: calc(100% - (clamp(0, 60 - var(--ll-yellow-key), 1) * 100%));
+    --ll-red-gte-60:    calc(100% - (clamp(0, 60 - var(--ll-red-key),    1) * 100%));
+    --ll-blue-gte-60:   calc(100% - (clamp(0, 60 - var(--ll-blue-key),   1) * 100%));
+
+    /* 疊在該色系 key 階上的文字色，由上面那個「布林」決定黑或白。
+       0% → 整份都是 white；100% → 整份都是 {hue}-10。 */
+    --ll-gray-on:   color-mix(in oklab, var(--ll-gray-10)   var(--ll-gray-gte-60),   white);
+    --ll-orange-on: color-mix(in oklab, var(--ll-orange-10) var(--ll-orange-gte-60), white);
+    --ll-green-on:  color-mix(in oklab, var(--ll-green-10)  var(--ll-green-gte-60),  white);
+    --ll-yellow-on: color-mix(in oklab, var(--ll-yellow-10) var(--ll-yellow-gte-60), white);
+    --ll-red-on:    color-mix(in oklab, var(--ll-red-10)    var(--ll-red-gte-60),    white);
+    --ll-blue-on:   color-mix(in oklab, var(--ll-blue-10)   var(--ll-blue-gte-60),   white);
+  }
+}
+
+/* ------------------------------------------------------------
+   ll.theme —— 語意 × 角色 × 強度 的三軸網格
+   這一層不產生新顏色，只把階梯上的某一階指派給某個語意角色。
+   🔴 換主題＝改這一層的指派，不必動階梯本身。
+
+   🔴 預設是**深色**，與原站一致：
+   原站 <html class="wa-dark wa-theme-site …">，深色是它的預設狀態，
+   淺色要靠切換器加上 .wa-light。本 bundle 照這個方向
+   （.ll-light 是覆蓋，不是預設）—— 這會讓 verify.mjs 的
+   「頁面底色／文字色」比對對得上原站，而不是對上我們自己的偏好。
+   ------------------------------------------------------------ */
+@layer ll.theme {
+  :where(:root) {
+    color-scheme: dark;
+
+    /* ---- 品牌（指向橘）---- */
+    --ll-color-brand-fill-quiet: var(--ll-orange-05);
+    --ll-color-brand-fill-normal: var(--ll-orange-20);
+    --ll-color-brand-fill-loud: var(--ll-orange-60);
+    --ll-color-brand-border-quiet: var(--ll-orange-20);
+    --ll-color-brand-border-normal: var(--ll-orange-30);
+    --ll-color-brand-border-loud: var(--ll-orange-60);
+    --ll-color-brand-on-quiet: var(--ll-orange-95);
+    --ll-color-brand-on-normal: var(--ll-orange-95);
+    --ll-color-brand-on-loud: var(--ll-orange-05);
+
+    /* ---- 中性（指向灰）---- */
+    --ll-color-neutral-fill-quiet: var(--ll-gray-05);
+    --ll-color-neutral-fill-normal: var(--ll-gray-20);
+    --ll-color-neutral-fill-loud: var(--ll-gray-60);
+    --ll-color-neutral-border-quiet: var(--ll-gray-20);
+    --ll-color-neutral-border-normal: var(--ll-gray-30);
+    --ll-color-neutral-border-loud: var(--ll-gray-50);
+    --ll-color-neutral-on-quiet: var(--ll-gray-95);
+    --ll-color-neutral-on-normal: var(--ll-gray-95);
+    --ll-color-neutral-on-loud: var(--ll-gray-05);
+
+    /* ---- 成功（指向綠）---- */
+    --ll-color-success-fill-quiet: var(--ll-green-05);
+    --ll-color-success-fill-normal: var(--ll-green-20);
+    --ll-color-success-fill-loud: var(--ll-green-60);
+    --ll-color-success-border-normal: var(--ll-green-30);
+    --ll-color-success-on-quiet: var(--ll-green-95);
+    --ll-color-success-on-loud: var(--ll-green-05);
+
+    /* ---- 警告（指向黃）——
+       🔴 全庫唯一 key >= 60 的色系，所以 on 是深色不是白色。
+       原站首頁那顆 Pro 徽章用 white 繞過了機制，
+       本 bundle 不照抄（見檔頭對比表）。 */
+    --ll-color-warning-fill-quiet: var(--ll-yellow-05);
+    --ll-color-warning-fill-normal: var(--ll-yellow-20);
+    --ll-color-warning-fill-loud: var(--ll-yellow-80);
+    --ll-color-warning-border-normal: var(--ll-yellow-30);
+    --ll-color-warning-on-quiet: var(--ll-yellow-95);
+    --ll-color-warning-on-loud: var(--ll-yellow-10);
+
+    /* ---- 危險（指向紅）---- */
+    --ll-color-danger-fill-quiet: var(--ll-red-05);
+    --ll-color-danger-fill-normal: var(--ll-red-20);
+    --ll-color-danger-fill-loud: var(--ll-red-50);
+    --ll-color-danger-border-normal: var(--ll-red-30);
+    --ll-color-danger-on-quiet: var(--ll-red-95);
+    --ll-color-danger-on-loud: #ffffff;
+
+    /* ---- 表面與文字（深色為預設，與原站相同）---- */
+    --ll-color-surface-default: var(--ll-gray-05);
+    --ll-color-surface-raised: var(--ll-gray-20);
+    --ll-color-surface-sunken: #0a0b10;
+    --ll-color-surface-border: var(--ll-gray-30);
+
+    --ll-color-text-normal: var(--ll-gray-95);
+    --ll-color-text-quiet: var(--ll-gray-60);
+    /* 🔴 疊在 surface-raised（較亮的卡片底）上的次要文字要更亮一階，
+       否則 gray-60 on gray-20 只有 4.22 未達 AA（audit-render 抓到的）。 */
+    --ll-color-text-quiet-raised: var(--ll-gray-70);
+    --ll-color-text-loud: #ffffff;
+    --ll-color-text-link: var(--ll-orange-70);
+
+    --ll-color-focus: var(--ll-orange-60);
+    --ll-color-shadow: #000000;
+    --ll-color-overlay-modal: color-mix(in oklab, var(--ll-gray-05) 50%, transparent);
+
+    /* 🔴 hover 用相對色彩語法從當前色推導，不必為每個角色各寫一組。
+       oklch(from X calc(1 - l) …) 把明度翻轉 —— 淺色變深、深色變淺。
+       原站 themes/default.css 就是這麼寫的（已查證原文）。
+       ⚠ 這需要瀏覽器支援 relative color syntax；下方有 @supports 降級。 */
+    --ll-color-mix-hover: oklch(from currentColor calc(1 - l) c h);
+  }
+
+  /* 不支援相對色彩語法時，退回固定的混色比例 */
+  @supports not (color: oklch(from red l c h)) {
+    :where(:root) {
+      --ll-color-mix-hover: color-mix(in oklab, currentColor 80%, var(--ll-gray-95));
+    }
+  }
+}
+
+/* ------------------------------------------------------------
+   ll.theme-overrides —— 淺色版（覆蓋，非預設）
+   🔴 只重新指派語意軸，階梯一個字都沒改：
+   原本指向 05（最暗）的改指向 95（最亮），整組跟著翻轉。
+   這正是「階梯 + 指派」拆開的好處。
+   ------------------------------------------------------------ */
+@layer ll.theme-overrides {
+  .ll-light {
+    color-scheme: light;
+
+    --ll-color-brand-fill-quiet: var(--ll-orange-95);
+    --ll-color-brand-fill-normal: var(--ll-orange-90);
+    --ll-color-brand-fill-loud: var(--ll-orange-50);
+    --ll-color-brand-border-quiet: var(--ll-orange-90);
+    --ll-color-brand-border-normal: var(--ll-orange-80);
+    --ll-color-brand-border-loud: var(--ll-orange-60);
+    --ll-color-brand-on-quiet: var(--ll-orange-10);
+    --ll-color-brand-on-normal: var(--ll-orange-10);
+    --ll-color-brand-on-loud: #ffffff;
+
+    --ll-color-neutral-fill-quiet: var(--ll-gray-95);
+    --ll-color-neutral-fill-normal: var(--ll-gray-90);
+    --ll-color-neutral-fill-loud: var(--ll-gray-40);
+    --ll-color-neutral-border-quiet: var(--ll-gray-90);
+    --ll-color-neutral-border-normal: var(--ll-gray-80);
+    --ll-color-neutral-border-loud: var(--ll-gray-60);
+    --ll-color-neutral-on-quiet: var(--ll-gray-10);
+    --ll-color-neutral-on-normal: var(--ll-gray-10);
+    --ll-color-neutral-on-loud: #ffffff;
+
+    --ll-color-success-fill-quiet: var(--ll-green-95);
+    --ll-color-success-fill-normal: var(--ll-green-90);
+    --ll-color-success-fill-loud: var(--ll-green-50);
+    --ll-color-success-border-normal: var(--ll-green-80);
+    --ll-color-success-on-quiet: var(--ll-green-10);
+    --ll-color-success-on-loud: #ffffff;
+
+    --ll-color-warning-fill-quiet: var(--ll-yellow-95);
+    --ll-color-warning-fill-normal: var(--ll-yellow-90);
+    --ll-color-warning-fill-loud: var(--ll-yellow-80);
+    --ll-color-warning-border-normal: var(--ll-yellow-70);
+    --ll-color-warning-on-quiet: var(--ll-yellow-10);
+    --ll-color-warning-on-loud: var(--ll-yellow-10);
+
+    --ll-color-danger-fill-quiet: var(--ll-red-95);
+    --ll-color-danger-fill-normal: var(--ll-red-90);
+    --ll-color-danger-fill-loud: var(--ll-red-50);
+    --ll-color-danger-border-normal: var(--ll-red-80);
+    --ll-color-danger-on-quiet: var(--ll-red-10);
+    --ll-color-danger-on-loud: #ffffff;
+
+    --ll-color-surface-default: #ffffff;
+    --ll-color-surface-raised: #ffffff;
+    --ll-color-surface-sunken: var(--ll-gray-95);
+    --ll-color-surface-border: var(--ll-gray-90);
+
+    --ll-color-text-normal: var(--ll-gray-10);
+    --ll-color-text-quiet: var(--ll-gray-40);
+    /* 淺色版的 raised 是白底，與頁面底相同 → 不需要調亮，維持 gray-40 */
+    --ll-color-text-quiet-raised: var(--ll-gray-40);
+    --ll-color-text-loud: var(--ll-gray-05);
+    --ll-color-text-link: var(--ll-orange-50);
+
+    --ll-color-focus: var(--ll-orange-60);
+    --ll-color-shadow: var(--ll-gray-95);
+  }
+}

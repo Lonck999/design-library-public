@@ -1,0 +1,82 @@
+/* ==========================================================
+   Quiet Editorial — Colors
+
+   ⚠ 四個顏色，其中兩個是白。
+
+     #DBDED5 是整套系統唯一有彩度的顏色（HSL 80°, 12%, 85%）。
+     它極淡 —— 跟白底的對比只有 1.36，只夠讓人感覺到
+     「這是另一個區塊」，不會形成視覺切割。
+
+   ⚠⚠ 不要提高它的飽和度。一旦變成明顯的綠色，
+      整個安靜感就沒了。
+   ========================================================== */
+
+:root {
+  /* ---------- 全部的顏色 ---------- */
+  --color-bg:        #FFFFFF;   /* 頁面底 —— 實測 effectiveBackground 就是白 */
+  --color-surface:   #DBDED5;   /* 鼠尾草綠灰，區塊底色 */
+  --color-surface-2: #F7F7F7;   /* 更淡的分區 */
+  --color-panel:     #F2F2F2;   /* 導覽面板底（實測 .SiteNav__background）*/
+  --color-ink:       #000000;   /* 全部文字，對比 21 */
+  --color-ink-muted: #6E6E6E;   /* 次要資訊。原站 CSS 出現 4 次，白底 5.10 ✓AA */
+  --color-ink-dim:   #6F6F6F;   /* 標籤、時間。白底 5.02 ✓AA / #F7F7F7 4.69 ✓AA
+                                   ⚠ 舊值 #8C8C8C 白底只有 3.36，不到 AA。
+                                     這個色**原站沒有**（CSS 裡查無字面值），
+                                     是 bundle 補的，所以直接改成過關的值。 */
+  --color-border:    #E3E3E3;   /* 需要線的時候只用這個 */
+  --color-on-dark:   #FFFFFF;   /* 深色區塊上的文字 */
+  --color-dark:      #000000;   /* 反白區塊 */
+
+  /* 語意別名 */
+  --color-link:       var(--color-ink);
+  --color-link-hover: var(--color-ink-muted);
+}
+
+/* ==========================================================
+   深色模式
+
+   ⚠ 原站沒有深色模式（實測 probe-theme：單一主題）。
+     這是為了 bundle 完整性補的。
+
+     這套系統的深色模式特別難做：它的識別來自「大量留白」，
+     而深色模式的黑底不會給人「空」的感覺，反而顯得重。
+
+     所以底色用 #16161A（帶一點藍的深灰）而不是純黑，
+     surface 保留一絲綠調維持系統識別。
+   ========================================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg:        #16161A;   /* 不用純黑 —— 純黑會讓留白變壓迫 */
+    --color-surface:   #23261F;   /* 綠調保留，但壓暗 */
+    --color-surface-2: #1E1E22;
+    --color-panel:     #1A1A1E;
+    --color-ink:       #EDEDE8;   /* 略帶暖調的白，配合綠灰 */
+    --color-ink-muted: #9A9A94;
+    --color-ink-dim:   #8F8F88;   /* 舊值 #75756F 在 #16161A 上只有 3.89，不到 AA */
+    --color-border:    #2E2E33;   /* 比淺色模式亮一階 */
+    /* 🔴 反白區塊（.qe-dark）不可跟著主題反轉（2026-09-09 修正）。
+       原本寫成「深色下 dark=淺、on-dark=深」，結果 .qe-dark 變成
+       #EDEDE8 底配 #EDEDE8 字 —— 對比 1.00，整段消失。
+       `--color-dark` 指的是「這個區塊是深的」，不是「跟 ink 相反」；
+       它在兩個主題裡都該是深色，只是深色主題下要比 bg 更深，
+       否則區塊與頁面融在一起看不出邊界（#000 vs bg #16161A 只差 1.16）。
+       與 monocle-editorial 的 --color-ink-inverse 同型，見 G-41。 */
+    --color-dark:      #000000;   /* 比 bg #16161A 更深，拉出層次 */
+    --color-on-dark:   #FFFFFF;   /* on #000000 = 21.00 */
+  }
+}
+
+[data-theme="dark"] {
+  --color-bg:        #16161A;
+  --color-surface:   #23261F;
+  --color-surface-2: #1E1E22;
+  --color-panel:     #1A1A1E;
+  --color-ink:       #EDEDE8;
+  --color-ink-muted: #9A9A94;
+  --color-ink-dim:   #8F8F88;
+  --color-border:    #2E2E33;
+  /* 見上方 @media 區塊的完整說明。兩處必須一致。 */
+  --color-dark:      #000000;
+  --color-on-dark:   #FFFFFF;
+}

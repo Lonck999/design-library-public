@@ -1,0 +1,182 @@
+/* ══════════════════════════════════════════════════════════════
+   Chain Brake — 基礎元素與版面
+   拆解自 heroui.com，擷取 2026-10-10。
+   風格分類 scroll-boundary —— 第 1 份（1/2）
+
+   這個檔案**不碰邊界行為** —— 那全部在 tokens/boundary.css。
+   這裡只負責「讓 examples 看起來像原站」。
+   ══════════════════════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  /* 🔴 不在 html/body 上寫 overscroll-behavior。
+     那是最常見的誤用：為了修 iOS 橡皮筋而整頁加 contain，
+     結果連「下拉更新」一起關掉，而且本維度要講的是
+     **容器的邊界**不是**整頁的邊界**。
+     原站實測 html 與 body 的 overscroll-behavior 都是 auto。 */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cb-bg);
+  color: var(--cb-ink);
+  font-family: var(--cb-font);
+  font-size: var(--cb-text-base);
+  line-height: var(--cb-lh-base);
+  font-weight: var(--cb-weight-regular);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, pre {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--cb-text-3xl);
+  line-height: var(--cb-lh-3xl);
+  font-weight: var(--cb-weight-bold);
+  letter-spacing: var(--cb-tracking-tight);   /* 原站實測 -1.2px @48px */
+}
+
+h2 {
+  font-size: var(--cb-text-lg);
+  line-height: var(--cb-lh-lg);
+  font-weight: var(--cb-weight-semibold);
+}
+
+h3 {
+  font-size: var(--cb-text-base);
+  line-height: var(--cb-lh-base);
+  font-weight: var(--cb-weight-semibold);
+}
+
+p {
+  font-size: var(--cb-text-lg);
+  line-height: var(--cb-lh-lg);
+}
+
+small, .cb-small {
+  font-size: var(--cb-text-xs);
+  line-height: var(--cb-lh-xs);
+}
+
+code, pre, .cb-mono {
+  font-family: var(--cb-font-mono);
+  font-size: var(--cb-text-sm);
+}
+
+a {
+  color: var(--cb-accent-ink);
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+/* 🔴 focus 一律可見。本 bundle 大量使用鍵盤捲動示範，
+   focus ring 被裁掉會讓「鍵盤捲動是正常的」這個主張看不出來。 */
+:focus-visible {
+  outline: 2px solid var(--cb-accent);
+  outline-offset: 2px;
+  border-radius: var(--cb-radius-sm);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--cb-line);
+  margin: var(--cb-space-5) 0;
+}
+
+/* ── 版面 ──────────────────────────────────────────────────── */
+
+.cb-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cb-container {
+  width: 100%;
+  max-width: var(--cb-container);
+  margin-inline: auto;
+  padding-inline: var(--cb-space-5);
+}
+
+/* 原站 sticky header 實測高 56px、top 0、z-index 40 */
+.cb-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: var(--cb-space-4);
+  background: color-mix(in oklab, var(--cb-bg) 80%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--cb-line);
+}
+
+.cb-header__brand {
+  font-weight: var(--cb-weight-bold);
+  font-size: var(--cb-text-base);
+  letter-spacing: var(--cb-tracking-tight);
+}
+
+.cb-header__nav {
+  display: flex;
+  gap: var(--cb-space-4);
+  margin-inline-start: auto;
+  font-size: var(--cb-text-sm);
+}
+
+.cb-header__nav a { color: var(--cb-ink-muted); }
+.cb-header__nav a:hover { color: var(--cb-ink); text-decoration: none; }
+
+.cb-main {
+  flex: 1;
+  padding-block: var(--cb-space-10);
+  display: grid;
+  gap: var(--cb-space-10);
+}
+
+.cb-footer {
+  border-top: 1px solid var(--cb-line);
+  padding-block: var(--cb-space-4);
+  color: var(--cb-ink-muted);
+  font-size: var(--cb-text-xs);
+}
+
+.cb-section {
+  display: grid;
+  gap: var(--cb-space-4);
+}
+
+.cb-section__head {
+  display: grid;
+  gap: var(--cb-space-1);
+}
+
+.cb-section__note {
+  color: var(--cb-ink-muted);
+  font-size: var(--cb-text-sm);
+  line-height: var(--cb-lh-sm);
+}
+
+.cb-grid {
+  display: grid;
+  gap: var(--cb-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+/* 原站生效斷點：640 h1 30→36、1024 h1 36→48（實測） */
+@media (max-width: 1023px) {
+  h1 { font-size: 36px; line-height: 40px; }
+}
+
+@media (max-width: 639px) {
+  h1 { font-size: 30px; line-height: 36px; }
+  .cb-container { padding-inline: var(--cb-space-4); }
+}

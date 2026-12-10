@@ -1,0 +1,503 @@
+/* Verdant Form — 表單狀態（本 bundle 的識別，其他檔案都是襯托）
+ * 拆解自 matcha.mizu.sh，擷取 2026-09-27。原站授權 MIT。
+ *
+ * ══════════════════════════════════════════════════════════════
+ * 主張：**狀態不是你設的，是瀏覽器已經知道的。**
+ *
+ *   ❌ 一般做法：JS 監聽 blur → 驗證 → `el.classList.add("is-invalid")`
+ *                → CSS 寫 `.is-invalid { border-color: red }`
+ *   ✅ 本做法：  CSS 直接問瀏覽器 `:user-invalid`
+ *
+ *   差別不只是少寫 JS。`:user-invalid` 的語意是
+ *   **「使用者已經互動過、而且現在是無效的」** ——
+ *   它不會在頁面一載入就把所有必填欄位塗紅（那是 `:invalid` 的行為），
+ *   也不會在使用者還在打字的第一個字元就跳錯。
+ *   那個「什麼時候該報錯」的判斷，自己實作要寫幾十行且各家不一致，
+ *   瀏覽器已經幫你定義好了。
+ *
+ * 🔴 選這個站的量測理由（可重跑）：
+ *      bash scripts/_gap3-2026-09-27.sh          ← 缺席維度
+ *      node scripts/_cand-form-2026-09-27.mjs …  ← 10 個候選站
+ *    庫內 45 份 bundle 沒有任何一份以表單狀態為主題；
+ *    直覺上最該有的 designsystem.digital.gov / spectrum.adobe.com /
+ *    atlassian.design 的 :user-invalid 全部是 0（它們用 JS 控 class）。
+ * ══════════════════════════════════════════════════════════════ */
+
+/* ──────────────────────────────────────────────────────────────
+   1. 🔴 驗證態：兩個方向都要有，只寫錯誤那半是不完整的
+   ────────────────────────────────────────────────────────────── */
+
+/* 🔴 排除清單不是為了好看，每一個都有理由：
+ *     [type=radio] [type=checkbox] —— 它們的「無效」是整組的事
+ *                                     （required radio 群組），
+ *                                     單獨把某一顆塗紅會指錯對象
+ *     [type=range]                 —— range 永遠有值，不可能無效
+ *     [type=submit] [type=image]   —— 那是按鈕，不是輸入
+ *   ⚠ 用 :not() 一次列完而不是逐個寫規則：漏掉一個的後果是
+ *     「某種 input 的錯誤態默默不顯示」，而那不會有任何訊號。 */
+input:not([type="radio"], [type="checkbox"], [type="range"],
+          [type="submit"], [type="image"]):user-invalid,
+select:user-invalid,
+textarea:user-invalid,
+/* 雙寫：探針頁與元件庫用 data-comp／class，原站用裸標籤（G-2）*/
+[data-comp="input"]:user-invalid,
+.vf-input:user-invalid {
+  border: var(--vf-border) solid var(--vf-danger);
+}
+
+/* 🔴 成功態不是裝飾。沒有它，使用者改對了也不知道自己改對了 ——
+ *   只能靠「紅色消失」這個「缺席的訊號」推論，而缺席很難察覺。
+ *   ⚠ 這是全庫唯一一份用 :user-valid 的 bundle
+ *     （_gap3-2026-09-27.sh 實測 bundle=0 / capture=0）。 */
+input:not([type="radio"], [type="checkbox"], [type="range"],
+          [type="submit"], [type="image"]):user-valid,
+select:user-valid,
+textarea:user-valid,
+[data-comp="input"]:user-valid,
+.vf-input:user-valid {
+  border: var(--vf-border) solid var(--vf-success);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   2. 🔴 父層讀子元素的狀態（:has()）—— 這是第二個識別
+   ────────────────────────────────────────────────────────────── */
+
+/* label 是 input 的**父層**，卻要反映 input 的狀態。
+ * 在 :has() 之前這件事 CSS 做不到，只能：
+ *   ① 把 class 加在 label 上（那就得由 JS 維護兩邊同步），或
+ *   ② 把 input 放前面用 `+` 選相鄰兄弟（那會綁死 DOM 順序）。
+ * :has() 讓「誰是狀態的來源」與「誰要變樣子」解耦。 */
+
+.vf-label {
+  position: relative;
+  display: table;              /* 🔴 不是 block —— 見下方說明 */
+  margin: 0 0 var(--vf-space-l);
+}
+
+/* 🔴 `display: table` 是刻意的：table 會收縮到內容寬度，
+ *   所以 label 的點擊區**剛好包住文字與控制項**，
+ *   不會像 block 那樣延伸到整行寬（那會讓使用者點到空白處也觸發）。
+ *   ⚠ 例外：內含 textarea 時改回 block，因為 textarea 要撐滿寬度。 */
+.vf-label:has(> textarea) {
+  display: block;
+}
+
+/* 必填星號：由 input 的 required 屬性推導，不是手打在文字裡 */
+.vf-label:has(> :is(input, textarea, select):required)::before {
+  position: absolute;
+  left: -0.6rem;
+  color: var(--vf-danger);
+  content: "*";
+}
+
+/* 🔴 停用態往上傳染：input 被停用時，**整個 label 一起變灰**。
+ *   只把 input 變灰的話，旁邊的文字仍然是正常顏色與 pointer 游標，
+ *   使用者會一直去點它。 */
+.vf-label:has(> :is(input, textarea, select, button):disabled) {
+  color: var(--vf-muted);
+  cursor: not-allowed;
+}
+
+.vf-label:has(> :is(input, textarea, button)) {
+  cursor: pointer;
+}
+
+/* 🔴 錯誤態也往上傳染（本 bundle 在原站基礎上多做的一層，明確標示）。
+ *   原站只讓 input 自己變紅；label 文字跟著變色讓錯誤在
+ *   「視線停留的地方」也看得到 —— 使用者看的是標籤不是邊框。
+ *   ⚠ 這是**加一層**不是改機制：狀態來源仍然是 :user-invalid。 */
+.vf-label:has(> :is(input, select, textarea):user-invalid) {
+  color: var(--vf-danger);
+}
+
+/* label 裡的輔助說明：用 <small>，靠 content:"\a" 換行而不是額外的 div */
+.vf-label > small {
+  color: var(--vf-muted);
+}
+/* 🔴 `content: "\a"` + `white-space: pre` ＝ 用偽元素插入換行。
+ *   這樣說明文字可以寫在 label 內任何位置而不需要包 wrapper，
+ *   DOM 保持扁平。 */
+.vf-label > small:first-child::before,
+.vf-label > small:first-child::after {
+  content: "\a";
+  white-space: pre;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   3. 控制項基底
+   ────────────────────────────────────────────────────────────── */
+
+.vf-input,
+.vf-select,
+.vf-textarea,
+.vf-button,
+[data-comp="input"] {
+  display: block;
+  box-sizing: border-box;
+  border: var(--vf-border) solid var(--vf-bd-muted);
+  border-radius: var(--vf-radius);
+  margin-top: var(--vf-space-2xs);
+  background: var(--vf-bg-default);
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: var(--vf-lh-body);
+  /* 🔴 transition 只有 border-color，不是 all。
+   *   原站 23 條互動規則裡沒有任何一條寫 all ——
+   *   逐項列舉的理由是：`all` 會把 `content`、`width` 這種
+   *   不該被補間的屬性也拉進來，而那只在某些瀏覽器上出問題。 */
+  transition: border-color var(--vf-duration);
+}
+
+.vf-input,
+.vf-textarea { width: 100%; }
+
+.vf-textarea {
+  width: calc(100% - var(--vf-space-l));
+  padding: var(--vf-space-s);
+  appearance: none;
+  cursor: text;
+  resize: none;
+}
+
+.vf-input:not([type="radio"], [type="checkbox"]) {
+  position: relative;
+  min-height: 1.5rem;
+  padding: var(--vf-space-2xs) var(--vf-space-s);
+}
+
+.vf-select {
+  width: 100%;
+  padding: 0.35rem var(--vf-space-s);
+  text-transform: none;
+}
+
+/* hover 只換邊框色 —— 不動位置、不動底色、不加陰影 */
+.vf-input:not(:disabled):hover,
+.vf-textarea:hover,
+.vf-select:hover {
+  border-color: var(--vf-accent);
+}
+
+/* 🔴 停用態用**底色**表達，不是降透明度。
+ *   opacity 會把文字一起弄糊，在小字級上直接不可讀；
+ *   換底色則保持文字對比。
+ *   ⚠ 例外是按鈕：原站按鈕用 opacity: .5，因為按鈕本來就沒有底色
+ *     （見下方 .vf-button:disabled）—— 同一個概念、兩種實作，
+ *     取決於那個元件的底色是不是它的身分。 */
+.vf-input:disabled,
+.vf-select:disabled,
+.vf-textarea:disabled {
+  background-color: var(--vf-bg-muted);
+  cursor: not-allowed;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   4. 🔴 勾選態：形狀承載語意，選中靠「邊框長厚」而非換色
+   ────────────────────────────────────────────────────────────── */
+
+.vf-input[type="radio"],
+.vf-input[type="checkbox"] {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin: 0 var(--vf-space-2xs);
+  vertical-align: middle;
+  appearance: none;
+}
+
+/* 方＝可複選、圓＝單選。這是形狀在講規則，不是裝飾。 */
+.vf-input[type="checkbox"] { border-radius: var(--vf-radius-none); }
+.vf-input[type="radio"] {
+  border-width: var(--vf-border-strong);
+  border-radius: 50%;
+}
+
+/* 🔴 radio 選中：邊框從 2px 長到 0.25rem，中心留白變成一個點。
+ *   沒有換底色、沒有加圖示 —— 所以在 forced-colors 模式下
+ *   （系統把顏色全部換掉）**粗細差異仍然存在**。
+ *   對照：靠 background 上色的做法在那個模式下會整個消失。 */
+.vf-input[type="radio"]:checked {
+  border-width: var(--vf-border-checked);
+  border-color: var(--vf-accent);
+}
+
+.vf-input[type="checkbox"]:checked {
+  border-color: var(--vf-accent);
+  background: var(--vf-accent);
+}
+
+/* 勾號用 mask 而非 background-image：mask 吃 background 的顏色，
+ * 所以勾號會自動跟著 --vf-on-role 走，不必為深淺主題各準備一張圖。 */
+.vf-input[type="checkbox"]:checked::before {
+  position: absolute;
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  background: var(--vf-on-role);
+  content: "";
+  mask: center center / 75% no-repeat;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M11.78.22a.75.75 0 0 1 0 1.06L4.52 8.54a.75.75 0 0 1-1.06 0L.2 5.29a.75.75 0 1 1 1.06-1.07l2.73 2.73L10.72.22a.75.75 0 0 1 1.06 0Z' fill='white'/%3E%3C/svg%3E");
+}
+
+/* 🔴 未定態（一組子項只勾了一部分時的父勾選框）。
+ *   實測 :indeterminate 在全庫 bundle 只有 layer-cascade 附帶出現 2 次。
+ *   它不能用「勾」也不能用「空」表示 —— 那是第三種狀態，要有自己的記號。 */
+.vf-input[type="checkbox"]:indeterminate {
+  border-color: var(--vf-accent);
+  background: var(--vf-accent);
+}
+.vf-input[type="checkbox"]:indeterminate::before {
+  position: absolute;
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  background: var(--vf-on-role);
+  content: "";
+  /* 一條橫槓，不是勾 */
+  mask: center center / 60% 2px no-repeat;
+  mask-image: linear-gradient(currentColor, currentColor);
+}
+
+.vf-input[type="radio"]:disabled,
+.vf-input[type="checkbox"]:disabled {
+  background-color: var(--vf-bd-muted);
+}
+.vf-input[type="checkbox"]:disabled { border-color: transparent; }
+
+/* ──────────────────────────────────────────────────────────────
+   5. 原生元件用自己的偽元素上色（不重造）
+   ────────────────────────────────────────────────────────────── */
+
+/* 🔴 range 用 accent-color 一行搞定，不是自己刻 ::-webkit-slider-thumb。
+ *   代價是失去細部控制，換到的是：鍵盤操作、觸控手勢、
+ *   forced-colors、螢幕閱讀器全部免費且正確。
+ *   ⚠ 庫內 axis-recursive / optical-index 走的是另一條路
+ *     （::-webkit-slider-*，4 次）—— 那兩份需要非標準的視覺，
+ *     本份需要的是「正確」。兩種都對，但理由必須說得出來。 */
+.vf-input[type="range"] {
+  height: 0.5rem;
+  border: transparent;
+  margin: var(--vf-space-m) 0;
+  accent-color: var(--vf-accent);
+  appearance: auto;
+  background: var(--vf-bg-subtle);
+}
+
+/* 檔案選擇鈕：::file-selector-button 是唯一能改它的方式
+ * （全庫 bundle 出現 0 次，原站 capture 87 次）。
+ * ⚠ hover 態要寫在 `input:hover::file-selector-button` 而不是
+ *   `::file-selector-button:hover` —— 後者只在指標**正好在按鈕上**時觸發，
+ *   而使用者的心智模型是整個控制項。 */
+.vf-input[type="file"]::file-selector-button {
+  border: var(--vf-border) solid var(--vf-bd-muted);
+  border-radius: var(--vf-radius);
+  background: transparent;
+  color: var(--vf-accent);
+  font: inherit;
+}
+.vf-input[type="file"]:hover::file-selector-button {
+  background: var(--vf-accent);
+  color: var(--vf-on-role);
+}
+
+/* 🔴 meter 的三階語意色 —— 這是「角色色各自獨立」最好的例子。
+ *   meter 有 low/high/optimum 三個屬性，瀏覽器據此把值分成
+ *   最佳／次佳／最差三檔，**而且會依 optimum 在哪一側自動反轉**
+ *   （磁碟用量越低越好、電量越高越好，同一套 CSS 兩種語意）。
+ *   自己用 div + width% 做的進度條做不到這件事。
+ *   ⚠ 前綴無法合併寫：webkit 與 moz 的選擇器一個在偽元素、
+ *     一個在偽類，寫在同一條規則裡會讓整條被丟棄。 */
+.vf-meter,
+.vf-progress,
+meter,
+progress {
+  overflow: hidden;
+  width: 100%;
+  height: 0.5rem;
+  border: transparent;
+  border-radius: var(--vf-radius-half);
+  margin: var(--vf-space-s) 0;
+  appearance: none;
+  background: var(--vf-bg-subtle);
+}
+
+progress { vertical-align: baseline; }
+progress::-webkit-progress-value { background-color: currentColor; }
+progress::-moz-progress-bar { background-color: currentColor; }
+meter::-webkit-meter-inner-element { position: relative; display: block; }
+meter::-webkit-meter-bar,
+progress::-webkit-progress-bar {
+  border: transparent;
+  background: var(--vf-bg-subtle);
+}
+meter::-webkit-meter-optimum-value        { background: var(--vf-success); }
+meter::-webkit-meter-suboptimum-value     { background: var(--vf-attention); }
+meter::-webkit-meter-even-less-good-value { background: var(--vf-danger); }
+meter:-moz-meter-optimum::-moz-meter-bar         { background: var(--vf-success); }
+meter:-moz-meter-sub-optimum::-moz-meter-bar     { background: var(--vf-attention); }
+meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--vf-danger); }
+
+/* <output>：計算結果不是輸入欄，用虛線框表示「這格你不能改」 */
+.vf-output,
+output {
+  padding: var(--vf-space-2xs) var(--vf-space-s);
+  border: var(--vf-border-strong) dashed var(--vf-bd-muted);
+  border-radius: var(--vf-radius);
+  background: var(--vf-bg-default);
+  font: inherit;
+  line-height: var(--vf-lh-body);
+  user-select: all;   /* 🔴 點一下全選 —— 那個值多半是要被複製的 */
+}
+
+/* ──────────────────────────────────────────────────────────────
+   6. 分組：fieldset 比欄位重
+   ────────────────────────────────────────────────────────────── */
+
+.vf-form,
+form {
+  overflow: auto;
+  padding: var(--vf-space-l);
+  border-radius: var(--vf-radius);
+  margin: 0 auto var(--vf-space-l);
+  background: var(--vf-bg-muted);
+}
+
+.vf-fieldset,
+fieldset {
+  padding: var(--vf-space-s) var(--vf-space-l);
+  border: var(--vf-border-strong) solid var(--vf-bd-muted);
+  border-radius: var(--vf-radius);
+  margin-bottom: var(--vf-space-l);
+}
+
+.vf-fieldset > legend,
+legend {
+  padding: 0 var(--vf-space-s);
+  font-weight: var(--vf-weight-label);
+}
+
+/* 🔴 整組著色：fieldset 只換 color，邊框用 currentColor 跟著走。
+ *   一個角色只要改一個屬性 —— 這是七個語意角色能只寫七行的原因。 */
+.vf-fieldset.accent    { color: var(--vf-accent); }
+.vf-fieldset.active    { color: var(--vf-active); }
+.vf-fieldset.variant   { color: var(--vf-variant); }
+.vf-fieldset.success   { color: var(--vf-success); }
+.vf-fieldset.attention { color: var(--vf-attention); }
+.vf-fieldset.severe    { color: var(--vf-severe); }
+.vf-fieldset.danger    { color: var(--vf-danger); }
+.vf-fieldset:is(.accent, .active, .variant, .success,
+                .attention, .severe, .danger) {
+  border-color: currentColor;
+}
+
+/* 最後一個元素收掉底部間距（垂直韻律由每個區塊自己負責，見 scale.css）*/
+:is(.vf-form, .vf-label):last-child { margin-bottom: 0; }
+
+/* ──────────────────────────────────────────────────────────────
+   7. 按鈕：底色留給狀態，靜止態只有框
+   ────────────────────────────────────────────────────────────── */
+
+.vf-button,
+[data-comp="button"],
+[data-comp="button-primary"] {
+  display: inline-block;
+  padding: var(--vf-space-2xs) var(--vf-space-m);
+  border: var(--vf-border) solid currentColor;
+  border-radius: var(--vf-radius);
+  margin: var(--vf-space-2xs) var(--vf-space-3xs);
+  background: transparent;
+  color: var(--vf-accent);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  text-transform: none;
+  transition: background var(--vf-duration),
+              color var(--vf-duration),
+              filter var(--vf-duration);
+}
+
+/* 🔴 靜止態一律透明底 —— 因為**底色被保留給狀態用**。
+ *   hover 時才填滿：那一刻底色的意思是「你正指著這個」。
+ *   如果靜止就有底色，hover 只能再加深一階，
+ *   於是「有底色」同時代表兩件事，狀態語言就糊了。 */
+.vf-button:not(:disabled):hover,
+.vf-button:not(:disabled):active {
+  border-color: transparent;
+  background: var(--vf-accent);
+  color: var(--vf-on-role);
+}
+
+.vf-button.default:not(:disabled):is(:hover, :active)   { background: var(--vf-default);   color: var(--vf-contrast); }
+.vf-button.accent:not(:disabled):is(:hover, :active)    { background: var(--vf-accent); }
+.vf-button.active:not(:disabled):is(:hover, :active)    { background: var(--vf-active); }
+.vf-button.variant:not(:disabled):is(:hover, :active)   { background: var(--vf-variant); }
+.vf-button.success:not(:disabled):is(:hover, :active)   { background: var(--vf-success); }
+.vf-button.attention:not(:disabled):is(:hover, :active) { background: var(--vf-attention); }
+.vf-button.severe:not(:disabled):is(:hover, :active)    { background: var(--vf-severe); }
+.vf-button.danger:not(:disabled):is(:hover, :active)    { background: var(--vf-danger); }
+
+.vf-button.default    { color: var(--vf-default); }
+.vf-button.active     { color: var(--vf-active); }
+.vf-button.variant    { color: var(--vf-variant); }
+.vf-button.success    { color: var(--vf-success); }
+.vf-button.attention  { color: var(--vf-attention); }
+.vf-button.severe     { color: var(--vf-severe); }
+.vf-button.danger,
+.vf-button[type="reset"] { color: var(--vf-danger); }
+
+/* 按下去：亮度降一階。這是唯一一個不換顏色的回饋 ——
+ * 因為「按下」是瞬間的，換色會在放開時閃一下。 */
+.vf-button:not(:disabled):active { filter: brightness(80%); }
+
+.vf-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;   /* 見第 3 節：按鈕沒有底色可換，所以只能降透明度 */
+}
+
+/* ──────────────────────────────────────────────────────────────
+   8. 焦點與無障礙
+   ────────────────────────────────────────────────────────────── */
+
+/* 🔴 :focus-visible 不是 :focus —— 滑鼠點擊不該出現焦點框，
+ *   鍵盤 Tab 必須出現。瀏覽器已經知道兩者的差別。 */
+:is(.vf-input, .vf-select, .vf-textarea, .vf-button,
+    [data-comp="input"], [data-comp="button"]):focus-visible {
+  outline: var(--vf-border-strong) solid var(--vf-accent);
+  outline-offset: var(--vf-border);
+}
+
+/* 🔴 強制對比模式（Windows 高對比 / forced-colors）。
+ *   這個模式會把**所有顏色**換成系統色盤 —— 於是所有靠顏色表達的
+ *   狀態全部失效。所以在這個模式下，狀態必須改由**形狀**表達。
+ *   ⚠ 全庫 bundle 對 forced-colors 的支援是 0 次（原站 capture 160 次）。
+ *   ⚠ 不要寫 `forced-color-adjust: none` 去「保住」自己的顏色 ——
+ *     那正好破壞使用者開這個模式的目的。 */
+@media (forced-colors: active) {
+  .vf-input:user-invalid,
+  .vf-select:user-invalid,
+  .vf-textarea:user-invalid {
+    /* 顏色會被系統接管，改用「雙線框」讓錯誤仍然看得出來 */
+    border-style: double;
+    border-width: var(--vf-border-checked);
+  }
+  .vf-input:user-valid,
+  .vf-select:user-valid,
+  .vf-textarea:user-valid {
+    border-style: solid;
+    border-width: var(--vf-border-strong);
+  }
+  .vf-button:disabled { opacity: 1; }  /* opacity 在這個模式下不可靠 */
+}
+
+/* 🔴 減少動態：0.2s 的顏色補間對前庭敏感者不構成問題，
+ *   但一律關掉仍是正確的預設 —— 判準是「這個動畫有沒有傳遞資訊」，
+ *   這裡的 transition 只是柔化，關掉不損失任何東西。 */
+@media (prefers-reduced-motion: reduce) {
+  .vf-input, .vf-select, .vf-textarea, .vf-button,
+  [data-comp="input"], [data-comp="button"] {
+    transition: none;
+  }
+}

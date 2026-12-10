@@ -1,0 +1,234 @@
+/* ==========================================================
+   Wobble Orchard — Colors
+
+   拆解自 innocentdrinks.co.uk（2026-08-30）。
+
+   ⚠⚠ 這套系統最重要的一件事：**顏色是「水果」，不是「語意」。**
+
+     原站的 CSS 沒有 --color-primary / --color-danger 這種東西。
+     它有 35 個以水果與自然物命名的色 token：
+       grass / berry / apple / almond / broccoli / mango / banana /
+       bud / lime / sky / glacier / guava / spinach / blackcurrant …
+
+     這是刻意的：innocent 的每支產品有自己的顏色，
+     頁面區塊跟著產品走，**同一顆按鈕在不同頁面是不同顏色**。
+     用法是 `.btn-grass`、`.txt-color-berry` 這種**組合式**類別，
+     不是「主色/次色」的階層。
+
+     → 所以本 bundle 保留水果命名，另外**加一層語意別名**指向其中幾個。
+       想換整站色調，改語意別名即可，不必動水果色票。
+
+   ⚠ 底色是 #FFFDF1（奶油白）不是 #FFFFFF。
+     整頁截圖實測：#FFFDF1 佔 19.8%、#FFFFFF 佔 18.6% —— 兩個都在用，
+     但 #FFFDF1 是**頁面底**，#FFFFFF 是**卡片/浮層**。搞反的話
+     卡片會消失在背景裡（兩者只差一點點黃，但那是「紙」與「螢幕」的差別）。
+
+   ── 底色是怎麼確定的（這一段是防線，不是註解）──
+
+     原站 body / html **都沒有 background-color**（AEM 把底色畫在
+     .cmp-container 上，而且是一張張手繪 SVG）。
+     extract.mjs 第一次跑的時候 fallback 成 #000000，
+     宣告「主題 dark、底色 #000000、對比 21」——**完全錯誤**。
+
+     用整頁截圖做像素統計才抓到：近黑只佔 **0.11%**，奶油白佔 19.8%。
+     已修 extract.mjs（fallback 時改用實測 backgrounds[0]），
+     但這裡再寫一次，因為**下一個 AEM 站還會遇到**。
+   ========================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- 結構色 ---------- */
+  --color-bg:      #FFFDF1;   /* 原站 cloud-background —— 頁面底，奶油白 */
+  --color-surface: #FFFFFF;   /* 原站 white —— 卡片與浮層 */
+  --color-ink:     #212721;   /* 原站 sharpie-black，對比 14.94 ✓ */
+  --color-ink-dim: #55604F;   /* 次要文字，對比 7.16 ✓（實測定值，非估算） */
+  --color-line:    #212721;   /* 描邊跟著墨色，沒有灰邊 */
+  --color-grey:    #9AA394;   /* 停用狀態 */
+
+  /* ---------- 水果色票（原站 35 色，全部照抄）----------
+     ⚠ 這些是**原始值**，直接拿來當文字色或底色前先看下面的配對表。
+        原站自己也不是每個都達標 —— 它靠「大色塊配深字」規避。 */
+  --fruit-grass:        #527525;
+  --fruit-apple:        #74AA50;
+  --fruit-lime:         #A1D884;
+  --fruit-bud:          #CBF4A6;
+  --fruit-broccoli:     #00966C;
+  --fruit-spinach:      #00573F;
+  --fruit-algae:        #279989;
+  --fruit-spirulina:    #006269;
+  --fruit-water:        #00A7B5;
+  --fruit-glacier:      #67D2DF;
+  --fruit-sky:          #71C5E8;
+  --fruit-ocean:        #007398;
+  --fruit-berry:        #E03E52;
+  --fruit-red:          #B30838;
+  --fruit-dark-red:     #9C2235;
+  --fruit-guava:        #F67599;
+  --fruit-pink:         #F67599;
+  --fruit-dark-pink:    #D55183;
+  --fruit-peach:        #FFB1BB;
+  --fruit-grape:        #8E3A80;
+  --fruit-blackcurrant: #7A4183;
+  --fruit-mango:        #FF9E1B;
+  --fruit-orange:       #E87722;
+  --fruit-burnt:        #E07322;
+  --fruit-rust:         #BD4200;
+  --fruit-banana:       #FFC845;
+  --fruit-oat:          #EED484;
+  --fruit-magnolia:     #FFEBC0;
+  --fruit-almond:       #AB5C57;
+  --fruit-wood:         #3D2C17;
+  --fruit-daisy:        #F8FAFB;
+  --fruit-cloud:        #DDE5ED;
+  --fruit-white:        #FFFFFF;
+
+  /* ---------- 深色水果 / 淺色水果 ----------
+     🔴 **這是這份 bundle 最容易做錯的地方，所以拆成兩組。**
+
+     KNOWN-ISSUES 反覆記載的教訓：彩色 token 要拆「底色用 / 文字用」。
+     innocent 的水果色票剛好把這件事攤開來 ——
+
+       深色水果（grass/berry/ocean/grape…）：當底配**白字** ✓，當文字畫在奶油底上也 ✓
+       淺色水果（banana/bud/sky/peach…）：當底只能配**墨字**，
+                                          當文字**完全不能用**（對比 1.2~2.1）
+
+     實測（對白字 / 對墨字 / 當文字畫在 #FFFDF1 上）：
+       grass  #527525   5.34 ✓ / 2.85 ✗ / 5.23 ✓
+       berry  #E03E52   4.22 ✗ / 3.62 ✗ / 4.13 ✗   ← ⚠ 兩邊都不到 4.5
+       banana #FFC845   1.54 ✗ / 9.88 ✓ / 1.51 ✗
+       bud    #CBF4A6   1.23 ✗ / 12.37 ✓ / 1.21 ✗
+
+     ⚠ berry 是**兩邊都不過**的那種色（白字 4.22、墨字 3.62）。
+        原站拿它當大色塊配白字 —— 那是原站的無障礙缺陷，不是可抄的做法。
+        本 bundle 另備一個壓暗版供「需要 berry 且要配白字」時使用。 */
+
+  /* 可安全配白字的深色水果（全部 ≥4.5） */
+  --surface-grass:    #527525;   /* 白字 5.34 */
+  --surface-ocean:    #007398;   /* 白字 5.38 */
+  --surface-grape:    #8E3A80;   /* 白字 6.85 */
+  --surface-red:      #B30838;   /* 白字 6.98 */
+  --surface-spinach:  #00573F;   /* 白字 8.62 */
+  --surface-almond:   #AB5C57;   /* 白字 4.77 */
+  --surface-rust:     #BD4200;   /* 白字 5.33 */
+  --surface-berry:    #C32439;   /* ⚠ 原 #E03E52 壓暗版，白字 5.93 ✓ */
+
+  /* 只能配墨字的淺色水果（墨字全部 ≥4.5） */
+  --tint-banana:   #FFC845;   /* 墨字 9.88 */
+  --tint-bud:      #CBF4A6;   /* 墨字 12.37 */
+  --tint-lime:     #A1D884;   /* 墨字 9.20 */
+  --tint-mango:    #FF9E1B;   /* 墨字 7.38 */
+  --tint-sky:      #71C5E8;   /* 墨字 7.88 */
+  --tint-peach:    #FFB1BB;   /* 墨字 8.90 */
+  --tint-oat:      #EED484;   /* 墨字 10.45 */
+  --tint-magnolia: #FFEBC0;   /* 墨字 13.00 */
+  --tint-cloud:    #DDE5ED;   /* 墨字 11.99 */
+
+  /* ---------- 語意別名 ----------
+     想換整站色調就改這幾行，不要去動上面的水果色票。 */
+  --color-primary:         var(--fruit-grass);      /* 文字用：奶油底 5.23 ✓ */
+  --color-primary-surface: var(--surface-grass);    /* 底色用：白字 5.34 ✓ */
+  --color-on-primary:      #FFFFFF;
+  --color-accent:          var(--surface-berry);    /* 文字用：奶油底 5.81 ✓ */
+  --color-accent-surface:  var(--surface-berry);
+  --color-on-accent:       #FFFFFF;
+  --color-tint:            var(--tint-bud);         /* 大面積淺色區塊底 */
+  --color-on-tint:         var(--color-ink);
+
+  /* 🔴 畫在「水果淺色底」上的文字色 —— **兩套主題都不變**。
+
+     理由：--tint-* 是固定的淺色（bud/banana/sky…），
+     深色主題**不會**把它們換掉（水果在暗處不會變色，見下方說明）。
+     所以畫在它們上面的文字永遠要是墨色。
+
+     ⚠ 不可以用 var(--color-ink)：那個在深色主題會翻成奶油白，
+        於是「奶油白畫在淺綠底上」＝ 對比 1.21，完全讀不到。
+
+     ⚠ 也不要靠 [data-theme="dark"] 覆蓋來補救 ——
+        那能過瀏覽器實測，卻讓「底色固定但文字色會翻」這個矛盾
+        留在 token 層。**把不變的東西宣告成不變的**，比事後覆蓋可靠。 */
+  --ink-on-tint: #212721;
+
+  /* ---------- 狀態 ----------
+     ⚠ 用水果色票裡本來就有的色，不要自己編一組。
+        broccoli #00966C 白字只有 3.76，所以取 spinach 當成功色。 */
+  --color-ok:    #00573F;   /* spinach，奶油底 8.45 ✓ */
+  --color-warn:  #BD4200;   /* rust，奶油底 5.22 ✓ */
+  --color-error: #B30838;   /* red，奶油底 6.84 ✓ */
+
+  /* ---------- 手繪筆觸 ----------
+     ⚠ 描邊 3px 是原站實測值（.button-background 的 stroke-width）。
+        1px 會讓整個手繪感消失 —— 太細看起來像沒畫完的線框。 */
+  --stroke-w: 3px;
+  --stroke-w-thin: 2px;
+}
+
+/* ==========================================================
+   深色模式 = 夜晚的果園，不是「反轉的紙」
+
+   ⚠⚠ 原站**沒有深色模式**（probe-theme 實測：dualTheme false、
+      沒有 prefers-color-scheme、沒有切換 class）。這是本 bundle 加的。
+
+   直接把奶油白換成黑會出事，原因跟這套系統的本質有關：
+   它的顏色是**水果**，水果在暗處不會變成螢光色。
+
+   所以深色版的作法是：
+     紙 → 深橄欖黑（帶綠，不是中性黑，呼應 sharpie-black 的偏綠）
+     墨 → 奶油白
+     水果 → **改用淺色水果**（lime / bud / banana），不是把深色水果調亮
+
+   🔴 這一條是關鍵：淺色底時 primary 用 grass（深綠），
+      深色底時 primary 換成 lime（淺綠）—— **換的是色票裡的另一個成員，
+      不是同一個色調亮**。這樣才維持「顏色來自真實水果」的前提。
+
+   ⚠ 隨之而來：深色時 primary 當底必須配**墨字**（淺綠底配白字只有 1.7）。
+      所以 --color-on-primary 在深色區塊要跟著翻，這正是
+      KNOWN-ISSUES「彩色 token 要拆底色用／文字用」的實例。
+   ========================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg:      #1A1F17;   /* 深橄欖黑 */
+  --color-surface: #242A20;
+  --color-ink:     #FFFDF1;   /* 對比 16.43 ✓ */
+  --color-ink-dim: #B9BFB0;   /* 對比 8.90 ✓ */
+  --color-line:    #FFFDF1;
+  --color-grey:    #5C6356;
+
+  /* 深色底改用淺色水果 —— 換成員，不是調亮 */
+  --color-primary:         var(--fruit-lime);   /* 對比 10.12 ✓ */
+  --color-primary-surface: var(--fruit-lime);
+  --color-on-primary:      #1A1F17;             /* ⚠ 翻成墨字 */
+  --color-accent:          var(--fruit-guava);  /* 對比 6.33 ✓ */
+  --color-accent-surface:  var(--fruit-guava);
+  --color-on-accent:       #1A1F17;             /* ⚠ 同上 */
+  --color-tint:            #2E3628;             /* 深色版的淺色區塊 = 稍亮的底 */
+  --color-on-tint:         var(--color-ink);
+
+  --color-ok:    #A1D884;   /* lime，對比 10.12 ✓ */
+  --color-warn:  #FF9E1B;   /* mango，對比 8.11 ✓ */
+  --color-error: #F67599;   /* guava，對比 6.33 ✓ */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg:      #1A1F17;
+    --color-surface: #242A20;
+    --color-ink:     #FFFDF1;
+    --color-ink-dim: #B9BFB0;
+    --color-line:    #FFFDF1;
+    --color-grey:    #5C6356;
+    --color-primary:         #A1D884;
+    --color-primary-surface: #A1D884;
+    --color-on-primary:      #1A1F17;
+    --color-accent:          #F67599;
+    --color-accent-surface:  #F67599;
+    --color-on-accent:       #1A1F17;
+    --color-tint:            #2E3628;
+    --color-on-tint:         #FFFDF1;
+    --color-ok:    #A1D884;
+    --color-warn:  #FF9E1B;
+    --color-error: #F67599;
+  }
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console Grid — Distributions</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  /* 僅此頁的版面樣式 */
+  .app-top {
+    display: flex; align-items: center; gap: var(--cg-space-static-m);
+    block-size: 57px;                    /* 實測原站 header 高 57px */
+    padding-inline: var(--cg-space-static-l);
+    background: var(--cg-bg-inverse);
+    color: var(--cg-text-inverse);
+  }
+  .app-top strong { font-weight: 700; }
+  .app-top nav { margin-inline-start: auto; display: flex; gap: var(--cg-space-static-m); }
+  .app-top nav a { color: #C6C6CD; font-size: var(--cg-fs-body); }
+  .app-top nav a:hover { color: #FFFFFF; }
+
+  .app-shell {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--cg-space-scaled-l);
+    padding: var(--cg-space-scaled-xl);
+    background: var(--cg-bg-page);
+    min-block-size: calc(100vh - 57px);
+  }
+  /* 實測原站斷點：689px 讓出側欄，1020px 起側欄固定 280px */
+  @media (min-width: 1020px) {
+    .app-shell { grid-template-columns: 280px 1fr; }
+  }
+  .app-nav a {
+    display: block;
+    padding-block: var(--cg-space-scaled-xxs);
+    padding-inline: var(--cg-space-static-m);
+    color: var(--cg-text);
+    border-inline-start: 2px solid transparent;
+    border-radius: 0;
+  }
+  .app-nav a:hover { background: var(--cg-row-hover); text-decoration: none; }
+  .app-nav a[aria-current="page"] {
+    border-inline-start-color: var(--cg-primary);
+    color: var(--cg-primary);
+    font-weight: 700;
+  }
+  .page-head { display: flex; align-items: baseline; gap: var(--cg-space-static-s); margin-block-end: var(--cg-space-scaled-m); }
+  .page-head p { color: var(--cg-text-subtle); margin: 0; }
+
+  .density-note {
+    font-size: var(--cg-fs-small);
+    color: var(--cg-text-subtle);
+    padding: var(--cg-space-scaled-s) var(--cg-space-scaled-l);
+    border-block-start: 1px solid var(--cg-border-subtle);
+  }
+  .table-scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+
+<header class="app-top">
+  <strong>Console Grid</strong>
+  <nav>
+    <a href="#">Services</a>
+    <a href="#">Support</a>
+    <a href="#">Account</a>
+  </nav>
+</header>
+
+<div class="app-shell">
+
+  <aside class="cg-panel app-nav" style="align-self:start;padding-inline:0">
+    <h3 style="padding-inline:var(--cg-space-static-m);margin-block-end:var(--cg-space-scaled-xs)">CloudFront</h3>
+    <a href="#" aria-current="page">Distributions</a>
+    <a href="#">Origin access</a>
+    <a href="#">Functions</a>
+    <a href="#">Policies</a>
+    <a href="#">Reports &amp; analytics</a>
+  </aside>
+
+  <main>
+    <div class="page-head">
+      <h1>Distributions</h1>
+      <p>10 of 1,284</p>
+    </div>
+
+    <div id="table-slot" class="cg-stack"></div>
+  </main>
+
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var CG = window.ConsoleGrid;
+
+  var columns = [
+    { label: 'Distribution ID', sortable: true, sorted: 'asc' },
+    { label: 'Domain name', sortable: true },
+    { label: 'Origin' },
+    { label: 'Status' },
+    { label: 'Requests (24h)', numeric: true, sortable: true },
+    { label: 'Data out', numeric: true }
+  ];
+
+  function st(tone, label) { return { html: CG.Status({ tone: tone, label: label }) }; }
+
+  var rows = [
+    ['E1A2B3C4D5E6F7', 'd1x2y3.cloudfront.net', 's3-prod-assets',   st('success','Deployed'),   '4,128,904', '812.4 GB'],
+    ['E2B3C4D5E6F7A8', 'd4a5b6.cloudfront.net', 'alb-api-prod',     st('warning','Deploying'),  '2,904,117', '441.9 GB'],
+    ['E3C4D5E6F7A8B9', 'd7c8d9.cloudfront.net', 's3-media-bucket',  st('success','Deployed'),   '1,662,038', '2.1 TB'],
+    ['E4D5E6F7A8B9C0', 'de0f1a.cloudfront.net', 'alb-web-staging',  st('danger','Failed'),      '0',         '0 B'],
+    ['E5E6F7A8B9C0D1', 'db2c3d.cloudfront.net', 's3-static-site',   st('success','Deployed'),   '984,551',   '77.3 GB'],
+    ['E6F7A8B9C0D1E2', 'de4f5a.cloudfront.net', 'ec2-legacy-01',    st('inactive','Disabled'),  '0',         '0 B'],
+    ['E7A8B9C0D1E2F3', 'db6c7d.cloudfront.net', 's3-backup-eu',     st('success','Deployed'),   '512,003',   '18.8 GB'],
+    ['E8B9C0D1E2F3A4', 'de8f9a.cloudfront.net', 'alb-api-eu',       st('success','Deployed'),   '388,210',   '54.2 GB'],
+    ['E9C0D1E2F3A4B5', 'db0c1d.cloudfront.net', 's3-logs-archive',  st('warning','Deploying'),  '91,447',    '9.6 GB'],
+    ['E0D1E2F3A4B5C6', 'de2f3a.cloudfront.net', 'ec2-batch-runner', st('inactive','Disabled'),  '0',         '0 B']
+  ];
+
+  var toolbar = CG.Toolbar({
+    left: [
+      CG.Input({ placeholder: 'Find distributions', ariaLabel: 'Find distributions' }),
+      CG.Badge({ tone: 'info', label: '2 filters' })
+    ],
+    right: [
+      CG.Button({ label: 'Preferences' }),
+      CG.Button({ label: 'View details' }),
+      CG.Button({ label: 'Create distribution', variant: 'primary' })
+    ]
+  });
+
+  var tableHtml = '<div class="table-scroll">' +
+    CG.Table({ columns: columns, rows: rows, selectedIndexes: [2], stickyHeader: true }) +
+    '</div>';
+
+  /* ── 預設密度 ── */
+  var normal = CG.TableContainer({
+    title: 'Distributions',
+    count: '1,284',
+    toolbar: toolbar,
+    body: tableHtml,
+    footer: CG.Pagination({ total: 5, current: 1 }) +
+      '<p class="density-note">預設密度：儲存格水平內縮 = <code>scaled-l</code> 20px − 1px 邊框</p>'
+  });
+
+  /* ── 同一份表格，外面包 .cg-context-compact-table ──
+     ⚠ Table() 完全沒有收到任何 density 參數。
+       密度是容器層的事，元件不知道自己被放在哪。 */
+  var compact = '<div class="cg-context-compact-table">' +
+    CG.TableContainer({
+      title: 'Distributions（compact）',
+      count: '1,284',
+      toolbar: toolbar,
+      body: tableHtml,
+      footer: CG.Pagination({ total: 5, current: 1 }) +
+        '<p class="density-note">緊湊密度：<code>scaled-l</code> 被重新指向 <code>m</code>（16px），' +
+        '<strong>但 static 與基底尺標完全沒動</strong> —— ' +
+        '所以圖示間距、焦點環仍是原本的距離。</p>'
+    }) + '</div>';
+
+  document.getElementById('table-slot').innerHTML = normal + compact;
+}());
+</script>
+
+</body>
+</html>

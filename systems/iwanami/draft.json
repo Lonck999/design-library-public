@@ -1,0 +1,838 @@
+{
+  "slug": "iwanami",
+  "source": {
+    "url": "https://api.example.com/",
+    "title": "岩波書店",
+    "capturedAt": "2026-09-27T19:13:49.966Z",
+    "style": "vertical-writing",
+    "note": "東亞直排排版：h2 區塊標題用 writing-mode: vertical-rl，實測 computed 6 個直排元素（_vw-live-2026-09-28.mjs）。缺席維度量測見 _gap-2026-09-28.sh"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-09-27T19:18:50.383Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "light",
+    "pageBackground": "#EFEFEF",
+    "pageBackgroundFrom": "body",
+    "pageBackgroundImage": "url(\"https://api.example.com/images/org/bg.jpg\")",
+    "pageInk": "#222222",
+    "bodyContrast": 13.84
+  },
+  "palette": [
+    {
+      "hex": "#222222",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 13.3
+      },
+      "usedAs": [
+        "button-text",
+        "text"
+      ],
+      "weight": 2570,
+      "contrastOnPageBg": 13.84,
+      "isNeutral": true
+    },
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "button-text",
+        "background",
+        "card-bg"
+      ],
+      "weight": 1058,
+      "contrastOnPageBg": 1.15,
+      "isNeutral": true
+    },
+    {
+      "hex": "#EFEFEF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 93.7
+      },
+      "usedAs": [
+        "card-bg",
+        "background",
+        "border",
+        "button-bg"
+      ],
+      "weight": 965,
+      "contrastOnPageBg": 1,
+      "isNeutral": true
+    },
+    {
+      "hex": "#999999",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 60
+      },
+      "usedAs": [
+        "text",
+        "border"
+      ],
+      "weight": 385,
+      "contrastOnPageBg": 2.48,
+      "isNeutral": true
+    },
+    {
+      "hex": "#EEEEEE",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 93.3
+      },
+      "usedAs": [
+        "background",
+        "button-bg"
+      ],
+      "weight": 304,
+      "contrastOnPageBg": 1.01,
+      "isNeutral": true
+    },
+    {
+      "hex": "#B5B5B5",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 71
+      },
+      "usedAs": [
+        "background",
+        "button-bg"
+      ],
+      "weight": 302,
+      "contrastOnPageBg": 1.78,
+      "isNeutral": true
+    },
+    {
+      "hex": "#555555",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 33.3
+      },
+      "usedAs": [
+        "background",
+        "button-text"
+      ],
+      "weight": 281,
+      "contrastOnPageBg": 6.48,
+      "isNeutral": true
+    },
+    {
+      "hex": "#7B7B7B",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 48.2
+      },
+      "usedAs": [
+        "text",
+        "button-text"
+      ],
+      "weight": 280,
+      "contrastOnPageBg": 3.68,
+      "isNeutral": true
+    },
+    {
+      "hex": "#000000",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+      },
+      "usedAs": [
+        "button-text"
+      ],
+      "weight": 200,
+      "contrastOnPageBg": 18.26,
+      "isNeutral": true
+    },
+    {
+      "hex": "#E5901C",
+      "hsl": {
+        "h": 35,
+        "s": 79.4,
+        "l": 50.4
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 180,
+      "contrastOnPageBg": 2.19,
+      "isNeutral": false
+    },
+    {
+      "hex": "#AFAFAF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 68.6
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 105,
+      "contrastOnPageBg": 1.91,
+      "isNeutral": true
+    },
+    {
+      "hex": "#2D95D9",
+      "hsl": {
+        "h": 204,
+        "s": 69.4,
+        "l": 51.4
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 100,
+      "contrastOnPageBg": 2.85,
+      "isNeutral": false
+    },
+    {
+      "hex": "#A8826D",
+      "hsl": {
+        "h": 21,
+        "s": 25.3,
+        "l": 54.3
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 90,
+      "contrastOnPageBg": 3,
+      "isNeutral": false
+    },
+    {
+      "hex": "#C85179",
+      "hsl": {
+        "h": 340,
+        "s": 52,
+        "l": 55.1
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 80,
+      "contrastOnPageBg": 3.72,
+      "isNeutral": false
+    },
+    {
+      "hex": "#D7003A",
+      "hsl": {
+        "h": 344,
+        "s": 100,
+        "l": 42.2
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 70,
+      "contrastOnPageBg": 4.62,
+      "isNeutral": false
+    },
+    {
+      "hex": "#46B515",
+      "hsl": {
+        "h": 102,
+        "s": 79.2,
+        "l": 39.6
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 60,
+      "contrastOnPageBg": 2.32,
+      "isNeutral": false
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#E5901C",
+      "hsl": {
+        "h": 35,
+        "s": 79.4,
+        "l": 50.4
+      },
+      "usedAs": [
+        "text"
+      ]
+    },
+    {
+      "hex": "#2D95D9",
+      "hsl": {
+        "h": 204,
+        "s": 69.4,
+        "l": 51.4
+      },
+      "usedAs": [
+        "text"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "Inter, \"Noto Sans JP\", sans-serif",
+    "monoStack": null,
+    "allStacks": [
+      {
+        "stack": "Inter, \"Noto Sans JP\", sans-serif",
+        "count": 236
+      },
+      {
+        "stack": "\"Noto Serif JP\", serif",
+        "count": 40
+      }
+    ],
+    "elements": {
+      "h2": {
+        "fontFamily": "\"Noto Serif JP\", serif",
+        "fontSize": "30px",
+        "fontWeight": "900",
+        "lineHeight": "36px",
+        "letterSpacing": "15px",
+        "textTransform": null,
+        "lineHeightRatio": 1.2
+      },
+      "h3": {
+        "fontFamily": "\"Noto Serif JP\", serif",
+        "fontSize": "20px",
+        "fontWeight": "900",
+        "lineHeight": "24px",
+        "letterSpacing": "1px",
+        "textTransform": null,
+        "lineHeightRatio": 1.2
+      },
+      "p": {
+        "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+        "fontSize": "20px",
+        "fontWeight": "600",
+        "lineHeight": "28px",
+        "letterSpacing": "1px",
+        "textTransform": null,
+        "lineHeightRatio": 1.4
+      },
+      "a": {
+        "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "19.2px",
+        "letterSpacing": "1px",
+        "textTransform": null,
+        "lineHeightRatio": 1.2
+      },
+      "li": {
+        "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "16.8px",
+        "letterSpacing": "1px",
+        "textTransform": null,
+        "lineHeightRatio": 1.2
+      },
+      "body": {
+        "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "19.2px",
+        "letterSpacing": "1px",
+        "textTransform": null,
+        "lineHeightRatio": 1.2
+      }
+    }
+  },
+  "spacing": {
+    "base": null,
+    "baseConfidence": null,
+    "steps": [
+      5,
+      7,
+      10,
+      14,
+      15,
+      17,
+      20,
+      22,
+      24,
+      30
+    ],
+    "sampleCount": 12,
+    "sampleWeight": 626,
+    "measured": false,
+    "reason": "最佳候選 5 的整除率僅 0.28（< 0.5），這批數值不構成等差尺標 —— 可能是 clamp(rem) 之類的流體尺標",
+    "containerMaxWidth": 1390
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 0.96,
+    "steps": [
+      0,
+      7,
+      8,
+      15,
+      20,
+      22
+    ],
+    "sampleCount": 6,
+    "sampleWeight": 1291,
+    "measured": true,
+    "hasPill": true,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "English",
+        "backgroundColor": "#B5B5B5",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "0px 0px 0px 10px",
+        "padding": "0px 14px 0px 16px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 2.05,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "カート\n        新刊案内\n        書誌検索\n    ",
+        "backgroundColor": null,
+        "backgroundImage": "url(\"data:image/svg+xml;utf8,<svg id=\\\"icon\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" xmlns:xlink=\\\"http://www.w3.org/1999/xlink\\\" width=\\\"22.125\\\" height=\\\"20.443\\\" viewBox=\\\"0 0 22.",
+        "textColor": "#FFFFFF",
+        "borderRadius": "18px",
+        "padding": "0px 20px 0px 50px",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "letterSpacing": "1px",
+        "textTransform": null,
+        "border": "1px solid rgb(153, 153, 153)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 1.15,
+        "contrastBasis": "page-background"
+      },
+      {
+        "sample": "カート",
+        "backgroundColor": null,
+        "backgroundImage": "url(\"data:image/svg+xml;utf8,<svg id=\\\"icon\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" xmlns:xlink=\\\"http://www.w3.org/1999/xlink\\\" width=\\\"22.125\\\" height=\\\"20.443\\\" viewBox=\\\"0 0 22.",
+        "textColor": "#222222",
+        "borderRadius": "18px",
+        "padding": "0px 20px 0px 50px",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "letterSpacing": "1px",
+        "textTransform": null,
+        "border": "1px solid rgb(153, 153, 153)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 13.84,
+        "contrastBasis": "page-background"
+      },
+      {
+        "sample": "詳細検索",
+        "backgroundColor": "#EEEEEE",
+        "backgroundImage": "url(\"https://api.example.com/images/org/icon_search_detail.svg\")",
+        "textColor": "#555555",
+        "borderRadius": "7px",
+        "padding": "0px 13px 0px 36px",
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "letterSpacing": "1px",
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 6.43,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "すべて",
+        "backgroundColor": null,
+        "backgroundImage": "linear-gradient(to top, rgb(255, 255, 255) 1px, rgba(0, 0, 0, 0) 1px, rgba(0, 0, 0, 0))",
+        "textColor": "#000000",
+        "borderRadius": "0px",
+        "padding": "22px 30px 16px 30px",
+        "fontSize": "16px",
+        "fontWeight": "900",
+        "letterSpacing": "1px",
+        "textTransform": null,
+        "border": "1px solid rgb(112, 112, 112)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 18.26,
+        "contrastBasis": "page-background"
+      },
+      {
+        "sample": "人文・社会科学書",
+        "backgroundColor": "#EFEFEF",
+        "backgroundImage": null,
+        "textColor": "#7B7B7B",
+        "borderRadius": "0px",
+        "padding": "17px 25px 10px 25px",
+        "fontSize": "16px",
+        "fontWeight": "900",
+        "letterSpacing": "1px",
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 3.68,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "岩波文庫トップへ",
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "textColor": "#222222",
+        "borderRadius": "22px 0px 0px",
+        "padding": "20px 35px 15px 35px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": "1px",
+        "textTransform": null,
+        "border": "1px solid rgb(175, 175, 175)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 13.84,
+        "contrastBasis": "page-background"
+      },
+      {
+        "sample": "ランキング一覧へ",
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "textColor": "#222222",
+        "borderRadius": "15px",
+        "padding": "18px 0px 18px 0px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": "1px",
+        "textTransform": null,
+        "border": "1px solid rgb(128, 128, 128)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 13.84,
+        "contrastBasis": "page-background"
+      }
+    ],
+    "cards": [
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": "rgb(170, 170, 170) 0px 0px 6px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 52px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#EFEFEF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "30px 0px 30px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": "rgba(0, 0, 0, 0.16) 0px 3px 6px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#EFEFEF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "30px 0px 30px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": "rgba(0, 0, 0, 0.16) 0px 3px 6px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#EFEFEF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "30px 0px 30px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": "rgba(0, 0, 0, 0.16) 0px 3px 6px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#EFEFEF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "30px 0px 30px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": "rgba(0, 0, 0, 0.16) 0px 3px 6px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      }
+    ]
+  },
+  "signature": {
+    "notes": [
+      "元件使用漸層背景",
+      "body 有背景圖層（漸層/圖樣/網格）",
+      "hover/active 有位移或縮放（實體按壓感）",
+      "原站有 1 組自訂 CSS 動畫（sp-anime）——可完整複製，務必寫進特徵 CSS",
+      "存在全圓角（pill）元件",
+      "明顯的字距調整：h2 15px"
+    ],
+    "css": {
+      "shadows": [
+        "rgba(0, 0, 0, 0.16) 2px 2px 4px 0px",
+        "rgba(0, 0, 0, 0.16) 0px 3px 6px 0px",
+        "rgba(0, 0, 0, 0.16) 5px 5px 6px 0px",
+        "rgb(170, 170, 170) 0px 0px 6px 0px"
+      ],
+      "gradients": [
+        "linear-gradient(to top, rgb(255, 255, 255) 1px, rgba(0, 0, 0, 0) 1px, rgba(0, 0, 0, 0))"
+      ],
+      "bodyBackgroundImage": "url(\"https://api.example.com/images/org/bg.jpg\")",
+      "transitions": [
+        "all | 0.3s | ease",
+        "all | 0.2s | ease",
+        "opacity | 0.3s | ease"
+      ],
+      "interactionStates": [
+        {
+          "selector": "a:hover",
+          "declarations": {
+            "color": "var(--sub-color1)"
+          }
+        },
+        {
+          "selector": "a:hover img",
+          "declarations": {
+            "opacity": "0.9"
+          }
+        },
+        {
+          "selector": "#gnavi .genre > a:hover::after",
+          "declarations": {
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": ""
+          }
+        },
+        {
+          "selector": "#gnavi .genre ul li > a:hover",
+          "declarations": {
+            "background-color": "rgb(225, 233, 235)",
+            "color": "var(--main-color1)"
+          }
+        },
+        {
+          "selector": "#gnavi .genre .branches ul li a:hover",
+          "declarations": {
+            "background-color": "rgb(197, 211, 212)"
+          }
+        },
+        {
+          "selector": ".specificGenre a:hover",
+          "declarations": {
+            "text-decoration-line": "underline",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".booklist .wrap .item .author li a:hover",
+          "declarations": {
+            "text-decoration-line": "underline",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".moreLink:hover",
+          "declarations": {
+            "background-color": "rgb(255, 255, 255)",
+            "color": "rgb(0, 0, 0)",
+            "border-top-width": "1px",
+            "border-right-width": "1px",
+            "border-bottom-width": "1px",
+            "border-left-width": "1px",
+            "border-top-style": "solid",
+            "border-right-style": "solid",
+            "border-bottom-style": "solid",
+            "border-left-style": "solid",
+            "border-top-color": "rgb(0, 0, 0)",
+            "border-right-color": "rgb(0, 0, 0)",
+            "border-bottom-color": "rgb(0, 0, 0)",
+            "border-left-color": "rgb(0, 0, 0)",
+            "border-image-source": "none",
+            "border-image-slice": "100%",
+            "border-image-width": "1",
+            "border-image-outset": "0",
+            "border-image-repeat": "stretch"
+          }
+        },
+        {
+          "selector": ".cms a:hover",
+          "declarations": {
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": "#eyecatch .swiper-slide a:hover img",
+          "declarations": {
+            "transform-origin": "center top",
+            "transform": "scale(1.02, 1.02)"
+          }
+        },
+        {
+          "selector": "#newbook .inner .block .booklist .item .author li a:hover",
+          "declarations": {
+            "text-decoration-line": "underline",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".gsc-search-button-v2, .gsc-search-button-v2:hover, .gsc-search-button-v2:focus",
+          "declarations": {
+            "border-top-color": "rgb(102, 102, 102)",
+            "border-right-color": "rgb(102, 102, 102)",
+            "border-bottom-color": "rgb(102, 102, 102)",
+            "border-left-color": "rgb(102, 102, 102)",
+            "background-color": "rgb(206, 206, 206)",
+            "background-image": "none",
+            "filter": "none"
+          }
+        },
+        {
+          "selector": ".gs-webResult.gs-result a.gs-title:hover, .gs-webResult.gs-result a.gs-title:hover b, .gs-imageResult a.gs-tit",
+          "declarations": {
+            "color": "rgb(0, 0, 204)"
+          }
+        },
+        {
+          "selector": ".gs-webResult.gs-result a.gs-title:active, .gs-webResult.gs-result a.gs-title:active b, .gs-imageResult a.gs-t",
+          "declarations": {
+            "color": "rgb(0, 0, 204)"
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "sp-anime",
+          "css": "@keyframes sp-anime { \n  100% { transform: rotate(360deg); }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": ".moreOverlay .spinner",
+          "animation": "0.8s linear 0s infinite normal none running sp-anime"
+        },
+        {
+          "selector": "#newbook .inner .block[data-genre]::before",
+          "animation": "0.8s linear 0s infinite normal none running sp-anime"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 1,
+      "frameworkKeyframes": 1,
+      "jsLibs": [],
+      "svgCount": 2,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 26,
+    "colorVars": {
+      "--main-color1": "#333",
+      "--main-color2": "#555",
+      "--main-color3": "#6A6A6A",
+      "--font-color1": "#222",
+      "--sub-color1": "#01A3B0",
+      "--sub-color2": "#f4f4f7",
+      "--bordercolor": "#dddddd",
+      "--color-sin": "#D7003A",
+      "--color-jr": "#2CB5CE",
+      "--color-jidou": "#AFC700",
+      "--color-bun": "#2D95D9",
+      "--color-genbun": "#A8826D",
+      "--color-bunkei": "#E5901C",
+      "--color-tan": "#E5901C",
+      "--color-rikei": "#46B515",
+      "--color-degi": "#4C6CB3",
+      "--color-science": "#59B9C6",
+      "--color-junista": "#2CA9E1",
+      "--color-booklet": "#C85179",
+      "--color-zensho": "#E5901C",
+      "--color-jiten": "#E5901C",
+      "--color-ondemand": "#3EB370"
+    }
+  },
+  "warnings": [
+    "🔴 間距基數【未測得】：最佳候選 5 的整除率僅 0.28（< 0.5），這批數值不構成等差尺標 —— 可能是 clamp(rem) 之類的流體尺標。樣本 12 個（加權 626）。寫 DESIGN.md 時 spacing.base 留空，不要填推測值",
+    "3 個按鈕文字對比低於 WCAG AA 4.5:1"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

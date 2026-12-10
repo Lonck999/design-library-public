@@ -1,0 +1,21 @@
+/* ══════════════════════════════════════════════════════════════
+   Plot Cell — 單一入口
+   拆解自 chartscss.org（Charts.css v1.1.0，MIT），擷取 2026-10-29。
+   風格分類 value-drawn —— 新分類，第 1 份（1/2）
+
+   > 圖表不是一張畫，是一張表。
+   > 數字寫在格子裡，CSS 把它讀成長度、角度、頂點。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css          白底、原站紅只畫線、六個系列色（白底皆 ≥3:1）
+   2. tokens/scale.css           間距、圓角、🔴 圖表外框 token（軌道、預留、長寬比）
+   3. components/layout.css      VuePress 文件骨架（header／側欄／正文 700px／深色程式碼區）
+   4. components/plot.css        🔴 本份識別度：--value → 長度／角度／梯形
+   5. components/components.css  按鈕、卡片、KPI、控制列
+   ══════════════════════════════════════════════════════════════ */
+
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("components/plot.css");
+@import url("components/components.css");

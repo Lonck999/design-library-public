@@ -1,0 +1,66 @@
+/* ============================================================
+   Layer Cascade — 字型層
+   來源：daisyui.com 載入的 Google Fonts Outfit（v15，可變字型）
+   授權：SIL Open Font License 1.1（assets/fonts/Outfit/OFL.txt）
+
+   原站實測（captures/daisyui/computed.json → typography.elements）：
+
+   | 元素 | 字體 | 字重 | 字級 |
+   |---|---|---|---|
+   | h1 | Outfit | 400 | 50.4px |
+   | h2 | Outfit | 900 | 72px   |
+   | a  | Outfit | 300 | 24px   |
+   | h3 / p / li / body | ui-sans-serif（系統字） | 400 | 12–16px |
+   | button / code / pre | ui-monospace（系統字） | 300–400 | 12px |
+
+   🔴 所以這個站是**混合策略**：只有展示層（大標與導覽連結）用 webfont，
+   正文與 UI 一律系統字。這不是疏漏 —— 元件庫的示範頁要跑在任何專案裡，
+   正文綁死一個 webfont 會跟使用者的專案字型打架。
+
+   ⚠ 因此本 bundle **沒有** `.no-webfonts` 標記（它真的內嵌字型），
+   但正文 stack 刻意保持系統字。verify-fonts.mjs 應該看到
+   Outfit 從本地載入、且沒有任何請求打到 fonts.gstatic。
+
+   字重區間 100–900 由單一可變字型檔涵蓋，所以只有兩個檔案
+   （latin 32KB + latin-ext 15KB），不是 9 個字重各一檔。
+   ============================================================ */
+
+@layer lc.tokens {
+  /* latin —— 涵蓋 U+0000-00FF 等基本拉丁 */
+  @font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../assets/fonts/Outfit/Outfit-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+      U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+      U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  /* latin-ext —— 中東歐附加符號 */
+  @font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../assets/fonts/Outfit/Outfit-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+      U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+      U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+      U+A720-A7FF;
+  }
+
+  :root {
+    /* 展示層：唯一的 webfont */
+    --lc-font-display: 'Outfit', ui-sans-serif, system-ui, -apple-system,
+      'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+    /* 正文與 UI：系統字（原站實測，刻意不換成 webfont） */
+    --lc-font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+      Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+
+    --lc-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      'Liberation Mono', 'Courier New', monospace;
+  }
+}

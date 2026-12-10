@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understudy — UI kit</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<main class="us-page">
+  <h1 class="us-title">Understudy</h1>
+  <p class="us-chapo">替身被改成跟正式字型一樣大、一樣高 —— 三欄同寬同字級，看段落高度。</p>
+
+  <h2 style="margin-top:var(--us-space-8)">襯線（標題）：Libertinus Serif ／ 替身 ／ Georgia</h2>
+  <div class="us-swap" style="margin-top:var(--us-space-3)">
+    <div class="us-swap__col"><span class="us-swap__label">正式字型</span>
+      <p class="us-swap__text" data-face="real" style="font-size:26px;font-weight:600">Le gouvernement présente un budget sous tension, l’Assemblée nationale s’apprête à un débat difficile</p></div>
+    <div class="us-swap__col"><span class="us-swap__label">替身（override）</span>
+      <p class="us-swap__text" data-face="fb" style="font-size:26px;font-weight:600">Le gouvernement présente un budget sous tension, l’Assemblée nationale s’apprête à un débat difficile</p></div>
+    <div class="us-swap__col"><span class="us-swap__label">沒有替身</span>
+      <p class="us-swap__text" data-face="raw" style="font-size:26px;font-weight:600">Le gouvernement présente un budget sous tension, l’Assemblée nationale s’apprête à un débat difficile</p></div>
+  </div>
+
+  <h2 style="margin-top:var(--us-space-8)">無襯線（內文）：Source Sans 3 ／ 替身 ／ Arial</h2>
+  <div class="us-swap us-swap--sans" style="margin-top:var(--us-space-3)">
+    <div class="us-swap__col"><span class="us-swap__label">正式字型</span>
+      <p class="us-swap__text" data-face="real">Le texte, qui prévoit des économies sur plusieurs ministères, doit être examiné à partir de la semaine prochaine. L’opposition dénonce un calendrier précipité.</p></div>
+    <div class="us-swap__col"><span class="us-swap__label">替身（override）</span>
+      <p class="us-swap__text" data-face="fb">Le texte, qui prévoit des économies sur plusieurs ministères, doit être examiné à partir de la semaine prochaine. L’opposition dénonce un calendrier précipité.</p></div>
+    <div class="us-swap__col"><span class="us-swap__label">沒有替身</span>
+      <p class="us-swap__text" data-face="raw">Le texte, qui prévoit des économies sur plusieurs ministères, doit être examiné à partir de la semaine prochaine. L’opposition dénonce un calendrier précipité.</p></div>
+  </div>
+
+  <h2 style="margin-top:var(--us-space-8)">按鈕</h2>
+  <p style="display:flex;gap:var(--us-space-3);flex-wrap:wrap;margin-top:var(--us-space-3)">
+    <button type="button" class="us-btn">Lire la suite</button>
+    <button type="button" class="us-btn us-btn--subscribe">S’abonner</button>
+    <button type="button" class="us-btn us-btn--ghost" data-toggle-theme>Mode sombre</button>
+    <button type="button" class="us-btn" disabled>Indisponible</button>
+  </p>
+
+  <h2 style="margin-top:var(--us-space-8)">卡片</h2>
+  <div class="us-grid" style="margin-top:var(--us-space-3)">
+    <article class="us-card">
+      <span class="us-card__kicker">Économie</span>
+      <h3 class="us-card__title"><a href="#">La croissance ralentit au troisième trimestre</a></h3>
+      <p class="us-card__desc">L’Insee publie une première estimation plus faible qu’attendu.</p>
+    </article>
+    <article class="us-card us-card--info">
+      <h3 class="us-card__title">Note méthodologique</h3>
+      <p class="us-card__desc">Les chiffres sont provisoires et seront révisés.</p>
+    </article>
+  </div>
+</main>
+<script src="../components/components.bundle.js"></script>
+<script>
+  document.querySelector("[data-toggle-theme]").addEventListener("click", function () {
+    var h = document.documentElement;
+    h.dataset.colorMode = h.dataset.colorMode === "dark" ? "light" : "dark";
+  });
+</script>
+</body>
+</html>

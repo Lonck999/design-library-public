@@ -1,0 +1,14 @@
+本 bundle 刻意不內嵌 webfont。
+
+原站字族：Roboto, "Helvetica Neue Light", "Helvetica Neue", Helvetica,
+          Arial, "Lucida Grande", sans-serif
+
+理由：
+1. Roboto 是 Android 系統字，在 Android/ChromeOS 直接命中；
+   其他平台由堆疊裡的 Helvetica / Arial 接手，字寬與字高相近。
+2. 這套系統的識別度在色調梯與六階三層陰影，不在字型檔。
+   實測 label 類 letter-spacing 僅 0.096px，不需特殊字型即可還原。
+3. M3 規範本身允許替換品牌字體，字型不是不可變的 token。
+
+⚠ 若要完全還原原站觀感，可自行加入 Roboto woff2 並在 tokens/fonts.css
+  加 @font-face —— 但那會讓 bundle 從約 50KB 長到數 MB。

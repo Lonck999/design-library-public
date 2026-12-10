@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E0E0E0">
+<title>Soft Relief — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit-section { margin: var(--space-3xl) 0; }
+  .kit-label {
+    font-size: var(--text-ui-sm); color: var(--color-ink-soft);
+    font-weight: 600; margin: 0 0 var(--space-md);
+  }
+  .kit-grid { display: grid; gap: var(--space-2xl); grid-template-columns: repeat(auto-fill, minmax(250px,1fr)); }
+  .kit-swatches { display: flex; flex-wrap: wrap; gap: var(--space-xl); }
+  .kit-sw { font-size: var(--text-ui-sm); color: var(--color-ink-soft); }
+  .kit-sw i {
+    display: block; width: 92px; height: 56px;
+    border-radius: var(--radius-lg); margin-bottom: var(--space-2xs);
+  }
+  .kit-type { display: flex; align-items: baseline; gap: var(--space-lg); margin-bottom: var(--space-md); }
+  .kit-type .kit-label { width: 96px; flex: none; margin: 0; }
+  .kit-demo { display: flex; gap: var(--space-2xl); flex-wrap: wrap; align-items: center; }
+  .kit-box {
+    width: 120px; height: 120px;
+    background: var(--color-surface);
+    border-radius: var(--radius-2xl);
+    display: flex; align-items: center; justify-content: center;
+    font-size: var(--text-ui-sm); color: var(--color-ink-soft); font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<!-- ⚠ 切換鈕放左下角。右上角是最容易衝突的位置 ——
+     topbar 的 CTA、購物車、使用者選單都習慣擺在那裡，
+     fixed 元素放右上遲早會疊上去（pixel-quest 就撞到 Sign Up）。 -->
+<button id="themeBtn" class="sr-btn" style="position:fixed;bottom:16px;left:16px;z-index:999;font-size:12px;padding:6px 12px;background:var(--color-surface,#fff)">切換主題</button>
+
+
+<a class="ds-skip" href="#main">跳至主要內容</a>
+
+<div class="ds-container" style="padding-top:var(--space-2xl); padding-bottom:var(--space-4xl)">
+
+  <div class="ds-row" style="margin-bottom:var(--space-2xl)">
+    <h1 class="ds-h1" style="margin:0">Soft Relief</h1>
+    <div style="margin-left:auto" id="navBox"></div>
+  </div>
+  <p class="ds-muted" style="margin:0 0 var(--space-3xl)">新擬態 · 元件和背景同色，深度全靠陰影</p>
+
+  <main id="main">
+
+    <section class="kit-section">
+      <h2 class="ds-h2">核心公式</h2>
+      <p class="kit-label">凸起 vs 凹陷 —— 差別只有 inset，光源方向不變</p>
+      <div class="kit-demo">
+        <div class="kit-box" style="box-shadow:var(--shadow-raised)">凸起</div>
+        <div class="kit-box" style="box-shadow:var(--shadow-inset)">凹陷 inset</div>
+        <div class="kit-box" style="box-shadow:20px 20px 60px var(--color-shadow-dark)">✗ 只有單向</div>
+      </div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Colors</h2>
+      <p class="kit-label">底色與陰影兩色（陰影色從底色推導）</p>
+      <div class="kit-swatches" id="swBase"></div>
+      <p class="kit-label" style="margin-top:var(--space-xl)">文字與主色</p>
+      <div class="kit-swatches" id="swInk"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Typography</h2>
+      <div class="kit-type"><span class="kit-label">h1 / 35</span><span class="ds-h1" style="margin:0">柔和凸起</span></div>
+      <div class="kit-type"><span class="kit-label">h2 / 24</span><span class="ds-h2" style="margin:0">章節標題</span></div>
+      <div class="kit-type"><span class="kit-label">h3 / 18</span><span class="ds-h3" style="margin:0">小節標題</span></div>
+      <div class="kit-type" style="align-items:flex-start">
+        <span class="kit-label">body / 16</span>
+        <p class="ds-prose" style="margin:0">
+          這個風格的對比先天不足，所以排版是補救的主要手段：靠<strong>字級落差和字重</strong>建立層級，
+          而不是靠顏色深淺——顏色深淺在這裡是被禁用的工具。
+        </p>
+      </div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Button</h2>
+      <p class="kit-label">按下時陰影改成 inset，做出「壓進去」的效果</p>
+      <div class="ds-row" id="btnRow"></div>
+      <p class="kit-label" style="margin-top:var(--space-xl)">⚠ 主要按鈕刻意跳出新擬態用實心色 —— 對比 12.55 vs 新擬態的 1.07</p>
+      <div class="ds-row" id="btnRow2"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Toggle</h2>
+      <p class="kit-label">軌道凹陷、旋鈕凸起 —— 新擬態的招牌元件</p>
+      <div class="ds-row" id="toggleRow"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Tag</h2>
+      <div class="ds-row" id="tagRow"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Avatar</h2>
+      <div class="ds-row" id="avatarRow"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Input</h2>
+      <p class="kit-label">凹陷 + 極淡邊框（全系統唯一允許邊框的地方）</p>
+      <div style="max-width:380px" id="fieldBox"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Card</h2>
+      <div class="kit-grid" id="cardGrid"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Breadcrumb</h2>
+      <div id="crumbBox"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">CodeBlock</h2>
+      <div id="codeBox"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var S = SoftRelief, $ = function (s) { return document.querySelector(s); };
+
+  function sw(el, list) {
+    $(el).innerHTML = list.map(function (c) {
+      return '<span class="kit-sw"><i style="background:' + c[0] +
+        ';box-shadow:' + (c[2] || 'var(--shadow-raised-sm)') + '"></i>' + c[1] + '</span>';
+    }).join('');
+  }
+  sw('#swBase', [
+    ['var(--color-bg)','bg #E0E0E0'],
+    ['var(--color-shadow-dark)','暗 #BEBEBE'],
+    ['var(--color-shadow-light)','亮 #FFFFFF']
+  ]);
+  sw('#swInk', [
+    ['var(--color-ink)','ink #001F3F'],
+    ['var(--color-ink-soft)','ink-soft'],
+    ['var(--color-primary)','primary'],
+    ['var(--color-success)','success']
+  ]);
+
+  $('#navBox').innerHTML = S.Button({ label:'看範例頁', href:'dashboard.html', size:'sm' });
+
+  $('#btnRow').innerHTML =
+    S.Button({ label:'一般按鈕' }) +
+    S.Button({ label:'小按鈕', size:'sm' }) +
+    S.Button({ label:'停用', disabled:true }) +
+    S.Button({ label:'♥', icon:true, ariaLabel:'收藏' });
+
+  $('#btnRow2').innerHTML =
+    S.Button({ label:'儲存變更', variant:'primary' }) +
+    S.Button({ label:'取消', variant:'outline' });
+
+  $('#toggleRow').innerHTML =
+    S.Toggle({ label:'深色模式', checked:false }) +
+    S.Toggle({ label:'自動儲存', checked:true });
+
+  $('#tagRow').innerHTML =
+    S.Tag({ label:'凸起' }) + S.Tag({ label:'凹陷', variant:'inset' }) +
+    S.Tag({ label:'實心', variant:'solid' }) + S.Tag({ label:'完成', variant:'success' });
+
+  $('#avatarRow').innerHTML = S.Avatar({ name:'Lonck' }) + S.Avatar({ name:'地瓜球', size:'lg' });
+
+  $('#fieldBox').innerHTML =
+    S.Field({ label:'專案名稱', placeholder:'輸入名稱…' }) +
+    '<div style="height:var(--space-lg)"></div>' +
+    S.Field({ label:'備註', multiline:true, rows:3, placeholder:'選填' });
+
+  $('#cardGrid').innerHTML =
+    S.Card({ title:'同色是核心', tag:'原則', date:'2026-08-21', href:'#',
+      body:'元件和背景是同一個顏色。深度完全來自陰影，不用色差也不用邊框。' }) +
+    S.Card({ title:'光源要一致', tag:'原則', date:'2026-08-21', href:'#',
+      body:'左上亮、右下暗。只要有一個元件反過來，整體立體錯覺會瞬間崩掉。' }) +
+    S.Card({ title:'已選中', tag:'狀態', tagVariant:'inset', date:'2026-08-21', inset:true,
+      interactive:false, body:'凹陷代表「被按下」或「已選中」的狀態。' });
+
+  $('#crumbBox').innerHTML = S.Breadcrumb({
+    items:[{ label:'首頁', href:'#' }, { label:'設定', href:'#' }, { label:'外觀' }]
+  });
+
+  $('#codeBox').innerHTML = S.CodeBlock({
+    filename:'neumorphism.css', raw:true,
+    code:
+      '<span class="c">/* 凸起：光從左上來 */</span>\n' +
+      '<span class="f">.raised</span> {\n' +
+      '  <span class="k">background</span>: #E0E0E0;   <span class="c">/* 和頁面底色相同 */</span>\n' +
+      '  <span class="k">border-radius</span>: <span class="n">24px</span>;\n' +
+      '  <span class="k">box-shadow</span>:  <span class="n">20px  20px 60px</span> #BEBEBE,\n' +
+      '              <span class="n">-20px -20px 60px</span> #FFFFFF;\n' +
+      '}\n\n' +
+      '<span class="c">/* 凹陷：只加 inset，方向顏色都不變 */</span>\n' +
+      '<span class="f">.pressed</span> {\n' +
+      '  <span class="k">box-shadow</span>: inset <span class="n">20px  20px 60px</span> #BEBEBE,\n' +
+      '              inset <span class="n">-20px -20px 60px</span> #FFFFFF;\n' +
+      '}'
+  });
+
+  S.bindInteractions();
+  if (SoftRelief.theme) { SoftRelief.theme.restore();
+    var _tb = document.getElementById('themeBtn');
+    if (_tb) _tb.addEventListener('click', function () { SoftRelief.theme.toggle(); });
+  }
+
+})();
+</script>
+</body>
+</html>

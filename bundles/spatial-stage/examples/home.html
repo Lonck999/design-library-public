@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spatial Stage — 首頁</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<div class="ss-container ss-section">
+
+  <p class="ss-label">Spatial Stage</p>
+  <h1>深度是一套座標系，不是一層陰影</h1>
+  <p style="max-width: 60ch; color: var(--ss-ink-mute);">
+    一般網站用陰影和 z-index 假裝立體 —— 那是把圖層疊起來。
+    這裡的元素真的有第三個軸：父層宣告一個視域，子層活在那個視域裡，
+    傾角與距離都是具名的尺標。
+  </p>
+
+  <div class="ss-row" style="margin-top: var(--ss-space-xl);">
+    <button class="ss-btn ss-btn--primary ss-btn--lg" type="button">開始挑戰</button>
+    <button class="ss-btn ss-btn--action" type="button">看看排名</button>
+    <button class="ss-btn ss-btn--neutral" type="button">登入</button>
+  </div>
+
+</div>
+
+<!-- 磚塊：hover 時真的轉進畫面深處 -->
+<div class="ss-container ss-section">
+  <h2>對戰房間</h2>
+  <p class="ss-label" style="margin-top: var(--ss-space-xs);">滑過任一塊，看它繞 Y 軸轉進去</p>
+
+  <div class="ss-grid" style="margin-top: var(--ss-space-lg);">
+    <button class="ss-tile" type="button">
+      <span class="ss-pill ss-pill--accent">進行中</span>
+      <h2 style="margin-top: var(--ss-space-sm); font-size: var(--ss-text-h2);">每日一題</h2>
+      <p style="margin: var(--ss-space-xs) 0 0; color: var(--ss-ink-mute); font-size: var(--ss-text-a);">
+        用最少的字元還原目標畫面
+      </p>
+    </button>
+    <button class="ss-tile" type="button">
+      <span class="ss-pill">開放中</span>
+      <h2 style="margin-top: var(--ss-space-sm); font-size: var(--ss-text-h2);">一對一</h2>
+      <p style="margin: var(--ss-space-xs) 0 0; color: var(--ss-ink-mute); font-size: var(--ss-text-a);">
+        同一題，比誰的碼短
+      </p>
+    </button>
+    <button class="ss-tile" type="button">
+      <span class="ss-pill">練習</span>
+      <h2 style="margin-top: var(--ss-space-sm); font-size: var(--ss-text-h2);">無限模式</h2>
+      <p style="margin: var(--ss-space-xs) 0 0; color: var(--ss-ink-mute); font-size: var(--ss-text-a);">
+        不計分，慢慢磨
+      </p>
+    </button>
+  </div>
+</div>
+
+<!-- 領獎台：三個台座站在同一個地面上 -->
+<div class="ss-container ss-section">
+  <h2>本週排行</h2>
+  <div class="ss-podium" style="margin-top: var(--ss-space-lg);">
+    <div class="ss-podium__block ss-podium__block--2nd">
+      <p class="ss-label" style="color: var(--ss-ink);">2nd</p>
+      <p style="margin: var(--ss-space-2xs) 0 0; font-family: var(--ss-font-mono);">412</p>
+    </div>
+    <div class="ss-podium__block ss-podium__block--1st">
+      <p class="ss-label" style="color: var(--ss-accent-ink);">1st</p>
+      <p style="margin: var(--ss-space-2xs) 0 0; font-family: var(--ss-font-mono);">389</p>
+    </div>
+    <div class="ss-podium__block ss-podium__block--3rd">
+      <p class="ss-label" style="color: var(--ss-ink);">3rd</p>
+      <p style="margin: var(--ss-space-2xs) 0 0; font-family: var(--ss-font-mono);">455</p>
+    </div>
+  </div>
+</div>
+
+<!-- 翻牌計數器 -->
+<div class="ss-container ss-section">
+  <h2>距離下一題</h2>
+  <div style="margin-top: var(--ss-space-lg);">
+    <span class="ss-flip">
+      <span class="ss-flip__face ss-flip__face--front">0</span>
+      <span class="ss-flip__face ss-flip__face--back">1</span>
+    </span>
+    <span class="ss-flip">
+      <span class="ss-flip__face ss-flip__face--front">7</span>
+      <span class="ss-flip__face ss-flip__face--back">8</span>
+    </span>
+    <span class="ss-flip">
+      <span class="ss-flip__face ss-flip__face--front">4</span>
+      <span class="ss-flip__face ss-flip__face--back">5</span>
+    </span>
+  </div>
+</div>
+
+<!-- 玻璃卡 -->
+<div class="ss-container ss-section">
+  <h2>卡片三型</h2>
+  <div class="ss-grid" style="margin-top: var(--ss-space-lg);">
+    <div class="ss-card ss-card--glass">
+      <p class="ss-label">玻璃</p>
+      <p style="margin: var(--ss-space-xs) 0 0;">94.5deg 漸層加上 20px 背景模糊。</p>
+    </div>
+    <div class="ss-card ss-card--outline">
+      <p class="ss-label">描邊</p>
+      <p style="margin: var(--ss-space-xs) 0 0;">2px 邊，內距收到 9.6px。</p>
+    </div>
+    <div class="ss-card ss-card--inset">
+      <p class="ss-label">內凹</p>
+      <p style="margin: var(--ss-space-xs) 0 0;">3px 深色邊加 inset 高光。</p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

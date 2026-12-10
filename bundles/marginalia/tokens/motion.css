@@ -1,0 +1,58 @@
+/* ==========================================================
+   Marginalia — Motion
+
+   ⚠ 手繪風的動效原則：**東西是被「放上去」的，不是「滑進來」的。**
+
+     手繪／紙本的心理模型是實體物件 —— 一張紙被放到桌上，
+     會有輕微的落下感和一點點旋轉，不會從螢幕外平滑飛入。
+
+     所以這套系統沒有 slide-in、沒有 fade-up、沒有視差。
+     只有：微旋轉 + 微縮放 + 落下。
+   ========================================================== */
+
+:root {
+  /* 略帶回彈的曲線 —— 模擬紙張落下時的輕微反彈 */
+  --m-ease: cubic-bezier(.34, 1.4, .64, 1);
+  --m-ease-soft: cubic-bezier(.4, 0, .2, 1);
+  --m-fast: .16s;
+  --m-base: .26s;
+}
+
+/* ⚠ 預設不掛動畫。JS 加上 .m-motion-ready 之後才啟用。
+   否則 JS 失敗時 opacity:0 會讓內容整段消失。 */
+@keyframes m-drop-in {
+  0%   { opacity: 0; transform: translateY(-8px) rotate(-1.2deg) scale(.985); }
+  100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+.m-motion-ready .m-drop { animation: m-drop-in .42s var(--m-ease) both; }
+.m-motion-ready .m-drop:nth-child(2) { animation-delay: .07s; }
+.m-motion-ready .m-drop:nth-child(3) { animation-delay: .14s; }
+.m-motion-ready .m-drop:nth-child(4) { animation-delay: .21s; }
+
+/* 手繪線條「畫出來」—— stroke-dashoffset 動畫。
+   ⚠ 只對 SVG path 有效，需要 pathLength 或已知長度。 */
+@keyframes m-draw {
+  from { stroke-dashoffset: var(--len, 300); }
+  to   { stroke-dashoffset: 0; }
+}
+.m-motion-ready .m-draw-line {
+  stroke-dasharray: var(--len, 300);
+  animation: m-draw .7s var(--m-ease-soft) both;
+}
+
+/* 載入骨架：不用 shimmer（太數位），用鉛筆塗抹的明暗 */
+@keyframes m-sketch {
+  0%, 100% { opacity: .35; }
+  50%      { opacity: .6; }
+}
+.m-skeleton {
+  background: var(--color-surface-hi);
+  border-radius: var(--wob-sm);
+  animation: m-sketch 1.8s var(--m-ease-soft) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .m-drop { opacity: 1 !important; transform: none !important; }
+  .m-draw-line { stroke-dasharray: none !important; }
+}

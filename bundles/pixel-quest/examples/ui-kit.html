@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Quest — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  /* 展示板專用，不是設計系統的一部分 */
+  .kit-sec { padding: 40px 0; border-bottom: 1px solid var(--color-border); }
+  .kit-sec:last-child { border-bottom: 0; }
+  .kit-h { font-family: var(--font-display); font-size: 11px;
+           -webkit-font-smoothing: none; color: var(--color-link);
+           margin: 0 0 20px; }
+  .kit-note { font-size: 13px; color: var(--color-ink-muted);
+              margin: 0 0 16px; max-width: 46rem; line-height: 1.6; }
+  .kit-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .kit-sw { width: 76px; }
+  .kit-chip-c { height: 48px; border: 1px solid var(--color-border); margin-bottom: 6px; }
+  .kit-code { font-family: var(--font-mono); font-size: 10px; color: var(--color-ink-dim); }
+</style>
+</head>
+<body>
+
+<!-- ⚠ 放左下角不是右上角：topbar 右側已經有 Sign Up 按鈕，
+     fixed 元素擺右上會直接疊在它上面。
+     中文按鈕的 pq-btn--cjk 由 Button() 自動偵測，這裡手寫所以要自己加。 -->
+<button id="themeBtn" class="pq-btn pq-btn--ghost pq-btn--sm pq-btn--cjk"
+        style="position:fixed;bottom:16px;left:16px;z-index:999;
+               background:var(--color-surface)">切換主題</button>
+
+<div id="top"></div>
+
+<div class="pq-container">
+
+  <section class="kit-sec" style="padding-top:32px">
+    <div class="kit-h">PIXEL QUEST</div>
+    <h1 class="pq-h1">像素字只給標題</h1>
+    <p class="kit-note" style="margin-top:16px">
+      多數像素風網站的失敗都一樣：8-bit 字用在所有地方，結果內文完全不能讀。
+      這套系統把 Press Start 2P 留給標題與 CTA，其餘交給 Mulish。
+      <strong>遊戲感給外框，可用性給內容。</strong>
+    </p>
+  </section>
+
+  <section class="kit-sec">
+    <div class="kit-h">TYPOGRAPHY</div>
+    <p class="kit-note">
+      ⚠ 像素字三個必要設定：字重 400、行高 1.4、關閉抗鋸齒。
+      少了最後一項，邊緣會被瀏覽器磨圓。
+    </p>
+    <div class="pq-display">Display 40px</div>
+    <div class="pq-h1" style="margin-top:20px">Heading 1 · 32px</div>
+    <div class="pq-h2" style="margin-top:16px">Heading 2 · 24px</div>
+    <div class="pq-h3" style="margin-top:16px">Heading 3 — 這裡開始改用 Mulish（18px / 700）</div>
+    <div class="pq-text" style="margin-top:12px">
+      <p>內文 16px Mulish。長時間閱讀不累，而且中文能正常顯示——
+         Press Start 2P 沒有中文字符，用在這裡會 fallback 成系統字。</p>
+    </div>
+    <div class="pq-label" style="margin-top:16px">LABEL · 12PX · 全大寫</div>
+    <div style="margin-top:12px">
+      <span class="pq-code">const xp = 1200;</span>
+      <span class="pq-caret" style="margin-left:6px"></span>
+    </div>
+  </section>
+
+  <section class="kit-sec">
+    <div class="kit-h">COLORS</div>
+    <p class="kit-note">
+      ⚠ 底色 #020617 是藍調近黑不是純黑——純黑配明亮像素插畫會刺眼。
+      主色 #157DD0 也不是更亮的 #14ADFF，那個只用在 hover 與發光高點。
+    </p>
+    <div class="kit-row" id="colorBox"></div>
+  </section>
+
+  <section class="kit-sec">
+    <div class="kit-h">BUTTON</div>
+    <p class="kit-note">
+      實測原站用三層 span 疊出立體感（外殼永遠透明），本 bundle 用同一組
+      21 點 clip-path 缺角 + 底部 4px 暗面條還原。按下去整顆沉 4px、厚度收掉。
+    </p>
+    <div class="kit-row" id="btnBox"></div>
+    <p class="kit-note" style="margin-top:20px">
+      <strong>NES 按壓體系</strong>（原站另一套，stylesheet 有但首頁未套用）：
+      不用疊層，改用 inset box-shadow 的內縮階梯。
+      靜止右下 4px、hover 加深到 6px、按下時階梯翻到左上。
+    </p>
+    <div class="kit-row" id="nesBox"></div>
+  </section>
+
+  <section class="kit-sec">
+    <div class="kit-h">BADGE / CHIP</div>
+    <div class="kit-row" id="badgeBox" style="margin-bottom:16px"></div>
+    <div id="chipBox"></div>
+  </section>
+
+  <section class="kit-sec">
+    <div class="kit-h">PROGRESS / STAT</div>
+    <p class="kit-note">⚠ 進度用分段方塊不是連續長條——這是遊戲的經驗值條。</p>
+    <div style="max-width:320px" id="progBox"></div>
+    <div class="kit-row" style="margin-top:20px" id="statBox"></div>
+  </section>
+
+  <section class="kit-sec">
+    <div class="kit-h">INPUT</div>
+    <div style="max-width:320px" id="inputBox"></div>
+  </section>
+
+  <section class="kit-sec">
+    <div class="kit-h">MOTION</div>
+    <p class="kit-note">
+      發光呼吸（提示點）、上下漂浮（可拾取物件，幅度只有 10px）、
+      彩虹漸層（特殊獎勵，整頁最多出現一次）。
+    </p>
+    <div class="kit-row">
+      <span id="dotBox"></span>
+      <span class="pq-float" style="display:inline-block">
+        <span class="pq-badge pq-badge--intermediate">FLOATING</span>
+      </span>
+      <span class="pq-rainbow pq-h3">LEGENDARY</span>
+    </div>
+  </section>
+
+  <section class="kit-sec">
+    <div class="kit-h">CARD</div>
+    <p class="kit-note">
+      ⚠ 卡片標題用 Mulish 不用像素字。縮圖一律加 image-rendering: pixelated。
+    </p>
+    <div id="cardBox"></div>
+  </section>
+
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var P = window.PixelQuest;
+  var $ = function (s) { return document.querySelector(s); };
+
+  $('#top').innerHTML = P.Topbar({
+    brand: 'PIXEL QUEST',
+    links: [{ text: 'Courses' }, { text: 'Projects' }, { text: 'Community' }],
+    action: { text: 'Sign Up' }
+  });
+
+  var colors = [
+    ['bg', 'var(--color-bg)'], ['surface', 'var(--color-surface)'],
+    ['primary', 'var(--color-primary)'], ['bright', 'var(--color-primary-bright)'],
+    ['deep', 'var(--color-primary-deep)'], ['edge', 'var(--color-primary-edge)'],
+    ['gold', 'var(--color-gold)'], ['gold-deep', 'var(--color-gold-deep)'],
+    ['gold-edge', 'var(--color-gold-edge)'], ['ghost-deep', 'var(--color-ghost-deep)'],
+    ['nes-edge', 'var(--nes-edge)'],
+    ['border', 'var(--color-border)'], ['ink-muted', 'var(--color-ink-muted)']
+  ];
+  $('#colorBox').innerHTML = colors.map(function (c) {
+    return '<div class="kit-sw"><div class="kit-chip-c" style="background:' + c[1]
+      + '"></div><div class="kit-code">' + c[0] + '</div></div>';
+  }).join('');
+
+  $('#btnBox').innerHTML =
+      P.Button({ text: 'START' })
+    + P.Button({ text: 'SIGN UP', variant: 'gold' })
+    + P.Button({ text: 'LATER', variant: 'ghost' })
+    + P.Button({ text: 'SMALL', size: 'sm' });
+
+  $('#nesBox').innerHTML =
+      '<button class="pq-nes-btn" data-comp="nes-button">NORMAL</button>'
+    + '<button class="pq-nes-btn pq-nes-btn--primary">PRIMARY</button>'
+    + '<button class="pq-nes-btn is-disabled" disabled>DISABLED</button>';
+
+  $('#badgeBox').innerHTML =
+      P.Badge({ text: 'Beginner', level: 'beginner' })
+    + P.Badge({ text: 'Intermediate', level: 'intermediate' })
+    + P.Badge({ text: 'Advanced', level: 'advanced' });
+
+  $('#chipBox').innerHTML = P.Chips([
+    { text: 'Python', selected: true }, { text: 'JavaScript' },
+    { text: 'HTML/CSS' }, { text: 'Git' }
+  ]);
+
+  $('#progBox').innerHTML =
+      P.Progress({ value: 7, total: 10 })
+    + '<div style="height:8px"></div>'
+    + P.Progress({ value: 3, total: 10, variant: 'gold' });
+
+  $('#statBox').innerHTML =
+      P.Stat({ value: '1,240', label: 'XP' })
+    + P.Stat({ value: '12', label: 'Day Streak' })
+    + P.Stat({ value: '8', label: 'Badges' });
+
+  $('#inputBox').innerHTML = P.Input({ type: 'email', placeholder: 'your@email.com' });
+
+  $('#dotBox').innerHTML = P.Dot() + ' ' + P.Dot({ white: true });
+
+  $('#cardBox').innerHTML = P.Grid([
+    P.Card({ title: 'Python 入門', desc: '從變數到函式，30 天打好基礎。',
+             level: 'Beginner', meta: '30 EXERCISES' }),
+    P.Card({ title: 'JavaScript 30 天', desc: '每天一個小專案，做完就會了。',
+             level: 'Intermediate', meta: '30 PROJECTS' }),
+    P.Card({ title: 'Git 版本控制', desc: '分支、合併、衝突處理。',
+             level: 'Beginner', meta: '12 LESSONS' }),
+    P.Card({ title: '演算法基礎', desc: '排序、搜尋、複雜度分析。',
+             level: 'Advanced', meta: '24 LESSONS' })
+  ]);
+
+  P.theme.restore();
+  $('#themeBtn').addEventListener('click', function () { P.theme.toggle(); });
+  P.initChips();
+  P.initMotion();
+})();
+</script>
+</body>
+</html>

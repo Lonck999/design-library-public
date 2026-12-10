@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #0080FF;
+  --color-primaryDeep: #190096;
+  --color-primaryLight: #78D2FF;
+  --color-accent: #0080FF;
+  --color-background: #F7F7F7;
+  --color-surface: #FFFFFF;
+  --color-surfaceDark: #000000;
+  --color-text: #000000;
+  --color-textMuted: #121212;
+  --color-onGradient: #FFFFFF;
+  --color-onDark: #FFFFFF;
+  --color-onPrimary: #FFFFFF;
+  --color-border: #E5E5E5;
+  --rounded-none: 0px;
+  --rounded-sm: 8px;
+  --rounded-md: 20px;
+  --rounded-pill: 30px;
+  --space-xs: 5px;
+  --space-sm: 10px;
+  --space-md: 15px;
+  --space-lg: 20px;
+  --space-xl: 40px;
+  --space-xxl: 60px;
+  --space-huge: 100px;
+  --space-containerMaxWidth: 1200px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #F7F7F7;
+  color: #000000;
+  font-family: "Inter Display", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="display"] { font-family: "Inter Display", system-ui, sans-serif; font-size: 80px; font-weight: 700; line-height: 1; }
+[data-typo="displaySerif"] { font-family: "Instrument Serif", system-ui, sans-serif; font-size: 80px; font-weight: 400; line-height: 1; }
+[data-typo="h2"] { font-family: "Inter Display", system-ui, sans-serif; font-size: 60px; font-weight: 700; line-height: 1; }
+[data-typo="h3"] { font-family: "Inter Display", system-ui, sans-serif; font-size: 50px; font-weight: 700; line-height: 1; }
+[data-typo="h4"] { font-family: "Inter Display", system-ui, sans-serif; font-size: 30px; font-weight: 700; line-height: 1; }
+[data-typo="sectionLabel"] { font-family: "Inter Display", system-ui, sans-serif; font-size: 20px; font-weight: 600; line-height: 1; }
+[data-typo="body"] { font-family: "Inter Display", system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 1.4; }
+[data-typo="ui-label"] { font-family: "Inter Display", system-ui, sans-serif; font-size: 14px; font-weight: 500; line-height: 1.2; }
+[data-typo="ui-small"] { font-family: "Inter Display", system-ui, sans-serif; font-size: 12px; font-weight: 400; line-height: 1.6; }
+[data-comp="button"] { background-color: #000000; color: #FFFFFF; border-radius: 20px; padding: 15px 30px; font-size: 16px; font-family: "Inter Display", system-ui, sans-serif; font-weight: 400; }
+[data-comp="button-secondary"] { background-color: #FFFFFF; color: #000000; border-radius: 8px; padding: 8px 16px; font-size: 12px; font-family: "Inter Display", system-ui, sans-serif; font-weight: 400; }
+[data-comp="button-icon"] { background-color: #FFFFFF; color: #000000; border-radius: 30px; padding: 10px; font-size: 12px; font-family: "Inter Display", system-ui, sans-serif; font-weight: 400; }
+[data-comp="card"] { background-color: #FFFFFF; color: #000000; border-radius: 20px; padding: 20px; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+/* 主要 CTA：黑底白字，20px 圓角。
+   原站的 hover 是整顆上浮，不是變色 —— 這套系統沒有 hover 色。 */
+.btn, [data-comp="button"], .gds-button, [data-comp="button-primary"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px 30px;
+  font-family: "Inter Display", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #FFFFFF;
+  background: #000000;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform .25s ease, color .25s ease;
+}
+.btn:hover, [data-comp="button"]:hover,
+.gds-button:hover, [data-comp="button-primary"]:hover {
+  transform: translateY(-2px);
+}
+
+/* 面板＝開場漸層區。三個停駐點，21.09% 與 52.67% 不是均分 —— 
+   藍紫在上緣壓得很緊，淺藍佔掉下半，所以視覺重心在頂部。 */
+.panel, [data-comp="panel"] {
+  padding: 60px 40px;
+  color: #FFFFFF;
+  border-radius: 20px;
+  background: linear-gradient(#190096 0%, #0080FF 21.09%, #78D2FF 52.67%);
+}
+
+/* 首屏主標的雙字族混排 —— 本系統的識別度，不可省略。
+   ⚠ 兩行字級完全相同，差別只在字族、字重、傾斜。 */
+.panel h1, [data-comp="panel"] h1 {
+  margin: 0;
+  font-family: "Inter Display", sans-serif;
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.panel h1 em, [data-comp="panel"] h1 em {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0;
+}
+
+/* 卡片：白底微陰影，靠在 #F7F7F7 的中段區上浮起來 */
+.card, [data-comp="card"] {
+  display: block;
+  padding: 20px;
+  color: #000000;
+  background: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .04);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.card:hover, [data-comp="card"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+}
+
+/* 產品截圖外框：模擬 macOS 視窗，內緣白色 inset 打亮 */
+.figure, [data-comp="figure"] {
+  margin: 0;
+  padding: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    rgba(255, 255, 255, .2) 0 2px 4px 0 inset,
+    rgba(255, 255, 255, .25) 0 4px 8px 0 inset,
+    rgba(0, 0, 0, .12) 0 12px 32px 0;
+}
+
+/* 次要按鈕與圖示鈕：三段圓角制，越圓越次要 */
+.input, [data-comp="input"] {
+  padding: 8px 16px;
+  font-family: "Inter Display", sans-serif;
+  font-size: 12px;
+  color: #000000;
+  background: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 8px;
+}
+.dialogue, [data-comp="dialogue"] {
+  padding: 10px;
+  color: #000000;
+  background: #FFFFFF;
+  border-radius: 30px;
+}
+
+/* 區塊之間用白色淡出遮罩銜接，不是硬切 */
+.cv-fade-down { background: linear-gradient(#fff 0%, rgba(255,255,255,0) 100%); }
+.cv-fade-up   { background: linear-gradient(rgba(255,255,255,0) 0%, #fff 100%); }
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#0080FF"></i><b>primary</b><code>#0080FF</code></div>
+<div class="sw"><i style="background:#190096"></i><b>primaryDeep</b><code>#190096</code></div>
+<div class="sw"><i style="background:#78D2FF"></i><b>primaryLight</b><code>#78D2FF</code></div>
+<div class="sw"><i style="background:#0080FF"></i><b>accent</b><code>#0080FF</code></div>
+<div class="sw"><i style="background:#F7F7F7"></i><b>background</b><code>#F7F7F7</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>surface</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#000000"></i><b>surfaceDark</b><code>#000000</code></div>
+<div class="sw"><i style="background:#000000"></i><b>text</b><code>#000000</code></div>
+<div class="sw"><i style="background:#121212"></i><b>textMuted</b><code>#121212</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>onGradient</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>onDark</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>onPrimary</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#E5E5E5"></i><b>border</b><code>#E5E5E5</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">display</span><span data-typo="display">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">displaySerif</span><span data-typo="displaySerif">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h4</span><span data-typo="h4">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">sectionLabel</span><span data-typo="sectionLabel">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">ui-label</span><span data-typo="ui-label">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">ui-small</span><span data-typo="ui-small">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button</span><span data-comp="button" class="chip">button</span></div>
+<div class="row"><span class="label">button-secondary</span><span data-comp="button-secondary" class="chip">button-secondary</span></div>
+<div class="row"><span class="label">button-icon</span><span data-comp="button-icon" class="chip">button-icon</span></div>
+<div class="row"><span class="label">card</span><span data-comp="card" class="chip">card</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

@@ -1,0 +1,88 @@
+/* ============================================================
+   Intrinsic Cube — 色彩
+   來源：set.studio（Set Studio，CUBE CSS 作者 Andy Bell 的工作室站）
+   擷取 2026-09-11
+
+   原站只有單一主題（probe-theme.mjs: dualTheme=false，
+   無 prefers-color-scheme、無 attr/class/storage 切換機制）。
+   本 bundle 忠實保留單一主題，**不自行發明深色模式** ——
+   憑空補一套原站沒有的色票就不是這個站的設計了。
+
+   🔴 對比修正（唯一一處刻意偏離原站）
+   原站主按鈕是 #e01616 底 + #f8f3ec 字，實測對比 **4.43**，
+   低於 WCAG AA 的 4.5（extract.mjs 也報了這條 warning）。
+   原站自己的色票裡就有 --color-primary-shade #bc1a1a，
+   同樣的紅、只是暗一階，配 #f8f3ec 得到 **5.76**。
+   所以「實心紅底 + 淺字」一律走 shade，不是我另外調的顏色，
+   是**改用原站已經定義好的那一階**（G-8：不要把真實存在的 token 刪掉）。
+
+   實測對比（scripts/_color.mjs 同演算法）：
+     #2b2b2b on #f8f3ec … 12.83   內文
+     #6a6968 on #f8f3ec …  4.96   次要文字
+     #e01616 on #f8f3ec …  4.43   ← 只能用在大字/圖形，不可當內文
+     #bc1a1a on #f8f3ec …  5.76   紅色文字要達 AA 用這個
+     #f8f3ec on #bc1a1a …  5.76   實心紅底按鈕
+     #f8f3ec on #2b2b2b … 12.83   深色反白區
+   ============================================================ */
+
+:root {
+  /* --- 原站原始色票（--color-* 逐一對應，值未改動） --- */
+  --ic-light:         #f8f3ec;  /* 米白，全站底色 */
+  --ic-light-glare:   #fbfaf8;  /* 更亮一階，用於交錯區塊 */
+  --ic-light-shade:   #d4d1cd;  /* 淺灰，分隔線 */
+  --ic-dark:          #2b2b2b;  /* 近黑，內文 */
+  --ic-dark-glare:    #4b4a49;
+  --ic-mid:           #6a6968;  /* 次要文字 */
+  --ic-mid-shade:     #a6a5a4;
+  --ic-primary:       #e01616;  /* 招牌紅 */
+  --ic-primary-glare: #e64443;
+  --ic-primary-shade: #bc1a1a;  /* AA 安全的紅 */
+  --ic-disabled:      #6a6968;
+
+  /* --- 語意別名 --- */
+  --ic-bg:            var(--ic-light);
+  --ic-bg-alt:        var(--ic-light-glare);
+  --ic-ink:           var(--ic-dark);
+  --ic-ink-muted:     var(--ic-mid);
+  --ic-rule:          var(--ic-light-shade);
+  --ic-accent:        var(--ic-primary);
+  --ic-accent-text:   var(--ic-primary-shade);  /* 紅字達 AA 用這個 */
+  --ic-focus:         var(--ic-primary);
+
+  --ic-selection-bg:   var(--ic-dark);
+  --ic-selection-text: var(--ic-light);
+}
+
+/* 反白區：深底淺字。原站的 CTA 與頁尾就是這樣做的 */
+.ic-invert,
+[data-scheme="invert"] {
+  --ic-bg:        var(--ic-dark);
+  --ic-bg-alt:    var(--ic-dark-glare);
+  --ic-ink:       var(--ic-light);
+  --ic-ink-muted: var(--ic-mid-shade);
+  --ic-rule:      var(--ic-dark-glare);
+  /* 紅在深底上不需要壓暗，glare 一階可讀性更好 */
+  --ic-accent-text: var(--ic-primary-glare);
+
+  background-color: var(--ic-bg);
+  color: var(--ic-ink);
+}
+
+/* 紅底區：白字。用 shade 確保 5.76 */
+.ic-accent-block,
+[data-scheme="accent"] {
+  --ic-bg:        var(--ic-primary-shade);
+  --ic-bg-alt:    var(--ic-primary-shade);
+  --ic-ink:       var(--ic-light);
+  --ic-ink-muted: var(--ic-light-shade);
+  --ic-rule:      var(--ic-light);
+  --ic-accent-text: var(--ic-light);
+
+  background-color: var(--ic-bg);
+  color: var(--ic-ink);
+}
+
+::selection {
+  background-color: var(--ic-selection-bg);
+  color: var(--ic-selection-text);
+}

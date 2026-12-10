@@ -1,0 +1,165 @@
+/* ==========================================================================
+   neon-notebook — 色彩 token
+   拆解自 nerdy.dev（Adam Argyle），擷取 2026-09-16。
+
+   原站的色彩骨幹是 Open Props 的灰階與色階（--gray-0…12 / --indigo-3/7 …），
+   再疊一層自己的「霓虹」語意層（--neon-pink/cyan/yellow/green/purple）。
+   本 bundle 保留那個**兩層結構**：原始色階在下、語意名在上。
+
+   🔴 對比一律實算，不用眼睛估：`node scripts/_nn-contrast.mjs`（可重跑）。
+      原站 like 按鈕 #CED4DA on #FF1493 = 2.43:1（不合格），本 bundle 改用
+      #030507 反白 = 5.61:1。詳見 README「刻意不照抄原站的三件事」。
+   ========================================================================== */
+
+:root {
+  /* --- 原始色階（來源：原站 :root，Open Props）------------------------- */
+  --nn-gray-0:  #F8F9FA;
+  --nn-gray-1:  #F1F3F5;
+  --nn-gray-2:  #E9ECEF;
+  --nn-gray-3:  #DEE2E6;
+  --nn-gray-4:  #CED4DA;
+  --nn-gray-5:  #ADB5BD;
+  --nn-gray-6:  #868E96;
+  --nn-gray-7:  #495057;
+  --nn-gray-8:  #343A40;
+  --nn-gray-9:  #212529;
+  --nn-gray-10: #16191D;
+  --nn-gray-11: #0D0F12;
+  --nn-gray-12: #030507;
+
+  --nn-indigo-3: #91A7FF;
+  --nn-indigo-7: #4263EB;
+  --nn-purple-3: #E599F7;
+  --nn-purple-7: #AE3EC9;
+
+  /* --- 霓虹層（原站語意名，值為實測第一方定義）------------------------ */
+  --nn-neon-pink:   #FF1493;
+  --nn-neon-cyan:   #00FFFF;
+  --nn-neon-yellow: #FFE066;
+  --nn-neon-green:  #82C91E;
+  --nn-neon-purple: #9461FD;
+
+  /* 🔴 淺色模式專用的深粉：#FF1493 在淺底只有 3.45:1，當文字色不合格。
+     色相保留（328°），只降明度 → #B3006B = 6.37:1。
+     原始值以 --nn-neon-pink 留存，需要純霓虹時仍取得到。 */
+  --nn-neon-pink-deep: #B3006B;
+
+  /* --- 語意層：預設 = 深色（原站 data-theme="dark" 是實際載入狀態）----
+     🔴 G-89：`:root` 這組是「使用者第一次打開、什麼都沒設」時會用到的值。
+     它必須自己就是對的，不能只靠 [data-theme] 覆蓋 —— 那組才是唯一被驗過的。
+     本 bundle 的 :root 與 [data-theme="dark"] 刻意寫成同一組值。 */
+  --nn-bg-page:    var(--nn-gray-12);
+  --nn-bg-raised:  var(--nn-gray-11);
+  --nn-bg-mute:    var(--nn-gray-10);
+  --nn-bg-sunken:  #000000;
+
+  --nn-ink:        var(--nn-gray-0);
+  --nn-ink-body:   var(--nn-gray-4);
+  --nn-ink-subtle: var(--nn-gray-6);
+
+  --nn-link:         var(--nn-indigo-3);
+  --nn-link-visited: var(--nn-purple-3);
+
+  --nn-border:       var(--nn-gray-8);
+  --nn-border-strong:var(--nn-gray-7);
+
+  /* 重點色（深色模式取原始霓虹，對比都 ≥ 5.24:1） */
+  --nn-accent:        var(--nn-neon-pink);
+  --nn-accent-ink:    var(--nn-gray-12);   /* 粉底上的字：5.61:1 */
+  --nn-marker:        var(--nn-neon-yellow);
+  --nn-progress:      var(--nn-neon-cyan);
+  --nn-focus:         var(--nn-neon-cyan);
+
+  /* 🔴 行內程式碼的字色必須是**主題化的 token**，不可直接寫 --nn-neon-cyan。
+     踩過（audit-render 抓到）：cyan 在深底是 14.06:1，
+     搬到淺色主題的 #E9ECEF 底上只剩 **1.06:1** —— 幾乎看不見。
+     ⚠ 這正是 G-42 的形狀：寫死的顏色不會跟著主題走。 */
+  --nn-code-ink:      var(--nn-neon-cyan);   /* on bg-mute #16191D = 14.06:1 */
+
+  /* 陰影：原站用 HSL 分量 + strength 階梯，深色模式 strength 拉到 10% */
+  --nn-shadow-color: 220 40% 2%;
+  --nn-shadow-strength: 10%;
+}
+
+/* --- 淺色模式 -------------------------------------------------------------
+   🔴 G-103：深淺兩套的「最弱一階」不是同一個色。
+   深色的 --nn-ink-subtle 是 gray-6(#868E96, 6.15:1)，
+   淺色若照搬 gray-6 只有 3.15:1（不足 AA）—— 必須改用 gray-7(7.76:1)。
+   ⚠ 這三個數字都是 _nn-contrast.mjs 實算出來的，不是估的。 */
+[data-theme="light"],
+.nn-light {
+  --nn-bg-page:    var(--nn-gray-0);
+  --nn-bg-raised:  #FFFFFF;
+  --nn-bg-mute:    var(--nn-gray-2);
+  --nn-bg-sunken:  var(--nn-gray-3);
+
+  --nn-ink:        var(--nn-gray-12);
+  --nn-ink-body:   var(--nn-gray-9);
+  --nn-ink-subtle: var(--nn-gray-7);
+
+  --nn-link:         var(--nn-indigo-7);
+  --nn-link-visited: var(--nn-purple-7);
+
+  --nn-border:       var(--nn-gray-3);
+  --nn-border-strong:var(--nn-gray-5);
+
+  --nn-accent:     var(--nn-neon-pink-deep);
+  --nn-accent-ink: #FFFFFF;                /* 深粉底上反白：6.71:1 */
+  --nn-marker:     var(--nn-neon-pink-deep);
+  --nn-progress:   var(--nn-indigo-7);
+  --nn-focus:      var(--nn-indigo-7);
+  --nn-code-ink:   #0A5C63;                /* 深青：on #E9ECEF = 6.50:1 */
+
+  --nn-shadow-color: 220 3% 15%;
+  --nn-shadow-strength: 1%;
+}
+
+/* 跟隨系統（原站同時支援屬性切換與 prefers-color-scheme）。
+   ⚠ 屬性優先於系統偏好：使用者選過就以選擇為準。 */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]):not(.nn-dark) {
+    --nn-bg-page:    var(--nn-gray-0);
+    --nn-bg-raised:  #FFFFFF;
+    --nn-bg-mute:    var(--nn-gray-2);
+    --nn-bg-sunken:  var(--nn-gray-3);
+    --nn-ink:        var(--nn-gray-12);
+    --nn-ink-body:   var(--nn-gray-9);
+    --nn-ink-subtle: var(--nn-gray-7);
+    --nn-link:         var(--nn-indigo-7);
+    --nn-link-visited: var(--nn-purple-7);
+    --nn-border:       var(--nn-gray-3);
+    --nn-border-strong:var(--nn-gray-5);
+    --nn-accent:     var(--nn-neon-pink-deep);
+    --nn-accent-ink: #FFFFFF;
+    --nn-marker:     var(--nn-neon-pink-deep);
+    --nn-progress:   var(--nn-indigo-7);
+    --nn-focus:      var(--nn-indigo-7);
+    --nn-code-ink:   #0A5C63;
+    --nn-shadow-color: 220 3% 15%;
+    --nn-shadow-strength: 1%;
+  }
+}
+
+/* 明確指定深色（與 :root 同值，供切換器把使用者的選擇寫死） */
+[data-theme="dark"],
+.nn-dark {
+  --nn-bg-page:    var(--nn-gray-12);
+  --nn-bg-raised:  var(--nn-gray-11);
+  --nn-bg-mute:    var(--nn-gray-10);
+  --nn-bg-sunken:  #000000;
+  --nn-ink:        var(--nn-gray-0);
+  --nn-ink-body:   var(--nn-gray-4);
+  --nn-ink-subtle: var(--nn-gray-6);
+  --nn-link:         var(--nn-indigo-3);
+  --nn-link-visited: var(--nn-purple-3);
+  --nn-border:       var(--nn-gray-8);
+  --nn-border-strong:var(--nn-gray-7);
+  --nn-accent:     var(--nn-neon-pink);
+  --nn-accent-ink: var(--nn-gray-12);
+  --nn-marker:     var(--nn-neon-yellow);
+  --nn-progress:   var(--nn-neon-cyan);
+  --nn-focus:      var(--nn-neon-cyan);
+  --nn-code-ink:   var(--nn-neon-cyan);
+  --nn-shadow-color: 220 40% 2%;
+  --nn-shadow-strength: 10%;
+}

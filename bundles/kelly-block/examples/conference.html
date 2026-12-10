@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXTBUILD 2027 — 為打造產品的人而辦的研討會</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* ⚠ 這個頁面專用的版面樣式，不是設計系統的一部分。 */
+  .site-nav {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--kb-page-bg);
+    border-bottom: 1px solid var(--kb-border-color);
+  }
+  .site-nav__inner {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-block: 0.75rem; gap: 1.5rem;
+  }
+  .site-nav__links { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+  .site-nav__links a { text-decoration: none; }
+  .site-nav__links a:hover { color: var(--kb-kelly); }
+
+  .hero { display: flex; align-items: center; }
+  .hero__mark {
+    font-size: clamp(3.5rem, 12vw, 9rem);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    margin: 0 0 2rem;
+  }
+  .hero__lede { max-width: 30rem; margin-bottom: 2.5rem; }
+
+  .agenda { display: grid; gap: 0; }
+  .speakers {
+    /* ⚠ 用 1px gap + 背景色做分隔線時，最後一列若沒填滿，
+       空掉的格子會露出背景色變成一塊灰。
+       改用 auto-fill + 明確的 border 畫線，不靠 gap 露底。 */
+    display: grid;
+    gap: 0;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  .speaker {
+    background: var(--kb-bg-color);
+    padding: 1.5rem;
+    border-top: 1px solid var(--kb-border-color);
+    border-right: 1px solid var(--kb-border-color);
+  }
+  .speaker__name { margin: 0 0 0.5rem; font-size: var(--kb-size-button); line-height: 1; }
+  .speaker__role { margin: 0; font-size: 0.875rem; color: var(--kb-text-color-tinted); }
+
+  .stat-grid {
+    display: grid; gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    margin-top: 3rem;
+  }
+  .stat__num { font-size: clamp(2.5rem, 6vw, 4rem); line-height: 0.9; margin: 0; }
+  .stat__label { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--kb-text-color-tinted); }
+
+  .site-foot__inner {
+    display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+    padding-block: 3rem;
+  }
+  .site-foot ul { list-style: none; margin: 0; padding: 0; }
+  .site-foot li + li { margin-top: 0.5rem; }
+  .site-foot a { text-decoration: none; }
+  .site-foot a:hover { color: var(--kb-kelly); }
+</style>
+</head>
+<body>
+<a class="kb-skip-link" href="#main">跳到主要內容</a>
+
+<nav class="site-nav" aria-label="主要導覽">
+  <div class="kb-container site-nav__inner">
+    <strong class="kb-label">NEXTBUILD 2027</strong>
+    <ul class="site-nav__links">
+      <li><a class="kb-label" href="#agenda">議程</a></li>
+      <li><a class="kb-label" href="#speakers">講者</a></li>
+      <li><a class="kb-label" href="#register">報名</a></li>
+    </ul>
+    <button class="kb-icon-btn" type="button" id="theme-toggle" aria-label="切換明暗主題">
+      <span aria-hidden="true">◐</span>
+    </button>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero：螢光綠滿屏 -->
+  <section class="kb-block hero" data-scheme="kelly" data-comp="block-kelly">
+    <div class="kb-container">
+      <h1 class="hero__mark">NEXT<br>BUILD</h1>
+      <p class="hero__lede">
+        三天，六十場議程，一群真的在把東西做出來的人。
+        沒有主題演講式的願景簡報，只有「我們怎麼做的、哪裡做壞了」。
+      </p>
+      <div id="hero-actions"></div>
+    </div>
+  </section>
+
+  <!-- 議程：黑色面板 -->
+  <section class="kb-block kb-block--flow" data-scheme="black" data-comp="block-black" id="agenda">
+    <div class="kb-container">
+      <h2 style="margin-bottom:2.5rem">議程</h2>
+      <div class="agenda" id="agenda-rows"></div>
+      <div class="stat-grid">
+        <div class="stat">
+          <p class="stat__num">60</p>
+          <p class="stat__label">場議程</p>
+        </div>
+        <div class="stat">
+          <p class="stat__num">3</p>
+          <p class="stat__label">天</p>
+        </div>
+        <div class="stat">
+          <p class="stat__num">2,400</p>
+          <p class="stat__label">實體席次</p>
+        </div>
+        <div class="stat">
+          <p class="stat__num">0</p>
+          <p class="stat__label">場贊助商業配</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="marquee-strip"></div>
+
+  <!-- 講者：白底 -->
+  <section class="kb-block kb-block--flow" data-scheme="white" data-comp="block-black" id="speakers">
+    <div class="kb-container">
+      <h2 style="margin-bottom:0.75rem">講者</h2>
+      <p style="max-width:34rem;margin-bottom:2.5rem">
+        全部是在職的工程師與設計師。每位講者都必須帶一個「做壞了然後怎麼救回來」的段落。
+      </p>
+      <div class="speakers" id="speakers-grid"></div>
+    </div>
+  </section>
+
+  <!-- 報名：綠底 -->
+  <section class="kb-block kb-block--flow" data-scheme="kelly" data-comp="block-kelly" id="register">
+    <div class="kb-container">
+      <h2 style="margin-bottom:0.75rem">報名</h2>
+      <p style="max-width:34rem;margin-bottom:2.5rem">
+        早鳥票到 3 月 31 日為止。學生與非營利組織可申請補助票，
+        填完表單後我們會在三個工作天內回覆。
+      </p>
+      <div style="max-width:26rem" id="register-form"></div>
+      <div id="register-actions" style="margin-top:1.5rem"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot" data-scheme="black">
+  <div class="kb-container site-foot__inner">
+    <div>
+      <strong class="kb-label" style="display:block;margin-bottom:1rem">NEXTBUILD</strong>
+      <p style="margin:0;max-width:22rem;font-size:0.875rem;color:var(--kb-text-color-tinted)">
+        由一群產品工程師自辦，不接受單一贊助商冠名。
+      </p>
+    </div>
+    <ul>
+      <li><a class="kb-label" href="#agenda">議程</a></li>
+      <li><a class="kb-label" href="#speakers">講者</a></li>
+      <li><a class="kb-label" href="#register">報名</a></li>
+      <li><a class="kb-label" href="#main">行為準則</a></li>
+    </ul>
+    <p class="kb-caption" style="margin:0">© 2027 NEXTBUILD</p>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var KB = window.KellyBlock;
+  KB.theme.restore();
+  document.getElementById('theme-toggle')
+    .addEventListener('click', function () { KB.theme.toggle(); });
+
+  document.getElementById('hero-actions').innerHTML = [
+    KB.Button({ text: '立即報名', variant: 'primary', href: '#register' }),
+    KB.Button({ text: '看完整議程', arrow: true, href: '#agenda' })
+  ].join('');
+
+  var sessions = [
+    { title: '我們把資料庫換掉了三次', meta: ['6/23 10:00', 'A 廳'], href: '#main' },
+    { title: '設計系統活不過第二年', meta: ['6/23 14:00', 'B 廳'], href: '#main' },
+    { title: '刪掉一半的功能之後', meta: ['6/24 10:00', 'A 廳'], href: '#main' },
+    { title: '無障礙不是最後才做的事', meta: ['6/24 15:30', 'B 廳'], href: '#main' },
+    { title: '那次外洩，以及之後的三個月', meta: ['6/25 11:00', 'A 廳'], href: '#main' }
+  ];
+  var acc = [];
+  for (var i = 0; i < sessions.length; i++) acc.push(KB.Row(sessions[i]));
+  document.getElementById('agenda-rows').innerHTML = acc.join('');
+
+  document.getElementById('marquee-strip').innerHTML = KB.Marquee({
+    items: ['早鳥票 3/31 截止', '·', '台北南港', '·', '6 月 23–25 日', '·',
+            '學生補助票開放申請', '·']
+  });
+
+  var people = [
+    { name: '陳語柔', role: '基礎架構工程師 · 資料平台' },
+    { name: '林敬翔', role: '設計系統負責人' },
+    { name: '黃思頎', role: '前端工程師 · 無障礙' },
+    { name: '吳柏勳', role: '產品經理 · 曾砍掉自己的功能' },
+    { name: '蔡宜蓁', role: '資安工程師' },
+    { name: '許哲瑋', role: '行動端工程師' }
+  ];
+  var pAcc = [];
+  for (var j = 0; j < people.length; j++) {
+    pAcc.push('<article class="speaker">' +
+      '<h3 class="speaker__name">' + KB.escape(people[j].name) + '</h3>' +
+      '<p class="speaker__role">' + KB.escape(people[j].role) + '</p>' +
+      '</article>');
+  }
+  document.getElementById('speakers-grid').innerHTML = pAcc.join('');
+
+  document.getElementById('register-form').innerHTML = [
+    KB.Field({ label: '姓名', placeholder: '王小明' }),
+    KB.Field({ label: '電子信箱', type: 'email', placeholder: 'name@example.com' })
+  ].join('');
+
+  document.getElementById('register-actions').innerHTML = [
+    KB.Button({ text: '送出報名', variant: 'primary' }),
+    KB.Button({ text: '申請補助票', arrow: true, href: '#main' })
+  ].join('');
+})();
+</script>
+</body>
+</html>

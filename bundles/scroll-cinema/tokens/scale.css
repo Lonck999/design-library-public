@@ -1,0 +1,98 @@
+/* ============================================================
+   Scroll Cinema — 尺標 token（字級／間距／圓角／時間軸）
+
+   間距基數 4px，信心 0.80（樣本 11 / 加權 190），由 extract.mjs 測得。
+   原站實測尺標：6.6 / 12.32 / 16 / 16.5 / 22 / 22.5 / 27.39 / 32 / 44 / 110
+   —— 那些小數來自 em-based 宣告（0.75em / 1.4em …）乘上 16px 的結果，
+   不是設計上的不規則。本 bundle 統一收斂成 4 的倍數，並保留
+   `--sc-space-em-*` 讓需要跟著字級縮放的地方仍能用 em。
+   ============================================================ */
+
+:root {
+  /* ---- 字級 ----
+     🔴 全部是原站實測值（draft.json 的 typography.elements）。
+     ⚠ 內文是 **22px** 不是 16px，字重 **300** 不是 400 ——
+     這是大字級低字重的閱讀設定，換成 16/400 整個氣質就跑掉了。 */
+  --sc-text-xs: 0.875rem;    /* 14px　標記、表格 */
+  --sc-text-sm: 1rem;        /* 16px　輔助說明 */
+  --sc-text-base: 1.375rem;  /* 22px　內文（原站 body/p/li/a/code 全是這個） */
+  --sc-text-lg: 1.1rem;      /* 17.6px 按鈕（原站實測，比內文小） */
+  --sc-text-xl: 1.5125rem;   /* 24.2px h3 */
+  --sc-text-2xl: 2.0625rem;  /* 33px　h2 */
+  --sc-text-3xl: 3.4375rem;  /* 55px　h1 */
+
+  --sc-weight-body: 300;     /* 🔴 原站內文字重，不是 400 */
+  --sc-weight-bold: 700;
+
+  /* 🔴 h1 原站實測 line-height 55px，比值剛好 1 —— 標題刻意貼齊、不留行距。
+     其餘全站統一 1.42。這不是量測誤差，是設計選擇；
+     複製時不要「順手改成 1.2 / 1.5」。 */
+  --sc-leading-tight: 1;
+  --sc-leading-normal: 1.42;
+
+  /* ---- 間距（4px 基數）---- */
+  --sc-space-1: 0.25rem;   /* 4  */
+  --sc-space-2: 0.5rem;    /* 8  */
+  --sc-space-3: 0.75rem;   /* 12 */
+  --sc-space-4: 1rem;      /* 16 */
+  --sc-space-5: 1.5rem;    /* 24 */
+  --sc-space-6: 2rem;      /* 32 */
+  --sc-space-7: 2.75rem;   /* 44 */
+  --sc-space-8: 4rem;      /* 64 */
+  --sc-space-9: 7rem;      /* 112（原站 110，收斂到基數） */
+
+  /* 跟著字級縮放的間距（原站按鈕內距 0.77em → 12.32px） */
+  --sc-space-em-sm: 0.5em;
+  --sc-space-em-md: 0.77em;
+  --sc-space-em-lg: 1.4em;
+
+  /* ---- 版面 ---- */
+  --sc-measure: 65ch;
+  --sc-container: 1352px;     /* 原站實測 main 最大寬 */
+  --sc-grid-min: 14em;        /* 卡片最小寬，原站值 */
+  --sc-grid-max-cols: 4;
+
+  /* ---- 圓角 ---- */
+  --sc-radius-none: 0px;
+  --sc-radius-sm: 4px;
+  --sc-radius-md: 8.8px;      /* 原站 0.55em × 16px，按鈕與卡片共用 */
+  --sc-radius-full: 100vmax;
+
+  /* ---- 邊框 ---- */
+  --sc-border-thin: 2px;
+  --sc-border-thick: 4px;     /* primary 按鈕，原站值 */
+  --sc-outline-dotted: 0.2em; /* 卡片 hover/target 的點狀外框 */
+
+  /* ============================================================
+     🔴 時間軸尺標 —— 這套系統真正的識別度所在
+
+     一般設計系統用「時間」描述動態（0.25s ease-in-out）。
+     這套系統用「捲動範圍」描述動態：動畫進度由元素在捲動容器中的
+     位置決定，完全與時間無關 —— 捲得快就跑得快，往回捲就倒著播，
+     停住就停在那一格。
+
+     所以這裡不是 duration 尺標，是 **range 尺標**。
+     每一階都是 animation-range 的具名區間。
+     ============================================================ */
+
+  /* 元素進入視窗的過程（view timeline）*/
+  --sc-range-enter: entry 0% entry 100%;
+  --sc-range-enter-early: entry 0% entry 60%;   /* 早收，適合淡入 */
+  --sc-range-enter-late: entry 25% cover 50%;   /* 晚收，適合圖片揭露 */
+
+  /* 元素離開視窗的過程 */
+  --sc-range-exit: exit 0% exit 100%;
+  --sc-range-exit-cross: exit-crossing 0% exit-crossing 100%;
+
+  /* 元素完整跨越視窗 */
+  --sc-range-cover: cover 0% cover 100%;
+  --sc-range-contain: contain 0% contain 100%;
+
+  /* 捲動容器的絕對區間（scroll timeline，非 view timeline）*/
+  --sc-range-head: 0 150px;            /* 頁首收合：前 150px 捲動 */
+  --sc-range-edge-in: 1em 2em;         /* 捲動陰影淡入 */
+  --sc-range-edge-out: calc(100% - 2em) calc(100% - 1em);
+
+  /* 捲動陰影的尺寸 */
+  --sc-shadow-scroll-size: 1.5em;
+}

@@ -1,0 +1,119 @@
+/* ==========================================================
+   Conference Vivid — Spacing, Radius, Motion
+
+   ⚠ 圓角只有三種：0 / 24px / pill。
+     沒有 8px 這種「中間值」—— 那會讓版面顯得猶豫。
+
+   ⚠ 沒有陰影。活潑的配色配上陰影會變得很俗，
+     卡片靠 #F1F1F1 細線和留白分隔。
+   ========================================================== */
+
+:root {
+  /* ---------- 間距 ----------
+     原站尺標偏隨性（信心 0.53），這裡整理成規律版本 */
+  --space-2xs: 6px;
+  --space-xs:  10px;
+  --space-sm:  14px;
+  --space-md:  19px;
+  --space-lg:  24px;
+  --space-xl:  37px;
+  --space-xxl: 56px;
+  --space-3xl: 75px;
+  --space-4xl: 100px;
+
+  --container-max: 1408px;   /* 原站實測 */
+  --container-mid: 1080px;
+  --container-narrow: 720px;
+
+  /* ---------- 圓角：只有三種 ---------- */
+  --radius-none: 0;
+  --radius-lg:   24px;
+  --radius-pill: 9999px;
+
+  /* ⚠ 卡片圓角是本 bundle 的設計選擇，不是原站實測值。
+     原站 5 張卡片實測 **borderRadius 0px**（圓角分佈 0px×297 / pill×3 / 24px×1，
+     唯一那個 24px 是票根按鈕）。原站卡片是純方角 + 1px #F1F1F1 細線。
+     本 bundle 用 24px 是為了與票根圓角呼應、讓元件庫有一致的柔和度。
+     ⚠ 要完全還原原站觀感，把 --radius-card 設成 var(--radius-none)。 */
+  --radius-card: 24px;
+
+  /* 票根：只有一邊圓，活動站常見的巧思 */
+  --radius-ticket-l: 24px 0 0 24px;
+  --radius-ticket-r: 0 24px 24px 0;
+
+  /* ---------- 按鈕內距（原站實測，2026-08-28 重抓） ----------
+     pill 按鈕「All Speakers」：padding 12px 48px、font-weight 700、
+     letter-spacing 0.42px（= 0.02em @21px）。
+     票根按鈕「早鳥優惠」：padding 19px 13px 19px 24px。
+     ⚠ 不要用 --space-* 硬湊，那組尺標是整理過的規律版本，
+       跟原站按鈕的實際內距對不上。 */
+  --btn-pad-y: 12px;
+  --btn-pad-x: 48px;
+
+  /* ---------- 動效 ----------
+     ⚠ 實測（computed.json 的 transition 統計）只量到兩種：
+        0.15s cubic-bezier(0.4,0,0.2,1) ×3（Tailwind 預設 transition-colors）
+        0.15s opacity ×1
+     ⚠ 0.35s / 0.4s / 0.5s 是 styles.css 裡宣告的 **Nuxt 換頁過場**
+        （`.page-enter-active` / `.layout-enter-active`），
+        不是元件的互動過場 —— 舊版把兩者混為一談。
+
+     本 bundle 的選擇：元件過場沿用「換頁過場」的節奏（0.25~0.5s），
+     理由是活動站要「輕快」不是「即時」；但這是**設計判斷不是原站元件實測值**。
+     想完全貼合原站元件，把 --motion-normal 改成 0.15s。 */
+  --motion-fast:   0.25s ease;
+  --motion-normal: 0.35s ease;
+  --motion-slow:   0.5s ease;
+  --motion-site:   0.15s cubic-bezier(0.4, 0, 0.2, 1);  /* 原站元件實測值 */
+
+  --touch-min: 44px;
+}
+
+/* ==========================================================
+   版面
+   ========================================================== */
+.ds-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+.ds-container--mid    { max-width: var(--container-mid); }
+.ds-container--narrow { max-width: var(--container-narrow); }
+
+.ds-stack { display: grid; gap: var(--space-lg); }
+.ds-row {
+  display: flex; align-items: center;
+  gap: var(--space-sm); flex-wrap: wrap;
+}
+/* ⚠ 只設上下 padding，不要用 `padding: X 0` 簡寫。
+   簡寫會把左右內距一併設成 0 —— 同時掛 .ds-section 與 .ds-container
+   的元素，container 的左右內距會被覆蓋，內容直接貼到視窗邊緣。 */
+.ds-section { padding-top: var(--space-3xl); padding-bottom: var(--space-3xl); }
+
+/* ==========================================================
+   斷點（probe-responsive 實測後對齊，2026-08-29）
+
+   原站 CSS 宣告四個斷點（依規則數）：
+     min-768px(390 條) / min-1024px(68) / min-480px(26) / min-1280px(20)
+   —— 是 Tailwind 的 md / lg / sm / xl。
+   但實測「前後 1px 真的改了東西」的離散換版點是 **0 個**：
+   390 / 768 / 1440px 三個寬度下欄數都是 3、h1 都是 16px、nav 都顯示，
+   主容器一律佔 100%。原站是流體排版。
+
+   本 bundle 的做法：只保留一個行動版斷點，並把它從舊版的 640px
+   **對齊到原站規則數最多的 768px**（Tailwind md）。
+   640px 是 Tailwind 的 sm，原站幾乎沒用（26 條在 480px）。 */
+@media (max-width: 767.98px) {
+  :root {
+    --space-3xl: 48px;
+    --space-4xl: 64px;
+    /* 行動版字級調整：h1/h2 已用 clamp() 自動縮，
+       這裡只降按鈕內距避免 48px 橫向內距在窄螢幕撐爆 */
+    --btn-pad-x: 28px;
+  }
+  .ds-container { padding: 0 var(--space-md); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,28 @@
+/* ══════════════════════════════════════════════════════════════
+   Spring Ladder — 字型與尺標
+   字型：原站 "Airbnb Cereal VF"（Airbnb 自有字型，不可再散布）⇒ 不內嵌（.no-webfonts）。
+         退路用原站自己堆疊裡 Cereal 之後的那幾個：Circular → -apple-system → system-ui → Roboto → Helvetica Neue。
+   字級（draft typography）：h2 22/26 500、h3 14/18 500、body 14/20.02 400、按鈕 14/18 500。
+   圓角（原站 --corner-radius-*，逐字）：4/8/12/16/20/24/28/32 ＋ 搜尋膠囊 100px、圓鈕 50%。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --sl-font: Circular, -apple-system, system-ui, Roboto, "Helvetica Neue", "PingFang TC", "Noto Sans TC", sans-serif;
+
+  --sl-h1: 32px; --sl-h1-lh: 36px;      /* 原站首頁 h1 是視覺隱藏的（1×1）—— 本份例頁標題自訂，不算原站值 */
+  --sl-h2: 22px; --sl-h2-lh: 26px;
+  --sl-h3: 14px; --sl-h3-lh: 18px;
+  --sl-body: 14px; --sl-body-lh: 20.02px;
+  --sl-small: 12px; --sl-small-lh: 16px;
+
+  --sl-space: 4px;
+  --sl-r-4: 4px; --sl-r-8: 8px; --sl-r-12: 12px; --sl-r-16: 16px; --sl-r-32: 32px;
+  --sl-r-bar: 100px;
+
+  --sl-bar-h: 66px;          /* 搜尋膠囊 computed 850×66 */
+  --sl-bar-w: 850px;
+  --sl-btn: 48px;            /* 搜尋鈕 48×48 */
+  --sl-container: 1280px;
+}
+@media (max-width: 743px) {           /* 原站斷點 744（max 743）*/
+  :root { --sl-bar-h: 56px; --sl-h2: 20px; --sl-h2-lh: 24px; }
+}

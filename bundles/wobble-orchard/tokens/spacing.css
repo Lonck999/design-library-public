@@ -1,0 +1,85 @@
+/* ==========================================================
+   Wobble Orchard — Spacing
+
+   原站實測：間距基數 4（信心 0.41 —— **偏低**）
+   尺標 [8, 10, 16, 19, 19.2, 20, 25, 32, 33.744, 50]
+   容器最大寬 1402px
+
+   ⚠ **信心 0.41 代表這個站沒有嚴格的間距系統。**
+     19.2 與 33.744 這種值是 rem 換算或百分比撐出來的，
+     不是設計師選的。這一點要誠實講：
+     照抄那些小數點只會把「沒有系統」複製過來。
+
+   本 bundle 的處理：**取 4 的倍數重建一套規則的尺標**，
+   並保留原站量到的關鍵值（16 / 20 / 32 / 50）當對照。
+   ========================================================== */
+
+:root {
+  --space-base: 4px;
+
+  --space-1:  4px;
+  --space-2:  8px;    /* 原站實測 */
+  --space-3:  12px;
+  --space-4:  16px;   /* 原站實測 */
+  --space-5:  20px;   /* 原站實測 */
+  --space-6:  24px;
+  --space-8:  32px;   /* 原站實測 */
+  --space-10: 40px;
+  --space-12: 48px;   /* ≈ 原站 50 */
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* ---------- 容器 ----------
+     ⚠ 原站是 1402px，不是常見的 1200/1280。
+        它的版面幾乎不留左右邊（mainRatio 100%），
+        內容靠 container 自己收邊。 */
+  --container:      1402px;
+  --container-text: 680px;   /* 純文字段落的舒適閱讀寬 */
+  --gutter:         24px;
+
+  /* ---------- 圓角 ----------
+     🔴 **全站一律 0。這是實測，不是風格偏好。**
+
+     對整站 379 個可見元素量 computed borderTopLeftRadius
+     （排除 OneTrust 第三方）：**0px 佔 379 個，100%。**
+
+     原站 CSS 裡確實有 border-radius: 20px / 25px / 50px，
+     但那些掛在 .t-mask-curvy 的**圖片遮罩**與一個 :hover 狀態上，
+     首頁沒有元素套用到。
+
+     ⚠ 「innocent 看起來很圓」與「它的 border-radius 是 0」
+       同時成立 —— **圓的部分全是 SVG 畫的。**
+
+     所以下面這些值**故意全部是 0**。保留這幾個名字是為了
+     讓「為什麼沒有圓角」這件事有地方寫，而不是讓人填值進去。 */
+  --radius-none: 0;
+  --radius-sm:   0;
+  --radius-md:   0;
+  --radius-lg:   0;
+  --radius-pill: 0;   /* ⚠ 膠囊形也是 SVG 畫的，不是 999px */
+}
+
+/* ---------- 版面工具 ---------- */
+.ds-container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.ds-container--text {
+  max-width: var(--container-text);
+}
+
+.ds-stack > * + * { margin-top: var(--space-4); }
+.ds-stack-lg > * + * { margin-top: var(--space-8); }
+
+.ds-section {
+  padding-block: var(--space-20);
+}
+
+@media (max-width: 768px) {
+  .ds-section { padding-block: var(--space-12); }
+  :root { --gutter: 16px; }
+}

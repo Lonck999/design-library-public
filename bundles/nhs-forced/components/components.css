@@ -1,0 +1,356 @@
+/* ══════════════════════════════════════════════════════════════
+   NHS Forced — 元件
+   拆解自 nhsuk.github.io/nhsuk-frontend，擷取 2026-09-30
+
+   🔴 本檔的核心手法只有一句話：
+      **一般模式下就先把幾何建好，只是不上色。**
+
+   一般的做法是「高對比模式下改用另一套視覺語言」——
+   那需要維護兩套規則，而第二套沒有人在看（沒人在高對比模式下開發）。
+   NHS 的做法相反：**兩個模式共用同一組幾何**，
+   差別只在「這個形狀由誰畫出來」：
+
+              一般模式              forced-colors: active
+     厚度     box-shadow 4px        ::before 的 border（同一個位置）
+     邊界     背景色的落差          border-color: ButtonBorder
+     焦點     黃底 #FFEB3B          outline-color: Highlight
+
+   實測（node scripts/_nf-claims-2026-09-30.mjs，6/6 成立）：
+     ::before 幾何 normal = forced = `-2px / -2px / -6px / -2px`
+     ::before border  normal `2px a=0.00`（透明）→ forced `2px a=1.00`
+     box-shadow       normal `rgb(0,64,30) 0px 4px 0px 0px` → forced `none`
+
+   ⚠ 這代表一件事：**這份 bundle 的識別度在一般模式下完全看不見。**
+     截圖比對、目視瀏覽、check-bundles 都抓不到（G-6 同型）——
+     唯一驗得到的方式是開真瀏覽器、強制 forced-colors、量 computed。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════
+   按鈕 —— 本 bundle 的主角
+   ══════════════════════════════════════════════════════════════ */
+
+.nf-btn,
+[data-comp="button"] {
+  box-sizing: border-box;
+  display: inline-block;
+  position: relative;                /* ::before/::after 的定位基準 */
+  padding: 10px 16px;
+  min-height: 44px;                  /* 觸控目標下限 */
+
+  font-family: var(--nf-font-sans);
+  font-size: var(--nf-text-s);
+  font-weight: var(--nf-weight-btn);
+  line-height: var(--nf-lh-btn);
+  text-align: center;
+  text-decoration: none;
+  vertical-align: top;
+  cursor: pointer;
+  appearance: none;
+
+  background-color: var(--nf-btn);
+  color: var(--nf-btn-ink);
+  border-radius: var(--nf-radius);
+
+  /* 🔴 這條透明邊框是整個手法的支點。
+     一般模式下它完全看不見（透明），存在的唯一理由是
+     **forced-colors 下有東西可以被上色**。
+     ⚠ 拿掉它並不會讓一般模式有任何變化 ——
+       所以它非常容易在「清理沒用的 CSS」時被刪掉，
+       而刪掉之後高對比模式下按鈕會失去外框，且沒有任何訊號。 */
+  border: var(--nf-edge) solid transparent;
+
+  /* 厚度：一般模式由陰影畫 */
+  box-shadow: 0 var(--nf-lift) 0 0 var(--nf-btn-shadow);
+}
+
+/* 🔴 預先建好的兩個偽元素 —— 一般模式下它們是「隱形的幾何」。
+   ::after 蓋住本體（inset -2px 抵銷邊框），
+   ::before 多出 4px 的下緣，正好是厚度所在的位置。 */
+.nf-btn::after,
+.nf-btn::before,
+[data-comp="button"]::after,
+[data-comp="button"]::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: calc(var(--nf-edge) * -1);
+  border-radius: var(--nf-radius);
+}
+
+.nf-btn::before,
+[data-comp="button"]::before {
+  bottom: calc((var(--nf-edge) + var(--nf-lift)) * -1);   /* -6px */
+  border: var(--nf-edge) solid transparent;
+  background-color: transparent;
+}
+
+/* hover：底色加深。⚠ 這是純顏色的變化，高對比下會消失 ——
+   所以 hover 不可以是「唯一」表達可互動的訊號（游標本身也是訊號）。 */
+.nf-btn:hover,
+[data-comp="button"]:hover {
+  background-color: var(--nf-btn-hover);
+}
+
+/* active：真的往下位移 4px 並把厚度收掉。
+   🔴 這是本 bundle 少數「顏色被拿走後仍然完整成立」的互動 ——
+      位移是幾何不是顏色，forced-colors 不會動它。 */
+.nf-btn:active,
+[data-comp="button"]:active {
+  top: var(--nf-lift);
+  box-shadow: none;
+  background-color: var(--nf-btn-active);
+}
+
+.nf-btn:active::before,
+[data-comp="button"]:active::before {
+  top: calc((var(--nf-edge) + var(--nf-lift)) * -1);
+  bottom: calc(var(--nf-edge) * -1);
+}
+
+/* focus：黃底 + 黑字 + 黑厚度。
+   🔴 outline 而不是 box-shadow —— 見下方 forced-colors 區塊的說明。 */
+.nf-btn:focus-visible,
+[data-comp="button"]:focus-visible {
+  outline: var(--nf-focus-width) solid transparent;
+  outline-offset: var(--nf-focus-offset);
+  background-color: var(--nf-focus);
+  color: var(--nf-focus-ink);
+  box-shadow: 0 var(--nf-lift) 0 0 var(--nf-ink);
+}
+
+/* ---------- 按鈕變體 ---------- */
+
+.nf-btn--secondary,
+[data-comp="button-secondary"] {
+  background-color: var(--nf-btn2-bg);
+  color: var(--nf-btn2-ink);
+  box-shadow: 0 var(--nf-lift) 0 0 var(--nf-btn2-shadow);
+}
+.nf-btn--secondary:hover { background-color: var(--nf-btn2-hover); }
+.nf-btn--secondary:active { background-color: var(--nf-btn2-active); }
+
+.nf-btn--reverse {
+  background-color: var(--nf-btnr-bg);
+  color: var(--nf-btnr-ink);
+  box-shadow: 0 var(--nf-lift) 0 0 var(--nf-btnr-shadow);
+}
+.nf-btn--reverse:hover { background-color: var(--nf-btnr-hover); }
+
+.nf-btn--warning {
+  background-color: var(--nf-btnw-bg);
+  color: var(--nf-btn-ink);
+  box-shadow: 0 var(--nf-lift) 0 0 var(--nf-btnw-shadow);
+}
+.nf-btn--warning:hover { background-color: var(--nf-btnw-hover); }
+
+.nf-btn--login {
+  background-color: var(--nf-btnl-bg);
+  color: var(--nf-btn-ink);
+  box-shadow: 0 var(--nf-lift) 0 0 var(--nf-btnl-shadow);
+}
+.nf-btn--login:hover { background-color: var(--nf-btnl-hover); }
+
+.nf-btn--small {
+  padding: 6px 12px;
+  min-height: 36px;
+  font-size: var(--nf-text-xs);
+}
+
+.nf-btn[disabled],
+.nf-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  /* 🔴 停用態不可只靠 opacity：forced-colors 下 opacity 仍然生效，
+     但顏色已被換成系統色，淡化的幅度不可控。
+     所以同時掛 aria-disabled，讓輔助科技拿到語意（顏色拿不走的通道）。 */
+}
+
+/* ══════════════════════════════════════════════════════════════
+   卡片 / 面板 / 輸入框
+   ⚠ 共同問題：它們的邊界在一般模式下由**背景色落差**畫出來
+     （淺灰頁面 #F0F4F5 上的白卡片 #FFFFFF）。
+     🔴 forced-colors 下兩個背景都會塌成同一個 Canvas ——
+        卡片會完全消失，而且一般模式下看不出這個風險。
+     解法同按鈕：先把邊框建好、只是不上色。
+   ══════════════════════════════════════════════════════════════ */
+
+.nf-card,
+[data-comp="card"] {
+  display: block;
+  position: relative;
+  padding: var(--nf-space-s);
+  background-color: var(--nf-surface);
+  color: var(--nf-ink);
+  border: 1px solid transparent;     /* ← 隱形邊界，見上方說明 */
+  border-radius: var(--nf-radius-0);
+  box-shadow: 0 var(--nf-lift) 0 0 var(--nf-border);
+}
+
+.nf-panel,
+[data-comp="panel"] {
+  display: block;
+  padding: var(--nf-space-s);
+  background-color: var(--nf-grey-5);
+  color: var(--nf-ink);
+  border: 1px solid transparent;
+}
+
+.nf-input,
+[data-comp="input"] {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  min-height: 44px;
+  font-family: var(--nf-font-sans);
+  font-size: var(--nf-text-s);
+  line-height: var(--nf-lh-body);
+  color: var(--nf-ink);
+  background-color: var(--nf-surface);
+  border: 2px solid var(--nf-border-input);
+  border-radius: var(--nf-radius);
+}
+
+.nf-input:focus-visible {
+  outline: var(--nf-focus-width) solid var(--nf-ink);
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 2px var(--nf-ink);
+}
+
+/* ---------- 連結 ---------- */
+
+.nf-link,
+[data-comp="link"] {
+  color: var(--nf-link);
+  text-decoration: underline;
+  text-decoration-thickness: max(3px, 0.1875rem, 0.12em);
+  text-underline-offset: 0.1578em;
+  text-decoration-skip-ink: none;
+}
+.nf-link:visited { color: var(--nf-link-visited); }
+.nf-link:hover   { color: var(--nf-link-hover); }
+.nf-link:active  { color: var(--nf-link-active); }
+
+.nf-link:focus-visible {
+  outline: var(--nf-focus-width) solid transparent;
+  background-color: var(--nf-focus);
+  color: var(--nf-focus-ink);
+  box-shadow: 0 -2px var(--nf-focus), 0 4px var(--nf-ink);
+  text-decoration: none;
+}
+
+/* ---------- 警示區塊 ----------
+   🔴 四種角色（資訊／成功／警告／錯誤）在一般模式下靠顏色區分，
+      forced-colors 下顏色全部塌成 CanvasText。
+      所以角色必須另外有一個**顏色以外**的通道 —— 這裡用左邊框的線型。
+      ⚠ 線型（solid / double / dashed / dotted）不會被系統色盤接管。 */
+
+.nf-alert,
+[data-comp="alert"] {
+  display: block;
+  padding: var(--nf-space-xs) var(--nf-space-s);
+  border-left: 8px solid var(--nf-brand);
+  background-color: var(--nf-surface);
+  color: var(--nf-ink);
+}
+
+.nf-alert--info    { border-left-style: solid;  border-left-color: var(--nf-brand); }
+.nf-alert--success { border-left-style: double; border-left-color: var(--nf-success); }
+.nf-alert--warning { border-left-style: dashed; border-left-color: var(--nf-warm-yellow); }
+.nf-alert--error   { border-left-style: dotted; border-left-color: var(--nf-error); }
+
+/* ══════════════════════════════════════════════════════════════
+   forced-colors: active
+   🔴 只做一件事：把**已經存在的幾何**上色。
+      這裡沒有任何新的形狀、沒有任何新的版面規則 ——
+      如果這一段需要新增 margin / padding / display，
+      代表上面的幾何沒建好，應該回去修上面而不是在這裡補。
+   ══════════════════════════════════════════════════════════════ */
+@media (forced-colors: active) {
+
+  /* 按鈕本體與 ::before 一起上框：厚度從陰影換成邊框，位置不變 */
+  .nf-btn,
+  .nf-btn::before,
+  [data-comp="button"],
+  [data-comp="button"]::before {
+    border-color: ButtonBorder;
+  }
+
+  /* 🔴 陰影在這個模式下本來就會被移除，這裡明寫是為了讓意圖可讀 ——
+     不是「關掉一個效果」，是「厚度改由上面那條 border 負責」。 */
+  .nf-btn,
+  [data-comp="button"] {
+    box-shadow: none;
+  }
+
+  /* hover 改用系統 Highlight 畫在偽元素的框上（顏色變化在這裡沒有用） */
+  .nf-btn:hover::after,
+  .nf-btn:hover::before,
+  [data-comp="button"]:hover::after,
+  [data-comp="button"]:hover::before {
+    border-color: Highlight;
+  }
+
+  /* 🔴 焦點環：這是本 bundle 最重要的一條。
+     box-shadow 在 forced-colors 下**會被整個移除**（規格要求，
+     陰影屬裝飾性顏色）。若焦點環只用 box-shadow 畫，
+     高對比模式下會完全沒有焦點指示 ——
+     而那是鍵盤使用者唯一的定位訊號，且一般模式下完全看不出來。
+     outline 則會被換成系統色並保留：實測 4px solid Highlight。 */
+  .nf-btn:focus-visible,
+  .nf-link:focus-visible,
+  .nf-input:focus-visible,
+  [data-comp="button"]:focus-visible,
+  [data-comp="link"]:focus-visible,
+  [data-comp="input"]:focus-visible {
+    outline: var(--nf-focus-width) solid Highlight;
+    outline-offset: var(--nf-focus-offset);
+    box-shadow: none;
+  }
+
+  /* 卡片／面板：背景落差在這裡塌掉了，改由邊框承載界線 */
+  .nf-card,
+  .nf-panel,
+  [data-comp="card"],
+  [data-comp="panel"] {
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+
+  /* 停用態：GrayText 是系統色盤裡唯一保證「弱但看得見」的值。
+     ⚠ 只靠 opacity 在這個模式下不可控。 */
+  .nf-btn[disabled],
+  .nf-btn[aria-disabled="true"] {
+    color: GrayText;
+    border-color: GrayText;
+    opacity: 1;
+  }
+
+  /* 警示：顏色沒了，線型還在（上面已經寫好，這裡不需要重寫）——
+     只把顏色指向系統色，形狀差異自動保留。 */
+  .nf-alert,
+  [data-comp="alert"] {
+    border-left-color: CanvasText;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   prefers-contrast: more
+   ⚠ 🔴 這一段是**推導不是實測** —— 原站 CSS 的 prefers-contrast 是 0 處，
+      線上實測 prefers-contrast:more 也是 0 個欄位改變（與 CSS 一致）。
+      寫在這裡的理由是：原站已經證明「把顏色決定權讓給使用者」這個立場，
+      forced-colors 是極端版、prefers-contrast 是中間版。
+      🔴 不可把這段講成「原站的做法」。驗證腳本也不對它做任何主張。
+   ══════════════════════════════════════════════════════════════ */
+@media (prefers-contrast: more) {
+  .nf-card,
+  .nf-panel,
+  [data-comp="card"],
+  [data-comp="panel"] {
+    border-color: var(--nf-ink);
+  }
+  .nf-btn,
+  [data-comp="button"] {
+    border-color: var(--nf-ink);
+  }
+}

@@ -1,0 +1,48 @@
+/* ══════════════════════════════════════════════════════════════
+   Quorum Grid — 尺寸、字、寬度層
+   字型不內嵌（.no-webfonts）：Noto IKEA 是 IKEA 自有字型、授權不明 ⇒ 只把名字放在堆疊前段，
+   沒裝的機器落到 Noto Sans／系統 sans（原站自己的堆疊也是這個順序，去掉了 "Saudi Riyal"：那是貨幣符號專用字）。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --qg-font: "Noto IKEA", "Noto Sans", "Noto Sans TC", Roboto, "Open Sans", system-ui, sans-serif;
+
+  /* 字級（原站 computed：正文 14/22、h2 28/42 700、卡片標題 14/17.5 700；寬層 h2 32、bento 文字磚 clamp） */
+  --qg-fs-xs: 0.75rem;    /* 12 —— 價格標籤、麵包屑、條款 */
+  --qg-fs-sm: 0.875rem;   /* 14 —— 正文、chip */
+  --qg-fs-md: 1rem;       /* 16 */
+  --qg-fs-lg: 1.25rem;    /* 20 —— bento 磚標題（窄層） */
+  --qg-fs-xl: 1.75rem;    /* 28 —— 區塊標題 h2（窄層） */
+  --qg-lh-body: 1.571;    /* 22/14 */
+  --qg-lh-tight: 1.25;
+
+  /* 間距（原站 4 的倍數；bento gap 0.75rem） */
+  --qg-sp-1: 0.25rem;
+  --qg-sp-2: 0.5rem;
+  --qg-sp-3: 0.75rem;
+  --qg-sp-4: 1rem;
+  --qg-sp-5: 1.5rem;
+  --qg-sp-6: 2rem;
+  --qg-sp-7: 3rem;
+
+  --qg-radius-pill: 64px; /* 原站按鈕／chip 的 64px，不是 999px */
+  --qg-radius-tag: 50%;
+
+  /* 頁面外距：原站 .hri-section 窄 1.25rem、寬 3rem（1440 視窗 ⇒ 內容 1344） */
+  --qg-page-pad: 1.25rem;
+  --qg-gap: 0.75rem;
+  --qg-btn-h: 2.5rem;     /* small 40／預設 56 —— 本份只做 40 與 56 兩種 */
+  --qg-btn-h-lg: 3.5rem;
+
+  /* 🔴 寬度層：只有兩層，門檻 56.25em（900px）—— 原站 bento 的寬模板就掛在 screen and (width >= 56.25em)。
+     @media 裡不能用 var()，門檻數字寫兩次（這裡與下面的 @media），由 _qg-claims Q2 互相比對。 */
+  --qg-wide-at: 56.25em;
+  --qg-wide: 0;           /* 0 窄｜1 寬 —— count.css 依它挑模板，元件不看寬度 */
+  --qg-h2: var(--qg-fs-xl);
+}
+@media screen and (width >= 56.25em) {
+  :root {
+    --qg-wide: 1;
+    --qg-page-pad: 3rem;
+    --qg-h2: 2rem;
+  }
+}

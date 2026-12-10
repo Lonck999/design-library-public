@@ -1,0 +1,90 @@
+/* ==========================================================
+   Brutalist Raw — Spacing, Radius, Shadow, Motion
+
+   ⚠ 這個風格的特徵不在於加了什麼，而在於拿掉了什麼。
+     下面多數規則是「還原瀏覽器預設」。
+   ========================================================== */
+
+:root {
+  /* ---------- 間距：用 em 跟著字級走 ----------
+     實測基數 5.25px（= 21px × 0.25），
+     但實際是相對單位，不是固定尺標 */
+  --space-xs:  0.25em;
+  --space-sm:  0.5em;
+  --space-md:  0.75em;
+  --space-lg:  1em;
+  --space-xl:  1.5em;
+  --space-2xl: 2.5em;
+
+  /* 固定值版本（需要精確控制時用） */
+  --space-px-xs: 5.25px;
+  --space-px-sm: 10.5px;
+  --space-px-md: 15.75px;
+  --space-px-lg: 21px;
+  --space-px-xl: 26.25px;
+  --space-px-2xl: 52.5px;
+
+  /* ⚠ 兩個數字都是真的，用途不同（probe-pages vs capture）：
+       672px = 主容器與行寬的實測值（兩個頁面都是 672，佔 1440px 視窗的 47%）
+       714px = capture 的 containerMaxWidth，含左右內距的外框
+     控制文字寬度用 --measure（672px，見 typography.css）。 */
+  --container-max: 714px;
+
+  /* ---------- 圓角 ---------- */
+  --radius-none: 0px;
+  /* 少數 2.6px / 5.25px 是瀏覽器對圖片與表單元素的預設值殘留，
+     不是設計選擇。自己寫的元件一律 0。 */
+
+  /* ---------- 邊框 ---------- */
+  --border-width:       1px;
+  --border-width-thick: 4px;
+
+  /* ---------- 陰影：整站只有一個，而且是為了可及性 ----------
+     實測 captures/brutalist-web-design 的 shadows 只有一筆：
+       rgba(0,0,0,0.2) 4px 4px 8px 0px  ← 淺色模式的 .shadow-5
+     原站 @media dark 把它改成：
+       rgba(255,255,255,0.4) 0 0 4px 2px ← 深色模式的 .shadow-5
+     兩個都是同一個 class 在兩套主題下的值，所以拆成兩個 token。 */
+  --shadow-focus: 0 0 4px 2px rgba(255, 255, 255, .4);   /* 深色模式用 */
+
+  /* ---------- 圓角補充 ----------
+     實測圓角分佈：0px×185、5.25px×3、2.625px×2、10.5px×1。
+     非 0 的那 6 個是瀏覽器對圖片與表單元素的預設值殘留，
+     不是設計選擇。自己寫的元件一律 0。 */
+
+  /* ---------- 動效：只有必要的最小量 ----------
+     沒有捲動動畫、沒有淡入、沒有視差 */
+  --motion-bg:    background-color .15s ease-in-out;
+  --motion-image: transform .25s ease-out;
+}
+
+/* ==========================================================
+   版面
+   ========================================================== */
+.ds-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+/* 反轉區塊：淺底深字 */
+.br-invert {
+  background: var(--color-invert-bg);
+  color: var(--color-invert-ink);
+  padding: var(--space-xl);
+}
+.br-invert a { color: var(--color-invert-link); }
+.br-invert a:hover { color: var(--color-invert-link-hover); }
+
+/* 焦點陰影：淺色模式用深色陰影，深色模式用淺色陰影。
+   ⚠ 舊版只有深色模式那一個值，寫死在共用 CSS 裡 ——
+     淺色模式下白色陰影配淺灰底完全看不見（KNOWN-ISSUES #12 同型）。 */
+:root { --shadow-focus-themed: rgba(0, 0, 0, .2) 4px 4px 8px 0px; }
+[data-theme="dark"] { --shadow-focus-themed: rgba(255, 255, 255, .4) 0 0 4px 2px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --shadow-focus-themed: rgba(255, 255, 255, .4) 0 0 4px 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

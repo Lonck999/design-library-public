@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #FF1493;
+  --color-secondary: #91A7FF;
+  --color-tertiary: #00FFFF;
+  --color-neutral: #868E96;
+  --color-background: #030507;
+  --color-text: #F8F9FA;
+  --color-ink: #F8F9FA;
+  --color-surface: #0D0F12;
+  --color-border: #343A40;
+  --color-onPrimary: #030507;
+  --color-onSecondary: #030507;
+  --color-bgPage: #030507;
+  --color-bgRaised: #0D0F12;
+  --color-bgMute: #16191D;
+  --color-bgSunken: #000000;
+  --color-inkBody: #CED4DA;
+  --color-inkSubtle: #868E96;
+  --color-link: #91A7FF;
+  --color-linkVisited: #E599F7;
+  --color-borderStrong: #495057;
+  --color-accent: #FF1493;
+  --color-accentInk: #030507;
+  --color-marker: #FFE066;
+  --color-progress: #00FFFF;
+  --color-focus: #00FFFF;
+  --color-codeInk: #00FFFF;
+  --color-neonPink: #FF1493;
+  --color-neonCyan: #00FFFF;
+  --color-neonYellow: #FFE066;
+  --color-neonGreen: #82C91E;
+  --color-neonPurple: #9461FD;
+  --color-neonPinkDeep: #B3006B;
+  --color-lightBgPage: #F8F9FA;
+  --color-lightBgRaised: #FFFFFF;
+  --color-lightBgMute: #E9ECEF;
+  --color-lightInk: #030507;
+  --color-lightInkBody: #212529;
+  --color-lightInkSubtle: #495057;
+  --color-lightLink: #4263EB;
+  --color-lightCodeInk: #0A5C63;
+  --rounded-none: 0px;
+  --rounded-sm: 2px;
+  --rounded-md: 5px;
+  --rounded-lg: 1rem;
+  --rounded-xl: 4rem;
+  --rounded-full: 100000px;
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 1rem;
+  --space-s: 1.25rem;
+  --space-m: 1.5rem;
+  --space-l: 1.75rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 5rem;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #030507;
+  color: #F8F9FA;
+  font-family: "system-ui", system-ui, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: "system-ui", system-ui, sans-serif; font-size: 3.5rem; font-weight: 900; line-height: 1.25; }
+[data-typo="h2"] { font-family: "system-ui", system-ui, sans-serif; font-size: 1.5rem; font-weight: 900; line-height: 1.25; }
+[data-typo="h3"] { font-family: "system-ui", system-ui, sans-serif; font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+[data-typo="body"] { font-family: "system-ui", system-ui, sans-serif; font-size: 1.25rem; font-weight: 200; line-height: 1.5; }
+[data-typo="p"] { font-family: "system-ui", system-ui, sans-serif; font-size: 1.25rem; font-weight: 200; line-height: 1.5; }
+[data-typo="a"] { font-family: "system-ui", system-ui, sans-serif; font-size: 1.25rem; font-weight: 300; line-height: 1.5; }
+[data-typo="li"] { font-family: "system-ui", system-ui, sans-serif; font-size: 1.25rem; font-weight: 200; line-height: 1.5; }
+[data-typo="blockquote"] { font-family: "system-ui", system-ui, sans-serif; font-size: 1.5rem; font-weight: 200; line-height: 1.5; }
+[data-typo="code"] { font-family: "ui-monospace", system-ui, sans-serif; font-size: 1.25rem; font-weight: 400; line-height: 1.5; }
+[data-typo="small"] { font-family: "system-ui", system-ui, sans-serif; font-size: 1rem; font-weight: 200; line-height: 1.5; }
+[data-typo="ui-label"] { font-family: "system-ui", system-ui, sans-serif; font-size: 1.1rem; font-weight: 300; line-height: 1; }
+[data-comp="button"] { background-color: #0D0F12; color: #F8F9FA; border-radius: 5px; padding: 8px; font-size: 1.1rem; font-family: "system-ui", system-ui, sans-serif; font-weight: 300; }
+[data-comp="button-primary"] { background-color: #FF1493; color: #030507; border-radius: 100000px; padding: 4px; font-size: 1.1rem; font-family: "system-ui", system-ui, sans-serif; font-weight: 300; }
+[data-comp="button-secondary"] { background-color: #0D0F12; color: #F8F9FA; border-radius: 5px; padding: 8px; font-size: 1.1rem; font-family: "system-ui", system-ui, sans-serif; font-weight: 300; }
+[data-comp="card"] { background-color: #0D0F12; color: #CED4DA; border-radius: 1rem; padding: 24px; }
+[data-comp="panel"] { background-color: #16191D; color: #CED4DA; border-radius: 1rem; padding: 24px; }
+[data-comp="input"] { background-color: #030507; color: #F8F9FA; border-radius: 5px; padding: 8px; }
+[data-comp="tag"] { background-color: #16191D; color: #CED4DA; border-radius: 5px; padding: 4px; }
+[data-comp="link"] { color: #91A7FF; font-size: 1.25rem; font-family: "system-ui", system-ui, sans-serif; font-weight: 300; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+[data-comp="button"] {
+  --_glow-size: 0;
+  --_glow-color: #00FFFF;
+  box-shadow: 0 0 var(--_glow-size) var(--_glow-color);
+  border-radius: 100000px;
+  background: #0D0F12;
+  color: #F8F9FA;
+  padding: 8px;
+  transition: box-shadow 0.5s cubic-bezier(0, 0, 0.1, 1);
+}
+
+[data-comp="button"]:hover:not(:active) { --_glow-size: 5em; }
+[data-comp="button"]:active { --_glow-size: 1.5em; }
+
+/* 一排圖示鈕各自發不同顏色的光，不需要逐顆指定 class */
+[data-comp="button"]:nth-of-type(2n) { --_glow-color: #FF1493; }
+[data-comp="button"]:nth-of-type(3n) { --_glow-color: #82C91E; }
+
+
+[data-comp="button-primary"] {
+  background: #FF1493;
+  color: #030507;          /* 🔴 不是原站的 #CED4DA（2.43:1），改成 5.61:1 */
+  border-radius: 100000px;
+  padding: 4px 8px;
+  border: 0;
+  box-shadow: 0 0 0 0 #FF1493;
+  transition: transform 0.2s cubic-bezier(0.5, 1.25, 0.75, 1.25);
+}
+
+[data-comp="button-primary"]:hover { transform: scale(1.08); }
+
+
+[data-comp="card"] {
+  background: #0D0F12;
+  color: #CED4DA;
+  border: 1px solid #343A40;
+  border-radius: 1rem;
+  padding: 24px;
+}
+
+/* 🔴 陰影是「HSL 色 + strength 階梯」的合成式，不是寫死的 rgba。
+   深色模式把 strength 從 1% 拉到 10%，同一組定義在兩個主題下自動變濃淡。
+   ⚠ 展開成固定 rgba 會讓主題切換失效。 */
+[data-comp="figure"] {
+  --_shadow-color: 220 40% 2%;
+  --_shadow-strength: 10%;
+  border-radius: 4rem;
+  box-shadow:
+    0 -1px 2px 0 hsl(var(--_shadow-color) / calc(var(--_shadow-strength) + 2%)),
+    0 2px 1px -2px hsl(var(--_shadow-color) / calc(var(--_shadow-strength) + 3%)),
+    0 5px 5px -2px hsl(var(--_shadow-color) / calc(var(--_shadow-strength) + 3%)),
+    0 10px 10px -2px hsl(var(--_shadow-color) / calc(var(--_shadow-strength) + 4%)),
+    0 20px 20px -2px hsl(var(--_shadow-color) / calc(var(--_shadow-strength) + 5%)),
+    0 40px 40px -2px hsl(var(--_shadow-color) / calc(var(--_shadow-strength) + 7%));
+}
+
+
+[data-comp="panel"] {
+  background: #16191D;
+  color: #CED4DA;
+  border-radius: 1rem;
+  padding: 24px;
+  box-shadow: 0 3px 5px -2px hsl(220 40% 2% / 13%),
+              0 7px 14px -5px hsl(220 40% 2% / 15%);
+}
+
+[data-comp="input"] {
+  background: #030507;
+  color: #F8F9FA;
+  border: 1px solid #495057;
+  border-radius: 5px;
+  padding: 8px 16px;
+}
+
+/* 焦點環會「往內收」—— outline-offset 也吃 transition，是少見但很好的細節 */
+[data-comp="input"]:focus-visible {
+  outline: 2px solid #00FFFF;
+  outline-offset: 3px;
+  transition: outline-offset 145ms cubic-bezier(0.25, 0, 0.4, 1);
+}
+
+[data-comp="link"] {
+  color: #91A7FF;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.3s cubic-bezier(0.25, 0, 0.4, 1);
+}
+
+[data-comp="link"]:hover { color: #F8F9FA; }
+
+
+/* 內文 200 極細 + 1px 字距、標題 900 極粗且不加字距。
+   中間的字重幾乎不用 —— 這是 system-ui 還能有識別度的關鍵。 */
+[data-comp="dialogue"] {
+  font-family: system-ui, sans-serif;
+  font-weight: 200;
+  letter-spacing: 1px;
+  line-height: 1.5;
+  color: #CED4DA;
+  background: #16191D;
+  border-radius: 1rem;
+  padding: 24px;
+}
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#FF1493"></i><b>primary</b><code>#FF1493</code></div>
+<div class="sw"><i style="background:#91A7FF"></i><b>secondary</b><code>#91A7FF</code></div>
+<div class="sw"><i style="background:#00FFFF"></i><b>tertiary</b><code>#00FFFF</code></div>
+<div class="sw"><i style="background:#868E96"></i><b>neutral</b><code>#868E96</code></div>
+<div class="sw"><i style="background:#030507"></i><b>background</b><code>#030507</code></div>
+<div class="sw"><i style="background:#F8F9FA"></i><b>text</b><code>#F8F9FA</code></div>
+<div class="sw"><i style="background:#F8F9FA"></i><b>ink</b><code>#F8F9FA</code></div>
+<div class="sw"><i style="background:#0D0F12"></i><b>surface</b><code>#0D0F12</code></div>
+<div class="sw"><i style="background:#343A40"></i><b>border</b><code>#343A40</code></div>
+<div class="sw"><i style="background:#030507"></i><b>onPrimary</b><code>#030507</code></div>
+<div class="sw"><i style="background:#030507"></i><b>onSecondary</b><code>#030507</code></div>
+<div class="sw"><i style="background:#030507"></i><b>bgPage</b><code>#030507</code></div>
+<div class="sw"><i style="background:#0D0F12"></i><b>bgRaised</b><code>#0D0F12</code></div>
+<div class="sw"><i style="background:#16191D"></i><b>bgMute</b><code>#16191D</code></div>
+<div class="sw"><i style="background:#000000"></i><b>bgSunken</b><code>#000000</code></div>
+<div class="sw"><i style="background:#CED4DA"></i><b>inkBody</b><code>#CED4DA</code></div>
+<div class="sw"><i style="background:#868E96"></i><b>inkSubtle</b><code>#868E96</code></div>
+<div class="sw"><i style="background:#91A7FF"></i><b>link</b><code>#91A7FF</code></div>
+<div class="sw"><i style="background:#E599F7"></i><b>linkVisited</b><code>#E599F7</code></div>
+<div class="sw"><i style="background:#495057"></i><b>borderStrong</b><code>#495057</code></div>
+<div class="sw"><i style="background:#FF1493"></i><b>accent</b><code>#FF1493</code></div>
+<div class="sw"><i style="background:#030507"></i><b>accentInk</b><code>#030507</code></div>
+<div class="sw"><i style="background:#FFE066"></i><b>marker</b><code>#FFE066</code></div>
+<div class="sw"><i style="background:#00FFFF"></i><b>progress</b><code>#00FFFF</code></div>
+<div class="sw"><i style="background:#00FFFF"></i><b>focus</b><code>#00FFFF</code></div>
+<div class="sw"><i style="background:#00FFFF"></i><b>codeInk</b><code>#00FFFF</code></div>
+<div class="sw"><i style="background:#FF1493"></i><b>neonPink</b><code>#FF1493</code></div>
+<div class="sw"><i style="background:#00FFFF"></i><b>neonCyan</b><code>#00FFFF</code></div>
+<div class="sw"><i style="background:#FFE066"></i><b>neonYellow</b><code>#FFE066</code></div>
+<div class="sw"><i style="background:#82C91E"></i><b>neonGreen</b><code>#82C91E</code></div>
+<div class="sw"><i style="background:#9461FD"></i><b>neonPurple</b><code>#9461FD</code></div>
+<div class="sw"><i style="background:#B3006B"></i><b>neonPinkDeep</b><code>#B3006B</code></div>
+<div class="sw"><i style="background:#F8F9FA"></i><b>lightBgPage</b><code>#F8F9FA</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>lightBgRaised</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#E9ECEF"></i><b>lightBgMute</b><code>#E9ECEF</code></div>
+<div class="sw"><i style="background:#030507"></i><b>lightInk</b><code>#030507</code></div>
+<div class="sw"><i style="background:#212529"></i><b>lightInkBody</b><code>#212529</code></div>
+<div class="sw"><i style="background:#495057"></i><b>lightInkSubtle</b><code>#495057</code></div>
+<div class="sw"><i style="background:#4263EB"></i><b>lightLink</b><code>#4263EB</code></div>
+<div class="sw"><i style="background:#0A5C63"></i><b>lightCodeInk</b><code>#0A5C63</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">p</span><span data-typo="p">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">a</span><span data-typo="a">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">li</span><span data-typo="li">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">blockquote</span><span data-typo="blockquote">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">code</span><span data-typo="code">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">small</span><span data-typo="small">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">ui-label</span><span data-typo="ui-label">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button</span><span data-comp="button" class="chip">button</span></div>
+<div class="row"><span class="label">button-primary</span><span data-comp="button-primary" class="chip">button-primary</span></div>
+<div class="row"><span class="label">button-secondary</span><span data-comp="button-secondary" class="chip">button-secondary</span></div>
+<div class="row"><span class="label">card</span><span data-comp="card" class="chip">card</span></div>
+<div class="row"><span class="label">panel</span><span data-comp="panel" class="chip">panel</span></div>
+<div class="row"><span class="label">input</span><span data-comp="input" class="chip">input</span></div>
+<div class="row"><span class="label">tag</span><span data-comp="tag" class="chip">tag</span></div>
+<div class="row"><span class="label">link</span><span data-comp="link" class="chip">link</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

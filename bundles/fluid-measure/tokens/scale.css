@@ -1,0 +1,96 @@
+/* ============================================================
+   Fluid Measure — 流體尺標（本 bundle 的招牌）
+   來源：piccalil.li（Utopia 式 clamp 尺標），擷取 2026-09-08
+
+   核心：一個 token 從手機到桌機**連續**變化，沒有斷點跳階。
+   每個 clamp 是 clamp(最小值, 基準 + 斜率×vi, 最大值)：
+     - 最小值在小螢幕夾住（不會小到讀不了）
+     - 最大值在大螢幕夾住（不會無限長大）
+     - 中間依 vi（inline 軸視窗單位）線性內插
+
+   ⚠ 用 vi 不是 vw：vi 跟著書寫方向走，直排時仍然正確。
+   原站 --size-step-7 是唯一用 vw 的（可能是遺漏），本檔統一為 vi。
+
+   實測（scripts/_pic-cq-check.mjs，取原站 h1 的 computed fontSize）：
+     視窗   360px → 35.11px
+             768px → 56.68px
+            1024px → 70.21px
+            1440px → 92.19px
+            1920px → 96.00px（已觸頂，不再長大）
+   單調遞增且兩端夾住 —— 這是「連續縮放」而非「斷點跳階」的證據。
+   ============================================================ */
+
+:root {
+  /* --- 字級：12 階，-4 到 9 --- */
+  --fm-step--4: clamp(0.625rem, 0.7043rem + -0.0839vi, 0.6875rem);
+  --fm-step--3: clamp(0.8125rem, 0.7957rem + 0.0839vi, 0.875rem);
+  --fm-step--2: clamp(0.875rem, 0.8414rem + 0.1678vi, 1rem);
+  --fm-step--1: clamp(1rem, 0.9664rem + 0.1678vi, 1.125rem);
+  --fm-step-0:  clamp(1.0625rem, 0.9954rem + 0.3356vi, 1.3125rem);   /* 內文 */
+  --fm-step-1:  clamp(1.1875rem, 1.1036rem + 0.4195vi, 1.5rem);
+  --fm-step-2:  clamp(1.3125rem, 1.1951rem + 0.5872vi, 1.75rem);
+  --fm-step-3:  clamp(1.4375rem, 1.2865rem + 0.755vi, 2rem);
+  --fm-step-4:  clamp(1.5625rem, 1.2773rem + 1.4262vi, 2.625rem);
+  --fm-step-5:  clamp(1.6875rem, 1.2177rem + 2.349vi, 3.4375rem);
+  --fm-step-6:  clamp(1.8125rem, 1.0742rem + 3.6913vi, 4.5625rem);
+  --fm-step-7:  clamp(2.0625rem, 1.0055rem + 5.2852vi, 6rem);
+  --fm-step-8:  clamp(2.3125rem, 0.1313rem + 10.906vi, 10.4375rem);
+  --fm-step-9:  clamp(2.625rem, -0.7643rem + 16.9463vi, 15.25rem);
+
+  /* --- 間距：同一套機制，11 階 --- */
+  --fm-space-3xs: clamp(0.25rem, 0.2332rem + 0.0839vi, 0.3125rem);
+  --fm-space-2xs: clamp(0.375rem, 0.3414rem + 0.1678vi, 0.5rem);
+  --fm-space-xs:  clamp(0.5625rem, 0.5122rem + 0.2517vi, 0.75rem);
+  --fm-space-s:   clamp(0.75rem, 0.6829rem + 0.3356vi, 1rem);
+  --fm-space-m:   clamp(1.125rem, 1.0243rem + 0.5034vi, 1.5rem);
+  --fm-space-l:   clamp(1.5rem, 1.3658rem + 0.6711vi, 2rem);
+  --fm-space-xl:  clamp(1.875rem, 1.7072rem + 0.8389vi, 2.5rem);
+  --fm-space-2xl: clamp(3rem, 2.7315rem + 1.3423vi, 4rem);
+  --fm-space-3xl: clamp(3.75rem, 3.4144rem + 1.6779vi, 5rem);
+  --fm-space-4xl: clamp(5.625rem, 5.1216rem + 2.5168vi, 7.5rem);
+  --fm-space-5xl: clamp(7.5rem, 6.8289rem + 3.3557vi, 10rem);
+
+  /* --- 成對區間：起訖各自流動，用在需要「更大伸縮幅度」的地方 ---
+     原站有 12 組，這裡收常用的 5 組。 */
+  --fm-space-2xs-xs: clamp(0.375rem, 0.2743rem + 0.5034vi, 0.75rem);
+  --fm-space-s-m:    clamp(0.75rem, 0.5487rem + 1.0067vi, 1.5rem);
+  --fm-space-m-l:    clamp(1.125rem, 0.8564rem + 1.3423vi, 2rem);
+  --fm-space-l-xl:   clamp(1.5rem, 1.1644rem + 1.6779vi, 2.5rem);
+  --fm-space-xl-2xl: clamp(1.875rem, 1.2374rem + 3.1879vi, 4rem);
+
+  /* --- 角色別名：版面用這些，不直接用階名 --- */
+  --fm-gutter: var(--fm-space-m);      /* 欄距 */
+  --fm-region: var(--fm-space-xl);     /* 區塊上下留白 */
+  --fm-flow: var(--fm-space-s-m);      /* 相鄰內文的垂直節奏 */
+
+  /* --- 行長（measure）：本 bundle 的另一個支柱 ---
+     用 ch 而非 px —— 它跟著字級走，字變大時行長自動跟著調整。 */
+  --fm-measure: 66ch;
+  --fm-measure-narrow: 45ch;
+  --fm-measure-wide: 80ch;
+
+  /* --- 內在式格線的最小欄寬 --- */
+  --fm-grid-min: clamp(16rem, 33%, 20rem);
+
+  /* --- 字體 ---
+     🔴 原站用 Moderat / Rosart（商業授權字型），不得內嵌散布。
+     故改為等價的系統字體堆疊：標題無襯線、內文襯線、程式碼等寬。
+     本 bundle 帶 .no-webfonts 標記，audit-fonts.mjs 不得補字型。 */
+  --fm-font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --fm-font-body: Georgia, "Iowan Old Style", "Times New Roman", Times, serif;
+  --fm-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* --- 行高：字級越大行高越緊（原站實測 h1 為 1.0、內文 1.4）--- */
+  --fm-leading-flat: 1;
+  --fm-leading-tight: 1.1;
+  --fm-leading-body: 1.4;
+
+  /* --- 字距：大標才收緊，內文為 normal（原站 h1 -1.5%）--- */
+  --fm-tracking-tight: -0.015em;
+  --fm-tracking-normal: normal;
+
+  /* --- 形狀：原站 436/442 個元素為 0px，是刻意的直角設計 --- */
+  --fm-radius: 0px;
+  --fm-radius-pill: 100vmax;
+  --fm-border-width: 1px;
+}

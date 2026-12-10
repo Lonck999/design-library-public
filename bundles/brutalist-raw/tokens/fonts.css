@@ -1,0 +1,70 @@
+/* ==========================================================
+   Brutalist Raw — Fonts
+
+   Helvetica 打天下，引文用襯線體。
+
+   ⚠ 這個風格「忠於構造」，字體也是：
+     用系統本來就有的字體，**不下載任何 web font**。
+     零載入時間，任何裝置都能立刻算繪。
+
+   ── 2026-08-29 重建：把 4.2MB 的 Noto Sans TC 拿掉了 ────────
+   舊版的變數是 `'Noto Sans TC', system-ui, sans-serif`，
+   並內嵌了 105 個 woff2（4.2MB）。
+
+   **這直接違背了這份 bundle 的核心特性。** README 第 18 行寫著
+   「下載 web font → 系統字體，零載入」，但 bundle 自己在下載 4.2MB。
+
+   為什麼會變成這樣：audit-fonts.mjs 看到變數列了具名字型
+   `Noto Sans TC` 卻沒有實體檔案，就把它下載下來補齊
+   （KNOWN-ISSUES #1 的自動修復）。**修法選錯了方向** ——
+   對這份 bundle 而言正確的做法是把具名字型從變數裡拿掉，
+   不是把檔案補進來。
+
+   KNOWN-ISSUES #1 自己就記了關鍵洞見：
+     `system-ui` / `ui-serif` / `ui-monospace` 這些泛型名稱，
+     在各平台本來就會解析到正確的系統字體
+     （macOS → SF Pro / PingFang TC，Windows → Segoe UI / 微軟正黑體）。
+   所以再列一個具名 CJK 字型是多餘的，拿掉沒有視覺損失。
+
+   現在這份 bundle 的 assets/ 是空的，載入 0 bytes 字型 —— 名副其實。
+   ========================================================== */
+
+:root {
+  /* 原站實測的字體堆疊（captures 的 fontStacks，出現 29 次）：
+       Helvetica, sans-serif
+     這裡在後面補 system-ui 讓非西方文字也能正確落到系統字體，
+     全部都是「裝置本來就有」的東西，不需要下載。 */
+  --font-sans: Helvetica, "Helvetica Neue", Arial, system-ui, sans-serif;
+
+  /* 引文與長文用襯線。
+     原站實測有 "Calisto MT", serif（9 次）與 baskerville, serif（4 次）。
+     兩者都不是跨平台可靠的字型，所以後面接 ui-serif 兜底。 */
+  --font-serif: "Calisto MT", Baskerville, Georgia, ui-serif, serif;
+
+  /* 原站實測：Consolas, monaco, monospace（1 次） */
+  --font-mono: Consolas, Monaco, ui-monospace, monospace;
+}
+
+/* ==========================================================
+   為什麼不下載 web font
+
+   Brutalist Web Design 的主張是「內容忠於自身構造」——
+   網頁的原始材料是 HTML/CSS/JS，設計不該掩蓋這件事。
+
+   下載 web font 會：
+     1. 延遲首次算繪（FOIT / FOUT）
+     2. 增加頻寬消耗
+     3. 在低速網路或舊裝置上失效
+
+   系統字體沒有這些問題。
+
+   ⚠ 如果你把這份 bundle 匯入 Claude Design 之類的工具，
+     它可能會警示「缺少品牌字型」——
+     **那是誤報，這份 bundle 本來就沒有品牌字型。**
+     堆疊裡每一個具名字型（Helvetica / Arial / Georgia / Consolas）
+     都是系統內建、無法也不需要散布的。
+
+   如果一定要用 web font，選變化不大的無襯線體，
+   並務必設 font-display: swap ——
+   但那已經違背了這個風格的效能主張。
+   ========================================================== */

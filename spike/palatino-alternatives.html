@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<title>Palatino 替代字型比對</title>
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;700&family=Crimson+Pro:wght@400;600&family=Crimson+Text:wght@400;600&family=Source+Serif+4:wght@400;600&family=Spectral:wght@400;600&family=Lora:wght@400;600&family=Cardo:wght@400;700&family=Vollkorn:wght@400;600&family=Alegreya:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { background:#fff; color:#111; font-family:system-ui; padding:28px; margin:0; }
+  h2 { font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+       color:#888; margin:26px 0 6px; font-weight:600; }
+  .row { border-bottom:1px solid #eee; padding:10px 0; }
+  .name { font-size:11px; color:#999; font-family:ui-monospace,monospace; }
+  .s { font-size:24px; line-height:1.5; margin:2px 0; }
+  .ref { background:#FFF9E6; }
+  /* 診斷用：Palatino 最好認的特徵 */
+  .big { font-size:64px; line-height:1.1; letter-spacing:-.01em; }
+  .metrics { display:flex; gap:0; flex-wrap:wrap; }
+  .metrics div { padding:6px 10px; border-right:1px solid #eee; }
+  .metrics .lbl { font-size:10px; color:#999; font-family:ui-monospace,monospace; }
+  .metrics .g { font-size:52px; line-height:1.2; }
+  table { border-collapse:collapse; font-size:12px; margin-top:10px; }
+  td,th { border:1px solid #ddd; padding:5px 9px; text-align:left; }
+  .pal   { font-family:Palatino, 'Palatino Linotype', serif; }
+  .geo   { font-family:Georgia, serif; }
+  .gel   { font-family:'Gelasio', serif; }
+  .cpro  { font-family:'Crimson Pro', serif; }
+  .ctext { font-family:'Crimson Text', serif; }
+  .ss4   { font-family:'Source Serif 4', serif; }
+  .spec  { font-family:'Spectral', serif; }
+  .lora  { font-family:'Lora', serif; }
+  .cardo { font-family:'Cardo', serif; }
+  .volk  { font-family:'Vollkorn', serif; }
+  .aleg  { font-family:'Alegreya', serif; }
+</style>
+</head>
+<body>
+
+<h2>1 · 內文段落比對（20px，原站字級）</h2>
+<div class="row ref">
+  <span class="name">Palatino（原站第一順位・macOS 系統字）</span>
+  <p class="s pal" style="font-size:20px">The quick brown fox jumps over the lazy dog.
+    Reading long-form editorial requires a serif that stays comfortable at 20px.</p>
+</div>
+<div class="row ref">
+  <span class="name">Georgia（原站 fallback・系統字）</span>
+  <p class="s geo" style="font-size:20px">The quick brown fox jumps over the lazy dog.
+    Reading long-form editorial requires a serif that stays comfortable at 20px.</p>
+</div>
+<div class="row"><span class="name">Gelasio（Georgia metric-compatible）</span>
+  <p class="s gel" style="font-size:20px">The quick brown fox jumps over the lazy dog.
+    Reading long-form editorial requires a serif that stays comfortable at 20px.</p></div>
+<div class="row"><span class="name">Crimson Pro</span>
+  <p class="s cpro" style="font-size:20px">The quick brown fox jumps over the lazy dog.
+    Reading long-form editorial requires a serif that stays comfortable at 20px.</p></div>
+<div class="row"><span class="name">Crimson Text</span>
+  <p class="s ctext" style="font-size:20px">The quick brown fox jumps over the lazy dog.
+    Reading long-form editorial requires a serif that stays comfortable at 20px.</p></div>
+<div class="row"><span class="name">Source Serif 4</span>
+  <p class="s ss4" style="font-size:20px">The quick brown fox jumps over the lazy dog.
+    Reading long-form editorial requires a serif that stays comfortable at 20px.</p></div>
+<div class="row"><span class="name">Spectral</span>
+  <p class="s spec" style="font-size:20px">The quick brown fox jumps over the lazy dog.
+    Reading long-form editorial requires a serif that stays comfortable at 20px.</p></div>
+<div class="row"><span class="name">Lora</span>
+  <p class="s lora" style="font-size:20px">The quick brown fox jumps over the lazy dog.
+    Reading long-form editorial requires a serif that stays comfortable at 20px.</p></div>
+<div class="row"><span class="name">Cardo</span>
+  <p class="s cardo" style="font-size:20px">The quick brown fox jumps over the lazy dog.
+    Reading long-form editorial requires a serif that stays comfortable at 20px.</p></div>
+<div class="row"><span class="name">Vollkorn</span>
+  <p class="s volk" style="font-size:20px">The quick brown fox jumps over the lazy dog.
+    Reading long-form editorial requires a serif that stays comfortable at 20px.</p></div>
+<div class="row"><span class="name">Alegreya</span>
+  <p class="s aleg" style="font-size:20px">The quick brown fox jumps over the lazy dog.
+    Reading long-form editorial requires a serif that stays comfortable at 20px.</p></div>
+
+<h2>2 · 大字診斷 — Palatino 最好認的三個字母 a / g / e</h2>
+<div class="metrics">
+  <div><div class="lbl">Palatino</div><div class="g pal">age RQy</div></div>
+  <div><div class="lbl">Gelasio</div><div class="g gel">age RQy</div></div>
+  <div><div class="lbl">Crimson Pro</div><div class="g cpro">age RQy</div></div>
+  <div><div class="lbl">Source Serif 4</div><div class="g ss4">age RQy</div></div>
+  <div><div class="lbl">Spectral</div><div class="g spec">age RQy</div></div>
+  <div><div class="lbl">Vollkorn</div><div class="g volk">age RQy</div></div>
+  <div><div class="lbl">Cardo</div><div class="g cardo">age RQy</div></div>
+</div>
+
+<h2>3 · 標題級（原站 h1 為襯線大字）</h2>
+<div class="row ref"><span class="name">Palatino</span><div class="big pal">Longform Editorial</div></div>
+<div class="row"><span class="name">Gelasio</span><div class="big gel">Longform Editorial</div></div>
+<div class="row"><span class="name">Crimson Pro</span><div class="big cpro">Longform Editorial</div></div>
+<div class="row"><span class="name">Source Serif 4</span><div class="big ss4">Longform Editorial</div></div>
+<div class="row"><span class="name">Vollkorn</span><div class="big volk">Longform Editorial</div></div>
+
+<h2>4 · 量測（JS 實測，非目視）</h2>
+<div id="probe"></div>
+
+<script>
+document.fonts.ready.then(() => {
+  const cands = [
+    ['Palatino','pal'], ['Georgia','geo'], ['Gelasio','gel'],
+    ['Crimson Pro','cpro'], ['Crimson Text','ctext'], ['Source Serif 4','ss4'],
+    ['Spectral','spec'], ['Lora','lora'], ['Cardo','cardo'],
+    ['Vollkorn','volk'], ['Alegreya','aleg']
+  ];
+  const S = 'The quick brown fox jumps over the lazy dog 0123456789';
+  const cv = document.createElement('canvas').getContext('2d');
+  const meas = fam => { cv.font = `20px "${fam}", __x__`; return cv.measureText(S).width; };
+  // x-height 用 canvas 量測 'x' 的實際像素高度
+  const xh = fam => {
+    const c = document.createElement('canvas'); c.width=100; c.height=120;
+    const x = c.getContext('2d', {willReadFrequently:true});
+    x.fillStyle='#fff'; x.fillRect(0,0,100,120);
+    x.fillStyle='#000'; x.font = `100px "${fam}", __x__`;
+    x.textBaseline='alphabetic'; x.fillText('x', 5, 110);
+    const d = x.getImageData(0,0,100,120).data;
+    let top=-1, bot=-1;
+    for (let y=0;y<120;y++) for (let px=0;px<100;px++) {
+      if (d[(y*100+px)*4] < 128) { if (top<0) top=y; bot=y; break; }
+    }
+    return bot-top;
+  };
+  const palW = meas('Palatino'), palX = xh('Palatino');
+  let html = '<table><tr><th>字型</th><th>載入</th><th>行寬 20px</th>'
+           + '<th>行寬差</th><th>x-height</th><th>x-h 差</th><th>綜合</th></tr>';
+  cands.forEach(([fam]) => {
+    const ok = fam==='Palatino'||fam==='Georgia' ? true : document.fonts.check(`20px "${fam}"`);
+    const w = meas(fam), x = xh(fam);
+    const dw = ((w-palW)/palW*100), dx = ((x-palX)/palX*100);
+    const score = Math.abs(dw) + Math.abs(dx);
+    html += `<tr${fam==='Palatino'?' style="background:#FFF9E6"':''}>`
+         + `<td>${fam}</td><td>${ok?'✓':'✗'}</td><td>${w.toFixed(0)}</td>`
+         + `<td>${dw>0?'+':''}${dw.toFixed(1)}%</td><td>${x}</td>`
+         + `<td>${dx>0?'+':''}${dx.toFixed(1)}%</td><td><b>${score.toFixed(1)}</b></td></tr>`;
+  });
+  document.getElementById('probe').innerHTML = html
+    + '</table><p style="font-size:12px;color:#666">綜合 = |行寬差| + |x-height差|，越小越接近 Palatino。</p>';
+});
+</script>
+</body>
+</html>

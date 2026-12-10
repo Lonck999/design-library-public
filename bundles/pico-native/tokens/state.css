@@ -1,0 +1,540 @@
+/* ══════════════════════════════════════════════════════════════
+   Pico Native — 🔴 本份 bundle 的識別度在這個檔案裡
+   拆解自 picocss.com（Pico CSS v2，MIT），擷取 2026-10-14。
+   風格分類 form-stateful —— 第 2 份（2/2）
+
+   > 元件的狀態寫在**屬性**上，顏色畫在**瀏覽器自己的零件**上。
+   > CSS 不重造那些零件，只告訴瀏覽器要用什麼顏色畫。
+
+   ══════════════════════════════════════════════════════════════
+   這份與第 1 份（verdant-form）的分界 —— 用數字劃的，不是感覺
+   ══════════════════════════════════════════════════════════════
+
+   同一個分類的第 2 份最大的風險是「同一套規範再做一次」
+   （第 1 份的 DESIGN.md 自己寫下這句警告）。所以先量再做：
+   `python3 scripts/_pn-gap-2026-10-14.py`（剝註解、排除展開值、
+   把 pico-native 自己扣掉）。
+
+   | 軸 | verdant-form（第 1 份） | **本份** |
+   |---|---|---|
+   | 狀態來源 | `:user-invalid` / `:user-valid`（**瀏覽器的驗證結果**） | `[aria-invalid="true"/"false"]`（**作者宣告的屬性**）|
+   | 全庫用量 | 第 1 份 9 + 8 次 | 🔴 `aria-invalid` 全庫 **0 次**、原站 **53 次** |
+   | 原生零件 | `meter` 三階 + `::file-selector-button` | 🔴 `::-webkit-calendar-picker-indicator`（全庫 **0**）、`:indeterminate` 的 `<progress>` |
+   | 焦點 | `:focus-visible` 1 次 | `[role="group"]:has(:focus)` 把焦點環畫在**容器**上（原站 49 次）|
+   | 展開 | 無 | `<details>`/`<summary>` 的 `::marker`（原站 66/69 次）|
+
+   🔴 為什麼「屬性驅動」不是退步，而是第三條路：
+
+     `:user-invalid`  瀏覽器自己判斷「使用者互動過且現在無效」
+                      —— 規則由瀏覽器定，作者無法插手
+     `.is-invalid`    作者用 JS 加 class
+                      —— 規則自己定，但**class 不進無障礙樹**
+     `[aria-invalid]` 作者用 JS 設屬性
+                      —— 規則自己定，**而且螢幕閱讀器讀得到**
+
+   第三條路存在的理由是前兩條都蓋不到的場景：**伺服器端驗證**。
+   「這個 email 已經被註冊了」瀏覽器不可能知道，
+   而這種錯誤必須同時讓看得到的人與聽螢幕閱讀器的人都收到。
+   `aria-invalid` 是**唯一**同時做到視覺與語意的那一個。
+
+   ⚠ 所以本份的 CSS 完全不需要知道「為什麼無效」——
+     它只對屬性反應。判斷留給後端或 JS，顯示留給 CSS，兩邊不耦合。
+
+   ══════════════════════════════════════════════════════════════
+   五個軸
+   ══════════════════════════════════════════════════════════════
+
+   ① 屬性驅動的驗證態（`[aria-invalid]`）
+   ② 原生零件用 `accent-color` 一行上色，不自刻
+   ③ 瀏覽器自己的 picker 零件也要上色（`::-webkit-calendar-picker-indicator`）
+   ④ 焦點環畫在**容器**上（`:has()` 讀子元素焦點）
+   ⑤ 不定態（`<progress>` 無 value／`:indeterminate` 的 checkbox）
+
+   核心是①②③；④⑤是配套。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════
+   軸① 屬性驅動的驗證態
+   ══════════════════════════════════════════════════════════════
+
+   🔴 關鍵在「兩個方向都要畫，而且 false 不是沒有狀態」：
+
+     沒有 aria-invalid 屬性      → 中性（還沒驗過）
+     aria-invalid="false"        → 綠（驗過了，通過）
+     aria-invalid="true"         → 紅（驗過了，沒通過）
+
+   少了中間那一態，使用者分不出「還沒檢查」與「檢查通過」。
+   ⚠ 這也是為什麼不能用 `:not([aria-invalid="true"])` 一刀切 ——
+     那會把「還沒驗」畫成「通過」。 */
+
+.pn-field {
+  display: block;
+  inline-size: 100%;
+  padding: var(--pn-field-spacing-v) var(--pn-field-spacing-h);
+  font-family: var(--pn-font);
+  font-size: 1rem;
+  line-height: var(--pn-line-height);
+  color: var(--pn-field-ink);
+  background-color: var(--pn-field-bg);
+  border: var(--pn-border-width) solid var(--pn-field-border);
+  border-radius: var(--pn-radius);
+  outline: none;
+  transition: border-color var(--pn-transition), box-shadow var(--pn-transition);
+  /* 🔴 appearance: none 只給「要自己畫邊框」的文字類元件。
+     checkbox / radio / range 不碰它 —— 見軸②。 */
+  appearance: none;
+}
+
+.pn-field::placeholder {
+  color: var(--pn-field-placeholder);
+  opacity: 1;    /* Firefox 預設 0.54，不寫會比設計值更淡 */
+}
+
+/* 驗證通過 —— 綠邊框 */
+.pn-field[aria-invalid="false"] {
+  border-color: var(--pn-valid-border);
+}
+.pn-field[aria-invalid="false"]:focus {
+  border-color: var(--pn-valid-active);
+  box-shadow: 0 0 0 var(--pn-outline-width) color-mix(in srgb, var(--pn-valid-active) 35%, transparent);
+}
+
+/* 驗證失敗 —— 紅邊框 */
+.pn-field[aria-invalid="true"] {
+  border-color: var(--pn-invalid-border);
+}
+.pn-field[aria-invalid="true"]:focus {
+  border-color: var(--pn-invalid-active);
+  box-shadow: 0 0 0 var(--pn-outline-width) color-mix(in srgb, var(--pn-invalid-active) 35%, transparent);
+}
+
+/* 還沒驗過 —— 聚焦時用 primary，不用紅綠 */
+.pn-field:not([aria-invalid]):focus {
+  border-color: var(--pn-primary);
+  box-shadow: 0 0 0 var(--pn-outline-width) color-mix(in srgb, var(--pn-primary) 35%, transparent);
+}
+
+.pn-field:disabled,
+.pn-field[aria-disabled="true"] {
+  opacity: var(--pn-field-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* ⚠ 唯讀不是停用：值仍然可以選取複製，所以不降透明度，
+   改成拿掉邊框的「可編輯」暗示（原站 :read-only 的做法）。
+   `:read-only` 全庫 0 次。 */
+.pn-field:read-only:not([type="date"]) {
+  background-color: transparent;
+  border-color: transparent;
+  padding-inline: 0;
+}
+
+/* 🔴 訊息文字也要跟著屬性走，否則紅框旁邊配一句灰字，
+   「哪裡錯了」要自己猜。用 :has() 從欄位狀態推到兄弟節點。
+
+   🔴 用 --pn-*-text 而不是 --pn-*-active ——
+      後者是**邊框**色（WCAG 對非文字元素只要求 3:1），
+      拿來當文字色實測只有 3.26 / 4.12，兩個都不到 4.5。
+      ⚠️ 而邊框本身是合格的，所以這個錯誤從邊框上看不出來。 */
+.pn-help {
+  display: block;
+  margin-block-start: var(--pn-space-2xs);
+  font-size: 0.875rem;
+  color: var(--pn-muted);
+}
+.pn-label:has(.pn-field[aria-invalid="true"]) .pn-help {
+  color: var(--pn-invalid-text);
+}
+.pn-label:has(.pn-field[aria-invalid="false"]) .pn-help {
+  color: var(--pn-valid-text);
+}
+
+/* 必填星號從 required 屬性推導，不是手打的
+   （與第 1 份同手法，但這裡的狀態層是屬性不是偽類） */
+.pn-label {
+  display: block;
+  margin-block-end: var(--pn-space-m);
+  font-weight: var(--pn-font-weight);
+  color: var(--pn-ink);
+}
+.pn-label > span:first-child {
+  display: block;
+  margin-block-end: var(--pn-space-2xs);
+}
+.pn-label:has(.pn-field:required) > span:first-child::after {
+  content: " *";
+  /* 星號是文字 ⇒ 用文字色 token，不是邊框色 */
+  color: var(--pn-invalid-text);
+}
+
+/* 整個 label 跟著停用 —— 只變輸入框的話，旁邊文字仍是正常顏色
+   與 pointer 游標，使用者會一直去點它 */
+.pn-label:has(.pn-field:disabled) {
+  color: var(--pn-muted);
+  cursor: not-allowed;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   軸② 原生零件用 accent-color 一行上色，不自刻
+   ══════════════════════════════════════════════════════════════
+
+   `accent-color: var(--pn-primary-bg)` 寫在 :root（tokens/colors.css），
+   瀏覽器就把 checkbox 的勾、radio 的點、range 的滑軌與把手、
+   progress 的進度條**全部**上色。
+
+   🔴 代價講清楚：失去細部控制（勾的粗細、把手的形狀都不能改）。
+      換到的是鍵盤操作、觸控手勢、forced-colors、螢幕閱讀器
+      全部免費且正確。
+
+   ⚠ 本庫另有兩份走相反的路（axis-recursive / optical-index 自刻
+     `::-webkit-slider-thumb`），那是因為它們需要非標準視覺。
+     **不是誰對誰錯，是取捨點不同** —— 這份的主張就是「不自刻」。 */
+
+.pn-check {
+  display: flex;
+  align-items: center;
+  gap: var(--pn-space-xs);
+  margin-block-end: var(--pn-space-xs);
+  color: var(--pn-ink);
+}
+
+/* 🔴 這裡**刻意沒有** appearance: none。
+   寫了就等於把瀏覽器畫的零件丟掉，accent-color 也跟著失效 ——
+   那就變成自刻派了。 */
+.pn-check input[type="checkbox"],
+.pn-check input[type="radio"] {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin: 0;
+  flex: none;
+}
+
+.pn-range {
+  inline-size: 100%;
+  margin-block: var(--pn-space-xs);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   軸③ 瀏覽器自己的 picker 零件也要上色
+   ══════════════════════════════════════════════════════════════
+
+   🔴 全庫 48 份 bundle 對 `::-webkit-calendar-picker-indicator`
+      的宣告數是 **0**，原站有 **5 次**。
+
+   這個洞很典型：date / time / week 這些 input 的「小日曆圖示」
+   是瀏覽器畫的，預設是深色的。放進深色主題裡
+   **它會變成一塊幾乎看不見的黑色方塊** ——
+   而因為欄位本身的邊框、底色、文字都正常，
+   這種壞法不會觸發任何驗證器，只有真的打開畫面才看得到。
+
+   ⚠ 這是個 `-webkit-` 前綴的非標準偽元素，Firefox 沒有。
+     收它的理由是「不收的話深色主題下那個圖示就是壞的」，
+     而不是因為它標準。Firefox 下這條規則靜默失效，不影響其他部分。 */
+
+.pn-field[type="date"]::-webkit-calendar-picker-indicator,
+.pn-field[type="time"]::-webkit-calendar-picker-indicator,
+.pn-field[type="week"]::-webkit-calendar-picker-indicator,
+.pn-field[type="month"]::-webkit-calendar-picker-indicator,
+.pn-field[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  /* 用 filter 把瀏覽器畫的深色圖示翻亮，而不是換掉它 ——
+     換掉就要自備 SVG，而那個 SVG 不會跟著系統的高對比設定變 */
+  filter: invert(0.75);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity var(--pn-transition);
+}
+.pn-field[type="date"]::-webkit-calendar-picker-indicator:hover,
+.pn-field[type="time"]::-webkit-calendar-picker-indicator:hover,
+.pn-field[type="week"]::-webkit-calendar-picker-indicator:hover,
+.pn-field[type="month"]::-webkit-calendar-picker-indicator:hover,
+.pn-field[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* light 主題下圖示本來就看得見，不要翻 */
+[data-theme="light"] .pn-field::-webkit-calendar-picker-indicator {
+  filter: none;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .pn-field::-webkit-calendar-picker-indicator {
+    filter: none;
+  }
+}
+
+/* 檔案選擇鈕 —— 瀏覽器畫的按鈕，用它自己的偽元素上色 */
+.pn-field[type="file"] {
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+.pn-field[type="file"]::file-selector-button {
+  margin-inline-end: var(--pn-space-m);
+  padding: var(--pn-field-spacing-v) var(--pn-field-spacing-h);
+  font-family: var(--pn-font);
+  font-size: 1rem;
+  color: var(--pn-ink);
+  background-color: var(--pn-secondary-bg);
+  border: var(--pn-border-width) solid var(--pn-secondary-bg);
+  border-radius: var(--pn-radius);
+  cursor: pointer;
+  transition: background-color var(--pn-transition);
+}
+.pn-field[type="file"]::file-selector-button:hover {
+  background-color: var(--pn-secondary);
+}
+
+/* `<details>` 的三角形也是瀏覽器畫的 —— 原站 66/69 次 */
+.pn-details {
+  border-block-end: var(--pn-border-width) solid var(--pn-border);
+  padding-block: var(--pn-space-s);
+}
+.pn-details > summary {
+  cursor: pointer;
+  font-weight: var(--pn-heading-weight);
+  color: var(--pn-ink);
+  list-style-position: outside;
+}
+.pn-details > summary::marker {
+  color: var(--pn-primary);
+}
+.pn-details > summary:focus-visible {
+  outline: var(--pn-outline-width) solid var(--pn-primary);
+  outline-offset: 2px;
+  border-radius: var(--pn-radius);
+}
+.pn-details[open] > summary {
+  margin-block-end: var(--pn-space-s);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   軸④ 焦點環畫在「容器」上
+   ══════════════════════════════════════════════════════════════
+
+   原站的 `[role="group"]` 有 **49 次**，做的是「輸入框 + 按鈕」
+   黏成一體的組合（搜尋框那種）。
+
+   🔴 難的不是把它們黏在一起，是**聚焦時的焦點環**：
+      兩個元件各自畫環，中間會出現兩條線貼在一起；
+      而使用者感知上那是**一個**控制項，應該只有一個環。
+
+   `:has()` 讓容器去問「我裡面有東西被聚焦嗎」，
+   環畫在容器上，裡面的元件自己不畫。
+   —— 沒有 `:has()` 的話這件事得靠 JS 的 focusin/focusout 記狀態。 */
+
+.pn-group {
+  display: flex;
+  inline-size: 100%;
+  border: var(--pn-border-width) solid var(--pn-field-border);
+  border-radius: var(--pn-radius);
+  overflow: hidden;
+  transition: border-color var(--pn-transition), box-shadow var(--pn-transition);
+}
+
+.pn-group > .pn-field {
+  border: none;
+  border-radius: 0;
+  flex: 1;
+}
+
+.pn-group > .pn-btn {
+  border-radius: 0;
+  flex: none;
+  white-space: nowrap;
+}
+
+/* 🔴 環畫在容器上 */
+.pn-group:has(> .pn-field:focus) {
+  border-color: var(--pn-primary);
+  box-shadow: 0 0 0 var(--pn-outline-width) color-mix(in srgb, var(--pn-primary) 35%, transparent);
+}
+/* 裡面的元件自己不畫 —— 不寫這行就會有兩個環 */
+.pn-group > .pn-field:focus,
+.pn-group > .pn-btn:focus {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+/* 容器也要讀子元素的驗證態（紅框畫在整組上） */
+.pn-group:has(> .pn-field[aria-invalid="true"]) {
+  border-color: var(--pn-invalid-border);
+}
+.pn-group:has(> .pn-field[aria-invalid="true"]:focus) {
+  border-color: var(--pn-invalid-active);
+  box-shadow: 0 0 0 var(--pn-outline-width) color-mix(in srgb, var(--pn-invalid-active) 35%, transparent);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   軸⑤ 不定態 —— 「不知道進度」與「進度是 0」要分得出來
+   ══════════════════════════════════════════════════════════════
+
+   `<progress>` 沒有 value 屬性時是**不定態**（indeterminate）。
+   🔴 它跟 `value="0"` 在語意上完全不同：
+      前者是「在跑，不知道多久」，後者是「還沒開始」。
+
+   瀏覽器原生會對不定態播動畫，但各家樣式不一；
+   這裡用 background-image 自己畫那條跑動的帶子，
+   **而判斷「是不是不定態」仍然交給屬性選擇器**，不用 JS。
+
+   同理 checkbox 的 `:indeterminate`（全選框的「部分選取」態）——
+   那個態**只能由 JS 設 .indeterminate 屬性**，HTML 寫不出來，
+   但畫它不需要 JS。 */
+
+.pn-progress {
+  inline-size: 100%;
+  block-size: 0.5rem;
+  margin-block: var(--pn-space-xs);
+  border: none;
+  border-radius: var(--pn-radius);
+  background-color: var(--pn-progress-bg);
+  appearance: none;
+  overflow: hidden;
+}
+.pn-progress::-webkit-progress-bar {
+  background-color: var(--pn-progress-bg);
+  border-radius: var(--pn-radius);
+}
+.pn-progress::-webkit-progress-value {
+  background-color: var(--pn-primary-bg);
+  border-radius: var(--pn-radius);
+  transition: inline-size var(--pn-transition);
+}
+.pn-progress::-moz-progress-bar {
+  background-color: var(--pn-primary-bg);
+  border-radius: var(--pn-radius);
+}
+
+/* 🔴 不定態：沒有 value 屬性 */
+.pn-progress:not([value]) {
+  background-image: linear-gradient(
+    to right,
+    var(--pn-progress-bg) 35%,
+    var(--pn-primary-bg) 35%,
+    var(--pn-primary-bg) 65%,
+    var(--pn-progress-bg) 65%
+  );
+  background-size: 250% 100%;
+  background-position-x: 100%;
+  animation: pn-indeterminate 2s infinite linear;
+}
+.pn-progress:not([value])::-webkit-progress-bar {
+  background-color: transparent;
+}
+
+@keyframes pn-indeterminate {
+  from { background-position-x: 100%; }
+  to   { background-position-x: 0%; }
+}
+
+/* checkbox 的部分選取態 —— 橫線不是勾 */
+.pn-check input[type="checkbox"]:indeterminate {
+  /* accent-color 已經讓瀏覽器畫出橫線，這裡只補一個可見的輪廓
+     讓它在 forced-colors 下也分得出來 */
+  outline: 1px dashed var(--pn-primary);
+  outline-offset: 1px;
+}
+
+/* 整列跟著標示，否則「部分選取」只有 1.25rem 大的訊號 */
+.pn-check:has(input:indeterminate) {
+  color: var(--pn-primary);
+}
+
+/* ⚠ `aria-busy` 原站 17 次 —— 載入中的容器。
+   這裡只做「不可互動 + 降透明度」，不加轉圈動畫：
+   轉圈需要一個額外元素，而 aria-busy 的語意是「這塊正在更新」，
+   不是「這裡有個 spinner」。 */
+[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   🔴 forced-colors：顏色會被系統色盤整個換掉
+   ══════════════════════════════════════════════════════════════
+
+   這個模式下所有 color / background-color 都被覆寫，
+   **只靠顏色區分的狀態會全部消失**（紅框與綠框變成同一個顏色）。
+
+   所以驗證態在這裡改用「邊框樣式」當第二訊號：
+   失敗用 double、通過用 solid 加粗。形狀不會被色盤換掉。 */
+
+@media (forced-colors: active) {
+  .pn-field {
+    border-width: 1px;
+    border-style: solid;
+  }
+  .pn-field[aria-invalid="true"] {
+    border-style: double;
+    border-width: 3px;
+  }
+  .pn-field[aria-invalid="false"] {
+    border-style: solid;
+    border-width: 2px;
+  }
+  .pn-field::-webkit-calendar-picker-indicator {
+    /* 系統會自己處理對比，翻色反而會翻錯 */
+    filter: none;
+  }
+  .pn-progress:not([value]) {
+    animation: none;
+    border: 1px dashed;
+  }
+
+  /* 🔴 焦點環必須改用 outline —— box-shadow 在這個模式下會被整個丟掉。
+     實測（node scripts/verify-forced-colors.mjs pico-native）：
+     初版三頁各報「5/8 個元素在 forced-colors 下沒有焦點環」，
+     被點名的正是用 color-mix() box-shadow 畫環的 .pn-btn 與 .pn-field。
+
+     ⚠️ 這是本份最隱蔽的一個洞：一般模式下環畫得好好的，
+        而 forced-colors 是**使用者端**的設定，開發機上不會開 ——
+        所以「鍵盤使用者在高對比模式下完全看不到焦點在哪」
+        這件事不會有任何訊號。
+
+     🔴 用 Highlight 系統色而不是自己的 token：
+        那個模式的整個前提就是「顏色由系統色盤決定」，
+        寫死顏色等於和使用者的設定打對臺。 */
+  .pn-field:focus,
+  .pn-field:focus-visible,
+  .pn-btn:focus,
+  .pn-btn:focus-visible,
+  button:focus-visible,
+  [type="submit"]:focus-visible,
+  [type="button"]:focus-visible,
+  [type="reset"]:focus-visible,
+  [role="button"]:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  a:focus-visible,
+  summary:focus-visible,
+  input[type="checkbox"]:focus-visible,
+  input[type="radio"]:focus-visible,
+  input[type="range"]:focus-visible,
+  .pn-group:has(> .pn-field:focus) {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  /* 容器畫環時，裡面的元件在這個模式下也不要各自再畫一次 */
+  .pn-group > .pn-field:focus,
+  .pn-group > .pn-btn:focus {
+    outline: none;
+  }
+
+  /* 按鈕的邊界：forced-colors 會把 background 換成系統色，
+     只靠底色區分的按鈕會整排變成同一個樣子 ⇒ 一律給實線邊框 */
+  .pn-btn,
+  button,
+  [type="submit"],
+  [type="button"],
+  [type="reset"],
+  [role="button"] {
+    border: 1px solid ButtonText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pn-progress:not([value]) { animation: none; }
+  .pn-field,
+  .pn-group,
+  .pn-btn { transition: none; }
+}

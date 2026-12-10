@@ -1,0 +1,116 @@
+/* ==========================================================
+   Umbra Ladder — Colors（色票）
+   拆解自 material.angular.dev（Angular Material M3，capturedAt 2026-09-05）
+
+   ## 這份色票的來源
+
+   實測服務端 `styles-OILTTX73.css` 裡有 **165 個 `--mat-sys-*` 帶冒號的定義**
+   （不是 `var()` 引用——這個區別讓上一份 M3 候選 material-web.dev 被否決，
+     見 AGENT-LESSONS G-20）。以下全部是抄下來的定義值，不是推算值。
+
+   ## 🔴 與 tonal-lift（beercss）的關鍵差異：色調梯的「方向」
+
+   兩份都是 M3，但這份的表面梯是**淺色系**，且 lowest 是純白：
+
+     surface-container-lowest  #FFFFFF   ← 純白，比頁面底還亮
+     surface（＝bright）       #FAF9FD   ← 頁面底色
+     surface-container-low     #F4F3F6
+     surface-container         #EFEDF0
+     surface-container-high    #E9E7EB
+     surface-container-highest #E3E2E6
+     surface-dim               #DBD9DD   ← 最暗的表面
+
+   ⚠ **注意 lowest 在頁面底色之上（更亮），不是之下。**
+     M3 淺色模式的「升高」是往**白**走，深色模式才是往亮灰走。
+     tonal-lift 抓的是 beercss 的深色預設（#0F0E11→#363438，越高越亮），
+     方向相反——兩份放在一起才看得出 M3 的色調梯是**相對**的，不是絕對階梯。
+
+   ⚠ 階距只有 1-3% 明度。實測 low #F4F3F6 → container #EFEDF0 只差約 2%。
+     這是刻意的：色調梯負責「分層」，不負責「對比」。
+     想靠它做出強調效果會失敗——那是 primary-container 的工作。
+   ========================================================== */
+
+:root {
+  /* ---------- 主色三元組 ----------
+     ⚠ tertiary #343DFF 是高彩度藍紫，與 primary #005CBB 只差色相不差明度。
+       M3 的 tertiary 不是「第三順位的強調色」，是用來打破雙色單調的
+       「跳色」——實測原站只用在極少數位置。 */
+  --ul-primary:              #005CBB;
+  --ul-on-primary:           #FFFFFF;
+  --ul-primary-container:    #D7E3FF;
+  --ul-on-primary-container: #00458F;
+
+  --ul-secondary:              #565E71;
+  --ul-on-secondary:           #FFFFFF;
+  --ul-secondary-container:    #DAE2F9;
+  --ul-on-secondary-container: #3E4759;
+
+  --ul-tertiary:              #343DFF;
+  --ul-on-tertiary:           #FFFFFF;
+  --ul-tertiary-container:    #E0E0FF;
+  --ul-on-tertiary-container: #0000EF;
+
+  --ul-error:              #BA1A1A;
+  --ul-on-error:           #FFFFFF;
+  --ul-error-container:    #FFDAD6;
+  --ul-on-error-container: #93000A;
+
+  /* ---------- 表面色調梯（本系統的核心）----------
+     🔴 七階，由亮到暗。用法見 elevation.css 的 .ul-surface-* */
+  --ul-surface-container-lowest:  #FFFFFF;
+  --ul-surface-bright:            #FAF9FD;
+  --ul-surface:                   #FAF9FD;
+  --ul-background:                #FAF9FD;
+  --ul-surface-container-low:     #F4F3F6;
+  --ul-surface-container:         #EFEDF0;
+  --ul-surface-container-high:    #E9E7EB;
+  --ul-surface-container-highest: #E3E2E6;
+  --ul-surface-dim:               #DBD9DD;
+
+  /* surface-variant 不在梯子上——它是「另一種表面」而非「更高的表面」，
+     實測用於填色輸入框底、次要區塊。 */
+  --ul-surface-variant:    #E0E2EC;
+  --ul-on-surface-variant: #44474E;
+
+  /* ---------- 文字色 ----------
+     實測 on-surface #1A1B1F 在頁面底 #FAF9FD 上對比 16.41（extract 量到）。 */
+  --ul-on-surface:    #1A1B1F;
+  --ul-on-background: #1A1B1F;
+
+  /* ---------- 線 ----------
+     ⚠ 兩階不可混用：outline 用於「需要被看見的邊界」（輸入框、outlined 按鈕），
+       outline-variant 用於分隔線。實測卡片邊框用的是 variant（#C4C6D0）。 */
+  --ul-outline:         #74777F;
+  --ul-outline-variant: #C4C6D0;
+
+  /* ---------- 反相（Snackbar / Tooltip）----------
+     實測 probe-interactive 抓到的 tooltip 底色就是 #2F3033＝inverse-surface。 */
+  --ul-inverse-surface:    #2F3033;
+  --ul-inverse-on-surface: #F2F0F4;
+  --ul-inverse-primary:    #ABC7FF;
+
+  /* ---------- fixed 系列 ----------
+     ⚠ M3 特有：fixed 色**在深淺模式下不變**，用於跨模式共用的元件
+       （例如浮動卡片）。這份抓的是淺色模式，所以 fixed 與 container 同值，
+       但語意不同——不要因為值相同就把它們合併。 */
+  --ul-primary-fixed:            #D7E3FF;
+  --ul-primary-fixed-dim:        #ABC7FF;
+  --ul-on-primary-fixed:         #001B3F;
+  --ul-on-primary-fixed-variant: #00458F;
+  --ul-secondary-fixed:          #DAE2F9;
+  --ul-secondary-fixed-dim:      #BEC6DC;
+  --ul-tertiary-fixed:           #E0E0FF;
+  --ul-tertiary-fixed-dim:       #BEC2FF;
+
+  /* ---------- 其他 ---------- */
+  --ul-scrim:  #000000;
+  --ul-shadow: #000000;
+
+  /* ---------- 狀態層不透明度 ----------
+     🔴 這四個值是 M3 互動回饋的全部規則，見 elevation.css 的狀態層說明。
+     實測原值，四個都拿得到。 */
+  --ul-hover-opacity:   .08;
+  --ul-focus-opacity:   .12;
+  --ul-pressed-opacity: .12;
+  --ul-dragged-opacity: .16;
+}

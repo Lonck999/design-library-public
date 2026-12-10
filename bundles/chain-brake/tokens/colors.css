@@ -1,0 +1,134 @@
+/* ══════════════════════════════════════════════════════════════
+   Chain Brake — 色彩
+   拆解自 heroui.com（HeroUI v3 官方文件站），擷取 2026-10-10。
+   風格分類 scroll-boundary —— 第 1 份（1/2）
+
+   ── 原站的雙主題機制（查證過，不是讀設定檔）─────────────────────
+
+   🔴 `captures/chain-brake/theme-modes.json` 寫的是 `dualTheme: false`，
+      **那是錯的**。KNOWN-ISSUES 2026-10-02／10-03 已記：
+      `dualTheme:false` 不可當成「這站是單一主題」的證據。
+
+      同一個檔案裡自己就矛盾：`mechanism.classes` 是 `["light","dark"]`、
+      `prefersColorScheme: true`，而 `isDark: false` 卻配底色 `lab(1.54…)`
+      （＝近黑、對比 19.77）。
+
+   ✅ 開真瀏覽器兩輪量 computed（`node scripts/_cb-src-2026-10-10.mjs`）：
+
+        prefers-color-scheme: dark   html.class="…dark"   body bg lab(1.54…)  ＝#050607
+        prefers-color-scheme: light  html.class="…light"  body bg lab(96.54…) ＝#F5F5F5
+
+      兩輪的 `--color-fd-*` token 全部不同 ⇒ **確定是雙主題**。
+
+   ⚠️ 原站的切換鍵是三態（light / dark / system），機制是
+      `.dark, [data-theme="dark"], :host(.dark), :host([data-theme="dark"])`
+      —— **class 與屬性雙寫，且含 `:host()`**（它是個元件庫，樣式要能
+      穿進 shadow DOM）。本 bundle 保留 class ＋ 屬性兩種寫法，
+      `:host()` 不保留（bundle 不是 web component，寫了也沒有東西會用到它）。
+
+   ── 色票的來源與調整 ────────────────────────────────────────────
+
+   原站深色底色 `#050607`、卡片 `#18181B`、表面 `#27272A`、文字 `#FCFCFC`，
+   主色 `#0088F6`（HeroUI 品牌藍，實測也是 mobile.png 右下角那塊的主色）。
+
+   🔴 **淺色模式的次要文字與主色我沒有照抄原站**，理由是對比：
+      原站淺色模式的主色仍是 `#0088F6`，白字在它上面只有 **3.59**（不到 AA）。
+      本 bundle 淺色模式改用 `#0063C4`（白字 5.86、底 #F5F5F5 上 5.38）。
+      ⚠️ 這是**我的調整不是原站的值**，所以寫在這裡而不是假裝是實測。
+      深色模式則保留原站的 `#0088F6`（在 #050607 上 5.65，過 AA）。
+
+   🔴 深色模式的按鈕用**深色文字壓在亮藍上**（`#050607` on `#0088F6` ＝ 5.65），
+      淺色模式用**白字壓在深藍上**（`#FFFFFF` on `#0063C4` ＝ 5.86）。
+      兩邊都過 AA，但方向相反 —— 不是疏漏，是因為兩個模式的主色明度不同。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── 深色（原站預設）──────────────────────────────────────── */
+  --cb-bg: #050607;          /* 原站 body 底色（實測） */
+  --cb-surface: #18181B;     /* 卡片 */
+  --cb-surface-2: #27272A;   /* 浮層 / 次級表面 */
+  --cb-line: rgb(255 255 255 / 0.1);   /* 原站 --color-fd-border: #ffffff1a */
+  --cb-line-strong: rgb(255 255 255 / 0.18);
+
+  --cb-ink: #FCFCFC;         /* 對比 19.77 */
+  --cb-ink-muted: #9E9FA9;   /* 對比 7.71 */
+  --cb-accent: #0088F6;      /* 對比 5.65 */
+  --cb-accent-ink: #61A8FB;  /* 藍色文字用這階，對比 8.21 */
+  /* 🔴 專給「疊在淡色主色底上」的文字用（.cb-tag--accent）。
+     ⚠️ 不可沿用 --cb-accent-ink：那一階是算在**頁面底色**上的，
+        而標籤的底是 color-mix(accent 18%, transparent) 疊出來的淡藍，
+        有效底色完全不同 ⇒ 同一個前景色在那裡的對比會掉下來。
+     深色側疊出來的底是 #041d32，#61A8FB 在它上面 6.93（過 AA）。 */
+  --cb-accent-ink-tint: #61A8FB;
+  --cb-on-accent: #050607;   /* 🔴 深色模式的按鈕是深字壓亮藍，5.65 */
+  --cb-danger: #DF3C3D;
+  --cb-danger-ink: #EB7872;  /* 紅色文字用這階，對比 7.21 */
+
+  /* ── 🔴 捲軸的四個 token —— 本 bundle 的核心之一 ────────────────
+     原站把捲軸外觀收斂成 `--scrollbar-*` 四個變數，
+     22 個元件只寫 `scrollbar-gutter: var(--scrollbar-gutter)`，
+     不各自挑值。切換深淺主題時只要換這四個就全站跟著換。
+
+     ⚠️ `--cb-scrollbar-gutter` 的預設是 `auto` 而不是 `stable` ——
+        **那是原站真的值**（實測 22 條宣告裡沒有任何一條是 stable，
+        `stable` 這個字在原站 916KB CSS 裡出現 0 次）。
+        本 bundle 另外提供 `[data-scrollbar-gutter="stable"]` 讓它可以開，
+        理由與用法見 tokens/boundary.css。 */
+  --cb-scrollbar-thumb: rgb(252 252 252 / 0.15);
+  --cb-scrollbar-track: transparent;
+  --cb-scrollbar-width: thin;
+  --cb-scrollbar-gutter: auto;
+  --cb-scrollbar-color: var(--cb-scrollbar-thumb) var(--cb-scrollbar-track);
+}
+
+/* 🔴 class 與屬性雙寫 —— 照原站的做法（它同時支援兩種掛法）。
+   ⚠️ G-168：特徵 CSS 的選擇器要雙寫，否則「寫了但量不到」。 */
+.cb-light,
+[data-cb-theme="light"] {
+  --cb-bg: #F5F5F5;          /* 原站淺色 body 底（實測 lab(96.5432…)） */
+  --cb-surface: #F9F9F9;     /* 原站 --color-fd-card: #f9f9f9 */
+  --cb-surface-2: #FFFFFF;
+  --cb-line: rgb(0 0 0 / 0.1);          /* 原站 lab(0% 0 0/.1) */
+  --cb-line-strong: rgb(0 0 0 / 0.18);
+
+  --cb-ink: #18181B;         /* 對比 16.25 */
+  --cb-ink-muted: #52525C;   /* 對比 7.08 */
+  --cb-accent: #0063C4;      /* 🔴 我的調整，見檔頭；底上 5.38 */
+  --cb-accent-ink: #0063C4;
+  /* 🔴 淺色側必須比 --cb-accent-ink 更深：
+     audit-render 實測 #0063C4 疊在標籤的淡藍底（#c9dbec）上只有 **4.14**，
+     不到 AA 4.5 —— 那是這一輪唯一一個真的被抓到的對比失敗。
+     ⚠️ 根因是我把「算在頁面底色上」的那一階直接拿來用在
+        color-mix 疊出來的底上，而有效底色變亮了。
+     #0055A6 在 #c9dbec 上 5.20（過 AA）。 */
+  --cb-accent-ink-tint: #0055A6;
+  --cb-on-accent: #FFFFFF;   /* 白字壓深藍，5.86 */
+  --cb-danger: #C0282B;      /* 同理調深，底上 5.38 */
+  --cb-danger-ink: #C0282B;
+
+  --cb-scrollbar-thumb: rgb(24 24 27 / 0.15);
+}
+
+/* 跟隨系統（原站的第三態）—— 沒有手動指定時才生效 */
+@media (prefers-color-scheme: light) {
+  :root:not(.cb-dark):not([data-cb-theme="dark"]) {
+    --cb-bg: #F5F5F5;
+    --cb-surface: #F9F9F9;
+    --cb-surface-2: #FFFFFF;
+    --cb-line: rgb(0 0 0 / 0.1);
+    --cb-line-strong: rgb(0 0 0 / 0.18);
+
+    --cb-ink: #18181B;
+    --cb-ink-muted: #52525C;
+    --cb-accent: #0063C4;
+    --cb-accent-ink: #0063C4;
+    --cb-accent-ink-tint: #0055A6;   /* 同上，疊在淡藍底上要更深 */
+    --cb-on-accent: #FFFFFF;
+    --cb-danger: #C0282B;
+    --cb-danger-ink: #C0282B;
+
+    --cb-scrollbar-thumb: rgb(24 24 27 / 0.15);
+  }
+}

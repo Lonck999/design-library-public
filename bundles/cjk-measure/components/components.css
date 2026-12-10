@@ -1,0 +1,194 @@
+/* CJK Measure — 元件
+ * 拆解自 https://api.example.com/（擷取 2026-10-05，報告日 2026-10-06）
+ *
+ * 實測來源：draft.json components.buttons（5 個樣本，全部第一方 .btn / .btn-primary
+ * / .btn-secondary，無任何第三方 class）、signature.interactionStates（21 條）。
+ */
+
+/* ── 按鈕 ────────────────────────────────────────────────
+   實測共同值：padding 6px 12px、border-radius 4px、font-size 16px、
+   font-weight 400、border 1px solid、transition all 0.2s ease */
+.cm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cm-space-xs);
+  padding: var(--cm-space-xs) var(--cm-space-m);   /* 實測 6px 12px */
+  /* 🔴 實測原站按鈕 border：主要 `1px solid rgb(126,112,254)`、
+     次要 `1px solid rgba(0,0,0,0)` —— 寬度一律 1px，差別在顏色。
+     次要用透明邊框是為了讓兩種按鈕**尺寸一致**（不是「沒有邊框」）。
+     ⚠ 基底不可直接寫 transparent：那會讓「刻意用透明對齊尺寸」
+       與「忘了寫邊框」在 computed 上長得一模一樣。
+       所以基底給實色，需要隱形的那一款再覆蓋。 */
+  border: 1px solid var(--cm-border);
+  border-radius: var(--cm-radius-s);               /* 實測 4px */
+  font-family: inherit;
+  font-size: var(--cm-text-m);                     /* 實測 16px */
+  font-weight: 400;                                /* 實測 */
+  line-height: 1.5;
+  cursor: pointer;
+  background: var(--cm-btn-bg-second);             /* 實測 #404040（深）*/
+  color: var(--cm-btn-ink-second);                 /* 實測 #D0D0D0 → 6.72 ✅AA */
+  transition: all 0.2s ease;                       /* 實測 */
+  /* 🔴 按鈕上的文字也要吃斷行規則 —— 日文按鈕標籤常常兩行
+     （例「もっと見る」vs「カテゴリーから探す」）*/
+  word-break: normal;
+}
+
+/* 主要按鈕
+   🔴 實測原站是 background #7E70FE + color #FFFFFF，對比 **3.73 < AA 4.5**
+      （`python3 scripts/_ics-contrast-2026-10-06.py` 逐筆算，
+       draft.json 的那 2 筆 warning 指的就是這個，不是誤報）。
+   ⇒ 本 bundle **不照抄那個組合**，改用原站自己的 --color-bg-btn #1976D2
+      （實算配白字 4.60 ✅AA）。
+   ⚠ 這是修正，已逐條列在 README「不照抄原站的地方」。
+      accent #7E70FE 保留但只做邊框與小面積裝飾（見 tokens/colors.css）。 */
+.cm-btn-primary {
+  background: var(--cm-btn-bg);        /* #1976D2，實算配白字 4.60 */
+  color: var(--cm-btn-ink);            /* #FFFFFF */
+  border-color: var(--cm-btn-bg);
+}
+
+/* 強調按鈕：用 accent 但**不配白字** —— 配深色文字
+   🔴 實算（scripts/_cm-contrast-2026-10-06.py）：
+        #202020 on #7E70FE = **4.37** 🔴 不到 4.5（我初稿寫 8.49，是編的）
+        #1A1A1A on #7E70FE = **4.67** ✅AA  ← 採用這個
+      ⚠ 差別只有 6 個灰階，但一邊過一邊不過 ——
+        **這種邊界值絕對不能憑感覺寫**，這已經是今晚第二次在註解裡編數字了。
+      ⇒ 另開 --cm-ink-on-accent，不要重用 --cm-ink（它在深色模式是白的）。 */
+.cm-btn-accent {
+  background: var(--cm-accent);        /* #7E70FE */
+  color: var(--cm-ink-on-accent);      /* 🔴 #1A1A1A，實算 4.67 */
+  border-color: var(--cm-accent);
+}
+
+/* 幽靈按鈕：accent 只做邊框與文字（文字用壓過的 accent-ink）*/
+.cm-btn-ghost {
+  background: transparent;
+  color: var(--cm-accent-ink);         /* 實算 5.46（淺）/ 6.86（深）*/
+  border-color: var(--cm-accent);
+}
+
+/* ── 互動：實測「hover/active 有位移或縮放（實體按壓感）」──────
+   實測 transition 清單含 `color, background-color, border-color, box-shadow
+   | 0.15s ×4 | ease-in-out ×4`，以及 `color, background | 0.2s | ease`。
+   ⚠ 位移量原站 signature 只說「有位移或縮放」沒給數字，
+     這裡取 1px（最小可感知）並標為加法。 */
+.cm-btn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);          /* 加法：原站只標「有位移」*/
+}
+.cm-btn:active {
+  transform: translateY(0);
+  filter: brightness(0.95);
+}
+
+/* 焦點環：用 outline 不用 box-shadow
+   🔴 理由：box-shadow 在 forced-colors: active 下會被整個移除，
+      outline 不會。實測原站 `button:focus { outline-color: … }` 存在。 */
+.cm-btn:focus-visible {
+  outline: 2px solid var(--cm-accent-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-btn { transition: none; }
+  .cm-btn:hover, .cm-btn:active { transform: none; }
+}
+
+/* ── 標籤／分類（實測 .btn-primary + border-radius "4px 0px 0px 4px"）──
+   🔴 原站把「新着／人気」做成**相連的分段控制**：
+      左半 4px 0 0 4px、右半 0 4px 4px 0 —— 兩顆按鈕併成一個控件。
+   ⚠ 這個細節很容易在拆解時丟掉（圓角被 normRadius 攤平成單值）。 */
+.cm-segment {
+  display: inline-flex;
+}
+.cm-segment > .cm-btn {
+  border-radius: 0;
+}
+.cm-segment > .cm-btn:first-child {
+  border-start-start-radius: var(--cm-radius-s);
+  border-end-start-radius: var(--cm-radius-s);
+}
+.cm-segment > .cm-btn:last-child {
+  border-start-end-radius: var(--cm-radius-s);
+  border-end-end-radius: var(--cm-radius-s);
+}
+.cm-segment > .cm-btn[aria-selected="true"],
+.cm-segment > .cm-btn[aria-pressed="true"] {
+  background: var(--cm-accent);
+  color: var(--cm-ink-on-accent);      /* 🔴 同 .cm-btn-accent：#1A1A1A（4.67），不是 #202020（4.37）*/
+  border-color: var(--cm-accent);
+}
+
+/* ── 連結 ──────────────────────────────────────────── */
+.cm-link {
+  color: var(--cm-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.cm-link:hover  { color: var(--cm-link-hover); }     /* 🔴 修正過，見 colors.css */
+.cm-link:visited { color: var(--cm-link-visited); }
+
+/* ── 螢光筆標記（實測 --color-bg-strong #7A0099）──────────
+   日文網頁常見的「マーカー」手法：<strong> 不只加粗，還加底色。
+   實算 #FFFFFF on #7A0099 = 9.18 ✅AA */
+.cm-mark {
+  background: var(--cm-mark-bg);
+  color: var(--cm-mark-ink);
+  padding-inline: 0.15em;
+  /* 🔴 底色要跟著斷行走 —— 標記跨行時兩段各自有底色。
+     box-decoration-break 不寫的話第二行的左緣會缺一塊。 */
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ── 程式碼區塊（實測 --color-bg-code #282C34）──────────
+   ⚠ 原站的語法高亮來自 highlight.js，那是第三方的配色，
+     **不寫進 token**（G-7）。這裡只定底色與字族。
+   🔴 程式碼**不可以**吃 auto-phrase —— 它會對英數做詞組判斷，
+      而程式碼的斷行必須由作者控制。所以明確關掉。 */
+.cm-code {
+  background: var(--cm-bg-code);
+  border-radius: var(--cm-radius-s);
+  padding: var(--cm-space-m);
+  font-family: var(--cm-font-mono);
+  font-size: var(--cm-text-s);
+  overflow-x: auto;
+  word-break: normal;         /* 🔴 不要 auto-phrase */
+  overflow-wrap: normal;      /* 🔴 不要 anywhere（會把識別字切斷）*/
+  line-break: auto;           /* 🔴 不套 JIS 禁則 */
+  text-autospace: no-autospace;  /* 若支援：不要在英數與符號間插空隙 */
+}
+
+/* ── 遮罩（實測 --color-backdrop #000000E6）────────────── */
+.cm-backdrop {
+  background: var(--cm-backdrop);
+}
+
+/* ── ripple：實測原站有 1 組自訂 CSS 動畫 ───────────────
+   signature 寫「原站有 1 組自訂 CSS 動畫（ripple）——可完整複製」。
+   ⚠ 這是 Material 式的點擊漣漪，純 CSS 版本靠 ::after 的 scale。*/
+@keyframes cm-ripple {
+  from { transform: scale(0); opacity: 0.4; }
+  to   { transform: scale(2.5); opacity: 0; }
+}
+.cm-btn-ripple { position: relative; overflow: hidden; }
+.cm-btn-ripple::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+.cm-btn-ripple:active::after {
+  animation: cm-ripple 0.45s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cm-btn-ripple:active::after { animation: none; }
+}

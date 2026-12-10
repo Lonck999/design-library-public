@@ -1,0 +1,63 @@
+/* ══════════════════════════════════════════════════════════════
+   Part Seam — 色彩
+   拆解自 www.redhat.com（Red Hat Design System「rhds」＋ felt 主題），擷取 2026-11-03。
+
+   原站的做法（captures/redhat/styles.css 第 55 行起，逐字摘錄）：
+     --rh-color-accent-brand: light-dark(var(--rh-color-accent-brand-on-light,#ee0000),
+                                         var(--rh-color-accent-brand-on-dark,#ee0000));
+     --rh-color-border-strong: light-dark(…#151515, …#ffffff);
+   ⇒ 每個語意色都是 light-dark() 一行兩值，**淺深由 color-scheme 決定**，
+     而 color-scheme 由區塊上的 color-palette／data-rh-theme 屬性切換。
+   🔴 這正是本份能「token 穿透 shadow 邊界」的前提：
+     color-scheme 與自訂屬性都會繼承進 shadow root，
+     所以 shadow 裡的 [part=container] 不必知道自己在黑底還是白底區塊。
+
+   本份把原站的「區塊色盤」收斂成兩個值：
+     [data-ps-palette="lightest"]  白底區（Featured 卡片區）
+     [data-ps-palette="darkest"]   黑底區（hero、產品區、頁尾）
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  color-scheme: light;
+
+  /* 原始色階（原站 --felt-preview-color-* 逐字） */
+  --ps-gray-10: #f2f2f2;
+  --ps-gray-20: #e0e0e0;
+  --ps-gray-30: #c7c7c7;
+  --ps-gray-50: #707070;
+  --ps-gray-60: #4d4d4d;
+  --ps-gray-70: #383838;
+  --ps-gray-90: #1f1f1f;
+  --ps-gray-95: #151515;
+  --ps-red-50: #ee0000;
+  --ps-red-60: #a60000;      /* 原站 --rh-color-brand-red-dark：primary hover */
+  --ps-blue-20: #b9dafc;
+  --ps-blue-30: #92c5f9;
+  --ps-blue-50: #0066cc;
+  --ps-blue-70: #003366;
+  --ps-purple-20: #d0c5f4;
+  --ps-purple-60: #3d2785;
+
+  /* 語意色：一行兩值，淺深交給 color-scheme（原站同構） */
+  --ps-surface:        light-dark(#ffffff, var(--ps-gray-95));
+  --ps-surface-raised: light-dark(var(--ps-gray-10), var(--ps-gray-90));
+  --ps-text:           light-dark(var(--ps-gray-95), #ffffff);
+  --ps-text-secondary: light-dark(var(--ps-gray-60), var(--ps-gray-30));
+  --ps-border-strong:  light-dark(var(--ps-gray-95), #ffffff);
+  --ps-border-subtle:  light-dark(var(--ps-gray-30), var(--ps-gray-60));
+  --ps-link:           light-dark(var(--ps-blue-50), var(--ps-blue-30));
+  --ps-link-hover:     light-dark(var(--ps-blue-70), var(--ps-blue-20));
+  --ps-brand:          var(--ps-red-50);   /* 原站兩值都是 #ee0000 —— 品牌紅不隨主題變 */
+  --ps-brand-hover:    var(--ps-red-60);
+  --ps-on-brand:       #ffffff;
+  --ps-focus:          light-dark(var(--ps-blue-50), var(--ps-blue-30));
+  --ps-tag-ink:        light-dark(var(--ps-purple-60), var(--ps-purple-20));
+
+  background-color: var(--ps-surface);
+  color: var(--ps-text);
+}
+
+[data-ps-palette="lightest"] { color-scheme: light; background-color: var(--ps-surface); color: var(--ps-text); }
+[data-ps-palette="darkest"]  { color-scheme: dark;  background-color: var(--ps-surface); color: var(--ps-text); }
+
+/* 原站沒有跟隨系統深色（probe-theme dualTheme:false，切換只靠區塊屬性）——
+   本份照原站：不寫 prefers-color-scheme，整頁淺色、區塊各自宣告。 */

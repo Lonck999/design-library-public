@@ -1,0 +1,20 @@
+/* ══════════════════════════════════════════════════════════════
+   Pin Yield — 單一入口
+   拆解自 apple.com/apple-vision-pro，擷取 2026-11-25。風格分類 height-gated —— 第 1 份（新分類）。
+
+   > 釘住是用視窗高度買的。舞台（hero）釘在產品導覽下面、下一段從底下蓋上來，前提是構圖塞得進一個視窗；
+   > 視窗高度 ≤ 這一層的地板（≥1069：725／735–1068：680／手機橫向：560）就放棄釘住：
+   > 舞台變成一般會捲走的區塊，高度固定在「地板 − 導覽」，下一段不再蓋上來。
+   > 高度門檻＝地板值（每層一條，門檻與 token 同數）；分支只換 token，元件沒有高度 @media。
+   > 越矮遮罩越長；手機直向不放棄釘住，只收文案間距。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css     Apple 淺色 computed 色票
+   2. tokens/scale.css      字級（17／56／28／21／32）、膠囊 980px、tile 20／36px、字族
+   3. tokens/height.css     🔴 本份識別度：地板、狀態 token（唯一有高度 @media 的檔）
+   4. components/layout.css 全站導覽、產品導覽（永遠釘）、膠囊、舞台、蓋上來的下一段、tile、頁尾
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/height.css");
+@import url("components/layout.css");

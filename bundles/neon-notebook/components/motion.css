@@ -1,0 +1,408 @@
+/* ==========================================================================
+   neon-notebook — 動作層（本 bundle 的核心）
+   拆解自 nerdy.dev，擷取於 2026-09-17 CST。
+
+   ★ 這一份與 scroll-cinema（Library 第 1 份 scroll-linked）的分工：
+     scroll-cinema 收的是「示範站」—— 每個效果一個獨立頁面，
+     目的是展示機制本身（堆疊卡片、橫向跑道、封面轉固定頁首）。
+     本份收的是「內容網站怎麼用它」—— 同一頁裡十幾個小動作各自綁不同時間軸，
+     而且**全部可以不存在**（見下方降級架構）。
+
+   🔴 兩個架構差異（數字由 scripts/_nd-diff-probe.mjs 實算，可重跑）：
+
+     ① 降級方向相反
+        scroll-cinema : 動畫直接寫，事後用 @media (reduce) 覆寫關掉（opt-out）
+        本份(原站)    : 動畫整段包在 @media (no-preference) 裡（opt-in）
+        實測 no-preference 宣告數 —— nerdy.dev 42 / sda 站 0 / scroll-cinema 0
+        🔴 opt-in 的好處：偏好 reduce 的人**從來沒有拿到過那段 CSS**，
+        不需要一條 `animation: none !important` 去中和它，
+        也就不存在「覆寫漏了一個維度」的風險（G-109 踩過的正是那個）。
+
+     ② range-name keyframe 選擇器
+        實測 `entry 0% {` 這種寫法 —— nerdy.dev 7 個 / sda 站 0 / scroll-cinema 0
+        區間直接寫在 @keyframes 的選擇器上，而不是用 animation-range 屬性。
+        差別：同一組 keyframes 可以對 entry 與 exit 定義**不同**的行為，
+        屬性寫法做不到（它只能給整段一個區間）。見 --nn-kf-scroll-spy。
+
+   ⚠ 支援度（scripts/css-support-check.mjs 實測 Chrome 152）：
+     animation-timeline / view-timeline / scroll-timeline / timeline-scope /
+     animation-range **全部是「僅 Chromium」**，scroll-target-group 是「草案」。
+     🔴 CSS 不支援的屬性是靜默忽略 —— 所以每一段都必須 @supports 守門，
+     且反面分支要給「靜態的最終樣態」，不是空白（G-93）。
+   ========================================================================== */
+
+:root {
+  /* --- range 尺標（取代 duration 尺標）--------------------------------
+     一般設計系統用 --duration-fast: 150ms 描述動態。
+     捲動驅動的系統用「捲到哪一段」描述動態。 */
+  --nn-range-enter:        entry 0% entry 80%;
+  --nn-range-enter-late:   entry 25% cover 50%;
+  --nn-range-exit:         exit -25%;
+  --nn-range-exit-wide:    exit -65% exit 75%;
+  --nn-range-tail:         90% 95%;
+  --nn-range-tail-late:    95% 98%;
+  --nn-range-early:        5% 30%;
+
+  /* 唯一用絕對長度的區間：頁首收合。
+     理由同 scroll-cinema —— 要在「捲了一小段」就完成，跟頁面總長無關。 */
+  --nn-range-head: 0 200px;
+}
+
+/* ==========================================================================
+   1. 進場揭露（view timeline）
+   原站對應：.BlogDetail article li / .Socials a / .Footer .Card
+   ==========================================================================
+   🔴 這是整份系統出現次數最多的手法（G-18：最容易漏的特徵是出現最多的那個）。
+   實測原站 animation-timeline 宣告 58 次，絕大多數是這種「自己進視窗時揭露」。 */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .nn-reveal {
+      animation-name: nn-reveal;
+      animation-fill-mode: both;
+      animation-timing-function: linear;   /* 🔴 節奏由捲動速度決定 */
+      animation-timeline: view();
+      animation-range: var(--nn-range-enter);
+    }
+
+    /* 側向揭露：清單項目由左滑入（原站 list-item-scroll-effect） */
+    .nn-reveal--side {
+      animation-name: nn-reveal-side;
+      animation-range: var(--nn-range-enter-late);
+    }
+
+    /* 縮放揭露：社群連結由大縮到定位（原站 social-scroll-effect，
+       起始 scale(5) —— 反直覺但效果很強：像是「從畫面外掉進來」）*/
+    .nn-reveal--zoom {
+      animation-name: nn-reveal-zoom;
+      animation-range: var(--nn-range-early);
+    }
+  }
+}
+
+@keyframes nn-reveal {
+  0% { opacity: 0; transform: translateY(2rem); }
+}
+@keyframes nn-reveal-side {
+  0% { opacity: 0; transform: translateX(-15px); }
+}
+@keyframes nn-reveal-zoom {
+  0% { opacity: 0; transform: scale(5); }
+}
+
+/* ==========================================================================
+   2. 離場（exit range）
+   原站對應：.BlogHero img（hero-scroll-effect）、.Persona（author-scroll-effect）
+   ==========================================================================
+   ⚠ 這是 entry 的鏡像，但區間用負數起點（exit -25%）——
+   意思是「在元素還沒完全離開視窗之前就開始退場」。
+   直接寫 exit 0% 的話，動作會晚得讓人覺得卡住。 */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .nn-exit {
+      animation-name: nn-exit;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: view();
+      animation-range: var(--nn-range-exit);
+    }
+    .nn-exit--wide {
+      animation-range: var(--nn-range-exit-wide);
+    }
+  }
+}
+
+@keyframes nn-exit {
+  100% { opacity: 0; transform: translateY(-2rem) scale(0.95); }
+}
+
+/* ==========================================================================
+   3. 頁首收合（scroll timeline，絕對長度區間）
+   原站對應：sticky nav
+   ==========================================================================
+   ⚠ 這裡用 scroll() 不是 view()：問的是「頁面捲到哪了」，
+   不是「我自己在視窗的哪個位置」。sticky 的元素自己幾乎不動，
+   用 view() 會量不到東西。 */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .nn-head {
+      animation-name: nn-head-shrink;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: scroll();
+      animation-range: var(--nn-range-head);
+    }
+  }
+}
+
+@keyframes nn-head-shrink {
+  100% {
+    background-color: var(--nn-bg-raised);
+    box-shadow: var(--nn-shadow-2);
+    padding-block: var(--nn-space-2);
+  }
+}
+
+/* ==========================================================================
+   4. 閱讀進度（具名 view timeline + timeline-scope）
+   ==========================================================================
+   🔴 這一段踩過兩個坑，都是實測（scripts/_nn-diag.mjs）才發現的，
+      而且**兩個坑的症狀都是「安靜地什麼都不做」**：
+
+   坑① 進度條是 position: fixed，它不是內容容器的子孫。
+       具名時間軸預設只有**宣告者的子孫**看得到 ——
+       所以 fixed 元素引用 --nn-article 會找不到，不報錯。
+       → 必須用 timeline-scope 把軸提升到共同祖先（跟目錄游標同一招）。
+
+   坑② `scroll-timeline-name` 只對**真的會捲的容器**有意義。
+       本頁捲的是文件本身，.nn-progress-host 的 scrollHeight === clientHeight
+       （實測 4921 === 4921）—— 它根本不是捲動容器，
+       在它身上宣告 scroll-timeline 等於宣告了一個永遠不動的軸。
+       → 改用 view-timeline：問的是「這個區塊在視窗裡的哪」，
+         不需要它是捲動容器。這也更貼近需求 ——
+         我們要的是「這篇文章的閱讀進度」，不是「整頁的捲動進度」。
+
+   ⚠ 如果只要「整頁進度」，用匿名的 scroll(root block) 就好（見 .nn-progress 預設）。
+     兩者的差別在有沒有把頁首頁尾算進去。 */
+
+/* 軸提升到共同祖先，fixed 的進度條才看得到 */
+.nn-page,
+.nn-doc {
+  timeline-scope: --nn-article;
+}
+
+.nn-progress-host {
+  view-timeline-name: --nn-article;
+  view-timeline-axis: block;
+}
+
+.nn-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  background: var(--nn-progress);
+  transform-origin: left center;
+  z-index: var(--nn-layer-3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .nn-progress {
+      animation-name: nn-progress-grow;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: scroll(root block);
+    }
+    /* 綁到具名軸（文章頁用這個：量的是「這篇文章」的閱讀進度）。
+       ⚠ range 用 cover 而非 contain —— 文章比視窗高很多時，
+       contain 區間是空的（元素從來沒有完整容納在視窗裡），動畫不會跑。 */
+    .nn-progress--article {
+      animation-timeline: --nn-article;
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+/* @supports 的反面分支：給靜態的最終樣態，不是空白。
+   不支援的瀏覽器會看到一條完整的細線（不是進度，但也不是破版）。 */
+@supports not (animation-timeline: scroll()) {
+  .nn-progress { transform: scaleX(1); opacity: 0.35; }
+}
+
+@keyframes nn-progress-grow {
+  0%   { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+/* ==========================================================================
+   5. 目錄游標（timeline-scope —— 本份最有價值的一段）
+   原站對應：.TableOfContents，timeline-scope 掛 30 個具名軸
+   ==========================================================================
+   🔴 這是「捲動追蹤目錄」的純 CSS 解法，一行 JS 都沒有。
+
+   問題：目錄裡的第 3 項，要在「文章的第 3 個標題進入視窗時」亮起來。
+   但目錄與標題是**兄弟關係**（目錄在 aside，標題在 article），
+   CSS 的時間軸預設只能往上找祖先 —— 兄弟之間看不到彼此。
+
+   解法：timeline-scope 把時間軸「提升」到共同祖先，兄弟就都引用得到。
+
+     共同祖先  { timeline-scope: --nn-h-1, --nn-h-2, …; }
+     文章的標題 { view-timeline-name: --nn-h-3; }
+     目錄第3項 { animation-timeline: --nn-h-3; }
+
+   ⚠ 這也是它唯一的缺點：**軸要一個一個具名**，
+   原站直接列了 30 個（--h2-1…--h2-15 / --h3-1…--h3-15）。
+   本 bundle 給 12 個（實測 _nd-diff-probe：原站單次宣告掛 30 個軸，
+   scroll-cinema 是 [1,1]）。超過的標題就不追蹤，不會壞掉。 */
+
+.nn-toc-host {
+  timeline-scope:
+    --nn-h-1, --nn-h-2, --nn-h-3, --nn-h-4, --nn-h-5, --nn-h-6,
+    --nn-h-7, --nn-h-8, --nn-h-9, --nn-h-10, --nn-h-11, --nn-h-12;
+}
+
+/* 文章裡的標題：各自具名。
+   🔴 必須用 `:nth-child(n of .nn-anchor)`，**不可用 `:nth-of-type(n)`**。
+   實測踩過（scripts/_nn-diag.mjs）：nth-of-type 是「同一個標籤名的第幾個」，
+   所以 h2#s1 與 h3#s3 都會拿到 --nn-h-1 —— 兩個標題搶同一個軸，
+   目錄游標整排失準。而且它不報錯，畫面上只是「游標怪怪的」。
+   `of S` 語法是 Baseline newly（實測 Chrome 152 supports = true）。
+   ⚠ 不支援 `of S` 的瀏覽器會整組選擇器失效 → 標題沒有具名軸
+     → 目錄游標落到下方 @supports not 的反面分支（永遠展開），不會破版。 */
+.nn-anchor:nth-child(1 of .nn-anchor)  { view-timeline-name: --nn-h-1; }
+.nn-anchor:nth-child(2 of .nn-anchor)  { view-timeline-name: --nn-h-2; }
+.nn-anchor:nth-child(3 of .nn-anchor)  { view-timeline-name: --nn-h-3; }
+.nn-anchor:nth-child(4 of .nn-anchor)  { view-timeline-name: --nn-h-4; }
+.nn-anchor:nth-child(5 of .nn-anchor)  { view-timeline-name: --nn-h-5; }
+.nn-anchor:nth-child(6 of .nn-anchor)  { view-timeline-name: --nn-h-6; }
+.nn-anchor:nth-child(7 of .nn-anchor)  { view-timeline-name: --nn-h-7; }
+.nn-anchor:nth-child(8 of .nn-anchor)  { view-timeline-name: --nn-h-8; }
+.nn-anchor:nth-child(9 of .nn-anchor)  { view-timeline-name: --nn-h-9; }
+.nn-anchor:nth-child(10 of .nn-anchor) { view-timeline-name: --nn-h-10; }
+.nn-anchor:nth-child(11 of .nn-anchor) { view-timeline-name: --nn-h-11; }
+.nn-anchor:nth-child(12 of .nn-anchor) { view-timeline-name: --nn-h-12; }
+
+/* 目錄項目的游標：預設收起（scaleY(0)），對應的標題在視窗裡時展開 */
+.nn-toc__item::before {
+  content: "";
+  display: inline-block;
+  inline-size: var(--nn-space-1);
+  block-size: 1lh;
+  margin-inline: 0.25ch var(--nn-space-2);
+  border-radius: var(--nn-radius-round);
+  background: var(--nn-marker);
+  align-self: start;
+  transform: scaleY(0);
+  transform-origin: center top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .nn-toc__item::before {
+      animation-name: nn-scroll-spy;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+    }
+    .nn-toc__item:nth-child(1)::before  { animation-timeline: --nn-h-1; }
+    .nn-toc__item:nth-child(2)::before  { animation-timeline: --nn-h-2; }
+    .nn-toc__item:nth-child(3)::before  { animation-timeline: --nn-h-3; }
+    .nn-toc__item:nth-child(4)::before  { animation-timeline: --nn-h-4; }
+    .nn-toc__item:nth-child(5)::before  { animation-timeline: --nn-h-5; }
+    .nn-toc__item:nth-child(6)::before  { animation-timeline: --nn-h-6; }
+    .nn-toc__item:nth-child(7)::before  { animation-timeline: --nn-h-7; }
+    .nn-toc__item:nth-child(8)::before  { animation-timeline: --nn-h-8; }
+    .nn-toc__item:nth-child(9)::before  { animation-timeline: --nn-h-9; }
+    .nn-toc__item:nth-child(10)::before { animation-timeline: --nn-h-10; }
+    .nn-toc__item:nth-child(11)::before { animation-timeline: --nn-h-11; }
+    .nn-toc__item:nth-child(12)::before { animation-timeline: --nn-h-12; }
+  }
+}
+
+/* 🔴 反面分支：游標永遠展開。
+   失去「你在第幾節」的資訊，但目錄仍然完整可用，
+   而且不會出現「一條看不見的東西佔著位置」。 */
+@supports not (animation-timeline: view()) {
+  .nn-toc__item::before { transform: scaleY(1); opacity: 0.4; }
+}
+
+/* 🔴 range-name keyframe 選擇器 —— 本份獨有的寫法（sda 站與 scroll-cinema 都 0）。
+   entry 與 exit 用**不同的 transform-origin**：
+   進場時從上緣長出來，離場時從下緣收回去，
+   於是游標看起來像「跟著閱讀位置往下走」而不是「原地閃一下」。
+   ⚠ 用 animation-range 屬性做不到這件事 —— 屬性只能給整段一個區間。 */
+@keyframes nn-scroll-spy {
+  entry 0%   { transform: scaleY(0); transform-origin: center top; }
+  entry 100% { transform: scaleY(1); transform-origin: center top; }
+  exit 0%    { transform: scaleY(1); transform-origin: center bottom; }
+  exit 100%  { transform: scaleY(0); transform-origin: center bottom; }
+}
+
+/* ==========================================================================
+   6. 區塊尾端淡出（tail range）
+   原站對應：.Divider 的 divider-peek
+   ==========================================================================
+   ⚠ 區間是 90%~95%（不是 exit）—— 指的是「這個元素自身捲動歷程的最後一段」。
+   效果：長列表捲到底時，分隔線先悄悄退場，視覺上收得比較乾淨。 */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .nn-tail {
+      animation-name: nn-tail-peek;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: view();
+      animation-range: var(--nn-range-tail);
+      transform-origin: center top;
+    }
+    .nn-tail--late { animation-range: var(--nn-range-tail-late); }
+  }
+}
+
+@keyframes nn-tail-peek {
+  100% { opacity: 0; transform: translateY(100%); }
+}
+
+/* ==========================================================================
+   7. 時間驅動的互動（對照組，刻意保留）
+   ==========================================================================
+   🔴 不是所有東西都該綁捲動。
+   hover / focus 是「使用者主動觸發的瞬間動作」，沒有捲動位置可以綁 ——
+   這一層仍然用 transition + easing，而且該用有彈性的 easing。
+
+   ⚠ 把這層也改成 linear 會讓互動變得很死。
+   本份的主張是「捲動用 linear、互動用 easing」，不是「全部 linear」。 */
+
+.nn-icon-btn {
+  --_glow: 0;
+  --_glow-color: var(--nn-link);
+  box-shadow: 0 0 var(--_glow) var(--_glow-color);
+  transition:
+    box-shadow 0.5s var(--nn-ease-out-4),
+    outline-offset 145ms var(--nn-ease-2);
+}
+.nn-icon-btn:hover:not(:active) { --_glow: 5em; }
+.nn-icon-btn:active { --_glow: 1.5em; }
+
+/* 原站手法：用 nth-of-type 讓一排圖示鈕各自發不同顏色的光。
+   ⚠ 這是 CSS 做「看起來有手工感」的便宜做法，不需要每顆鈕各寫一個 class。 */
+.nn-icon-btn:nth-of-type(2n) { --_glow-color: var(--nn-neon-pink); }
+.nn-icon-btn:nth-of-type(3n) { --_glow-color: var(--nn-neon-cyan); }
+.nn-icon-btn:nth-of-type(4n) { --_glow-color: var(--nn-neon-green); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nn-icon-btn > svg {
+    transition: transform 0.4s var(--nn-ease-elastic-3);
+  }
+  .nn-icon-btn:is(:hover, :focus-visible) > svg {
+    transform: rotate(-15deg) scale(1.15);
+  }
+}
+
+/* ==========================================================================
+   8. 降級總結
+   ==========================================================================
+   🔴 本份**沒有**一條 `animation: none !important`，而那是刻意的。
+
+   因為所有捲動驅動的宣告都包在 @media (prefers-reduced-motion: no-preference)
+   裡面 —— 偏好 reduce 的人從頭到尾沒有拿到那些規則，不需要事後中和。
+
+   ⚠ G-109 踩過的坑正是「事後中和」的風險：
+   覆寫只寫了 opacity，位移與縮放照樣在跑，而只檢查 opacity 的驗證器會全綠。
+   opt-in 架構在結構上沒有這個漏洞 —— 不是「記得覆寫全部維度」，
+   而是「根本沒有東西需要覆寫」。
+
+   驗證：scripts/_nn-motion-verify.mjs
+   （植入假失敗 → 必須報；還原 → 必須靜默，兩個方向都測）*/
+
+/* 靜態保險：確保 reduce 使用者看到的是「動畫跑完」的樣子，而不是起始狀態。
+   ⚠ 這幾行不含 animation —— 起始狀態全寫在 @keyframes 的 0% 裡，
+   而 @keyframes 沒被套用時本來就不會生效。這裡只是把話講明白。 */
+@media (prefers-reduced-motion: reduce) {
+  .nn-reveal, .nn-exit, .nn-tail, .nn-toc__item::before {
+    opacity: 1;
+  }
+  .nn-toc__item::before { transform: scaleY(1); }
+}

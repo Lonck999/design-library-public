@@ -1,0 +1,33 @@
+/* ══════════════════════════════════════════════════════════════
+   Tint Inline — 色彩
+   值來自 blog.master.dev 樣式表 html 根變數（captures/masterdev-links/styles.css 第 738 行）
+   與 _md-orig-2026-11-20.mjs 量到的 computed（captures/masterdev-links/_md-orig.json），擷取 2026-11-20。
+
+   原站用 light-dark() ＋ color-scheme: light dark 切主題（theme-modes：淺底 #F8F8F8／深底 #1B1B1B）。本份同：
+   token 寫成 light-dark(淺, 深)，在用到的元素上依它的 color-scheme 解析 —— 容器掛 data-scheme="dark" 就整塊切深色。
+   ⚠ 讀這些 token 的顏色不可用 getPropertyValue（回的是未解析的 light-dark 字串，G-205②），要讀元素的 computed color。
+
+   🔴 本份識別度的色彩部分：**底線色沒有自己的 token**。
+      行內連結的底線色 = 連結自己的字色 × 45%（tokens/underline.css 的 --ti-ul-mix，color-mix(in oklch, currentColor …, transparent)）。
+      跟第 1 份 dash-inline 相反（那份是獨立的 --di-ul-quiet 灰）：這裡字色一改，底線自動跟著換色相 —— 深色主題、visited、
+      任何容器把 color 改掉，都不必再補一個底線 token。
+      唯一的例外是「致謝」角色（原站 .contributions）：字是中性的正文色，底線借品牌紅 —— 那是**外來色相**，所以才需要 --ti-accent。
+   ══════════════════════════════════════════════════════════════ */
+:root,
+[data-scheme="light"] { color-scheme: light; }
+[data-scheme="dark"]  { color-scheme: dark; }
+
+:root {
+  --ti-page:    light-dark(oklch(98% 0% 68deg), oklch(22% 0% 68deg));   /* --bg（#F8F8F8／#1B1B1B）*/
+  --ti-text:    light-dark(#323232, oklch(92% 0% 68deg));               /* --text（#E4E4E4）；🔴 也是連結 hover／focus 的字色 */
+  --ti-text-2:  light-dark(oklch(45% 0% 68deg), oklch(72% 0% 68deg));   /* 次要字（byline、註解）；原站 RSS 鈕 oklch(63% 0 68) 對淺底只有 3.1 ⇒ 本份壓到 45%（見 README 差異 #3）*/
+  --ti-line:    color-mix(in oklch, var(--ti-text), transparent 80%);    /* 原站 .section-header 底線同式 */
+  --ti-surface: color-mix(in oklch, var(--ti-page), light-dark(black, white) 4%);
+
+  /* 連結字色：原站 --link-color light-dark(oklch(64% 43% 24deg), oklch(71% 43% 24deg))（43% 色度 = .172）。
+     🔴 淺色 64% 對 #F8F8F8 只有 3.45:1（不到 AA 4.5）⇒ 本份淺色壓到 56%（#C53E3F，4.78:1），色相與色度不動；深色照原站（6.19:1）。README 差異 #1 */
+  --ti-link:    light-dark(oklch(56% .172 24deg), oklch(71% .172 24deg));
+
+  /* 品牌紅：原站 --brand-red oklch(.67 .24 27.98)（sRGB 外，Chrome 夾到 #FF3B34）。只給「致謝」角色的底線用 —— 不當字色 */
+  --ti-accent:  oklch(67% .24 27.98deg);
+}

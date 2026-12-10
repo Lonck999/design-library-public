@@ -1,0 +1,157 @@
+/* ══════════════════════════════════════════════════════════════
+   Device Rule — 元件
+   🔴 本檔不准出現字面 .5px／0.5px（_dr-claims ⑩ 靜態檢查）—— 所有髮絲線都走 var(--dr-hairline)。
+   ══════════════════════════════════════════════════════════════ */
+.dr-page {
+  margin: 0;
+  background: var(--dr-bg);
+  color: var(--dr-text);
+  font: 400 var(--dr-text-size)/var(--dr-text-lh) var(--dr-font);
+  -webkit-font-smoothing: antialiased;
+}
+.dr-page a { color: var(--dr-accent); }
+
+/* ── Header：rule 線重（1 CSS px，DPR 越高越粗 —— 刻意比髮絲線重一階）── */
+.dr-header {
+  display: flex; align-items: center; gap: var(--dr-space-4);
+  padding: var(--dr-space-3) var(--dr-space-6);
+  border-bottom: var(--dr-rule) solid var(--dr-line);
+  font-size: var(--dr-small);
+}
+.dr-header__brand { font-weight: var(--dr-w-semibold); color: var(--dr-text); }
+.dr-header__nav { display: flex; gap: var(--dr-space-4); margin-left: auto; color: var(--dr-muted); }
+.dr-header__nav a { color: inherit; text-decoration: none; }
+.dr-header__nav a:hover { color: var(--dr-text); }
+
+/* ── Card：最普通的髮絲線 —— 一般 border，線色半透明疊在卡片自己的底上 ── */
+.dr-card {
+  background: var(--dr-panel);
+  color: var(--dr-text);
+  border: var(--dr-hairline) solid var(--dr-line);
+  border-radius: var(--dr-radius-card);
+  padding: var(--dr-space-3) var(--dr-space-4) var(--dr-space-4);
+}
+.dr-card__title { margin: 0 0 var(--dr-space-1); font: var(--dr-w-semibold) var(--dr-h3)/1.33 var(--dr-font); letter-spacing: var(--dr-h3-track); }
+.dr-card__text { margin: 0; color: var(--dr-muted); font-size: .9375rem; }
+
+/* ── Framed panel：原站 initiativesBox／cmdkContainer 的分層法 ──────────
+   外框本身透明；::before 是內層底色，四邊各內縮 1 個髮絲線；::after 是框線（inset 0）。
+   ⇒ 框線畫在「頁面底」上，不是畫在面板底上；面板底可以是漸層／濾鏡／半透明而不污染框線色。
+   🔴 ::before 的 inset 必須是 var(--dr-hairline)：inset 不像 border-width 會進位到裝置像素，
+      寫字面 .5px 時，畫面看框落在哪個小數位置 —— DPR1 底色滑進框線那排、DPR3 框線內側露出一排頁底（_dr-claims ⑤、_dr-snap）。
+   ⚠ 原站在 2dppx 時把 ::after 也內縮一個髮絲線（框線改疊在底色上）—— 本份不收：
+      那讓 1 倍與 2 倍螢幕的框線疊在不同的底上，同一個元件兩種顏色。 */
+.dr-frame {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--dr-radius-lg);
+  padding: var(--dr-space-4);
+  color: var(--dr-text);
+}
+.dr-frame::before {
+  content: "";
+  position: absolute;
+  inset: var(--dr-hairline);
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(0deg, #ffffff05 0%, #ffffff05 100%), var(--dr-raised);
+  pointer-events: none;
+}
+.dr-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--dr-hairline) solid var(--dr-line-strong);
+  border-radius: inherit;
+  pointer-events: none;
+}
+[data-theme="light"] .dr-frame::before { background: var(--dr-raised); }
+
+/* ── List：列與列之間一條最淡的髮絲線，最後一列不畫 ── */
+.dr-list { list-style: none; margin: 0; padding: 0; }
+.dr-list__row {
+  display: flex; align-items: center; gap: var(--dr-space-3);
+  padding: var(--dr-space-2) var(--dr-space-1);
+  border-bottom: var(--dr-hairline) solid var(--dr-line);
+  font-size: .875rem;
+}
+.dr-list__row:last-child { border-bottom: 0; }
+.dr-list__id { font: .8125rem var(--dr-font-mono); color: var(--dr-muted); min-width: 4.5em; }
+.dr-list__meta { margin-left: auto; color: var(--dr-muted); font-size: .8125rem; }
+
+/* ── Avatar：環用 box-shadow inset（不佔版面），spread 走髮絲線 ──
+   🔴 box-shadow 的 spread 不吸附像素格 —— 字面 .5px 在 DPR1 畫成半透明糊邊（_dr-snap：白環 176 vs 1px 的 255）。 */
+.dr-avatar {
+  display: inline-grid; place-items: center;
+  inline-size: 24px; block-size: 24px;
+  border-radius: 50%;
+  background: var(--dr-level-2);
+  color: var(--dr-text-2);
+  font: var(--dr-w-semibold) 10px/1 var(--dr-font);
+  box-shadow: inset 0 0 0 var(--dr-hairline) var(--dr-line-strong);
+}
+
+/* ── Badge ring：漸層環剛好一條髮絲線粗（padding ＋ mask exclude，原站 badge[data-shimmer]）── */
+.dr-badge {
+  position: relative;
+  display: inline-flex; align-items: center; gap: var(--dr-space-1);
+  padding: 2px var(--dr-space-2);
+  border-radius: var(--dr-radius-pill);
+  background: var(--dr-level-2);
+  color: var(--dr-text-2);
+  font-size: .75rem;
+}
+.dr-badge--ring::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--dr-hairline) * -1);
+  padding: var(--dr-hairline);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--dr-accent), #f79ce0, #ffdf9f);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* ── Button ── */
+.dr-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  block-size: 32px; padding: 0 var(--dr-space-3);
+  border-radius: var(--dr-radius-pill);
+  font: var(--dr-w-medium) .8125rem/1 var(--dr-font);
+  text-decoration: none; cursor: pointer;
+  transition: background-color .16s var(--dr-ease), border-color .16s var(--dr-ease), color .16s var(--dr-ease);
+}
+.dr-btn:active { transform: scale(.97); }   /* 原站 :active scale(0.97) */
+/* 主按鈕的五層陰影照抄原站（Sign up／Get started computed）；最後一層 0 0 1px 是「影子當髮絲線」—— 不吃 token：blur 本來就是糊的 */
+.dr-btn--primary { background: var(--dr-invert); color: var(--dr-on-invert); border: var(--dr-hairline) solid var(--dr-invert);
+  box-shadow: 0 8px 2px 0 rgb(0 0 0 / 0), 0 5px 2px 0 rgb(0 0 0 / .01), 0 3px 2px 0 rgb(0 0 0 / .04), 0 1px 1px 0 rgb(0 0 0 / .07), 0 0 1px 0 rgb(0 0 0 / .08); }
+@media (prefers-reduced-motion: reduce) { .dr-btn { transition: none; } .dr-btn:active { transform: none; } }
+.dr-btn--secondary { background: transparent; color: var(--dr-text); border: var(--dr-hairline) solid var(--dr-line-control); }
+.dr-btn--secondary:hover { border-color: var(--dr-text-2); }
+
+/* ── Input：控制項外框用 --dr-line-control（≥3:1），不用裝飾線色 ── */
+.dr-input {
+  display: block; inline-size: 100%; box-sizing: border-box;
+  block-size: 36px; padding: 0 var(--dr-space-3);
+  background: var(--dr-bg); color: var(--dr-text);
+  border: var(--dr-hairline) solid var(--dr-line-control);
+  border-radius: var(--dr-radius-md);
+  font: 400 .875rem/1 var(--dr-font);
+}
+.dr-input::placeholder { color: var(--dr-muted); }
+.dr-field { display: grid; gap: var(--dr-space-1); font-size: .8125rem; color: var(--dr-text-2); }
+
+/* ── 焦點：🔴 絕不用髮絲線。2 CSS px 實線，任何 DPR 都至少 2 個裝置像素 ── */
+.dr-btn:focus-visible, .dr-input:focus-visible, .dr-header__nav a:focus-visible, .dr-card a:focus-visible {
+  outline: 2px solid var(--dr-focus);
+  outline-offset: 2px;
+}
+
+/* ── forced-colors：髮絲線回到 1 CSS px（高對比使用者需要看得見的線），漸層環換成系統色實線 ── */
+@media (forced-colors: active) {
+  :root { --dr-hairline: 1px; }
+  .dr-badge--ring::after { background: CanvasText; }
+  .dr-frame::before { background: Canvas; }
+}

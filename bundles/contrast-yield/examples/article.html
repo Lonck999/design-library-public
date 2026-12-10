@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>顏色是借來的 — Contrast Yield</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="cy-skiplink" href="#main">跳至主要內容</a>
+
+<div class="cy-band cy-band--alt">
+  <div class="cy-container">政府與公共服務的設計筆記</div>
+</div>
+
+<div class="cy-container">
+  <header class="cy-header">
+    <span class="cy-header__brand">Contrast Yield</span>
+    <nav class="cy-nav" aria-label="主要">
+      <a href="./ui-kit.html">UI Kit</a>
+      <a href="./article.html" aria-current="page">文章頁</a>
+      <a href="./dashboard.html">表單／狀態</a>
+    </nav>
+  </header>
+
+  <main id="main" class="cy-section">
+    <article class="cy-prose">
+      <h1>顏色是借來的</h1>
+      <p class="cy-card__meta">2026-09-29 · 約 6 分鐘</p>
+
+      <p>
+        大部分的設計系統把顏色當成資產：定義一組色票、標上語意名稱、
+        算好對比、寫進文件。這些都對，但它們共用一個沒說出口的前提 ——
+        <strong>螢幕上顯示的會是我們指定的顏色</strong>。
+      </p>
+
+      <div class="cy-alert cy-alert--warning">
+        <div class="cy-alert__body">
+          <div class="cy-alert__title">那個前提不成立</div>
+          <p>
+            Windows 高對比模式（以及 macOS 的部分設定）會觸發
+            <code>forced-colors: active</code>，此時瀏覽器用作業系統的色盤
+            <strong>取代</strong>作者指定的顏色。不是套濾鏡，是整組換掉。
+          </p>
+        </div>
+      </div>
+
+      <h2>換掉多少？實測 16/19</h2>
+      <p>
+        用 CDP 的 <code>Emulation.setEmulatedMedia</code> 強制模擬，
+        對 <a href="https://api.example.com/">designsystem.digital.gov</a>
+        取樣 19 個 computed 欄位，<strong>16 個在 forced-colors 下改變</strong>：
+      </p>
+
+      <table class="cy-table">
+        <thead><tr><th>欄位</th><th>一般</th><th>forced-colors</th></tr></thead>
+        <tbody>
+          <tr><td>body 底色</td><td>#FCFCFC</td><td>純黑</td></tr>
+          <tr><td>body 文字</td><td>#333333</td><td>純白</td></tr>
+          <tr><td>主按鈕底</td><td>#2672DE</td><td>純黑</td></tr>
+          <tr><td>連結文字</td><td>白</td><td>黃（LinkText）</td></tr>
+          <tr><td>banner 邊框</td><td>#010101</td><td>純白</td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        剩下那 3 個沒變的欄位不是「守住了」，而是那幾個元素本來就沒有
+        自己的顏色 —— 它們繼承而來，繼承的來源被換掉了，它們也跟著換。
+      </p>
+
+      <h2>所以規則要能回答一個問題</h2>
+      <p>
+        <strong>「當我的顏色被拿走時，這個意思還在嗎？」</strong>
+      </p>
+      <p>
+        答案不在顏色裡，在系統色盤拿不走的四種通道：
+      </p>
+      <ul>
+        <li><strong>形狀</strong> —— 圖示的字形、邊框線型、圓角</li>
+        <li><strong>粗細</strong> —— border-width、font-weight</li>
+        <li><strong>位置</strong> —— 左側旗標、縮排、排列順序</li>
+        <li><strong>文字</strong> —— 看得見的標籤，不是只給螢幕閱讀器的</li>
+      </ul>
+
+      <div class="cy-alert cy-alert--info">
+        <div class="cy-alert__body">
+          <div class="cy-alert__title">為什麼不是「高對比版的配色」</div>
+          <p>
+            在 forced-colors 下瀏覽器<strong>已經</strong>把顏色換掉了，
+            我們再指定一組顏色是沒有用的（會被一起換掉）。
+            該做的是相反的事：把靠顏色表達的意思，搬到別的通道上。
+          </p>
+        </div>
+      </div>
+
+      <h2>兩個容易踩的坑</h2>
+
+      <h3>一、用 box-shadow 做焦點環</h3>
+      <p>
+        <code>box-shadow</code> 在 forced-colors 下<strong>會被整個移除</strong>
+        （規格要求，因為陰影屬於裝飾性顏色）。
+        用它做焦點環的設計，在高對比模式下會完全沒有焦點指示 ——
+        而那是鍵盤使用者唯一的定位訊號。
+        <code>outline</code> 則會被換成系統色並保留。
+      </p>
+
+      <h3>二、JS 設行內顏色</h3>
+      <p>
+        <code>forced-colors</code> 只接管 CSS 決定的顏色。
+        JS 用 <code>element.style.background</code> 設的顏色<strong>不會</strong>被換，
+        於是高對比模式下會出現一塊完全不隨系統色變化的區域 ——
+        而且不報錯，在正常模式下也看不出來。
+      </p>
+      <p>
+        這一份的 <code>components.bundle.js</code> 有一條紅線：
+        任何函式都不得設定顏色，<code>assertNoInlineColor()</code>
+        會實際檢查並 <strong>throw</strong>（不是 warn ——
+        警告會被忽略，而這個錯誤的症狀在正常模式下完全看不出來）。
+      </p>
+
+      <h2>停用態是最先消失的東西</h2>
+      <p>
+        原站用了 5 個系統色關鍵字，其中 <code>graytext</code> 佔 48 次，
+        比其他四個加起來還多。為什麼？
+      </p>
+      <p>
+        因為「停用」原本靠<strong>顏色比較淡</strong>表達 ——
+        而淡是相對的。色盤一換，那個「淡」不存在了，停用的按鈕
+        看起來跟可以按的一模一樣。<code>GrayText</code>
+        是系統色盤裡唯一保證「看得到但明顯比較弱」的值。
+      </p>
+
+      <div class="cy-alert cy-alert--success">
+        <div class="cy-alert__body">
+          <div class="cy-alert__title">一句話</div>
+          <p>
+            不是「支援高對比模式」，是<strong>接受顏色的決定權不在我們手上</strong>。
+            接受了之後，設計就必須在沒有顏色的情況下還站得住。
+          </p>
+        </div>
+      </div>
+
+      <hr>
+      <p class="cy-hint">
+        本文的所有數字來自 <code>scripts/_cy-live-2026-09-29.mjs</code>
+        與 <code>scripts/_cy-contrast.mjs</code>，兩支都可重跑。
+      </p>
+    </article>
+  </main>
+</div>
+
+<footer class="cy-footer">
+  <div class="cy-container">
+    <p class="cy-hint">Contrast Yield — 拆解自 USWDS，擷取 2026-09-29</p>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  ContrastYield.upgradeAlerts();
+  ContrastYield.assertNoInlineColor();
+</script>
+</body>
+</html>

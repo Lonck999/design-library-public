@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geist Precision — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit-section { margin: var(--space-4xl) 0; }
+  /* ⚠ 2026-08-29：標籤改吃 --color-ink-muted。
+     --color-ink-subtle（#8F8F8F）是原站 --ds-gray-700 的真值，
+     但白底對比只有 3.23，12px 小字不到 AA —— audit-render 淺色模式
+     抓到 41 筆全是這一個原因。 */
+  .kit-label {
+    font-size: var(--text-body-sm); color: var(--color-ink-muted);
+    text-transform: uppercase; letter-spacing: .08em; margin: 0 0 var(--space-md);
+  }
+  .kit-grid { display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); }
+  .kit-sw { font-size: var(--text-body-sm); color: var(--color-ink-muted); }
+  .kit-sw i {
+    display: block; width: 88px; height: 56px;
+    border-radius: var(--radius-sm); box-shadow: var(--ring); margin-bottom: var(--space-xs);
+  }
+  .kit-swatches { display: flex; flex-wrap: wrap; gap: var(--space-md); }
+  .kit-type { display: flex; align-items: baseline; gap: var(--space-xl); margin-bottom: var(--space-lg); }
+  .kit-type .kit-label { width: 110px; flex: none; margin: 0; }
+</style>
+</head>
+<body>
+
+<div class="ds-container" style="padding-top:var(--space-3xl); padding-bottom:var(--space-4xl)">
+
+  <header class="ds-row" style="margin-bottom:var(--space-3xl)">
+    <div>
+      <h1 class="ds-h1">Geist Precision</h1>
+      <p class="ds-muted" style="margin:var(--space-sm) 0 0">純中性色的工程美學 · UI Kit</p>
+    </div>
+    <div style="margin-left:auto" id="themeBox"></div>
+  </header>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Colors</h2>
+    <p class="kit-label" style="margin-top:var(--space-xl)">底層（只差 4% 亮度，這就是「層次」）</p>
+    <div class="kit-swatches" id="swBase"></div>
+    <p class="kit-label" style="margin-top:var(--space-xl)">文字三階</p>
+    <div class="kit-swatches" id="swInk"></div>
+    <p class="kit-label" style="margin-top:var(--space-xl)">描邊（取代陰影）</p>
+    <div class="kit-swatches" id="swBorder"></div>
+    <p class="kit-label" style="margin-top:var(--space-xl)">狀態色（不參與版面配色）</p>
+    <div class="kit-swatches" id="swState"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Typography</h2>
+    <div style="margin-top:var(--space-xl)">
+      <div class="kit-type"><span class="kit-label">h1 / 64 / -.06em</span><span class="ds-h1">Precision</span></div>
+      <div class="kit-type"><span class="kit-label">h2 / 56 / -.06em</span><span class="ds-h2">Engineering</span></div>
+      <div class="kit-type"><span class="kit-label">h3 / 24 / 500</span><span class="ds-h3">Section heading</span></div>
+      <div class="kit-type" style="align-items:flex-start">
+        <span class="kit-label">body / 16</span>
+        <p class="ds-prose" style="margin:0">
+          字重刻意克制，標題只用 400/450。靠尺寸和字距建立層級，不靠粗體——
+          用了 <code>font-weight: 700</code> 就變成一般的科技公司網站了。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Button</h2>
+    <p class="kit-label" style="margin-top:var(--space-xl)">hover 只換描邊亮度或底色，不做位移縮放</p>
+    <div class="ds-row" id="btnRow"></div>
+    <div class="ds-row" id="btnRow2" style="margin-top:var(--space-md)"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Tag</h2>
+    <div class="ds-row" id="tagRow" style="margin-top:var(--space-xl)"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Avatar</h2>
+    <div class="ds-row" id="avatarRow" style="margin-top:var(--space-xl)"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Input</h2>
+    <div style="max-width:420px; margin-top:var(--space-xl)" id="inputBox"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Card</h2>
+    <div class="kit-grid" id="cardGrid" style="margin-top:var(--space-xl)"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Breadcrumb</h2>
+    <div style="margin-top:var(--space-xl)" id="crumbBox"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Motion</h2>
+    <p style="color:var(--color-ink-3);font-size:13px;margin:0 0 var(--space-lg)">
+      所有位移都在 8px 以內 —— 動態存在是為了確認狀態改變，不是為了吸引注意
+    </p>
+    <div style="display:grid;gap:var(--space-xl);
+                grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+                padding:var(--space-xl);box-shadow:var(--ring)">
+      <div>
+        <p class="kit-label">載入指示 · scaleY 波浪</p>
+        <div class="gp-bars"><i></i><i></i><i></i></div>
+      </div>
+
+      <div>
+        <p class="kit-label">Logo 輪播 · 一組 keyframes</p>
+        <span class="gp-logo-cycle" style="font-size:15px;font-weight:500">
+          <span>Next.js</span><span>Nuxt</span><span>SvelteKit</span><span>Astro</span>
+        </span>
+      </div>
+
+      <div>
+        <p class="kit-label">光暈 · 唯一的藍色動態</p>
+        <span class="gp-glow" style="display:inline-block;padding:6px 12px;
+              border-radius:var(--radius-lg);font-size:13px">Deployed</span>
+      </div>
+
+      <div>
+        <p class="kit-label">border-trail · offset-path</p>
+        <div class="gp-trail" style="height:56px;box-shadow:var(--ring);
+             display:flex;align-items:center;justify-content:center;
+             font-size:13px;color:var(--color-ink-3)">沿邊框跑的光點</div>
+      </div>
+    </div>
+
+    <p class="kit-label" style="margin-top:var(--space-xl)">跑馬燈 · calc(-100% - gap) 無縫循環</p>
+    <div class="gp-marquee" style="--marquee-gap:48px">
+      <div style="display:flex;gap:48px;font-size:14px;color:var(--color-ink-3)">
+        <span>Edge Functions</span><span>Streaming SSR</span><span>ISR</span>
+        <span>Image Optimization</span><span>Analytics</span>
+      </div>
+      <div aria-hidden="true" style="display:flex;gap:48px;font-size:14px;color:var(--color-ink-3)">
+        <span>Edge Functions</span><span>Streaming SSR</span><span>ISR</span>
+        <span>Image Optimization</span><span>Analytics</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">CodeBlock</h2>
+    <div id="codeBox"></div>
+  </section>
+
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var G = GeistPrecision, $ = function (s) { return document.querySelector(s); };
+
+  function sw(el, list) {
+    $(el).innerHTML = list.map(function (c) {
+      return '<span class="kit-sw"><i style="background:var(' + c[0] + ')"></i>' + c[1] + '</span>';
+    }).join('');
+  }
+  sw('#swBase', [['--color-bg','bg #000'],['--color-surface','surface #0A0A0A']]);
+  sw('#swInk', [['--color-ink','ink'],['--color-ink-muted','ink-muted'],['--color-ink-subtle','ink-subtle']]);
+  sw('#swBorder', [['--color-border','border'],['--color-border-strong','border-strong'],['--blue-700','focus']]);
+  sw('#swState', [['--color-success','success'],['--color-warning','warning'],['--color-danger','danger']]);
+
+  $('#themeBox').innerHTML = G.Button({ label:'切換主題', size:'sm', attrs:{ id:'themeBtn' } });
+
+  $('#btnRow').innerHTML =
+    G.Button({ label:'Deploy now', variant:'primary' }) +
+    G.Button({ label:'Talk to sales' }) +
+    G.Button({ label:'Ghost', variant:'ghost' }) +
+    G.Button({ label:'Disabled', disabled:true });
+
+  $('#btnRow2').innerHTML =
+    G.Button({ label:'Small primary', variant:'primary', size:'sm' }) +
+    G.Button({ label:'Small default', size:'sm' });
+
+  $('#tagRow').innerHTML =
+    G.Tag({ label:'Default' }) + G.Tag({ label:'Solid', variant:'solid' }) +
+    G.Tag({ label:'Ready', variant:'success' }) + G.Tag({ label:'Building', variant:'warning' });
+
+  $('#avatarRow').innerHTML =
+    G.Avatar({ name:'Lonck' }) + G.Avatar({ name:'地瓜球', size:'lg' });
+
+  $('#inputBox').innerHTML = G.Input({ placeholder:'you@example.com', type:'email' });
+
+  $('#cardGrid').innerHTML =
+    G.Card({ title:'Edge Functions', tag:'Runtime', date:'2026-08-12',
+      excerpt:'在離使用者最近的節點執行程式碼，冷啟動時間接近於零。' }) +
+    G.Card({ title:'Incremental Static Regeneration', tag:'Rendering', date:'2026-07-30',
+      excerpt:'靜態頁面的速度，動態內容的即時性。不需要重新建置整個網站。' }) +
+    G.Card({ title:'Observability', tag:'Monitoring', tagVariant:'success', date:'2026-07-18',
+      excerpt:'從請求到回應的完整追蹤，找出真正拖慢速度的那一段。' });
+
+  $('#crumbBox').innerHTML = G.Breadcrumb({
+    items:[{ label:'Docs', href:'#' }, { label:'Frameworks', href:'#' }, { label:'Next.js' }]
+  });
+
+  $('#codeBox').innerHTML = G.CodeBlock({
+    filename:'app/api/route.ts', raw:true,
+    code:
+      '<span class="k">export const</span> runtime = <span class="s">\'edge\'</span>\n\n' +
+      '<span class="k">export async function</span> <span class="f">GET</span>(req: <span class="t">Request</span>) {\n' +
+      '  <span class="k">const</span> { searchParams } = <span class="k">new</span> <span class="t">URL</span>(req.url)\n' +
+      '  <span class="k">return</span> <span class="t">Response</span>.<span class="f">json</span>({ ok: <span class="k">true</span> })\n}'
+  });
+
+  G.theme.restore();
+  $('#themeBtn').addEventListener('click', function () { G.theme.toggle(); });
+  G.initMotion();
+})();
+</script>
+</body>
+</html>

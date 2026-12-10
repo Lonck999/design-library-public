@@ -1,0 +1,128 @@
+/* Transit Sequence — 色彩 token
+ *
+ * 來源：chriscoyier.net 實測（captures/chriscoyier/，擷取 2026-09-25）
+ *
+ * 🔴 原站的 72 個 CSS 變數裡，只有 8 個是第一方的。
+ *    其餘 64 個是 `--wp--preset--color--*` / `--wp-admin-theme-color*`
+ *    ——那是 WordPress 核心塞進每一個 WP 站的預設值，
+ *    不是這個站的設計決策。G-7 教的就是這件事：
+ *    **數字全對，但東西不是這個站的。**
+ *    本檔只收那 8 個，逐一標出出處。
+ *
+ * 第一方 :root（原站 `html{...}` 那一條，原樣照抄）：
+ *   --dark:   oklch(0.2 0 0)
+ *   --light:  white
+ *   --accent: oklch(0.7528 0.2068 52.09)
+ *   --code-1..4: #ffb100 / #a4bb98 / #fbc254 / #fe7032
+ *
+ * 🔴 雙主題的機制：這個站沒有主題切換器。
+ *    `color-scheme: light dark` ＋ 全站 `light-dark(a, b)`，
+ *    整份配色由作業系統偏好決定，站內無從切換。
+ *    ⚠ `probe-theme.mjs` 因此報 `dualTheme: false`（假陰性，
+ *      已記進 KNOWN-ISSUES 2026-09-25 條目）。
+ *      實測證據：scripts/_cc-theme-verify.mjs 用
+ *      `Emulation.setEmulatedMedia` 強制兩種偏好各渲染一次，
+ *      10 個取樣欄位有 5 個不同。
+ *
+ * 🔴 本檔照抄那個機制 —— 不做 `[data-theme]` 覆寫版本。
+ *    加一個切換器會比較「好用」，但那會把這份 bundle 的
+ *    來源主張改掉：原站的主張正是「主題不是站的選項，是讀者的環境」。
+ */
+:root {
+  color-scheme: light dark;
+
+  /* ---- 第一方原色（原站變數，原樣保留名稱語意）---- */
+  --ts-dark:   oklch(0.2 0 0);       /* 原站 --dark */
+  --ts-light:  white;                /* 原站 --light */
+  --ts-accent: oklch(0.7528 0.2068 52.09); /* 原站 --accent，橘 */
+
+  /* 原站 --code-1..4：程式碼高亮，四個色是一組，不要拆開單用 */
+  --ts-code-1: #ffb100;
+  --ts-code-2: #a4bb98;
+  --ts-code-3: #fbc254;
+  --ts-code-4: #fe7032;
+
+  /* ---- 由原色推導的介面色（全部用 light-dark 單源推導）----
+   * ⚠ 原站用的是 relative color syntax：
+   *     oklch(from var(--light) calc(l - 0.05) 0 none)
+   *   那個寫法在 Safari 17.4 以前不支援，會整條規則失效（不是降級，是消失）。
+   *   本檔改寫成**實測出來的結果值**，行為一致但支援度高一階：
+   *     light: oklch(0.949994 0 none)  ← 實測
+   *     dark:  oklch(0.25 0 none)      ← 實測
+   *   🔴 這是本 bundle 的取捨，不是原站的值錯了 —— 原站的算式是對的。
+   */
+  --ts-surface: light-dark(oklch(0.95 0 none), oklch(0.25 0 none));
+  --ts-ink:     light-dark(#000000, #ffffff);
+  --ts-ink-mute: light-dark(
+                   color-mix(in srgb, #000000 62%, transparent),
+                   color-mix(in srgb, #ffffff 68%, transparent));
+  --ts-hairline: light-dark(#ffffff, #333333);   /* 實測 .cell 邊框 */
+
+  /* 連結色：原站 `a{color:oklch(.68 .17 228)}`，兩個主題共用同一個值。
+   * 🔴 實算後發現那個值在**淺色主題下不過 AA**：
+   *     卡片上 2.30 / 頁底 2.66（需 4.5）——這是原站的既有問題。
+   *   深色主題下它是達標的（6.01 / 5.17），所以不能整個換掉。
+   *
+   *   本 bundle 的處理（G-8：值有立足點，只是在某個主題下角色不成立）：
+   *   **色相 228 與彩度 0.17 完全不動，只把淺色主題的明度往下調**，
+   *   用 scripts/_ts-solve-l.py 二分搜尋出「剛好達標」的 L：
+   *     L = 0.493 → #006EAC　卡片 4.73 / 頁底 5.47 / 暖色帶 4.51  ✓ AA
+   *   深色主題維持原站的 L = 0.68。
+   *   → 它在色輪上仍是原站那個藍，只是在白底上站得住。
+   */
+  --ts-link: light-dark(oklch(0.493 0.17 228), oklch(0.68 0.17 228));
+  --ts-link-literal: oklch(0.68 0.17 228);  /* 原站實際值，保留備查 */
+
+
+  /* 頁面頂端的漸層：原站把「暖色帶」收在最上面 170px，
+   * 之後才轉成頁面底色 —— 換頁時這條帶子不動，
+   * 是轉場之所以看起來連續的隱形功臣之一。 */
+  --ts-page-warm: light-dark(#ffe5cb, #131312);   /* 實測 70px 處 */
+  --ts-page-base: light-dark(#ffffff, rgb(45, 45, 45)); /* 實測 170px 處 */
+  --ts-page: linear-gradient(to bottom,
+              var(--ts-page-warm) 70px,
+              var(--ts-page-base) 170px);
+
+  /* 文章頁首底色：原站用 accent 的 25% 透明版（淺）／純黑 50%（深） */
+  --ts-band: light-dark(
+              color-mix(in oklch, var(--ts-accent) 25%, transparent),
+              rgba(0, 0, 0, 0.5));
+
+  /* 按鈕：黑底白字（淺色主題）／白底黑字（深色主題）
+   * ⚠ 原站按鈕寫的是 `background: #000; color: #fff`（寫死，不隨主題）。
+   *   本 bundle **刻意改成隨主題翻轉** —— 理由見 README「與原站的差異」：
+   *   原站深色主題下，純黑按鈕落在 oklch(0.25) 的卡片上，
+   *   實測對比只有 1.61，是原站的既有問題（G-8：值有立足點，但角色有問題）。
+   *   這裡不沿用那個錯，但也不刪掉原值，改記在 --ts-btn-bg-literal。 */
+  --ts-btn-bg:    light-dark(#000000, #ffffff);
+  --ts-btn-ink:   light-dark(#ffffff, #000000);
+  --ts-btn-bg-literal: #000000;   /* 原站實際值，保留備查 */
+
+  /* 按鈕的 inset 高光：原站 `box-shadow: inset 0 1px 2px -1px #fff`
+   * ——白色細光畫在按鈕上緣，讓它看起來有厚度。
+   *   深色主題下按鈕翻成白底，高光要跟著翻成暗色才看得出來。 */
+  --ts-btn-gloss: light-dark(
+                    inset 0 1px 2px -1px #ffffff,
+                    inset 0 1px 2px -1px rgba(0, 0, 0, 0.55));
+
+  /* 卡片陰影：實測兩層，淺色主題較淡、深色主題較重。
+   * 🔴 深色主題把陰影加重（0.28/0.48 vs 0.07/0.18）是有意的 ——
+   *   深底上的陰影若不加重就完全看不見，卡片會跟背景糊在一起。 */
+  --ts-shadow: 0 3px 2.7px 0
+                 light-dark(rgba(0, 0, 0, 0.07), rgba(0, 0, 0, 0.28)),
+               0 16px 27.2px 3px
+                 light-dark(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.48));
+  --ts-shadow-sm: 0 2px 2px 0
+                    light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.2)),
+                  0 8px 12px 1px
+                    light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.35));
+
+  /* 焦點環：原站用 accent 3px + offset 2px。
+   * 🔴 同連結色的問題：accent oklch(0.7528 0.2068 52.09) 在淺色底上
+   *   只有 2.19（非文字需 3.0）。解法同上 —— 色相 52.09 與彩度 0.2068 不動，
+   *   只調淺色主題的明度：L = 0.636 → #E65800，卡片 3.15 / 頁底 3.65 / 暖色帶 3.01 ✓。
+   *   深色主題維持 0.7528（實測 6.32，本來就夠）。 */
+  --ts-focus: light-dark(oklch(0.636 0.2068 52.09), oklch(0.7528 0.2068 52.09));
+  --ts-accent-literal: oklch(0.7528 0.2068 52.09);  /* 原站實際值 */
+
+}

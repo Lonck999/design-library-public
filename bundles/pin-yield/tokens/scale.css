@@ -1,0 +1,23 @@
+/* Pin Yield — 字級、尺寸、字族（apple.com/apple-vision-pro computed，擷取 2026-11-25）
+   字型不內嵌（.no-webfonts）：SF Pro 是 Apple 專有字型，退到原站自己的後備鏈。 */
+:root {
+  --py-font: "SF Pro Text", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --py-font-display: "SF Pro Display", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --py-font-zh: "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+
+  --py-body: 17px;      --py-body-lh: 25px;     --py-track-body: -0.374px;   /* 按鈕／正文 17px、-0.374px */
+  --py-display: 56px;   --py-display-lh: 60px;  --py-track-display: -0.28px; /* main h2 56/60 600 */
+  --py-tagline: 28px;   --py-tagline-lh: 1.14286; --py-track-tagline: .007em; /* .typography-hero-tagline 28px 600 */
+  --py-lede: 21px;      --py-lede-lh: 29px;     --py-track-lede: .231px;     /* main p 21/29 600 #86868B */
+  --py-tile-h: 32px;    --py-tile-h-lh: 36px;   /* main h3 32/36 700（tile 上白字） */
+  --py-nav-font: 12px;  --py-track-nav: -0.12px; /* localnav 連結 12px */
+
+  --py-pill-pad: 11px 21px;   /* .hero-ctas li a */
+  --py-pill-radius: 980px;
+  --py-pill-sm-pad: 3px 10px; /* localnav 膠囊 */
+  --py-tile-radius: 20px;     /* computed radii：20px × 48 */
+  --py-tile-radius-lg: 36px;  /* 36px × 18 */
+  --py-content: 980px;
+  --py-gutter: 6.25%;         /* .hero-copy width 87.5% ⇒ 兩側各 6.25% */
+  --py-ease: cubic-bezier(.4, 0, .6, 1);   /* globalnav／按鈕 transition 0.24s */
+}

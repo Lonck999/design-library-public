@@ -1,0 +1,220 @@
+/* ══════════════════════════════════════════════════════════════
+   tally-strip — 🔴 本份識別度：堆疊長條，每段的長度只由一個數字決定
+   拆解自 2024.stateofcss.com（Devographics），擷取 2026-10-30。
+
+   原站機制（captures/stateofcss/page.html 的 <style>，實測 _sc-origin-2026-10-30.mjs）：
+     .multiexp-cell{ position:absolute; left:calc(var(--offset)*1%); width:calc(var(--width)*1%) }
+     每段行內 style="--percentageValue:34.83; --width:33; --offset:0.3; --experienceColor1:#129DC0 …"
+     ⇒ 96 段長度＝軌道×width/100、起點＝軌道×offset/100，偏差 >1.5px：0／96
+     ⇒ 拿掉行內 --width 後長度從 67 種剩 3 種（負向控制）
+     ⇒ 但 --offset（每段起點）與段間縫（0.3／≈2）全是上游 JS 算好寫進 HTML 的；
+        --percentageValue 在 CSS 裡 0 處被讀（只給 tooltip）。
+
+   🔴 本份的推進（第 2 份要補 plot-cell 的「堆疊」空洞）：
+     上游只給每段自己的 --value。起點不給、縫不給：
+       · 起點交給 flex 排列（前一段的終點就是下一段的起點）—— 原站要算 9 個 offset，本份 0 個
+       · 縫用 inset 陰影畫，不佔幾何 —— 原站把縫寫進 offset，換資料時縫跟著重算
+       · 組（用過／聽過／沒聽過）的寬度 --part 仍由上游給（CSS 無法加總兄弟的值；同 plot-cell 圓餅 --start）
+     段寬 ＝ calc(var(--value) / var(--part) * 100%)，組寬 ＝ calc(var(--part) / var(--total) * 100%)
+     ⇒ 段在整條上的長度 ＝ value / total × 軌道，兩層百分比相乘回到同一個比例。
+   ══════════════════════════════════════════════════════════════ */
+
+@property --value { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --part  { syntax: "<number>"; inherits: true;  initial-value: 0; }
+@property --total { syntax: "<number>"; inherits: true;  initial-value: 100; }
+
+/* ── 外框：列標題｜長條｜回答數，三欄；窄時標題疊到上方 ── */
+.ts-figure {
+  container-type: inline-size;
+  margin: 0;
+  font-family: var(--ts-font-body);
+  color: var(--ts-ink);
+}
+.ts-chart {
+  --total: 100;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--ts-head) minmax(0, 1fr) var(--ts-meta);
+  column-gap: var(--ts-col-gap);
+  row-gap: var(--ts-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ts-chart > .ts-axis,
+.ts-chart > .ts-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start; }
+
+/* ── 刻度與格線：位置 ＝ 軌道 × --tick / --total（原站 left: var(--xOffset)）── */
+.ts-axis { font-size: var(--ts-text-small); color: var(--ts-ink-alt); }
+.ts-axis__track { grid-column: 2; position: relative; block-size: 1.5em; border-block-end: 1px dotted var(--ts-border-alt); }
+.ts-tick {
+  position: absolute;
+  inset-inline-start: calc(var(--tick, 0) / var(--total) * 100%);
+  translate: -50% 0;
+  white-space: nowrap;
+}
+.ts-tick:first-child { translate: 0 0; }
+.ts-tick:last-child  { translate: -100% 0; }
+.ts-gridlines {
+  position: absolute;
+  inset-block: 2em 0;
+  inset-inline-start: calc(var(--ts-head) + var(--ts-col-gap));
+  inset-inline-end: calc(var(--ts-meta) + var(--ts-col-gap));
+  pointer-events: none;
+}
+.ts-gridlines > i {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--tick, 0) / var(--total) * 100%);
+  border-inline-start: 1px dotted var(--ts-border-alt);
+}
+
+/* ── 一列 ── */
+.ts-row__head {
+  grid-column: 1;
+  display: flex;
+  gap: var(--ts-space-2);
+  justify-content: flex-end;
+  align-items: baseline;
+  margin: 0;
+  min-block-size: var(--ts-cell);
+  font-size: var(--ts-text-row);
+  font-weight: 400;
+  text-align: end;
+}
+.ts-row__rank { order: 2; color: var(--ts-ink-alt); font-size: var(--ts-text-small); }
+.ts-row__rank::before { content: "#"; }
+.ts-row__meta { grid-column: 3; min-block-size: var(--ts-cell); display: flex; align-items: center; font-size: var(--ts-text-small); color: var(--ts-ink-alt); }
+
+/* ── 🔴 長條本體：組 → 段，兩層都只讀一個數字 ── */
+.ts-strip {
+  grid-column: 2;
+  display: flex;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ts-group {
+  flex: 0 0 calc(var(--part) / var(--total) * 100%);
+  min-inline-size: 0;
+  display: grid;
+  grid-template-rows: auto auto;
+  grid-template-columns: minmax(0, 1fr);   /* 🔴 預設 auto 欄會被合計文字的 min-content 撐開 ⇒ 段的 % 參照物變大（390 寬實測 3.6% 段畫成 32.9px，應為 20.4px） */
+  container: ts-group / inline-size;
+  transition: flex-basis 0.6s, --part 0.6s;
+}
+.ts-group__segs { display: flex; margin: 0; padding: 0; list-style: none; }
+.ts-seg {
+  flex: 0 0 calc(var(--value) / var(--part) * 100%);
+  min-inline-size: 0;
+  position: relative;
+  block-size: calc(var(--ts-cell) + var(--ts-sent-gap) + var(--ts-sent));
+  container-type: inline-size;
+  overflow: clip;              /* 藏起來的數值字仍有排版寬度，不 clip 會撐出整條（390 寬實測撐出 4px） */
+  transition: flex-basis 0.6s, --value 0.6s;
+}
+/* 段的填色：經驗由組決定，不必每段寫一次（原站每段行內重寫 --experienceColor1/2） */
+.ts-group--used  { --fill: var(--ts-exp-used); }
+.ts-group--heard { --fill: var(--ts-exp-heard); }
+.ts-group--never { --fill: var(--ts-exp-never); }
+.ts-seg::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  block-size: var(--ts-cell);
+  background: var(--fill, var(--ts-exp-used));
+  /* 縫：畫在段頭，不佔寬度 —— 0.2% 的細段也不會被縫撐開 */
+  box-shadow: inset var(--seam, var(--ts-seam)) 0 0 0 var(--ts-bg);
+}
+.ts-group:first-child .ts-seg:first-child { --seam: 0px; }
+.ts-group + .ts-group .ts-seg:first-child { --seam: var(--ts-seam-group); }
+/* 情緒細條：段下方 6px（原站 .multiexp-cell-segment-sentiment） */
+.ts-seg::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  block-size: var(--ts-sent);
+  background: var(--sent, var(--ts-sent-neu));
+  box-shadow: inset var(--seam, var(--ts-seam)) 0 0 0 var(--ts-bg);
+}
+.ts-seg--pos { --sent: var(--ts-sent-pos); }
+.ts-seg--neu { --sent: var(--ts-sent-neu); }
+.ts-seg--neg { --sent: var(--ts-sent-neg); }
+
+/* 數值字：放得下才顯示（段自己是容器），放不下就只留給螢幕閱讀器 —— 不截斷、不溢出 */
+.ts-seg__val {
+  position: absolute;
+  inset: 0 0 auto 0;
+  block-size: var(--ts-cell);
+  display: grid;
+  place-items: center;
+  font-size: var(--ts-text-small);
+  font-weight: 600;
+  color: var(--ts-ink-on-fill);
+  /* 字自己帶段色當底：文字的有效底色在 DOM 上查得到（audit-render 讀不到 ::before 的填色，第一版報 ratio 1） */
+  background-color: var(--fill, var(--ts-exp-used));
+  box-shadow: inset var(--seam, var(--ts-seam)) 0 0 0 var(--ts-bg);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+@container (min-width: 3.25rem) {
+  .ts-seg__val { clip-path: none; }
+}
+.ts-seg__name {
+  position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* 組的括號與合計（原站 .multiexp-column-total-border：框線無上緣、高 8px；下方只寫百分比） */
+.ts-group__total {
+  margin-block-start: var(--ts-space-1);
+  margin-inline-start: var(--seam-group, var(--ts-seam-group));
+  border: 1px solid var(--ts-border-alt);
+  border-block-start: none;
+  block-size: 8px;
+  font-size: var(--ts-text-small);
+  color: var(--ts-ink-alt);
+  white-space: nowrap;
+}
+.ts-group:first-child .ts-group__total { --seam-group: 0px; }
+.ts-group__total > span { display: block; padding-block-start: 9px; text-align: center; }
+.ts-group__name { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+/* 組窄到放不下「75.3%」就不畫字（不截斷數字 —— 截一半的數字比沒有更糟；值仍在螢幕閱讀器文字裡） */
+@container ts-group (max-width: 3.25rem) {
+  .ts-group__total > span { visibility: hidden; }
+}
+
+/* 依情緒分組：淡化經驗色，突出細條（原站 multiexp-groupedBy-*）—— 狀態在 radio 上，不在 class 上 */
+.ts-figure:has(input[value="sentiment"]:checked) .ts-seg::before { opacity: 0.35; }
+.ts-figure:has(input[value="sentiment"]:checked) .ts-seg::after {
+  block-size: calc(var(--ts-cell) + var(--ts-sent-gap) + var(--ts-sent));
+  inset-block-start: 0;
+}
+.ts-figure:has(input[value="sentiment"]:checked) .ts-seg__val { background-color: var(--sent, var(--ts-sent-neu)); }
+
+/* ── 窄：列標題疊到長條上方，回答數跟在標題後（原站 max-width:599px 換 grid-template-areas） ── */
+@container (max-width: 37.4rem) {
+  .ts-chart { grid-template-columns: minmax(0, 1fr); row-gap: var(--ts-space-3); }
+  .ts-chart > .ts-axis, .ts-chart > .ts-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .ts-row__head { grid-column: 1; justify-content: flex-start; text-align: start; }
+  .ts-row__rank { order: 0; }
+  .ts-row__meta { grid-column: 2; grid-row: 1; }
+  .ts-strip { grid-column: 1 / -1; }
+  .ts-axis__track { grid-column: 1 / -1; }
+  .ts-gridlines { inset-inline: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-group, .ts-seg { transition: none; }
+}
+@media (forced-colors: active) {
+  .ts-seg::before { forced-color-adjust: none; background: CanvasText; box-shadow: inset var(--seam, var(--ts-seam)) 0 0 0 Canvas; }
+  .ts-seg::after { forced-color-adjust: none; background: GrayText; box-shadow: inset var(--seam, var(--ts-seam)) 0 0 0 Canvas; }
+  .ts-seg__val { forced-color-adjust: none; color: Canvas; background-color: CanvasText; box-shadow: inset var(--seam, var(--ts-seam)) 0 0 0 Canvas; }
+  .ts-gridlines > i { border-color: GrayText; }
+}
+@media print {
+  .ts-group, .ts-seg { transition: none; }
+  .ts-seg::before, .ts-seg::after { print-color-adjust: exact; }
+}

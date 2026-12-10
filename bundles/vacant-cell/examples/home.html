@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vacant Cell — 文章頁</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="vc-skip" href="#main">跳到主要內容</a>
+
+<header class="vc-header vc-wrap">
+  <strong>Vacant&nbsp;Cell</strong>
+  <nav aria-label="主選單">
+    <a href="home.html" aria-current="page">文章</a>
+    <a href="ui-kit.html">UI Kit</a>
+  </nav>
+</header>
+
+<main id="main" class="vc-wrap">
+  <div class="vc-article">
+    <article>
+      <h1>空的格子也是資訊</h1>
+      <p>這是部落格最新的一篇。它有「較舊」的那一篇，但還沒有「較新」的 —— 模板照樣輸出兩格，
+         右邊那格是空的，CSS 把它畫成停用樣式，而不是讓左邊那格跑到中間去。</p>
+      <p>右側的目錄由 <code>buildToc()</code> 收集本文的 h2／h3。這一篇沒有任何小標，
+         ol 於是保持空的 —— <code>:has(ol:empty)</code> 把整塊連「本頁目錄」標題一起收掉，
+         所以你在側欄看不到一個只有標題、底下什麼都沒有的框。</p>
+      <p>文章列表的「標題 …… 標籤」那條點線屬於列本身：沒有標籤的列點線照樣拉到底，
+         只有跟標籤之間那 0.5em 的間距是跟著標籤一起出現的。</p>
+
+      <h2 id="related" class="vc-related-h">同系列</h2>
+      <ul class="vc-posts" id="posts"><li class="vc-post"><a class="vc-post__link" href="#">我所有的分頁都很漂亮</a><span class="vc-tags"><a class="vc-tag vc-tag--fire" href="#">#3</a><a class="vc-tag" href="#">23 replies</a></span></li><li class="vc-post"><a class="vc-post__link" href="#">&lt;line-numbers&gt; Web Component</a><span class="vc-tags"></span></li><li class="vc-post"><a class="vc-post__link" href="#">AI，把網站做好</a><span class="vc-tags"><a class="vc-tag" href="#">9 replies</a></span></li><li class="vc-post"><a class="vc-post__link" href="#">Icon Fall Web Component</a><span class="vc-tags"></span></li></ul>
+
+      <dl class="vc-nextprev" id="np" style="margin-top:3em"><dt class="vc-np-next"><span>&lt; Older</span></dt><dd class="vc-np-next"><a href="#"><span class="vc-np-card">AI，把網站做好</span></a></dd><dt class="vc-np-prev"><span>Newer &gt;</span></dt><dd class="vc-np-prev"></dd></dl>
+    </article>
+
+    <aside class="vc-rail" aria-label="側欄">
+      <nav class="vc-toc" id="toc" aria-labelledby="toc-title"><div class="vc-toc__title" id="toc-title">本頁目錄</div><ol></ol></nav>
+      <p style="font-size:.875rem">側欄的目錄區塊在這篇是零佔位的。</p>
+    </aside>
+  </div>
+</main>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  /* 本篇唯一的 h2 是「同系列」，屬於附錄，不收進目錄 ⇒ selector 只收 article 內 .vc-toc-h */
+  VacantCell.buildToc(document.getElementById('toc'), document, 'article :is(h2, h3).vc-toc-h');
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+{
+  "at": "2026-09-29T19:35:51.154Z",
+  "target": "https://api.example.com/nhsuk-frontend/components/button/",
+  "control": "https://api.example.com/",
+  "checks": [
+    {
+      "id": "①",
+      "claim": "按鈕厚度是 box-shadow，forced-colors 會把它移除",
+      "pass": true,
+      "evidence": "normal boxShadow = rgb(0, 64, 30) 0px 4px 0px 0px\n       forced boxShadow = none"
+    },
+    {
+      "id": "②",
+      "claim": "::before／::after 預先存在，一般模式 border 透明（看不見的幾何）",
+      "pass": true,
+      "evidence": "normal ::before content=\"\" border=2px rgb(0,0,0) a=0.00"
+    },
+    {
+      "id": "③",
+      "claim": "forced-colors 下偽元素 border 被上色（厚度改由框承載）",
+      "pass": true,
+      "evidence": "forced ::before border=2px rgb(255,255,255) a=1.00\n       forced ::after  border=0px rgb(255,255,255) a=1.00"
+    },
+    {
+      "id": "④",
+      "claim": "偽元素幾何兩模式完全相同 —— 同一個形狀換一種畫法，不是換一套樣式",
+      "pass": true,
+      "evidence": "normal ::before inset = -2px / -2px / -6px / -2px\n       forced ::before inset = -2px / -2px / -6px / -2px"
+    },
+    {
+      "id": "⑤",
+      "claim": "focus 一般模式靠黃底，forced-colors 改用系統 Highlight 的 outline",
+      "pass": true,
+      "evidence": "normal focus bg=rgb(255,235,59) a=1.00 outline=4px solid rgb(0,0,0) a=0.00\n       forced focus bg=rgb(0,0,0) a=1.00 outline=4px solid rgb(0,230,255) a=0.80"
+    },
+    {
+      "id": "⑥",
+      "claim": "控制站沒有「forced-colors 下被上色的預建偽元素」（②③④的鑑別力）",
+      "pass": true,
+      "evidence": "control forced ::before content=none border=0px rgb(255,255,255) a=1.00"
+    }
+  ],
+  "raw": {
+    "T": {
+      "normal": {
+        "cls": "nhsuk-button",
+        "base": {
+          "bg": "rgb(0,127,59) a=1.00",
+          "color": "rgb(255,255,255) a=1.00",
+          "borderWidth": "2px",
+          "borderColor": "rgb(0,0,0) a=0.00",
+          "boxShadow": "rgb(0, 64, 30) 0px 4px 0px 0px",
+          "top": "0px",
+          "position": "relative",
+          "w": 201,
+          "h": 56
+        },
+        "before": {
+          "content": "\"\"",
+          "display": "block",
+          "position": "absolute",
+          "top": "-2px",
+          "bottom": "-6px",
+          "left": "-2px",
+          "right": "-2px",
+          "borderWidth": "2px",
+          "borderStyle": "solid",
+          "borderColor": "rgb(0,0,0) a=0.00",
+          "bg": "rgb(0,0,0) a=0.00",
+          "radius": "4px"
+        },
+        "after": {
+          "content": "\"\"",
+          "display": "block",
+          "position": "absolute",
+          "top": "-2px",
+          "bottom": "-2px",
+          "left": "-2px",
+          "right": "-2px",
+          "borderWidth": "0px",
+          "borderStyle": "none",
+          "borderColor": "rgb(255,255,255) a=1.00",
+          "bg": "rgb(0,0,0) a=0.00",
+          "radius": "4px"
+        },
+        "focus": {
+          "bg": "rgb(255,235,59) a=1.00",
+          "color": "rgb(33,43,50) a=1.00",
+          "outlineWidth": "4px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(0,0,0) a=0.00",
+          "outlineOffset": "4px",
+          "boxShadow": "rgb(33, 43, 50) 0px 4px 0px 0px"
+        }
+      },
+      "forcedOk": true,
+      "forced": {
+        "cls": "nhsuk-button",
+        "base": {
+          "bg": "rgb(0,0,0) a=1.00",
+          "color": "rgb(255,255,255) a=1.00",
+          "borderWidth": "2px",
+          "borderColor": "rgb(255,255,255) a=1.00",
+          "boxShadow": "none",
+          "top": "0px",
+          "position": "relative",
+          "w": 201,
+          "h": 56
+        },
+        "before": {
+          "content": "\"\"",
+          "display": "block",
+          "position": "absolute",
+          "top": "-2px",
+          "bottom": "-6px",
+          "left": "-2px",
+          "right": "-2px",
+          "borderWidth": "2px",
+          "borderStyle": "solid",
+          "borderColor": "rgb(255,255,255) a=1.00",
+          "bg": "rgb(0,0,0) a=0.00",
+          "radius": "4px"
+        },
+        "after": {
+          "content": "\"\"",
+          "display": "block",
+          "position": "absolute",
+          "top": "-2px",
+          "bottom": "-2px",
+          "left": "-2px",
+          "right": "-2px",
+          "borderWidth": "0px",
+          "borderStyle": "none",
+          "borderColor": "rgb(255,255,255) a=1.00",
+          "bg": "rgb(0,0,0) a=0.00",
+          "radius": "4px"
+        },
+        "focus": {
+          "bg": "rgb(0,0,0) a=1.00",
+          "color": "rgb(255,255,255) a=1.00",
+          "outlineWidth": "4px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(0,230,255) a=0.80",
+          "outlineOffset": "4px",
+          "boxShadow": "none"
+        }
+      }
+    },
+    "C": {
+      "normal": {
+        "cls": "Buttonstyled__ButtonStyled-crfpgk cFfiZB",
+        "base": {
+          "bg": "rgb(38,38,38) a=1.00",
+          "color": "rgb(255,255,255) a=1.00",
+          "borderWidth": "1px",
+          "borderColor": "rgb(38,38,38) a=1.00",
+          "boxShadow": "none",
+          "top": "auto",
+          "position": "static",
+          "w": 42,
+          "h": 24
+        },
+        "before": {
+          "content": "none",
+          "display": "block",
+          "position": "static",
+          "top": "auto",
+          "bottom": "auto",
+          "left": "auto",
+          "right": "auto",
+          "borderWidth": "0px",
+          "borderStyle": "none",
+          "borderColor": "rgb(255,255,255) a=1.00",
+          "bg": "rgb(0,0,0) a=0.00",
+          "radius": "0px"
+        },
+        "after": {
+          "content": "none",
+          "display": "block",
+          "position": "static",
+          "top": "auto",
+          "bottom": "auto",
+          "left": "auto",
+          "right": "auto",
+          "borderWidth": "0px",
+          "borderStyle": "none",
+          "borderColor": "rgb(255,255,255) a=1.00",
+          "bg": "rgb(0,0,0) a=0.00",
+          "radius": "0px"
+        },
+        "focus": {
+          "bg": "rgb(38,38,38) a=1.00",
+          "color": "rgb(255,255,255) a=1.00",
+          "outlineWidth": "2px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(0,95,204) a=1.00",
+          "outlineOffset": "2px",
+          "boxShadow": "none"
+        }
+      },
+      "forcedOk": true,
+      "forced": {
+        "cls": "Buttonstyled__ButtonStyled-crfpgk cFfiZB",
+        "base": {
+          "bg": "rgb(0,0,0) a=1.00",
+          "color": "rgb(255,255,255) a=1.00",
+          "borderWidth": "1px",
+          "borderColor": "rgb(255,255,255) a=1.00",
+          "boxShadow": "none",
+          "top": "auto",
+          "position": "static",
+          "w": 42,
+          "h": 24
+        },
+        "before": {
+          "content": "none",
+          "display": "block",
+          "position": "static",
+          "top": "auto",
+          "bottom": "auto",
+          "left": "auto",
+          "right": "auto",
+          "borderWidth": "0px",
+          "borderStyle": "none",
+          "borderColor": "rgb(255,255,255) a=1.00",
+          "bg": "rgb(0,0,0) a=0.00",
+          "radius": "0px"
+        },
+        "after": {
+          "content": "none",
+          "display": "block",
+          "position": "static",
+          "top": "auto",
+          "bottom": "auto",
+          "left": "auto",
+          "right": "auto",
+          "borderWidth": "0px",
+          "borderStyle": "none",
+          "borderColor": "rgb(255,255,255) a=1.00",
+          "bg": "rgb(0,0,0) a=0.00",
+          "radius": "0px"
+        },
+        "focus": {
+          "bg": "rgb(0,0,0) a=1.00",
+          "color": "rgb(255,255,255) a=1.00",
+          "outlineWidth": "2px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(0,230,255) a=0.80",
+          "outlineOffset": "2px",
+          "boxShadow": "none"
+        }
+      }
+    }
+  }
+}

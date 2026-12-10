@@ -1,0 +1,218 @@
+/* ============================================================
+   Typeset Flow — 特徵層
+   原站量到的四項特徵：漸層、hover/focus、互動位移、元件邊框
+
+   🔴 四項都查過**原站實際的用途**再實作，不是找「最省事的滿足方式」。
+   完整考證見 systems/gwern-net/DESIGN.md「特徵 CSS」一節。
+   ============================================================ */
+
+/* ============================================================
+   ① 漸層 = 連結底線（本系統最值得抄的一招）
+
+   原站的 linear-gradient 不是裝飾性背景，而是**用漸層畫底線**：
+
+     background-image: linear-gradient(currentColor, currentColor);
+     background-size: 1px 1px;      ← 1px 高的一條線
+     background-repeat: repeat-x;
+
+   再用 text-shadow 以**背景色**在字母周圍八個方向描邊，
+   把底線在下伸部（p / g / y / j）的位置擦掉。
+
+   這是 text-decoration-skip-ink 普及前的做法，
+   而且**控制力更強** —— 挖空的半徑可以精準指定。
+
+   ⚠️ 兩種做法本 bundle 都給：
+     預設（components.css）用 text-decoration-skip-ink —— 現代、便宜
+     .tf-link-knockout        用原站的挖空做法 —— 可控、跨瀏覽器一致
+   ============================================================ */
+
+.tf-link-knockout {
+  color: var(--tf-link);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 1px 1px;
+  background-repeat: repeat-x;
+  background-position: 0 1.05em;
+  /* 八個方向用紙張色描邊，把底線從字母周圍擦掉 */
+  text-shadow:
+     0      0.05em var(--tf-paper),
+     0.05em 0.05em var(--tf-paper),
+    -0.05em 0.05em var(--tf-paper),
+     0.17em 0.05em var(--tf-paper),
+    -0.17em 0.05em var(--tf-paper),
+     0.17em 0      var(--tf-paper),
+    -0.17em 0      var(--tf-paper);
+}
+
+.tf-link-knockout:visited { color: var(--tf-link-visited); }
+
+.tf-link-knockout:hover {
+  color: var(--tf-link-hover);
+  background-image: linear-gradient(var(--tf-link-hover), var(--tf-link-hover));
+  background-size: 1px 2px;   /* hover 時線變粗 */
+}
+
+.tf-link-knockout:focus-visible {
+  outline: 2px solid var(--tf-link);
+  outline-offset: 2px;
+}
+
+/* ⚠️ 深色底上要換挖空色，否則描邊會是白的很突兀 */
+.tf-on-dark .tf-link-knockout {
+  text-shadow:
+     0      0.05em var(--tf-ink),
+     0.05em 0.05em var(--tf-ink),
+    -0.05em 0.05em var(--tf-ink),
+     0.17em 0.05em var(--tf-ink),
+    -0.17em 0.05em var(--tf-ink),
+     0.17em 0      var(--tf-ink),
+    -0.17em 0      var(--tf-ink);
+}
+
+/* ============================================================
+   ② + ③ 互動位移：跳轉連結滑入
+
+   🔴 原站的 transition: top 0.1s ease-in 是給無障礙用的 ——
+   跳轉連結平常在畫面外，鍵盤 focus 時滑進來。
+   **位移是功能不是裝飾**，所以即使 prefers-reduced-motion
+   也要保留位置變化（只是不做動畫）。
+   ============================================================ */
+
+.tf-skip-link {
+  position: absolute;
+  top: -3em;
+  left: var(--tf-space-s);
+  z-index: 10;
+  background: var(--tf-alert);
+  color: var(--tf-on-alert);
+  font-family: var(--tf-font-sans);
+  padding: 0.4em 0.9em;
+  text-decoration: none;
+  transition: top 0.1s ease-in;
+}
+
+.tf-skip-link:focus,
+.tf-skip-link:focus-visible {
+  top: 0;
+}
+
+/* ============================================================
+   ③ 章節連結按鈕：hover 浮現、點擊旋轉
+
+   原站 .heading .copy-section-link-button 的三態：
+     預設   transform: rotateZ(-45deg); opacity: 0
+     :active  rotateZ(45deg)   transition 0.05s
+     .clicked rotateZ(135deg)  transition 0.15s
+   ============================================================ */
+
+.tf-heading-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+}
+
+.tf-section-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--tf-link);
+  opacity: 0;
+  transform: rotateZ(-45deg);
+  transition: opacity 0.1s ease, transform 0.25s ease-out;
+}
+
+.tf-heading-row:hover .tf-section-link,
+.tf-section-link:focus-visible {
+  opacity: 1;
+}
+
+.tf-section-link:active {
+  transform: rotateZ(45deg);
+  transition: transform 0.05s;
+}
+
+.tf-section-link.is-clicked {
+  transform: rotateZ(135deg);
+  transition: transform 0.15s;
+}
+
+/* ============================================================
+   ④ 元件邊框：點線而非實線
+
+   🔴 原站 #navbar a 是 1px dotted，section.level2 > .heading 是
+   border-bottom: 1px dotted。**點線是刻意的** ——
+   實線邊框在一個沒有圓角、沒有陰影的排版系統裡會太重，
+   會讓導覽看起來像按鈕列而不是目錄。
+   ============================================================ */
+
+.tf-nav-link {
+  display: inline-block;
+  border: 1px dotted var(--tf-rule);
+  padding: 0.15em 0.5em;
+  margin: 1px 0 1px 2px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--tf-link);
+  font-family: var(--tf-font-sans);
+  font-size: var(--tf-size-small);
+  font-variant-caps: var(--tf-caps-small);
+  letter-spacing: 0.04em;
+  transition: border-color 0.12s ease, color 0.12s ease;
+}
+
+.tf-nav-link:hover {
+  border-style: solid;
+  border-color: var(--tf-ink);
+  color: var(--tf-ink);
+}
+
+.tf-nav-link:focus-visible {
+  outline: 2px solid var(--tf-link);
+  outline-offset: 1px;
+}
+
+/* 章節標題的點線底邊（原站 section.level2 > .heading 的做法） */
+.tf-heading-ruled {
+  border-bottom: 1px dotted var(--tf-rule);
+  padding-bottom: 0.05em;
+}
+
+/* 目錄在窄版時用漸層畫出中間的分隔線（原站 @media max-width:900px 的做法）——
+   一條 1px 寬、100% 高的線，用 background 而非 border 才能置中。 */
+@media (max-width: 900px) {
+  .tf-toc.tf-toc--split {
+    background-image: linear-gradient(var(--tf-rule), var(--tf-rule));
+    background-repeat: no-repeat;
+    background-size: 1px 100%;
+    background-position: 50% 0;
+  }
+}
+
+/* ============================================================
+   減少動態
+
+   ⚠️ 只關掉動畫，**不關掉位置變化** ——
+   .tf-skip-link 的 top 位移是無障礙功能，關掉會讓鍵盤使用者
+   永遠看不到那個連結。這是 prefers-reduced-motion 最常被寫錯的地方。
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-section-link,
+  .tf-nav-link,
+  .tf-link-knockout,
+  .tf-skip-link {
+    transition-duration: 0.01ms;
+  }
+
+  .tf-section-link,
+  .tf-section-link:active,
+  .tf-section-link.is-clicked {
+    transform: none;
+  }
+}

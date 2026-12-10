@@ -1,0 +1,280 @@
+/* ============================================================
+   Tether Stack — 錨定浮層（本 bundle 的核心特徵）
+   拆解自 https://api.example.com/（2026-10-01 擷取）
+
+   ============================================================
+   🔴 先講這份與既有 anchored-overlay(1/2) 的關係
+
+   既有那份拆 primer.style，實測結論是
+   「**線上不跑錨定**」（anchor-name producers = 0、
+   position-anchor consumers = 0，走 JS 算座標塞 --left/--top）。
+
+   這一份相反，是**原生錨定真的在跑**的那一邊。
+   實測（scripts/_ts-anchor-live2-2026-10-01.mjs，可重跑）：
+
+       anchor-name producers       = 37
+       position-anchor consumers   = 22
+       position-try-fallbacks 使用者 = 5
+       @position-try at-rules      = 4
+       規則層 anchor() 出現         = 32 條
+       規則層 anchor-size() 出現    = 3 條
+       全站 z-index 出現            = 1 次
+
+   ⚠️ 第一次量出來的 consumers 是 1964（= 整個 DOM），那是我的
+     量測 bug：`position-anchor` 的 **computed 初始值是 `normal`
+     而不是 `none`**，我只排除了 none。判準必須是 `!== 'normal'`。
+     見 AGENT-LESSONS G-145。
+
+   ============================================================
+   🔴 這一份補的能力：anchor-size() —— 全庫原本 0 個 bundle 有
+
+   實測全庫（55 個 bundle）grep：
+       anchor-scope        只有 anchored-overlay
+       position-area       anchored-overlay + transit-sequence
+       anchor-size(        **全庫 0**
+       position-visibility **全庫 0**
+
+   所以這份的主要新增價值不是「又一個錨定範例」，而是
+   **尺寸也能宣告成關係**，不只位置。
+
+   ============================================================
+   🔴 兩種尺寸連動，隱式與具名的差別會咬人
+
+   ① 隱式：跟著自己的 position-anchor
+        #panel { position-anchor: --btn; width: anchor-size(width); }
+      實測 #my-target-fallback → 錨點 209.6px、浮層 209.6px ✅
+
+   ② 具名：直接指定要跟哪一個錨
+        #panel { width: anchor-size(--my-anchor width); }
+
+   🔴 ② 有一個會讓人查很久的坑（本次實際踩到）：
+     **anchor-name 可以重複**。原站有兩個元素都叫 `--my-anchor`
+     （#my-anchor 410.4px、#my-anchor-size 196px），
+     而 `anchor-size(--my-anchor width)` 解析到的是
+     **#my-anchor-size 那一個**（同一個錨定可及範圍內較近的）。
+
+     我第一次測時改了 #my-anchor 的寬度 → 浮層完全不動，
+     連測五個寬度值都是 196px，看起來像「anchor-size 沒生效」。
+     逐一改每個同名候選才發現真正驅動它的是另一個：
+         改 #my-anchor      → target 196 → 196  （不動）
+         改 #my-anchor-size → target 196 → 333  ✅
+
+   ⚠️ **只寫一半不會報錯**（anchor-name 有、position-anchor 沒有，
+     或同名撞到別人），浮層會安靜地退回一般絕對定位或用錯的錨 ——
+     看起來只是「大小怪怪的」，沒有任何訊號。
+     → 具名錨一律用夠獨特的名字（前綴專案名），不要用 --my-anchor。
+
+   ============================================================
+   🔴 退路階梯：flip-* 與具名 @position-try 是兩種不同性質
+
+   原站兩種都有，而且分開用：
+
+     A. 戰術翻面（tactics）
+        position-try-fallbacks: flip-block, flip-inline, flip-start;
+        → 瀏覽器自己把定位「鏡射」到對面，你不用寫目標位置
+
+     B. 具名方案（named）
+        position-try-fallbacks: --bottom-left, --top-right, --bottom-right;
+        → 每個方案是一整組宣告，可以連 width/height 一起換
+
+   實測兩者的鑑別力（1440px → 420px 縮窗，量 side / xSide）：
+
+       #my-target-try-tactics        above/left-of → above/left-of   同一方案
+       #my-target-try-tactics-2      above/left-of → above/left-of   同一方案
+       #my-target-fallback           above/align-left → above/align-right  ✅ 換了
+       #my-target-fallback-2         above/align-left → above/align-right  ✅ 換了
+       #my-target-try-tactics-combined  below/left-of → below/align-right  ✅ 換了
+
+   🔴 **3/5 真的換了方案** —— 這是「退路有在工作」的直接證據，
+     不是「CSS 裡寫了所以應該會動」的推論。
+     另 2 個在 420px 下仍有空間，所以沒觸發，這是正確行為。
+
+   ⚠️ A 的 flip-start 特別容易誤用：它鏡射的是**軸**（把 block/inline
+     對調），不是「翻到上面」。在直排或 RTL 下結果會跟你想的不同。
+
+   ============================================================
+   🔴 為什麼這裡幾乎沒有 z-index
+
+   原站全站 z-index 只出現 1 次。浮層的疊序靠：
+     ① popover / dialog 進 top layer（永遠在一般內容之上）
+     ② 同在 top layer 時，**後開的在上面**（開啟順序決定）
+
+   → 疊層不再是「數字誰大」的競賽。見 components/top-layer.css。
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. 錨點：宣告「我可以被貼」
+   🔴 anchor-name 與 position-anchor 必須成對，且名字要夠獨特。
+   ------------------------------------------------------------ */
+.ts-anchor {
+  anchor-name: --ts-anchor-default;
+  background: var(--ts-anchor-bg);
+  color: var(--ts-anchor-text);
+  border: var(--ts-border-w) solid var(--ts-overlay-border);
+  border-radius: var(--ts-radius-none);
+  padding: var(--ts-space-xs) var(--ts-space-m);
+  font: var(--ts-weight-bold) var(--ts-text-s) / 1.4 var(--ts-font-sans);
+  cursor: pointer;
+}
+
+/* 🔴 anchor-scope 把同名錨的可及範圍限制在子樹內 ——
+   這是「同名撞錨」的正解：不必保證全域唯一，只要在自己的 scope 唯一。
+   原站用 `anchor-scope: --anchor-scope` 在列表項上，
+   於是每個 <li> 裡的 .target 只看得到自己那個 .anchor。 */
+.ts-scope {
+  anchor-scope: --ts-anchor-default;
+}
+
+/* ------------------------------------------------------------
+   2. 浮層本體：位置與尺寸都是關係，不是座標
+   ------------------------------------------------------------ */
+.ts-overlay {
+  position: absolute;
+  position-anchor: --ts-anchor-default;
+
+  /* ① 貼邊：把自己的上緣貼到錨點的下緣 */
+  top: anchor(bottom);
+  left: anchor(left);
+
+  /* ② 尺寸也跟著錨點（本 bundle 的新增能力） */
+  width: anchor-size(width);
+
+  margin-top: var(--ts-gap-tight);
+  box-sizing: border-box;
+  background: var(--ts-overlay-bg);
+  color: var(--ts-overlay-text);
+  border: var(--ts-border-w) solid var(--ts-overlay-border);
+  border-radius: var(--ts-radius-s);
+  padding: var(--ts-space-s) var(--ts-space-m);
+  font: var(--ts-weight-normal) var(--ts-text-s) / var(--ts-leading-body) var(--ts-font-sans);
+
+  /* ③ 退路：戰術翻面。空間不夠時瀏覽器自己鏡射 */
+  position-try-fallbacks: flip-block, flip-inline, flip-start;
+}
+
+/* ------------------------------------------------------------
+   3. 具名退路：一整組宣告一起換（含尺寸）
+   🔴 與 flip-* 不要用在同一個元件上 —— 一個要換方向、
+      一個要換整組值，同時存在時很難推論最後套用了哪個。
+   ------------------------------------------------------------ */
+@position-try --ts-below-start {
+  top: anchor(bottom);
+  left: anchor(left);
+  bottom: revert;
+  right: revert;
+  width: anchor-size(width);
+}
+
+@position-try --ts-above-end {
+  bottom: anchor(top);
+  right: anchor(right);
+  top: revert;
+  left: revert;
+  width: anchor-size(width);
+}
+
+/* 🔴 最後一層：放棄跟寬，改成固定小尺寸塞進角落。
+   原站的 --bottom-right 就是這樣寫的（width/height 都寫死 100px）——
+   退到這裡代表「保證看得見」比「保持比例」重要。 */
+@position-try --ts-corner-fixed {
+  top: anchor(bottom);
+  right: anchor(right);
+  bottom: revert;
+  left: revert;
+  width: 12rem;
+}
+
+.ts-overlay--named {
+  position: absolute;
+  position-anchor: --ts-anchor-default;
+  top: anchor(bottom);
+  left: anchor(left);
+  width: anchor-size(width);
+  margin-top: var(--ts-gap-tight);
+  box-sizing: border-box;
+  background: var(--ts-overlay-bg);
+  color: var(--ts-overlay-text);
+  border: var(--ts-border-w) solid var(--ts-overlay-border);
+  border-radius: var(--ts-radius-s);
+  padding: var(--ts-space-s) var(--ts-space-m);
+  font: var(--ts-weight-normal) var(--ts-text-s) / var(--ts-leading-body) var(--ts-font-sans);
+  position-try-fallbacks: --ts-below-start, --ts-above-end, --ts-corner-fixed;
+}
+
+/* ------------------------------------------------------------
+   4. position-area：用九宮格講位置，不用四個邊
+   原站實測用到三種值：`end`、`right top`、`end start`
+   ------------------------------------------------------------ */
+.ts-overlay--area {
+  position: absolute;
+  position-anchor: --ts-anchor-default;
+  position-area: block-end span-inline-end;
+  margin: var(--ts-gap-tight);
+  box-sizing: border-box;
+  background: var(--ts-overlay-bg);
+  color: var(--ts-overlay-text);
+  border: var(--ts-border-w) solid var(--ts-overlay-border);
+  border-radius: var(--ts-radius-s);
+  padding: var(--ts-space-s) var(--ts-space-m);
+  font: var(--ts-weight-normal) var(--ts-text-s) / var(--ts-leading-body) var(--ts-font-sans);
+}
+
+/* ------------------------------------------------------------
+   5. 尺寸連動的第二種用法：用錨點的「高」當外距
+   原站原文：margin-top/right/bottom/left: anchor-size(height)
+   🔴 這是 anchor-size() 用在**非定位屬性**上 ——
+      證明它是一般的長度函式，不只服務定位。
+   ------------------------------------------------------------ */
+.ts-overlay--offset-by-anchor {
+  position: absolute;
+  position-anchor: --ts-anchor-default;
+  top: anchor(bottom);
+  left: anchor(left);
+  margin: anchor-size(height);
+  box-sizing: border-box;
+  background: var(--ts-callout);
+  color: var(--ts-text);
+  border: var(--ts-border-w) solid var(--ts-border);
+  border-radius: var(--ts-radius-s);
+  padding: var(--ts-space-s) var(--ts-space-m);
+  font: var(--ts-weight-normal) var(--ts-text-s) / var(--ts-leading-body) var(--ts-font-sans);
+}
+
+/* ------------------------------------------------------------
+   6. 具名錨的正確寫法（避開本次踩到的同名坑）
+   🔴 名字帶前綴，並用 anchor-scope 把可及範圍關進子樹。
+   ------------------------------------------------------------ */
+.ts-field {
+  anchor-scope: --ts-field-anchor;
+  position: relative;
+}
+
+.ts-field > .ts-field__input {
+  anchor-name: --ts-field-anchor;
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--ts-bg);
+  color: var(--ts-text);
+  border: var(--ts-border-w) solid var(--ts-border);
+  border-radius: var(--ts-radius-s);
+  padding: var(--ts-space-s) var(--ts-space-m);
+  font: var(--ts-weight-normal) var(--ts-text-s) / var(--ts-leading-body) var(--ts-font-sans);
+}
+
+.ts-field > .ts-field__hint {
+  position: absolute;
+  position-anchor: --ts-field-anchor;
+  top: anchor(bottom);
+  left: anchor(left);
+  /* 具名版：明確指定跟哪一個錨同寬 */
+  width: anchor-size(--ts-field-anchor width);
+  margin-top: var(--ts-space-2xs);
+  box-sizing: border-box;
+  background: var(--ts-callout);
+  color: var(--ts-text);
+  border: var(--ts-border-w) solid var(--ts-border);
+  border-radius: var(--ts-radius-s);
+  padding: var(--ts-space-xs) var(--ts-space-s);
+  font: var(--ts-weight-normal) var(--ts-text-s) / var(--ts-leading-body) var(--ts-font-sans);
+  position-try-fallbacks: flip-block;
+}

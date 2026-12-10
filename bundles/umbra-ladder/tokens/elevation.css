@@ -1,0 +1,138 @@
+/* ==========================================================
+   Umbra Ladder — Elevation（層級）
+   拆解自 material.angular.dev（Angular Material M3，capturedAt 2026-09-05）
+
+   ## 🔴 這是這套系統存在的理由，先讀這一支
+
+   Library 裡已經有 tonal-lift（beercss）表達 M3 的色調層級。
+   這一份補的是它**沒有**的東西：**六階、每階三層合成的陰影梯**。
+
+   對照（兩份都是 M3，做法完全不同）：
+
+     tonal-lift  --tl-elevate1  0 .125rem .125rem 0 rgb(0 0 0 / .32)   ← 單層，三階
+     umbra-ladder --ul-level1   三層疊加（見下），六階
+
+   ## 三層是什麼——這是 Material 陰影的原始定義
+
+   每一階都由**三道 box-shadow 疊成**，各有固定的不透明度，永遠不變：
+
+     ① umbra（本影）    rgba(0,0,0,.20)  最深、最貼近、帶負 spread
+     ② penumbra（半影） rgba(0,0,0,.14)  中等擴散
+     ③ ambient（環境光）rgba(0,0,0,.12)  最淡、最大模糊、負責「空氣感」
+
+   🔴 **三道的不透明度 .20 / .14 / .12 在六階裡完全不變。**
+      階數改變的只有位移與模糊半徑。
+      這是它跟「把陰影調深一點」最根本的差別——
+      層級升高不是「影子變濃」，是**影子變大變散**。
+
+   實測六階原值（直接抄自服務端 CSS，非推算）：
+
+     level0  三道全 0（不是 none！見下方說明）
+     level1  0 2px 1px -1px / 0 1px 1px 0  / 0 1px 3px 0
+     level2  0 3px 3px -2px / 0 3px 4px 0  / 0 1px 8px 0
+     level3  0 3px 5px -1px / 0 6px 10px 0 / 0 1px 18px 0
+     level4  0 5px 5px -3px / 0 8px 10px 1px / 0 3px 14px 2px
+     level5  0 7px 8px -4px / 0 12px 17px 2px / 0 5px 22px 4px
+
+   ⚠ **level0 是「三道 0 值的陰影」不是 `none`。**
+     實測 capture 到的卡片 boxShadow 就是
+     `rgba(0,0,0,0.2) 0px 0px 0px 0px, ...`（出現 8 次，是最常見的值）。
+     為什麼要這樣寫：`box-shadow` 從 `none` 過渡到有值**無法動畫**，
+     但從「0 值陰影」過渡到 level1 可以。這是為了轉場而存在的零階。
+     🔴 照抄，不要「優化」成 none——那會讓所有升降層動畫失效。
+
+   ## 實測用量：不是每階都常用
+
+   原站首頁抓到的 shadows 只有三種：level0（8 次）、level1（2 次）、level2（1 次）。
+   元件展示頁另外量到 FAB 用 level3。
+
+   ⚠ 這說明 level4/5 是**留給浮層的**（對話框、抽屜、選單），
+     一般頁面內容用不到。階數是語意，不是強度旋鈕。
+   ========================================================== */
+
+:root {
+  /* ---------- 六階三層合成陰影 ---------- */
+  --ul-level0:
+    0 0 0 0 rgba(0, 0, 0, .2),
+    0 0 0 0 rgba(0, 0, 0, .14),
+    0 0 0 0 rgba(0, 0, 0, .12);
+
+  --ul-level1:
+    0 2px 1px -1px rgba(0, 0, 0, .2),
+    0 1px 1px 0    rgba(0, 0, 0, .14),
+    0 1px 3px 0    rgba(0, 0, 0, .12);
+
+  --ul-level2:
+    0 3px 3px -2px rgba(0, 0, 0, .2),
+    0 3px 4px 0    rgba(0, 0, 0, .14),
+    0 1px 8px 0    rgba(0, 0, 0, .12);
+
+  --ul-level3:
+    0 3px 5px -1px rgba(0, 0, 0, .2),
+    0 6px 10px 0   rgba(0, 0, 0, .14),
+    0 1px 18px 0   rgba(0, 0, 0, .12);
+
+  --ul-level4:
+    0 5px 5px -3px  rgba(0, 0, 0, .2),
+    0 8px 10px 1px  rgba(0, 0, 0, .14),
+    0 3px 14px 2px  rgba(0, 0, 0, .12);
+
+  --ul-level5:
+    0 7px 8px -4px   rgba(0, 0, 0, .2),
+    0 12px 17px 2px  rgba(0, 0, 0, .14),
+    0 5px 22px 4px   rgba(0, 0, 0, .12);
+}
+
+/* ---------- 陰影工具類 ----------
+   語意對照（實測原站用法）：
+     level0  貼平的卡片（本站首頁卡片就是這階，靠 1px 邊框分界）
+     level1  可點的卡片、elevated 按鈕
+     level2  hover 起來的卡片、下拉選單
+     level3  FAB（實測 mat-mdc-fab 用這階）
+     level4  抽屜、側邊面板
+     level5  對話框、跳出視窗 */
+.ul-level-0 { box-shadow: var(--ul-level0); }
+.ul-level-1 { box-shadow: var(--ul-level1); }
+.ul-level-2 { box-shadow: var(--ul-level2); }
+.ul-level-3 { box-shadow: var(--ul-level3); }
+.ul-level-4 { box-shadow: var(--ul-level4); }
+.ul-level-5 { box-shadow: var(--ul-level5); }
+
+/* ---------- 表面色調工具類 ----------
+   ⚠ 這份的梯子方向與 tonal-lift 相反（淺色模式往白走）。
+     .ul-surface-0 是**純白**，比頁面底色還亮。 */
+.ul-surface-0 { background-color: var(--ul-surface-container-lowest);  color: var(--ul-on-surface); }
+.ul-surface-1 { background-color: var(--ul-surface-container-low);     color: var(--ul-on-surface); }
+.ul-surface-2 { background-color: var(--ul-surface-container);         color: var(--ul-on-surface); }
+.ul-surface-3 { background-color: var(--ul-surface-container-high);    color: var(--ul-on-surface); }
+.ul-surface-4 { background-color: var(--ul-surface-container-highest); color: var(--ul-on-surface); }
+.ul-surface-dim { background-color: var(--ul-surface-dim); color: var(--ul-on-surface); }
+
+/* ---------- 狀態層（state layer）----------
+   🔴 M3 的 hover/focus/pressed **不換底色**，而是在原底色上疊一層
+      「當前前景色的半透明遮罩」。
+
+   為什麼這樣做：同一組狀態規則可以套在任何底色的元件上，
+   不必為每種按鈕各配一組 hover 色。實測原站四個不透明度值：
+     hover .08 / focus .12 / pressed .12 / dragged .16
+
+   ⚠ 用 ::after 疊層而不是改 background——因為要疊的是
+     「on-色」（文字色），它在不同元件上不一樣。 */
+.ul-state {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ul-state::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity .15s linear;
+  pointer-events: none;
+  z-index: -1;
+}
+.ul-state:hover::after  { opacity: var(--ul-hover-opacity); }
+.ul-state:focus-visible::after { opacity: var(--ul-focus-opacity); }
+.ul-state:active::after { opacity: var(--ul-pressed-opacity); }

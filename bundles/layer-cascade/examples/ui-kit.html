@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer Cascade — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 這個範例頁自己的版面樣式。
+     刻意放進 lc.utilities 之後的自訂層，示範「新增一層」的做法：
+     不必改任何既有檔案，只要把新層宣告在最後即可。 */
+  @layer lc.demo {
+    body { padding-block: var(--lc-space-8); }
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--lc-space-3);
+      margin-block-end: var(--lc-space-4);
+    }
+    .demo-block + .demo-block { margin-block-start: var(--lc-space-20); }
+    .demo-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--lc-space-3);
+      padding-block-end: var(--lc-space-3);
+      margin-block-end: var(--lc-space-6);
+      border-block-end: var(--lc-border) solid
+        color-mix(in oklab, var(--lc-base-content) 15%, transparent);
+    }
+    .demo-note {
+      font-family: var(--lc-font-mono);
+      font-size: var(--lc-text-xs);
+      color: color-mix(in oklab, var(--lc-base-content) 60%, var(--lc-base-100));
+      max-width: 60ch;
+    }
+    .demo-swatches {
+      display: grid;
+      gap: var(--lc-space-3);
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    }
+    .demo-swatch {
+      border-radius: var(--lc-radius-box);
+      padding: var(--lc-space-4);
+      font-family: var(--lc-font-mono);
+      font-size: var(--lc-text-xs);
+      line-height: 1.6;
+      border: var(--lc-border) solid
+        color-mix(in oklab, var(--lc-base-content) 12%, transparent);
+    }
+    .demo-layers {
+      font-family: var(--lc-font-mono);
+      font-size: var(--lc-text-xs);
+      line-height: 1.9;
+      background-color: var(--lc-base-200);
+      border-radius: var(--lc-radius-box);
+      padding: var(--lc-space-4);
+      overflow-x: auto;
+    }
+    .demo-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--lc-space-4);
+      margin-block-end: var(--lc-space-10);
+      padding-block-end: var(--lc-space-4);
+      border-block-end: 2px solid
+        color-mix(in oklab, var(--lc-base-content) 20%, transparent);
+    }
+    .demo-toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--lc-space-2);
+      font-family: var(--lc-font-mono);
+      font-size: var(--lc-text-xs);
+    }
+  }
+</style>
+</head>
+<body>
+<div class="lc-container">
+
+  <div class="demo-topbar">
+    <div>
+      <h1>Layer Cascade</h1>
+      <p class="demo-note">
+        具名層決定覆蓋權 —— 誰蓋掉誰由「在第幾層」決定，不由選擇器寫得多精確決定。
+      </p>
+    </div>
+    <div class="demo-toggle-wrap">
+      <span>深色</span>
+      <input type="checkbox" class="lc-theme-controller" value="dark"
+             aria-label="切換深色主題">
+    </div>
+  </div>
+
+  <!-- ============ 層序 ============ -->
+  <section class="demo-block">
+    <div class="demo-head">
+      <h2>層序</h2>
+      <span class="demo-note">整個系統的覆蓋規則，就這一行</span>
+    </div>
+    <div class="demo-layers">
+@layer lc.reset, lc.tokens, lc.base, lc.layout,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lc.components, lc.variants, lc.states, lc.utilities;
+    </div>
+    <p class="demo-note" style="margin-block-start: var(--lc-space-3)">
+      後面的層贏。所以 reset 可以大方用 <code>*</code>，
+      工具類只寫一個 class（特異性 0-1-0）也蓋得掉
+      <code>.lc-card .lc-card-title</code>（0-2-0）。
+      本頁自己的樣式放在 <code>lc.demo</code> 層 ——
+      新增一層不必改任何既有檔案。
+    </p>
+  </section>
+
+  <!-- ============ 語意角色 ============ -->
+  <section class="demo-block">
+    <div class="demo-head">
+      <h2>語意角色</h2>
+      <span class="demo-note">每個角色只定義 2 個值，其餘全部 color-mix 推導</span>
+    </div>
+    <div class="demo-swatches">
+      <div class="demo-swatch" style="background: var(--lc-primary); color: var(--lc-primary-content)">
+        primary<br>對比 6.76
+      </div>
+      <div class="demo-swatch" style="background: var(--lc-secondary); color: var(--lc-secondary-content)">
+        secondary<br>對比 4.53 <br><small>（原站 3.05，已校正）</small>
+      </div>
+      <div class="demo-swatch" style="background: var(--lc-accent); color: var(--lc-accent-content)">
+        accent<br>對比 5.08
+      </div>
+      <div class="demo-swatch" style="background: var(--lc-neutral); color: var(--lc-neutral-content)">
+        neutral<br>對比 15.71
+      </div>
+      <div class="demo-swatch" style="background: var(--lc-info); color: var(--lc-info-content)">
+        info<br>對比 6.31
+      </div>
+      <div class="demo-swatch" style="background: var(--lc-success); color: var(--lc-success-content)">
+        success<br>對比 5.09
+      </div>
+      <div class="demo-swatch" style="background: var(--lc-warning); color: var(--lc-warning-content)">
+        warning<br>對比 5.24
+      </div>
+      <div class="demo-swatch" style="background: var(--lc-error); color: var(--lc-error-content)">
+        error<br>對比 5.47
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 按鈕 ============ -->
+  <section class="demo-block">
+    <div class="demo-head">
+      <h2>按鈕</h2>
+      <span class="demo-note">變體只設 2 個變數，邊框與陰影自動跟著推導</span>
+    </div>
+
+    <div class="demo-row">
+      <button class="lc-btn">預設</button>
+      <button class="lc-btn lc-btn-primary">Primary</button>
+      <button class="lc-btn lc-btn-secondary">Secondary</button>
+      <button class="lc-btn lc-btn-accent">Accent</button>
+      <button class="lc-btn lc-btn-neutral">Neutral</button>
+    </div>
+
+    <div class="demo-row">
+      <button class="lc-btn lc-btn-info">Info</button>
+      <button class="lc-btn lc-btn-success">Success</button>
+      <button class="lc-btn lc-btn-warning">Warning</button>
+      <button class="lc-btn lc-btn-error">Error</button>
+    </div>
+
+    <div class="demo-row">
+      <button class="lc-btn lc-btn-primary lc-btn-outline">Outline</button>
+      <button class="lc-btn lc-btn-primary lc-btn-ghost">Ghost</button>
+      <button class="lc-btn lc-btn-primary lc-btn-pill">Pill</button>
+      <button class="lc-btn lc-btn-primary" disabled>Disabled</button>
+    </div>
+
+    <div class="demo-row">
+      <button class="lc-btn lc-btn-primary lc-btn-sm">Small</button>
+      <button class="lc-btn lc-btn-primary">Medium</button>
+      <button class="lc-btn lc-btn-primary lc-btn-lg">Large</button>
+    </div>
+
+    <p class="demo-note">
+      🔴 狀態層在變體層之後，所以 <code>:hover</code> 永遠贏得過變體 ——
+      即使有人寫了 <code>.lc-btn-primary.lc-btn-wide</code>（特異性打平）。
+      靠特異性的寫法在打平時由「誰寫在後面」決定，那是不可預測的。
+    </p>
+  </section>
+
+  <!-- ============ depth 旋鈕 ============ -->
+  <section class="demo-block">
+    <div class="demo-head">
+      <h2>--depth 旋鈕</h2>
+      <span class="demo-note">一個無單位數字，不是顏色</span>
+    </div>
+
+    <div class="lc-grid" style="--lc-grid-min: 20rem">
+      <div class="lc-card" data-depth="raised">
+        <div class="lc-card-body">
+          <h3 class="lc-card-title">depth: 1</h3>
+          <p class="demo-note">陰影、內光、邊框加深全部生效。</p>
+          <div class="demo-row" style="margin: 0">
+            <button class="lc-btn lc-btn-primary">Primary</button>
+            <button class="lc-btn">預設</button>
+          </div>
+        </div>
+      </div>
+      <div class="lc-card" data-depth="flat">
+        <div class="lc-card-body">
+          <h3 class="lc-card-title">depth: 0</h3>
+          <p class="demo-note">
+            同一組 CSS，只改這一個數字 —— 整組立體效果一起消失，
+            沒有碰任何顏色值。
+          </p>
+          <div class="demo-row" style="margin: 0">
+            <button class="lc-btn lc-btn-primary">Primary</button>
+            <button class="lc-btn">預設</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 卡片 ============ -->
+  <section class="demo-block">
+    <div class="demo-head">
+      <h2>卡片</h2>
+      <span class="demo-note">原站實測：圓角 8px、10 個樣本中 2 個無底色</span>
+    </div>
+    <div class="lc-grid">
+      <div class="lc-card">
+        <div class="lc-card-body">
+          <h3 class="lc-card-title">標準卡片</h3>
+          <p class="demo-note">base-100 底、極淡陰影、邊框由文字色混 10%。</p>
+        </div>
+      </div>
+      <div class="lc-card lc-card-raised">
+        <div class="lc-card-body">
+          <h3 class="lc-card-title">浮起卡片</h3>
+          <p class="demo-note">陰影加重，仍乘以 --lc-depth。</p>
+        </div>
+      </div>
+      <div class="lc-card lc-card-bare">
+        <div class="lc-card-body">
+          <h3 class="lc-card-title">無底卡片</h3>
+          <p class="demo-note">透明底、無邊框、無陰影 —— 原站也有這一種。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 表單 ============ -->
+  <section class="demo-block">
+    <div class="demo-head">
+      <h2>表單</h2>
+      <span class="demo-note">radius-field 與 radius-selector 是兩組獨立 token</span>
+    </div>
+
+    <div class="lc-grid" style="--lc-grid-min: 18rem">
+      <div>
+        <label class="lc-label" for="f-name">名稱</label>
+        <input class="lc-input" id="f-name" type="text" placeholder="輸入文字">
+      </div>
+      <div>
+        <label class="lc-label" for="f-mail">Email（動過才驗證）</label>
+        <input class="lc-input" id="f-mail" type="email" placeholder="you@example.com">
+      </div>
+      <div>
+        <label class="lc-label" for="f-pick">選擇</label>
+        <select class="lc-select" id="f-pick">
+          <option>選項一</option>
+          <option>選項二</option>
+        </select>
+      </div>
+      <div>
+        <label class="lc-label" for="f-off">停用</label>
+        <input class="lc-input" id="f-off" type="text" value="不可編輯" disabled>
+      </div>
+    </div>
+
+    <div style="margin-block-start: var(--lc-space-4)">
+      <label class="lc-label" for="f-note">多行</label>
+      <textarea class="lc-textarea" id="f-note" placeholder="輸入多行文字"></textarea>
+    </div>
+
+    <div class="demo-row" style="margin-block-start: var(--lc-space-4)">
+      <label class="lc-cluster"><input class="lc-checkbox" type="checkbox" checked> 勾選（已選）</label>
+      <label class="lc-cluster"><input class="lc-checkbox" type="checkbox"> 勾選（未選）</label>
+      <label class="lc-cluster"><input class="lc-radio" type="radio" name="r" checked> 單選 A</label>
+      <label class="lc-cluster"><input class="lc-radio" type="radio" name="r"> 單選 B</label>
+    </div>
+  </section>
+
+  <!-- ============ Badge ============ -->
+  <section class="demo-block">
+    <div class="demo-head">
+      <h2>標籤</h2>
+      <span class="demo-note">淡底濃字，兩者都從同一個角色色推導</span>
+    </div>
+    <div class="demo-row">
+      <span class="lc-badge">預設</span>
+      <span class="lc-badge lc-badge-primary">Primary</span>
+      <span class="lc-badge lc-badge-secondary">Secondary</span>
+      <span class="lc-badge lc-badge-accent">Accent</span>
+      <span class="lc-badge lc-badge-info">Info</span>
+      <span class="lc-badge lc-badge-success">Success</span>
+      <span class="lc-badge lc-badge-warning">Warning</span>
+      <span class="lc-badge lc-badge-error">Error</span>
+    </div>
+  </section>
+
+  <!-- ============ 提示條 ============ -->
+  <section class="demo-block">
+    <div class="demo-head">
+      <h2>提示條</h2>
+      <span class="demo-note">底色 = 角色色與 base-100 混 12%</span>
+    </div>
+    <div class="lc-stack">
+      <div class="lc-alert lc-alert-info">這是一則資訊提示。</div>
+      <div class="lc-alert lc-alert-success">操作已完成。</div>
+      <div class="lc-alert lc-alert-warning">這個動作無法復原。</div>
+      <div class="lc-alert lc-alert-error">儲存失敗，請重試。</div>
+    </div>
+  </section>
+
+  <!-- ============ 表格 ============ -->
+  <section class="demo-block">
+    <div class="demo-head">
+      <h2>表格</h2>
+      <span class="demo-note">表頭用 base-200，列分隔線由文字色混 10%</span>
+    </div>
+    <table class="lc-table">
+      <thead>
+        <tr><th>層</th><th>內容</th><th>能蓋掉誰</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>lc.reset</td><td>瀏覽器預設歸零</td><td>無</td></tr>
+        <tr><td>lc.tokens</td><td>變數與主題</td><td>reset</td></tr>
+        <tr><td>lc.base</td><td>元素預設樣式</td><td>以上全部</td></tr>
+        <tr><td>lc.components</td><td>元件本體</td><td>以上全部</td></tr>
+        <tr><td>lc.variants</td><td>角色與尺寸</td><td>以上全部</td></tr>
+        <tr><td>lc.states</td><td>hover / focus / disabled</td><td>以上全部</td></tr>
+        <tr><td>lc.utilities</td><td>單一用途工具類</td><td><strong>全部</strong></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ 動態 ============ -->
+  <section class="demo-block">
+    <div class="demo-head">
+      <h2>動態</h2>
+      <span class="demo-note">只複製原站真的掛上 animation 的那幾組</span>
+    </div>
+
+    <div class="lc-grid" style="--lc-grid-min: 16rem">
+      <div>
+        <p class="demo-note">骨架屏（1.8s infinite）</p>
+        <div class="lc-skeleton" style="height: 4rem; margin-block-start: var(--lc-space-2)"></div>
+      </div>
+      <div>
+        <p class="demo-note">進度條（已知進度）</p>
+        <progress class="lc-progress" value="60" max="100"
+                  style="margin-block-start: var(--lc-space-2)"></progress>
+      </div>
+      <div>
+        <p class="demo-note">進度條（不確定，5s infinite）</p>
+        <progress class="lc-progress"
+                  style="margin-block-start: var(--lc-space-2)"></progress>
+      </div>
+    </div>
+
+    <p class="demo-note" style="margin-block-start: var(--lc-space-4)">
+      ⚠ 原站定義了 18 組 keyframes，但實測只有 16 條規則真的掛上 animation。
+      <code>aura</code> / <code>rating</code> / <code>menu</code> 等 6 組掛載數為 0 ——
+      不是漏抄，是原站沒在用，它們依賴首頁特有的 DOM。
+    </p>
+  </section>
+
+  <!-- ============ 工具類 ============ -->
+  <section class="demo-block">
+    <div class="demo-head">
+      <h2>工具類贏過一切</h2>
+      <span class="demo-note">特異性 0-1-0，但在最後一層</span>
+    </div>
+    <div class="lc-card">
+      <div class="lc-card-body">
+        <h3 class="lc-card-title lc-u-mono lc-u-muted">
+          這個標題被 .lc-u-mono 與 .lc-u-muted 蓋掉了
+        </h3>
+        <p class="demo-note">
+          <code>.lc-card-title</code> 在 lc.components 層定義了
+          <code>font-family: var(--lc-font-display)</code>，
+          而工具類只有一個 class。
+          在傳統寫法裡，若元件是 <code>.lc-card .lc-card-title</code>（0-2-0），
+          工具類會輸；分層之後它必勝。
+        </p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

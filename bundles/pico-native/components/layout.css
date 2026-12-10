@@ -1,0 +1,225 @@
+/* ══════════════════════════════════════════════════════════════
+   Pico Native — 基礎元素與版面
+   拆解自 picocss.com，擷取 2026-10-14。
+
+   🔴 這個檔案刻意「不碰狀態」—— 狀態全部在 tokens/state.css。
+      理由：狀態規則必須最後載入才蓋得過基線
+      （同 chain-brake 的 boundary.css 放最後）。
+
+   ── 原站的版面主張：class-light ────────────────────────────────
+   原站首頁實測只有 `.container` / `.grid` / `.contrast` /
+   `.secondary` 等 10 個以內的 class，其餘全部直接對標籤上樣式。
+   本 bundle 保留這個主張：下面大半是標籤選擇器，
+   `.pn-*` 只出現在「需要狀態」或「需要版面」的地方。
+   ══════════════════════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--pn-font);
+  font-size: 1rem;
+  font-weight: var(--pn-font-weight);
+  line-height: var(--pn-line-height);
+  color: var(--pn-ink);
+  background-color: var(--pn-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── 容器：原站的比例隨斷點變（實測自 responsive.json）────────
+   390px → 100%  ／ 768 → 91% ／ 1024 → 93% ／ 1440 → 83%
+   ⚠ 不是單調遞增 —— 它是 max-width 階梯造成的結果，
+     不是「螢幕越大佔比越大」這條規則。 */
+.pn-container {
+  inline-size: 100%;
+  margin-inline: auto;
+  padding-inline: var(--pn-space-m);
+}
+@media (min-width: 576px)  { .pn-container { max-inline-size: 510px; } }
+@media (min-width: 768px)  { .pn-container { max-inline-size: 700px; } }
+@media (min-width: 1024px) { .pn-container { max-inline-size: 950px; } }
+@media (min-width: 1280px) { .pn-container { max-inline-size: 1200px; } }
+@media (min-width: 1536px) { .pn-container { max-inline-size: 1450px; } }
+
+/* ── 標題 ─────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  margin-block: 0 var(--pn-typography-spacing);
+  font-family: var(--pn-font);
+  font-weight: var(--pn-heading-weight);
+  line-height: var(--pn-heading-line-height);
+}
+
+h1 { font-size: var(--pn-h1-size); color: var(--pn-h1); }
+h2 { font-size: 2rem;    color: var(--pn-h2); }
+h3 { font-size: 1.5rem;  color: var(--pn-h3); }
+h4 { font-size: 1.25rem; color: var(--pn-h3); }
+h5 { font-size: 1.125rem; color: var(--pn-h3); }
+h6 { font-size: 1rem;    color: var(--pn-muted); }
+
+/* 🔴 h1/h2/h3 各有自己的顏色 token，不是同一個 --pn-ink。
+   原站 --pico-h1-color #f0f1f3 / h2 #e0e3e7 / h3 #c2c7d0 ——
+   三階遞減，層級靠亮度而不只是字級。 */
+
+p {
+  margin-block: 0 var(--pn-typography-spacing);
+}
+
+a {
+  color: var(--pn-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.1em;
+  transition: color var(--pn-transition);
+}
+a:hover {
+  color: var(--pn-ink);
+}
+a:focus-visible {
+  outline: var(--pn-outline-width) solid var(--pn-primary);
+  outline-offset: 2px;
+  border-radius: var(--pn-radius);
+}
+
+small {
+  font-size: 0.875em;
+  color: var(--pn-muted);
+}
+
+mark {
+  padding: 0.125rem 0.25rem;
+  background-color: var(--pn-mark-bg);
+  color: var(--pn-mark-ink);
+  border-radius: var(--pn-radius);
+}
+
+ins { color: var(--pn-ins); text-decoration: none; }
+del { color: var(--pn-del); }
+
+code, pre, kbd, samp {
+  font-family: var(--pn-font-mono);
+  font-size: 0.875em;
+}
+
+code, kbd {
+  padding: 0.125rem 0.375rem;
+  background-color: var(--pn-code-bg);
+  border-radius: var(--pn-radius);
+}
+
+pre {
+  margin-block: 0 var(--pn-typography-spacing);
+  padding: var(--pn-space-m);
+  background-color: var(--pn-code-bg);
+  border-radius: var(--pn-radius);
+  overflow-x: auto;
+}
+pre > code {
+  padding: 0;
+  background: none;
+}
+
+blockquote {
+  margin: 0 0 var(--pn-typography-spacing);
+  padding: var(--pn-space-xs) var(--pn-space-m);
+  border-inline-start: 0.25rem solid var(--pn-border);
+  color: var(--pn-ink);
+}
+blockquote > footer {
+  margin-block-start: var(--pn-space-xs);
+  color: var(--pn-muted);
+  font-size: 0.875rem;
+}
+
+hr {
+  margin-block: var(--pn-space-xl);
+  border: none;
+  border-block-start: var(--pn-border-width) solid var(--pn-border);
+}
+
+ul, ol {
+  margin-block: 0 var(--pn-typography-spacing);
+  padding-inline-start: var(--pn-space-l);
+}
+li {
+  margin-block-end: var(--pn-space-2xs);
+}
+
+/* ── 網格：原站 .grid 是等寬 auto-fit ───────────────────────── */
+.pn-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--pn-space-l);
+}
+@media (min-width: 768px) {
+  .pn-grid {
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+}
+
+/* ── 表格 ─────────────────────────────────────────────────── */
+table {
+  inline-size: 100%;
+  margin-block-end: var(--pn-typography-spacing);
+  border-collapse: collapse;
+  text-align: start;
+}
+th, td {
+  padding: var(--pn-space-s);
+  border-block-end: var(--pn-border-width) solid var(--pn-border);
+  text-align: start;
+}
+th {
+  font-weight: var(--pn-heading-weight);
+  color: var(--pn-h3);
+}
+
+/* ── 可跳過的導覽連結（原站首頁第一個元素就是它）───────────── */
+.pn-skip {
+  position: absolute;
+  inset-inline-start: -9999px;
+}
+.pn-skip:focus {
+  position: static;
+  inset-inline-start: auto;
+}
+
+/* ── header / nav / footer ────────────────────────────────── */
+header, footer {
+  padding-block: var(--pn-space-l);
+}
+
+nav ul {
+  display: flex;
+  gap: var(--pn-space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-items: center;
+  flex-wrap: wrap;
+}
+nav li { margin: 0; }
+
+footer {
+  border-block-start: var(--pn-border-width) solid var(--pn-border);
+  color: var(--pn-muted);
+  font-size: 0.875rem;
+}
+
+/* 內頁才有 sticky header（實測 page-patterns.json：
+   首頁 position: relative，/docs/* 是 sticky）—— 不要全站都黏 */
+.pn-header-sticky {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  background-color: var(--pn-bg);
+  border-block-end: var(--pn-border-width) solid var(--pn-border);
+}

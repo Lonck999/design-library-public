@@ -1,0 +1,28 @@
+/* ══════════════════════════════════════════════════════════════
+   Hairline Mark — 🔴 本份識別度：細線描邊的「遞減尺標」
+   原站 style-guide「Stroke attenuation scale」明文：
+     | Display mark  | 3.5rem | 1.5px |
+     | Project mark  | 1.4rem | 0.8px |
+     | Footer orn.   | 1rem   | 0.6px |
+   「The stroke attenuates with size, keeping the outline crisp rather than filling in at small sizes.」
+
+   🔴 跟 sticker-halo（glyph-stroked 第 1 份）正好相反：
+      sticker-halo 的描邊是光暈，寫成 em —— 字放大、光暈等比放大。
+      這裡的描邊是「線」，寫成 px —— 字級從 56→16（÷3.5），描邊只從 1.5→0.6（÷2.5）。
+      比值 1.5/56＝0.027、0.8/22.4＝0.036、0.6/16＝0.0375：**字越小，描邊佔字的比例越大**，
+      但絕對值越細。寫成 em 的話 16px 只剩 0.43px（糊掉）；全寫 1.5px 的話 16px 星號會被描邊填滿。
+   🔴 所以描邊寬「綁在尺寸階上」，不綁在字級上 —— 元件只能選階，不能自己給寬度。
+   原站實測（_hm-orig.json）：390 寬時 hero 字級 clamp 降到 35.2px，描邊**仍是 1.5px**（rel 0.027→0.043）——
+      流體字級＋固定描邊，手機上空心字自然變得比較「實」。本份照收。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  /* 三階：字級 → 描邊寬（成對使用，不可拆）*/
+  --hm-mark-display:   clamp(2.2rem, 5.5vw, 3.5rem);  /* 原站 .hero-title */
+  --hm-stroke-display: 1.5px;
+  --hm-mark-entry:     1.4rem;
+  --hm-stroke-entry:   0.8px;
+  --hm-mark-ornament:  1rem;
+  --hm-stroke-ornament: 0.6px;
+
+  --hm-mark-track: .04em;   /* 品牌標記字距（原站 Usage rules：0.04em）*/
+}

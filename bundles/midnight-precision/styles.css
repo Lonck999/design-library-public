@@ -1,0 +1,71 @@
+/* ==========================================================
+   Midnight Precision Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → spacing → typography
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/typography.css');
+@import url('./tokens/motion.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body { max-width: 100%; overflow-x: hidden; }
+
+input, button, textarea, select { font-family: inherit; }
+
+/* 無障礙：跳至主要內容
+   🔴 未聚焦時只設了 position/left，**沒有設 color** ——
+      於是它是瀏覽器預設的連結藍 #0000EE，在近黑底上對比只有 2.12。
+      因為它平常在畫面外（left: -9999px），目視截圖與人工瀏覽都看不到，
+      只有 audit-render 逐節點量對比才抓得到。
+      這是 KNOWN-ISSUES 那條 `.ce-skip` WATCH 的**復發**（2026-08-29）。
+   通則：任何「平常在畫面外」的元件，未聚焦狀態也要把顏色設好。 */
+.ds-skip {
+  position: absolute; left: -9999px;
+  color: var(--color-ink);
+  background: var(--color-bg);
+}
+.ds-skip:focus {
+  left: var(--space-lg); top: var(--space-lg); z-index: 99;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-sm) var(--space-lg);
+  font-size: var(--text-ui);
+  font-weight: var(--text-ui-w);
+}
+
+/* ==========================================================
+   全域 focus
+
+   ⚠ 深色介面上不要用系統預設的藍框，
+     用亮色細框，和整套系統的描邊語彙一致。
+   ========================================================== */
+:focus-visible {
+  outline: 1px solid var(--color-ink-2);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-bg);
+}

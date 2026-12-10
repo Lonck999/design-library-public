@@ -1,0 +1,320 @@
+/* Tategaki Column — 版面
+ * ══════════════════════════════════════════════════════════════
+ * 主張：**直排不是把橫排轉 90 度，是換一套座標系。**
+ *
+ * 一旦 writing-mode 變成 vertical-rl，「行」的推進方向從
+ * 左→右 變成 上→下，而「段落」的推進方向從 上→下 變成 右→左。
+ * 所以任何寫 top / left / width / height / margin-top 的規則
+ * 都會在直排區塊裡表達出錯誤的意思 —— 它們指的是螢幕，
+ * 而直排要的是文字流。
+ *
+ * 🔴 這就是本 bundle 唯一的硬紀律：
+ *    **直排區塊內一律只用 logical 屬性**
+ *    （inline-size / block-size / margin-inline / padding-block /
+ *      inset-inline / border-inline-start）。
+ *    寫死物理方向的規則會在切回橫排時「沉默地」錯位 ——
+ *    不報錯、不破版，只是意思變了。
+ *
+ * ⚠ 原站在這一點上是**反例**：`#webmagazine .inner .head p` 用
+ *   `border-right: 1px solid` 給直排文字加行末界線，
+ *   於是 768px 以下切回 horizontal-tb 時得再寫一條
+ *   `border-right: none` 把它拆掉（實測原站真的這樣寫）。
+ *   改用 `border-inline-end` 的話，兩種書寫方向都自動是「行的末端」，
+ *   那條 media query 整個不必存在。
+ *   → 本 bundle 採 logical 寫法，並在 README 明列這是**修正**。
+ *   量測依據：scripts/_iw-vertical-measure.mjs 第 1、6 節
+ *   （原站 logical 屬性實測 0 次）。
+ * ══════════════════════════════════════════════════════════════ */
+
+body {
+  margin: 0;
+  /* 🔴 底色畫在 body 不畫 html —— 見 tokens/colors.css 的說明 */
+  background-color: var(--tc-paper);
+  color: var(--tc-ink);
+  font-family: var(--tc-font-body);
+  font-size: var(--tc-text-m);
+  line-height: var(--tc-leading-body);
+  /* 實測原站 font-feature-settings: 'palt' 共 4 處（common.css / top.css）。
+     palt = proportional alternates，讓日文標點依實際字身收緊，
+     不加的話「、」「。」左右會各留半個字身的空白。 */
+  font-feature-settings: 'palt';
+}
+
+/* ══════════════════════════════════════════════════════════════
+   1. 直排容器
+   ══════════════════════════════════════════════════════════════
+   實測原站只把 writing-mode 用在 3 種元素上（h2 ×2 組、p ×1），
+   全部是「區塊標題」，本文仍是橫排。
+   本 bundle 把它擴充成一個**可用的容器**，因為只做標題的話
+   使用者拿到的是一個裝飾效果，不是一套排版語言。
+   → 這是加法，README 有列。 */
+
+.tc-vertical {
+  writing-mode: vertical-rl;
+  /* text-orientation: mixed 是預設值，這裡寫出來是為了「宣告意圖」：
+     mixed = 日文直立、拉丁字母側躺。這正是日文直排要的行為，
+     upright 會讓英數也直立（適合單字母，不適合單詞）。 */
+  text-orientation: mixed;
+  /* 🔴 logical：直排時 inline 軸是垂直的，所以「行長」是 block-size 的
+     反面 —— inline-size 控制的是「一行能排多少字」。
+     用 height 寫會在切回橫排時變成「限制段落高度」，意思完全不同。 */
+  block-size: auto;
+  /* 直排的行距由 line-height 控制「行與行的左右距離」（因為行是垂直的）。
+     日文直排的傳統行距比橫排寬 —— 字是方的，行距不夠會讀成方陣。 */
+  line-height: var(--tc-leading-vertical);
+}
+
+/* 直排裡的拉丁數字要「橫躺成一團」而不是一個字一行 —— 縦中横（tate-chu-yoko）。
+   🔴 全庫 46 份 bundle 的 text-combine-upright 實測 0 次，
+      59 份 capture 也是 0（那 35 次全部是 all:unset 展開，見 G-20 同型假陽性）。
+      這是本 bundle 補進來的第一個真正缺席的 CSS 能力。
+   用途：年號、卷數、頁碼 —— 兩位數以內。
+   ⚠ 超過 4 個字會擠成一團看不清，規格上限就是 4。 */
+.tc-tcy {
+  text-combine-upright: all;
+  /* 合成後的那一團本身是「一個直立字」，所以它要跟著本文的字距，
+     不能繼承父層為直排調寬的 letter-spacing。 */
+  letter-spacing: normal;
+}
+
+/* 整段英文在直排裡要側躺讀（例如引用原書名），用 sideways。
+   實測原站 .text_sideway 走的也是這個思路（novelup 亦同），
+   但原站是 text-orientation: sideways —— 那會讓「整個元素」側躺。 */
+.tc-sideways {
+  text-orientation: sideways;
+}
+
+/* 直排區塊要切回橫排（窄螢幕、或使用者偏好）時用這個 ——
+   🔴 只要一個 class，因為版面規則全是 logical 的，
+      不必像原站那樣逐條拆 border-right / margin-right / padding-top。
+   🔴 但**必須寫在所有直排規則之後，而且加一層 specificity** ——
+      `.tc-horizontal` 與 `.tc-column-page` 都是單一 class，
+      同分時後定義者勝；而 .tc-column-page 定義在本檔更下方，
+      所以單靠順序會輸。
+      ⚠ 初稿就是這樣：class 加上去了、DOM 上看得到，
+        computed 卻還是 vertical-rl —— **完全沒有訊號**。
+        _tc-vertical-verify.mjs 第 ⑨b 項抓到的。
+      用 :where() 不行（它把權重歸零，更輸）。
+      這裡用重複 class 選擇器把權重提到 0-2-0，
+      比任何單一 class 規則都高，而且不必用 !important
+      （!important 會讓使用者無法覆寫）。 */
+.tc-horizontal.tc-horizontal {
+  writing-mode: horizontal-tb;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   2. 段落與行
+   ══════════════════════════════════════════════════════════════ */
+
+.tc-vertical p {
+  margin: 0;
+  /* 段落間距走 inline 軸 —— 直排時那是水平方向（段落往左推進） */
+  margin-inline: 0;
+  padding-inline-end: var(--tc-space-m);
+}
+
+/* 日文的段首縮排是**一個字身**，不是 2em 也不是 pixel。
+   1em 在直排裡剛好等於一個字的寬度（字是方的），這是唯一正確的單位。 */
+.tc-vertical p + p,
+.tc-indent {
+  text-indent: 1em;
+}
+
+/* 行末禁則：句読点與括號不能落在行首／行末。
+   瀏覽器的 line-break: strict 會套用 JIS 的禁則表。
+   ⚠ 實測原站沒有寫（_iw-vertical-measure.mjs 第 6 節 line-break=0），
+     但少了它「。」會孤零零掉到下一行的行首 —— 這是加法。
+   🔴 選擇器必須包含 .tc-column-page ——
+     初稿只寫了 .tc-vertical 與 .tc-prose，而直排欄文用的是
+     .tc-column-page（它不含 .tc-vertical），所以禁則在**唯一真正
+     排本文的那個容器上從未生效**，computed 是 auto。
+     ⚠ 這種漏掉沒有任何訊號：版面照排、不報錯，只是換行位置是錯的。
+     _tc-vertical-verify.mjs 第 ⑪ 項抓到的。 */
+.tc-vertical,
+.tc-prose,
+.tc-column-page {
+  line-break: strict;
+  /* 日文不用連字號斷詞，任何字元間都可換行；
+     但 overflow-wrap: anywhere 會把英文單字也切開，所以用 normal 讓
+     拉丁單詞保持完整。 */
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* 行頭懸掛標點：開括號與引號突出到行外，讓行頭對齊看起來是齊的。
+   🔴 **Chrome / Blink 不支援**（實測 Chrome 153：
+      `CSS.supports('hanging-punctuation','allow-end')` → **false**，
+      computed 讀出來是 undefined）。只有 WebKit / Safari 有。
+   ⚠ 所以這是**漸進增強，不是這份 bundle 的主張** ——
+      初稿我把它寫成生效的特徵並讓驗證器去驗，那一項必然紅，
+      因為我沒查過支援度就宣告它成立（拿推測代替查得到的事實）。
+      留著它是對的（Safari 上真的有效，而且無支援時完全無副作用），
+      但**不得列為識別度**，README 也標明是選配。 */
+.tc-prose,
+.tc-vertical,
+.tc-column-page {
+  hanging-punctuation: allow-end;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   3. 區塊標題（原站的實際做法，這是本 bundle 的來源核心）
+   ══════════════════════════════════════════════════════════════
+   實測值（scripts/_iw-vertical-measure.mjs 第 1、2 節，逐條抄自
+   captures/iwanami/styles.css，非推測）：
+
+   | 選擇器                        | font-size | letter-spacing | 橫排斷點 |
+   |-------------------------------|-----------|----------------|----------|
+   | #specialSite h2 / #seriesSite h2 | 3rem   | 10px           | ≤768px 切 2.4rem |
+   | #webmagazine .head h2         | 3rem      | 15px           | ≤768px 切 2.4rem / 12px |
+   | #webmagazine .head p          | 1.4rem    | （未設）        | ≤768px 切橫排 |
+
+   🔴 字距 10px / 15px 在 3rem（=30px，實測根字級 10px）下
+      相當於 0.33em / 0.5em —— 直排標題靠字距撐開，
+      因為方塊字連續排列時沒有自然的字間空隙。
+      本 bundle 把它換算成 em 存進尺標（tokens/scale.css），
+      理由：換算成 em 後改字級不必重算字距，px 會脫鉤。
+      ⚠ 這是換算不是改值，30px×0.33em = 9.9px ≈ 原站 10px。 */
+
+.tc-section-title {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--tc-font-display);
+  font-size: var(--tc-text-3xl);
+  font-weight: 900;               /* 實測原站 font-weight: 900 */
+  letter-spacing: var(--tc-track-title);
+  line-height: 1;                 /* 單行標題不需要行距 */
+  margin: 0;
+  /* 原站用 padding-top: 85px 給上方的圖標留位，並 margin-right: 68px
+     把標題推離內容。兩者都是物理方向 → 換成 logical。
+     🔴 軸向映射實測過（不是推的）：vertical-rl 下
+          padding-inline-start → 算繪成 padding-top   ✅
+          padding-block-start  → 算繪成 padding-right  ❌
+        所以 padding-top 對應的是 **inline**-start 不是 block-start。
+        ⚠ 初稿我寫成 padding-block-start，把圖標的留白搬到了右側 ——
+          畫面不會壞、不報錯，只是標題變寬而圖標壓在字上。
+          _tc-vertical-verify.mjs 第 ② 項（幾何必須窄而高）抓到的。
+       padding-top  → padding-inline-start（行的起點那側）
+       margin-right → margin-block-start（段落推進的來向） */
+  padding-inline-start: var(--tc-space-2xl);
+  margin-block-start: var(--tc-space-xl);
+  position: relative;
+}
+
+/* 標題旁的圖標 —— 原站用 ::before + background-image（實測 width 57px/53px/46px）。
+   本 bundle 不搬原站 SVG（版權），改成用邊框畫的方框，並保留尺寸語意。
+   🔴 定位同樣走 logical：原站是 top:0 + left:0/right:0 + margin:auto
+      （＝貼上緣、水平居中）。直排時「上緣」是 inline-start，
+      「水平居中」是 block 軸居中。 */
+.tc-section-title::before {
+  content: '';
+  display: block;
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  inline-size: var(--tc-mark-size);
+  block-size: var(--tc-mark-size);
+  border: 2px solid var(--tc-accent);
+  /* 菱形 —— 日文書籍的章節記號傳統形狀 */
+  rotate: 45deg;
+}
+
+/* 標題的副標（原站 #webmagazine .head p，實測 1.4rem + border-right 1px）。
+   🔴 border-right → border-inline-end：
+      直排時它是「行的末端界線」，橫排時自動變成右邊界。
+      原站必須在 768px 斷點寫 border-right: none 拆掉它，本份不必。 */
+.tc-section-sub {
+  writing-mode: vertical-rl;
+  font-size: var(--tc-text-s);
+  line-height: var(--tc-leading-vertical);
+  margin: 0;
+  /* 🔴 原站是 margin: 15px auto 0（上外距 15px）。
+     vertical-rl 下「上」是 inline-start，不是 block-start
+     （同 .tc-section-title 那條，軸向已實測）。 */
+  margin-inline-start: var(--tc-space-m);
+  padding-inline-end: var(--tc-space-2xs);
+  border-inline-end: 1px solid var(--tc-rule);
+  color: var(--tc-ink-mid);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   4. 直排欄位（本 bundle 的主版面）
+   ══════════════════════════════════════════════════════════════
+   直排的頁面不是「一欄很長」而是「多欄由右往左」。
+   用 columns 做的話瀏覽器會在 block 軸切欄 —— 直排時那是水平的，
+   正好就是我們要的「欄由右往左排」。
+   ⚠ 但 column-count 在 vertical-rl 下的欄序是右→左（正確），
+     這件事沒有規格明文，是實測的（_tc-vertical-verify.mjs 第 5 項）。 */
+
+.tc-column-page {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  line-height: var(--tc-leading-vertical);
+  /* 直排時 block-size 是「水平的總寬」，inline-size 是「垂直的行長」。
+     行長要限制 —— 太長的直排行讀起來會斷。
+     實測原站 measure 448px（page-patterns.json 的 /magazine），
+     本 bundle 取 32em ≈ 32 個字，落在日文書籍常見的 30~40 字。 */
+  inline-size: var(--tc-measure-vertical);
+  max-block-size: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: var(--tc-space-l);
+  background-color: var(--tc-surface);
+  border-inline-start: 3px solid var(--tc-ink);  /* 書脊 */
+}
+
+/* ══════════════════════════════════════════════════════════════
+   5. 網格與橫排區（原站的主版面其實是橫排的，這部分照實做）
+   ══════════════════════════════════════════════════════════════
+   實測 page-patterns.json：mainW 1067 / vw 1440 → mainRatio 74%，
+   header 是 position: fixed 高 148px，nav 寬 610px x=218。
+   responsive.json 的有效斷點只有 3 個：915/916（nav 顯示切換）、1160（內距）。
+   🔴 所以本 bundle 的斷點就是 768（原站直排↔橫排的切換點，
+      CSS 裡 195 條規則最多的那個）與 916（nav）。
+      不自己發明一組漂亮的斷點。 */
+
+.tc-shell {
+  inline-size: min(74%, 1067px);   /* 實測 mainRatio 74% / mainW 1067px */
+  margin-inline: auto;
+  padding-block: var(--tc-space-2xl);
+}
+
+.tc-grid {
+  display: grid;
+  gap: var(--tc-space-l);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+
+/* 實測原站 390px 時 .booklist 是 2 欄（responsive.json snapshot.390.cols = 2） */
+@media (max-width: 768px) {
+  .tc-grid { grid-template-columns: repeat(2, 1fr); }
+  .tc-shell { inline-size: auto; padding-inline: var(--tc-space-m); }
+
+  /* 🔴 直排在窄螢幕切回橫排 —— 這是原站的實際決定，照做。
+     理由（原站沒寫，但量得出來）：直排的行長吃的是螢幕高度，
+     手機高度約 700px，一行只排得下 ~20 字就要換欄，
+     而欄是往左推進的 → 讀者得一直橫向捲動。 */
+  .tc-section-title,
+  .tc-section-sub,
+  .tc-column-page {
+    writing-mode: horizontal-tb;
+  }
+  .tc-section-title {
+    font-size: var(--tc-text-2xl);       /* 實測原站 3rem → 2.4rem */
+    letter-spacing: var(--tc-track-title-sp);  /* 實測 10px/15px → 12px */
+    padding-block-start: 0;
+    margin-inline-start: 0;
+    text-align: center;
+  }
+  .tc-column-page {
+    inline-size: auto;
+    overflow-x: visible;
+    border-inline-start: 0;
+    border-block-start: 3px solid var(--tc-ink);  /* 書脊轉到上緣 */
+  }
+}
+
+/* 使用者明確要求減少動態時，直排捲動不該有平滑行為 */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

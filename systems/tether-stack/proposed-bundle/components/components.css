@@ -1,0 +1,173 @@
+/* ============================================================
+   Tether Stack — 一般元件（按鈕、卡片、程式碼區塊、輸入框）
+   拆解自 https://api.example.com/（2026-10-01 擷取）
+
+   ⚠️ 這支不是本 bundle 的識別重點 —— 核心在 overlay.css。
+      但它有兩個值得記的實測細節。
+
+   ============================================================
+   🔴 細節一：按鈕的邊框「預設透明、寬度先佔位」
+
+   原站實測：`border: 3px solid rgba(0, 0, 0, 0)`
+
+   幾何先建好（3px 的空間已經算進版面），focus / hover 時
+   **只換顏色不換寬度** —— 所以按鈕不會在互動時跳動一下。
+
+   ⚠️ 這與 nhs-forced（preference-adaptive 2/2）是同一個手法的
+     不同目的：那份用透明邊框是為了「高對比模式下才浮現」，
+     這份是為了「互動時不位移」。**同一招兩種理由，不要混講。**
+
+   🔴 但它有一個代價：在 forced-colors 模式下，
+     rgba(0,0,0,0) 會被系統色覆寫成可見的邊框 ——
+     那反而是好事（按鈕有了外框），所以這裡不加 forced-colors 例外。
+
+   ============================================================
+   🔴 細節二：按鈕圓角是非對稱的橢圓角
+
+   原站實測 `border-radius: 4.9px 9.8px` —— 水平半徑 4.9、
+   垂直 9.8，是兩個值而不是一個。且它們是 em 換算的結果
+   （0.25em / 0.5em @ 19.6px），會隨字級縮放。
+
+   ⚠️ 照抄時不要「簡化」成 5px：那會同時失去非對稱與相對性。
+
+   ============================================================
+   實測對比（scripts/_ts-tokens-2026-10-01.mjs，兩主題各量一次）
+
+   | 元素 | fg | bg | ratio |
+   |---|---|---|---|
+   | 主按鈕 | #FFFFFF | #536972 | 5.78 ✅ |
+   | 錨點按鈕 | #FFFFFF | #E50073 | 4.59 ✅（勉強過） |
+   | 浮層 | #FFFFFF | #266478 | 6.61 ✅ |
+   | 程式碼（light） | #0F242C | #D2E3E9 | 12.15 ✅ |
+   | 程式碼（dark） | #FFFFFF | #2C4149 | 10.72 ✅ |
+   | h1 | 兩主題皆 | — | 16.04 ✅ |
+
+   🔴 錨點按鈕的 4.59 是**原站的值，勉強過 AA**。
+     本 bundle 的 --ts-action 在淺底改用壓暗版（#A70043）
+     而不是原站的 #E50073，因為後者放在白底文字上只有 4.13。
+     → 「原站怎麼做」與「照抄會不會出事」是兩件事，這裡刻意分開。
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   基底
+   ------------------------------------------------------------ */
+.ts-root {
+  background: var(--ts-bg);
+  color: var(--ts-text);
+  font: var(--ts-weight-normal) var(--ts-text-base) / var(--ts-leading-body) var(--ts-font-sans);
+}
+
+.ts-h1 { font-size: var(--ts-text-h1); font-weight: var(--ts-weight-bold); margin: 0 0 var(--ts-space-l); }
+.ts-h2 { font-size: var(--ts-text-h2); font-weight: var(--ts-weight-bold); margin: var(--ts-space-2xl) 0 var(--ts-space-m); }
+.ts-h3 { font-size: var(--ts-text-h3); font-weight: var(--ts-weight-bold); margin: var(--ts-space-xl) 0 var(--ts-space-s); }
+
+.ts-link {
+  color: var(--ts-action);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.ts-link:hover,
+.ts-link:focus-visible {
+  color: var(--ts-text);
+}
+
+/* ------------------------------------------------------------
+   按鈕
+   🔴 3px 透明邊框先佔位，focus 只換色 —— 不位移
+   ------------------------------------------------------------ */
+.ts-button {
+  display: inline-block;
+  background: var(--ts-button-bg);
+  color: var(--ts-button-text);
+  border: var(--ts-border-w-focus) solid rgba(0, 0, 0, 0);
+  border-radius: var(--ts-radius-s);
+  padding: var(--ts-space-s) var(--ts-space-l);
+  font: var(--ts-weight-bold) var(--ts-text-base) / 1.4 var(--ts-font-sans);
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+
+/* 🔴 只換 border-color，寬度不動 */
+.ts-button:hover,
+.ts-button:focus-visible {
+  background: var(--ts-bg);
+  color: var(--ts-text);
+  border-color: var(--ts-border);
+}
+
+.ts-button:focus-visible {
+  outline: 2px solid var(--ts-action);
+  outline-offset: 2px;
+}
+
+.ts-button--accent {
+  background: var(--ts-action);
+  color: #ffffff;
+}
+
+/* 🔴 深色主題下強調按鈕**換成深色字**，不是沿用白字。
+   實測（scripts/_ts-accent-contrast-2026-10-01.mjs）：
+       底 #FF3487（深色版 --ts-action）
+         白字   #FFFFFF → 3.45   ⚠ 只過 AA-large
+         深墨字 #0F242C → 4.65   ✅ 過一般 AA
+   淺色版底 #A70043 相反：白字 7.71、深墨字 2.08 ⇒ 必須白字。
+
+   ⚠️ 這是**刻意偏離原站**的一處：原站深色版寫
+     `--button-text: var(--text)`（= white），量出來就是 3.45。
+     那個值在 19.6px 粗體下剛好合規，但換成小字就不合格 ——
+     bundle 是給人照抄的，不能把「剛好過」當預設。
+     → 「原站怎麼做」與「照抄會不會出事」是兩件事。 */
+@media (prefers-color-scheme: dark) {
+  .ts-button--accent {
+    color: var(--ts-gray-5);
+  }
+}
+
+.ts-button[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------
+   卡片 / callout
+   ------------------------------------------------------------ */
+.ts-card {
+  background: var(--ts-callout);
+  color: var(--ts-text);
+  border: var(--ts-border-w) solid var(--ts-border);
+  border-radius: var(--ts-radius-s);
+  padding: var(--ts-space-l) var(--ts-space-xl);
+}
+
+/* ------------------------------------------------------------
+   程式碼區塊
+   🔴 原站用 1px dotted 邊框（實測）而不是實線 ——
+      虛點邊框在深淺兩個主題下都不會搶過內容。
+   ------------------------------------------------------------ */
+.ts-code {
+  background: var(--ts-callout);
+  color: var(--ts-text);
+  border: var(--ts-border-w) dotted var(--ts-border);
+  border-radius: var(--ts-radius-none);
+  padding: var(--ts-space-m);
+  font: var(--ts-weight-normal) var(--ts-text-base) / var(--ts-leading-body) var(--ts-font-mono);
+  overflow-x: auto;
+}
+
+/* ------------------------------------------------------------
+   輸入框
+   ------------------------------------------------------------ */
+.ts-input {
+  box-sizing: border-box;
+  background: var(--ts-bg);
+  color: var(--ts-text);
+  border: var(--ts-border-w) solid var(--ts-border);
+  border-radius: var(--ts-radius-s);
+  padding: var(--ts-space-s) var(--ts-space-m);
+  font: var(--ts-weight-normal) var(--ts-text-s) / var(--ts-leading-body) var(--ts-font-sans);
+}
+
+.ts-input:focus-visible {
+  outline: 2px solid var(--ts-action);
+  outline-offset: 1px;
+}

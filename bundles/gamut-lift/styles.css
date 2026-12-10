@@ -1,0 +1,19 @@
+/* ══════════════════════════════════════════════════════════════
+   Gamut Lift — 單一入口
+   拆解自 resend.com（Resend 首頁），擷取 2026-12-02（深色為主，淺色走原站 .light-theme 那一組）。
+   風格分類 gamut-graded —— 第 1 份（新分類）。capture slug resend-gamut。
+
+   > 每個色先有一個 sRGB 值（地板），P3 螢幕再換成同一個色的廣色域版本（升級）。
+   > 換的只有 token 的值：@supports (color: color(display-p3 1 1 1)) { @media (color-gamut: p3) { … } }
+   > 元件 CSS 一條都不進分級、一個顏色字面值都沒有。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/fonts.css    DM Serif Display（標題，替 Domaine）＋ Inter ＋ Geist Mono（替 Commit Mono）
+   2. tokens/gamut.css    🔴 本份識別度：原站 Radix 透明度階 8 組 × 淺深 × 兩個色域（產生器逐字抄，勿手改）＋ 原站自有 sRGB 灰階
+   3. tokens/roles.css    --gl-* 角色 token（只讀 gamut.css 的名字）與尺標
+   4. components/site.css 頁首、按鈕、漸層框、程式碼卡、徽章、時間軸、表格、指標卡、色域面板
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/fonts.css");
+@import url("tokens/gamut.css");
+@import url("tokens/roles.css");
+@import url("components/site.css");

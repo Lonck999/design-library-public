@@ -1,0 +1,39 @@
+/* ══════════════════════════════════════════════════════════════
+   Body Double — 尺度
+   原站 Tailwind：間距 4px 一階（extract 間距基數 4，信心 0.96）、
+   圓角 8／12／16／20／24 ＋ pill（按鈕一律 9999px）。
+
+   字級與行高逐字（captures/astro/styles.css）：
+     .heading-1 3rem/1.25    .heading-2 2.25rem/1.25   .heading-3 1.5rem/1.25
+     .heading-4 1.25rem/1.25 .heading-5 1.125rem/1.25
+     .body      1rem/1.5rem  wght 300               .body-large 1.125rem/1.5 wght 200
+   🔴 原站全頁 285 個文字元素，line-height: normal 的是 **0 個**（_as-origin 實測）
+      ⇒ 版面跳不跳只看「折行數」與替身的字寬；ascent／descent 只決定字在行盒裡的位置。
+      本份照做：行高一律寫明，不用 normal。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --bd-space-1: .25rem;
+  --bd-space-2: .5rem;
+  --bd-space-3: .75rem;
+  --bd-space-4: 1rem;
+  --bd-space-6: 1.5rem;
+  --bd-space-8: 2rem;
+  --bd-space-12: 3rem;
+  --bd-space-16: 4rem;
+
+  --bd-radius-s: 8px;
+  --bd-radius-m: 12px;   /* 下拉面板實測 12px */
+  --bd-radius-l: 16px;
+  --bd-radius-xl: 24px;
+  --bd-radius-pill: 9999px;
+
+  --bd-h1-size: 1.875rem;  --bd-h1-lh: 1.1;   /* 390 寬實測 30px/33px；≥768 36px、≥1280 48px */
+  --bd-h2-size: 1.5rem;    --bd-h2-lh: 1.25;  /* 390 寬實測 24px/32px → .heading-2 2.25rem */
+  --bd-h3-size: 1.25rem;   --bd-h3-lh: 1.25;
+  --bd-body-size: 1rem;    --bd-body-lh: 1.5rem;
+  --bd-lead-size: 1.125rem;--bd-lead-lh: 1.5;
+  --bd-code-size: .875rem; --bd-code-lh: 1.5;
+
+  --bd-container: 1280px;  /* nav 實測寬 1280、x=80 */
+  --bd-ease: cubic-bezier(.4, 0, .2, 1);  /* 原站 transition 逐字 */
+}

@@ -1,0 +1,352 @@
+/* ==========================================================
+   Oat Punk — Components CSS
+
+   核心手法三件套：
+     1. 零圓角（全站，沒有例外）
+     2. 硬邊落影 box-shadow: 2px 2px 0 0 —— 沒有 blur
+     3. hover 時「壓下去」：卡片位移 + 陰影縮短
+
+   ⚠ border 和 inset 陰影不要混用在同一個元件上。
+     兩條 1px 黑線疊在一起會變成 2px，看起來像壞掉。
+   ========================================================== */
+
+/* ==========================================================
+   Card —— 黑框 + 硬邊落影
+   ========================================================== */
+.op-card,
+[data-comp="card"] {
+  display: block;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: var(--line-base) solid var(--color-line);
+  border-radius: 0;
+  box-shadow: var(--shadow-hard);
+  padding: var(--space-lg);
+  text-decoration: none;
+  transition: transform var(--op-fast) var(--op-ease),
+              box-shadow var(--op-fast) var(--op-ease);
+}
+.op-card--interactive { cursor: pointer; }
+/* ⚠ hover 是「壓下去」不是「浮起來」——
+   卡片往右下位移，陰影同時縮短，總視覺高度變低。
+   這跟一般 UI 的 hover 上浮相反，是這套系統的個性。 */
+.op-card--interactive:hover,
+[data-comp="card"]:hover {
+  transform: translate(1px, 1px);
+  box-shadow: var(--shadow-press);
+}
+.op-card--selected {
+  /* 選中：外硬影 + 內描邊同時用 */
+  box-shadow: var(--ring-inset), var(--shadow-hard);
+}
+
+.op-card__title { font-family: var(--font-display); font-weight: 400;
+  font-size: var(--text-h3); line-height: var(--text-h3-lh);
+  color: var(--color-ink); margin: 0 0 var(--space-xs); }
+.op-card__body { font-size: var(--text-body); line-height: var(--text-body-lh);
+  color: var(--color-ink); margin: 0; }
+.op-card__meta { display: flex; gap: var(--space-xs); align-items: center;
+  flex-wrap: wrap; margin-bottom: var(--space-sm); }
+
+/* Panel：跟卡片同語彙，但用內描邊（不佔盒模型空間） */
+.op-panel,
+[data-comp="panel"],
+[data-comp="figure"] {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-radius: 0;
+  box-shadow: var(--ring-inset), var(--shadow-hard);
+  padding: var(--space-lg);
+}
+
+/* ==========================================================
+   Button
+
+   ⚠ :active 是「完全按進去」—— 位移 2px，陰影歸零。
+      這是硬陰影系統最有感的互動，不要省略。
+   ========================================================== */
+.op-btn,
+[data-comp="button"] {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-ui);
+  font-weight: 400;
+  line-height: 1.2;
+  padding: var(--space-md) var(--space-lg);
+  min-height: var(--touch-min);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: var(--line-base) solid var(--color-line);
+  border-radius: 0;
+  box-shadow: var(--shadow-hard);
+  cursor: pointer;
+  transition: transform var(--op-fast) var(--op-ease),
+              box-shadow var(--op-fast) var(--op-ease);
+}
+.op-btn:hover,
+[data-comp="button"]:hover { transform: translate(1px, 1px); box-shadow: var(--shadow-press); }
+.op-btn:active,
+[data-comp="button"]:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 var(--color-ink);   /* 完全按進去 */
+}
+
+/* 主要按鈕：黑底反白。
+   ⚠ 黑底的陰影要用「跟自己同色」才看得出來 ——
+      黑塊配黑影會糊成一團，所以主按鈕改用 lift 版本加大位移。 */
+.op-btn--primary,
+[data-comp="button-primary"] {
+  background: var(--color-ink);
+  color: var(--color-bg);
+  border-color: var(--color-line);
+}
+
+/* ⚠ 導覽按鈕：8px 白邊而非背景色。
+   在方格紙上「挖出」一塊乾淨區域 —— 這是原站很特別的手法，
+   白邊本身就是視覺分隔，不需要邊框也不需要陰影。 */
+.op-btn--nav {
+  border: var(--line-nav) solid var(--color-bg);
+  background: transparent;
+  color: var(--color-ink);
+  box-shadow: none;
+  padding: var(--space-xs) 0;
+  font-size: var(--text-nav);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  min-height: auto;
+}
+.op-btn--nav:hover { transform: none; box-shadow: none;
+  text-decoration: underline; text-decoration-thickness: 3px; }
+
+/* ⚠ 小按鈕不要改 min-height。
+   同一列裡混用不同 min-height，按鈕會不等高、底部參差不齊
+   （UI Kit 截圖抓到 SMALL 比旁邊矮一截）。
+   縮小只調字級與左右內距，垂直尺寸交給 align-items 拉齊。 */
+.op-btn--sm { font-size: var(--text-sm); padding: var(--space-xs) var(--space-md); }
+.op-btn--block { width: 100%; }
+.op-btn[disabled] {
+  background: var(--color-grey); color: var(--color-ink-2);
+  box-shadow: none; transform: none; cursor: not-allowed;
+}
+
+/* ==========================================================
+   Tag —— 實心色塊，零圓角
+   ========================================================== */
+.op-tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  padding: 2px var(--space-sm);
+  background: var(--color-pink);
+  /* ⚠ 點綴色在深淺兩個模式下都是亮色，文字色不能跟主題反轉。
+     用 --color-on-accent（深色模式下是炭黑），不是 --color-ink。 */
+  color: var(--color-on-accent);
+  border: var(--line-base) solid var(--color-line);
+  border-radius: 0;
+}
+.op-tag--peach { background: var(--color-peach); }
+.op-tag--plain { background: var(--color-surface); color: var(--color-ink); }
+
+/* 狀態徽章：唯一允許 pill 的地方 */
+.op-badge {
+  display: inline-block; font-size: var(--text-xs);
+  padding: 2px var(--space-sm);
+  border: var(--line-base) solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface); color: var(--color-ink);
+}
+
+/* ==========================================================
+   Input —— 內描邊，focus 時加粗但位置不跳
+   ========================================================== */
+.op-input, .op-textarea,
+[data-comp="input"] {
+  width: 100%;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  padding: 10px var(--space-md);
+  border: 0;
+  border-radius: 0;
+  /* ⚠ 用 inset 當內框，不用 border ——
+     border 會撐開盒模型，focus 加粗時版面會跳 1px。 */
+  box-shadow: var(--ring-inset);
+}
+.op-input::placeholder, .op-textarea::placeholder { color: var(--color-ink-2); }
+.op-input:focus, .op-textarea:focus,
+[data-comp="input"]:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--color-ink);   /* 加粗成 2px，位置不變 */
+}
+.op-textarea { min-height: 110px; resize: vertical; }
+.op-field { display: grid; gap: var(--space-xxs); }
+.op-label {
+  font-size: var(--text-xs); text-transform: uppercase;
+  letter-spacing: var(--tracking-caps); color: var(--color-ink-2);
+}
+
+/* ==========================================================
+   Topbar / Footer
+
+   ⚠ probe-pages 實測：原站五個頁面的 nav **全部是 `sticky`**，
+      高度 126px；header 900px（那是首屏 hero，不是列高）；
+      footer 202px（`/en-gb` 是 254px）。
+
+      本 bundle 的 .op-topbar 預設**不是 sticky** —— 這是刻意的：
+      126px 的固定列在小螢幕上會吃掉三分之一的可視高度。
+      需要對齊原站時掛 .op-topbar--sticky。
+   ========================================================== */
+.op-topbar {
+  border-bottom: var(--line-bold) solid var(--color-line);
+  background: var(--color-bg);
+}
+/* 原站行為：黏在頂端。⚠ 一定要給不透明底色，
+   否則方格紙會從下方內容透上來（sticky 元素預設是透明的）。 */
+.op-topbar--sticky {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--color-bg);
+}
+.op-topbar__inner {
+  max-width: var(--container-max); margin: 0 auto;
+  padding: var(--space-sm) var(--space-lg);
+  display: flex; align-items: center; gap: var(--space-lg);
+}
+.op-brand {
+  font-family: var(--font-display); font-weight: 400; font-size: 26px;
+  color: var(--color-ink); text-decoration: none;
+  text-transform: uppercase;
+}
+.op-brand:hover { text-decoration: none; }
+.op-nav { display: flex; gap: var(--space-lg); margin-left: auto;
+  flex-wrap: wrap; align-items: center; }
+/* ⚠ 按鈕當連結用時要拿掉全域的 a 底線。
+   全域 a{text-decoration:underline} 會讓 <a class="op-btn"> 的文字
+   多一條底線 —— 按鈕已經有邊框了，底線是多餘的視覺噪音。 */
+a.op-btn, a.op-btn:hover { text-decoration: none; }
+
+/* ⚠ 排除 .op-btn，否則容器選擇器（0,2,0）會蓋掉按鈕自己的顏色（0,1,0）。 */
+.op-nav a:not(.op-btn):not(.ds-skip) {
+  font-size: var(--text-nav); text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--color-ink); text-decoration: none;
+}
+.op-nav a:not(.op-btn):not(.ds-skip):hover { text-decoration: underline; text-decoration-thickness: 3px; }
+
+.op-footer {
+  border-top: var(--line-bold) solid var(--color-line);
+  padding: var(--space-xl) 0;
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+
+/* 主題切換鈕：左下角固定。
+   ⚠ 右上角是 CTA / 使用者選單的地盤，固定元件擺那一定撞到。
+   ⚠ 一定要有自己的底色與陰影，否則會跟下方內容疊在一起。 */
+.op-theme-toggle--fixed {
+  position: fixed; left: var(--space-md); bottom: var(--space-md); z-index: 50;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lift);
+}
+
+/* ==========================================================
+   .op-torn —— 手撕紙波浪邊（原站真正的「squiggle」機制）
+
+   🔴 這是 2026-08-29 重建補上的元件。原站的手繪感**不在動畫裡**，
+      而是在 `mask-image`：`Squiggle` 這個字在原站 CSS 出現 16 次，
+      全部都是 mask 規則，全站共 35 條 `mask-image` 宣告。
+
+   原站的做法（`captures/oatly/styles.css` 實測）：
+
+     .frames-module_maskTopAndBottomSquiggle1 {
+       mask-image: url("…/image-border-top.svg"),
+                   linear-gradient(0deg, #fff, #fff),
+                   url("…/image-border-bottom.svg");
+       mask-position: center top, center center, center bottom;
+       mask-repeat: repeat-x;
+       mask-size: auto 0.5rem, 100% calc(100% - 0.9rem), auto 0.5rem;
+     }
+     .frames-module_compensateMaskTopAndBottomSquiggle1 {
+       margin-top: -0.3rem; margin-bottom: -0.3rem;
+     }
+
+   三層遮罩：上緣 SVG 平鋪 + 中段實心 + 下緣 SVG 平鋪。
+   ⚠ `mask-repeat: repeat-x` 是關鍵 —— 一小段波浪橫向平鋪，
+      所以**元素多寬都不會把波浪拉變形**。用單張全尺寸 SVG 會被拉伸。
+   ⚠ 那兩個負 margin 是為了把遮罩咬掉的高度補回來，
+      否則元素之間會多出 0.6rem 的縫。
+
+   本 bundle 不散布原站的 SVG 美術資產（只抄手法，不抄圖），
+   改用 inline data-URI 的等效波浪：一個週期 20×8 的正弦帶。
+   要換成自己的邊框圖時，只要替換 --op-torn-edge 即可。
+   ========================================================== */
+:root {
+  /* 一個週期的波浪帶（20×8），repeat-x 平鋪後就是連續的手撕邊 */
+  --op-torn-edge: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="8" viewBox="0 0 20 8"><path d="M0 8 L0 4 Q2.5 0 5 4 T10 4 T15 4 T20 4 L20 8 Z" fill="black"/></svg>');
+  --op-torn-h: .5rem;    /* 波浪帶高度，對齊原站 mask-size 的 0.5rem */
+}
+
+.op-torn {
+  -webkit-mask-image: var(--op-torn-edge),
+                      linear-gradient(0deg, #000, #000),
+                      var(--op-torn-edge);
+          mask-image: var(--op-torn-edge),
+                      linear-gradient(0deg, #000, #000),
+                      var(--op-torn-edge);
+  -webkit-mask-position: center top, center center, center bottom;
+          mask-position: center top, center center, center bottom;
+  -webkit-mask-repeat: repeat-x;
+          mask-repeat: repeat-x;
+  /* 中段高度扣掉上下兩條波浪帶，留 0.1rem 重疊避免出現細縫 */
+  -webkit-mask-size: auto var(--op-torn-h),
+                     100% calc(100% - var(--op-torn-h) * 1.8),
+                     auto var(--op-torn-h);
+          mask-size: auto var(--op-torn-h),
+                     100% calc(100% - var(--op-torn-h) * 1.8),
+                     auto var(--op-torn-h);
+}
+
+/* ⚠ 補償負 margin。原站是 -0.3rem，對應它 0.5rem 的波浪帶。
+   不加的話元素之間會出現被咬掉的空隙。
+   必須是獨立的 class —— 直接寫進 .op-torn 會影響到不需要補償的用法。 */
+.op-torn--compensate { margin-top: -.3rem; margin-bottom: -.3rem; }
+
+/* 只咬上緣 / 只咬下緣
+   ⚠ 這兩個修飾詞**必須自己重設 mask-repeat**。
+      `.op-torn` 的 `repeat-x` 是三層的值，換成兩層遮罩後
+      層數對不上，瀏覽器會退回預設的 `repeat`（實測 CDP 量到
+      `repeat, repeat`）—— 波浪就會在垂直方向也平鋪，糊成一片。 */
+.op-torn--top {
+  -webkit-mask-image: var(--op-torn-edge), linear-gradient(0deg, #000, #000);
+          mask-image: var(--op-torn-edge), linear-gradient(0deg, #000, #000);
+  -webkit-mask-position: center top, center bottom;
+          mask-position: center top, center bottom;
+  -webkit-mask-repeat: repeat-x, repeat-x;
+          mask-repeat: repeat-x, repeat-x;
+  -webkit-mask-size: auto var(--op-torn-h), 100% calc(100% - var(--op-torn-h) * .8);
+          mask-size: auto var(--op-torn-h), 100% calc(100% - var(--op-torn-h) * .8);
+}
+.op-torn--bottom {
+  -webkit-mask-image: var(--op-torn-edge), linear-gradient(0deg, #000, #000);
+          mask-image: var(--op-torn-edge), linear-gradient(0deg, #000, #000);
+  -webkit-mask-position: center bottom, center top;
+          mask-position: center bottom, center top;
+  -webkit-mask-repeat: repeat-x, repeat-x;
+          mask-repeat: repeat-x, repeat-x;
+  -webkit-mask-size: auto var(--op-torn-h), 100% calc(100% - var(--op-torn-h) * .8);
+          mask-size: auto var(--op-torn-h), 100% calc(100% - var(--op-torn-h) * .8);
+}
+
+/* ⚠ mask 會把 box-shadow 一起裁掉 —— 硬邊落影在 .op-torn 上不會顯示。
+   兩個手法互斥：要波浪邊就別掛 .op-card 的陰影，
+   需要層次時把 .op-torn 包在一個有陰影的外層 div 裡。
+   （這是 mask 的規格行為，不是 bug。） */
+
+@media (max-width: 640px) {
+  :root { --text-display: 34px; --text-h1: 26px; --text-h2: 21px; }
+  .op-nav { gap: var(--space-md); }
+}

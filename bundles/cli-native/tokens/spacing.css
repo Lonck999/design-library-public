@@ -1,0 +1,104 @@
+/* ==========================================================
+   CLI Native — Spacing, Radius, Motion
+
+   ⚠ 圓角一律 0，沒有陰影。
+     終端機沒有圓角也沒有投影 —— 層次只靠亮度差。
+   ========================================================== */
+
+:root {
+  /* ---------- 間距 ----------
+     原站實測基數 8px（信心 1.0，非常規律）
+     等寬字介面用 8 的倍數，剛好對得上字元格 */
+  --space-2xs: 4px;
+  --space-xs:  8px;
+  --space-sm:  16px;
+  --space-md:  24px;
+  --space-lg:  40px;
+  --space-xl:  80px;   /* 原站唯一的大間距 */
+
+  --container-max:    72rem;
+  --container-narrow: 36rem;   /* 原站 576px */
+
+  /* ---------- 行號欄 ---------- */
+  --gutter-width: 3.5rem;
+
+  /* ---------- 圓角 ----------
+     ⚠ 只有一個值。實測原站全站 radii = 0 */
+  --radius-none: 0;
+
+  /* ---------- 動效 ----------
+     ⚠ 原站只有一個互動效果：filter: brightness(0.95)
+        沒有 transition、沒有位移、沒有淡入。
+        終端機的反應是瞬間的。 */
+  --press-filter: brightness(0.95);
+}
+
+/* ==========================================================
+   版面
+   ========================================================== */
+.ds-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-sm);
+}
+.ds-container--narrow { max-width: var(--container-narrow); }
+
+.ds-stack { display: grid; gap: var(--space-md); }
+.ds-row {
+  display: flex; align-items: center;
+  gap: var(--space-sm); flex-wrap: wrap;
+}
+
+/* ==========================================================
+   分隔線 —— 用 ASCII 字元，不用 border
+
+   這比 <hr> 更符合這個風格的語彙。
+   ========================================================== */
+.cli-rule {
+  border: none;
+  margin: var(--space-md) 0;
+  color: var(--color-ink-faint);
+  overflow: hidden;
+  white-space: nowrap;
+  user-select: none;
+}
+.cli-rule::before {
+  content: '────────────────────────────────────────────────────────────────────────────────';
+}
+
+/* 一般分隔線（需要精確寬度時） */
+.cli-divider {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: var(--space-md) 0;
+}
+
+@media (max-width: 640px) {
+  :root { --gutter-width: 2.5rem; --space-xl: 40px; }
+}
+
+/* ==========================================================
+   斷點對齊說明（probe-responsive 實測，2026-08-29）
+
+   原站 CSS 宣告四個斷點（依規則數）：
+     min-768px(26) / min-640px(23) / min-1280px(10) / min-1024px(8)
+
+   但 **實測會換版的斷點是 0 個** —— `effectiveBreakpoints: []`。
+   逐點 ±1px 掃過去，沒有任何一處版面真的改變：
+     @390px  主容器 100% / 1 欄 / h1 16px / nav 顯示 / 溢出 0%
+     @768px  主容器  75% / 1 欄 / h1 16px / nav 顯示 / 溢出 0%
+     @1440px 主容器  40% / 1 欄 / h1 16px / nav 顯示 / 溢出 0%
+
+   換版點是 0，但容器比例從 100% → 75% → 40% 連續變化 ——
+   因為原站是 `max-width: 576px` 的定寬容器，
+   視窗變寬時只有左右留白在長，**版面本身從頭到尾都是一欄**。
+   這跟終端機的行為一致：終端機不會因為視窗變寬就變成兩欄。
+
+   本 bundle 只保留 640px 一個斷點，而且它**不換版**，
+   只縮小行號欄與最大間距（窄螢幕上 3.5rem 的行號欄太吃寬度）。
+   ⚠ 刻意不加「一欄變兩欄」的斷點 —— 那會破壞這個風格。
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

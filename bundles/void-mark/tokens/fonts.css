@@ -1,0 +1,17 @@
+/* ══════════════════════════════════════════════════════════════
+   Void Mark — 字型
+   原站 theme-dawn-demo.myshopify.com 全站只有一個字族 Assistant（draft 65 處，正文、標題、按鈕、價格同一族，標題 400 字重）。
+   原站從 Shopify 字型 CDN 載入；本份用 Fontsource 的 Assistant 可變字型 latin 子集（wght 200–800），
+   授權 SIL OFL 1.1，全文 assets/fonts/assistant/OFL-Assistant.txt（取自 github.com/google/fonts ofl/assistant），字型檔原封不動。
+   ══════════════════════════════════════════════════════════════ */
+@font-face {
+  font-family: "Assistant";
+  src: url("../assets/fonts/assistant/assistant-latin-wght.woff2") format("woff2-variations"),
+       url("../assets/fonts/assistant/assistant-latin-wght.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --vm-font: Assistant, sans-serif;
+}

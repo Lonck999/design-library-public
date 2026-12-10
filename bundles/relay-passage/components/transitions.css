@@ -1,0 +1,244 @@
+/* ==========================================================
+   Relay Passage — 跨頁接力層
+   這份 bundle 的全部識別度都在這個檔案裡。
+
+   拆解自 una.im（Una Kravets 個人站，Astro MPA，擷取 2026-09-26）
+
+   ----------------------------------------------------------
+   🔴 主張：清單上的那一則，就是內頁的標題本身。
+
+   同分類的第 1 份（transit-sequence / chriscoyier.net）講的是
+   「換頁不是兩張畫面互換，是同一批東西換了位置」——
+   它讓**每一頁都有的東西**（站名、頁首按鈕）在頁間移動。
+
+   這一份講的是**不一樣的一件事**：讓「清單裡的一項」與
+   「它點進去之後的那一頁」互為同一個物件。
+
+     首頁：<a class="blog"> 裡有一張 180×161 的縮圖與一行小標題
+     內頁：同一張圖變成 920×360 的滿版頭圖，標題變成 88px 的 h1
+
+   實測位移（scripts/_una-vt-live.mjs 第⑤項）：
+     contrast-color-title  Δx=500 Δy=617 Δw=395 Δh=97   字級 16px → 88px
+     contrast-color-img    Δx=500 Δy=1017 Δw=740 Δh=199
+     總位移 7977px
+
+   🔴 兩份的差別因此不是「風格不同」，是**配對對象的生命週期不同**：
+      transit-sequence 配對的是「每頁都存在的框架元素」，名字可寫死。
+      relay-passage 配對的是「內容項目」，名字必須由資料生成
+      —— 所以這裡的 name 是 `<slug>-title` / `<slug>-img`，
+      而 slug 來自那篇文章自己。這件事決定了整個實作方式。
+   ----------------------------------------------------------
+
+   🔴 三個機制，缺一個就整組失效，而且**三個都不會報錯**：
+
+   1. `@view-transition { navigation: auto }`
+      跨文件（MPA）開關。原站寫在 `@layer base` 裡，
+      並包在 `@media not (prefers-reduced-motion: reduce)`。
+      ⚠ 原站用的是 `not (...: reduce)`，不是 `(...: no-preference)`。
+        兩者在「有偏好但不是 reduce」時行為相同，
+        但在不支援該媒體特性的老瀏覽器上不同：
+        `not reduce` 為真（會啟用），`no-preference` 為假（不啟用）。
+        本 bundle 照抄原站的 `not reduce`。
+
+   2. `view-transition-name`（由資料生成，見上）
+      🔴 同一頁內必須唯一。撞名 → 整個轉場被放棄，靜默。
+      🔴 而且必須**兩頁都有**同一個名字才配得起來 ——
+         只有一邊有的名字會被當成「新增／移除」，走淡入淡出。
+
+   3. 名字要寫在**元素自己**身上，不是容器
+      原站寫在 inline style 上（`style="view-transition-name: …-title"`），
+      因為值來自模板變數。本 bundle 用 `data-vt` 屬性 + attr() 不可行
+      （attr() 尚不能用於非字串屬性值的一般屬性），
+      所以同樣走 inline style —— 見 examples/ 與 components.bundle.js。
+
+   ----------------------------------------------------------
+   ⚠ 與 transit-sequence 的技術分界（兩份都在這個分類裡，不要混）：
+
+   | | transit-sequence | relay-passage |
+   |---|---|---|
+   | 配對對象 | 框架元素（站名、按鈕） | 內容項目（文章卡 ↔ 內頁） |
+   | 名字來源 | 寫死在 CSS | 由資料生成，寫在 inline style |
+   | 群組 | 用 `view-transition-class` 管 16 張卡 | **原站沒有用 class** |
+   | 淡化 | 站名 `animation: none`（變形） | 保留預設（見下方 §4 的判準） |
+   | 主題機制 | `light-dark()` 單源 | `@media` ＋ `[data-theme]` 兩條腿 |
+
+   🔴 `view-transition-class` 這一格是空的，而且是**實測空的**不是漏掉：
+      原站全部 CSS 裡 `view-transition-class` 出現 0 次
+      （scripts/_cand-2026-09-26.sh 的 class 欄位是 0）。
+      本 bundle 因此**不示範它** —— 要看它請看 transit-sequence。
+      ⚠ 這是 G-7 的紀律：不把別的站的機制補進這一份來「讓它更完整」。
+   ========================================================== */
+
+/* ---------- 1. 開關 ----------
+ * 🔴 照抄原站的 `not (prefers-reduced-motion: reduce)`（理由見檔頭）。 */
+@media not (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* ==========================================================
+   2. 根元素：本份**保留**整頁快照，這與 transit-sequence 相反
+   ----------------------------------------------------------
+   transit-sequence 寫 `html { view-transition-name: none }`，
+   把整頁快照關掉，因為它要讓框架元素單獨飛。
+
+   這一份不關。原因是實測結果：
+   首頁與內頁的整頁高度差 3912px（2633 → 6545），
+   而配對的只有那一組圖與標題 —— 其餘內容（導覽、頁尾、其他文章）
+   是真的換掉了。關掉 root 快照會讓那些東西「瞬間換」，
+   與那一組平滑移動的元素並列時反而更突兀。
+
+   🔴 判準：**配對元素佔畫面的比例**。
+      佔大半（框架元素）→ 關掉 root，讓它們主導。
+      只佔一小塊（一則清單項）→ 留著 root，讓它當背景的交叉淡化。
+   ========================================================== */
+
+/* 轉場進行中不要吃掉點擊 —— 快照是浮在上面的圖層。 */
+::view-transition {
+  pointer-events: none;
+}
+
+/* ==========================================================
+   3. 配對的縮圖：形狀會變 → 用變形
+   ----------------------------------------------------------
+   實測 180×161（3:2 裁切）→ 920×360。長寬比與尺寸都變，
+   所以這裡要關掉預設的交叉淡化，讓它是「一張圖在變形」。
+
+   🔴 `animation: none` 的作用是把「舊圖淡出、新圖淡入」關掉。
+      關掉後兩張快照都維持不透明、各自被拉伸到群組當前尺寸 ——
+      看到的是一個東西在長大，不是兩張圖互換。
+
+   🔴 `object-fit: cover` 配 `object-position: center`：
+      原站縮圖本來就是 `object-fit: cover` 裁切的，
+      用 fill 會在變形過程中把圖壓扁。
+      ⚠ 這與 transit-sequence 的站名用 `fill` 不同 ——
+        那裡是文字（要貼齊左下基線），這裡是照片（要保持比例）。
+   ========================================================== */
+@media not (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.rp-figure) {
+    overflow: clip;
+    animation-duration: var(--rp-dur-morph);
+    animation-timing-function: var(--rp-ease-inout);
+  }
+  ::view-transition-image-pair(.rp-figure) {
+    isolation: isolate;
+    overflow: clip;
+  }
+  ::view-transition-old(.rp-figure),
+  ::view-transition-new(.rp-figure) {
+    animation: none;
+    mix-blend-mode: normal;
+    inset: 0;
+    block-size: 100%;
+    inline-size: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+/* ==========================================================
+   4. 配對的標題：字級差 5.5 倍 → 也用變形，但對齊方式不同
+   ----------------------------------------------------------
+   實測 16px → 88px。文字在變形時的陷阱是**基線會漂**：
+   兩張快照是點陣圖，拉伸時如果對齊中心，
+   讀者會看到字先往上飄再落下。
+
+   🔴 `object-position: left top` 讓兩張快照在整段動畫中
+      都貼齊左上角，於是第一個字的位置是連續的。
+      ⚠ transit-sequence 用 `left bottom`（那裡是單行站名，
+        基線在底部）；這裡是可能換行的標題，第一行的頂才是錨點。
+   ========================================================== */
+@media not (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.rp-headline) {
+    overflow: clip;
+    animation-duration: var(--rp-dur-morph);
+    animation-timing-function: var(--rp-ease-inout);
+  }
+  ::view-transition-image-pair(.rp-headline) {
+    isolation: isolate;
+    overflow: clip;
+  }
+  ::view-transition-old(.rp-headline),
+  ::view-transition-new(.rp-headline) {
+    animation: none;
+    mix-blend-mode: normal;
+    inset: 0;
+    block-size: 100%;
+    inline-size: 100%;
+    object-fit: fill;
+    object-position: left top;
+  }
+}
+
+/* ==========================================================
+   ⚠ 上面兩段用的是 `::view-transition-group(.rp-figure)` —— class 選擇器。
+     但檔頭說「原站沒有用 view-transition-class」，兩者矛盾嗎？不矛盾：
+
+     原站的 name 是由資料生成的（`contrast-color-img`），
+     所以它**沒辦法在 CSS 裡逐一寫規則** —— 也就等於沒有辦法
+     為那些元素設定任何轉場參數，只能吃瀏覽器預設。
+
+     🔴 本 bundle 在這裡**多做了一件原站沒做的事**，並明確標示：
+        用 `view-transition-class` 給那些動態具名的元素一個**分類**，
+        於是參數可以寫一次套用全部。
+        名字仍然由資料生成（身分），class 由樣式決定（分類）——
+        這正是 class 與 name 分工的用途。
+
+     這算「改了原站」嗎？算。所以寫在這裡而不是藏起來。
+     判準：原站的**主張**（清單項與內頁互為同一物件）沒有被改動；
+     改的是「用什麼手段把參數套上去」，而原站的手段是「套不上去」。
+   ========================================================== */
+.rp-card-figure {
+  view-transition-class: rp-figure;
+}
+.rp-card-headline,
+.rp-post-headline {
+  view-transition-class: rp-headline;
+}
+.rp-post-figure {
+  view-transition-class: rp-figure;
+}
+
+/* ---------- 5. 減少動態：硬停 ----------
+ * 🔴 不是「放慢」。跨頁轉場的本質是大範圍位移（實測 7977px），
+ *   對前庭敏感的人沒有溫和版本。
+ *   ⚠ 第 1 段的 @view-transition 已經在 reduce 下不啟用了，
+ *     這一段是第二道保險：同文件轉場（JS 呼叫的）也要停。 */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================
+   6. 同文件轉場（SPA 式）的掛勾
+   ----------------------------------------------------------
+   跨文件由 @view-transition 自動接管，不需要 JS。
+   「在同一頁內換掉一段內容」要手動呼叫：
+
+     document.startViewTransition(() => { ...改 DOM... })
+
+   元件庫的 RelayPassage.swap() 是這件事的封裝，
+   並且**在不支援的瀏覽器上直接執行 DOM 變更**（不是不做）。
+
+   ⚠ 支援度（沿用 transit-sequence 2026-09-25 查證的 MDN 原文）：
+     - `document.startViewTransition()`（同文件 / SPA）
+       Baseline 2025 — Newly available
+     - `@view-transition`（跨文件 / MPA）
+       Limited availability —— MDN 明說「not Baseline」。
+     🔴 兩層支援度不同，不要一起講成「支援了」。
+     🔴 未支援時不需要 polyfill，也不該加 —— 降級本身就是可用狀態。
+
+   ⚠ 跨文件轉場**只在同源之間發生**，且 push/replace 必須由
+     使用者與頁面內容互動觸發。
+
+   🔴 本 bundle 特有的一個坑（因為 name 是資料生成的）：
+      清單頁與內頁必須用**同一套 slug 規則**產生名字。
+      兩邊各寫一次字串拼接 → 早晚會不一致，而不一致的症狀是
+      「轉場就是沒發生」，沒有任何錯誤訊息。
+      → 元件庫提供 `RelayPassage.names(slug)` 作為單一來源，
+        examples/ 的兩個頁面都呼叫它。
+   ========================================================== */

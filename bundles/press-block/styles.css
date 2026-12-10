@@ -1,0 +1,111 @@
+/* ==========================================================
+   Press Block Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → spacing → typography
+     （typography 用到 spacing 的 --space-* 與 colors 的 --foreground）
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/typography.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { max-width: 100%; overflow-x: hidden; }
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- 連結 ----------
+   實測 a 靜止色為繼承（#000000），非藍色。 */
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+/* ---------- 焦點 ----------
+   🔴 用 --ring 而不是 --border：
+   深色模式下 --border 仍是純黑（見 colors.css），
+   黑框在深底上看不見，所以對焦環是唯一在 .dark 換成白的變數。
+   這是原站刻意的區分，本 bundle 保留。 */
+:focus-visible {
+  outline: var(--border-width) solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---------- 版面 ----------
+   實測 containerMaxWidth 1300px。 */
+.pb-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+/* ---------- 斷點 ----------
+   responsive.json 實測 media query：640 / 768 / 1024 / 1280 / 1536，
+   其中「真的換版」的只有 768 與 1024（effectiveBreakpoints）：
+     768px  ：一行欄數 1 → 2
+     1024px ：主要換內距與導覽排列
+   ⚠ 這是 Tailwind 預設斷點組，不是原站自訂的 —— 照抄即可。 */
+
+/* ---------- 網格 ---------- */
+.pb-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+@media (min-width: 768px) {
+  .pb-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .pb-grid-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- 紙紋背景（原站原文） ----------
+   實測 gradients 只有一組，是 1px 的網格線：
+     linear-gradient(90deg, rgba(128,128,128,.2) 1px, transparent 0),
+     linear-gradient(rgba(128,128,128,.2) 1px, transparent 0)
+   原站用它當頁面底紋，強化「方格紙」的印刷感。 */
+.pb-graph-paper {
+  background-image:
+    linear-gradient(90deg, rgba(128, 128, 128, .2) 1px, rgba(0, 0, 0, 0) 0),
+    linear-gradient(rgba(128, 128, 128, .2) 1px, rgba(0, 0, 0, 0) 0);
+  background-size: 20px 20px;
+}
+
+/* ---------- 跑馬燈（原站原文 keyframes） ----------
+   實測 22 組自訂動畫中，marquee / marquee2 是版面級的，
+   其餘 20 組屬於 Radix / Sonner 元件庫的進出場，不是本站設計語言。
+   ⚠ 只收這兩組，不要把元件庫的動畫當成原站識別。 */
+@keyframes marquee  { from { transform: translateX(0);     } to { transform: translateX(-100%); } }
+@keyframes marquee2 { from { transform: translateX(100%);  } to { transform: translateX(0);     } }
+
+.pb-marquee {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  border-block: var(--border-width) solid var(--border);
+  background: var(--main);
+  color: var(--main-foreground);
+  font-weight: var(--heading-font-weight);
+  white-space: nowrap;
+}
+.pb-marquee > * {
+  padding-block: var(--space-5);
+  animation: marquee 15s linear infinite;
+}
+.pb-marquee > *:nth-child(2) { animation-name: marquee2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-marquee > * { animation: none; }
+}

@@ -1,0 +1,258 @@
+{
+  "slug": "stateofcss",
+  "verifiedAt": "2026-10-29T19:32:32.305Z",
+  "source": "State of CSS 2024: Features",
+  "baseline": {
+    "frozen": false,
+    "capturedAt": "2026-10-29T19:05:29.124Z",
+    "ageDays": 0,
+    "updateCount": 0
+  },
+  "scores": {
+    "色彩基準": "2/2",
+    "原站主色覆蓋": "5/5",
+    "排版": "3/3（2 項原站無對應樣本，無法驗證）",
+    "圓角": "通過",
+    "特徵CSS": "2/3"
+  },
+  "issues": [
+    "特徵 CSS「box-shadow」有寫但在探針頁沒生效——選擇器可能對不上"
+  ],
+  "detail": {
+    "colorChecks": [
+      {
+        "item": "頁面底色",
+        "original": "#272325",
+        "reproduced": "#272325",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "item": "頁面文字色",
+        "original": "#FFF6E6",
+        "reproduced": "#FFF6E6",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "originalColorCoverage": [
+      {
+        "originalColor": "#272325",
+        "nearestToken": "background",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#129DC0",
+        "nearestToken": "primary",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#314448",
+        "nearestToken": "surface",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#AEEFFF",
+        "nearestToken": "secondary",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#5CE593",
+        "nearestToken": "positive",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "typography": [
+      {
+        "item": "h1",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "字級一致但行高差距大：同一標籤在原站有多種用途，擷取時只留一個代表",
+        "original": {
+          "fontSize": "80px",
+          "fontWeight": "700",
+          "lineHeight": 1.7
+        },
+        "reproduced": {
+          "fontSize": "80px",
+          "fontWeight": "400",
+          "lineHeight": 1
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": -0.7,
+        "weightMatch": false,
+        "ok": null
+      },
+      {
+        "item": "h2",
+        "matchedAgainst": "h4",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對且字級差距大：原站沒有這個階層的樣本",
+        "original": {
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "lineHeight": 1.7
+        },
+        "reproduced": {
+          "fontSize": "40px",
+          "fontWeight": "400",
+          "lineHeight": 1.1
+        },
+        "fontSizeDiffPct": 166.7,
+        "lineHeightDiff": -0.6,
+        "weightMatch": false,
+        "ok": null
+      },
+      {
+        "item": "h3",
+        "matchedAgainst": "h3",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "14.4px",
+          "fontWeight": "400",
+          "lineHeight": 1.7
+        },
+        "reproduced": {
+          "fontSize": "14.4px",
+          "fontWeight": "400",
+          "lineHeight": 1.7
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "p",
+        "matchedAgainst": "p",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "15px",
+          "fontWeight": "300",
+          "lineHeight": 1.8
+        },
+        "reproduced": {
+          "fontSize": "15px",
+          "fontWeight": "300",
+          "lineHeight": 1.8
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "body",
+        "matchedAgainst": "body",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "15px",
+          "fontWeight": "300",
+          "lineHeight": 1.7
+        },
+        "reproduced": {
+          "fontSize": "15px",
+          "fontWeight": "300",
+          "lineHeight": 1.8
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0.1,
+        "weightMatch": true,
+        "ok": true
+      }
+    ],
+    "radius": {
+      "originalDominant": [
+        "0px",
+        "pill/full",
+        "100%",
+        "2px"
+      ],
+      "reproduced": [
+        "500px",
+        "5px",
+        "0px"
+      ],
+      "originalAllZero": false,
+      "reproducedAllZero": false,
+      "svgShapedCount": 0,
+      "ok": true,
+      "note": null
+    },
+    "components": [
+      {
+        "item": "button-primary",
+        "reproducedBg": "#272325",
+        "nearestOriginalBg": "#272325",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "500px"
+      },
+      {
+        "item": "button",
+        "reproducedBg": "#272325",
+        "nearestOriginalBg": "#272325",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "500px"
+      }
+    ],
+    "signatureCSS": [
+      {
+        "feature": "box-shadow",
+        "present": true,
+        "applied": false,
+        "ok": false
+      },
+      {
+        "feature": "hover/focus 狀態",
+        "present": true,
+        "applied": null,
+        "ok": true
+      },
+      {
+        "feature": "元件邊框",
+        "present": true,
+        "applied": true,
+        "ok": true
+      }
+    ]
+  },
+  "files": {
+    "probe": "probe.html",
+    "probeScreenshot": "probe.png",
+    "originalScreenshot": "../../captures/stateofcss/viewport.png"
+  }
+}

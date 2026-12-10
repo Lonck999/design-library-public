@@ -1,0 +1,131 @@
+/* ══════════════════════════════════════════════════════════════
+   xheight-tie — 排版本體（🔴 本份識別度都在這支）
+
+   三件事，全部「問字型要數字」：
+   ① x-height 用 font-size-adjust 鎖住，**依字重角色分三檔**
+   ② 段距 0.5lh —— 「這個元素自己行高的一半」，字級怎麼變都對
+   ③ icon 尺寸 1.25cap、垂直位移 calc(0.5ex − 0.5cap) —— 對齊小寫字母中線，
+      不對齊行盒中線；放大鏡反號（0.5cap − 0.5ex）往下壓一點
+
+   🔴 規則 ① 有一個副作用要知道（原站實測 ⑦）：
+      @font-face 的 size-adjust: 95.2%（Plex Sans 配 Literata）在**沒有**
+      font-size-adjust 的元素上有效（寬度比 0.952），但在繼承了
+      font-size-adjust 的元素上**被完全抵銷**（寬度比 1.0000）——
+      font-size-adjust 量的是「調過 size-adjust 之後」的 x-height，再拉回同一個比例。
+      ⇒ 兩者只需要一個；本份只留 font-size-adjust，不寫 @font-face size-adjust。
+   ══════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: none; text-size-adjust: none; }
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+  background: var(--xt-page-bg);
+  color: var(--xt-page);
+  font-family: var(--xt-font-body);
+  font-size: var(--xt-step-0);
+  line-height: var(--xt-lh-body);
+  font-weight: calc(var(--xt-w-body) * var(--xt-weight-factor));
+  /* ① 內文 x-height */
+  font-size-adjust: var(--xt-xh-body);
+  orphans: 2;
+  widows: 2;
+}
+
+h1, h2, h3, h4, h5, h6, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+
+/* ① 依字重角色分檔 —— 字重越重、比例越高 */
+h1 {
+  font-family: var(--xt-font-h1);
+  font-size: calc(var(--xt-step-8) + 1.75vh);
+  line-height: var(--xt-lh-h1);
+  font-weight: calc(var(--xt-w-h1) * var(--xt-weight-factor));
+  font-size-adjust: var(--xt-xh-display);
+  color: var(--xt-h1);
+  text-align: center;
+  margin-block-end: max(1.5em, 7vh);
+  padding-inline: max(5%, var(--xt-flow));
+  font-variant-ligatures: discretionary-ligatures;
+  text-wrap: balance;
+}
+h1 span { color: var(--xt-h1-span); }
+
+h2, h3, strong, b { font-size-adjust: var(--xt-xh-strong); }
+
+h2 { font-size: var(--xt-step-4); line-height: var(--xt-lh-h2); font-weight: calc(var(--xt-w-h2) * var(--xt-weight-factor)); }
+h3 { font-size: var(--xt-step-2); line-height: var(--xt-lh-h3); font-weight: calc(var(--xt-w-h3) * var(--xt-weight-factor)); text-wrap: pretty; }
+h4, h5, h6 { font-size: var(--xt-step-0); font-weight: calc(var(--xt-w-h4) * var(--xt-weight-factor)); }
+strong, b { font-weight: calc(var(--xt-w-b) * var(--xt-weight-factor)); }
+
+h1, h2, h3, h4, h5, h6, figure, table { break-inside: avoid; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+
+/* ② 段距：0.5lh。標題用自己的行高當間距單位，下方只留 1/4 */
+.xt-stack > * + * { margin-block-start: var(--xt-flow); }
+.xt-stack * + h2 { margin-block-start: var(--xt-lh-h2); margin-block-end: calc(var(--xt-lh-h2) / 4); }
+.xt-stack * + h3 { margin-block-start: var(--xt-lh-h3); margin-block-end: calc(var(--xt-lh-h3) / 4); }
+.xt-stack :is(h2, h3, h4) + p { margin-block-start: 0; }
+
+/* 版心：內容寬 36 個 step-0；左右留白也是 0.5lh */
+.xt-center > * {
+  box-sizing: content-box;
+  margin-inline: auto;
+  max-inline-size: var(--xt-measure);
+  padding-inline: var(--xt-flow);
+}
+
+/* ③ icon：尺寸 1.25cap，位移問 ex 與 cap 的差 */
+.xt-icon { --xt-icon-size: 1.25cap; }
+.xt-icon > a, a.xt-icon {
+  display: grid;
+  grid-template-columns: var(--xt-icon-size, 1em) 1fr;
+  align-items: center;
+  gap: 0.5em;
+}
+.xt-icon svg {
+  inline-size: var(--xt-icon-size);
+  block-size: var(--xt-icon-size);
+  justify-self: center;
+  translate: 0 var(--xt-icon-nudge);
+}
+/* 放大鏡的視覺重心在上半（圓圈），反號往下壓 */
+.xt-searchlink svg { translate: 0 calc(0.5cap - 0.5ex); }
+
+/* 連結：底線降到 0.15em，顏色用半透明 token —— 色值換主題時線也跟著走 */
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-color: var(--xt-linkline);
+  transition: color .25s ease, text-decoration-color .25s ease, opacity .25s ease;
+}
+a:hover, a:focus-visible { color: var(--xt-link-hover); text-decoration-color: var(--xt-linkline-hover); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+code, kbd, samp, var, pre {
+  font-family: var(--xt-font-mono);
+  font-weight: calc(var(--xt-w-mono) * var(--xt-weight-factor));
+  font-style: normal;
+  color: var(--xt-note);
+  hyphens: manual;
+}
+
+/* 內文自動斷字（原站 893～907 行逐字） */
+article :is(p, li, dl, blockquote) {
+  hyphens: auto;
+  hyphenate-limit-chars: 7 4 3;
+  -webkit-hyphenate-limit-before: 4;
+  -webkit-hyphenate-limit-after: 3;
+}
+
+/* 小型大寫縮寫 */
+abbr.c2sc { font-variant-caps: all-small-caps; letter-spacing: .03em; text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+}

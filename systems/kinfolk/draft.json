@@ -1,0 +1,613 @@
+{
+  "slug": "kinfolk",
+  "source": {
+    "url": "https://api.example.com/",
+    "title": "Home - Kinfolk",
+    "capturedAt": "2026-09-09T14:01:14.082Z",
+    "style": "japanese-minimal",
+    "note": "2026-08-28 重抓：修正 shadow DOM 穿透與第三方排除後複驗"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-09-11T10:01:49.346Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "light",
+    "pageBackground": "#FFFFFF",
+    "pageBackgroundFrom": "main.[",
+    "pageBackgroundImage": "none",
+    "pageInk": "#000000",
+    "bodyContrast": 21
+  },
+  "palette": [
+    {
+      "hex": "#DBDED5",
+      "hsl": {
+        "h": 80,
+        "s": 12,
+        "l": 85.3
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 9085,
+      "contrastOnPageBg": 1.36,
+      "isNeutral": false
+    },
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "button-text",
+        "background",
+        "text",
+        "border",
+        "button-bg"
+      ],
+      "weight": 5227,
+      "contrastOnPageBg": 1,
+      "isNeutral": true
+    },
+    {
+      "hex": "#000000",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+      },
+      "usedAs": [
+        "background",
+        "text",
+        "border",
+        "button-text",
+        "button-bg",
+        "card-bg"
+      ],
+      "weight": 2490,
+      "contrastOnPageBg": 21,
+      "isNeutral": true
+    },
+    {
+      "hex": "#F7F7F7",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 96.9
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 1296,
+      "contrastOnPageBg": 1.07,
+      "isNeutral": true
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#DBDED5",
+      "hsl": {
+        "h": 80,
+        "s": 12,
+        "l": 85.3
+      },
+      "usedAs": [
+        "background"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "Kinfolk-Sans, sans-serif",
+    "monoStack": null,
+    "allStacks": [
+      {
+        "stack": "Kinfolk-Sans, sans-serif",
+        "count": 146
+      },
+      {
+        "stack": "Kinfolk-Serif-Deck, serif",
+        "count": 54
+      },
+      {
+        "stack": "Kinfolk-Serif-Text, serif",
+        "count": 28
+      },
+      {
+        "stack": "Kinfolk-Serif-Display, serif",
+        "count": 1
+      }
+    ],
+    "elements": {
+      "h1": {
+        "fontFamily": "Kinfolk-Serif-Display, serif",
+        "fontSize": "20px",
+        "fontWeight": "400",
+        "lineHeight": "17px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 0.85
+      },
+      "h2": {
+        "fontFamily": "Kinfolk-Serif-Deck, serif",
+        "fontSize": "50px",
+        "fontWeight": "400",
+        "lineHeight": "52px",
+        "letterSpacing": "-0.5px",
+        "textTransform": "uppercase",
+        "lineHeightRatio": 1.04
+      },
+      "h3": {
+        "fontFamily": "Kinfolk-Serif-Deck, serif",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "38px",
+        "letterSpacing": "-0.16px",
+        "textTransform": "uppercase",
+        "lineHeightRatio": 1.19
+      },
+      "h4": {
+        "fontFamily": "Kinfolk-Serif-Deck, serif",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "38px",
+        "letterSpacing": "-0.16px",
+        "textTransform": null,
+        "lineHeightRatio": 1.19
+      },
+      "p": {
+        "fontFamily": "Kinfolk-Serif-Text, serif",
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.33
+      },
+      "a": {
+        "fontFamily": "Kinfolk-Serif-Text, serif",
+        "fontSize": "20px",
+        "fontWeight": "400",
+        "lineHeight": "30px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "button": {
+        "fontFamily": "Arial",
+        "fontSize": "13.3333px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      },
+      "li": {
+        "fontFamily": "Kinfolk-Serif-Text, serif",
+        "fontSize": "20px",
+        "fontWeight": "400",
+        "lineHeight": "30px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "body": {
+        "fontFamily": "Kinfolk-Serif-Text, serif",
+        "fontSize": "20px",
+        "fontWeight": "400",
+        "lineHeight": "30px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      }
+    }
+  },
+  "spacing": {
+    "base": 5,
+    "baseConfidence": 0.65,
+    "steps": [
+      2,
+      4,
+      15,
+      20,
+      25,
+      30,
+      40,
+      60,
+      80,
+      110
+    ],
+    "sampleCount": 10,
+    "sampleWeight": 113,
+    "measured": true,
+    "containerMaxWidth": 1372
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 1,
+    "steps": [
+      0,
+      2
+    ],
+    "sampleCount": 2,
+    "sampleWeight": 1009,
+    "measured": true,
+    "hasPill": false,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "Subscribe Now",
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "2px",
+        "padding": "4px 8px 4px 8px",
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "letterSpacing": "0.15px",
+        "textTransform": null,
+        "border": "1px solid rgb(255, 255, 255)",
+        "boxShadow": null,
+        "transition": "opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1)",
+        "contrast": 1,
+        "contrastBasis": "page-background"
+      },
+      {
+        "sample": "View Cart",
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "textColor": "#000000",
+        "borderRadius": "0px",
+        "padding": "9px 30px 7px 30px",
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(0, 0, 0)",
+        "boxShadow": null,
+        "transition": "opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1)",
+        "contrast": 21,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Checkout",
+        "backgroundColor": "#000000",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "0px",
+        "padding": "9px 30px 7px 30px",
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(0, 0, 0)",
+        "boxShadow": null,
+        "transition": "background-color 0.4s, color 0.4s, opacity 0.4s",
+        "contrast": 21,
+        "contrastBasis": "own-background"
+      }
+    ],
+    "cards": [
+      {
+        "backgroundColor": "#000000",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      }
+    ]
+  },
+  "signature": {
+    "notes": [
+      "hover/active 有位移或縮放（實體按壓感）",
+      "原站有 19 組自訂 CSS 動畫（components-animate__appear-animation, components-animate__slide-in-animation, components-animate__loading, components-button__busy-animation, slide-in-left, slide-in-right, slide-out-left, slide-out-right, fade-in, fade-out, __wp-base-styles-fade-in, __wp-base-styles-fade-out, components-modal__appear-animation, components-modal__disappear-animation, components-resizable-box__top-bottom-animation, components-resizable-box__left-right-animation, components-button__appear-animation, components-validated-control__indicator-jump, fadeIn）——可完整複製，務必寫進特徵 CSS",
+      "SVG 路徑描繪動畫（stroke-dashoffset）——純 CSS，可複製",
+      "⚠ 頁面含 canvas/video（0/2）——那是程式繪圖或影片，不是設計系統的一部分"
+    ],
+    "css": {
+      "transitions": [
+        "opacity | 0.5s | cubic-bezier(0.25, 1, 0.5, 1)",
+        "opacity, transform, color | 0.4s, 0.4s, 0.4s | ease, ease, ease",
+        "opacity | 1.2s | cubic-bezier(0.25, 1, 0.5, 1)",
+        "opacity, color | 0.5s, 0.5s | cubic-bezier(0.25, 1, 0.5, 1), cubic-bezier(0.25, 1, 0.5, 1)"
+      ],
+      "interactionStates": [
+        {
+          "selector": ".components-autocomplete__result.components-button:focus:not(:disabled)",
+          "declarations": {
+            "box-shadow": "inset 0 0 0 1px #fff,0 0 0 var(--wp-admin-border-width-focus) var(--wp-admin-theme-color)",
+            "outline-color": "transparent",
+            "outline-style": "solid",
+            "outline-width": "2px"
+          }
+        },
+        {
+          "selector": ".components-button:focus:is(a)",
+          "declarations": {
+            "box-shadow": "none"
+          }
+        },
+        {
+          "selector": ".components-button:focus",
+          "declarations": {
+            "outline-color": "initial",
+            "outline-style": "none",
+            "outline-width": "initial"
+          }
+        },
+        {
+          "selector": ".components-button:focus:not(:active)",
+          "declarations": {
+            "outline-color": "",
+            "outline-style": "",
+            "outline-width": "",
+            "outline-offset": "var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px))"
+          }
+        },
+        {
+          "selector": ".components-button:hover:not(:disabled, [aria-disabled=\"true\"]), .components-button[aria-expanded=\"true\"]",
+          "declarations": {
+            "color": "var(--wp-components-color-accent,var(--wp-admin-theme-color,#3858e9))"
+          }
+        },
+        {
+          "selector": ".components-button.is-primary, .components-button.is-primary:hover:not(:disabled)",
+          "declarations": {
+            "color": "var(--wp-components-color-accent-inverted,var(--wpds-color-foreground-interactive-brand-strong,#fff)"
+          }
+        },
+        {
+          "selector": ".components-button.is-primary:hover:not(:disabled)",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": ""
+          }
+        },
+        {
+          "selector": ".components-button.is-primary:active:not(:disabled)",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "color": "var(--wp-components-color-accent-inverted,var(--wpds-color-foreground-interactive-brand-strong,#fff)"
+          }
+        },
+        {
+          "selector": ".components-button.is-primary:disabled, .components-button.is-primary:disabled:active:enabled, .components-but",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "color": "rgba(255, 255, 255, 0.4)"
+          }
+        },
+        {
+          "selector": ".components-button.is-secondary:disabled, .components-button.is-secondary[aria-disabled=\"true\"], .components-b",
+          "declarations": {
+            "background-image": "initial",
+            "background-position-x": "initial",
+            "background-position-y": "initial",
+            "background-size": "initial",
+            "background-repeat": "initial",
+            "background-attachment": "initial",
+            "background-origin": "initial",
+            "background-clip": "initial",
+            "background-color": "transparent",
+            "color": "rgb(148, 148, 148)",
+            "transform": "none"
+          }
+        },
+        {
+          "selector": ".components-button.is-secondary:active:not(:disabled)",
+          "declarations": {
+            "border-top-color": "transparent",
+            "border-right-color": "transparent",
+            "border-bottom-color": "transparent",
+            "border-left-color": "transparent"
+          }
+        },
+        {
+          "selector": ".components-button.is-secondary:hover:not(:disabled, [aria-disabled=\"true\"], .is-pressed)",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": "",
+            "color": "var(--wp-components-color-accent-darker-20,var(--wp-admin-theme-color-darker-20,#183ad6))"
+          }
+        },
+        {
+          "selector": ".components-button.is-secondary:focus:not(:active)",
+          "declarations": {
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": ""
+          }
+        },
+        {
+          "selector": ".components-button.is-secondary:disabled:not(:focus), .components-button.is-secondary[aria-disabled=\"true\"]:ho",
+          "declarations": {
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": ""
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "components-animate__appear-animation",
+          "css": "@keyframes components-animate__appear-animation { \n  0% { transform: translateY(-2em) scaleY(0) scaleX(0); }\n  100% { transform: translateY(0px) scaleY(1) scaleX(1); }\n}"
+        },
+        {
+          "name": "components-animate__slide-in-animation",
+          "css": "@keyframes components-animate__slide-in-animation { \n  100% { transform: translateX(0px); }\n}"
+        },
+        {
+          "name": "components-animate__loading",
+          "css": "@keyframes components-animate__loading { \n  0% { opacity: 0.5; }\n  50% { opacity: 1; }\n  100% { opacity: 0.5; }\n}"
+        },
+        {
+          "name": "components-button__busy-animation",
+          "css": "@keyframes components-button__busy-animation { \n  0% { background-position: 200px 0px; }\n}"
+        },
+        {
+          "name": "slide-in-left",
+          "css": "@keyframes slide-in-left { \n  0% { transform: translateX(-100%); }\n  100% { transform: translateX(0px); }\n}"
+        },
+        {
+          "name": "slide-in-right",
+          "css": "@keyframes slide-in-right { \n  0% { transform: translateX(100%); }\n  100% { transform: translateX(0px); }\n}"
+        },
+        {
+          "name": "slide-out-left",
+          "css": "@keyframes slide-out-left { \n  0% { transform: translateX(0px); }\n  100% { transform: translateX(-100%); }\n}"
+        },
+        {
+          "name": "slide-out-right",
+          "css": "@keyframes slide-out-right { \n  0% { transform: translateX(0px); }\n  100% { transform: translateX(100%); }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": ".components-animate__appear",
+          "animation": "0.1s cubic-bezier(0, 0, 0.2, 1) 0s 1 normal forwards running components-animate__appear-animation"
+        },
+        {
+          "selector": ".components-animate__slide-in",
+          "animation": "0.1s cubic-bezier(0, 0, 0.2, 1) 0s 1 normal forwards running components-animate__slide-in-animation"
+        },
+        {
+          "selector": ".components-animate__loading",
+          "animation": "1.6s ease-in-out 0s infinite normal none running components-animate__loading"
+        },
+        {
+          "selector": ".components-button.is-busy, .components-button.is-secondary.is-busy, .components-button.is-secondary.is-busy:disabled, .components-button.is",
+          "animation": "2.5s linear 0s infinite normal none running components-button__busy-animation"
+        },
+        {
+          "selector": ".components-calendar[dir=\"rtl\"] .components-calendar__weeks-after-enter, .components-calendar__weeks-before-enter",
+          "animation": "slide-in-left"
+        },
+        {
+          "selector": ".components-calendar[dir=\"rtl\"] .components-calendar__weeks-after-exit, .components-calendar__weeks-before-exit",
+          "animation": "slide-out-left"
+        },
+        {
+          "selector": ".components-calendar[dir=\"rtl\"] .components-calendar__weeks-before-enter, .components-calendar__weeks-after-enter",
+          "animation": "slide-in-right"
+        },
+        {
+          "selector": ".components-calendar[dir=\"rtl\"] .components-calendar__weeks-before-exit, .components-calendar__weeks-after-exit",
+          "animation": "slide-out-right"
+        },
+        {
+          "selector": ".components-calendar__caption-after-enter",
+          "animation": "fade-in"
+        },
+        {
+          "selector": ".components-calendar__caption-after-exit",
+          "animation": "fade-out"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 19,
+      "frameworkKeyframes": 0,
+      "jsLibs": [],
+      "svgCount": 13,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 179,
+    "colorVars": {
+      "--wpds-color-background-surface-neutral": "#fcfcfc",
+      "--wpds-color-background-surface-neutral-strong": "#fff",
+      "--wpds-color-background-surface-neutral-weak": "#f4f4f4",
+      "--wpds-color-background-surface-brand": "#ecf0fa",
+      "--wpds-color-background-surface-success": "#c6f7cd",
+      "--wpds-color-background-surface-success-weak": "#ebffed",
+      "--wpds-color-background-surface-info": "#deebfa",
+      "--wpds-color-background-surface-info-weak": "#f3f9ff",
+      "--wpds-color-background-surface-warning": "#fde6be",
+      "--wpds-color-background-surface-warning-weak": "#fff7e1",
+      "--wpds-color-background-surface-caution": "#fee995",
+      "--wpds-color-background-surface-caution-weak": "#fff9ca",
+      "--wpds-color-background-surface-error": "#f6e6e3",
+      "--wpds-color-background-surface-error-weak": "#fff6f5",
+      "--wpds-color-background-interactive-neutral-strong": "#2d2d2d",
+      "--wpds-color-background-interactive-neutral-strong-active": "#1e1e1e",
+      "--wpds-color-background-interactive-neutral-strong-disabled": "#e6e6e6",
+      "--wpds-color-background-interactive-neutral-weak": "#0000",
+      "--wpds-color-background-interactive-neutral-weak-active": "#ededed",
+      "--wpds-color-background-interactive-neutral-weak-disabled": "#0000",
+      "--wpds-color-background-interactive-brand-strong": "#3858e9",
+      "--wpds-color-background-interactive-brand-strong-active": "#2e49d9",
+      "--wpds-color-background-interactive-brand-strong-disabled": "#e6e6e6",
+      "--wpds-color-background-interactive-brand-weak": "#0000",
+      "--wpds-color-background-interactive-brand-weak-active": "#e6eaf4",
+      "--wpds-color-background-interactive-brand-weak-disabled": "#0000",
+      "--wpds-color-background-interactive-error": "#0000",
+      "--wpds-color-background-interactive-error-active": "#fff6f5",
+      "--wpds-color-background-interactive-error-disabled": "#0000",
+      "--wpds-color-background-interactive-error-strong": "#cc1818",
+      "--wpds-color-background-interactive-error-strong-active": "#b90000",
+      "--wpds-color-background-interactive-error-strong-disabled": "#e6e6e6",
+      "--wpds-color-background-interactive-error-weak": "#0000",
+      "--wpds-color-background-interactive-error-weak-active": "#f6e6e3",
+      "--wpds-color-background-interactive-error-weak-disabled": "#0000",
+      "--wpds-color-background-track-neutral-weak": "#f0f0f0",
+      "--wpds-color-background-track-neutral": "#dbdbdb",
+      "--wpds-color-background-thumb-neutral-weak": "#8d8d8d",
+      "--wpds-color-background-thumb-neutral-weak-active": "#6e6e6e",
+      "--wpds-color-background-thumb-brand": "#3858e9"
+    }
+  },
+  "warnings": [
+    "間距基數 5px 信心偏低（0.65，樣本 10 個 / 加權 113），尺標可能不規則",
+    "1 個按鈕文字對比低於 WCAG AA 4.5:1"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

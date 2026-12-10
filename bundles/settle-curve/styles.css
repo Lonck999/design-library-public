@@ -1,0 +1,19 @@
+/* ══════════════════════════════════════════════════════════════
+   Settle Curve — 單一入口
+   拆解自 clerk.com 首頁，擷取 2026-11-11。
+   風格分類 spring-eased —— 第 1 份。
+
+   > 曲線不是挑出來的，是彈簧算出來的。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css       原站灰階（gray-50…950），.dark 切換
+   2. tokens/scale.css        系統字堆疊（原站商用字型不散布，見 .no-webfonts）、尺標
+   3. tokens/spring.css       🔴 本份識別度：7 條彈簧取樣的 linear() 曲線＋成對時長
+   4. components/layout.css   玻璃膠囊、泡泡疊、卡片、手風琴（靜態外觀）
+   5. tokens/motion.css       🔴 動作：只讀 spring.css，包在 prefers-reduced-motion: no-preference（必須最後）
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/spring.css");
+@import url("components/layout.css");
+@import url("tokens/motion.css");

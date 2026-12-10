@@ -1,0 +1,98 @@
+/* ══════════════════════════════════════════════════════════════
+   Chain Brake — 尺標 / 圓角 / 動態 / 字體
+   拆解自 heroui.com，擷取 2026-10-10。
+   風格分類 scroll-boundary —— 第 1 份（1/2）
+
+   全部來自 `systems/chain-brake/draft.json` 的實測，不是我挑的數字。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 間距：基數 4px（信心 0.89，樣本 11）────────────────────────
+     實測尺標 [2, 4, 6, 8, 10, 12, 16, 20, 32, 40]。
+     ⚠️ 2 與 6 與 10 不是 4 的倍數 —— 它們是真的量到的值
+        （HeroUI 是 Tailwind v4，`--spacing` 0.25rem 的半階在用）。
+        照抄而不是四捨五入成「漂亮的尺標」。 */
+  --cb-space-0: 0;
+  --cb-space-05: 2px;
+  --cb-space-1: 4px;
+  --cb-space-15: 6px;
+  --cb-space-2: 8px;
+  --cb-space-25: 10px;
+  --cb-space-3: 12px;
+  --cb-space-4: 16px;
+  --cb-space-5: 20px;
+  --cb-space-8: 32px;
+  --cb-space-10: 40px;
+
+  /* 原站 container max-width 實測 1400px */
+  --cb-container: 1400px;
+
+  /* ── 圓角：基數 8px（信心 0.93，樣本 7）───────────────────────── */
+  --cb-radius-0: 0;
+  --cb-radius-sm: 6px;
+  --cb-radius: 8px;
+  --cb-radius-md: 12px;
+  --cb-radius-lg: 16px;
+  --cb-radius-xl: 20px;
+  --cb-radius-2xl: 24px;
+  --cb-radius-pill: 9999px;   /* 原站有全圓角元件（draft signature） */
+
+  /* ── 字體 ─────────────────────────────────────────────────────
+     原站唯一字族：Inter（83 處，無 mono stack）。
+     🔴 本 bundle 不內嵌字型（見 .no-webfonts），用系統 UI 字體 ——
+        Inter 的授權是 OFL，可以內嵌，但 200+ 個 subset 會讓
+        bundle 從 ~90KB 漲到數 MB，而本份的識別度完全不在字型上。
+        ⚠️ 這是刻意的取捨，不是漏做。 */
+  --cb-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+             Roboto, "Helvetica Neue", Arial, sans-serif;
+  --cb-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* 實測字級與行高（draft.json typography.elements） */
+  --cb-text-xs: 12px;    --cb-lh-xs: 16px;     /* a */
+  --cb-text-sm: 14px;    --cb-lh-sm: 20px;     /* button / li */
+  --cb-text-base: 16px;  --cb-lh-base: 24px;   /* body / h3 */
+  --cb-text-lg: 18px;    --cb-lh-lg: 28px;     /* p */
+  --cb-text-3xl: 48px;   --cb-lh-3xl: 48px;    /* h1，行高比 1.0 */
+
+  --cb-weight-regular: 400;
+  --cb-weight-medium: 500;
+  --cb-weight-semibold: 600;
+  --cb-weight-bold: 700;
+
+  /* h1 字距 -1.2px（實測）。-0.025em @48px ≈ -1.2px，用 em 讓它跟著字級縮放 */
+  --cb-tracking-tight: -0.025em;
+
+  /* ── 動態：原站實測的四組 transition ─────────────────────────── */
+  --cb-ease: cubic-bezier(0, 0, 0.2, 1);        /* 原站 decelerate */
+  --cb-ease-inout: cubic-bezier(0.4, 0, 0.2, 1);
+  --cb-dur-fast: 0.1s;
+  --cb-dur: 0.15s;
+  --cb-dur-slow: 0.25s;
+
+  /* 原站的兩階陰影（實測；第一階是全透明的「無陰影」佔位） */
+  --cb-shadow-none: 0 0 0 0 rgb(0 0 0 / 0);
+  --cb-shadow: 0 0 5px 0 rgb(0 0 0 / 0.02),
+               0 2px 10px 0 rgb(0 0 0 / 0.06),
+               0 0 1px 0 rgb(0 0 0 / 0.3);
+
+  /* ── RWD 斷點（實測 probe-responsive）────────────────────────
+     原站是 min-width 640 / 768 / 1024 / 1280，生效的三個：
+       640  h1 30px → 36px
+       768  一行欄數 1 → 5
+       1024 h1 36px → 48px
+     ⚠️ 本 bundle 的識別度與斷點無關，列在這裡只為了讓
+        examples 的版面跟原站一致。 */
+  --cb-bp-sm: 640px;
+  --cb-bp-md: 768px;
+  --cb-bp-lg: 1024px;
+}
+
+/* 🔴 動態一律讓位給使用者偏好。原站有 27 組 keyframes，
+   本 bundle 只借用其中與捲動邊界有關的兩組（見 boundary.css）。 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --cb-dur-fast: 0.01ms;
+    --cb-dur: 0.01ms;
+    --cb-dur-slow: 0.01ms;
+  }
+}

@@ -1,0 +1,22 @@
+/* ══════════════════════════════════════════════════════════════
+   Yakumono Trim — 單一入口
+   拆解自 design.digital.go.jp/dads/（デジタル庁デザインシステム β 版，Astro），擷取 2026-10-31。
+   風格分類 cjk-line-breaking —— 第 2 份（2/2）
+
+   > 全角括號只畫半邊。行首那半格空白、兩個標點之間那一整格空白，
+   > 該擠多少交給字型的 halt 資料，作者只說「在哪個容器裡擠」。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css          原站 primitive／neutral token 逐字
+   2. tokens/fonts.css           🔴 :lang 字型堆疊 —— 第一個字型必須帶 halt（Heiti TC 沒有 ⇒ 不放）
+   3. tokens/scale.css           間距、圓角、elevation
+   4. components/layout.css      基礎元素、焦點（黑框黃暈）、版面
+   5. components/components.css  按鈕、卡片、註記、對照框
+   6. components/yakumono.css    🔴 本份識別度：body text-autospace、.ym-prose 一條規則 trim-start ＋ strict
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/fonts.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("components/components.css");
+@import url("components/yakumono.css");

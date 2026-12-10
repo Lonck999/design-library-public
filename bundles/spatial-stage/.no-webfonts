@@ -1,0 +1,12 @@
+零載入 bundle：原站（cssbattle.dev）主字型是 ClashGrotesk ——
+Indian Type Foundry 的商業字型，授權不允許我們重新散布 woff2。
+audit-fonts.mjs 不得補 web font，也不得改寫字體堆疊。
+
+等寬字堆疊 "IBM Plex Mono", Menlo, "DejaVu Sans Mono", "Lucida Console",
+monospace 是原站實測值，末端本來就有系統回退 —— 照抄即可，不需下載
+IBM Plex Mono（它雖然是 OFL，但原站堆疊已含回退，補下載會改變原站資料）。
+
+先例：foundry-grid（grillitype 的 GT Corporate 是它在賣的商品）。
+2026-08-29 audit-fonts.mjs --fix 曾對該 bundle 補進 112 個 Inter woff2
+（4.4MB）並把實測堆疊整段換成 Inter —— 那是改掉原站資料，不只是多檔案。
+見 KNOWN-ISSUES「audit-fonts.mjs 對「刻意零載入」的 bundle 補錯方向」。

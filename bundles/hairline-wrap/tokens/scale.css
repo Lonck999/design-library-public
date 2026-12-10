@@ -1,0 +1,41 @@
+/* ══════════════════════════════════════════════════════════════
+   Hairline Wrap — 字型與尺標
+   draft.json：間距基數 4（信心 0.62，樣本 11）、圓角 0／2／3／4／6／8／16＋pill
+
+   🔴 字型零載入（見 ../.no-webfonts）：
+      Wotfard（Atipo foundry，商用）、Cartograph CF（Connary Fagen，商用）不可再散布。
+      堆疊保留原名在前 —— 有授權的環境照樣用得到；沒有就落到系統字。
+      Sriracha（OFL）原站只用在手寫註解，本份沒有那個元件，不收。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --hw-font: Wotfard, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --hw-font-mono: "Cartograph CF", ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --hw-weight-medium: 500;            /* 原站 --font-weight-medium：連結字重 */
+
+  /* 字級（原站 390／1440 實測一致：h1 36/500、內文 h2 32/700、h3 24/700、本文 18/27）*/
+  --hw-text: 18px;
+  --hw-leading: 1.5;
+  --hw-h1: 36px;
+  --hw-h2: 32px;
+  --hw-h3: 24px;
+  --hw-code-size: .9375em;            /* 原站 inline code 與 kbd 都是 0.9375em */
+
+  --hw-space-1: 4px;
+  --hw-space-2: 8px;
+  --hw-space-3: 16px;
+  --hw-space-4: 24px;
+  --hw-space-5: 32px;
+  --hw-space-6: 48px;
+
+  --hw-radius-chip: 3px;              /* inline code */
+  --hw-radius-btn: 4px;               /* Submit */
+  --hw-radius-card: 8px;              /* 課程卡 */
+  --hw-radius-skip: 12px;             /* skip link */
+
+  --hw-measure: 686px;                /* page-patterns：正文欄寬 686（1440 四欄格 170/686/350/170）*/
+
+  /* skip link 的五層柔陰影（原站 .t1v2vbab 逐字，captures/hairline-wrap/styles.css）*/
+  --hw-shadow-lift: rgba(0, 0, 0, .02) 0 -5.9px 2.7px, rgba(0, 0, 0, .024) 0 -1.2px 6.9px, rgba(0, 0, 0, .03) 0 8px 14.2px, rgba(0, 0, 0, .04) 0 21.9px 29.2px, rgba(0, 0, 0, .07) 0 49px 80px;
+
+  --hw-ease-link: .2s;                /* 原站 transition: box-shadow 0.2s */
+}

@@ -1,0 +1,19 @@
+/* ══════════════════════════════════════════════════════════════
+   Rim Cut — 單一入口
+   拆解自 www.raycast.com（Raycast 首頁），擷取 2026-12-04（深色，原站只有深色）。
+   風格分類 mask-ringed —— 新分類第 1 份（1/2）。capture slug rim-cut。
+
+   > 框不是 border，是一層遮罩合成挖出來的環：::before 填滿漸層、padding 當環寬、
+   > 兩層遮罩（content-box 一層 exclude 整個盒子一層）把中央挖掉，border-radius: inherit 跟著宿主圓角走。
+   > 元件只換 token（環寬／顏料／不透明度），全 bundle 只有一條挖空遮罩宣告。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/fonts.css    Inter（OFL，內嵌 woff2）
+   2. tokens/roles.css    角色、灰階、圓角、間距、陰影（原站 :root 逐字抄）
+   3. tokens/rim.css      ★ 環：token ＋ .rc-rim 唯一一條遮罩 ＋ 修飾類（只換 token）＋ 兩條淡出取交集
+   4. components/site.css 頁首、公告膠囊、命令面板、分段切換、特色卡、故事格、淡出視覺、頁尾
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/fonts.css");
+@import url("tokens/roles.css");
+@import url("tokens/rim.css");
+@import url("components/site.css");

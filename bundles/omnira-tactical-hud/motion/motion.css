@@ -1,0 +1,167 @@
+/* ==========================================================
+   Omnira Tactical HUD —— 動作語言（純 CSS 層）
+
+   <link rel="stylesheet" href="motion/motion.tokens.css">
+   <link rel="stylesheet" href="motion/motion.css">
+
+   🔴 這一層是**選配**。不載入的話：
+      版面、配色、字體、切角全部正常，只是不會動。
+      bundle 的「零相依」承諾在這裡沒有被破壞 ——
+      零相依指的是「不裝東西也能用」，不是「不准有選配」。
+
+   ⚠ 依賴 motion.tokens.css 的變數。單獨載入本檔不會生效。
+
+   ## 這個主題該怎麼動
+
+   它是軍武抬頭顯示器。動作的語彙是**儀器**，不是有機體：
+
+     ✓ 直線、等速、瞬間到位、掃描線、路徑描繪
+     ✗ 彈跳、回彈、緩慢淡入、放大縮小、旋轉
+
+   判準只有一句：**儀表板上的東西不會 Q 彈。**
+   ========================================================== */
+
+/* ---------- 1. 互動回饋（0.18s ease）----------
+   原站實測 transition 的屬性清單就是這五個，照抄。
+   ⚠ 不要改成 `transition: all` —— 那會連 clip-path 一起補間，
+     切角在動畫中會抖動變形。 */
+.hud, [data-comp="panel"], [data-comp="card"],
+.btn, [data-comp="button"],
+[data-comp="button-secondary"], [data-comp="button-ghost"],
+[data-comp="input"], [data-comp="tag"] {
+  transition:
+    width var(--om-dur-ui) var(--om-ease-ui),
+    height var(--om-dur-ui) var(--om-ease-ui),
+    background var(--om-dur-ui) var(--om-ease-ui),
+    border-color var(--om-dur-ui) var(--om-ease-ui),
+    color var(--om-dur-ui) var(--om-ease-ui),
+    box-shadow var(--om-dur-ui) var(--om-ease-ui);
+}
+
+/* ---------- 2. 進場（0.14s ease-out）----------
+   位移只有 8px：這是「浮現」不是「飛入」。
+   套 .om-enter 觸發，可用 IntersectionObserver 加 class，
+   也可以直接寫在 HTML 上（首屏元素）。 */
+.om-enter, [data-motion="enter"] {
+  opacity: 0;
+  transform: translateY(var(--om-shift-enter));
+  transition:
+    opacity var(--om-dur-enter) var(--om-ease-enter),
+    transform var(--om-dur-enter) var(--om-ease-enter),
+    filter var(--om-dur-enter) var(--om-ease-enter);
+}
+.om-enter.is-in, [data-motion="enter"].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* 交錯進場：同一組元素依序浮現。
+   ⚠ 上限 6 個。再多就變成「等它跑完」而不是「注意到它動了」。 */
+.om-stagger > * { transition-delay: 0ms; }
+.om-stagger > :nth-child(2) { transition-delay: 40ms; }
+.om-stagger > :nth-child(3) { transition-delay: 80ms; }
+.om-stagger > :nth-child(4) { transition-delay: 120ms; }
+.om-stagger > :nth-child(5) { transition-delay: 160ms; }
+.om-stagger > :nth-child(6) { transition-delay: 200ms; }
+
+/* ---------- 3. 大位移轉場（0.65s 強 ease-in-out）----------
+   前後極慢、中段極快 —— HUD 面板「咬合」的手感。
+   只給版面級的東西（抽屜、頁面切換），不要給按鈕。 */
+.om-travel, [data-motion="travel"] {
+  transition: transform var(--om-dur-travel) var(--om-ease-travel);
+}
+
+/* ---------- 4. 路徑描繪（簽名動作）----------
+   原站實測 strokeDashArray: true、321 個 SVG。
+   純 CSS 可完整重現，不需要任何函式庫。
+
+   用法：<svg class="om-draw"><path pathLength="1" .../></svg>
+
+   🔴 pathLength="1" 是關鍵：它把任意長度的路徑正規化成 1，
+      於是 dasharray/dashoffset 不必知道實際路徑長度。
+      沒有它就要用 JS 量 getTotalLength()。 */
+.om-draw path,
+.om-draw line,
+.om-draw polyline {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.om-draw.is-in path,
+.om-draw.is-in line,
+.om-draw.is-in polyline {
+  animation: om-draw-in var(--om-dur-draw) var(--om-ease-draw) forwards;
+}
+@keyframes om-draw-in {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ---------- 5. 掃描線（HUD 的簽名裝飾）----------
+   一道橘色細線由上而下掃過面板，模擬 CRT 更新。
+
+   ⚠ 這是**本 bundle 自訂**，不是原站實測 ——
+     原站的同類效果由 JS 驅動（Framer），CSS 抓不到。
+     依 G-24：抓不到的東西不宣稱忠於原站，標明是自訂。
+
+   ⚠ 用 ::after 疊在面板上，需要父層 position: relative。
+     只給 .om-scan 的元素，不要全站套用。 */
+/* 🔴 position/overflow 已移到 components.css（2026-09-09）。
+   原本寫在這裡會讓「不載入 motion 也正常」的承諾破功：
+   停用 motion.css 後 .om-panel.om-scan 的 position 由 relative 變 static，
+   內部絕對定位的元素會跑位 —— verify-motion.mjs 實測抓到 1/130 個元素改變。
+   **motion 層只負責「怎麼動」，不負責「排在哪」。** */
+.om-scan { /* 版面屬性見 components.css */ }
+.om-scan::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: -2px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 152, 0, 0.7) 20%,
+    rgba(255, 152, 0, 0.7) 80%,
+    transparent
+  );
+  pointer-events: none;
+  animation: om-scanline 3.2s linear infinite;
+}
+@keyframes om-scanline {
+  0%   { transform: translateY(0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(calc(100% + 4px)); opacity: 0; }
+}
+
+/* ---------- 6. 狀態點脈動 ----------
+   唯一用到綠色的地方，也是唯一該持續動的東西 ——
+   它代表「線上」，靜止的狀態燈沒有說服力。 */
+.status-dot, [data-comp="status-dot"] {
+  animation: om-pulse 2s ease-in-out infinite;
+}
+@keyframes om-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(109, 157, 39, 0.14); }
+  50%      { box-shadow: 0 0 0 7px rgba(109, 157, 39, 0.05); }
+}
+
+/* ---------- 7. reduced motion ----------
+   🔴 時長已由 motion.tokens.css 歸零，但**無限循環的動畫要另外關掉** ——
+      把時長設成 0.01ms 的循環動畫仍然在跑，只是快到看不見，
+      一樣持續佔用合成執行緒。
+
+   ⚠ 這裡的保護只涵蓋 CSS。**未來若加 GSAP 層，這道保護不會延伸過去** ——
+     GSAP 不會自動尊重 prefers-reduced-motion，必須用 gsap.matchMedia()
+     自行包住，否則要求減少動態的使用者仍會看到全速動畫。
+     （出處：annnimate.com/docs 的 Performance 章節，2026-09-09 查證） */
+@media (prefers-reduced-motion: reduce) {
+  .om-scan::after,
+  .status-dot, [data-comp="status-dot"] {
+    animation: none;
+  }
+  .om-draw.is-in path,
+  .om-draw.is-in line,
+  .om-draw.is-in polyline {
+    animation: none;
+    stroke-dashoffset: 0;   /* 直接顯示終點狀態，不是不畫 */
+  }
+}

@@ -1,0 +1,19 @@
+/* ══════════════════════════════════════════════════════════════
+   Sticker Halo — 單一入口
+   拆解自 charm.land（Charm），擷取 2026-11-15（強制淺色；原站本身只有一套主題）。
+   風格分類 glyph-stroked —— 第 1 份。
+
+   > 粗描邊不是用來「描」字，是用來「長」出一圈跟字同形的光暈：
+   > 底層字的描邊色＝填色（整個字被撐胖、字洞被填滿），上面再疊一層 0 描邊的同一串字當墨色，
+   > 兩層對齊後只剩外圈 —— 外描邊，不靠 paint-order。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css       單一主題（原站無暗色：theme-modes dualTheme false）
+   2. tokens/scale.css        字型、根字級斷點（光暈寬用 em，跟著根字級走）
+   3. tokens/halo.css         🔴 本份識別度：光暈寬、光暈色、墨色
+   4. components/layout.css   Puffy／Card／Badges／Button
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/halo.css");
+@import url("components/layout.css");

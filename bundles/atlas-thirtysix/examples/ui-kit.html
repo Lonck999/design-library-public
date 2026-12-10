@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Thirtysix — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .kit-section { padding-block: var(--at36-space-3xl); }
+  .kit-section + .kit-section { border-block-start: 1px solid var(--at36-line); }
+  .kit-label {
+    color: var(--at36-ink-faint);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: var(--at36-text-caption-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-block-end: var(--at36-space-m);
+  }
+  .kit-note {
+    color: var(--at36-ink-subtle);
+    font-size: var(--at36-text-body-sm);
+    max-width: 60ch;
+  }
+  .swatch-row { display: flex; flex-wrap: wrap; gap: var(--at36-space-s); }
+  .swatch {
+    inline-size: 5.5rem;
+    padding: var(--at36-space-s);
+    font-size: var(--at36-text-caption-sm);
+    font-family: ui-monospace, Menlo, monospace;
+    border: 1px solid var(--at36-line);
+  }
+  /* 讓 span 落位看得見 */
+  .demo-cell {
+    background-color: var(--at36-line);
+    padding: var(--at36-space-s);
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: var(--at36-text-caption-sm);
+    color: var(--at36-ink-subtle);
+  }
+  .demo-cell[data-hot] { background-color: var(--at36-ink); color: var(--at36-bg); }
+</style>
+</head>
+<body>
+
+<div class="at36-grid at36-region">
+  <header class="at36-span-inner at36-flow">
+    <p class="at36-caption-upper">UI Kit</p>
+    <h1 class="at36-h1">Atlas Thirtysix</h1>
+    <p class="at36-body-lg at36-muted at36-prose">
+      所有元件與版面基元的樣本。拆解自 retool.com，風格分類 <code>grid-composed</code>。
+      這一份的重點在最下面的「格線」段落 —— 其餘元件是為了讓 bundle 可用而補齊的最小集合。
+    </p>
+  </header>
+</div>
+
+<!-- ---------- 排版 ---------- -->
+<div class="at36-grid">
+  <section class="at36-span-inner kit-section at36-flow">
+    <p class="kit-label">排版 / typography</p>
+    <h1 class="at36-h1">Heading 1 — clamp 4rem → 4.5rem</h1>
+    <h2 class="at36-h2">Heading 2 — clamp 3.25rem → 3.75rem</h2>
+    <h3 class="at36-h3">Heading 3 — clamp 2.5rem → 3rem</h3>
+    <h4 class="at36-h4">Heading 4 — clamp 1.25rem → 1.5rem</h4>
+    <p class="at36-body-lg">Body large — 1.125rem，固定值不縮放。</p>
+    <p class="at36-body at36-prose">
+      Body — 1rem / 行高 1.5 / 字重 300。標題用 clamp 連續縮放，內文用固定值：
+      標題是版面元素，內文是閱讀元素，兩者不該用同一套規則。
+    </p>
+    <p class="at36-body at36-muted">Muted — 次要文字，對比 11.28（AAA）。</p>
+    <p class="at36-caption">Caption — 這一階是 clamp 的，因為它常出現在寬度變化大的地方。</p>
+    <p class="at36-caption-upper">Caption uppercase</p>
+    <p class="kit-note">
+      ⚠ 標題字重是 <strong>300</strong>（Light），不是 600/700。
+      大字配細字重是這個站最強的視覺簽名之一 —— 換成粗體就不是這套系統了。
+    </p>
+  </section>
+</div>
+
+<!-- ---------- 色彩 ---------- -->
+<div class="at36-grid">
+  <section class="at36-span-inner kit-section at36-flow">
+    <p class="kit-label">色彩 / 中性階</p>
+    <div class="swatch-row">
+      <div class="swatch" style="background:#151515;color:#E9EBDF">#151515<br>black-2</div>
+      <div class="swatch" style="background:#242424;color:#E9EBDF">#242424<br>black-3</div>
+      <div class="swatch" style="background:#2E2F2D;color:#E9EBDF">#2E2F2D<br>black-4</div>
+      <div class="swatch" style="background:#E9EBDF;color:#151515">#E9EBDF<br>white-2</div>
+      <div class="swatch" style="background:#CBCCC4;color:#151515">#CBCCC4<br>white-3</div>
+      <div class="swatch" style="background:#B6B8AF;color:#151515">#B6B8AF<br>white-4</div>
+      <div class="swatch" style="background:#94958E;color:#151515">#94958E<br>white-5</div>
+      <div class="swatch" style="background:#8B867F;color:#151515">#8B867F<br>gray</div>
+    </div>
+    <p class="kit-note">
+      🔴 <code>#E9EBDF</code> 是 HSL 70° / 23% / 90% —— <strong>帶綠的米白，不是純白</strong>。
+      純白在這套系統裡只屬於按鈕 hover。整套中性色沒有一階掉到 WCAG AA 以下。
+    </p>
+  </section>
+</div>
+
+<!-- ---------- 按鈕 ---------- -->
+<div class="at36-grid">
+  <section class="at36-span-inner kit-section at36-flow">
+    <p class="kit-label">按鈕 / button</p>
+    <div class="at36-cluster">
+      <span class="at36-button">Start for free</span>
+      <span class="at36-button" data-variant="secondary">Book a demo</span>
+      <span class="at36-button" data-variant="ghost">Learn more →</span>
+      <span class="at36-button" aria-disabled="true">Disabled</span>
+    </div>
+    <p class="kit-note">
+      全部膠囊、高度 40px、字級 14px。hover 時底色<strong>變亮</strong>（#E9EBDF → #FFF）——
+      深色介面的作法：靠近光源代表可互動。
+    </p>
+  </section>
+</div>
+
+<!-- ---------- 容器 ---------- -->
+<div class="at36-grid">
+  <section class="at36-span-inner kit-section at36-flow">
+    <p class="kit-label">容器 / card・panel・figure</p>
+    <div class="at36-tiles">
+      <div class="at36-card at36-flow">
+        <h4 class="at36-h4">Card</h4>
+        <p class="at36-body at36-muted">直角、無邊框、無陰影。分層只靠底色差 6%。</p>
+      </div>
+      <div class="at36-panel at36-flow">
+        <h4 class="at36-h4">Panel</h4>
+        <p class="at36-body at36-muted">與 card 同底色，padding 較均勻。</p>
+      </div>
+      <figure class="at36-figure">
+        <div style="aspect-ratio:16/9;background:linear-gradient(135deg,#242424,#2E2F2D);"></div>
+      </figure>
+    </div>
+    <p class="kit-note">
+      ⚠ 不要幫卡片加邊框「讓層次清楚一點」。低對比分層就是這個站的樣子。
+      唯一有明顯圓角（20px）的容器是圖框 —— <strong>圖片有圓角、內容容器沒有</strong>。
+    </p>
+  </section>
+</div>
+
+<!-- ---------- 表單與標籤 ---------- -->
+<div class="at36-grid">
+  <section class="at36-span-inner kit-section at36-flow">
+    <p class="kit-label">表單 / 標籤 / 連結</p>
+    <div class="at36-flow" style="max-width:28rem">
+      <span class="at36-input">Input — 8px 圓角，唯一用中間值的元件</span>
+    </div>
+    <div class="at36-cluster">
+      <span class="at36-tag">Tag</span>
+      <span class="at36-tag" data-tone="pill">Pill tag</span>
+      <span class="at36-link">這是一個連結</span>
+    </div>
+    <hr class="at36-rule">
+    <p class="kit-note">
+      分隔線用 <code>rgba(233,235,223,.12)</code>（主色的透明版），不用實色灰 ——
+      同一條線在 #151515 與 #242424 上都自然。
+    </p>
+  </section>
+</div>
+
+<!-- ---------- 主題反轉 ---------- -->
+<div class="at36-grid">
+  <section class="at36-span-inner kit-section at36-flow">
+    <p class="kit-label">主題 / 逐區塊反轉</p>
+    <div class="at36-tiles">
+      <div class="at36-dark at36-panel at36-flow">
+        <h4 class="at36-h4">.at36-dark</h4>
+        <p class="at36-body at36-muted">米白底黑字的按鈕</p>
+        <span class="at36-button">Primary</span>
+        <span class="at36-button" data-variant="secondary">Secondary</span>
+      </div>
+      <div class="at36-light at36-panel at36-flow">
+        <h4 class="at36-h4">.at36-light</h4>
+        <p class="at36-body at36-muted">黑底米白字的按鈕</p>
+        <span class="at36-button">Primary</span>
+        <span class="at36-button" data-variant="secondary">Secondary</span>
+      </div>
+    </div>
+    <p class="kit-note">
+      🔴 上面兩顆 Primary 是<strong>同一組 class</strong>，沒有第二套樣式。
+      深淺主題只換語意變數的指向，不換元件的寫法。
+      原站實測 <code>.dark</code> ×4、<code>.light</code> ×11 —— 這是逐區塊反轉，不是全站切換。
+    </p>
+  </section>
+</div>
+
+<!-- ---------- 🔴 格線（本 bundle 的重點） ---------- -->
+<div class="at36-grid">
+  <section class="at36-span-inner kit-section at36-flow">
+    <p class="kit-label">🔴 格線 / 具名線落位</p>
+    <p class="kit-note">
+      下面每一列都放在<strong>同一張格線</strong>上，只是宣告的區間不同。
+      調整瀏覽器寬度跨過 768px，欄數會從 26 變 36，但每一塊的
+      「從哪到哪」完全沒變 —— <strong>這就是這套系統的全部</strong>。
+    </p>
+  </section>
+</div>
+
+<div class="at36-grid at36-grid--debug" style="row-gap:8px;padding-block:24px">
+  <div class="at36-span-edge  demo-cell">start-edge → end-edge（滿版，含外留白）</div>
+  <div class="at36-span-inner demo-cell" data-hot>start-inner → end-inner（內容區，DOM 實測用 14 次）</div>
+  <div class="at36-span-lead  demo-cell">start-inner → center</div>
+  <div class="at36-span-trail demo-cell">center → end-inner</div>
+  <div class="at36-span-main  demo-cell">start-inner → aside（主欄）</div>
+  <div class="at36-span-aside demo-cell">aside → end-inner（側欄）</div>
+  <div class="at36-span-third demo-cell">start-inner → start-third</div>
+  <div class="at36-span-offset demo-cell">off-center → end-inner</div>
+</div>
+
+<div class="at36-grid">
+  <section class="at36-span-inner kit-section at36-flow">
+    <p class="kit-label">格線 / 跨欄數</p>
+  </section>
+</div>
+
+<div class="at36-grid" style="row-gap:8px;padding-block:8px 32px">
+  <div class="at36-from-inner demo-cell" style="--at36-span:8">span 8</div>
+  <div class="at36-c10 demo-cell">span 10</div>
+  <div class="at36-c8  demo-cell">span 8</div>
+  <div class="at36-from-inner demo-cell" style="--at36-span:12">span 12</div>
+  <div class="at36-c12 demo-cell">span 12</div>
+  <div class="at36-from-inner demo-cell" style="--at36-span:17">span 17</div>
+  <div class="at36-c17 demo-cell">span 17</div>
+</div>
+
+<!-- ---------- 🔴 subgrid ---------- -->
+<div class="at36-grid">
+  <section class="at36-span-inner kit-section at36-flow">
+    <p class="kit-label">🔴 subgrid / 跨卡橫向對齊</p>
+    <p class="kit-note">
+      三張卡的說明文字長度完全不同，但<strong>標題、價格、說明、按鈕四個部位橫向對齊</strong>。
+      沒有 JS、沒有 <code>min-height</code>、沒有 <code>flex:1</code> 硬撐 ——
+      每張卡用 <code>grid-template-rows: subgrid</code> 繼承母格線的列。
+      這是 Library 既有 35 個 bundle 完全沒有的東西（實測 subgrid 出現 0 次）。
+    </p>
+  </section>
+</div>
+
+<div class="at36-grid" style="padding-block-end:64px">
+  <div class="at36-span-inner at36-stack-host">
+    <div class="at36-stack at36-card">
+      <h4 class="at36-h4">Free</h4>
+      <p class="at36-h3">$0</p>
+      <p class="at36-body at36-muted">短說明。</p>
+      <span class="at36-button" data-variant="secondary">開始使用</span>
+    </div>
+    <div class="at36-stack at36-card">
+      <h4 class="at36-h4">Team</h4>
+      <p class="at36-h3">$10</p>
+      <p class="at36-body at36-muted">
+        比較長的說明文字，用來證明卡片高度不同時，下面的按鈕仍然會對齊在同一條線上。
+      </p>
+      <span class="at36-button">選擇方案</span>
+    </div>
+    <div class="at36-stack at36-card">
+      <h4 class="at36-h4">Business</h4>
+      <p class="at36-h3">$50</p>
+      <p class="at36-body at36-muted">
+        最長的一段。這段文字刻意寫得更長一些，讓三張卡的內容區高度差異更明顯，
+        這樣才看得出 subgrid 真的在做事 —— 如果換成一般的 grid，
+        按鈕會各自貼在自己卡片的底部，三條線不會齊。
+      </p>
+      <span class="at36-button" data-variant="secondary">聯絡我們</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

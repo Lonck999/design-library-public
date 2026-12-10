@@ -1,0 +1,31 @@
+零載入 bundle —— 但理由與其他零載入 bundle 不同，要看清楚。
+
+🔴 **原站其實有一個 web font，本 bundle 刻意不收。**
+
+實測（2026-09-19）：
+  · `captures/webawesome/styles.css` 的 `@font-face` 0 筆、`.woff2` 引用 0 筆
+  · **但 page.html 有一行 preload**：
+      /assets/fonts/cera-round-pro-400.woff2
+    實抓確認存在（HTTP 200、26,036 bytes、WOFF2/TrueType）
+  · draft.json 的 allStacks 也顯示 `cera-round-pro` 用了 27 次
+
+**Cera Round Pro 是 TypeMates 的商用付費字型，不是 OFL。**
+本 repo 的既有慣例是只內嵌 OFL 字型（axis-recursive、layer-cascade、
+carbon-enterprise 等的 README 都明載授權），所以**不得內嵌、不得轉散布**。
+
+那個字型在原站只用於**行銷頁的標題**（h2/h3），
+系統本身的四條字族全部是系統堆疊（已查證 computed.json 的 cssVariables）：
+
+  --wa-font-family-body     ui-sans-serif, system-ui, sans-serif
+  --wa-font-family-heading  ui-sans-serif, system-ui, sans-serif
+  --wa-font-family-code     ui-monospace, monospace
+  --wa-font-family-longform ui-serif, serif
+
+→ 所以「不收那個字型」不會損失這份**設計系統**的識別度，
+  只會少掉官網行銷頁的品牌字。這是刻意的取捨，不是漏抓。
+
+audit-fonts.mjs 不得補 web font，也不得改寫字體堆疊。
+理由同 foundry-grid：補字型＝改掉原站資料，不只是多幾個檔案。
+這份系統刻意用 ui-* 泛型家族（各平台的原生 UI 字體），
+換成 Inter 之類的 web font 會直接消滅它的識別特徵。
+見 KNOWN-ISSUES「audit-fonts.mjs 對「刻意零載入」的 bundle 補錯方向」。

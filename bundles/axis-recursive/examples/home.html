@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axis Recursive — Home</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+</head>
+<body>
+
+<nav class="ar-nav">
+  <span class="ar-nav__brand">Recursive</span>
+  <span class="ar-nav__links">
+    <a href="#axes" aria-current="page">Axes</a>
+    <a href="#roles">Roles</a>
+    <a href="#scale">Scale</a>
+    <a class="ar-btn" href="#get">Get Recursive</a>
+  </span>
+</nav>
+
+<section class="ar-specimen" data-scheme="invert">
+  <p class="ar-specimen__word ar-axis-anim">Recursive</p>
+  <p class="ar-caption">上面這行字正在同時補間 wght、CASL、slnt 三個軸 —— 單一字型檔，無 JS。</p>
+</section>
+
+<main class="ar-page">
+
+  <h1>一個字型檔，五個連續軸</h1>
+
+  <p>
+    這個系統裡沒有「Regular」「Bold」「Italic」這些名字。
+    <strong>粗細</strong>是 <code>wght</code> 軸上的一個數字，
+    <em>傾斜</em>是 <code>slnt</code> 軸上的負值，
+    <span class="ar-mono">等寬</span>是 <code>MONO</code> 軸推到 1。
+    全部來自同一個 718&nbsp;KB 的 woff2。
+  </p>
+
+  <p class="ar-caption">
+    註解用 CASL 0.4 —— 介於直立與手寫之間，靜態字型沒有這個檔位。
+  </p>
+
+  <h2 id="axes">拖看看</h2>
+  <p>下面五支滑桿直接寫入 <code>:root</code> 的 CSS 變數，整頁字體會連續變形。</p>
+
+  <div class="ar-axis-panel" data-axis-target=":root">
+    <div class="ar-slider" data-axis="MONO">
+      <label class="ar-slider__label" for="s-mono" title="0 比例 → 1 等寬">Mono</label>
+      <input type="range" id="s-mono" min="0" max="1" step="0.01" value="0"
+             data-axis-var="--ar-mono" aria-label="Mono 0 比例 → 1 等寬">
+      <output class="ar-slider__value">0</output>
+    </div>
+    <div class="ar-slider" data-axis="CASL">
+      <label class="ar-slider__label" for="s-casl" title="0 直立 → 1 手寫感">Casual</label>
+      <input type="range" id="s-casl" min="0" max="1" step="0.01" value="0"
+             data-axis-var="--ar-casl" aria-label="Casual 0 直立 → 1 手寫感">
+      <output class="ar-slider__value">0</output>
+    </div>
+    <div class="ar-slider" data-axis="wght">
+      <label class="ar-slider__label" for="s-wght" title="300 → 1000 連續">Weight</label>
+      <input type="range" id="s-wght" min="300" max="1000" step="1" value="400"
+             data-axis-var="--ar-wght" aria-label="Weight 300 → 1000 連續">
+      <output class="ar-slider__value">400</output>
+    </div>
+    <div class="ar-slider" data-axis="slnt">
+      <label class="ar-slider__label" for="s-slnt" title="0 → -15 度">Slant</label>
+      <input type="range" id="s-slnt" min="-15" max="0" step="1" value="0"
+             data-axis-var="--ar-slnt" aria-label="Slant 0 → -15 度">
+      <output class="ar-slider__value">0</output>
+    </div>
+    <div class="ar-slider" data-axis="CRSV">
+      <label class="ar-slider__label" for="s-crsv" title="0 / 0.5 自動 / 1 連筆">Cursive</label>
+      <input type="range" id="s-crsv" min="0" max="1" step="0.5" value="0.5"
+             data-axis-var="--ar-crsv" aria-label="Cursive 0 或 0.5 自動 或 1 連筆">
+      <output class="ar-slider__value">0.5</output>
+    </div>
+  </div>
+
+  <h2 id="roles">角色靠軸值分層</h2>
+
+  <p>正文是 <code>wght 400 / MONO 0</code>。</p>
+
+  <pre><code>/* 程式碼：MONO 推到 1，family 完全沒變 */
+code, pre { --ar-mono: 1; --ar-wght: 450; }</code></pre>
+
+  <blockquote>
+    引言把 CASL 推到 1、slnt 帶 -5 度 —— 它讀起來像另一種聲音，
+    但它跟正文是同一個字型檔。
+  </blockquote>
+
+  <h2 id="scale">字級與軸值反向連動</h2>
+
+  <p>
+    字越大，<span class="ar-nudge">需要的重量越少</span>。
+    這個大標用 <code>wght 830</code>，不是 800 也不是 900 ——
+    連續軸讓「剛剛好」成為可選項。
+  </p>
+
+  <div class="ar-bleed-rail">
+    <span class="ar-tag ar-tag--accent">wght 425</span>
+    <span class="ar-tag">wght 830</span>
+    <span class="ar-tag">slnt −12</span>
+    <span class="ar-tag">CASL 1</span>
+  </div>
+
+  <hr>
+
+  <h2 id="get">試一下</h2>
+  <div class="ar-field" style="max-width:22rem">
+    <label class="ar-field__label" for="demo-in">輸入你的字</label>
+    <input class="ar-input ar-input--mono" id="demo-in" type="text" value="Type here">
+  </div>
+  <p style="margin-top:var(--ar-space-md)">
+    <a class="ar-btn" href="#">Get Recursive</a>
+    <a class="ar-btn ar-btn--ghost ar-btn--mono" href="#">View source</a>
+  </p>
+
+</main>
+
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

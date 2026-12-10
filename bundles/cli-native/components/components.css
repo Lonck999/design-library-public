@@ -1,0 +1,333 @@
+/* ==========================================================
+   CLI Native — Components CSS
+
+   ⚠ 這個風格的元件很少，而且都是「終端機語彙的延伸」。
+
+     原站實測：0 按鈕、0 卡片。
+     畫面上只有分頁標籤、行號、文字、游標列。
+
+     下面的元件都是從這四樣東西長出來的。
+     不要為了湊數加圓角卡片或漸層按鈕 —— 那是別的風格。
+   ========================================================== */
+
+/* ==========================================================
+   Line —— 行號欄，這個風格的招牌
+   ========================================================== */
+.cli-line {
+  display: grid;
+  grid-template-columns: var(--gutter-width) 1fr;
+  align-items: start;
+  border-radius: 0;
+}
+.cli-line__num {
+  /* 🔴 承載資訊 -> 必須用 -dim（原本是 -dimmer，對比 2.30/2.86 不合格）。
+     行號雖然 user-select: none，但使用者仍需「讀」出第幾行 ——
+     不可選取不等於不需閱讀，那是兩件事。 */
+  color: var(--color-ink-dim);
+  text-align: right;
+  padding-right: var(--space-sm);
+  user-select: none;           /* 複製時不要把行號帶走 */
+  font-variant-numeric: tabular-nums;
+}
+.cli-line__body { min-width: 0; }
+
+/* 當前行：橘色游標 + 微亮底 */
+.cli-line--active .cli-line__body {
+  background: var(--color-surface);
+  border-left: 2px solid var(--color-cursor);
+  margin-left: -2px;
+  padding-left: var(--space-xs);
+}
+.cli-line--active .cli-line__num { color: var(--color-cursor); }
+
+/* ==========================================================
+   Panel —— 面板（不是卡片，沒有圓角沒有陰影）
+   ========================================================== */
+.cli-panel {
+  background: var(--color-surface);
+  border: none;
+  border-radius: 0;
+  padding: var(--space-sm);
+  color: var(--color-ink);
+}
+.cli-panel--outlined {
+  background: transparent;
+  border: 1px solid var(--color-border);
+}
+/* 游標列變體：左邊一條橘線 */
+.cli-panel--cursor {
+  background: var(--color-surface);
+  border-left: 2px solid var(--color-cursor);
+}
+
+.cli-panel__title {
+  color: var(--color-ink-bright);
+  font-weight: 700;
+  margin: 0 0 var(--space-xs);
+}
+.cli-panel__meta {
+  display: flex; gap: var(--space-xs); flex-wrap: wrap;
+  color: var(--color-ink-dim);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-xs);
+}
+.cli-panel__body {
+  color: var(--color-ink-dim);
+  margin: 0;
+}
+
+/* 可互動的面板 */
+a.cli-panel { display: block; text-decoration: none; }
+a.cli-panel:hover { background: var(--color-surface-hi); }
+a.cli-panel:active { filter: var(--press-filter); }
+
+/* ==========================================================
+   Tab —— 分頁標籤（原站的導覽）
+   ========================================================== */
+.cli-tabs {
+  display: flex;
+  align-items: stretch;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  overflow-x: auto;
+}
+.cli-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-sm) var(--space-md);
+  background: transparent;
+  color: var(--color-ink-dim);
+  border: none;
+  border-right: 1px solid var(--color-border);   /* 只有右邊有分隔線 */
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-ui);
+  font-weight: var(--text-ui-w);
+  letter-spacing: var(--tracking-ui);
+  line-height: var(--text-ui-lh);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cli-tab:hover { color: var(--color-ink); }
+.cli-tab:active { filter: var(--press-filter); }   /* 原站唯一的互動效果 */
+.cli-tab[aria-current="page"],
+.cli-tab[aria-selected="true"] {
+  background: var(--color-surface);
+  color: var(--color-ink-bright);
+  font-weight: 700;
+}
+
+/* ==========================================================
+   Button —— 終端機沒有真正的按鈕，這是「可執行的指令」
+   ========================================================== */
+.cli-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-xs) var(--space-sm);
+  min-height: 40px;
+  background: var(--color-surface);
+  color: var(--color-ink-bright);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  font-weight: 500;
+  letter-spacing: var(--tracking);
+  text-decoration: none;
+  cursor: pointer;
+}
+.cli-btn:hover { background: var(--color-surface-hi); border-color: var(--color-ink-dim); }
+.cli-btn:active { filter: var(--press-filter); }
+.cli-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+/* 主要：橘色游標邊
+   ⚠ 底色用 --color-cursor-surface（兩套主題都是原站的 #FF5E00），
+      不是 --color-cursor（文字用，淺色模式會壓暗到 #B34400，
+      當底色配黑字只剩 3.74，不到 AA）。這是 KNOWN-ISSUES #16 的通則。 */
+.cli-btn--primary {
+  background: var(--color-cursor-surface);
+  color: #000000;
+  border-color: var(--color-cursor-surface);
+  font-weight: 700;
+}
+.cli-btn--primary:hover {
+  background: var(--color-cursor-surface-hover);
+  border-color: var(--color-cursor-surface-hover);
+}
+
+/* 幽靈：只有文字，前面加箭頭 */
+.cli-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-ink);
+  padding-left: 0;
+}
+.cli-btn--ghost::before { content: '> '; color: var(--color-cursor); }
+.cli-btn--ghost:hover { background: transparent; color: var(--color-ink-bright); }
+
+/* ==========================================================
+   Command —— 可複製的指令列（這個風格的核心互動）
+   ========================================================== */
+.cli-cmd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--color-surface);
+  border-left: 2px solid var(--color-cursor);
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-mono);
+  color: var(--color-ink-bright);
+  overflow-x: auto;
+}
+.cli-cmd__sigil {
+  color: var(--color-cursor);
+  user-select: none;      /* 複製時不要把 $ 帶走 */
+  flex: none;
+}
+.cli-cmd__text { flex: 1; white-space: pre; }
+.cli-cmd__copy {
+  flex: none;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-ink-dim);
+  padding: 2px var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  border-radius: 0;
+}
+.cli-cmd__copy:hover { color: var(--color-ink-bright); border-color: var(--color-ink-dim); }
+.cli-cmd__copy:active { filter: var(--press-filter); }
+
+/* ==========================================================
+   Tag —— 方括號包起來，不是圓角膠囊
+   ========================================================== */
+.cli-tag {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-ink-dim);
+  font-size: var(--text-sm);
+  border-radius: 0;
+}
+.cli-tag::before { content: '['; }
+.cli-tag::after  { content: ']'; }
+.cli-tag--ok    { color: var(--color-ok); }
+.cli-tag--warn  { color: var(--color-warn); }
+.cli-tag--error { color: var(--color-error); }
+.cli-tag--info  { color: var(--color-info); }
+
+/* ==========================================================
+   Input
+   ========================================================== */
+.cli-input {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+}
+/* 🔴 placeholder 是資訊不是裝飾（它在說「這裡要填什麼」），
+   WCAG 1.4.3 同樣適用。原本 -dimmer 對比 2.30，不合格。 */
+.cli-input::placeholder { color: var(--color-ink-dim); }
+.cli-input:focus {
+  outline: none;
+  border-color: var(--color-cursor);
+}
+
+.cli-label {
+  display: block;
+  color: var(--color-ink-dim);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-2xs);
+}
+.cli-label::before { content: '# '; }
+
+/* ==========================================================
+   Breadcrumb —— 用路徑語法，不用 />
+   ========================================================== */
+.cli-breadcrumb {
+  color: var(--color-ink-dim);
+  font-size: var(--text-sm);
+}
+.cli-breadcrumb ol {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; align-items: center; flex-wrap: wrap;
+}
+.cli-breadcrumb a { color: var(--color-ink); text-decoration: none; }
+.cli-breadcrumb a:hover { color: var(--color-cursor); text-decoration: underline; }
+/* 麵包屑分隔符「/」是純裝飾，語意上不承載資訊。
+   ⚠ 但它在 DOM 裡是真的文字節點，螢幕閱讀器會念、稽核工具會量。
+     正解是標 aria-hidden="true"（見 components.bundle.js 的 Breadcrumb），
+     標了之後才有資格用 -dimmer。兩件事要一起做，只改一邊等於沒做。 */
+.cli-breadcrumb__sep { color: var(--color-ink-dimmer); }
+
+/* ==========================================================
+   CodeBlock
+
+   ⚠ 底色用 --code-bg 而不是 var(--color-surface)：
+      淺色模式下 surface 是紙面米色，程式碼區塊會失去「凹槽」感。
+      這是 KNOWN-ISSUES #12 的同型問題。
+   ========================================================== */
+.cli-code {
+  background: var(--code-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  margin: var(--space-md) 0;
+  overflow: hidden;
+}
+.cli-code__bar {
+  display: flex; align-items: center; gap: var(--space-xs);
+  padding: var(--space-2xs) var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-ink-dim);
+  font-size: var(--text-sm);
+}
+.cli-code pre {
+  margin: 0;
+  padding: var(--space-sm);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm-lh);
+  color: var(--color-ink);
+}
+.cli-code .k { color: var(--syntax-keyword); }
+.cli-code .s { color: var(--syntax-string); }
+.cli-code .n { color: var(--syntax-number); }
+.cli-code .c { color: var(--syntax-comment); }
+.cli-code .f { color: var(--syntax-func); }
+
+/* ==========================================================
+   Output —— 指令輸出（終端機專屬的元件）
+   ========================================================== */
+.cli-output {
+  padding: var(--space-xs) 0 var(--space-xs) var(--space-sm);
+  border-left: 1px solid var(--color-border);
+  color: var(--color-ink-dim);
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+}
+.cli-output--error { border-left-color: var(--color-error); color: var(--color-error); }
+.cli-output--ok    { border-left-color: var(--color-ok); }
+
+/* ==========================================================
+   閃爍游標
+
+   ⚠ 動畫定義在 tokens/motion.css（原站實測值：
+     1.45s step-start，明暗各佔一半）。
+     這裡只負責外觀，不重複定義 keyframes。
+   ========================================================== */
+.cli-caret {
+  display: inline-block;
+  width: 0.6em; height: 1.1em;
+  background: var(--color-cursor);
+  vertical-align: text-bottom;
+}

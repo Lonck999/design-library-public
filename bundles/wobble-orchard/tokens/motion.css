@@ -1,0 +1,78 @@
+/* ==========================================================
+   Wobble Orchard — Motion
+
+   原站實測的 transition（依出現次數排序）：
+
+     ×5  all .75s cubic-bezier(.63, -.01, .26, 1.49)   ← 🔴 招牌
+     ×3  all .5s
+     ×2  transform .3s cubic-bezier(.63, -.01, .26, 1.49)
+     ×2  fill .5s, stroke .5s                          ← SVG 按鈕變色
+     ×2  color .8s
+     ×2  background-color .8s
+     ×2  background-color .3s ease-in-out
+
+   🔴 **cubic-bezier(.63, -.01, .26, 1.49) 是這套系統的動態簽名。**
+
+     注意兩個數字：**-0.01 和 1.49**。
+     兩個都超出 [0,1] 範圍，代表這條曲線會**先往回縮一點點，
+     再衝過頭，然後彈回來** —— 就是「果凍感」。
+
+     換成 ease 或 ease-out 之後，所有互動都會變得「正確但無聊」：
+     顏色對、尺寸對、時間對，但那個生命力沒了。
+     **這是 AGENT-LESSONS G-1 說的那種「識別度全在特徵 CSS 裡」的例子。**
+
+   ⚠ 時長偏長（.5s ~ .8s，最長 .75s）。
+     一般 UI 是 .15s ~ .25s。這裡刻意慢，因為要看得見那個彈跳。
+     壓到 .2s 會讓 overshoot 變成「閃一下」，反而像 bug。
+
+   ⚠ **extract.mjs 報的 3 組 @keyframes（onetrust-fade-in、
+     otFloatingBtnIntro、otFloatingBtnImageIntro）全部是 OneTrust
+     cookie 橫幅的，不是 innocent 的。** 依 G-7 已排除，未寫入本檔。
+   ========================================================== */
+
+:root {
+  /* ---------- 招牌曲線 ---------- */
+  --ease-wobble: cubic-bezier(.63, -.01, .26, 1.49);   /* 原站實測，會過衝 */
+  --ease-out:    cubic-bezier(.22, .61, .36, 1);
+  --ease-in-out: ease-in-out;
+
+  /* ---------- 時長 ---------- */
+  --dur-fast:  .3s;    /* transform、小位移 */
+  --dur-base:  .5s;    /* fill / stroke / color 變色 */
+  --dur-slow:  .75s;   /* 招牌的 all .75s */
+  --dur-color: .8s;    /* 大面積背景換色 */
+
+  /* ---------- 組合好的常用值 ----------
+     直接用這幾個，不要自己拼 —— 拼錯曲線就失去識別度。 */
+  --transition-wobble: all var(--dur-slow) var(--ease-wobble);
+  --transition-press:  transform var(--dur-fast) var(--ease-wobble);
+  --transition-paint:  fill var(--dur-base) ease, stroke var(--dur-base) ease;
+  --transition-tint:   background-color var(--dur-color) ease, color var(--dur-base) ease;
+}
+
+/* ==========================================================
+   ⚠ 尊重 prefers-reduced-motion
+
+   彈跳動畫對前庭障礙使用者是實際的不適來源，
+   而這套系統的動畫幅度又特別大 —— 一定要關得掉。
+
+   關掉的是「彈跳」，不是「回饋」：仍保留瞬間的顏色變化，
+   否則使用者會不確定自己有沒有點到。
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ease-wobble: linear;
+    --dur-fast: .01s;
+    --dur-base: .01s;
+    --dur-slow: .01s;
+    --dur-color: .01s;
+    --transition-wobble: none;
+    --transition-press:  none;
+  }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

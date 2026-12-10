@@ -1,0 +1,182 @@
+/* ══════════════════════════════════════════════════════════════
+   Gutter Hold — 色彩
+   拆解自 ant.design（Ant Design 官方文件站），擷取 2026-10-16。
+   風格分類 scroll-boundary —— 第 2 份（2/2）
+
+   🔴 雙主題是實測出來的，不是 probe 說的。
+      `captures/gutter-hold/theme-modes.json` 報 `dualTheme: false`
+      而且 `mechanism.classes: ["dark"]` —— **兩個都錯**。
+      KNOWN-ISSUES 2026-10-02 / 10-03 已記：`dualTheme:false`
+      不可當成單一主題的證據，一律自己用 CDP 兩輪量。
+
+      `node scripts/_gh-live2-2026-10-16.mjs` 的實測結果：
+        light  body bg #FFFFFF   color-scheme: light
+        dark   body bg #141414   color-scheme: dark
+        機制  html[data-prefers-color="light"|"dark"]   ← **屬性，不是 class**
+        token 97 / 100 個 --ant-color-* 在兩輪之間不同
+
+   🔴 **那 97 個差異差點被我記成 0。** 第一輪我從 `documentElement`
+      讀 `--ant-color-*`，拿到 100 個空字串 —— 相減之後也是「0 個不同」，
+      與「真的沒變」在輸出裡**完全不可分辨**
+      （＝ KNOWN-ISSUES 2026-10-14 `changedVars` 永遠空掉的同型假象）。
+      原因：Ant Design v6 把變數掛在 `css-var-_R_*` 這種 **scoped class**
+      的持有者上（本次是 `div.css-jdb7z4.ant-app.css-var-_R_2a_`），
+      `:root` 上一個都沒有。
+      ⇒ 量 CSS 變數前先確認「讀到的值不是空字串」，
+        **空值的差集永遠是空集合，而它看起來像結論。**
+
+   ── 本 bundle 的做法 ────────────────────────────────────────────
+   原站用 scoped class 是因為它要支援同一頁多主題併存（元件庫需求）。
+   本 bundle 不需要那個能力，改用 `:root` ＋ 屬性選擇器，
+   並**保留原站的屬性名** `data-prefers-color`，不改成 class ——
+   那是原站的機制，換掉就不是拆解而是改寫。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 深色（原站預設抓到的那套，實測 body bg #141414）──────────
+     ⚠️ 深色寫在 :root 的理由：capture 當下 `data-prefers-color=dark`，
+        extract 的 theme.mode 是 dark、pageBackground #141414。
+        本 bundle 以**抓到的那一刻**為基準（CLAUDE.md：
+        收藏的是某個時間點的設計，不是當下的網站）。 */
+  --gh-bg: #141414;            /* 實測 body backgroundColor */
+  --gh-bg-elevated: #1D1D1D;   /* 實測卡片／彈層底色 */
+  --gh-bg-sunken: #000000;     /* --ant-color-bg-base（dark） */
+  --gh-ink: rgba(255, 255, 255, 0.85);      /* --ant-color-text */
+  --gh-ink-secondary: rgba(255, 255, 255, 0.65);
+  --gh-ink-tertiary: rgba(255, 255, 255, 0.45);
+  --gh-ink-quaternary: rgba(255, 255, 255, 0.25);
+  /* 🔴 `--gh-ink-tertiary` 合成後是 #8C8C8C，on #141414 ＝ 3.36 ——
+        **不到 AA**。它是原站的值（--ant-color-text-tertiary），
+        用在圖示與輔助標記上沒問題（非文字門檻 3.0 已過），
+        🔴 但**不可以拿它當正文的次要文字**。
+        ⇒ 另開一個會過 AA 的：#A6A6A6 on #141414 ＝ 7.57 ✅
+        ⚠️ 這個缺口是 `audit-render` 在示範頁上抓到的 ——
+           我第一版的 `.demo-note` 就是用 ink-tertiary，39 處低對比。
+           bundle 的 token 本身沒錯，錯在我把它用在文字上。 */
+  --gh-ink-muted: #A6A6A6;
+  --gh-border: #303030;        /* 實測卡片 border rgb(48,48,48) */
+  --gh-border-strong: #424242; /* 實測按鈕 border rgb(66,66,66) */
+
+  --gh-primary: #1668DC;       /* --ant-color-primary（dark）實測 */
+  --gh-success: #49AA19;
+  --gh-warning: #D89614;
+  --gh-error:   #DC4446;
+  --gh-info:    #1668DC;
+
+  /* 🔴 深色模式的主色上用白字：#FFFFFF on #1668DC = 5.19（實測 draft
+        components.buttons[0].contrast）⇒ 過 AA 4.5。不用改。 */
+  --gh-on-primary: #FFFFFF;
+
+  /* ── 捲軸的三個 token（🔴 本維度的核心：元件只讀 token，不各自挑值）
+     原站實測：
+       scrollbar-width  16 條宣告 / 14 個相異選擇器（thin ×12、none ×2）
+       scrollbar-color   5 條宣告 /  5 個相異選擇器
+     ⇒ 它確實是收斂成系統的，不是單處 hack。 */
+  --gh-scrollbar-width: thin;
+  --gh-scrollbar-thumb: rgba(255, 255, 255, 0.3);
+  --gh-scrollbar-track: transparent;
+
+  /* 🔴 `scrollbar-gutter` 也做成 token，但**預設 auto** ——
+        與原站一致（原站只在 5 個特定容器上開 stable，不是全域）。
+        見 tokens/boundary.css 的說明。 */
+  --gh-scrollbar-gutter: auto;
+
+  /* 實測陰影（draft.signature.css.shadows，深色側） */
+  --gh-shadow-1: 0 2px 0 0 rgba(255, 255, 255, 0.04);
+  --gh-shadow-2: 0 6px 16px 0 rgba(255, 255, 255, 0.016),
+                 0 3px 6px -4px rgba(255, 255, 255, 0.024),
+                 0 9px 28px 8px rgba(255, 255, 255, 0.01);
+  --gh-shadow-primary: 0 2px 0 0 rgba(23, 117, 249, 0.31);
+
+  /* 🔴 淺色主色的對比不足 —— 原站的問題，處置寫在這裡
+        #FFFFFF on #1677FF（light 的 --ant-color-primary）= **4.10**，
+        不到 AA 4.5（實算：python3 scripts/_gh-contrast-2026-10-16.py）。
+        ⚠️ 本檔第一版我在這裡寫「= 3.68」、下面寫「#0958D9 = 5.39」——
+           **兩個數字都是我編的**（實算 4.10 與 6.16）。
+           而「有具體小數的數字」看起來就像量過的。
+           🔴 寫進檔案的每個對比值都要是算出來的。
+        ⚠️ 不動 `--gh-primary` 的理由：它同時用在連結文字、圖示、邊框、
+           focus 環上，改暗會連帶改掉那些地方的外觀，
+           那就不是拆解而是重新設計。
+        ⇒ 另開一個「實心填色 ＋ 白字」專用的 token。
+        🔴 這是 G-67 的反面：不是為了過測試扭曲設計，
+           而是原站真的有無障礙缺口，誠實標出來並只在必要處修。
+        深色側不需要（已 5.19），所以指回 --gh-primary。 */
+  --gh-primary-solid: var(--gh-primary);
+
+  /* 🔴 危險色「當文字用」時也不足：
+        #DC4446 on #141414 = **4.35**（原站的值，實算）—— 差 0.15 不到 AA。
+        ⚠️ 同樣不動 `--gh-error` —— 它要當**邊框與填色**用，
+           那些不受文字對比規範約束（非文字門檻 3.0，它過了）。
+        ⇒ 文字用的另開：#E84749 on #141414 = 4.76 ✅
+           （Ant Design 自己的 red-5，不是我挑的顏色）。 */
+  --gh-error-text: #E84749;
+
+  /* 連結文字專用：深色側 #1668DC on #141414 只有 **3.55**（實算），
+     而 layout.css 的 `a { color: … }` 正是文字用法 ⇒ 不能用 --gh-primary。
+     ⇒ #4A9BFF on #141414 = **6.51** ✅（Ant blue-5 系，調亮不改色相）。
+     ⚠️ 這個缺口是我用 _gh-contrast 實算才抓到的 ——
+        它不在 extract 的 warning 裡（那支只量按鈕，不量連結）。
+     ⚠️ 🔴 而我**第一次寫這行時又編了一個數字**（寫 7.09，實算 6.51）——
+        就在剛剛才為同一個病修完上面兩處之後。
+        ⇒ 本檔所有對比值一律從 `_gh-contrast-2026-10-16.py` 的輸出複製，
+          不准憑感覺寫，哪怕只是「大概這個量級」。 */
+  --gh-link: #4A9BFF;
+
+  color-scheme: dark;
+}
+
+/* ── 淺色：原站 light 輪實測值 ────────────────────────────────── */
+:root[data-prefers-color="light"] {
+  --gh-bg: #FFFFFF;
+  --gh-bg-elevated: #FFFFFF;
+  --gh-bg-sunken: #F5F5F5;
+  --gh-ink: rgba(0, 0, 0, 0.88);
+  --gh-ink-secondary: rgba(0, 0, 0, 0.65);
+  --gh-ink-tertiary: rgba(0, 0, 0, 0.45);
+  --gh-ink-quaternary: rgba(0, 0, 0, 0.25);
+  /* #737373 on #FFFFFF ＝ 4.74 ✅（淺色側；原站 tertiary 合成是 3.36 ✗） */
+  --gh-ink-muted: #737373;
+  --gh-border: #D9D9D9;
+  --gh-border-strong: #D9D9D9;
+
+  --gh-primary: #1677FF;       /* --ant-color-primary（light）實測 */
+  --gh-success: #52C41A;
+  --gh-warning: #FAAD14;
+  --gh-error:   #FF4D4F;
+  --gh-info:    #1677FF;
+  --gh-on-primary: #FFFFFF;
+
+  /* #FFFFFF on #0958D9 = 6.16（實算）⇒ 過 AA（Ant Design 自己的 blue-7） */
+  --gh-primary-solid: #0958D9;
+
+  /* 淺色側的危險色文字：#FF4D4F on #FFFFFF = 3.27（原站值，不到 AA）
+     ⇒ 文字用 #CF1322 on #FFFFFF = 5.57 ✅（Ant Design red-7） */
+  --gh-error-text: #CF1322;
+
+  /* 淺色側連結：#1677FF on #FFFFFF = 4.10（原站值，不到 AA）
+     ⇒ #0958D9 on #FFFFFF = 6.16 ✅（與 primary-solid 同一個值） */
+  --gh-link: #0958D9;
+
+  --gh-scrollbar-thumb: rgb(234, 234, 234);   /* 原站 html 的實測值 */
+  --gh-scrollbar-track: transparent;
+
+  --gh-shadow-1: 0 2px 0 0 rgba(0, 0, 0, 0.02);
+  --gh-shadow-2: 0 6px 16px 0 rgba(0, 0, 0, 0.08),
+                 0 3px 6px -4px rgba(0, 0, 0, 0.12),
+                 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+  --gh-shadow-primary: 0 2px 0 0 rgba(5, 145, 255, 0.1);
+
+  color-scheme: light;
+}
+
+/* 🔴 高對比模式：色彩一律讓位給系統色（原站沒做，本 bundle 補）
+      ⚠️ 這是 bundle 的增補不是拆解，標示清楚。 */
+@media (forced-colors: active) {
+  :root {
+    --gh-border: CanvasText;
+    --gh-border-strong: CanvasText;
+    --gh-scrollbar-thumb: CanvasText;
+    --gh-scrollbar-track: Canvas;
+  }
+}

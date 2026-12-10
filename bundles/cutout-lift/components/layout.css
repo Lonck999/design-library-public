@@ -1,0 +1,95 @@
+/* ══════════════════════════════════════════════════════════════
+   Cutout Lift — 版面與元件（plank、按鈕、文字）
+   原站 Dropbox 首頁：每段是一塊「plank」（白底或反白），左文右圖，圖是去背 UI。
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--cl-paper);
+  color: var(--cl-ink);
+  font: 400 var(--cl-body)/var(--cl-body-lh) var(--cl-font);
+  -webkit-text-size-adjust: 100%;
+}
+img, video { max-inline-size: 100%; }
+
+h1, h2, h3 { margin: 0; color: var(--cl-ink); font-weight: 500; }
+h1 { font-size: var(--cl-h1); line-height: var(--cl-h1-lh); }
+h2 { font-size: var(--cl-h2); line-height: var(--cl-h2-lh); }
+h3 { font-size: var(--cl-h3); line-height: var(--cl-h3-lh); }
+p { margin: 0; }
+
+.cl-container { max-inline-size: var(--cl-container); margin-inline: auto; padding-inline: var(--cl-space-6); }
+
+.cl-skip { position: absolute; inset-inline-start: var(--cl-space-4); inset-block-start: -60px; padding: var(--cl-space-2) var(--cl-space-3); background: var(--cl-ink); color: var(--cl-paper); }
+.cl-skip:focus { inset-block-start: var(--cl-space-4); outline: none; box-shadow: 0 0 0 3px var(--cl-focus); }
+
+.cl-link { color: var(--cl-ink); text-decoration: underline; text-underline-offset: 3px; }
+.cl-link:hover { color: var(--cl-accent); }
+.cl-link:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cl-focus); border-radius: 2px; }
+
+/* ── 按鈕：原站 .dwg-button —— 2px 同色邊框、底色 .1s 換、focus 用 3px 環（box-shadow，不是 outline）── */
+.cl-btn {
+  display: inline-flex; align-items: center; gap: var(--cl-space-2);
+  min-block-size: 48px;
+  padding: var(--cl-space-4) var(--cl-space-6);
+  border: 2px solid var(--cl-accent);
+  border-radius: var(--cl-radius-cta);
+  background: var(--cl-accent);
+  color: var(--cl-paper);
+  font: 400 16px/1 var(--cl-font);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .1s var(--cl-ease), border-color .1s var(--cl-ease);
+}
+.cl-btn:hover { background: var(--cl-accent-hover); border-color: var(--cl-accent-hover); }
+.cl-btn:active { background: var(--cl-accent-active); border-color: var(--cl-accent-active); }
+.cl-btn:focus { outline: none; }
+.cl-btn:focus-visible { box-shadow: 0 0 0 3px var(--cl-focus); }
+.cl-btn--outline { background: transparent; color: var(--cl-ink); border-color: var(--cl-ink); }
+.cl-btn--outline:hover, .cl-btn--outline:active { background: var(--cl-wash-1); border-color: var(--cl-ink); }
+.cl-btn--nav { min-block-size: 40px; padding: 0 var(--cl-space-3); border-radius: var(--cl-radius-control); }
+.cl-btn svg { inline-size: 16px; block-size: 16px; fill: currentColor; transition: transform .3s var(--cl-ease); }
+/* 原站 .dwg-button2__icon--end：hover／focus-visible 時尾端箭頭往行進方向推 4px（spacing__unit--0_5 = 8/2），.3s；RTL 反向 */
+.cl-btn:hover svg, .cl-btn:focus-visible svg { transform: translateX(4px); }
+[dir="rtl"] .cl-btn:hover svg, [dir="rtl"] .cl-btn:focus-visible svg { transform: translateX(-4px) scaleX(-1); }
+[dir="rtl"] .cl-btn svg { transform: scaleX(-1); }
+
+/* ── plank：原站每段一塊，padding-top 120，左文右圖 ── */
+.cl-plank {
+  display: grid; gap: var(--cl-space-8);
+  padding: var(--cl-space-18) var(--cl-space-6);
+  background: var(--cl-white);
+  border-radius: var(--cl-radius-0);
+}
+.cl-plank__copy { display: grid; gap: var(--cl-space-4); align-content: start; max-inline-size: 36ch; }
+.cl-plank__copy p { color: var(--cl-faint-ink); }
+.cl-plank__media { display: grid; justify-items: center; align-items: center; min-inline-size: 0; }
+@media (min-width: 1024px) {
+  .cl-plank { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); padding-block-start: var(--cl-space-30); align-items: center; }
+}
+/* 反白 plank：區塊反白，不是暗色主題。
+   ⚠ 本份的選擇（非原站實測）：黑 .1 的影子在 #1E1919 上看不見、只會讓剪影邊緣發髒 ⇒ 反白段關掉投影。
+   原站 4 個 drop-shadow 元素的落底實測：3 個在白 plank、1 個祖先全無底色（落在畫布上）—— 沒有在深底上的樣本。 */
+.cl-plank--inverse { background: var(--cl-ink); color: var(--cl-paper); }
+.cl-plank--inverse h2, .cl-plank--inverse h3 { color: var(--cl-paper); }
+.cl-plank--inverse .cl-plank__copy p { color: rgb(247 245 242 / .8); }
+.cl-plank--inverse .cl-cutout { filter: none; }
+.cl-plank--inverse .cl-btn--outline { color: var(--cl-paper); border-color: var(--cl-paper); }
+
+.cl-eyebrow { font-size: var(--cl-small); line-height: var(--cl-small-lh); color: var(--cl-faint-ink); }
+
+/* 疊層裡的假 UI 內容（例頁與 Stack() 用）*/
+.cl-fake { display: grid; gap: var(--cl-space-3); }
+.cl-fake__title { font-weight: 500; }
+.cl-fake__field { padding: var(--cl-space-2) var(--cl-space-3); border: 1px solid var(--cl-border); border-radius: var(--cl-radius-control); background: var(--cl-paper); color: var(--cl-faint-ink); font-size: var(--cl-small); }
+.cl-fake__row { display: flex; align-items: center; gap: var(--cl-space-2); font-size: var(--cl-small); }
+.cl-fake__dot { inline-size: 24px; block-size: 24px; border-radius: 50%; background: var(--cl-accent); flex: none; }
+.cl-fake__item { padding: var(--cl-space-2) var(--cl-space-3); border-radius: 8px; font-size: var(--cl-small); }
+.cl-fake__item[aria-current="true"] { background: rgb(0 97 254 / .16); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-btn, .cl-btn svg { transition: none; }
+  .cl-btn:hover svg, .cl-btn:focus-visible svg { transform: none; }
+  [dir="rtl"] .cl-btn:hover svg, [dir="rtl"] .cl-btn:focus-visible svg { transform: scaleX(-1); }
+}

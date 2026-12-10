@@ -1,0 +1,25 @@
+/* ══════════════════════════════════════════════════════════════
+   Ebb Numeral — 色彩（原站 lea.verou.me tokens-1.css／tokens-2.css 的兩層 token；跟 prefers-color-scheme，原站沒有手動切換）
+   原站寫法是 :root { color-scheme: light dark } ＋ light-dark()，本份照做（一個值寫一次，兩個主題在同一行）。
+   灰階是原站的 --gray: 220 10% 色相／彩度＋「明度層」：淺色的數字就是明度，深色鏡像（名字讀成對比層級）。
+   🔴 對比改過的兩處（原站值在註解）：
+     --en-meta    原站 --color-gray-medium（淺 hsl(220 10% 50%) 在 #FFFDFA 上 4.18）⇒ 淺 45%（4.98）、深 60%（5.78）
+     --en-accent-ink  原站標題連結直接用 --color-magenta oklch(64% .26 10)（淺色頁 3.8）⇒ 文字用的另開一個 token
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  color-scheme: light dark;
+  --en-gray: 220 10%;
+  --en-page: light-dark(hsl(35 100% 99%), hsl(35 20% 10%));      /* --color-accent2-light3（body 底）*/
+  --en-paper: light-dark(white, hsl(35 25% 13%));                /* --color-paper */
+  --en-ink: light-dark(black, hsl(35 15% 85%));                  /* --color-text */
+  --en-meta: light-dark(hsl(var(--en-gray) 45%), hsl(var(--en-gray) 60%));
+  --en-rule: light-dark(hsl(var(--en-gray) 90%), hsl(var(--en-gray) 22%));   /* --color-gray-90 */
+  --en-accent: oklch(64% 0.26 10);                                /* --color-magenta（填色、框線）*/
+  --en-accent-ink: light-dark(oklch(52% 0.22 10), oklch(74% 0.17 10));   /* 文字用的 magenta */
+  --en-accent-2: hsl(20 100% 60%);                                /* --color-orange（hover 漸層第二色）*/
+  --en-btn: oklch(52% 0.22 10);                                   /* 主按鈕底：原站 magenta 配白字 3.8 ⇒ 壓暗到白字 ≥4.5 */
+  --en-on-btn: white;
+  --en-tint: light-dark(hsl(35 100% 95%), hsl(35 25% 14%));       /* --color-accent2-light2 */
+  --en-shadow-cta: 0 .15em .5em -.4em rgb(0 0 0 / .2);            /* .cta 逐字 */
+  --en-shadow-cta-hover: 0 .2em 1em -.5em rgb(0 0 0 / .5);        /* .cta:hover 逐字 */
+}

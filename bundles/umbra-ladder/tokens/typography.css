@@ -1,0 +1,125 @@
+/* ==========================================================
+   Umbra Ladder — Typography（字級系統）
+   拆解自 material.angular.dev（Angular Material M3，capturedAt 2026-09-05）
+
+   ## M3 的五族十五階
+
+   實測服務端 CSS 定義了完整的 `font` 速記值（原值照抄）：
+
+     display  large 400 3.562rem/4rem  medium 400 2.812rem/3.25rem  small 400 2.25rem/2.75rem
+     headline large 400 2rem/2.5rem    medium 400 1.75rem/2.25rem   small 400 1.5rem/2rem
+     title    large 400 1.375rem/1.75rem medium 500 1rem/1.5rem     small 500 .875rem/1.25rem
+     body     large 400 1rem/1.5rem    medium 400 .875rem/1.25rem   small 400 .75rem/1rem
+     label    large 500 .875rem/1.25rem medium 500 .75rem/1rem      small 500 .688rem/1rem
+
+   ## 🔴 字重的分界線在 title 內部
+
+   display / headline / body 全部是 **400**，
+   label 全部是 **500**，
+   title 則**在自己內部分裂**：large 是 400，medium 與 small 是 500。
+
+   ⚠ 這不是不一致，是刻意的：title-large 用於頁面/對話框標題（大字，靠尺寸就夠顯眼），
+     title-medium/small 用於列表項與卡片標題（小字，需要字重才站得住）。
+     🔴 照抄，不要「統一」成同一個字重——那會讓列表標題糊進內文。
+
+   ## 大標題不加粗，是 M3 最反直覺的一條
+
+   實測原站 h1 = 56px / font-weight 500 / line-height 56px（比值 1.0）。
+
+   ⚠ 這裡有個實測與規範的落差要講清楚：
+     **規範的 display-large 是 400**，但原站 h1 實際量到 **500**——
+     因為那是 docs 站自己的 h1 樣式，不是套用 display-large token。
+     本系統的 token 依**規範定義值 400**（那才是設計系統），
+     並在 h1 的實作上保留原站的 500，兩者都標註來源。
+     （G-7：不要拿單一樣本做全稱推論——1 個 h1 樣本不能推翻 15 個 token 定義。）
+
+   ## 行高比值極緊
+
+   display-large 3.562rem / 4rem ＝ **1.12**，原站 h1 甚至是 1.0。
+   ⚠ 大字用鬆行高會散掉，M3 讓行高隨字級縮小而**相對變大**：
+     body-large 1rem/1.5rem ＝ 1.5，是 display 的 1.34 倍。
+
+   ## 字型
+
+   原站字族：Roboto, "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial,
+             "Lucida Grande", sans-serif
+
+   🔴 本 bundle **不內嵌 webfont**（見 .no-webfonts）。
+      理由：Roboto 是 Android 系統字，在多數平台可用系統替代品；
+      M3 的識別度在色調梯與陰影梯，不在字型檔。
+      實測字母間距 label 類為 0.096px（近乎 0）——不需要特殊字型也還原得出。
+   ========================================================== */
+
+:root {
+  --ul-font-sans: Roboto, "Helvetica Neue Light", "Helvetica Neue", Helvetica,
+                  Arial, "Lucida Grande", sans-serif;
+
+  /* ---------- font 速記值（可直接 font: var(--x)）---------- */
+  --ul-display-large:  400 3.562rem / 4rem    var(--ul-font-sans);
+  --ul-display-medium: 400 2.812rem / 3.25rem var(--ul-font-sans);
+  --ul-display-small:  400 2.25rem  / 2.75rem var(--ul-font-sans);
+
+  --ul-headline-large:  400 2rem    / 2.5rem  var(--ul-font-sans);
+  --ul-headline-medium: 400 1.75rem / 2.25rem var(--ul-font-sans);
+  --ul-headline-small:  400 1.5rem  / 2rem    var(--ul-font-sans);
+
+  --ul-title-large:  400 1.375rem / 1.75rem var(--ul-font-sans);
+  --ul-title-medium: 500 1rem     / 1.5rem  var(--ul-font-sans);
+  --ul-title-small:  500 .875rem  / 1.25rem var(--ul-font-sans);
+
+  --ul-body-large:  400 1rem    / 1.5rem  var(--ul-font-sans);
+  --ul-body-medium: 400 .875rem / 1.25rem var(--ul-font-sans);
+  --ul-body-small:  400 .75rem  / 1rem    var(--ul-font-sans);
+
+  --ul-label-large:  500 .875rem / 1.25rem var(--ul-font-sans);
+  --ul-label-medium: 500 .75rem  / 1rem    var(--ul-font-sans);
+  --ul-label-small:  500 .688rem / 1rem    var(--ul-font-sans);
+
+  /* 實測 label 類字母間距，近乎 0 但不是 0 */
+  --ul-label-tracking: .096px;
+}
+
+body {
+  font: var(--ul-body-large);
+  color: var(--ul-on-surface);
+  background-color: var(--ul-background);
+  margin: 0;
+}
+
+/* ---------- 標題 ----------
+   ⚠ h1 的 56px/500/1.0 是**原站實測值**（docs 站自訂），
+     與規範的 display-large（400，比值 1.12）不同，
+     此處保留原站行為並標明差異。 */
+h1 {
+  font-family: var(--ul-font-sans);
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 56px;
+  margin: 0 0 var(--ul-space-md);
+}
+h2 { font: var(--ul-headline-large);  margin: 0 0 var(--ul-space-md); }
+h3 { font: var(--ul-headline-medium); margin: 0 0 var(--ul-space-sm); }
+h4 { font: var(--ul-headline-small);  margin: 0 0 var(--ul-space-sm); }
+h5 { font: var(--ul-title-large);     margin: 0 0 var(--ul-space-sm); }
+h6 { font: var(--ul-title-medium);    margin: 0 0 var(--ul-space-sm); }
+
+p { margin: 0 0 var(--ul-space-md); }
+
+small { font: var(--ul-body-small); color: var(--ul-on-surface-variant); }
+
+/* ---------- 字級工具類 ---------- */
+.ul-display-lg  { font: var(--ul-display-large); }
+.ul-display-md  { font: var(--ul-display-medium); }
+.ul-display-sm  { font: var(--ul-display-small); }
+.ul-headline-lg { font: var(--ul-headline-large); }
+.ul-headline-md { font: var(--ul-headline-medium); }
+.ul-headline-sm { font: var(--ul-headline-small); }
+.ul-title-lg    { font: var(--ul-title-large); }
+.ul-title-md    { font: var(--ul-title-medium); }
+.ul-title-sm    { font: var(--ul-title-small); }
+.ul-body-lg     { font: var(--ul-body-large); }
+.ul-body-md     { font: var(--ul-body-medium); }
+.ul-body-sm     { font: var(--ul-body-small); }
+.ul-label-lg    { font: var(--ul-label-large);  letter-spacing: var(--ul-label-tracking); }
+.ul-label-md    { font: var(--ul-label-medium); letter-spacing: var(--ul-label-tracking); }
+.ul-label-sm    { font: var(--ul-label-small);  letter-spacing: var(--ul-label-tracking); }

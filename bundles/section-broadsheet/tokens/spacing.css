@@ -1,0 +1,81 @@
+/* ==========================================================
+   Section Broadsheet — Spacing
+
+   ── 來源 ──────────────────────────────────────────────────
+   captures/aeon/computed.json 的 spacing.common（含出現次數）：
+
+     4px  ×92   ← 基數
+     14px ×48   ← ⚠ 非 4 的倍數，但出現次數第二高
+     24px ×25
+     12px ×22
+     8px  ×19
+     16px ×11
+     2px  ×8
+     36px ×5
+     52px ×4
+     18px ×4
+     48px ×3
+
+   extract 判定 base=4、信心 0.75 —— 信心沒到 1 就是因為 14 與 18。
+   ⚠ 本 bundle **保留 14px 與 18px，不把它們「修正」成 12/16**。
+     14px 出現 48 次，是真實的設計決定（多半是圖說與後設資訊的間距），
+     擅自對齊到 4 的倍數會失去原站的節奏。
+   ========================================================== */
+
+:root {
+  /* 4 的倍數階梯 */
+  --space-2xs: 2px;
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  12px;
+  --space-lg:  16px;
+  --space-xl:  24px;
+  --space-2xl: 36px;
+  --space-3xl: 52px;
+
+  /* ⚠ 非 4 倍數，但實測高頻。保留原值。 */
+  --space-14:  14px;   /* ×48，僅次於 4px */
+  --space-18:  18px;   /* ×4 */
+  --space-48:  48px;   /* ×3 */
+
+  /* ---------- 容器 ----------
+     實測 containerMaxWidth: 1400 */
+  --container-max: 1400px;
+
+  /* 主網格：page-patterns.json 實測 twoCol.cols = "360px 720px 360px"
+     （原站寫法是 0.5fr 1fr 0.5fr）。
+     中欄 720px 是文章欄，左右各 360px 是留白／側欄。 */
+  --grid-side:   360px;
+  --grid-center: 720px;
+
+  /* 內文量測寬（measure）——
+     首頁實測 432px、內頁 /donate 實測 640px。
+     長文閱讀採用內頁的值。 */
+  --measure: 640px;
+
+  /* ---------- 線 ----------
+     shadows 實測為空陣列，全站零陰影 → 線是唯一的分隔手法。 */
+  --border-width: 1px;
+
+  /* ---------- 圓角 ----------
+     radii 實測：0px ×625、pill ×10、4px ×2。
+     🔴 直角是主旋律，4px 只有兩處，pill 給頭像與圓形標籤。 */
+  --radius-none: 0px;
+  --radius-sm:   4px;
+  --radius-pill: 9999px;
+
+  /* ---------- 動效 ----------
+     實測 transition 主力：all | 0.3s | cubic-bezier(0.4, 0, 0.2, 1)（×85）
+     次要：色彩類 | 0.15s | 同曲線（×3） */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-base: all 0.3s var(--ease);
+  --motion-fast: color 0.15s var(--ease), background-color 0.15s var(--ease),
+                 border-color 0.15s var(--ease);
+
+  /* ---------- 斷點 ----------
+     responsive.json 實測 8 個 media query，
+     但 effectiveBreakpoints **只有一個真正改變版面**：
+       960px → h1 字級 42px → 72px
+     其餘（640/768/1024/1280/1440/1600）只動細節。 */
+  --bp-h1: 960px;
+}

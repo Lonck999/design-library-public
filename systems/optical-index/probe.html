@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="foreground"><style>
+:root {
+  --color-background: #FFFFFF;
+  --color-foreground: #1F6FA8;
+  --color-primary: #C4004E;
+  --color-secondary: #1A5F90;
+  --color-muted: #666666;
+  --color-border: #D9D9D9;
+  --color-note: #FFF457;
+  --rounded-none: 0;
+  --rounded-btn: 4px;
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 6px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-base: 16px;
+  --space-xl: 22px;
+  --space-2xl: 28px;
+  --space-3xl: 44px;
+  --space-4xl: 64px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #FFFFFF;
+  color: #1F6FA8;
+  font-family: "Roboto Flex", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.25;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: "Roboto Flex", system-ui, sans-serif; font-size: 32px; font-weight: 800; line-height: 1.25; }
+[data-typo="h2"] { font-family: "Roboto Flex", system-ui, sans-serif; font-size: 24px; font-weight: 700; line-height: 1.25; }
+[data-typo="h3"] { font-family: "Roboto Flex", system-ui, sans-serif; font-size: 16px; font-weight: 650; line-height: 1.25; }
+[data-typo="h4"] { font-family: "Roboto Flex", system-ui, sans-serif; font-size: 14px; font-weight: 500; line-height: 1.25; }
+[data-typo="body"] { font-family: "Roboto Flex", system-ui, sans-serif; font-size: 16px; font-weight: 320; line-height: 1.25; }
+[data-typo="link"] { font-family: "Roboto Flex", system-ui, sans-serif; font-size: 16px; font-weight: 320; line-height: 1.25; }
+[data-typo="code"] { font-family: "ui-monospace", system-ui, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.5; }
+[data-typo="ui-label"] { font-family: "Roboto Flex", system-ui, sans-serif; font-size: 12px; font-weight: 360; line-height: 1.25; }
+[data-comp="button"] { ; }
+[data-comp="input"] { background-color: background; color: foreground; border-radius: none; padding: 8px; }
+[data-comp="slider"] { ; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+/* 🔴 樞紐規則：讓軸值像 color 一樣沿 DOM 繼承。
+   沒有它，每個元件都得自己重宣告一次完整的軸組合。 */
+* {
+  font-variation-settings: inherit;
+}
+
+html {
+  font-family: 'Roboto Flex', ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: 'wght' 320;
+  font-optical-sizing: auto;
+}
+
+/* 🔴 階層靠軸值，不靠字級：h3 與內文同為 16px */
+h3 {
+  font-size: 16px;
+  font-variation-settings: 'wght' 650;
+}
+
+/* 🔴 32px 標題配 opsz 20，不是 32 —— 刻意壓住 */
+h1 {
+  font-size: 32px;
+  font-variation-settings: 'opsz' 20, 'wght' 800;
+}
+
+/* 12px 那一階：站上出現次數最多的排版規則 */
+footer, .oi-meta, .oi-count, .oi-breadcrumbs, .oi-controls, figcaption {
+  font-size: 0.75rem;
+  font-variation-settings: 'opsz' 12, 'wght' 360;
+}
+
+/* 10px 角標：opsz 8 是整站最小的光學尺寸 */
+.oi-badge {
+  font-size: 0.625rem;
+  font-variation-settings: 'opsz' 8, 'wght' 600;
+}
+
+/* 🔴 空狀態：把筆畫變細，而不是把顏色變灰。
+   資訊層級由字型自己表達 —— 這是 opsz 系統才有的手法。 */
+.oi-empty {
+  font-variation-settings: 'opsz' 20, 'wght' 300;
+}
+
+/* 🔴 按鈕：三層硬邊位移陰影 + 軸值一起過渡
+   原站 a.big-button 實測，陰影是藍色不是黑色，零模糊。
+   ⚠ 選擇器雙寫（G-2）：探針頁的元素是 .btn / [data-comp="button"]，
+     只寫 .oi-btn 的話 verify 會報「有寫但沒生效」。 */
+.oi-btn, .btn, [data-comp="button"] {
+  display: block;
+  width: 100%;
+  padding: 0.75em 0.5em 1em;
+  text-align: center;
+  border-radius: 0.25em;
+  background: #C4004E;
+  color: #FFFFFF;
+  font-variation-settings: 'wght' 320;
+  box-shadow: 3px 3px 0 0 #3397D9, 2px 2px 0 0 #3397D9, 1px 1px 0 0 #3397D9;
+  transition: top 80ms ease, left 80ms ease, box-shadow 80ms ease,
+              font-variation-settings 160ms ease;
+  position: relative;
+  top: 0;
+  left: 0;
+}
+
+.oi-btn:hover, .btn:hover, [data-comp="button"]:hover {
+  top: 1px;
+  left: 1px;
+  box-shadow: 2px 2px 0 0 #3397D9, 1px 1px 0 0 #3397D9;
+  font-variation-settings: 'wght' 500;
+}
+
+.oi-btn:active, .btn:active, [data-comp="button"]:active {
+  top: 2px;
+  left: 2px;
+  box-shadow: 1px 1px 0 0 #3397D9;
+  font-variation-settings: 'wght' 700;
+}
+
+/* 主要按鈕槽位共用同一組硬邊陰影 */
+.btn-primary, [data-comp="button-primary"], .gds-button {
+  background: #C4004E;
+  color: #FFFFFF;
+  border-radius: 0.25em;
+  box-shadow: 3px 3px 0 0 #3397D9, 2px 2px 0 0 #3397D9, 1px 1px 0 0 #3397D9;
+  font-variation-settings: 'wght' 320;
+}
+
+/* 🔴 軸值動畫：一般字型做不到的事 */
+@keyframes oi-pulse-wght {
+  0%   { font-variation-settings: 'opsz' 20, 'wght' 200; }
+  50%  { font-variation-settings: 'opsz' 20, 'wght' 800; }
+  100% { font-variation-settings: 'opsz' 20, 'wght' 200; }
+}
+
+.oi-pulse {
+  display: inline-block;
+  animation: oi-pulse-wght 2.4s ease-in-out infinite;
+}
+
+@keyframes oi-opsz-sweep {
+  0%   { font-variation-settings: 'opsz' 8,   'wght' 400; }
+  50%  { font-variation-settings: 'opsz' 144, 'wght' 400; }
+  100% { font-variation-settings: 'opsz' 8,   'wght' 400; }
+}
+
+.oi-sweep {
+  display: inline-block;
+  animation: oi-opsz-sweep 4s ease-in-out infinite;
+}
+
+/* 🔴 降級：預設顯示警告，支援時才藏起來。
+   反過來寫的話，偵測本身壞掉會變成靜默通過。 */
+@supports (font-variation-settings: 'wght' 200) {
+  .oi-vf-warning { display: none; }
+  strong, b {
+    font-weight: normal;
+    font-variation-settings: 'wght' 500;
+  }
+}
+
+/* 標籤：原站 234 個，出現次數最多的元件
+   ⚠ 雙寫到 link 槽位（G-2） */
+.oi-tag, .link, [data-comp="link"] {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-variation-settings: 'opsz' 12, 'wght' 360;
+  text-decoration: underline;
+}
+
+/* 警示框：粉框黃底，邊框用 em 跟著字級縮放
+   ⚠ 雙寫到 panel / dialogue 槽位（G-2） */
+.oi-note, .panel, [data-comp="panel"], .dialogue, [data-comp="dialogue"] {
+  background: #FFF457;
+  border: 0.2em solid #C4004E;
+  color: #C4004E;
+  padding: 1% 2%;
+}
+
+/* 欄位：原站零圓角、細框 */
+.oi-field__input, .input, [data-comp="input"] {
+  border: 1px solid #D9D9D9;
+  border-radius: 0;
+  padding: 8px;
+  font-variation-settings: 'wght' 320;
+}
+
+/* 條目：刻意沒有卡片外觀 —— 只有一條上緣細線 */
+.oi-entry, .card, [data-comp="card"] {
+  border-top: 1px solid #D9D9D9;
+  border-radius: 0;
+  box-shadow: none;
+  padding-top: 28px;
+  background: transparent;
+}
+
+/* 字樣展示區 */
+.oi-specimen, .figure, [data-comp="figure"] {
+  font-variation-settings: 'opsz' 96, 'wght' 800, 'wdth' 65;
+  border-radius: 0;
+  padding: 22px 0;
+}
+
+/* 減少動態偏好：停掉動畫但停在可讀的軸值上，
+   不要讓元素卡在 keyframe 的隨機中間值 */
+@media (prefers-reduced-motion: reduce) {
+  .oi-pulse, .oi-sweep {
+    animation: none;
+    font-variation-settings: 'opsz' 20, 'wght' 500;
+  }
+  .oi-btn { transition: none; }
+}
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#FFFFFF"></i><b>background</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#1F6FA8"></i><b>foreground</b><code>#1F6FA8</code></div>
+<div class="sw"><i style="background:#C4004E"></i><b>primary</b><code>#C4004E</code></div>
+<div class="sw"><i style="background:#1A5F90"></i><b>secondary</b><code>#1A5F90</code></div>
+<div class="sw"><i style="background:#666666"></i><b>muted</b><code>#666666</code></div>
+<div class="sw"><i style="background:#D9D9D9"></i><b>border</b><code>#D9D9D9</code></div>
+<div class="sw"><i style="background:#FFF457"></i><b>note</b><code>#FFF457</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h4</span><span data-typo="h4">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">link</span><span data-typo="link">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">code</span><span data-typo="code">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">ui-label</span><span data-typo="ui-label">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button</span><span data-comp="button" class="chip">button</span></div>
+<div class="row"><span class="label">input</span><span data-comp="input" class="chip">input</span></div>
+<div class="row"><span class="label">slider</span><span data-comp="slider" class="chip">slider</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

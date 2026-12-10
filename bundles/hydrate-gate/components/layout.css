@@ -1,0 +1,78 @@
+/* ══════════════════════════════════════════════════════════════
+   Hydrate Gate — 版面（light DOM 骨架，不含任何元件內部）
+   原站首頁：深藍頁首 → 左文右卡的藍色 hero → 雙欄（搜尋／常用頁）→
+   深藍新聞帶 → 3 欄福利入口（圓形徽章＋底線連結）→ 淡藍訂閱區 → 深藍頁尾。
+   窄內容欄 ＋ 滿版色塊、圓角幾乎全是 0（只有按鈕 4px）。
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--hg-font-sans);
+  font-size: var(--hg-text-md);
+  line-height: var(--hg-line-body);
+  color: var(--hg-ink);
+  background-color: var(--hg-surface);
+}
+h1, h2, h3 { line-height: var(--hg-line-heading); font-weight: 700; margin: 0 0 var(--hg-space-2); }
+h1 { font-size: var(--hg-heading-1); }
+h2 { font-size: var(--hg-heading-2); }
+h3 { font-size: var(--hg-heading-3); }
+p { margin: 0 0 var(--hg-space-2); }
+/* 🔴 刻意寫一條粗暴的全域規則：元件的字在 shadow 裡（文字在屬性、不經 slot），這條碰不到它們（_hg-claims ④）*/
+a { color: var(--hg-primary); }
+a:focus-visible { outline: var(--hg-focus-width) solid var(--hg-focus); outline-offset: var(--hg-focus-offset); }
+
+.hg-band { padding: var(--hg-space-5) var(--hg-page-gutter); }
+.hg-inner { max-width: var(--hg-page-max); margin-inline: auto; }
+.hg-band--dark { background-color: var(--hg-primary-darker); color: #fff; }
+.hg-band--hero { background-color: var(--hg-primary); color: #fff; }
+.hg-band--alt { background-color: var(--hg-primary-alt-lightest); }
+
+.hg-masthead {
+  /* 內容收在與頁面同寬的欄內（claude -p 看預覽圖：crisis 按鈕貼到畫布右緣、超出內容右界）*/
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--hg-space-2);
+  padding-block: var(--hg-space-2);
+  padding-inline: max(var(--hg-page-gutter), calc((100% - var(--hg-page-max)) / 2));
+  background-color: var(--hg-primary-darker); color: #fff;
+}
+.hg-masthead__brand { font-weight: 700; font-size: var(--hg-text-lg); letter-spacing: .02em; }
+.hg-masthead__brand small { display: block; font-weight: 400; font-size: var(--hg-text-sm); letter-spacing: 0; }
+.hg-crisis {
+  display: inline-block; padding: var(--hg-space-1) var(--hg-space-2);
+  background-color: var(--hg-crisis); color: #fff; border-radius: 0 0 3.2px 3.2px;
+  box-shadow: 0 2px 5px 0 var(--hg-ink); font-size: var(--hg-text-sm);
+}
+
+.hg-hero { display: grid; gap: var(--hg-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: center; }
+.hg-hero h1 { font-size: var(--hg-heading-1); }
+.hg-hero__card { background: var(--hg-surface); color: var(--hg-ink); padding: var(--hg-space-4); }
+/* verify-forced-colors 抓到：白卡壓在藍底上，forced-colors 下兩個底色都被換成 Canvas ⇒ 卡片邊界消失。
+   transparent 邊框平時看不見、forced-colors 下被換成系統色 */
+.hg-hero__card { border: 1px solid transparent; }
+.hg-hero__card h2 { font-size: var(--hg-heading-3); font-weight: 400; }
+
+.hg-cols { display: grid; gap: var(--hg-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.hg-actions { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--hg-space-1); }
+.hg-toplinks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--hg-space-1p5); }
+/* 原站 Top pages：箭頭平時透明、往左偏，hover／focus 才滑進來（topArrow translateX → none）*/
+.hg-toplinks li::after { content: "→"; display: inline-block; margin-inline-start: var(--hg-space-0p5); color: var(--hg-primary); opacity: 0; transform: translateX(-4px); transition: opacity .2s ease, transform .2s ease; }
+.hg-toplinks li:hover::after, .hg-toplinks li:focus-within::after { opacity: 1; transform: none; }
+
+.hg-hubs { display: grid; gap: var(--hg-space-4) var(--hg-space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.hg-hub__title { display: flex; align-items: center; gap: var(--hg-space-1); font-size: var(--hg-text-lg); margin-block-end: var(--hg-space-1); }
+.hg-hub p { margin: 0; }
+
+.hg-feedback { display: flex; justify-content: space-between; align-items: center; gap: var(--hg-space-2); border-top: 1px solid var(--hg-input-border); padding-top: var(--hg-space-2); margin-top: var(--hg-space-5); }
+.hg-signup { max-width: 34rem; }
+.hg-footer { background-color: var(--hg-primary-darker); color: #fff; padding: var(--hg-space-5) var(--hg-page-gutter); font-size: var(--hg-text-sm); }
+.hg-code {
+  font: .875rem/1.6 ui-monospace, "Roboto Mono", Menlo, monospace;
+  background: var(--hg-surface-alt); padding: var(--hg-space-2); overflow-x: auto; white-space: pre; margin: 0;
+}
+.hg-skip { position: absolute; inset-inline-start: var(--hg-space-2); inset-block-start: -100px; }
+.hg-skip:focus { inset-block-start: var(--hg-space-2); background: var(--hg-surface); padding: var(--hg-space-1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}

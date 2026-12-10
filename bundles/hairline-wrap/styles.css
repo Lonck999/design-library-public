@@ -1,0 +1,17 @@
+/* ══════════════════════════════════════════════════════════════
+   Hairline Wrap — 單一入口
+   拆解自 joshwcomeau.com（文章頁 /css/center-a-div/），擷取 2026-11-06。
+   風格分類 fragment-cloned —— 第 2 份（2/2）
+
+   > 底線畫在陰影上：它跨行時會不會斷，看的是陰影有沒有往兩側長。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css      原站實測色（light-dark 雙主題）
+   2. tokens/scale.css       字型堆疊（零載入，見 .no-webfonts）、4px 基數、字級
+   3. components/layout.css  版面、按鈕、卡片
+   4. tokens/fragment.css    🔴 本份識別度：陰影底線／code 晶片／命中環（必須最後）
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("tokens/fragment.css");

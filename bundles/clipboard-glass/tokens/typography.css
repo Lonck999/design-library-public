@@ -1,0 +1,83 @@
+/**
+ * clipboard-glass / typography
+ * ============================
+ * Inter Display + 極緊字距
+ */
+
+:root {
+  /* 字體堆疊 */
+  --font-display: "Inter Display", "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  /* 字重 */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* 行高 */
+  --line-height-tight: 1;        /* 標題用 */
+  --line-height-snug: 1.25;
+  --line-height-normal: 1.4;     /* 內文用 */
+  --line-height-relaxed: 1.6;
+
+  /* 字距 — 關鍵特徵 */
+  --letter-spacing-tighter: -0.05em;  /* 大標題 */
+  --letter-spacing-tight: -0.02em;    /* 小標題 */
+  --letter-spacing-normal: -0.01em;   /* 內文 */
+}
+
+/* 標題樣式 */
+.cg-h1 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.cg-h2 {
+  font-family: var(--font-display);
+  font-size: 60px;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tighter);
+}
+
+.cg-h3 {
+  font-family: var(--font-display);
+  font-size: 50px;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tighter);
+}
+
+.cg-h4 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tighter);
+}
+
+.cg-body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+  letter-spacing: var(--letter-spacing-normal);
+}
+
+.cg-body-sm {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+}
+
+/* 強調文字 — 用 Instrument Serif 對比 */
+.cg-accent-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+}

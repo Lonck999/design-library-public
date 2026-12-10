@@ -1,0 +1,54 @@
+/* Verdant Form — 字體
+ * 來源：matcha.mizu.sh 實測（captures/matcha-css/，擷取 2026-09-27）
+ *
+ * 🔴 零 web font。`grep -c "@font-face" captures/matcha-css/styles.css` → 0。
+ *    見同層 `.no-webfonts`（那個檔案會擋住 audit-fonts.mjs 的 --fix）。
+ *
+ * 🔴 兩個堆疊的分工不是「內文 vs 程式碼」，而是
+ *    **「人在讀的」vs「機器產生的」**：
+ *      --vf-font-ui   標題、正文、按鈕、標籤　　（系統 UI 字）
+ *      --vf-font-mono 程式碼、鍵盤鍵、變數、範例（等寬）
+ *    ⚠ 實測次數 mono 1056 次 > UI 380 次 —— mono 比較多，
+ *      因為這個站本身在展示 CSS。**不要因此把 mono 當主字族**，
+ *      那是頁面內容的性質，不是設計系統的主張
+ *      （對照組：relay-passage 的內文真的是等寬字，那才是設計決策）。
+ */
+
+:root {
+  --vf-font-ui: -apple-system, "system-ui", "Segoe UI", "Noto Sans",
+                Helvetica, Arial, sans-serif,
+                "Apple Color Emoji", "Segoe UI Emoji";
+  --vf-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+                  "Liberation Mono", monospace;
+
+  /* ── 字級：正文 1rem = 18px（根字級被改過，見 scale.css）──── */
+  --vf-text-body: 1rem;      /* 18px */
+  --vf-text-h1:   2rem;      /* 32px */
+  --vf-text-h2:   1.5rem;    /* 24px */
+  --vf-text-h3:   1.25rem;   /* 20px */
+  --vf-text-h4:   1rem;      /* 16px ← 與正文同級 */
+  --vf-text-h5:   0.875rem;  /* 14px */
+  --vf-text-h6:   0.85rem;   /* 13.6px */
+  --vf-text-small: 85%;      /* 相對值，不是固定 px */
+  --vf-text-code:  85%;      /* 相對值 */
+
+  /* 🔴 h4 的字級**等於正文**（實測都是 16px vs 18px 同一階），
+   *   h5/h6 甚至**比正文小**，h6 還被染成 --muted。
+   *   → 這套標題階層不是靠字級撐開的，靠的是 font-weight: 700
+   *     與 h1/h2 的底線。四級以下的標題是「語意標記」而非「視覺強調」。
+   *   ⚠ 不要「順手」把 h4-h6 放大到比正文大 —— 那會破壞這個決策。 */
+
+  /* ── 行高：兩階，界線在「這段字要不要讀進去」──────── */
+  --vf-lh-title: 1.25;   /* h1~h6 —— 標題是掃視的 */
+  --vf-lh-body:  1.5;    /* 正文、按鈕、清單 —— 正文是讀的 */
+  --vf-lh-code:  1.45;   /* pre/code —— 比正文略緊，因為行本身較短 */
+
+  --vf-weight-body: 400;
+  --vf-weight-bold: 700;
+  --vf-weight-label: 600;  /* legend、dt、被選中的導覽項 */
+}
+
+/* 🔴 `font-size: 85%` 用相對值而非 px：code 嵌在 h2 裡時會跟著 h2 縮放。
+ *   實測 code 在正文裡是 13.6px（18 × 0.85 × 0.888…），
+ *   但同一條規則在標題裡會算出不同的值 —— 那是刻意的。
+ *   ⚠ 改成固定 px 不會有任何錯誤訊息，只是巢狀時比例會跑掉。 */

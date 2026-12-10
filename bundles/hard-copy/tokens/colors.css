@@ -1,0 +1,73 @@
+/* ══════════════════════════════════════════════════════════════
+   Hard Copy — 色彩
+   拆解自 en.wikipedia.org（MediaWiki Vector 2022 ＋ Codex 設計 token），擷取 2026-10-25。
+   值是原站 Codex token 逐字值（captures/hard-copy/styles.css 的
+   `:root, .skin-invert, …` 與 `html.skin-theme-clientpref-night` 兩段）。
+
+   🔴 本份的第一個機制就在這支檔案的「外框」：**整組 token 包在 @media screen 裡**。
+      原站實測（node scripts/_hc-origin-2026-10-25.mjs ⑦）：
+        screen 下 --color-base = #202122（日間）／#eaecf0（夜間）
+        print  下 --color-base = ""  ← 兩種模式都是空字串，token 在紙上不存在
+      ⇒ 使用者開深色模式，印出來仍是白紙黑字；不需要任何「列印時切回淺色」的程式。
+      ⇒ 代價：紙上每個 var() 都會掉到 fallback —— 所以元件規則**一律寫字面 fallback**
+         （var(--hc-ink, #202122)），列印規則則直接寫 #000／#fff 字面值，不用 token。
+
+   三種模式（照原站 html class 命名的語意，前綴換成 hc-）：
+     .hc-theme-day   淺色（預設）
+     .hc-theme-night 深色
+     .hc-theme-os    跟系統（prefers-color-scheme）
+   ══════════════════════════════════════════════════════════════ */
+@media screen {
+  :root {
+    color-scheme: light;
+    --hc-bg:            #ffffff;  /* background-color-base */
+    --hc-bg-subtle:     #f8f9fa;  /* background-color-neutral-subtle（表格、程式碼底） */
+    --hc-bg-neutral:    #eaecf0;  /* background-color-neutral（表頭） */
+    --hc-ink:           #202122;  /* color-base（內文，對白 16.13） */
+    --hc-ink-strong:    #101418;  /* color-emphasized（標題） */
+    --hc-ink-neutral:   #404244;  /* color-neutral（按鈕字色） */
+    --hc-ink-subtle:    #54595d;  /* color-subtle（說明字色） */
+    --hc-line:          #a2a9b1;  /* border-color-base（表格框、h1/h2 底線） */
+    --hc-line-subtle:   #c8ccd1;  /* border-color-subtle（圖框、工具列底線） */
+    --hc-line-muted:    #dadde3;  /* border-color-muted（程式碼框） */
+    --hc-link:          #3366cc;  /* color-progressive（#36c，對白 5.37） */
+    --hc-link-visited:  #6a60b0;  /* color-visited */
+    --hc-error:         #bf3c2c;  /* color-error */
+  }
+  /* 原站 html.skin-theme-clientpref-night —— 逐字 */
+  :root.hc-theme-night {
+    color-scheme: dark;
+    --hc-bg:            #101418;
+    --hc-bg-subtle:     #202122;
+    --hc-bg-neutral:    #27292d;
+    --hc-ink:           #eaecf0;
+    --hc-ink-strong:    #f8f9fa;
+    --hc-ink-neutral:   #c8ccd1;
+    --hc-ink-subtle:    #a2a9b1;
+    --hc-line:          #72777d;
+    --hc-line-subtle:   #54595d;
+    --hc-line-muted:    #404244;
+    --hc-link:          #88a3e8;
+    --hc-link-visited:  #a799cd;
+    --hc-error:         #fd7865;
+  }
+}
+/* 跟系統：原站 `@media screen and (prefers-color-scheme: dark)` 的 html.skin-theme-clientpref-os —— 同樣只在 screen */
+@media screen and (prefers-color-scheme: dark) {
+  :root.hc-theme-os {
+    color-scheme: dark;
+    --hc-bg:            #101418;
+    --hc-bg-subtle:     #202122;
+    --hc-bg-neutral:    #27292d;
+    --hc-ink:           #eaecf0;
+    --hc-ink-strong:    #f8f9fa;
+    --hc-ink-neutral:   #c8ccd1;
+    --hc-ink-subtle:    #a2a9b1;
+    --hc-line:          #72777d;
+    --hc-line-subtle:   #54595d;
+    --hc-line-muted:    #404244;
+    --hc-link:          #88a3e8;
+    --hc-link-visited:  #a799cd;
+    --hc-error:         #fd7865;
+  }
+}

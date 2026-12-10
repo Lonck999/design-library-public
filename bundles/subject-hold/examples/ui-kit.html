@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subject Hold — UI kit</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="sh-btn sh-btn--ghost sh-skip" href="#main">Skip to content</a>
+<header class="sh-header sh-wrap">
+  <a class="sh-logo" href="#">Ritual</a>
+  <nav aria-label="Primary"><ul class="sh-nav"><li><a href="#">Tops</a></li><li><a href="#">Bottoms</a></li><li><a href="#">Journal</a></li><li><a href="#">About</a></li></ul></nav>
+  <a href="#">Cart (0)</a>
+</header>
+<main id="main">
+  <!-- 分割 hero：寬層框＝格子的高（fill），窄層退回圖自己的 3:4 -->
+  <section class="sh-split" aria-labelledby="hero-title" data-demo="split">
+    <figure class="sh-frame" style="--focal: 66.5028% 40.3539%; --ratio: 3 / 4" data-scene="L1"><img src="../assets/scenes/L1.svg" alt="Linen overshirt on a chair" width="1500" height="2000"></figure>
+    <div class="sh-split__copy">
+      <h1 class="sh-h1" id="hero-title">Made to stay</h1>
+      <p>Same photo, any frame. The crop is the layout's job; where to look is the photo's job.</p>
+      <p><a class="sh-btn" href="#">Shop tops</a></p>
+    </div>
+  </section>
+
+  <!-- 商品卡：框＝--sh-ar-card（2:3），每張自己的焦點 -->
+  <section class="sh-section sh-wrap" aria-labelledby="cards-title">
+    <div class="sh-section__head"><h2 class="sh-h3" id="cards-title">New in</h2><p class="sh-note" lang="zh-Hant">框 2:3（原站主題設定「直式」0.6668），原圖 3:4 —— 每張的黃點是它的焦點</p></div>
+    <ul class="sh-cards" data-demo="cards">
+      <li class="sh-card"><figure class="sh-frame" style="--focal: 30% 35%; --ratio: 3 / 4" data-scene="P1"><img src="../assets/scenes/P1.svg" alt="Cotton tee, folded" width="1500" height="2000" loading="lazy"></figure><a href="#"><h3 class="sh-h4">Cotton tee</h3></a><p class="sh-card__price">$48.00</p></li>
+      <li class="sh-card"><figure class="sh-frame" style="--focal: 72% 46%; --ratio: 3 / 4" data-scene="P2"><img src="../assets/scenes/P2.svg" alt="Wool cardigan on a hanger" width="1500" height="2000" loading="lazy"></figure><a href="#"><h3 class="sh-h4">Wool cardigan</h3></a><p class="sh-card__price">$128.00</p></li>
+      <li class="sh-card"><figure class="sh-frame" style="--focal: 50% 18%; --ratio: 3 / 4" data-scene="P3"><img src="../assets/scenes/P3.svg" alt="Bucket hat" width="1500" height="2000" loading="lazy"></figure><a href="#"><h3 class="sh-h4">Bucket hat</h3></a><p class="sh-card__price">$36.00</p></li>
+      <li class="sh-card"><figure class="sh-frame" style="--focal: 24% 74%; --ratio: 3 / 4" data-scene="P4"><img src="../assets/scenes/P4.svg" alt="Canvas sneakers" width="1500" height="2000" loading="lazy"></figure><a href="#"><h3 class="sh-h4">Canvas sneaker</h3></a><p class="sh-card__price">$92.00</p></li>
+    </ul>
+  </section>
+
+  <!-- 同一張圖、三種框：同一個 --focal，只換 --sh-frame -->
+  <section class="sh-section sh-wrap" aria-labelledby="trio-title">
+    <div class="sh-section__head"><h2 class="sh-h3" id="trio-title">One photo, three frames</h2><p class="sh-note" lang="zh-Hant">同一個檔、同一個 <code>--focal: 82% 28%</code>，只換 <code>--sh-frame</code>：2:3 → 1:1 → 21:9</p></div>
+    <div class="sh-trio" data-demo="trio">
+      <figure><div class="sh-frame" data-frame="card" style="--focal: 82% 28%; --ratio: 3 / 4" data-scene="P5"><img src="../assets/scenes/P5.svg" alt="Overshirt, card crop" width="1500" height="2000" loading="lazy"></div><figcaption class="sh-note">card · 2 / 3</figcaption></figure>
+      <figure><div class="sh-frame" data-frame="square" style="--focal: 82% 28%; --ratio: 3 / 4" data-scene="P5"><img src="../assets/scenes/P5.svg" alt="Overshirt, square crop" width="1500" height="2000" loading="lazy"></div><figcaption class="sh-note">square · 1 / 1</figcaption></figure>
+      <figure><div class="sh-frame" data-frame="banner" style="--focal: 82% 28%; --ratio: 3 / 4" data-scene="P5"><img src="../assets/scenes/P5.svg" alt="Overshirt, banner crop" width="1500" height="2000" loading="lazy"></div><figcaption class="sh-note">banner · 21 / 9</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 層疊輪播：作用中展開，其他收成條；焦點＝原站三張的值 -->
+  <section class="sh-layered" style="--sh-tabs: 3" aria-label="Lookbook" data-demo="layered">
+    <div class="sh-layered__panels">
+      <article class="sh-layered__panel" aria-current="true">
+        <button class="sh-layered__tab" type="button"><span class="sh-layered__tab-label">01 Linen</span></button>
+        <div class="sh-layered__content">
+          <figure class="sh-frame sh-frame--fill" style="--focal: 66.5028% 40.3539%; --ratio: 3 / 4" data-scene="L1"><img src="../assets/scenes/L1.svg" alt="Linen set, outdoors" width="1500" height="2000" loading="lazy"></figure>
+          <div class="sh-layered__caption"><h3 class="sh-h4">Linen</h3><a class="sh-btn" href="#">Shop linen</a></div>
+        </div>
+      </article>
+      <article class="sh-layered__panel" aria-current="false">
+        <button class="sh-layered__tab" type="button"><span class="sh-layered__tab-label">02 Knit</span></button>
+        <div class="sh-layered__content">
+          <figure class="sh-frame sh-frame--fill" style="--focal: 55.2592% 37.8008%; --ratio: 3 / 4" data-scene="L2"><img src="../assets/scenes/L2.svg" alt="Knitwear, studio" width="1500" height="2000" loading="lazy"></figure>
+          <div class="sh-layered__caption"><h3 class="sh-h4">Knit</h3><a class="sh-btn" href="#">Shop knit</a></div>
+        </div>
+      </article>
+      <article class="sh-layered__panel" aria-current="false">
+        <button class="sh-layered__tab" type="button"><span class="sh-layered__tab-label">03 Hats</span></button>
+        <div class="sh-layered__content">
+          <figure class="sh-frame sh-frame--fill" style="--focal: 64.8558% 0.5422%; --ratio: 3 / 4" data-scene="L3"><img src="../assets/scenes/L3.svg" alt="Hat brim, close up" width="1500" height="2000" loading="lazy"></figure>
+          <div class="sh-layered__caption"><h3 class="sh-h4">Hats</h3><a class="sh-btn" href="#">Shop hats</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 讀物卡：框＝--sh-ar-resource（4:5）；第 4 張沒有焦點 ⇒ 50% 50% -->
+  <section class="sh-section sh-wrap" aria-labelledby="reads-title">
+    <div class="sh-section__head"><h2 class="sh-h3" id="reads-title">Journal</h2><a class="sh-btn sh-btn--ghost" href="#">All stories</a></div>
+    <ul class="sh-reads" data-demo="reads">
+      <li class="sh-read"><a href="#"><figure class="sh-frame" style="--focal: 64.8558% 0.5422%; --ratio: 3 / 4" data-scene="L3"><img src="../assets/scenes/L3.svg" alt="" width="1500" height="2000" loading="lazy"></figure><h3 class="sh-h4">The brim, up close</h3></a><p class="sh-note">5 min read</p></li>
+      <li class="sh-read"><a href="#"><figure class="sh-frame" style="--focal: 55.2592% 37.8008%; --ratio: 3 / 4" data-scene="L2"><img src="../assets/scenes/L2.svg" alt="" width="1500" height="2000" loading="lazy"></figure><h3 class="sh-h4">Knit for the long run</h3></a><p class="sh-note">4 min read</p></li>
+      <li class="sh-read"><a href="#"><figure class="sh-frame" style="--focal: 24% 74%; --ratio: 3 / 4" data-scene="P4"><img src="../assets/scenes/P4.svg" alt="" width="1500" height="2000" loading="lazy"></figure><h3 class="sh-h4">Wearing them in</h3></a><p class="sh-note">3 min read</p></li>
+      <li class="sh-read"><a href="#"><figure class="sh-frame" style="--ratio: 3 / 4" data-scene="P6"><img src="../assets/scenes/P6.svg" alt="" width="1500" height="2000" loading="lazy"></figure><h3 class="sh-h4">No focal point set</h3></a><p class="sh-note">2 min read</p></li>
+    </ul>
+  </section>
+  <!-- 沒挑框的素材：退回它自己的 --ratio（影片在 metadata 回來前沒有固有比例，Chrome 預設 300×150）-->
+  <section class="sh-section sh-wrap" aria-labelledby="film-title">
+    <div class="sh-section__head"><h2 class="sh-h3" id="film-title">Film</h2><p class="sh-note" lang="zh-Hant">元件沒挑框 ⇒ <code>aspect-ratio: var(--sh-frame, var(--ratio))</code> 退回素材自己的 16:9；影片還沒載入也先佔好位置</p></div>
+    <div class="sh-film-row">
+      <figure class="sh-frame sh-film" style="--ratio: 16 / 9" data-demo="film"><video muted playsinline preload="none" aria-label="Lookbook film (placeholder)"></video><span class="sh-film__badge">Film · 0:48</span></figure>
+      <div class="sh-film-row__copy"><h3 class="sh-h4">Made to stay, in motion</h3><p>The frame holds its shape before the film arrives.</p><a class="sh-btn sh-btn--ghost" href="#">Watch</a></div>
+    </div>
+  </section>
+</main>
+<footer class="sh-footer sh-wrap"><span class="sh-logo">Ritual</span><a href="#">Contact</a></footer>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

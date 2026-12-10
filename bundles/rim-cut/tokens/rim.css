@@ -1,0 +1,103 @@
+/* ══════════════════════════════════════════════════════════════
+   Rim Cut — 環（本份的主角；全 bundle 唯一一條「挖空遮罩」宣告在這裡）
+
+   一個環 ＝ 宿主上的一層 ::before：
+     ① 填滿顏料（漸層）        background: var(--rc-rim-paint)
+     ② padding 當環寬           padding: var(--rc-rim-w)
+     ③ 兩層遮罩：一層只蓋 content-box、一層蓋整個盒子，exclude ⇒ 只剩 padding 那一圈
+     ④ border-radius: inherit   環跟著宿主的圓角走（border-image 會讓圓角失效 —— 這是不用它的理由）
+   元件只換 token（環寬／顏料／不透明度），不重寫遮罩；要環就加 .rc-rim。
+
+   原站 raycast.com 首頁同一件事寫了 9 條規則、兩種做法：
+     A. padding: 1px ＋ mask … content-box exclude（.card / .surface / .activeBackdrop）
+     B. border: 1px solid transparent ＋ background … border-box ＋ mask … padding-box exclude（.selectedBackdrop / .placeholder / .story / .templateCard）
+   兩種畫出來一樣，但環寬寫在 padding 或 border 兩個不同屬性上、顏料 9 條各自寫死 —— 本份收斂成 A 一種、全部讀 token。
+   （_mr-live-2026-12-04：首頁 RING=40、GRAD=40、RAD=40、TOKR=0）
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 環寬：原站 9 條全是 1px ─────────────────────────────── */
+  --rc-rim-w: 1px;
+
+  /* ── 顏料：原站四組漸層，逐字抄（只改成 token 名） ──────────── */
+  --rc-rim-edge:  linear-gradient(rgba(255, 255, 255, .15), rgba(255, 255, 255, .05) 25%, rgba(255, 255, 255, .05) 75%, rgba(255, 255, 255, .15));         /* .surface::before（macOS 玻璃面板）上下兩緣亮 */
+  --rc-rim-diag:  linear-gradient(135deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .06) 38%, rgba(255, 255, 255, .06) 62%, rgba(255, 255, 255, .1)); /* .card::before 兩個對角亮 */
+  --rc-rim-sheen: linear-gradient(134.76deg, rgba(255, 255, 255, .075) 0%, rgba(255, 255, 255, .024) 23.96%, rgba(255, 255, 255, .09) 48.44%, rgba(255, 255, 255, .15) 76.04%, rgba(255, 255, 255, 0) 100%); /* .story／.templateCard hover 才出現 */
+  --rc-rim-fall:  linear-gradient(#fff, rgba(255, 255, 255, 0));                                                                                     /* .selectedBackdrop／.placeholder：上亮下消失 */
+
+  /* ── 預設 ─────────────────────────────────────────────── */
+  --rc-rim-paint: var(--rc-rim-edge);
+  --rc-rim-on: 1;             /* 環出現時的不透明度 */
+  /* ⚠ 不在 :root 宣告 --rc-rim-alpha: var(--rc-rim-on) —— var() 在宣告處就解析，
+     子孫拿到的是根上的 1，.rc-rim--faint 改 --rc-rim-on 就不會生效（G-230 同形）。
+     預設值改寫在讀取端：opacity: var(--rc-rim-alpha, var(--rc-rim-on)) */
+  --rc-rim-dur: .3s;          /* 原站 .placeholder transition .3s；.story 的 ::after opacity 由 hover 切換 */
+}
+
+/* ── 宿主 ──────────────────────────────────────────────────────
+   position 給環當定位基準；isolation 讓環的 z-index 留在宿主裡（不跟頁上其他疊層比）。
+   宿主自己若有實心框，宣告 --rc-host-bw，環就往外蓋到框上（inset 負值），圓角對得上外緣。 */
+.rc-rim {
+  position: relative;
+  isolation: isolate;
+}
+
+.rc-rim::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--rc-host-bw, 0px));
+  z-index: 1;
+  border-radius: inherit;
+  padding: var(--rc-rim-w);
+  background: var(--rc-rim-paint) border-box;
+  opacity: var(--rc-rim-alpha, var(--rc-rim-on));
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;              /* 舊 WebKit：只認非標準的 xor */
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: opacity var(--rc-rim-dur) ease-in-out;
+}
+
+/* ── 修飾類：只換 token ───────────────────────────────────── */
+.rc-rim--edge  { --rc-rim-paint: var(--rc-rim-edge); }
+.rc-rim--diag  { --rc-rim-paint: var(--rc-rim-diag); }
+.rc-rim--sheen { --rc-rim-paint: var(--rc-rim-sheen); }
+.rc-rim--fall  { --rc-rim-paint: var(--rc-rim-fall); }
+
+/* 平時不出現、指到或鍵盤聚焦才淡入（原站 .story:hover::after { opacity: 1 }）。
+   環是獨立一層 ⇒ 可以單獨過場；border-color 無法過場到漸層，這是把環拆出來的第二個理由。 */
+.rc-rim--reveal { --rc-rim-alpha: 0; }
+.rc-rim--reveal:hover,
+.rc-rim--reveal:focus-visible { --rc-rim-alpha: var(--rc-rim-on); }
+
+/* 選中才出現：狀態只讀 aria-selected（JS 只寫 aria，不加減環的 class） */
+.rc-rim--selected { --rc-rim-alpha: 0; }
+.rc-rim--selected[aria-selected="true"] { --rc-rim-alpha: var(--rc-rim-on); }
+
+/* 「出現時多亮」：原站 .selectedBackdrop::after opacity .09、.activeBackdrop::before opacity .2 */
+.rc-rim--faint { --rc-rim-on: .09; }
+.rc-rim--soft  { --rc-rim-on: .2; }
+
+/* ── 使用者偏好 ─────────────────────────────────────────────
+   forced-colors：漸層顏料是作者的色，系統色模式下不保證留下 ⇒ 改由宿主的 outline 畫一圈系統色，環本身關掉。
+   outline 不佔版面、outline-offset 負值讓它落在原本環的位置。 */
+@media (forced-colors: active) {
+  .rc-rim { outline: var(--rc-rim-w) solid CanvasText; outline-offset: calc(-1 * var(--rc-rim-w)); }
+  .rc-rim::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-rim::before { transition: none; }
+}
+
+/* ── 遮罩的另一種合成：兩條淡出取交集（原站 .visual：mask-composite: intersect）──
+   不是環 ⇒ 不走 .rc-rim；寫在這裡是讓「本份所有 mask-composite」只在這一個檔案。 */
+:root {
+  --rc-fade-x: 45%;   /* 原站 90deg 漸層 45% 開始淡 */
+  --rc-fade-y: 45%;
+}
+.rc-fade {
+  -webkit-mask-image: linear-gradient(90deg, #000 var(--rc-fade-x), transparent), linear-gradient(#000 var(--rc-fade-y), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, #000 var(--rc-fade-x), transparent), linear-gradient(#000 var(--rc-fade-y), transparent);
+  mask-composite: intersect;
+}

@@ -1,0 +1,124 @@
+/* ══════════════════════════════════════════════════════════════
+   Sticker Halo — 元件
+   拆解自 charm.land，擷取 2026-11-15。風格分類 glyph-stroked 第 1 份。
+
+   🔴 四條紅線（主張腳本 scripts/_sh-claims-2026-11-15.mjs 逐條量）
+   1. 光暈寬只准 var(--sh-halo-w*)（em），不准寫 px —— 字級一換光暈比例就歪（②）
+   2. 底層字：描邊色＝填色＝光暈色。墨色只在 ::before（0 描邊、絕對定位疊在原位）——
+      描邊直接畫在墨色字上會吃掉字形內側一半（③ 反事實「naive」）
+   3. ::before 的 content 必須帶空的替代文字（ / ""）——原站用 attr(data-text) 複製一份字，
+      無障礙名稱變成「Bubble Tea Bubble Tea」（⑤）
+   4. forced-colors 下光暈歸 0 —— 系統色會把描邊與填色都換成 CanvasText，
+      兩層同色 ⇒ 字洞被填滿、整個字糊成一塊（⑥）
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+body.sh-page {
+  margin: 0;
+  background: var(--sh-page);
+  color: var(--sh-cream);
+  font: 400 var(--sh-text)/var(--sh-text-lh) var(--sh-font);
+}
+
+/* ── Puffy：光暈字 ─────────────────────────────────────────── */
+.sh-puffy {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  white-space: nowrap;
+  font: 800 var(--sh-puffy)/1 var(--sh-font-display);
+  letter-spacing: 0;
+  /* 底層：整串字被描邊撐胖，描邊色＝填色 ⇒ 字洞與字間縫被填滿，只剩一塊同形的剪影 */
+  color: var(--sh-halo);
+  -webkit-text-fill-color: var(--sh-halo);
+  -webkit-text-stroke: var(--sh-halo-w) var(--sh-halo);
+}
+.sh-puffy--puff {
+  font-size: var(--sh-puff);
+  -webkit-text-stroke-width: var(--sh-halo-w-puff);
+}
+.sh-puffy::before {
+  /* 上層：同一串字、0 描邊、墨色，疊在原位 ⇒ 底層只露出外圈 */
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  -webkit-text-stroke-width: 0;
+  color: var(--sh-ink);
+  -webkit-text-fill-color: var(--sh-ink);
+  pointer-events: none;
+}
+/* 墨色只開放三種，對光暈都 ≥ 4.5（見 README 對比表）*/
+.sh-puffy[data-ink="deep"]  { --sh-ink: var(--sh-page-2); }
+.sh-puffy[data-ink="night"] { --sh-ink: var(--sh-ink-dark); }
+/* 例頁用的反事實（不是給人用的變體）：halo=off 拿掉光暈；halo=naive 把描邊直接畫在墨色字上、不疊層 */
+.sh-puffy[data-halo="off"] { -webkit-text-stroke-width: 0; }
+.sh-puffy[data-halo="naive"] { color: var(--sh-ink); -webkit-text-fill-color: var(--sh-ink); }
+.sh-puffy[data-halo="naive"]::before { content: none; }
+
+@media (forced-colors: active) {
+  .sh-puffy, .sh-puffy--puff { -webkit-text-stroke-width: 0; }
+  .sh-puffy::before { content: none; }
+}
+
+/* ── Card：光暈＝卡片底色 ⇒ 標題壓到圖上時，挖出一塊卡片色的剪影 ── */
+.sh-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 19rem;
+  padding: 1.26rem 1.3rem;
+  overflow: hidden;
+  border: 1px solid transparent;        /* forced-colors 下變成可見框（背景落差在那個模式會塌掉）*/
+  border-radius: var(--sh-radius-card);
+  background: var(--sh-cream);
+  color: var(--sh-page);
+  text-decoration: none;
+  --sh-halo: var(--sh-cream);
+}
+.sh-card__art {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 72%;
+  background:
+    radial-gradient(circle at 70% 40%, rgb(255 109 255 / .85) 0 18%, transparent 19%),
+    radial-gradient(circle at 30% 70%, rgb(0 255 178 / .7) 0 12%, transparent 13%),
+    repeating-linear-gradient(135deg, #2c2c2c 0 14px, var(--sh-art) 14px 28px);
+}
+.sh-card__info { position: relative; z-index: 1; }
+.sh-card__info p { margin: .4rem 0 0; font-size: 1.1875rem; line-height: 1.18; max-width: 22rem; }
+.sh-card:hover { transform: translateY(6px); box-shadow: 0 .25rem .25rem rgb(0 0 0 / .25); }
+.sh-card:active { transform: translateY(9px); box-shadow: 0 .1rem .15rem rgb(0 0 0 / .25); }
+.sh-card:focus-visible { outline: 3px solid var(--sh-focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sh-card { transition: box-shadow .15s, transform .15s; }
+}
+
+/* ── Badges：深色藥丸 ─────────────────────────────────────── */
+.sh-badges { display: flex; gap: .4rem; margin: .45rem 0 .49em;   /* 原站 -.3em 是配 Anchor 的字身；系統字堆疊下光暈會壓到藥丸，改正值 */
+  padding: 0; list-style: none; font-size: .8rem; }
+.sh-badges li { display: inline-flex; border-radius: 999px; overflow: hidden; background: var(--sh-ink-dark); color: var(--sh-cream); }
+.sh-badges span { padding: .15rem .55rem; }
+.sh-badges span + span { background: var(--sh-pink); color: var(--sh-ink-dark); }
+
+/* ── Button ─────────────────────────────────────────────────── */
+.sh-btn {
+  display: inline-block;
+  min-width: 8em;
+  margin: 1ex;
+  padding: 1.05ex .75em .75ex;
+  border: 1px solid transparent;        /* 同上：forced-colors 邊界 */
+  border-radius: var(--sh-radius-btn);
+  background: var(--sh-pink);
+  color: var(--sh-ink-dark);           /* 🔴 原站奶油字 2.32:1，本份改深字 6.91:1 —— 見 README */
+  font: 520 var(--sh-text)/1 var(--sh-font);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--sh-shadow-btn);
+}
+.sh-btn:hover { transform: translateY(1px); box-shadow: 0 .0625rem .125rem rgb(0 0 0 / .25); }
+.sh-btn:active { transform: translateY(2px); box-shadow: 0 0 .125rem rgb(0 0 0 / .25); }
+.sh-btn:focus-visible { outline: 3px solid var(--sh-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sh-btn { transition: opacity .15s linear, transform .125s ease-out, box-shadow .125s ease-out; }
+}

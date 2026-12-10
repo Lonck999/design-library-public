@@ -1,0 +1,136 @@
+/* ==========================================================
+   Fourfold Page — Spacing & the Named Grid
+   來源：captures/oddbird/styles.css 的 html{} 區塊（實測原文）
+
+   🔴 **這支是本 bundle 的核心，不是附屬的間距表。**
+
+   ── 一個 gutter 長出整套尺標 ────────────────────────────
+   原站的間距系統只有**一個**自由變數 --gutter: .75rem，
+   其餘全是它的倍數／分數，沒有一個是另外挑的數字：
+
+     quarter-shim = gutter/8    half-shim = gutter/4
+     shim         = gutter/2    shim-plus = gutter*0.75
+     gutter-plus  = gutter*1.5  double    = gutter*2
+     triple       = gutter*3    spacer    = double + 3vw
+
+   ⚠ extract.mjs 報「間距基數 5px，信心 0.7，尺標 [2, 2.55, 5.1, …]」——
+     那組怪數字是 rem 換算成 px 的結果（.75rem × 1.25em+.5vw 的根字級），
+     不是設計上的不規則。這正是 KNOWN-ISSUES 2026-09-10 那條
+     「extract 的間距基數對 rem-based 系統必然失準」。
+     🔴 所以這裡**照原站的 rem 關係式寫，不照 px 尺標寫**。
+
+   ── 全站唯一的具名格線 ──────────────────────────────────
+   --page-columns 定義在 <html> 上，整個網站只有這一組。
+   每個區塊不自己決定寬度，只宣告「我從哪條線排到哪條線」。
+
+   窄視窗（實測 <38rem）四個具名區間**疊在同一個位置**：
+
+     [full-start] margin [content-start wide-start page-start]
+                         minmax(0, --page)
+                         [page-end wide-end content-end] margin [full-end]
+
+   寬視窗（實測 @media (min-width: 38rem)）它們**攤開成巢狀的四層**：
+
+     full  ⊃  content  ⊃  wide  ⊃  page
+
+   🔴 關鍵在這裡：**斷點只重新定義欄寬，不改任何元件的落位規則。**
+   `--column: wide` 的區塊在手機上跟內文一樣寬、在桌機上自動變寬，
+   而它的 CSS 從頭到尾沒變過，也沒有被包在任何 media query 裡。
+   這就是「grid-composed」跟「用 media query 換版面」的分界。
+   ========================================================== */
+
+:root {
+  /* ---------- 唯一的自由變數 ---------- */
+  --gutter: 0.75rem;
+
+  /* ---------- 由它推出來的全部尺標（實測關係式） ---------- */
+  --quarter-shim: calc(var(--gutter) / 8);
+  --half-shim:    calc(var(--gutter) / 4);
+  --shim:         calc(var(--gutter) / 2);
+  --shim-plus:    calc(var(--gutter) * 0.75);
+  --gutter-plus:  calc(var(--gutter) * 1.5);
+  --double-gutter: calc(var(--gutter) * 2);
+  --triple-gutter: calc(var(--gutter) * 3);
+
+  /* ⚠ --spacer 與 --page-margin 帶 vw：它們是**會呼吸的**，
+     視窗越寬留白越大。原站實測就是這樣寫的，不是固定值。 */
+  --spacer:      calc(var(--double-gutter) + 3vw);
+  --page-margin: calc(var(--quarter-shim) + 4vw);
+
+  /* ---------- 版心寬度（實測原值） ---------- */
+  --min-page-column: 22rem;
+  --page:            30rem;  /* 內文欄，約 65-70 字元 */
+  --wide-page:       38rem;
+  --wide-break:      56em;
+  --xlarge-page:     70em;
+  --grid-full-columns: 86em;
+  --grid-item:       16rem;  /* auto-fit 卡片的最小寬 */
+  --logo-item:       10rem;
+
+  /* --extra 是 wide 與 page 之間那一格的寬度 —— 由兩個版心寬相減得出，
+     所以 wide 永遠「剛好比 page 寬一圈」，不需要另外調 */
+  --extra: calc((var(--wide-page) - var(--page)) / 2);
+
+  --radius: var(--half-shim);
+  --border-width: medium;
+
+  /* ---------- 🔴 全站唯一的具名格線（窄視窗：四區間重疊） ---------- */
+  --page-columns:
+    [full-start] var(--page-margin)
+    [content-start wide-start page-start] minmax(0, var(--page))
+    [page-end wide-end content-end] var(--page-margin)
+    [full-end];
+}
+
+/* 🔴 唯一會動到格線的斷點。實測原站就是 38rem，且**只有這一處**。
+   四個具名區間在這裡攤開成巢狀四層，元件落位規則完全不變。 */
+@media (min-width: 38rem) {
+  :root {
+    --page-columns:
+      [full-start] var(--page-margin)
+      [content-start] minmax(0, 1fr)
+      [wide-start] minmax(0, var(--extra))
+      [page-start] minmax(var(--min-page-column), var(--page))
+      [page-end] minmax(0, var(--extra))
+      [wide-end] minmax(0, 1fr)
+      [content-end] var(--page-margin)
+      [full-end];
+  }
+}
+
+/* ==========================================================
+   落位工具 —— 元件只做一件事：說自己排在哪條線之間
+   ========================================================== */
+
+/* 任何要參與全站對齊的容器套這個 */
+.ff-page-grid {
+  display: grid;
+  grid-template-columns: var(--page-columns);
+}
+
+/* 直接子元素預設落在 page（內文欄）。
+   ⚠ 用 var(--column, page) 而不是寫死 —— 這樣子元素只要改一個
+     自訂屬性就能換欄，不必再寫一條 grid-column 規則。原站實測寫法。 */
+.ff-page-grid > * {
+  grid-column: var(--column, page);
+}
+
+.ff-col-page    { --column: page; }
+.ff-col-wide    { --column: wide; }
+.ff-col-content { --column: content; }
+.ff-col-full    { --column: full; }
+
+/* 🔴 subgrid：巢狀層繼承母格線，所以卡片裡的標題
+   可以跟頁面另一端的段落對齊。實測原站在 swatch 元件用了
+   grid-template-columns: subgrid（含 inherit 的 fallback）。 */
+.ff-subgrid {
+  display: grid;
+  grid-template-columns: inherit;   /* 舊瀏覽器的降級 */
+  grid-template-columns: subgrid;
+  grid-column: var(--column, page);
+}
+
+/* 區塊垂直節奏：所有 --block-spacer 都從同一個 gutter 推導 */
+.ff-block { margin-block: var(--block-spacer, var(--double-gutter)); }
+.ff-block--tight { --block-spacer: var(--gutter); }
+.ff-block--flush { --block-spacer: 0; }

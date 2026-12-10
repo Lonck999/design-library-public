@@ -1,0 +1,34 @@
+/* ══════════════════════════════════════════════════════════════
+   Flyover Tier — 🔴 本份識別度：語意名、非等距、掛在 provider 上的疊層序
+   拆解自 saltdesignsystem.com（J.P. Morgan Salt DS，Apache-2.0），擷取 2026-11-14，強制淺色。
+   原站：`.salt-density-*` 規則宣告 --salt-zIndex-*（不在 :root）；實測（_salt-orig-2026-11-14.mjs B）：
+         在 <html> 上改 --salt-zIndex-flyover → 浮層 z 不變（1500）；在最近的 provider 上改 → 變 7。
+
+   跟 seam-rank（Bootstrap，等距 +10、menu 最低）的三個差別，每一個都是原站實測：
+   ① 階的「名字」是語意（誰會開出誰），不是元件名；間距不等（50／100／20／30／50）——
+      間距大小＝「這兩階之間以後可能要插東西的機率」。
+   ② 🔴 flyover（選單、清單、tooltip、toggletip）是**最高階**，高於 modal（1300）與 drawer（1200）。
+      理由：浮層會被 portal 到 provider（不是 dialog 裡面），而 dialog 裡的下拉也要蓋過 dialog ——
+      所以「可能從任何容器裡開出來的東西」必須高於所有容器。
+   ③ scrim 不是一階，是**推導值**：calc(drawer − 1) ＝ 1199 —— 壓過 appHeader（1100）、輸給 drawer／modal。
+   段一（元件內）只有一個值 default 1，加一個推導 default + 1（樹節點 selected＋focus）。
+   ══════════════════════════════════════════════════════════════ */
+.ft-provider {
+  /* 段一：元件內 */
+  --ft-z-default:      1;                                  /* --salt-zIndex-default */
+  --ft-z-default-up:   calc(var(--ft-z-default) + 1);      /* 原站 .saltTreeNode-selected.focusVisible：calc(default + 1) */
+
+  /* 段二：語意階（原站逐字）*/
+  --ft-z-popout:       1000;   /* 從版面「彈出」但不浮在全頁上的東西 */
+  --ft-z-docked:       1050;   /* 停靠在邊緣的面板 */
+  --ft-z-appHeader:    1100;   /* 全域頂列 */
+  --ft-z-drawer:       1200;   /* 抽屜 */
+  --ft-z-modal:        1300;   /* 對話框 */
+  --ft-z-notification: 1400;   /* 通知、toast */
+  --ft-z-dragObject:   1420;   /* 拖曳中的物件 */
+  --ft-z-contextMenu:  1450;   /* 右鍵選單 */
+  --ft-z-flyover:      1500;   /* 🔴 選單／清單／tooltip —— 最高 */
+
+  /* 推導值：不是一階 */
+  --ft-z-scrim: calc(var(--ft-z-drawer) - 1);              /* 原站 .saltScrim：calc(var(--salt-zIndex-drawer) - 1) */
+}

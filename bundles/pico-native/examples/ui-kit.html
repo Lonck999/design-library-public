@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<!-- 🔴 刻意不寫 data-theme：寫死它會讓 prefers-color-scheme 整個失效，
+     而本份的主張之一就是「跟著 OS 偏好自動換」。
+     下面的切換鈕會在使用者點擊時才設這個屬性（手動覆寫 OS 偏好）。
+     ⚠ 實測踩雷：初版寫了 data-theme="dark"，於是 audit-render 的
+       light 輪量到「dark 的文字色配白底」—— outline 鈕 2.56:1。
+       那不是顏色挑錯，是主題機制被我自己關掉了。 -->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pico Native — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .demo-note {
+    padding: 1rem;
+    margin-block-end: 1.5rem;
+    border-inline-start: 0.25rem solid var(--pn-primary);
+    background-color: var(--pn-card-bg);
+    border-radius: var(--pn-radius);
+    font-size: 0.9375rem;
+  }
+  .demo-note strong { color: var(--pn-h2); }
+  .swatches { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block-end: 1.5rem; }
+  .sw { inline-size: 7.5rem; }
+  .sw i {
+    display: block; block-size: 3rem; border-radius: var(--pn-radius);
+    border: 1px solid var(--pn-border);
+  }
+  .sw code { display: block; font-size: 0.75rem; margin-block-start: 0.25rem; background: none; padding: 0; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block-end: 1.5rem; align-items: center; }
+</style>
+</head>
+<body>
+<a href="#content" class="pn-skip">跳到主要內容</a>
+
+<header class="pn-container pn-header-sticky">
+  <nav>
+    <ul><li><strong>Pico Native</strong> <small>UI Kit</small></li></ul>
+    <ul>
+      <li><a href="states.html">狀態光譜</a></li>
+      <li><a href="settings.html">設定頁</a></li>
+      <li>
+        <button type="button" id="theme" class="pn-btn outline" aria-pressed="true">
+          切換主題
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="content" class="pn-container">
+
+<h1>UI Kit</h1>
+
+<div class="demo-note">
+  用右上角的按鈕切主題。<strong>所有元件都會跟著換</strong>，
+  因為顏色全部走 token，沒有任何一處寫死色值。
+  <br><br>
+  原站同時支援 <code>prefers-color-scheme</code>（跟著 OS）與
+  <code>data-theme</code>（手動覆寫），兩者用的是同一組值。
+</div>
+
+<h2>色彩：語意角色各有一個色</h2>
+
+<div class="demo-note">
+  🔴 這不是「一個色的深淺」。<code>primary</code> 有兩顆值不是冗餘：
+  <code>#01AAFF</code> 當底色時白字只有 2.4:1，
+  <code>#0172AD</code> 當文字時只有 3.4:1 ——
+  <strong>一個色撐不住兩種用途</strong>。
+</div>
+
+<div class="swatches">
+  <div class="sw"><i style="background:var(--pn-primary)"></i><code>--pn-primary</code></div>
+  <div class="sw"><i style="background:var(--pn-primary-bg)"></i><code>--pn-primary-bg</code></div>
+  <div class="sw"><i style="background:var(--pn-secondary-bg)"></i><code>--pn-secondary-bg</code></div>
+  <div class="sw"><i style="background:var(--pn-contrast-bg)"></i><code>--pn-contrast-bg</code></div>
+  <div class="sw"><i style="background:var(--pn-valid-border)"></i><code>--pn-valid-border</code></div>
+  <div class="sw"><i style="background:var(--pn-valid-active)"></i><code>--pn-valid-active</code></div>
+  <div class="sw"><i style="background:var(--pn-invalid-border)"></i><code>--pn-invalid-border</code></div>
+  <div class="sw"><i style="background:var(--pn-invalid-active)"></i><code>--pn-invalid-active</code></div>
+  <div class="sw"><i style="background:var(--pn-card-bg)"></i><code>--pn-card-bg</code></div>
+  <div class="sw"><i style="background:var(--pn-field-bg)"></i><code>--pn-field-bg</code></div>
+  <div class="sw"><i style="background:var(--pn-border)"></i><code>--pn-border</code></div>
+  <div class="sw"><i style="background:var(--pn-muted)"></i><code>--pn-muted</code></div>
+</div>
+
+<h2>按鈕：四個角色</h2>
+
+<div class="btn-row">
+  <button type="button" class="pn-btn">primary</button>
+  <button type="button" class="pn-btn secondary">secondary</button>
+  <button type="button" class="pn-btn contrast">contrast</button>
+  <button type="button" class="pn-btn outline">outline</button>
+  <button type="button" class="pn-btn" disabled>disabled</button>
+  <a href="#" role="button" class="pn-btn" aria-current="page">aria-current</a>
+</div>
+
+<div class="demo-note">
+  🔴 <code>.contrast</code> 在兩個主題下<strong>底色與文字色整組互換</strong>
+  （dark：底 #EFF1F4 / 字黑；light：底 #181C25 / 字白）——
+  那就是「對比鈕」的定義：永遠跟頁面相反。用同一個色的深淺做不到。
+  <br><br>
+  <code>aria-current</code> 也是一種態（原站用它標「目前所在頁」），
+  與 hover 共用同一組視覺 —— <strong>又一個「狀態寫在屬性上」的例子</strong>。
+  <br><br>
+  ⚠ 按鈕<strong>刻意沒有陰影</strong>：原站實測 0 筆 box-shadow。
+  層次來自邊框與底色，不是浮起。不要因為看起來平就補。
+</div>
+
+<h2>原生零件：一行 accent-color，瀏覽器自己畫</h2>
+
+<div class="demo-note">
+  下面的勾選框、單選鈕、滑桿、進度條
+  <strong>沒有任何一個是自刻的</strong> ——
+  <code>accent-color</code> 寫在 <code>:root</code> 一次，就這樣。
+  <br><br>
+  🔴 代價講清楚：失去細部控制（勾的粗細、把手形狀都不能改）。
+  換到的是鍵盤操作、觸控手勢、forced-colors、螢幕閱讀器
+  全部免費且正確。
+</div>
+
+<div class="pn-grid">
+  <div class="pn-card">
+    <h3>勾選與單選</h3>
+    <label class="pn-check"><input type="checkbox" checked> 已勾選</label>
+    <label class="pn-check"><input type="checkbox"> 未勾選</label>
+    <label class="pn-check"><input type="checkbox" id="mixed"> 部分選取（JS 設 indeterminate）</label>
+    <label class="pn-check"><input type="checkbox" disabled> 停用</label>
+    <hr>
+    <label class="pn-check"><input type="radio" name="r" checked> 選項 A</label>
+    <label class="pn-check"><input type="radio" name="r"> 選項 B</label>
+  </div>
+
+  <div class="pn-card">
+    <h3>滑桿與進度</h3>
+    <label class="pn-label">
+      <span>音量</span>
+      <input class="pn-range" type="range" min="0" max="100" value="60">
+    </label>
+
+    <p><small class="pn-help">有 value —— 知道進度</small></p>
+    <progress class="pn-progress" value="40" max="100"></progress>
+
+    <p><small class="pn-help">🔴 沒有 value —— 不定態，在跑但不知道多久</small></p>
+    <progress class="pn-progress"></progress>
+
+    <p><small class="pn-help">value="0" —— 還沒開始（跟上面是兩件事）</small></p>
+    <progress class="pn-progress" value="0" max="100"></progress>
+  </div>
+</div>
+
+<h2>🔴 瀏覽器自己的 picker 零件也要上色</h2>
+
+<div class="demo-note">
+  日期欄位右邊那個小日曆圖示是<strong>瀏覽器畫的</strong>，預設是深色。
+  放進深色主題裡它會變成一塊幾乎看不見的黑方塊 ——
+  而因為欄位的邊框、底色、文字都正常，
+  <strong>這種壞法不會觸發任何驗證器</strong>，只有真的打開畫面才看得到。
+  <br><br>
+  全庫 48 份 bundle 對 <code>::-webkit-calendar-picker-indicator</code>
+  的宣告數是 <strong>0</strong>，原站有 5 次。
+  <br><br>
+  ⚠ 用 <code>filter: invert()</code> 把它翻亮，而不是換掉它 ——
+  換掉就要自備 SVG，而那個 SVG 不會跟著系統的高對比設定變。
+  切到 light 主題時這條規則會自己關掉。
+</div>
+
+<div class="pn-grid">
+  <label class="pn-label">
+    <span>日期</span>
+    <input class="pn-field" type="date" value="2026-10-14">
+  </label>
+  <label class="pn-label">
+    <span>時間</span>
+    <input class="pn-field" type="time" value="03:00">
+  </label>
+  <label class="pn-label">
+    <span>月份</span>
+    <input class="pn-field" type="month" value="2026-10">
+  </label>
+</div>
+
+<h2>檔案選擇鈕</h2>
+
+<div class="demo-note">
+  那顆「選擇檔案」按鈕也是瀏覽器畫的，用它自己的
+  <code>::file-selector-button</code> 上色 —— 不是包一個 div 蓋上去。
+</div>
+
+<label class="pn-label">
+  <span>上傳</span>
+  <input class="pn-field" type="file">
+</label>
+
+<h2>其他表單元件</h2>
+
+<div class="pn-grid">
+  <label class="pn-label">
+    <span>下拉選單</span>
+    <select class="pn-field">
+      <option>選項一</option>
+      <option>選項二</option>
+    </select>
+  </label>
+  <label class="pn-label">
+    <span>多行文字</span>
+    <textarea class="pn-field" rows="3">可以拉高</textarea>
+  </label>
+</div>
+
+<h2>展開區塊：三角形用 ::marker</h2>
+
+<details class="pn-details">
+  <summary>這個三角形是瀏覽器畫的</summary>
+  <p>原站 <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code> 有 66/69 次。
+  用 <code>::marker</code> 上色，而不是 <code>list-style: none</code>
+  再自己放一個旋轉的 SVG —— 後者要自己處理展開時的角度。</p>
+</details>
+
+<details class="pn-details" open>
+  <summary>預設展開的那個</summary>
+  <p><code>[open]</code> 時 summary 下方會加間距。</p>
+</details>
+
+<h2>aria-busy：這塊正在更新</h2>
+
+<div class="demo-note">
+  原站 <code>aria-busy</code> 有 17 次。這裡只做「不可互動 + 降透明度」，
+  <strong>刻意不加轉圈動畫</strong>：轉圈需要一個額外元素，而
+  <code>aria-busy</code> 的語意是「這塊正在更新」，不是「這裡有個 spinner」。
+</div>
+
+<article aria-busy="true">
+  <h3>載入中的卡片</h3>
+  <p>游標變成 progress，裡面的連結與按鈕點不到。</p>
+  <button type="button" class="pn-btn">點不到我</button>
+</article>
+
+<h2>排版</h2>
+
+<div class="pn-card">
+  <h1>標題一</h1>
+  <h2>標題二</h2>
+  <h3>標題三</h3>
+  <p>內文。<a href="#">這是連結</a>，<mark>這是標記</mark>，
+  <code>這是程式碼</code>，<ins>新增</ins>、<del>刪除</del>。</p>
+  <p><small>小字用 --pn-muted。</small></p>
+  <blockquote>
+    引言的左邊界用 --pn-border。
+    <footer>—— 出處</footer>
+  </blockquote>
+  <pre><code>.pn-field[aria-invalid="true"] {
+  border-color: var(--pn-invalid-border);
+}</code></pre>
+  <table>
+    <thead><tr><th>Token</th><th>dark</th><th>light</th></tr></thead>
+    <tbody>
+      <tr><td>--pn-bg</td><td>#13171F</td><td>#FFFFFF</td></tr>
+      <tr><td>--pn-primary</td><td>#01AAFF</td><td>#0172AD</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="demo-note">
+  🔴 <code>h1</code>/<code>h2</code>/<code>h3</code> 各有自己的顏色 token
+  （#F0F1F3 / #E0E3E7 / #C2C7D0），不是同一個 ink。
+  <strong>層級靠亮度，不只靠字級。</strong>
+</div>
+
+</main>
+
+<footer class="pn-container">
+  <p>Pico Native — 拆解自 picocss.com（Pico CSS v2，MIT），擷取 2026-10-14。零 web font。</p>
+</footer>
+
+<script>
+  document.getElementById('theme').addEventListener('click', (e) => {
+    const root = document.documentElement;
+    const dark = root.getAttribute('data-theme') !== 'light';
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    e.currentTarget.setAttribute('aria-pressed', String(!dark));
+  });
+  /* indeterminate 只能由 JS 設 —— HTML 寫不出這個態 */
+  document.getElementById('mixed').indeterminate = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+/* ══════════════════════════════════════════════════════════════
+   plot-cell — 尺度 token
+   原站量到的：間距 4／5／10／16／20／32／40，圓角 0／3／6，
+   正文 16px／1.7，h1 35.2／h2 26.4／h3 21.6（Baloo Tamma 2，行高 1.25），
+   正文欄 700px，側欄 288px，header 58px。
+
+   圖表幾何的「外框」也是 token —— 但**資料不是**。
+   🔴 這一層只能放「圖長什麼樣」：軌道多粗、間距多少、標籤欄多寬、長寬比。
+      資料值（--size／--start／--end）只准出現在 HTML 每一格的行內 style。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --pc-font: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  --pc-font-display: "Baloo Tamma 2", var(--pc-font);
+  --pc-font-mono: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+
+  --pc-s1: 4px;
+  --pc-s2: 10px;
+  --pc-s3: 16px;
+  --pc-s4: 20px;
+  --pc-s5: 32px;
+  --pc-s6: 40px;
+
+  --pc-r-s: 3px;
+  --pc-r-m: 6px;
+
+  --pc-measure: 700px;
+  --pc-sidebar: 288px;
+  --pc-header: 58px;
+
+  /* 圖表外框（原站 charts.min.css 的預設值） */
+  --pc-bar-thick: 2rem;        /* 原站 bar td min-height 1rem ＋ 上下 padding 10px */
+  --pc-data-gap: 10px;         /* 原站 data-spacing 的單位 */
+  --pc-label-inline: 80px;     /* 原站 .bar { --labels-size: 80px } */
+  --pc-label-block: 1.75rem;   /* 原站 1.5rem；本份加大給 CJK 標籤 */
+  --pc-value-room: 4.5rem;     /* 本份新增：橫條的數值落在長條尾端外，要預留（行內方向） */
+  --pc-value-room-block: 1.75rem; /* 直條／面積的數值在頂端，只需一行高（區塊方向）
+                                     🔴 第一版兩軸共用 4.5rem ⇒ 141px 高的直條只剩 69px 可畫（Claude 看圖抓到「四根看起來一樣高」） */
+  --pc-plot-min: 12rem;        /* 直條／面積繪圖區最小高：21/9 在窄卡片裡會壓到看不出差異 */
+  --pc-aspect-k: .4286;        /* 高÷寬 ＝ 9/21，原站 column／area／line 預設 aspect-ratio 21/9 */
+  --pc-pie-size: 15rem;
+  --pc-ticks: 4;               /* 格線把軌道切幾等份 */
+  --pc-tween: 450ms;
+}

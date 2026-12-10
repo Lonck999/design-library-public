@@ -1,0 +1,155 @@
+/* ══════════════════════════════════════════════════════════════
+   NHS Forced — 版面
+   拆解自 nhsuk.github.io/nhsuk-frontend，擷取 2026-09-30
+
+   🔴 底色畫在 body 不是 html：
+      ① 原站實測就畫在 body（theme-modes 的 bgFrom: "body"，
+         computed body bg = #F0F4F5）
+      ② audit-render.mjs 的 effBg 走訪刻意排除 documentElement，
+         畫在 html 上會讓整頁文字被誤判成低對比
+         （KNOWN-ISSUES 2026-09-25 OPEN）
+
+   ⚠ 實測斷點只有一個有效值：**641px**（h1 22px → 26px、欄數 1 → 0）。
+     CSS 裡另有 320 / 769 / 1024 三個 min-width，但規則數分別是
+     22 / 10 / 3 條，且 probe-responsive 的 effectiveBreakpoints
+     只認出 641 —— 其餘三個沒有造成可觀測的版面變化。
+     🔴 這裡只寫 641，不把沒生效的斷點補進來（G-7：量到的才寫實測）。
+   ══════════════════════════════════════════════════════════════ */
+
+body {
+  margin: 0;
+  background: var(--nf-page);
+  color: var(--nf-ink);
+  font-family: var(--nf-font-sans);
+  font-size: var(--nf-text-xs);
+  line-height: var(--nf-lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 版心 ----------
+   實測 containerMaxWidth 992px。NHS 的版心比多數系統窄，
+   搭配 19px 的正文，一行落在 66ch 附近（實測 measure 629px）。 */
+.nf-container {
+  max-width: var(--nf-container);
+  margin-inline: auto;
+  padding-inline: var(--nf-gutter);
+}
+
+.nf-prose {
+  max-width: var(--nf-measure);
+  font-size: var(--nf-text-s);
+  line-height: var(--nf-lh-body);
+}
+
+/* ---------- 標題 ----------
+   ⚠ h2 與 h3 實測**同為 22px** —— 那不是抓錯。
+     NHS 靠 margin 與位置區分層級，不是靠字級。忠實保留。 */
+.nf-h1, h1 {
+  font-size: var(--nf-text-l);
+  font-weight: var(--nf-weight-head);
+  line-height: var(--nf-lh-tight);
+  margin-block: 0 var(--nf-space-s);
+}
+.nf-h2, h2 {
+  font-size: var(--nf-text-m);
+  font-weight: var(--nf-weight-head);
+  line-height: var(--nf-lh-head);
+  margin-block: var(--nf-space-m) var(--nf-space-xs);
+}
+.nf-h3, h3 {
+  font-size: var(--nf-text-m);
+  font-weight: var(--nf-weight-head);
+  line-height: var(--nf-lh-head);
+  margin-block: var(--nf-space-s) var(--nf-space-2xs);
+}
+
+/* ⚠ 小螢幕才把 h1 縮一階 —— 實測 641px 以下 h1 是 22px。 */
+@media (max-width: 640px) {
+  .nf-h1, h1 { font-size: var(--nf-text-m); }
+}
+
+p, .nf-p {
+  font-size: var(--nf-text-s);
+  line-height: var(--nf-lh-body);
+  margin-block: 0 var(--nf-space-xs);
+}
+
+/* ---------- 區塊節奏 ---------- */
+.nf-section { padding-block: var(--nf-space-m); }
+.nf-stack > * + * { margin-block-start: var(--nf-space-xs); }
+.nf-stack-l > * + * { margin-block-start: var(--nf-space-m); }
+
+/* ---------- 網格 ---------- */
+.nf-grid {
+  display: grid;
+  gap: var(--nf-space-xs);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 40.0625em) {   /* 641px */
+  .nf-grid    { grid-template-columns: repeat(2, 1fr); }
+  .nf-grid--3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   深色帶（header / footer）
+   ══════════════════════════════════════════════════════════════
+   🔴 與 contrast-yield 同一個坑，但值得重寫一次：
+      「深色帶」這個概念**本身就是用顏色定義的** ——
+      底色被 Canvas 接管之後，深色帶與頁面會長得一模一樣。
+
+   所以深色帶額外有一條 border-block：
+     一般模式下它與底色同色（看不見）
+     forced-colors 下它變成 CanvasText（看得見）
+   ⚠ 這條邊框在一般模式下移除不會有任何視覺變化，
+     所以它同樣容易在清理 CSS 時被刪掉而沒有訊號。
+   ══════════════════════════════════════════════════════════════ */
+
+.nf-band {
+  background-color: var(--nf-brand);
+  color: #FFFFFF;
+  padding-block: var(--nf-space-xs);
+  border-block: 1px solid var(--nf-brand);   /* 與底色同色＝隱形 */
+}
+
+.nf-band a { color: #FFFFFF; }
+
+.nf-band--dark {
+  background-color: var(--nf-ink);
+  border-block-color: var(--nf-ink);
+}
+
+/* ---------- 跳過連結 ----------
+   🔴 G-6 的 `.ce-skip` 事故（藍底藍字對比 1）與 KNOWN-ISSUES 的
+      `.ds-skip` 復發，兩次都是同一個形狀：
+      跳過連結平常在畫面外，只有鍵盤 Tab 才看得到 ——
+      目視截圖、人工瀏覽、截圖比對**全部不會發現**。
+   所以這裡把未聚焦狀態的顏色**明確寫出來**，不依賴繼承。 */
+.nf-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: var(--nf-space-2xs) var(--nf-space-xs);
+  background-color: var(--nf-focus);
+  color: var(--nf-focus-ink);      /* ← 未聚焦也要有值 */
+  text-decoration: underline;
+  z-index: 10;
+}
+.nf-skip:focus {
+  left: 0;
+  outline: var(--nf-focus-width) solid var(--nf-ink);
+  outline-offset: 0;
+}
+
+@media (forced-colors: active) {
+  .nf-band,
+  .nf-band--dark {
+    border-block-color: CanvasText;
+  }
+  .nf-skip {
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  .nf-skip:focus {
+    outline-color: Highlight;
+  }
+}

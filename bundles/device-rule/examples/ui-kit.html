@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device Rule — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .kit { max-width: 76rem; margin: 0 auto; padding: 0 1.5rem 4rem; }
+  .kit h1 { font: var(--dr-w-medium) var(--dr-h2)/1 var(--dr-font); letter-spacing: var(--dr-h2-track); margin: 2rem 0 .75rem; }
+  .kit h2.sec { font: var(--dr-w-semibold) 1.125rem/1.3 var(--dr-font); margin: 2.25rem 0 .5rem; }
+  .kit > p, .kit .note { max-width: 50rem; margin: .25rem 0 .75rem; color: var(--dr-text-2); }
+  .kit code { font: .85em var(--dr-font-mono); }
+  .themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr)); gap: 1.5rem; }
+  .theme { background: var(--dr-bg); color: var(--dr-text); padding: 1.25rem; border-radius: var(--dr-radius-lg); display: grid; gap: 1rem; align-content: start; }
+  .theme > .tag { font: .75rem var(--dr-font-mono); color: var(--dr-muted); }
+  .deck { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+  .inline { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+  .weights { display: grid; gap: .9rem; padding: 1rem; }
+  .weights figure { margin: 0; display: grid; gap: .35rem; }
+  .weights figcaption { font: .75rem var(--dr-font-mono); color: var(--dr-muted); }
+</style>
+</head>
+<body class="dr-page">
+<!-- C:Header -->
+    <header class="dr-header"><span class="dr-header__brand">Device Rule</span><nav class="dr-header__nav" aria-label="主要"><a href="#">Product</a><a href="#">Method</a><a href="#">Changelog</a></nav></header>
+    <!-- /C:Header -->
+<main class="kit">
+  <h1>Device Rule</h1>
+  <p>線寬的單位是裝置像素：<code>--dr-hairline</code> 在 1 倍螢幕是 1px、2 倍 .5px、3 倍 1/3px —— 任何螢幕上都剛好點亮一排實體像素。拆解自 linear.app（Linear），2026-11-17。</p>
+
+  <h2 class="sec">兩種線重（同一個顏色）</h2>
+  <p class="note">上：<code>--dr-hairline</code>（1 裝置像素）。下：<code>--dr-rule</code>（1 CSS px ＝ DPR 個裝置像素）。1 倍螢幕上兩條一樣粗；2 倍以上才分得出來 —— 這是刻意的：頁首底線與區塊分界要比卡片框線重一階。</p>
+  <div class="weights" id="weights">
+    <!-- C:Weights -->
+    <figure id="w-hair"><hr class="dr-rule" data-line="hairline" style="border:0;border-top:var(--dr-hairline) solid var(--dr-line-strong);margin:0"><figcaption>--dr-hairline · 1 裝置像素</figcaption></figure>
+    <figure id="w-rule"><hr class="dr-rule" data-line="rule" style="border:0;border-top:var(--dr-rule) solid var(--dr-line-strong);margin:0"><figcaption>--dr-rule · 1 CSS px</figcaption></figure>
+    <!-- /C:Weights -->
+  </div>
+
+  <h2 class="sec">深色（預設）與淺色（data-theme="light"）</h2>
+  <p class="note">線色全部半透明（白／黑 5～15%），同一個 token 疊在任何一層底上都亮一階。控制項外框另用 <code>--dr-line-control</code>（對底 ≥ 3:1）。</p>
+  <div class="themes">
+    <section class="theme" id="theme-dark">
+      <span class="tag">data-theme 未設（深色）</span>
+      <!-- C:Dark -->
+    <div class="deck">
+      <article class="dr-card" data-line="hairline"><h3 class="dr-card__title">Cycles</h3><p class="dr-card__text">自動排程的兩週衝刺，未完成的議題順延。</p></article>
+      <article class="dr-card" data-line="hairline"><h3 class="dr-card__title">Triage</h3><p class="dr-card__text">新進議題先進收件匣，指派後才進看板。</p></article>
+      </div>
+      <section class="dr-frame" data-line="frame"><h3 class="dr-card__title">Initiatives</h3><ul class="dr-list"><li class="dr-list__row" data-line="hairline"><span class="dr-list__id">ENG-2141</span><span>Hairline token for inset layers</span><span class="dr-list__meta">In Progress</span><span class="dr-avatar" data-line="shadow" role="img" aria-label="KL">KL</span></li><li class="dr-list__row" data-line="hairline"><span class="dr-list__id">ENG-2138</span><span>Drop literal .5px in avatar ring</span><span class="dr-list__meta">Todo</span><span class="dr-avatar" data-line="shadow" role="img" aria-label="MS">MS</span></li><li class="dr-list__row" data-line="hairline"><span class="dr-list__id">ENG-2120</span><span>Forced-colors: hairline back to 1px</span><span class="dr-list__meta">Done</span><span class="dr-avatar" data-line="shadow" role="img" aria-label="JT">JT</span></li></ul></section>
+      <div class="inline">
+      <button type="button" class="dr-btn dr-btn--primary" data-line="hairline">Get started</button>
+      <button type="button" class="dr-btn dr-btn--secondary" data-line="hairline">Contact sales</button>
+      <span class="dr-badge dr-badge--ring" data-line="ring">Agent</span>
+      <span class="dr-badge">Beta</span>
+      <span class="dr-avatar" data-line="shadow" role="img" aria-label="Linear">LN</span>
+      </div>
+      <label class="dr-field" for="title-dark">Issue title<input class="dr-input" data-line="hairline" id="title-dark" placeholder="e.g. Fix hairline on 3x screens"></label>
+    <!-- /C:Dark -->
+    </section>
+    <section class="theme" data-theme="light" id="theme-light">
+      <span class="tag">data-theme="light"</span>
+      <!-- C:Light -->
+    <div class="deck">
+      <article class="dr-card" data-line="hairline"><h3 class="dr-card__title">Cycles</h3><p class="dr-card__text">自動排程的兩週衝刺，未完成的議題順延。</p></article>
+      <article class="dr-card" data-line="hairline"><h3 class="dr-card__title">Triage</h3><p class="dr-card__text">新進議題先進收件匣，指派後才進看板。</p></article>
+      </div>
+      <section class="dr-frame" data-line="frame"><h3 class="dr-card__title">Initiatives</h3><ul class="dr-list"><li class="dr-list__row" data-line="hairline"><span class="dr-list__id">ENG-2141</span><span>Hairline token for inset layers</span><span class="dr-list__meta">In Progress</span><span class="dr-avatar" data-line="shadow" role="img" aria-label="KL">KL</span></li><li class="dr-list__row" data-line="hairline"><span class="dr-list__id">ENG-2138</span><span>Drop literal .5px in avatar ring</span><span class="dr-list__meta">Todo</span><span class="dr-avatar" data-line="shadow" role="img" aria-label="MS">MS</span></li><li class="dr-list__row" data-line="hairline"><span class="dr-list__id">ENG-2120</span><span>Forced-colors: hairline back to 1px</span><span class="dr-list__meta">Done</span><span class="dr-avatar" data-line="shadow" role="img" aria-label="JT">JT</span></li></ul></section>
+      <div class="inline">
+      <button type="button" class="dr-btn dr-btn--primary" data-line="hairline">Get started</button>
+      <button type="button" class="dr-btn dr-btn--secondary" data-line="hairline">Contact sales</button>
+      <span class="dr-badge dr-badge--ring" data-line="ring">Agent</span>
+      <span class="dr-badge">Beta</span>
+      <span class="dr-avatar" data-line="shadow" role="img" aria-label="Linear">LN</span>
+      </div>
+      <label class="dr-field" for="title-light">Issue title<input class="dr-input" data-line="hairline" id="title-light" placeholder="e.g. Fix hairline on 3x screens"></label>
+    <!-- /C:Light -->
+    </section>
+  </div>
+</main>
+</body>
+</html>

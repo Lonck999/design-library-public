@@ -1,0 +1,1372 @@
+/* relay-passage — 單檔版（flatten.mjs 自動合併，2026-09-25）
+ *
+ * 合併順序取自原 styles.css 的 @import 宣告：
+ *   ./tokens/colors.css
+ *   ./tokens/scale.css
+ *   ./tokens/fonts.css
+ *   ./components/components.css
+ *   ./components/layout.css
+ *   ./components/transitions.css
+ *
+ * 字型（.woff2）與預覽圖（.png）沒有併進來 —— 二進位貼不進對話。
+ * 字型已由各檔的 font-family fallback 接手。
+ */
+
+/* -- styles.css 本身 -- */
+/* Relay Passage — 基底
+ * 拆解自 una.im（Una Kravets 個人站，擷取 2026-09-26）
+ * 主張：清單上的那一則，就是內頁的標題本身。
+ *
+ * 🔴 @layer 的順序照抄原站：`@layer resets, base, utils, blog;`
+ *    原站把整份 CSS 分層，所以後面的元件不需要提高特異性去蓋 reset。
+ *    ⚠ 本 bundle 的 @import 不放進 layer —— 放進去會讓使用者
+ *      無法用自己的 layer 順序覆寫（那是 cascade-layered 分類的題目，
+ *      不是這一份的主張）。
+ */
+
+
+
+
+
+
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* 🔴 底色畫在 `body` 不是 `html` —— 這是照抄原站（實測原站
+   *   body 的 computed backgroundColor 就是 #FFF6F5，html 是透明的）。
+   *   ⚠ 另一個理由是工具鏈：`audit-render.mjs` 的 `effBg` 走訪
+   *     刻意排除 `documentElement`，底色畫在 html 上會讓整頁文字
+   *     被當成「白底上的白字」而誤報（KNOWN-ISSUES 2026-09-25 OPEN，
+   *     transit-sequence 因此吃到 78 筆假陽性）。
+   *     這裡不是為了繞過檢查才這樣寫 —— 原站本來就畫在 body，
+   *     兩件事剛好一致。 */
+  /* 🔴 原站 `html { container-type: scroll-state }` ——
+   *   這是 2025 年才進 Chrome 的功能，讓 CSS 能查詢
+   *   「現在是不是卡在 sticky 位置」。原站宣告了但沒有實際用到
+   *   任何 `@container scroll-state(...)` 規則。
+   *   ⚠ 照抄宣告但不假裝它有作用 —— 量到的是宣告，不是效果。
+   *   ⚠ 也不要移除：它會影響 containment，移掉可能改變捲動行為。 */
+  container-type: scroll-state;
+}
+
+body {
+  margin: 0;
+  background: var(--rp-page-bg);
+  color: var(--rp-copy);
+  /* 🔴 內文是**等寬字 300 重 14.4px** —— 見 tokens/fonts.css 檔頭。
+   *   這是這個站最容易被「順手改掉」的一項。 */
+  font-family: var(--rp-font-code);
+  font-size: var(--rp-text-body);
+  font-weight: var(--rp-weight-body);
+  line-height: var(--rp-lh-body);
+  overflow-wrap: break-word;
+}
+
+/* ---------- 標題：三個字族各司其職 ----------
+ * 🔴 h1 用 Aboreto（--rp-font-header），h2/h3 用 Gloock（--rp-font-subhead）。
+ *   不是同一個襯線字的不同字級 —— 是兩個不同的字。 */
+h1 {
+  font-family: var(--rp-font-header);
+  font-size: var(--rp-text-h1);
+  line-height: var(--rp-lh-title);
+  margin: 0 0 var(--rp-space-md);
+  text-wrap: balance;
+}
+h2 {
+  font-family: var(--rp-font-subhead);
+  font-size: var(--rp-text-h2);
+  line-height: var(--rp-lh-title);
+  letter-spacing: var(--rp-ls-h2);
+  margin: var(--rp-space-lg) 0 var(--rp-space-md);
+  text-wrap: balance;
+}
+h3, h4, h5, h6 {
+  font-family: var(--rp-font-subhead);
+  font-size: var(--rp-text-h3);
+  line-height: var(--rp-lh-subhead);
+  margin: var(--rp-space-md) 0 var(--rp-space-xs);
+  text-wrap: balance;
+}
+@media (max-width: 1100px) {
+  h2 { font-size: var(--rp-text-h2-sm); }
+}
+
+/* ---------- 內文 ---------- */
+p {
+  margin: 0 0 var(--rp-space-sm);
+  text-wrap: pretty;
+}
+li, dd { text-wrap: pretty; }
+
+a {
+  color: var(--rp-link);
+  text-underline-offset: 2px;
+}
+a:hover, a:focus-visible {
+  color: var(--rp-link-hover);
+}
+a:focus-visible {
+  outline: 2px solid var(--rp-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- 程式碼 ----------
+ * 🔴 原站程式碼用的是 Astro（Shiki）產生的一整組 --astro-code-* 變數。
+ *    那 11 個變數是**建置工具的產物**，不是這個站的設計決策 ——
+ *    所以本 bundle 不收它們（G-7：數字全對，但東西不是這個站的）。
+ *    這裡只保留原站自己定義的 --code-color / --code-border。
+ *    需要語法高亮請自己接一套 —— 但別說它來自 una.im。 */
+pre, code, kbd, samp {
+  font-family: var(--rp-font-code);
+}
+pre {
+  margin: 0 0 var(--rp-space-sm);
+  white-space: pre-wrap;
+  color: var(--rp-code-color);
+  border: 1px solid var(--rp-code-border);
+  padding: var(--rp-space-sm);
+  border-radius: var(--rp-radius-0);
+  overflow-x: auto;
+}
+
+/* ---------- 其他 ---------- */
+img, video, iframe {
+  display: block;
+  max-inline-size: 100%;
+  border-style: none;
+}
+ul, ol, dl { margin: 0; padding: 0; }
+:is(ul, ol) { list-style-position: inside; }
+
+input, select, textarea, button { font: inherit; }
+
+table { caption-side: bottom; border-collapse: collapse; }
+table :is(td, th) {
+  border: 1px solid var(--rp-card-border);
+  padding: var(--rp-space-2xs) var(--rp-space-xs);
+}
+
+:focus-visible { outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* 原站 `.invertable` 在深色主題下整個反轉（用於單色圖示／截圖）。
+ * ⚠ 這不是濾鏡特效，是「同一張黑白圖在兩個主題下都能看」的手法。 */
+@media (prefers-color-scheme: dark) {
+  .rp-invertable { filter: invert(1); }
+}
+:root[data-theme="dark"] .rp-invertable { filter: invert(1); }
+
+.rp-visually-hidden:not(:focus):not(:active) {
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}
+
+/* -- ./tokens/colors.css -- */
+/* Relay Passage — 色彩 token
+ *
+ * 來源：una.im 實測（captures/relay-passage/，擷取 2026-09-26）
+ *
+ * 🔴 這個站的配色是**一組具名顏料 + 一層角色對映**，兩層不要混在一起用。
+ *    原站 `@layer base` 裡的 `:root, :root[data-theme=light]` 先宣告 16 個
+ *    顏料名（--khaki / --forest / --deeppink …），再用它們組出角色
+ *    （--page-bg / --card-bg / --link / --copy …）。
+ *    深色主題**只換角色的指向，一個顏料都不改** ——
+ *    所以整站換主題是「重新指派」而不是「換一套色」。
+ *    本檔照抄這個結構：`rp-paint-*` 是顏料，其餘是角色。
+ *
+ * 🔴 雙主題機制是「兩條腿」，而且順序有意義：
+ *      1. @media (prefers-color-scheme: dark) → 跟隨作業系統
+ *      2. :root[data-theme="dark"]            → 使用者在站內覆寫
+ *    原站兩者都寫，且 ② 在 ① 之後（後者特異性較高，能推翻系統偏好）。
+ *    ⚠ probe-theme.mjs 判定 `method: prefers-color-scheme` 且
+ *      `attrs: [data-theme="dark"]` —— 兩條腿都量到了，不是假陰性。
+ *
+ * ---------------------------------------------------------------
+ * 🔴 兩個顏色被改過亮度，其餘全部原樣。理由與算法都可重跑：
+ *      node/python3 scripts/_rp-contrast.py   ← 先量出哪些不達標
+ *      python3      scripts/_rp-solve.py      ← 再解出剛好達標的 L
+ *
+ *   ① --forest #5d755a 當淺色主題的 code-color：
+ *      在 --page-bg #fff6f5 上是 4.75（合格），
+ *      但在 --card-bg #f3e8e5 上只有 4.21 —— 而程式碼多半就在卡片裡。
+ *      解出 L=0.519 → #587055（4.51 / 5.09）。
+ *   ② --teal #8fb6b0 當深色主題的 link：
+ *      在 --page-bg #151c19 上 7.83（合格），
+ *      在 --card-bg #40533e 上 3.76、文章卡 #464f4e 上 3.81 —— 不合格。
+ *      解出 L=0.798 → #9FC7C0（4.50 / 4.57 / 6.55 / 9.38）。
+ *
+ *   🔴 兩者的**色相與彩度完全沒動**（141.94/0.0501、184.79/0.0428）：
+ *      它們在色輪上仍是原站那個綠、那個藍綠，只是在卡片底上站得住。
+ *      這是 G-8 的正確用法 —— 值有立足點，只是在某個角色下不成立，
+ *      所以調整而不是刪除。原值保留在 --rp-*-literal。
+ *
+ *   ⚠ G-130 的附帶教訓在這裡實際生效過一次：
+ *      只列「頁面底」會得出「兩個顏色都合格」的結論。
+ *      這個站的底至少有四種（頁面／卡片／首頁卡片／文章卡），
+ *      少列一個，解出來的值就是錯的，而且會通過自己寫的檢查。
+ * --------------------------------------------------------------- */
+
+:root,
+:root[data-theme="light"] {
+  /* 🔴 淺色角色必須同時掛在 `:root[data-theme=light]` 上，不能只掛 `:root`。
+   *   原因是**特異性**（實測：scripts/_rp-theme-baseline.mjs 第三項）：
+   *     `:root[data-theme="light"]`        → (0,2,0)
+   *     `@media dark { :root { … } }`      → (0,1,0)   ← media 不加特異性
+   *   帶屬性的那條贏，所以使用者在深色系統下切「淺色」才真的變淺色。
+   *   ⚠ 只寫 `color-scheme: light` 是不夠的 —— 那只會換捲軸與表單控制項的
+   *     配色，角色變數仍停在深色，於是畫面幾乎沒變化而且**不報錯**。
+   *   （我第一版就是這樣寫的，靠上面那支腳本的第三項才抓到。） */
+  color-scheme: light;
+
+  /* ⚠ 原站的宣告方式完全相同（`:root, :root[data-theme=light]`），
+   *   所以這不是「我多做的事」，是照抄它的特異性設計。 */
+
+  /* ==========================================================
+     第一層：顏料（16 個，原站 --khaki…--deeppink，原樣照抄）
+     🔴 深色主題不動這一層。
+     ========================================================== */
+  --rp-paint-khaki:        #D2C8AC;
+  --rp-paint-offwhite:     #F8F8F2;
+  --rp-paint-beige:        #DED4CC;
+  --rp-paint-tan:          #C0AB92;
+  --rp-paint-lightrose:    #F3E8E5;
+  --rp-paint-peach:        #ECD2C5;
+  --rp-paint-peach-bg:     #FFF6F5;
+  --rp-paint-lightbrown:   #9F8A6F;
+  --rp-paint-midbrown:     #685844;
+  --rp-paint-gunmetal:     #2F3834;
+  --rp-paint-darkgunmetal: #151C19;
+  --rp-paint-teal:         #8FB6B0;
+  --rp-paint-forest:       #5D755A;
+  --rp-paint-darkforest:   #40533E;
+  --rp-paint-dimgreengray: #464F4E;
+  --rp-paint-deeppink:     #C61F72;
+
+  /* 調整過亮度的兩個（見檔頭）。色相/彩度未動。 */
+  --rp-paint-forest-aa: oklch(0.519 0.0501 141.94);  /* ≈ #587055 */
+  --rp-paint-teal-aa:   oklch(0.798 0.0428 184.79);  /* ≈ #9FC7C0 */
+  /* 原站字面值，想完全照抄原站時用（🔴 會在卡片上不達 AA） */
+  --rp-forest-literal: #5D755A;
+  --rp-teal-literal:   #8FB6B0;
+
+  /* ==========================================================
+     第二層：角色（淺色主題 = 預設）
+     ========================================================== */
+  --rp-page-bg:      var(--rp-paint-peach-bg);
+  --rp-card-bg:      var(--rp-paint-lightrose);
+  --rp-home-card-bg: var(--rp-paint-lightrose);
+  --rp-card-border:  var(--rp-paint-peach);
+  --rp-card-over:    var(--rp-paint-khaki);   /* 卡片 hover 的底 */
+  --rp-header-bg:    var(--rp-paint-khaki);
+  --rp-footer-bg:    var(--rp-paint-lightrose);
+  --rp-nav-hover-bg: var(--rp-paint-peach);
+
+  --rp-copy:    #222222;
+  --rp-subcopy: var(--rp-paint-gunmetal);
+  --rp-link:       var(--rp-paint-deeppink);
+  --rp-link-hover: #4F2733;
+
+  --rp-tag-bg:    var(--rp-paint-beige);
+  --rp-tag-color: var(--rp-paint-midbrown);
+  --rp-code-color:  var(--rp-paint-forest-aa);   /* ← ① 調整過 */
+  --rp-code-border: var(--rp-paint-peach);
+
+  --rp-search-outline: var(--rp-paint-forest);
+  --rp-search-placeholder: var(--rp-link);
+  --rp-results-bg: #D7C6BCEB;      /* 原站 --resultsBg，帶 alpha */
+
+  /* 焦點環：原站用 --search-outline-color 當 focus-visible 的色。
+   * 🔴 在 --page-bg 上實測 4.75，合格，不動。 */
+  --rp-focus: var(--rp-paint-forest);
+}
+
+/* ---------- 深色：第一條腿（跟隨作業系統）----------
+ * 🔴 只換角色的指向，顏料一個都不動 —— 這是原站的做法。 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --rp-page-bg:      var(--rp-paint-darkgunmetal);
+    --rp-card-bg:      var(--rp-paint-darkforest);
+    --rp-home-card-bg: var(--rp-paint-gunmetal);
+    --rp-card-border:  var(--rp-paint-forest);
+    --rp-card-over:    var(--rp-paint-forest);
+    --rp-header-bg:    var(--rp-paint-gunmetal);
+    --rp-footer-bg:    var(--rp-paint-gunmetal);
+    --rp-nav-hover-bg: var(--rp-paint-forest);
+
+    --rp-copy:    var(--rp-paint-offwhite);
+    --rp-subcopy: var(--rp-paint-offwhite);
+    --rp-link:       var(--rp-paint-teal-aa);   /* ← ② 調整過 */
+    --rp-link-hover: #C1D9D5;
+
+    --rp-tag-bg:    var(--rp-paint-darkgunmetal);
+    --rp-tag-color: var(--rp-paint-offwhite);
+    --rp-code-color:  var(--rp-paint-peach);    /* 深色主題下用桃色，實測 5.78~12.04 */
+    --rp-code-border: var(--rp-paint-forest);
+
+    --rp-search-outline: var(--rp-paint-forest);
+    --rp-results-bg: #263034EB;
+    --rp-focus: var(--rp-paint-teal-aa);
+  }
+}
+
+/* ---------- 深色：第二條腿（站內覆寫，可推翻系統偏好）----------
+ * 🔴 必須寫在 @media 之後 —— 選擇器特異性較高才蓋得過去。
+ *   ⚠ 這段與上面那段內容完全相同是刻意的：
+ *     一個是「環境說的」，一個是「使用者說的」，來源不同但結果相同。
+ *     合併成 `:root[data-theme=dark], @media …` 是不可能的
+ *     （at-rule 與選擇器不能寫在同一個選擇器清單裡）。 */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --rp-page-bg:      var(--rp-paint-darkgunmetal);
+  --rp-card-bg:      var(--rp-paint-darkforest);
+  --rp-home-card-bg: var(--rp-paint-gunmetal);
+  --rp-card-border:  var(--rp-paint-forest);
+  --rp-card-over:    var(--rp-paint-forest);
+  --rp-header-bg:    var(--rp-paint-gunmetal);
+  --rp-footer-bg:    var(--rp-paint-gunmetal);
+  --rp-nav-hover-bg: var(--rp-paint-forest);
+
+  --rp-copy:    var(--rp-paint-offwhite);
+  --rp-subcopy: var(--rp-paint-offwhite);
+  --rp-link:       var(--rp-paint-teal-aa);
+  --rp-link-hover: #C1D9D5;
+
+  --rp-tag-bg:    var(--rp-paint-darkgunmetal);
+  --rp-tag-color: var(--rp-paint-offwhite);
+  --rp-code-color:  var(--rp-paint-peach);
+  --rp-code-border: var(--rp-paint-forest);
+
+  --rp-search-outline: var(--rp-paint-forest);
+  --rp-results-bg: #263034EB;
+  --rp-focus: var(--rp-paint-teal-aa);
+}
+
+/* 讓使用者在淺色系統下也能強制淺色 —— 🔴 已併入檔案開頭的
+ * `:root, :root[data-theme="light"]`（見那裡的特異性說明）。
+ * 這裡**不可以**再寫一條只有 `color-scheme` 的 `[data-theme=light]`：
+ * 那樣寫在深色系統下切淺色時只會換捲軸，角色變數停在深色，且不報錯。 */
+
+
+/* -- ./tokens/scale.css -- */
+/* Relay Passage — 尺標 token
+ *
+ * 來源：una.im 實測（systems/relay-passage/draft.json，擷取 2026-09-26）
+ *   spacing.base 8　信心 0.95（樣本 6／加權 73）→ measured: true
+ *   間距實測階梯 [4, 8, 16, 24, 32, 64]
+ *   radius 實測 [0] ＋ hasPill（搜尋框 --input-radius: 100px）
+ *   containerMaxWidth 1433px（視窗 1440 減捲軸，非設計值 —— 見下）
+ *
+ * 🔴 容器寬度不要用 containerMaxWidth 那個 1433。
+ *    那是量到的「最寬元素」，也就是滿版區塊被視窗撐出來的寬度。
+ *    原站的設計值寫在第一方 CSS 的變數裡，是 **ch 而不是 px**：
+ *      --pageWidth: 120ch     整頁外框
+ *      --postWidth:  72ch     文章行長
+ *    用字元寬度定版面是這個站排版的骨架 —— 換字型時版面會跟著走，
+ *    這是刻意的，不要換成 px。
+ *
+ * 🔴 斷點有兩套，職責不同，不要混：
+ *      @media   550 / 600 / 750 / 850 / 1100px  → 整頁版面
+ *      @container 450 / 550px（blog-section）   → 文章卡自己的內部版面
+ *    後者是「卡片依自己的寬度換版」，與視窗多寬無關 ——
+ *    所以同一張卡片放進側欄或主欄會各自換版。
+ *    ⚠ responsive.json 量到 `container: true` 的那一筆（450px）就是它。
+ */
+:root {
+  /* ---- 間距（實測階梯，8 為基數）---- */
+  --rp-space-2xs: 4px;
+  --rp-space-xs:  8px;
+  --rp-space-sm:  16px;   /* = 1rem，最常用 */
+  --rp-space-md:  24px;   /* = 1.5rem，卡片列表內距 */
+  --rp-space-lg:  32px;   /* = 2rem */
+  --rp-space-xl:  48px;   /* = 3rem，區塊之間（原站 margin-top: 3rem） */
+  --rp-space-2xl: 64px;   /* = 4rem */
+
+  /* ---- 容器（🔴 ch 不是 px，見檔頭）---- */
+  --rp-page-width: 120ch;   /* 原站 --pageWidth */
+  --rp-post-width: 72ch;    /* 原站 --postWidth，文章行長 */
+
+  /* ---- 文章卡的縮圖尺標 ----
+   * 原站 --blogFigSize 隨斷點改：預設 ?、850px→100px、750px→120px。
+   * 🔴 卡片的欄寬是「用它算出來的」而不是各自寫死：
+   *     grid-template-columns: calc(3/2 * var(--blogFigSize)) 1fr
+   *   縮圖是 3:2，所以欄寬 = 高 × 1.5 —— 改一個數字整排跟著對齊。 */
+  --rp-fig-size: 120px;
+
+  /* ---- 圓角 ----
+   * 實測只有 0 與 pill 兩種：卡片與圖片全是直角，
+   * 只有搜尋框是 100px（--input-radius）。
+   * 🔴 「直角為主、單一元件 pill」本身是設計主張，不要補中間值。 */
+  --rp-radius-0: 0;
+  --rp-radius-pill: 100px;
+
+  /* ---- 邊框 ----
+   * 實測 `.events` 用 10px solid、`.newsletter` 用 4px double。
+   * ⚠ 4px double 在 4px 下只會畫出兩條 1px 線 + 間隙，是刻意的細節。 */
+  --rp-border-thick: 10px;
+  --rp-border-double: 4px;
+
+  /* ==========================================================
+     時間尺標
+     ----------------------------------------------------------
+     🔴 這個站的時間長短對應**位移距離**，不是「重要性」。
+        實測（captures/relay-passage/computed.json 的 transition 欄）：
+          0.2s  filter        頁首圖示變色（原地，不動）
+          0.25s filter+transform  縮圖放大（scale 1.1，小位移）
+          0.25s transform     導覽底線 scaleX 0→1（一條線的長度）
+          0.45s 跨頁轉場      實測位移 7977px（見 _una-vt-live.mjs ⑤）
+        ⚠ 0.45s 不是原站宣告值 —— 原站沒有覆寫 ::view-transition 的
+          animation-duration，所以走瀏覽器預設。本 bundle 明確寫出來，
+          並在 transitions.css 說明為什麼要寫出來。
+     ========================================================== */
+  --rp-dur-tint:   0.2s;    /* 原地變色 */
+  --rp-dur-nudge:  0.25s;   /* 小位移／小縮放 */
+  --rp-dur-morph:  0.45s;   /* 跨頁變形（大位移） */
+
+  --rp-ease-out:   cubic-bezier(0.22, 1, 0.36, 1);
+  --rp-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* 斷點值在這裡只作為文件記錄 —— CSS 自訂屬性不能用在 @media 條件裡。
+ * 🔴 不要試著寫 `@media (max-width: var(--rp-bp-md))`，那會靜默失效。 */
+/*
+  --rp-bp-sm:  550px    行動版：頁首改直排、h1 縮到 clamp 下限
+  --rp-bp-md:  750px    連結列換行、--blogFigSize → 120px
+  --rp-bp-lg:  850px    --blogFigSize → 100px
+  --rp-bp-xl: 1100px    h2 縮到 2rem、卡片列表邊距收斂
+  容器查詢（blog-section）：
+  550px  文章卡改 150px + 1fr
+  450px  文章卡改單欄、縮圖隱藏、摘要行數 3 → 4
+*/
+
+
+/* -- ./tokens/fonts.css -- */
+/* ==========================================================
+   ⚠ 字型已內嵌 —— 不依賴外部 CDN
+
+   原本用 @import 抓 Google Fonts，但匯入 Claude Design 這類
+   會擋外部資源的環境時會標示「缺字型」，fallback 到系統字體。
+
+   症狀不一定明顯：可能只是「字距看起來怪怪的」——
+   因為字距是為原字型的字身寬度調的。
+
+   字型檔在 assets/fonts/，用 embed-fonts.mjs 產生。
+   ========================================================== */
+
+/* ---------- Aboreto ----------
+   2 個 woff2 檔，15KB
+   由 embed-fonts.mjs 從 Google Fonts 下載，路徑已改為本地。
+   ⚠ 不要手動編輯這段，重跑腳本會覆蓋。 */
+/* latin-ext */
+@font-face {
+  font-family: 'Aboreto';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/aboreto/5DCXAKLhwDDQ4N8bpK3UAk6t1Sd3PA.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Aboreto';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/aboreto/5DCXAKLhwDDQ4N8bpKPUAk6t1Sc.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Azeret Mono ----------
+   2 個 woff2 檔，40KB
+   由 embed-fonts.mjs 從 Google Fonts 下載，路徑已改為本地。
+   ⚠ 不要手動編輯這段，重跑腳本會覆蓋。 */
+/* latin-ext */
+@font-face {
+  font-family: 'Azeret Mono';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(../assets/fonts/azeret-mono/3XFuErsiyJsY9O_Gepph-HHvZfn23vRKV0U.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Azeret Mono';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(../assets/fonts/azeret-mono/3XFuErsiyJsY9O_Gepph-HHhZfn23vRK.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Azeret Mono';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(../assets/fonts/azeret-mono/3XFuErsiyJsY9O_Gepph-HHvZfn23vRKV0U.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Azeret Mono';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(../assets/fonts/azeret-mono/3XFuErsiyJsY9O_Gepph-HHhZfn23vRK.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Gloock ----------
+   3 個 woff2 檔，27KB
+   由 embed-fonts.mjs 從 Google Fonts 下載，路徑已改為本地。
+   ⚠ 不要手動編輯這段，重跑腳本會覆蓋。 */
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Gloock';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/gloock/Iurb6YFw84WUY4NJhRakJLRBjIlJ.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Gloock';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/gloock/Iurb6YFw84WUY4NJhhakJLRBjIlJ.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Gloock';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/gloock/Iurb6YFw84WUY4NJiBakJLRBjA.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Relay Passage — 字型 token
+ *
+ * 來源：una.im 實測（擷取 2026-09-26）
+ *
+ * 🔴 三個字族三種職責，不可互換 —— 這是這個站排版的核心分工：
+ *
+ *   --rp-font-header   "Aboreto", serif       只給 h1 與頁首品牌字
+ *                                             （實測 12 處，字重只有 400）
+ *   --rp-font-subhead  "Gloock", serif        只給 h2 / h3（實測 5 處）
+ *   --rp-font-code     "Azeret Mono", monospace  內文與 UI（實測 25 處，最多）
+ *   --rp-font-base     system-ui, sans-serif  只在未被覆寫處出現
+ *
+ * 🔴 最反直覺的一點：**內文用的是等寬字**（Azeret Mono），
+ *    不是 system-ui。原站 25 個元素用它，是全站出現最多的字族。
+ *    襯線字反而只給標題層 —— 標題華麗、內文機械，對比來自字族不是字級。
+ *    ⚠ 所以不要「把內文換成好讀的 sans」：那會把這個站的主張拿掉。
+ *
+ * ⚠ extract.mjs 報 `primaryStack: "Azeret Mono", monospace`，
+ *   而 h1 是 Aboreto、h2/h3 是 Gloock —— 三者都要，不是三選一。
+ *   draft.json 的 typography.elements.a/button/li/body 顯示
+ *   `system-ui, sans-serif`，那是**沒有被覆寫的元素**量到的值，
+ *   不是設計選擇（原站的 --fontBase 就是這個，作為保底）。
+ *
+ * 🔴 Azeret Mono 在原站只載入 200 與 300 兩個字重
+ *   （@import 的 `wght@200;300`）——**沒有 400**。
+ *   內文那個「細」是刻意的。宣告 400 的地方會由瀏覽器合成假粗體，
+ *   所以本檔明確只宣告 200/300，並在 styles.css 用 300 當內文字重。
+ *
+ * ==========================================================
+ * ⚠ 字型尚未內嵌。本檔目前用 @import 抓 Google Fonts CDN。
+ *   要內嵌成本地 woff2（匯入 Claude Design 這類擋外部資源的環境時必要）：
+ *
+ *     node scripts/embed-fonts.mjs relay-passage
+ *
+ *   🔴 內嵌後這段 @import 會被腳本取代，不要手動編輯產生出來的
+ *      @font-face 區塊（重跑會覆蓋）。
+ *   🔴 沒有內嵌也沒有 `.no-webfonts` 標記的話，verify-fonts.mjs 會報
+ *      「字型會 404」—— 那是對的，交付前必須跑過上面那行。
+ * ========================================================== */
+
+
+
+:root {
+  --rp-font-header:  "Aboreto", serif;
+  --rp-font-subhead: "Gloock", serif;
+  --rp-font-code:    "Azeret Mono", ui-monospace, monospace;
+  --rp-font-base:    system-ui, sans-serif;
+
+  /* ---- 字級（實測 computed 值）----
+   * 🔴 h1 用 clamp 而不是斷點：原站 `clamp(2rem, 10vw, 3.5rem)`。
+   *   實測 390px→39px、768px→46.08px、1440px→64px（h1 在內頁是 88px）。
+   *   ⚠ 10vw 在中間寬度是真的隨視窗連續變化，不是三段跳。 */
+  --rp-text-h1: clamp(2rem, 10vw, 3.5rem);
+  --rp-text-h1-post: clamp(2.5rem, 8vw, 5.5rem);  /* 內頁標題實測 88px */
+  --rp-text-h2: 2.5rem;    /* 實測 40px，1100px 以下縮到 2rem */
+  --rp-text-h2-sm: 2rem;
+  --rp-text-h3: 1.3rem;    /* 實測 20.8px */
+  --rp-text-body: 0.9rem;  /* 實測 14.4px —— 🔴 比 16px 小，見下 */
+  --rp-text-small: 90%;    /* 卡片摘要用 90%（原站 .blog p） */
+
+  /* 🔴 內文 14.4px（0.9rem）而非 16px 是刻意的：
+   *   等寬字的字身比例較寬，同樣 px 數下視覺上比 sans 大一號。
+   *   ⚠ 不要「順手改回 16px」—— 那會讓行長（72ch）換算出來的
+   *     版面寬度整個變掉，因為 ch 是跟著字級走的。 */
+
+  /* ---- 行高 ----
+   * 實測 h2 行高 1（40px/40px）、h3 1.4、p 1.5。
+   * 🔴 h2 行高剛好 1 是刻意的：Gloock 的字身高，1.0 才不會散開。 */
+  --rp-lh-title: 1;
+  --rp-lh-subhead: 1.4;
+  --rp-lh-body: 1.5;
+
+  /* ---- 字距 ----
+   * 實測只有 h2 有：1.2px。其餘 normal。
+   * 🔴 不要套用到 h1 —— Aboreto 本身字距已經很寬，再加會散掉。 */
+  --rp-ls-h2: 1.2px;
+
+  /* ---- 字重 ----
+   * 🔴 只有 200 / 300 兩個真字重（見檔頭）。
+   *   原站 h1/h2/h3 的 computed fontWeight 是 100 ——
+   *   那是宣告值，Aboreto/Gloock 只有 400，實際渲染是 400。
+   *   ⚠ 本 bundle 不宣告 100：那會誘使瀏覽器合成，反而變形。 */
+  --rp-weight-body: 300;
+  --rp-weight-light: 200;
+}
+
+/* 🔴 防假粗體：Aboreto 與 Gloock 都只有單一字重。
+ *   沒有這一行的話，`<strong>` 在標題裡會被合成出歪斜的假粗體。 */
+:root {
+  font-synthesis-weight: none;
+}
+
+
+/* -- ./components/components.css -- */
+/* Relay Passage — 元件
+ *
+ * 來源：una.im 實測（captures/relay-passage/computed.json，擷取 2026-09-26）
+ *
+ * ⚠ 樣本很少，而且是查證過的少（G-7）：
+ *   sampleHealth = { buttons: 1, cards: 5, rawButtonHints: 1 }
+ *   實測全站可見互動元素只有 3 個（scripts/_una-sample-probe.mjs）：
+ *     - button.theme-toggle-btn   28×28，透明底、無邊框（是圖示不是按鈕）
+ *     - button（無 class）        12×2，「Name pronunciation」的觸發器
+ *     - a.sign-up-btn            301×40，唯一長得像按鈕的東西
+ *   🔴 「只有一顆按鈕」是這個站的事實，不是擷取失敗。
+ *      這是個人網站，主要互動是連結不是按鈕。
+ *      → 本 bundle 不憑空發明 primary/secondary/ghost 三階按鈕。
+ *        只做原站真的有的那一種，並註明其餘要自己補。
+ *
+ * 🔴 卡片是這一份的主角（5 張，其中 4 張是文章卡）。
+ *    實測 525×193、底色 --card-bg、**圓角 0、無邊框、無陰影、padding 0**。
+ *    ⚠ 它的「卡片感」完全來自底色與網格，不是來自框線或陰影。
+ *      加圓角或陰影會讓它變成別的東西。
+ */
+
+/* ==========================================================
+   文章卡 —— 跨頁接力的起點
+   ----------------------------------------------------------
+   實測結構（原站 .blog）：
+     display: grid
+     grid-template-columns: calc(3/2 * var(--blogFigSize)) 1fr
+     align-items: center
+     text-decoration: none
+     background-color: var(--blog-bg)
+
+   🔴 欄寬是算出來的不是寫死的：縮圖 3:2，所以欄寬 = 高 × 1.5。
+      改 --rp-fig-size 一個數字，整排縮圖與欄寬一起對齊。
+   ========================================================== */
+.rp-card {
+  display: grid;
+  grid-template-columns: calc(3 / 2 * var(--rp-fig-size)) 1fr;
+  align-items: center;
+  gap: var(--rp-space-sm);
+  text-decoration: none;
+  background-color: var(--rp-card-bg);
+  color: var(--rp-copy);
+  border-radius: var(--rp-radius-0);
+  /* 🔴 實測 padding: 0 —— 內距在子元素上，不在卡片上。
+   *   這讓縮圖可以貼齊卡片邊緣（滿版裁切），文字區才有內距。 */
+  padding: 0;
+}
+
+/* 🔴 卡片自己是容器查詢的對象所在容器 —— 見 layout.css 的 .rp-card-list。
+ *   卡片依「自己有多寬」換版，與視窗多寬無關。 */
+
+.rp-card-figure {
+  overflow: hidden;
+  /* 實測 `height: calc(100% - 2rem)` —— 縮圖比卡片矮 2rem，
+   * 上下各留 1rem，於是圖看起來是「嵌在」卡片裡而不是填滿。 */
+  height: calc(100% - var(--rp-space-lg));
+  margin: 0;
+}
+.rp-card-figure img {
+  inline-size: 100%;
+  block-size: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  /* 🔴 原站給每張縮圖上了同一組濾鏡，讓不同來源的圖看起來像一套：
+   *   sepia(.25) saturate(.75) hue-rotate(-10deg)
+   *   ⚠ 這是刻意的統一手法，不是修圖失誤。移除的話卡片列表會變雜。 */
+  filter: sepia(0.25) saturate(0.75) hue-rotate(-10deg);
+  transition: filter var(--rp-dur-nudge), transform var(--rp-dur-nudge);
+}
+
+/* 🔴 原站的互動狀態寫在 `:focus` 而不是 `:hover`：
+ *     .blog:focus img { filter: none; transform: scale(1.1) }
+ *   本 bundle **兩個都寫**，並說明為什麼：
+ *   只有 :focus 的話，滑鼠使用者完全看不到回饋；
+ *   只有 :hover 的話，鍵盤使用者看不到。原站漏了前者。
+ *   ⚠ 這是修正不是照抄 —— 所以標出來。 */
+.rp-card:hover .rp-card-figure img,
+.rp-card:focus-visible .rp-card-figure img {
+  filter: none;
+  transform: scale(1.1);
+}
+
+.rp-card-body {
+  padding: var(--rp-space-sm);
+  min-inline-size: 0;   /* 🔴 沒有這行，grid 子項不會讓文字省略號生效 */
+}
+
+/* 標題：實測 -webkit-line-clamp: 2（兩行截斷） */
+.rp-card-headline {
+  font-family: var(--rp-font-subhead);
+  font-size: var(--rp-text-h3);
+  line-height: var(--rp-lh-subhead);
+  margin: 0 0 var(--rp-space-2xs);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 摘要：實測等寬字、90%、三行截斷（容器 550px 以下變兩行、450px 以下四行） */
+.rp-card-summary {
+  font-family: var(--rp-font-code);
+  font-size: var(--rp-text-small);
+  line-height: var(--rp-lh-body);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 日期：實測 `font-family: var(--fontHeader); display: block` */
+.rp-card-date {
+  display: block;
+  font-family: var(--rp-font-header);
+  font-size: var(--rp-text-small);
+  color: var(--rp-subcopy);
+  margin-bottom: var(--rp-space-2xs);
+}
+
+/* ==========================================================
+   按鈕 —— 只有一種，因為原站只有一種
+   ----------------------------------------------------------
+   實測 a.sign-up-btn：301×40、底 #2f3834（--paint-gunmetal）、
+   字 #f8f8f2、border 0、radius 0、padding 8px、
+   transition: color 0.2s（🔴 只過渡顏色，不動位置）。
+   對比實測 11.35（深底白字）。
+   ========================================================== */
+.rp-button {
+  display: inline-block;
+  background-color: var(--rp-paint-gunmetal);
+  color: var(--rp-paint-offwhite);
+  border: 0;
+  border-radius: var(--rp-radius-0);
+  padding: var(--rp-space-xs);
+  font-family: var(--rp-font-code);
+  font-size: 1rem;
+  font-weight: var(--rp-weight-body);
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  /* 🔴 實測只有 `color 0.2s` —— 這個站的按鈕不會動、不會變底色，
+   *   只有文字顏色淡一下。與 transit-sequence 的「被壓扁」完全相反。 */
+  transition: color var(--rp-dur-tint);
+}
+.rp-button:hover,
+.rp-button:focus-visible {
+  color: var(--rp-paint-khaki);
+}
+
+/* ⚠ 原站沒有 secondary / ghost / danger 按鈕。
+ *   需要的話自己補，但**不要假裝它來自這個站**。 */
+
+/* ==========================================================
+   搜尋框 —— 唯一的 pill
+   ----------------------------------------------------------
+   實測：`width: clamp(10ch, 100%, 20ch)`、1px 實線、圓角 100px。
+   🔴 寬度用 ch：它要容納的是文字，所以尺標是字元寬不是 px。
+   ========================================================== */
+.rp-search {
+  inline-size: clamp(10ch, 100%, 20ch);
+  border: 1px solid var(--rp-search-outline);
+  border-radius: var(--rp-radius-pill);
+  padding: var(--rp-space-2xs) var(--rp-space-xs);
+  background: var(--rp-page-bg);
+  color: var(--rp-copy);
+  font-family: var(--rp-font-code);
+  font-size: var(--rp-text-body);
+}
+.rp-search::placeholder {
+  color: var(--rp-search-placeholder);
+  opacity: 1;   /* 🔴 Firefox 預設 placeholder opacity 0.54，會讓對比掉 */
+}
+.rp-search:focus-visible {
+  outline: 2px solid var(--rp-search-outline);
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   導覽連結 —— 底線由 scaleX 長出來
+   ----------------------------------------------------------
+   實測原站 nav a::before：
+     background: var(--nav-hover-bg); transform: scaleX(0);
+     transform-origin: <左>; transition 0.25s
+   hover/focus 時 scaleX(1)。
+   🔴 它是一條**長出來的**底線，不是淡入的底線 ——
+      所以 transform-origin 決定它從哪一端長。
+   ========================================================== */
+.rp-nav {
+  display: flex;
+  gap: var(--rp-space-sm);
+}
+.rp-nav a {
+  position: relative;
+  font-family: var(--rp-font-code);
+  font-size: var(--rp-text-body);
+  color: var(--rp-copy);
+  text-decoration: none;
+  padding: 2px 4px;
+}
+.rp-nav a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--rp-nav-hover-bg);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--rp-dur-nudge) var(--rp-ease-out);
+}
+.rp-nav a:hover::before,
+.rp-nav a:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* ==========================================================
+   標籤
+   實測 --tag-bg / --tag-color 一組。對比 5.70~7.92（見 _rp-contrast.py）。
+   ========================================================== */
+.rp-tag {
+  display: inline-block;
+  background: var(--rp-tag-bg);
+  color: var(--rp-tag-color);
+  font-family: var(--rp-font-code);
+  font-size: var(--rp-text-small);
+  padding: 2px var(--rp-space-xs);
+  border-radius: var(--rp-radius-0);
+  text-decoration: none;
+}
+
+/* ==========================================================
+   程式碼區塊
+   🔴 原站的 --code-color 在淺色主題下已由 --forest 調成
+      --paint-forest-aa（見 tokens/colors.css 的 ①）。
+   ========================================================== */
+.rp-code {
+  font-family: var(--rp-font-code);
+  color: var(--rp-code-color);
+  border: 1px solid var(--rp-code-border);
+  padding: var(--rp-space-sm);
+  border-radius: var(--rp-radius-0);
+  overflow-x: auto;
+}
+
+/* ==========================================================
+   厚邊框區塊（原站 .events / .newsletter）
+   實測 10px solid 與 4px double 兩種。
+   ⚠ 4px double 只畫出兩條 1px 線加間隙 —— 是刻意的細節，不是壞掉。
+   ========================================================== */
+.rp-panel-thick {
+  border: var(--rp-border-thick) solid var(--rp-card-border);
+  padding: var(--rp-space-md);
+  background: var(--rp-card-bg);
+}
+.rp-panel-double {
+  border: var(--rp-border-double) double var(--rp-card-border);
+  padding: var(--rp-space-md);
+  background: transparent;
+}
+
+
+/* -- ./components/layout.css -- */
+/* Relay Passage — 版面
+ *
+ * 來源：una.im 實測（captures/relay-passage/page-patterns.json + responsive.json，
+ *       擷取 2026-09-26）
+ *
+ * 🔴 實測的版面事實（四個內頁都量過）：
+ *      首頁    mainW 1177 / 1440 = 82%   measure 313px
+ *      /blog   mainW 1209 / 1440 = 84%   measure 266px
+ *      /speaking                  84%    measure 554px
+ *      /about                     84%    measure 861px
+ *    header 52px、footer 88px、nav 靠右（x=1074）、**aside 全部為 null**。
+ *    → 這個站沒有側欄。單欄 + 靠右導覽，全站一致。
+ *
+ * 🔴 `twoCol: null` 也是四頁一致 —— 不要幫它加兩欄版面。
+ */
+
+.rp-page {
+  /* 🔴 用 ch 不用 px（見 tokens/scale.css 的說明） */
+  max-inline-size: var(--rp-page-width);
+  margin-inline: auto;
+  padding-inline: var(--rp-space-sm);
+}
+
+/* 文章頁的行長比整頁窄 —— 兩層容器職責不同，不要合併 */
+.rp-post {
+  max-inline-size: var(--rp-post-width);
+  margin-inline: auto;
+  padding-inline: var(--rp-space-sm);
+}
+
+/* ==========================================================
+   頁首：實測 52px 高、flex、space-between、nav 靠右
+   ----------------------------------------------------------
+   ⚠ 550px 以下改直排（原站 `flex-direction: column`）。
+   ========================================================== */
+.rp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rp-space-sm);
+  background: var(--rp-header-bg);
+  padding: var(--rp-space-xs) var(--rp-space-sm);
+}
+.rp-header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--rp-space-xs);
+  margin-right: var(--rp-space-sm);
+}
+.rp-header-right {
+  display: flex;
+  align-items: end;
+  gap: var(--rp-space-sm);
+}
+@media (max-width: 550px) {
+  .rp-header { flex-direction: column; }
+}
+
+/* 頁首品牌字：用 header 字族 */
+.rp-brand {
+  font-family: var(--rp-font-header);
+  font-size: var(--rp-text-h3);
+  text-decoration: none;
+  color: var(--rp-copy);
+}
+
+/* ==========================================================
+   文章卡列表 —— 🔴 這裡是容器查詢的宿主
+   ----------------------------------------------------------
+   實測原站：
+     .blogs { container: blog-section / inline-size }
+     @container (width <= 550px) { .blog { grid-template-columns: 150px 1fr } }
+     @container (width <= 450px) { .blog { grid-template-columns: 1fr }
+                                   .blog figure { display: none } }
+
+   🔴 為什麼是容器查詢而不是媒體查詢：
+      卡片換版的依據是「卡片自己有多寬」，不是「視窗有多寬」。
+      同一張卡片放進窄欄或寬欄，各自換版 —— 媒體查詢做不到這件事。
+      ⚠ responsive.json 量到那筆 `container: true` 的 450px 就是它。
+
+   ⚠ 原站另有 `@supports not (container-type: inline-size)` 的退路：
+      不支援容器查詢時直接單欄 + 隱藏縮圖。照抄。
+   ========================================================== */
+.rp-card-list {
+  background-color: var(--rp-home-card-bg);
+  margin-top: var(--rp-space-xl);
+  display: grid;
+  gap: var(--rp-space-md);
+  padding: var(--rp-space-md);
+  list-style: none;
+}
+
+@supports (container-type: inline-size) {
+  .rp-card-list {
+    container: rp-card-section / inline-size;
+  }
+  @container rp-card-section (width <= 550px) {
+    .rp-card { grid-template-columns: 150px 1fr; }
+    .rp-card-summary { -webkit-line-clamp: 2; line-clamp: 2; }
+  }
+  @container rp-card-section (width <= 450px) {
+    .rp-card { grid-template-columns: 1fr; }
+    .rp-card-figure { display: none; }
+    .rp-card-summary { -webkit-line-clamp: 4; line-clamp: 4; }
+  }
+}
+@supports not (container-type: inline-size) {
+  .rp-card { grid-template-columns: 1fr; }
+  .rp-card-figure { display: none; }
+}
+
+/* ==========================================================
+   內頁：頭圖 + 標題
+   ----------------------------------------------------------
+   實測（/contrast-color）：
+     img  920×360 在 x=260 y=68
+     h1.title 920×290 在 x=260 y=452，字級 88px
+   🔴 這兩個就是首頁那張卡片裡的縮圖與標題 —— 同名配對。
+   ========================================================== */
+.rp-post-figure {
+  margin: 0 0 var(--rp-space-lg);
+  overflow: hidden;
+}
+.rp-post-figure img {
+  inline-size: 100%;
+  aspect-ratio: 23 / 9;   /* 實測 920×360 */
+  object-fit: cover;
+  /* 🔴 內頁**不套**縮圖那組濾鏡：原站只有列表的縮圖有 sepia。
+   *   進到內頁就是原圖 —— 濾鏡的作用是「讓列表看起來成套」。 */
+}
+.rp-post-headline {
+  font-family: var(--rp-font-header);
+  font-size: var(--rp-text-h1-post);
+  line-height: var(--rp-lh-title);
+  margin: 0 0 var(--rp-space-md);
+  text-wrap: balance;
+}
+
+/* ==========================================================
+   頁尾：實測 88px 高、padding 2rem、居中、header 字族
+   ========================================================== */
+.rp-footer {
+  background: var(--rp-footer-bg);
+  padding: var(--rp-space-lg);
+  text-align: center;
+  font-family: var(--rp-font-header);
+  color: var(--rp-copy);
+}
+
+/* ==========================================================
+   一般版面斷點（整頁層，與上面的容器查詢分工）
+   實測：550 / 750 / 850 / 1100px
+   ========================================================== */
+@media (max-width: 1100px) {
+  .rp-section-title { font-size: var(--rp-text-h2-sm); }
+}
+@media (max-width: 850px) {
+  :root { --rp-fig-size: 100px; }
+}
+@media (max-width: 750px) {
+  :root { --rp-fig-size: 120px; }
+  /* 🔴 750px 的縮圖比 850px 的**大** —— 不是寫錯。
+   *   850px 是「還放得下兩欄，所以縮圖讓位」；
+   *   750px 已經是單欄版面，縮圖可以佔多一點。 */
+  .rp-link-bar { display: flex; flex-wrap: wrap; }
+}
+@media (max-width: 550px) {
+  .rp-link-bar {
+    --rp-icon-size: clamp(25px, 6vw, 44px);
+    justify-content: center;
+  }
+}
+
+/* 區塊標題：實測 h2 40px、Gloock、字距 1.2px */
+.rp-section-title {
+  font-family: var(--rp-font-subhead);
+  font-size: var(--rp-text-h2);
+  line-height: var(--rp-lh-title);
+  letter-spacing: var(--rp-ls-h2);
+  margin: 0 0 var(--rp-space-md);
+}
+
+/* 連結列（原站 .link-bar，550px 以下 1→7 欄 —— responsive.json 唯一
+ * 量到有效變化的斷點） */
+.rp-link-bar {
+  display: flex;
+  gap: var(--rp-space-sm);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* 跳至內容 */
+.rp-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--rp-card-bg);
+  color: var(--rp-copy);      /* 🔴 未聚焦也要設色（.ce-skip 那條 WATCH 的教訓） */
+  padding: var(--rp-space-xs);
+  z-index: 10;
+}
+.rp-skip:focus {
+  left: var(--rp-space-xs);
+}
+
+
+/* -- ./components/transitions.css -- */
+/* ==========================================================
+   Relay Passage — 跨頁接力層
+   這份 bundle 的全部識別度都在這個檔案裡。
+
+   拆解自 una.im（Una Kravets 個人站，Astro MPA，擷取 2026-09-26）
+
+   ----------------------------------------------------------
+   🔴 主張：清單上的那一則，就是內頁的標題本身。
+
+   同分類的第 1 份（transit-sequence / chriscoyier.net）講的是
+   「換頁不是兩張畫面互換，是同一批東西換了位置」——
+   它讓**每一頁都有的東西**（站名、頁首按鈕）在頁間移動。
+
+   這一份講的是**不一樣的一件事**：讓「清單裡的一項」與
+   「它點進去之後的那一頁」互為同一個物件。
+
+     首頁：<a class="blog"> 裡有一張 180×161 的縮圖與一行小標題
+     內頁：同一張圖變成 920×360 的滿版頭圖，標題變成 88px 的 h1
+
+   實測位移（scripts/_una-vt-live.mjs 第⑤項）：
+     contrast-color-title  Δx=500 Δy=617 Δw=395 Δh=97   字級 16px → 88px
+     contrast-color-img    Δx=500 Δy=1017 Δw=740 Δh=199
+     總位移 7977px
+
+   🔴 兩份的差別因此不是「風格不同」，是**配對對象的生命週期不同**：
+      transit-sequence 配對的是「每頁都存在的框架元素」，名字可寫死。
+      relay-passage 配對的是「內容項目」，名字必須由資料生成
+      —— 所以這裡的 name 是 `<slug>-title` / `<slug>-img`，
+      而 slug 來自那篇文章自己。這件事決定了整個實作方式。
+   ----------------------------------------------------------
+
+   🔴 三個機制，缺一個就整組失效，而且**三個都不會報錯**：
+
+   1. `@view-transition { navigation: auto }`
+      跨文件（MPA）開關。原站寫在 `@layer base` 裡，
+      並包在 `@media not (prefers-reduced-motion: reduce)`。
+      ⚠ 原站用的是 `not (...: reduce)`，不是 `(...: no-preference)`。
+        兩者在「有偏好但不是 reduce」時行為相同，
+        但在不支援該媒體特性的老瀏覽器上不同：
+        `not reduce` 為真（會啟用），`no-preference` 為假（不啟用）。
+        本 bundle 照抄原站的 `not reduce`。
+
+   2. `view-transition-name`（由資料生成，見上）
+      🔴 同一頁內必須唯一。撞名 → 整個轉場被放棄，靜默。
+      🔴 而且必須**兩頁都有**同一個名字才配得起來 ——
+         只有一邊有的名字會被當成「新增／移除」，走淡入淡出。
+
+   3. 名字要寫在**元素自己**身上，不是容器
+      原站寫在 inline style 上（`style="view-transition-name: …-title"`），
+      因為值來自模板變數。本 bundle 用 `data-vt` 屬性 + attr() 不可行
+      （attr() 尚不能用於非字串屬性值的一般屬性），
+      所以同樣走 inline style —— 見 examples/ 與 components.bundle.js。
+
+   ----------------------------------------------------------
+   ⚠ 與 transit-sequence 的技術分界（兩份都在這個分類裡，不要混）：
+
+   | | transit-sequence | relay-passage |
+   |---|---|---|
+   | 配對對象 | 框架元素（站名、按鈕） | 內容項目（文章卡 ↔ 內頁） |
+   | 名字來源 | 寫死在 CSS | 由資料生成，寫在 inline style |
+   | 群組 | 用 `view-transition-class` 管 16 張卡 | **原站沒有用 class** |
+   | 淡化 | 站名 `animation: none`（變形） | 保留預設（見下方 §4 的判準） |
+   | 主題機制 | `light-dark()` 單源 | `@media` ＋ `[data-theme]` 兩條腿 |
+
+   🔴 `view-transition-class` 這一格是空的，而且是**實測空的**不是漏掉：
+      原站全部 CSS 裡 `view-transition-class` 出現 0 次
+      （scripts/_cand-2026-09-26.sh 的 class 欄位是 0）。
+      本 bundle 因此**不示範它** —— 要看它請看 transit-sequence。
+      ⚠ 這是 G-7 的紀律：不把別的站的機制補進這一份來「讓它更完整」。
+   ========================================================== */
+
+/* ---------- 1. 開關 ----------
+ * 🔴 照抄原站的 `not (prefers-reduced-motion: reduce)`（理由見檔頭）。 */
+@media not (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* ==========================================================
+   2. 根元素：本份**保留**整頁快照，這與 transit-sequence 相反
+   ----------------------------------------------------------
+   transit-sequence 寫 `html { view-transition-name: none }`，
+   把整頁快照關掉，因為它要讓框架元素單獨飛。
+
+   這一份不關。原因是實測結果：
+   首頁與內頁的整頁高度差 3912px（2633 → 6545），
+   而配對的只有那一組圖與標題 —— 其餘內容（導覽、頁尾、其他文章）
+   是真的換掉了。關掉 root 快照會讓那些東西「瞬間換」，
+   與那一組平滑移動的元素並列時反而更突兀。
+
+   🔴 判準：**配對元素佔畫面的比例**。
+      佔大半（框架元素）→ 關掉 root，讓它們主導。
+      只佔一小塊（一則清單項）→ 留著 root，讓它當背景的交叉淡化。
+   ========================================================== */
+
+/* 轉場進行中不要吃掉點擊 —— 快照是浮在上面的圖層。 */
+::view-transition {
+  pointer-events: none;
+}
+
+/* ==========================================================
+   3. 配對的縮圖：形狀會變 → 用變形
+   ----------------------------------------------------------
+   實測 180×161（3:2 裁切）→ 920×360。長寬比與尺寸都變，
+   所以這裡要關掉預設的交叉淡化，讓它是「一張圖在變形」。
+
+   🔴 `animation: none` 的作用是把「舊圖淡出、新圖淡入」關掉。
+      關掉後兩張快照都維持不透明、各自被拉伸到群組當前尺寸 ——
+      看到的是一個東西在長大，不是兩張圖互換。
+
+   🔴 `object-fit: cover` 配 `object-position: center`：
+      原站縮圖本來就是 `object-fit: cover` 裁切的，
+      用 fill 會在變形過程中把圖壓扁。
+      ⚠ 這與 transit-sequence 的站名用 `fill` 不同 ——
+        那裡是文字（要貼齊左下基線），這裡是照片（要保持比例）。
+   ========================================================== */
+@media not (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.rp-figure) {
+    overflow: clip;
+    animation-duration: var(--rp-dur-morph);
+    animation-timing-function: var(--rp-ease-inout);
+  }
+  ::view-transition-image-pair(.rp-figure) {
+    isolation: isolate;
+    overflow: clip;
+  }
+  ::view-transition-old(.rp-figure),
+  ::view-transition-new(.rp-figure) {
+    animation: none;
+    mix-blend-mode: normal;
+    inset: 0;
+    block-size: 100%;
+    inline-size: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+/* ==========================================================
+   4. 配對的標題：字級差 5.5 倍 → 也用變形，但對齊方式不同
+   ----------------------------------------------------------
+   實測 16px → 88px。文字在變形時的陷阱是**基線會漂**：
+   兩張快照是點陣圖，拉伸時如果對齊中心，
+   讀者會看到字先往上飄再落下。
+
+   🔴 `object-position: left top` 讓兩張快照在整段動畫中
+      都貼齊左上角，於是第一個字的位置是連續的。
+      ⚠ transit-sequence 用 `left bottom`（那裡是單行站名，
+        基線在底部）；這裡是可能換行的標題，第一行的頂才是錨點。
+   ========================================================== */
+@media not (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.rp-headline) {
+    overflow: clip;
+    animation-duration: var(--rp-dur-morph);
+    animation-timing-function: var(--rp-ease-inout);
+  }
+  ::view-transition-image-pair(.rp-headline) {
+    isolation: isolate;
+    overflow: clip;
+  }
+  ::view-transition-old(.rp-headline),
+  ::view-transition-new(.rp-headline) {
+    animation: none;
+    mix-blend-mode: normal;
+    inset: 0;
+    block-size: 100%;
+    inline-size: 100%;
+    object-fit: fill;
+    object-position: left top;
+  }
+}
+
+/* ==========================================================
+   ⚠ 上面兩段用的是 `::view-transition-group(.rp-figure)` —— class 選擇器。
+     但檔頭說「原站沒有用 view-transition-class」，兩者矛盾嗎？不矛盾：
+
+     原站的 name 是由資料生成的（`contrast-color-img`），
+     所以它**沒辦法在 CSS 裡逐一寫規則** —— 也就等於沒有辦法
+     為那些元素設定任何轉場參數，只能吃瀏覽器預設。
+
+     🔴 本 bundle 在這裡**多做了一件原站沒做的事**，並明確標示：
+        用 `view-transition-class` 給那些動態具名的元素一個**分類**，
+        於是參數可以寫一次套用全部。
+        名字仍然由資料生成（身分），class 由樣式決定（分類）——
+        這正是 class 與 name 分工的用途。
+
+     這算「改了原站」嗎？算。所以寫在這裡而不是藏起來。
+     判準：原站的**主張**（清單項與內頁互為同一物件）沒有被改動；
+     改的是「用什麼手段把參數套上去」，而原站的手段是「套不上去」。
+   ========================================================== */
+.rp-card-figure {
+  view-transition-class: rp-figure;
+}
+.rp-card-headline,
+.rp-post-headline {
+  view-transition-class: rp-headline;
+}
+.rp-post-figure {
+  view-transition-class: rp-figure;
+}
+
+/* ---------- 5. 減少動態：硬停 ----------
+ * 🔴 不是「放慢」。跨頁轉場的本質是大範圍位移（實測 7977px），
+ *   對前庭敏感的人沒有溫和版本。
+ *   ⚠ 第 1 段的 @view-transition 已經在 reduce 下不啟用了，
+ *     這一段是第二道保險：同文件轉場（JS 呼叫的）也要停。 */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================
+   6. 同文件轉場（SPA 式）的掛勾
+   ----------------------------------------------------------
+   跨文件由 @view-transition 自動接管，不需要 JS。
+   「在同一頁內換掉一段內容」要手動呼叫：
+
+     document.startViewTransition(() => { ...改 DOM... })
+
+   元件庫的 RelayPassage.swap() 是這件事的封裝，
+   並且**在不支援的瀏覽器上直接執行 DOM 變更**（不是不做）。
+
+   ⚠ 支援度（沿用 transit-sequence 2026-09-25 查證的 MDN 原文）：
+     - `document.startViewTransition()`（同文件 / SPA）
+       Baseline 2025 — Newly available
+     - `@view-transition`（跨文件 / MPA）
+       Limited availability —— MDN 明說「not Baseline」。
+     🔴 兩層支援度不同，不要一起講成「支援了」。
+     🔴 未支援時不需要 polyfill，也不該加 —— 降級本身就是可用狀態。
+
+   ⚠ 跨文件轉場**只在同源之間發生**，且 push/replace 必須由
+     使用者與頁面內容互動觸發。
+
+   🔴 本 bundle 特有的一個坑（因為 name 是資料生成的）：
+      清單頁與內頁必須用**同一套 slug 規則**產生名字。
+      兩邊各寫一次字串拼接 → 早晚會不一致，而不一致的症狀是
+      「轉場就是沒發生」，沒有任何錯誤訊息。
+      → 元件庫提供 `RelayPassage.names(slug)` 作為單一來源，
+        examples/ 的兩個頁面都呼叫它。
+   ========================================================== */
+

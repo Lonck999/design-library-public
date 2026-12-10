@@ -1,0 +1,30 @@
+/* ══════════════════════════════════════════════════════════════
+   Dash Hang — 色彩（原站 ia.net 的 Day／Night 兩套，跟 prefers-color-scheme 換；原站沒有手動切換）
+   值逐字取自 captures/ia-marker/theme-modes.json 的 --day-*／--night-*。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  color-scheme: light dark;
+  --dh-page: #F9F9F9;            /* --day-page */
+  --dh-ink: #1A1A1A;             /* --day-ink */
+  --dh-ink-muted: rgb(26 26 26 / 0.66);   /* --day-ink-muted */
+  --dh-card: #FBFBFB;            /* --day-card */
+  --dh-card-edge: transparent;
+  --dh-glass: rgb(249 249 249 / 0.8);      /* --day-page-glass（sticky 頁首）*/
+  --dh-btn: #1A1A1A;             /* Download 按鈕 */
+  --dh-on-btn: #FFFFFF;
+  --dh-btn-2: #EEEEEE;           /* Learn More 按鈕 */
+  --dh-on-btn-2: #1A1A1A;
+  --dh-shadow-button: 0 1px 2px rgb(0 0 0 / 0.14), 0 2px 8px rgb(0 0 0 / 0.1);   /* --shadow-button */
+  --dh-guide: rgb(0 195 255 / 0.9);        /* --day-blue #00C3FF：只用在對齊參考線（裝飾，不承載文字）*/
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dh-page: #141414;          /* --night-page */
+    --dh-ink: #DEDEDE;           /* --night-ink */
+    --dh-ink-muted: rgb(222 222 222 / 0.66);
+    --dh-card: #191919;          /* --night-card */
+    --dh-card-edge: #2E2E2E;     /* --night-card-edge */
+    --dh-glass: rgb(20 20 20 / 0.6);
+    /* 按鈕不跟主題換：capture（深色）量到 Download 仍是 #1A1A1A 白字、Learn More 仍是 #EEEEEE 黑字 */
+  }
+}

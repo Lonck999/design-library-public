@@ -1,0 +1,20 @@
+/* ══════════════════════════════════════════════════════════════
+   Dash Inline — 單一入口
+   拆解自 Red Hat Design System（ux.redhat.com/foundations/interactions/links），擷取 2026-11-19。
+   原站 light-dark() ＋ color-scheme；本份同（data-scheme="dark" 可掛在任何容器上）。
+   風格分類 underline-coded —— 第 1 份。
+
+   > 底線是有規則的語意通道，不是「連結預設樣式」：只有夾在句子裡的連結畫底線，
+   > 線型 dashed、1px、底線色比字色低一階、偏移 max(5px, .28em) 隨字級長；
+   > hover／focus 時底線色接上字色並往下退一步（max(6px, .33em)）。導覽、麵包屑、卡片連結清單、CTA 不畫。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css     light-dark() 色票；🔴 --di-ul-quiet（底線色）與 --di-link（字色）分開
+   2. tokens/scale.css      字型、字級、圓角、間距
+   3. tokens/underline.css  🔴 本份識別度：線型／粗細／偏移（預設與作用中兩階）／過場
+   4. components/layout.css .di-link（行內）＋ 例外位置（Nav／Breadcrumb／LinkCard／Cta）
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/underline.css");
+@import url("components/layout.css");

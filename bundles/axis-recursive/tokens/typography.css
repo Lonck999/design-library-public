@@ -1,0 +1,199 @@
+/* ============================================================
+   axis-recursive — 排版層
+   🔴 這一層是這個 bundle 存在的理由。
+
+   庫裡既有 11 個 bundle 載入了可變字型，卻用 2,956 條離散
+   `font-weight: 400/700` 表達階層 —— 等於把可變字型當靜態字型用。
+   這裡反過來：**階層由連續軸值表達，字級與軸值連動。**
+
+   三條規則：
+     1. 字越大 → wght 越低、字距越緊（視覺補償）
+     2. 角色（正文/程式/註解/引言）用 MONO + CASL 區分，不是換字型
+     3. 狀態（hover/focus/current）改軸值，不改顏色或粗細名
+   ============================================================ */
+
+:root {
+  /* ---- 字級尺標（實測 h1 168px / h2 120px / h3 20px / p 15px）----
+     用 clamp 讓大標連續縮放，與軸值補償配合 */
+  --ar-size-display: clamp(3.5rem, 11vw, 10.5rem);  /* 56 → 168px */
+  --ar-size-title:   clamp(2.5rem, 7vw, 7.5rem);    /* 40 → 120px */
+  --ar-size-h2:      clamp(1.75rem, 3.5vw, 3rem);
+  --ar-size-h3:      1.25rem;    /* 20px 實測 */
+  --ar-size-h4:      0.9375rem;  /* 15px 實測 */
+  --ar-size-body:    0.9375rem;  /* 15px 實測 */
+  --ar-size-sm:      0.8125rem;
+  --ar-size-xs:      0.6875rem;
+
+  --ar-lh-tight: 1.05;
+  --ar-lh-snug:  1.2;
+  --ar-lh-body:  1.6;
+  --ar-lh-loose: 1.75;
+
+  --ar-cap-spacing: 0.025em;   /* 原站 --cap-spacing，全大寫時用 */
+}
+
+/* ============================================================
+   1. 字級 → 軸值補償
+   大字不需要那麼重就已經夠顯眼；小字反而要加重才站得住。
+   這是靜態字型做不到的：它只有 400 和 700 兩個選擇。
+   ============================================================ */
+
+h1, .ar-display {
+  font-size: var(--ar-size-display);
+  --ar-wght: 830;                      /* 原站實測 830，非 800 也非 900 */
+  --ar-casl: 0;
+  line-height: var(--ar-lh-tight);
+  letter-spacing: -0.03em;             /* 大字補償：收緊 */
+  margin: 0 0 var(--ar-space-lg);
+}
+
+h2, .ar-title {
+  font-size: var(--ar-size-h2);
+  --ar-wght: 800;
+  line-height: var(--ar-lh-snug);
+  letter-spacing: -0.02em;
+  margin: var(--ar-space-3xl) 0 var(--ar-space-md);
+}
+
+h3 {
+  font-size: var(--ar-size-h3);
+  --ar-wght: 700;
+  line-height: var(--ar-lh-snug);
+  letter-spacing: -0.01em;
+  margin: var(--ar-space-xl) 0 var(--ar-space-xs);
+}
+
+h4 {
+  font-size: var(--ar-size-h4);
+  --ar-wght: 500;          /* 實測 500 */
+  line-height: 1.5;        /* 實測 22.5/15 */
+  letter-spacing: 0;
+  margin: var(--ar-space-lg) 0 var(--ar-space-2xs);
+}
+
+p, li {
+  font-size: var(--ar-size-body);
+  --ar-wght: 400;
+  line-height: var(--ar-lh-body);
+  max-width: 70ch;
+}
+
+small, .ar-small {
+  font-size: var(--ar-size-sm);
+  --ar-wght: 450;      /* 🔴 小字加重到 450 才與 400 的內文視覺等重 */
+  line-height: var(--ar-lh-body);
+}
+
+.ar-caption {
+  font-size: var(--ar-size-xs);
+  --ar-wght: 500;      /* 更小 → 再加重 */
+  --ar-casl: 0.4;      /* 註解帶一點手寫感，與正文分層 */
+  color: var(--ar-ink-muted);
+  line-height: var(--ar-lh-snug);
+}
+
+/* ============================================================
+   2. 角色 → MONO / CASL 軸
+   同一個字型檔，靠軸值切換「這段文字是什麼身分」。
+   ============================================================ */
+
+code, kbd, samp, pre {
+  --ar-mono: 1;                 /* 比例 → 等寬，字型檔不變 */
+  --ar-wght: 400;               /* 實測 400 */
+  font-size: 0.75em;            /* 實測 11.2px / 15px */
+  line-height: 2.14;            /* 實測 24px / 11.2px —— 原站 code 行高很鬆 */
+  font-family: var(--ar-font);  /* ⚠ 不換 family，只換軸 */
+}
+
+pre {
+  background: var(--ar-bg-sunken);
+  border: var(--ar-border-w) solid var(--ar-border);
+  border-radius: var(--ar-radius-sm);
+  padding: var(--ar-space-md);
+  overflow-x: auto;
+  line-height: var(--ar-lh-body);
+}
+
+code:not(pre code) {
+  background: var(--ar-bg-sunken);
+  padding: 0.1em 0.35em;
+  border-radius: var(--ar-radius-sm);
+}
+
+blockquote {
+  --ar-casl: 1;                 /* 引言：手寫感 */
+  --ar-crsv: 0.5;
+  --ar-wght: 450;
+  --ar-slnt: -5;                /* 微傾 5 度，不是全斜體 */
+  font-size: 1.15em;
+  line-height: var(--ar-lh-loose);
+  border-left: var(--ar-border-w-thick) solid var(--ar-accent);
+  padding-left: var(--ar-space-md);
+  margin: var(--ar-space-xl) 0;
+  color: var(--ar-ink);
+}
+
+em, i {
+  --ar-slnt: -12;               /* 🔴 真傾斜軸，不是合成斜體 */
+  font-style: normal;
+}
+
+strong, b {
+  --ar-wght: 700;
+  font-weight: normal;          /* 交給軸，避免瀏覽器再合成一次 */
+}
+
+/* 內文微強調 —— 比 400 重一點但還不到 500。
+   靜態字型沒有這個檔位。 */
+.ar-nudge { --ar-wght: 425; }
+
+.ar-caps {
+  text-transform: uppercase;
+  letter-spacing: var(--ar-cap-spacing);
+  --ar-wght: 600;
+}
+
+/* ============================================================
+   3. 狀態 → 軸值過渡
+   🔴 hover 不換顏色也不換字重名，而是讓軸值連續滑動。
+   ============================================================ */
+
+a {
+  color: var(--ar-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+  transition: font-variation-settings 160ms ease, color 160ms ease;
+}
+
+a:hover {
+  --ar-wght: 600;               /* 400 → 600 連續補間 */
+  color: var(--ar-accent-hover);
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: var(--ar-border-w-thick) solid var(--ar-accent);
+  outline-offset: 2px;
+}
+
+nav a[aria-current="page"] {
+  --ar-wght: 700;
+  --ar-mono: 1;                 /* 目前頁：切等寬，位置不跳動 */
+}
+
+/* ⚠ 降級：使用者要求減少動態時，軸值直接跳到終點不補間 */
+@media (prefers-reduced-motion: reduce) {
+  a, .ar-axis-anim { transition: none !important; animation: none !important; }
+}
+
+/* ⚠ 不支援可變字型時的回退 —— 軸值失效，改用真的 font-weight */
+@supports not (font-variation-settings: 'wght' 400) {
+  h1, .ar-display { font-weight: 800; }
+  h2, .ar-title   { font-weight: 800; }
+  h3              { font-weight: 700; }
+  h4, .ar-caps    { font-weight: 600; }
+  strong, b       { font-weight: 700; }
+  em, i           { font-style: italic; }
+  code, pre       { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+}

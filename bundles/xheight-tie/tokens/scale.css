@@ -1,0 +1,85 @@
+/* ══════════════════════════════════════════════════════════════
+   xheight-tie — 尺度 token
+   🔴 本份的主角是 --xt-xh-*：每個「字重角色」各一個 x-height 比例。
+
+   原站（clagnut.com /css/all.css 537、625～630 行）：
+     body              font-size-adjust: 0.507
+     h1                font-size-adjust: 0.521
+     h2, h3, strong, b font-size-adjust: 0.514
+   ⇒ 三個數字對應三種字重（450／900／630～700）。字重越重，Literata 的
+     x-height 視覺上越大，作者把比例調高一點點，讓粗細混排時小寫字母
+     「看起來」一樣高。
+
+   🔴 為什麼這是 metric-derived-spacing 不是 metric-matched-fallback：
+     metric-matched-fallback（understudy／body-double）是在 @font-face 裡
+     給「替身字型」寫 override —— 只救載入前那一瞬間。
+     這份的 font-size-adjust 寫在**元素**上，任何命中的字型（Literata、
+     Georgia、使用者自己的覆寫字型、中文 fallback）都被拉到同一個 x-height。
+     原站實測（scripts/_xt-origin-2026-10-28.mjs ②③）：
+       有 adjust：Georgia／Times／Arial／Courier／Literata 的 ex÷字級 全是 0.5065
+       沒 adjust：同五個字型 0.423～0.518，極差 0.0955
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── x-height 比例（字重角色）── */
+  --xt-xh-body:    0.507;   /* 450 內文 */
+  --xt-xh-strong:  0.514;   /* 630～700：h2／h3／strong／b */
+  --xt-xh-display: 0.521;   /* 900：h1 */
+
+  /* ── 字重（原站 603～624 行）＋ 深色模式 ×0.85 ── */
+  --xt-weight-factor: 1;
+  --xt-w-body: 450;
+  --xt-w-h1: 900;
+  --xt-w-h2: 700;
+  --xt-w-h3: 650;
+  --xt-w-h4: 600;
+  --xt-w-b: 630;
+  --xt-w-mono: 550;
+
+  /* ── 流體字級（原站 Utopia：320→1920px，16→21px，比例 1.067→1.125）── */
+  --xt-fluid-bp: calc((100vw - 20rem) / 1600);
+  --xt-step--1: calc(0.9375rem + 3.67 * var(--xt-fluid-bp));
+  --xt-step-0:  calc(1rem      + 5    * var(--xt-fluid-bp));
+  --xt-step-2:  calc(1.1388rem + 8.36 * var(--xt-fluid-bp));
+  --xt-step-4:  calc(1.2963rem + 12.9 * var(--xt-fluid-bp));
+  --xt-step-8:  calc(1.68rem   + 27   * var(--xt-fluid-bp));
+
+  /* ── 文字網格（原站 432～444 行）：行高用 em，段距用 lh ──
+     🔴 原站 --textgrid-body-flow 寫了兩次：0.75em 再被 0.5lh 蓋掉。
+        0.75em 是舊版（＝ 1.5em 行高的一半，換行高就錯），0.5lh 是新版
+        （永遠是「這個元素自己行高」的一半）。本份只留 0.5lh。 */
+  --xt-lh-body:    1.5em;
+  --xt-lh-tighter: 1.15em;
+  --xt-lh-h1:      1.04em;
+  --xt-lh-h2:      1.25em;
+  --xt-lh-h3:      1.25em;
+  --xt-lh-sm:      1.25em;
+  --xt-lh-looser:  1.375em;
+  --xt-flow:       0.5lh;
+
+  /* ── icon：尺寸問 cap、位移問 ex 與 cap 的差 ── */
+  --xt-icon-size:   1.25cap;
+  --xt-icon-nudge:  calc(0.5ex - 0.5cap);   /* 負值：往上，對齊小寫字母的視覺中線 */
+
+  /* ── 版面 ── */
+  --xt-measure: calc(36 * var(--xt-step-0));
+  --xt-gutter: 3%;
+  --xt-marginalia: clamp(7.875rem, -16.3977rem + 40.4545vw, 13.4375rem);
+
+  /* ── 字型堆疊（原站逐字；本 bundle 不內嵌字型，見 .no-webfonts）── */
+  --xt-font-body: "Literata", "Cambria", "Roboto Slab", "Georgia", "Times New Roman", serif;
+  --xt-font-h1:   "Literata", "Hoefler Text", "Cambria", "Roboto Slab", Georgia, "Times New Roman", serif;
+  --xt-font-sans: "Plex Sans", "Avenir Next", "PT Sans", "Segoe UI", "Roboto", sans-serif;
+  --xt-font-cond: "Plex Sans", "Avenir Next Condensed", "PT Sans Narrow", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --xt-font-mono: "Inconsolata", "Consolas", "Andale Mono", "Droid Sans Mono", monospace;
+}
+
+@media screen and (min-width: 1920px) {
+  :root { --xt-fluid-bp: calc((1920px - 20rem) / 1600); }
+}
+
+/* 深色下字重 ×0.85（亮字在暗底上看起來比較粗）——原站 633～641 行 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-color-scheme="light"]) { --xt-weight-factor: 0.85; }
+}
+:root[data-color-scheme="dark"] { --xt-weight-factor: 0.85; }

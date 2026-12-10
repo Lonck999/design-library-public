@@ -1,0 +1,80 @@
+/* ============================================================
+   Tether Stack — 字型 token
+   拆解自 https://api.example.com/（2026-10-01 擷取）
+
+   ============================================================
+   🔴 這份是 .no-webfonts bundle，但原因不是「原站沒用 web font」
+
+   原站實測有 **24 個 @font-face**，全部來自 use.typekit.net：
+       freight-sans-pro    （標題與 UI）
+       freight-text-pro    （長文）
+       source-code-pro     （程式碼）
+     ＋ tk-* 前綴的同族 metric 變體
+
+   freight-* 是 Adobe Fonts 的商業字型，授權綁註冊網域 ——
+   抓下來放進 bundle 再推上 GitHub 等於再散布，違反授權。
+   詳見同層的 `.no-webfonts`。
+
+   ⚠️ 不要只補 source-code-pro（它是 OFL、可散布）：
+     那會變成「等寬是原生、其餘是系統代用」的混搭，
+     行高與字寬對不上，比整組用系統字體更不忠實。
+
+   ============================================================
+   🔴 原站的字級是 em 疊乘出來的，不是一張 px 表
+
+   實測（兩個主題下相同）：
+       h1  48.7px / 700
+       h2  36.6px / 700
+       h3  22.9px / 700
+       body 19.6px / 400     ← 🔴 內文 19.6px，比一般的 16px 大
+       button 19.6px / 700
+       小按鈕（Copy）16px / 700
+
+   19.6 = 1.225 × 16，而 48.7 ≈ 19.6 × 2.485。
+   這串數字沒有漂亮的比例，因為它是多層 em 相乘的結果 ——
+   所以下面用 em 而不是 px，維持同樣的相對性。
+
+   ⚠️ 同時也是 tokens/scale.css 裡「間距基數未測得」的成因：
+     8.82 / 17.64 / 22.932 這些餘數都來自同一套 em 疊乘。
+
+   ============================================================
+   🔴 原站的主字體是**等寬**，不是 sans
+
+   draft.json 的 allStacks 統計（按使用次數）：
+       Consolas, Monaco, "Andale Mono", "Ubuntu Mono"   439 次
+       freight-sans-pro …                               118 次
+       freight-text-pro …                                66 次
+
+   等寬用了 439 次而 sans 只有 118 —— 因為整站的主體是程式碼範例。
+   ⚠️ 但 h1/h2/h3 與內文是 sans（freight-sans-pro）。
+     不要因為「等寬次數多」就把標題也改成等寬，那會變成
+     terminal-mono 的風格，不是這一份。
+   ============================================================ */
+
+:root {
+  /* ---- 系統堆疊（Typekit 不可散布，見上方說明）---- */
+  --ts-font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+    "Helvetica Neue", helvetica, arial, sans-serif;
+  --ts-font-serif:
+    baskerville, palatino, cambria, georgia, "Times New Roman", serif;
+  --ts-font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Consolas, Monaco,
+    "Andale Mono", "Ubuntu Mono", monospace;
+
+  /* ---- 字級（em：保留原站的相對疊乘性質）---- */
+  --ts-text-base: 1.225rem;   /* 19.6px @ 16px root */
+  --ts-text-s:    1rem;       /* 16px，小按鈕用 */
+  --ts-text-h3:   1.17em;     /* ≈22.9px */
+  --ts-text-h2:   1.87em;     /* ≈36.6px */
+  --ts-text-h1:   2.485em;    /* ≈48.7px */
+
+  --ts-weight-normal: 400;
+  --ts-weight-bold:   700;
+
+  /* ---- 行高 ----
+     ⚠️ 原站 h1~h3 的 line-height 實測是 `normal`（沒有明確宣告），
+        所以這裡也不硬填數字 —— 標題交給瀏覽器的預設。
+        只有內文給值。 */
+  --ts-leading-body: 1.5;
+}

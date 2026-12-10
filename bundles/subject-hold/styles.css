@@ -1,0 +1,21 @@
+/* ══════════════════════════════════════════════════════════════
+   Subject Hold — 單一入口
+   拆解自 theme-ritual-demo.myshopify.com（Shopify Horizon 家族，Ritual 預設），擷取 2026-11-30（只做淺色）。
+   風格分類 focal-framed —— 新分類第 1 份。capture slug ritual-focal。
+
+   > 取景 ＝ 框的比例（版面決定）× 這張圖的焦點（圖自己帶）。
+   > 框比例是 token、沒選就退回圖自己的比例；焦點是每張圖的 --focal，全 bundle 只有一條規則讀它。
+   > 同一張圖放進 2:3 卡片、1:1、21:9 橫幅、2.27:1 到 1.22:1 的層疊輪播，主體都在框內 —— 只換框、不換檔、不靠 JS。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/fonts.css      Chivo 700（標題大寫）＋ Geist 400/500（內文）
+   2. tokens/colors.css     Ritual 淺色 computed 色票
+   3. tokens/scale.css      字級、間距、區塊高（svh）
+   4. tokens/frame.css      🔴 本份識別度：框比例 token ＋ 唯一一條 object-position
+   5. components/layout.css 頁首、分割 hero、商品卡、三種框、層疊輪播、讀物卡、頁尾（只讀 token）
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/fonts.css");
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/frame.css");
+@import url("components/layout.css");

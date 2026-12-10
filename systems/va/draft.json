@@ -1,0 +1,686 @@
+{
+  "slug": "va",
+  "source": {
+    "url": "https://api.example.com/",
+    "title": "VA.gov Home | Veterans Affairs",
+    "capturedAt": "2026-11-03T19:05:13.192Z",
+    "style": "part-exposed",
+    "note": "part-exposed 2/2：VA Design System（Stencil web components）；::part＋:not(:defined)/:not(.hydrated) 雙軌佔位"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-11-03T19:10:08.446Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "light",
+    "pageBackground": "#FFFFFF",
+    "pageBackgroundFrom": "body",
+    "pageBackgroundImage": "none",
+    "pageInk": "#1B1B1B",
+    "bodyContrast": 17.22
+  },
+  "palette": [
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "button-text",
+        "button-bg",
+        "background",
+        "text",
+        "border",
+        "card-bg"
+      ],
+      "weight": 2538,
+      "contrastOnPageBg": 1,
+      "isNeutral": true
+    },
+    {
+      "hex": "#005EA2",
+      "hsl": {
+        "h": 205,
+        "s": 100,
+        "l": 31.8
+      },
+      "usedAs": [
+        "button-bg",
+        "text",
+        "button-text"
+      ],
+      "weight": 810,
+      "contrastOnPageBg": 6.72,
+      "isNeutral": false
+    },
+    {
+      "hex": "#162E51",
+      "hsl": {
+        "h": 216,
+        "s": 57.3,
+        "l": 20.2
+      },
+      "usedAs": [
+        "background",
+        "text",
+        "button-text"
+      ],
+      "weight": 570,
+      "contrastOnPageBg": 13.6,
+      "isNeutral": false
+    },
+    {
+      "hex": "#8B0A03",
+      "hsl": {
+        "h": 3,
+        "s": 95.8,
+        "l": 27.8
+      },
+      "usedAs": [
+        "background",
+        "button-bg"
+      ],
+      "weight": 313,
+      "contrastOnPageBg": 9.8,
+      "isNeutral": false
+    },
+    {
+      "hex": "#1B1B1B",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 10.6
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 120,
+      "contrastOnPageBg": 17.22,
+      "isNeutral": true
+    },
+    {
+      "hex": "#F1F1F1",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 94.5
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 57,
+      "contrastOnPageBg": 1.13,
+      "isNeutral": true
+    },
+    {
+      "hex": "#3D4551",
+      "hsl": {
+        "h": 216,
+        "s": 14.1,
+        "l": 27.8
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 40,
+      "contrastOnPageBg": 9.68,
+      "isNeutral": false
+    },
+    {
+      "hex": "#000000",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 10,
+      "contrastOnPageBg": 21,
+      "isNeutral": true
+    },
+    {
+      "hex": "#565C65",
+      "hsl": {
+        "h": 216,
+        "s": 8,
+        "l": 36.7
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 10,
+      "contrastOnPageBg": 6.74,
+      "isNeutral": true
+    },
+    {
+      "hex": "#AEB0B5",
+      "hsl": {
+        "h": 223,
+        "s": 4.5,
+        "l": 69.6
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 5,
+      "contrastOnPageBg": 2.17,
+      "isNeutral": true
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#8B0A03",
+      "hsl": {
+        "h": 3,
+        "s": 95.8,
+        "l": 27.8
+      },
+      "usedAs": [
+        "background",
+        "button-bg"
+      ]
+    },
+    {
+      "hex": "#005EA2",
+      "hsl": {
+        "h": 205,
+        "s": 100,
+        "l": 31.8
+      },
+      "usedAs": [
+        "button-bg",
+        "text",
+        "button-text"
+      ]
+    },
+    {
+      "hex": "#162E51",
+      "hsl": {
+        "h": 216,
+        "s": 57.3,
+        "l": 20.2
+      },
+      "usedAs": [
+        "background",
+        "text",
+        "button-text"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "\"Public Sans\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "monoStack": null,
+    "allStacks": [
+      {
+        "stack": "\"Public Sans\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "count": 67
+      },
+      {
+        "stack": "\"Public Sans\", \"Helvetica Neue\", Helvetica, Roboto, Arial, sans-serif",
+        "count": 20
+      }
+    ],
+    "elements": {
+      "h1": {
+        "fontFamily": "\"Public Sans\", \"Helvetica Neue\", Helvetica, Roboto, Arial, sans-serif",
+        "fontSize": "22.08px",
+        "fontWeight": "700",
+        "lineHeight": "28.704px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.3
+      },
+      "h2": {
+        "fontFamily": "\"Public Sans\", \"Helvetica Neue\", Helvetica, Roboto, Arial, sans-serif",
+        "fontSize": "16.96px",
+        "fontWeight": "400",
+        "lineHeight": "27.4752px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.62
+      },
+      "h3": {
+        "fontFamily": "\"Public Sans\", \"Helvetica Neue\", Helvetica, Roboto, Arial, sans-serif",
+        "fontSize": "32px",
+        "fontWeight": "700",
+        "lineHeight": "41.6px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.3
+      },
+      "p": {
+        "fontFamily": "\"Public Sans\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "25.6px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.6
+      },
+      "a": {
+        "fontFamily": "\"Public Sans\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "25.6px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.6
+      },
+      "button": {
+        "fontFamily": "\"Public Sans\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "25.6px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.6
+      },
+      "li": {
+        "fontFamily": "\"Public Sans\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "25.6px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.6
+      },
+      "body": {
+        "fontFamily": "\"Public Sans\", \"Helvetica Neue\", Helvetica, Roboto, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      }
+    }
+  },
+  "spacing": {
+    "base": 4,
+    "baseConfidence": 0.89,
+    "steps": [
+      4,
+      4.8,
+      8,
+      11.04,
+      12,
+      16,
+      20,
+      24,
+      40,
+      48
+    ],
+    "sampleCount": 12,
+    "sampleWeight": 145,
+    "measured": true,
+    "containerMaxWidth": 1400
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 1,
+    "steps": [
+      0,
+      5
+    ],
+    "sampleCount": 2,
+    "sampleWeight": 322,
+    "measured": true,
+    "hasPill": true,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "Skip to Content",
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "textColor": "#162E51",
+        "borderRadius": "0px",
+        "padding": "16px 16px 16px 16px",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "color 0.3s ease-in-out, background-color 0.3s ease-in-out, border-color 0.3s ease-in-out",
+        "contrast": 13.6,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Talk to the Veterans Crisis Line n",
+        "backgroundColor": "#8B0A03",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "0px 0px 3.2px 3.2px",
+        "padding": "0px 0px 0px 0px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": "rgb(27, 27, 27) 0px 2px 5px 0px",
+        "transition": "background-color 0.3s ease-in-out",
+        "contrast": 9.8,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Search",
+        "backgroundColor": null,
+        "backgroundImage": "url(\"data:image/svg+xml,<svg xmlns=\\\"http://www.w3.org/2000/svg\\\" width=\\\"20\\\" height=\\\"20\\\" viewBox=\\\"0 0 444.8 444.8\\\" style=\\\"pointer-events:none;\\\"><path fill=\\\"%23ffffff\\\" d=\\",
+        "textColor": "#FFFFFF",
+        "borderRadius": "0px",
+        "padding": "8px 30px 8px 8px",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 1,
+        "contrastBasis": "page-background"
+      },
+      {
+        "sample": "VA Benefits and Healthcare",
+        "backgroundColor": null,
+        "backgroundImage": "url(\"https://api.example.com/img/arrow-down-white.svg\")",
+        "textColor": "#FFFFFF",
+        "borderRadius": "0px",
+        "padding": "16px 32px 16px 16px",
+        "fontSize": "16px",
+        "fontWeight": "700",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "3px solid rgba(0, 0, 0, 0)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 1,
+        "contrastBasis": "page-background"
+      },
+      {
+        "sample": "Sign in",
+        "backgroundColor": "#005EA2",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "4px",
+        "padding": "9.6px 20px 9.6px 20px",
+        "fontSize": "16px",
+        "fontWeight": "700",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 6.72,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Search",
+        "backgroundColor": "#005EA2",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "0px 4px 4px 0px",
+        "padding": "0px 16px 0px 16px",
+        "fontSize": "16px",
+        "fontWeight": "700",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 6.72,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Feedback",
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "textColor": "#005EA2",
+        "borderRadius": "4px",
+        "padding": "9.6px 20px 9.6px 20px",
+        "fontSize": "16px",
+        "fontWeight": "700",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": "rgb(0, 94, 162) 0px 0px 0px 2px inset",
+        "transition": "all",
+        "contrast": 6.72,
+        "contrastBasis": "own-background"
+      }
+    ],
+    "cards": [
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "5px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "16px 24px 16px 24px",
+        "backdropFilter": null
+      }
+    ]
+  },
+  "signature": {
+    "notes": [
+      "hover/active 有位移或縮放（實體按壓感）",
+      "原站有 4 組自訂 CSS 動畫（template-module__TZdz4G__searchControlReveal, template-module__TZdz4G__suggestionFade, template-module__ebQNYG__scrollBounce, MDigital_spin）——可完整複製，務必寫進特徵 CSS",
+      "存在全圓角（pill）元件"
+    ],
+    "css": {
+      "shadows": [
+        "rgb(27, 27, 27) 0px 2px 5px 0px",
+        "rgb(22, 46, 81) 0px 450px 0px 450px"
+      ],
+      "transitions": [
+        "color, background-color, border-color | 0.3s | ease-in-out",
+        "background-color | 0.3s | ease-in-out"
+      ],
+      "interactionStates": [
+        {
+          "selector": ".template-module__TZdz4G__scope a:focus-visible, .template-module__TZdz4G__scope button:not([disabled]):focus-",
+          "declarations": {
+            "outline-color": "",
+            "outline-style": "",
+            "outline-width": "",
+            "outline-offset": "var(--home-focus-offset)"
+          }
+        },
+        {
+          "selector": ".template-module__TZdz4G__scope .template-module__TZdz4G__iconButton:hover, .template-module__TZdz4G__scope .t",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "color": "var(--home-ink)"
+          }
+        },
+        {
+          "selector": ".template-module__TZdz4G__scope .template-module__TZdz4G__searchForm button.template-module__TZdz4G__submit:fo",
+          "declarations": {
+            "outline-color": "var(--home-focus-color)"
+          }
+        },
+        {
+          "selector": ".template-module__TZdz4G__scope:not([data-keyboard-navigation=\"true\"]) .template-module__TZdz4G__chip:hover",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".template-module__TZdz4G__scope:not([data-keyboard-navigation=\"true\"]) .template-module__TZdz4G__suggestionLin",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".template-module__TZdz4G__scope[data-keyboard-navigation=\"true\"] .template-module__TZdz4G__suggestionLink:hove",
+          "declarations": {
+            "background-image": "initial",
+            "background-position-x": "0px",
+            "background-position-y": "0px",
+            "background-size": "initial",
+            "background-repeat": "initial",
+            "background-attachment": "initial",
+            "background-origin": "initial",
+            "background-clip": "initial",
+            "background-color": "initial"
+          }
+        },
+        {
+          "selector": ".template-module__TZdz4G__scope[data-keyboard-navigation=\"true\"] .template-module__TZdz4G__chip:hover",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": ""
+          }
+        },
+        {
+          "selector": ".template-module__TZdz4G__scope .template-module__TZdz4G__suggestionLink:focus-visible",
+          "declarations": {
+            "outline-offset": "calc(-1 * var(--home-focus-width))"
+          }
+        },
+        {
+          "selector": ".template-module__TZdz4G__scope:not([data-keyboard-navigation=\"true\"]) .template-module__TZdz4G__suggestionLin",
+          "declarations": {
+            "opacity": "1",
+            "transform": "none"
+          }
+        },
+        {
+          "selector": ".template-module__TZdz4G__scope .template-module__TZdz4G__searchForm:has(input:focus-visible)",
+          "declarations": {
+            "outline-color": "",
+            "outline-style": "",
+            "outline-width": "",
+            "outline-offset": "calc(-1 * var(--home-focus-width))"
+          }
+        },
+        {
+          "selector": ".template-module__TZdz4G__scope .template-module__TZdz4G__searchForm input[type=\"search\"]:focus",
+          "declarations": {
+            "outline-color": "initial",
+            "outline-style": "none",
+            "outline-width": "initial"
+          }
+        },
+        {
+          "selector": ":is(body:has(.template-module__ebQNYG__root) footer.footer .va-footer-button, body:has(.template-module__ebQNY",
+          "declarations": {
+            "background-color": "rgb(0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".template-module__ebQNYG__root a:focus-visible, .template-module__ebQNYG__root button:not([disabled]):focus-vi",
+          "declarations": {
+            "outline-color": "",
+            "outline-style": "",
+            "outline-width": "",
+            "outline-offset": "var(--home-focus-offset)"
+          }
+        },
+        {
+          "selector": ".template-module__ebQNYG__root button.template-module__ebQNYG__signInButton:hover",
+          "declarations": {
+            "opacity": "0.9"
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "template-module__TZdz4G__searchControlReveal",
+          "css": "@keyframes template-module__TZdz4G__searchControlReveal { \n  0% { opacity: 0; transform: scale(var(--home-search-reveal-scale)); }\n  100% { opacity: 1; transform: none; }\n}"
+        },
+        {
+          "name": "template-module__TZdz4G__suggestionFade",
+          "css": "@keyframes template-module__TZdz4G__suggestionFade { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}"
+        },
+        {
+          "name": "template-module__ebQNYG__scrollBounce",
+          "css": "@keyframes template-module__ebQNYG__scrollBounce { \n  0%, 100% { transform: translate(-50%); }\n  50% { transform: translateX(-50%) translateY(var(--home-space-xs)); }\n}"
+        },
+        {
+          "name": "MDigital_spin",
+          "css": "@keyframes MDigital_spin { \n  0% { transform: rotate(0deg); }\n  100% { transform: rotate(360deg); }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": "button.template-module__TZdz4G__clearSearch, button.template-module__TZdz4G__submit",
+          "animation": "template-module__TZdz4G__searchControlReveal var(--home-search-reveal-duration) ease"
+        },
+        {
+          "selector": ".template-module__TZdz4G__desktopSearch > .template-module__TZdz4G__suggestions",
+          "animation": "template-module__TZdz4G__suggestionFade var(--home-search-submit-duration) ease"
+        },
+        {
+          "selector": ".template-module__ebQNYG__root[data-motion=\"on\"] .template-module__ebQNYG__scrollCue",
+          "animation": "template-module__ebQNYG__scrollBounce var(--home-cue-duration) ease-in-out infinite"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 4,
+      "frameworkKeyframes": 0,
+      "jsLibs": [],
+      "svgCount": 3,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 0,
+    "colorVars": {}
+  },
+  "warnings": [
+    "2 個按鈕文字對比低於 WCAG AA 4.5:1"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

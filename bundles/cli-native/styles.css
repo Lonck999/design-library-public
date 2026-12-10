@@ -1,0 +1,77 @@
+/* ==========================================================
+   CLI Native Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → spacing → typography
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/typography.css');
+@import url('./tokens/motion.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-mono);      /* 全站等寬，包括標題 */
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  letter-spacing: var(--tracking);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body { max-width: 100%; overflow-x: hidden; }
+
+/* 表單元素也要繼承等寬 */
+input, button, textarea, select { font-family: inherit; }
+
+/* 無障礙：跳至主要內容
+
+   ⚠ color 必須寫在非 :focus 的規則上。
+      只寫在 :focus 裡的話，元素在畫面外時仍是瀏覽器預設的
+      `#0000EE` 連結藍 —— 純黑底上對比 2.23，而且因為
+      `left: -9999px` 目視永遠看不到（KNOWN-ISSUES 的 .ce-skip 同型）。
+      2026-08-29 算繪稽核就是這樣抓到的。 */
+.ds-skip {
+  position: absolute; left: -9999px;
+  background: var(--color-surface);
+  color: var(--color-ink-bright);
+  text-decoration: none;
+  font-family: var(--font-mono);
+}
+.ds-skip:focus,
+.ds-skip:focus-visible {
+  left: var(--space-sm); top: var(--space-sm); z-index: 99;
+  border-left: 2px solid var(--color-cursor);
+  border-radius: 0;
+  padding: var(--space-xs) var(--space-sm);
+}
+
+/* ==========================================================
+   全域 focus
+
+   ⚠ 用游標橘的外框，不要用系統預設的藍框 ——
+      藍框在純黑底上會顯得很突兀，而且不符合終端機語彙。
+
+   原站實測有一條 focus 規則：`.focus:ring-[#FF5C00]`
+   （captures/terminal-shop/styles.css），所以用 --color-cursor-ring。
+   ========================================================== */
+:focus-visible {
+  outline: 1px solid var(--color-cursor-ring);
+  outline-offset: 2px;
+}
+
+/* 選取反白：終端機的反白是實心色塊 */
+::selection {
+  background: var(--color-ink);
+  color: var(--color-bg);
+}

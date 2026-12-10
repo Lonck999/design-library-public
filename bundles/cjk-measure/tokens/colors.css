@@ -1,0 +1,142 @@
+/* CJK Measure — 顏色
+ * 拆解自 https://api.example.com/（擷取 2026-10-05，報告日 2026-10-06）
+ *
+ * 🔴 原站是**雙主題**（實測 theme-modes.json dualTheme: true，
+ *    method: prefers-color-scheme），而且用的是 light-dark() 經
+ *    lightningcss 降級後的產物 —— 原始 CSS 變數長這樣：
+ *      --color-bg: var(--lightningcss-light,#eff2f5) var(--lightningcss-dark,#202020)
+ *    那是建置工具的輸出，**不是作者寫的語法**，所以不照抄。
+ *    本 bundle 改用 light-dark() 原生寫法（Baseline 2024），
+ *    並在 @supports 不成立時退回 prefers-color-scheme 媒體查詢。
+ *
+ * ⚠ capture 抓到的是**深色那一輪**（實測 pageBackground #202020、
+ *   bodyContrast 16.29），淺色值來自 theme-modes.json 的 light 區段。
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── 底色三階（實測 originalCssVariables，兩套都有）──────────
+     淺：#EFF2F5 / #FFFFFF / #FFFFFF
+     深：#202020 / #303030 / #282C34 */
+  --cm-bg:        light-dark(#EFF2F5, #202020);  /* 頁面底 */
+  --cm-bg-raised: light-dark(#FFFFFF, #303030);  /* 目錄／側欄（原站 --color-bg-toc）*/
+  --cm-bg-code:   light-dark(#FFFFFF, #282C34);  /* 程式碼區塊 */
+  --cm-bg-footer: light-dark(#F9F9F9, #090909);  /* 實測 --color-bg-footer */
+
+  /* ── 文字三階（實測）──────────────────────────────────────
+     深色模式：#FFFFFF 標題 / #D0D0D0 正文 / #A0A0A0 次要
+     ⚠ 原站淺色模式的對應值：#202020 / #404040 / #606060 */
+  --cm-ink:        light-dark(#202020, #FFFFFF);  /* 標題（--color-text-h）*/
+  --cm-ink-body:   light-dark(#404040, #D0D0D0);  /* 正文（--color-text-p）*/
+  --cm-ink-muted:  light-dark(#606060, #A0A0A0);  /* 次要（--color-text-p-secondary）*/
+
+  /* ── 強調色 ──────────────────────────────────────────────
+     實測 accentCandidates 只有一個：#7E70FE（紫，HSL 246/98.6/71.8），
+     用在 button-bg / background / border 三種角色。
+     原站另有 --color-text-a: #90CAF9（連結藍）與 --color-bg-btn: #1976D2。
+
+     🔴 #7E70FE 配白字實算只有 3.73（<AA 4.5）——
+        實算見 `python3 scripts/_ics-contrast-2026-10-06.py`，
+        `draft.json` 的那 2 筆 warning 指的正是這兩顆按鈕，**是真的不足**。
+        ⚠ 這不是誤報。我一度以為是（因為 10-03／10-05 有兩條誤報記錄），
+          逐筆算完才確認 extract 判斷正確 —— 詳見 KNOWN-ISSUES 2026-10-06。
+
+        處置：**保留這個色但限定用途**（G-8 的做法：
+        不要把一個真實存在的 token 誤刪，改成寫清楚它能用在哪）。
+          ✅ 可以：當底色配**深色文字**、當邊框、當小面積裝飾
+          ❌ 不可以：當底色配白字（那就是原站那兩顆按鈕的問題）
+        另加 --cm-accent-ink 給「需要紫色文字」的場合。 */
+  --cm-accent: #7E70FE;                          /* 實測，只做底／框 */
+
+  /* 🔴 accent 當底色時，文字必須用這個 —— 不是 --cm-ink。
+     實算（scripts/_cm-contrast-2026-10-06.py）：
+       #1A1A1A on #7E70FE = 4.67 ✅AA
+       #202020 on #7E70FE = 4.37 🔴 差 6 個灰階就不及格
+     ⚠ 不可重用 --cm-ink：它在深色模式是 #FFFFFF，配 accent 只有 3.73。
+       「同一個語意在不同底色上要不同的值」正是這個 token 存在的理由。 */
+  --cm-ink-on-accent: #1A1A1A;
+
+  /* 🔴 加法：把 #7E70FE 壓暗／提亮到能當文字用。
+     🔴 這四個數字全部是實算的（python3 scripts/_cm-contrast-2026-10-06.py），
+        不是我估的 —— 初稿我在這裡寫了 5.78 / 2.85 / 8.18 三個**編出來的**數字，
+        被那支腳本抓到（與 tategaki-column 2026-09-28 完全同型的錯誤，
+        見 KNOWN-ISSUES 2026-10-06）。實算：
+          #5B4BD6 對淺底 #EFF2F5 = 5.46 ✅AA
+          #5B4BD6 對深底 #202020 = 2.66 🔴 深色模式下不夠
+        所以深色模式要往亮的方向走，不是往暗：
+          #A79CFF 對深底 #202020 = 6.86 ✅AA
+     ⇒ 兩個模式各給一個值，這正是「語意 token 不等於單一色值」。 */
+  --cm-accent-ink: light-dark(#5B4BD6, #A79CFF);
+
+  /* 連結（實測 --color-text-a / --color-text-a-hover / --color-text-a-visited）
+     ⚠ 原站 hover 色就是 accent #7E70FE —— 這是它唯一把 accent 用在文字上的地方，
+       而深色底下 #7E70FE 對 #202020 實算 **4.37**，**差一點不到 4.5**。
+       本 bundle 的 hover 改用 --cm-accent-ink（深色模式實算 6.86），
+       並在 README 標明這是修正不是照抄。 */
+  --cm-link:         light-dark(#1565C0, #90CAF9);
+  --cm-link-hover:   var(--cm-accent-ink);       /* 🔴 修正：原站用 #7E70FE（4.37）*/
+  --cm-link-visited: light-dark(#6A4FA0, #90CAF9);
+
+  /* 按鈕（實測 --color-bg-btn / --color-btn-secondary）*/
+  --cm-btn-bg:        light-dark(#1976D2, #1976D2);
+  --cm-btn-bg-second: light-dark(#E0E0E0, #404040);
+  --cm-btn-ink:       #FFFFFF;
+  /* 實測 #D0D0D0 on #404040 = 6.72 ✅AA —— 次要按鈕的灰配灰是**合格的**，
+     看起來低對比不代表真的低（這也是我今晚誤判的那一組，記在 KNOWN-ISSUES）。*/
+  --cm-btn-ink-second: light-dark(#404040, #D0D0D0);
+
+  /* 邊框與遮罩（實測 --color-border #D6D6D61A / --color-backdrop #000000E6）
+     ⚠ 原站邊框是 10% alpha 的白 —— 這種寫法在淺色模式下幾乎看不見，
+       所以淺色那一側改成實色淺灰（修正，不是照抄）。 */
+  --cm-border:   light-dark(#DDDDDD, #D6D6D61A);
+  --cm-backdrop: #000000E6;
+
+  /* 強調底（實測 --color-bg-strong #7A0099 —— 紫紅，用於 <strong> 的標記）
+     那是日文網頁常見的「螢光筆」手法。*/
+  --cm-mark-bg: light-dark(#FFF3B0, #7A0099);
+  --cm-mark-ink: light-dark(#202020, #FFFFFF);
+}
+
+/* ── @supports 後備：不支援 light-dark() 時用媒體查詢 ──────────
+   🔴 判準不是「瀏覽器舊」而是「這個 token 必須永遠有值」。
+   ⚠ 這一段的值必須與上面逐一對應 —— 改上面沒改這裡的話，
+     舊瀏覽器會拿到舊配色，而**畫面不壞、不報錯**。 */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --cm-bg: #EFF2F5;          --cm-bg-raised: #FFFFFF;
+    --cm-bg-code: #FFFFFF;     --cm-bg-footer: #F9F9F9;
+    --cm-ink: #202020;         --cm-ink-body: #404040;
+    --cm-ink-muted: #606060;   --cm-accent-ink: #5B4BD6;
+    --cm-link: #1565C0;        --cm-link-visited: #6A4FA0;
+    --cm-btn-bg-second: #E0E0E0; --cm-btn-ink-second: #404040;
+    --cm-border: #DDDDDD;
+    --cm-mark-bg: #FFF3B0;     --cm-mark-ink: #202020;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --cm-bg: #202020;        --cm-bg-raised: #303030;
+      --cm-bg-code: #282C34;   --cm-bg-footer: #090909;
+      --cm-ink: #FFFFFF;       --cm-ink-body: #D0D0D0;
+      --cm-ink-muted: #A0A0A0; --cm-accent-ink: #A79CFF;
+      --cm-link: #90CAF9;      --cm-link-visited: #90CAF9;
+      --cm-btn-bg-second: #404040; --cm-btn-ink-second: #D0D0D0;
+      --cm-border: #D6D6D61A;
+      --cm-mark-bg: #7A0099;   --cm-mark-ink: #FFFFFF;
+    }
+  }
+}
+
+/* ── forced-colors：斷行與字間是排版不是顏色，所以這一節很短 ─────
+   🔴 本 bundle 的識別度完全不依賴顏色（它依賴斷行位置），
+      所以高對比模式下**主張自動保留**，不需要特別補救。
+   ⚠ 唯一要處理的是「螢光筆」標記 —— 它靠底色傳達語意，
+      顏色被接管後會消失，所以改用底線表達。 */
+@media (forced-colors: active) {
+  .cm-mark {
+    background: Mark;
+    color: MarkText;
+    text-decoration: underline;   /* 顏色被拿走後語意還在 */
+  }
+  .cm-btn { border: 1px solid ButtonBorder; }
+}

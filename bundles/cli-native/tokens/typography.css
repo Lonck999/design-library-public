@@ -1,0 +1,151 @@
+/* ==========================================================
+   CLI Native — Typography
+
+   ⚠ 字級階層極度扁平：原站 h1 和 body 都是 16px。
+
+     終端機沒有「標題字級」的概念 —— 所有文字都是同一個大小，
+     層級靠「字重」「亮度」「縮排」表現。
+
+     本 bundle 保留這個特性，只在 h1 給了微幅放大（20px），
+     因為網頁還是需要一點視覺錨點。
+   ========================================================== */
+
+:root {
+  /* ---------- 字級（幾乎全部相同）---------- */
+  --text-h1:      1.25rem;    /* 20px，唯一的例外 */
+  --text-h1-lh:   1.6;
+  --text-h1-w:    700;
+
+  /* ---------- 大標（內頁專用）----------
+     ⚠ probe-pages 實測：首頁 h1 是 16px，但 `/cron` 內頁 h1 是 **80px**。
+        同一個站的首頁與內頁差了 5 倍 ——
+        首頁是「終端機畫面」，內頁是「產品登陸頁」，兩種版面規則。
+        本 token 給內頁 hero 用，首頁不要用。 */
+  --text-display:    5rem;    /* 80px，原站 /cron 實測 */
+  --text-display-lh: 1;
+  --text-display-w:  700;
+
+  --text-h2:      1rem;       /* 16px，和內文相同 */
+  --text-h2-lh:   1.8;
+  --text-h2-w:    700;
+
+  --text-h3:      1rem;
+  --text-h3-lh:   1.5;
+  --text-h3-w:    500;
+
+  --text-body:    1rem;       /* 16px，原站實測 */
+  --text-body-lh: 1.5;        /* 24px */
+  --text-body-w:  400;
+
+  --text-ui:      1.0625rem;  /* 17px，原站分頁標籤實測 */
+  --text-ui-lh:   1.69;       /* 28.8px */
+  --text-ui-w:    500;
+
+  --text-sm:      0.875rem;   /* 14px，行號、註解 */
+  --text-sm-lh:   1.71;
+
+  /* ---------- 字距 ----------
+     等寬字略收字距，避免太鬆散（原站實測值） */
+  --tracking:     -0.02em;    /* ≈ -0.32px @ 16px */
+  --tracking-ui:  -0.009em;   /* ≈ -0.15px @ 17px */
+
+  /* 終端機行寬慣例：80 字元 */
+  --measure: 80ch;
+  --measure-narrow: 36rem;    /* 原站 576px */
+}
+
+/* ==========================================================
+   排版樣式
+
+   ⚠ 沒有 .ds-prose 的斜體、沒有各種花式樣式。
+     終端機只有：正常、加粗、變暗、反白。
+   ========================================================== */
+
+.ds-h1 {
+  font-family: var(--font-mono);
+  font-size: var(--text-h1);
+  line-height: var(--text-h1-lh);
+  font-weight: var(--text-h1-w);
+  letter-spacing: var(--tracking);
+  color: var(--color-ink-bright);
+  margin: 0 0 var(--space-md);
+}
+
+.ds-h2 {
+  font-family: var(--font-mono);
+  font-size: var(--text-h2);
+  line-height: var(--text-h2-lh);
+  font-weight: var(--text-h2-w);
+  letter-spacing: var(--tracking);
+  color: var(--color-ink-bright);
+  margin: var(--space-lg) 0 var(--space-sm);
+}
+
+.ds-h3 {
+  font-family: var(--font-mono);
+  font-size: var(--text-h3);
+  line-height: var(--text-h3-lh);
+  font-weight: var(--text-h3-w);
+  color: var(--color-ink);
+  margin: var(--space-md) 0 var(--space-xs);
+}
+
+.ds-prose {
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  letter-spacing: var(--tracking);
+  color: var(--color-ink);
+  max-width: var(--measure);
+}
+
+.ds-prose p { margin: 0 0 var(--space-md); }
+
+/* 連結：終端機的慣例是底線，不是換色 */
+.ds-prose a,
+.cli-link {
+  color: var(--color-ink-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.ds-prose a:hover,
+.cli-link:hover { color: var(--color-cursor); }
+
+/* 註解語法 —— 這個風格帶入說明的主要方式 */
+.cli-comment {
+  color: var(--color-ink-dim);
+}
+.cli-comment::before { content: '# '; }
+
+/* 提示符號 */
+.cli-prompt::before {
+  content: '$ ';
+  color: var(--color-cursor);
+  user-select: none;   /* 複製指令時不要把 $ 帶走 */
+}
+
+.ds-dim    { color: var(--color-ink-dim); }
+.ds-dimmer { color: var(--color-ink-dimmer); }
+.ds-bright { color: var(--color-ink-bright); font-weight: 700; }
+
+/* ==========================================================
+   .ds-display —— 內頁 hero 大標
+
+   ⚠ probe-pages 實測的內頁版面規則，首頁不適用。
+      `/cron` 的 h1 是 80px 且主容器撐滿 1440px(100%)，
+      而首頁與 `/about` 的主容器只有 576px(40%)。
+      用這個 class 時記得容器也要跟著放寬（不加 --narrow）。
+   ========================================================== */
+.ds-display {
+  font-family: var(--font-mono);
+  font-size: var(--text-display);
+  line-height: var(--text-display-lh);
+  font-weight: var(--text-display-w);
+  letter-spacing: var(--tracking);
+  color: var(--color-ink-bright);
+  margin: 0 0 var(--space-md);
+}
+@media (max-width: 640px) {
+  .ds-display { font-size: 2.5rem; }
+}

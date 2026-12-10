@@ -1,0 +1,106 @@
+/* ══════════════════════════════════════════════════════════════
+   Dash Hang — 版面與元件（全部進 layer：記號規則 tokens/marker.css 不分層，元件怎麼寫都蓋不掉記號）
+   🔴 這個檔案不准選 ul／ol 的 margin／padding-inline-start、不准寫 list-style、不准讀 --dh-hang*（主張 A2）
+   數值出處：captures/ia-marker（draft.json typography：h1 57px／700／uppercase／lh 1、h2 26.108px／700／lh 1.1、
+   h3 20px／700／lh 30px、body 22px／lh 36.3px；1280 寬正文左緣 179px、390 寬 23.6px）
+   ══════════════════════════════════════════════════════════════ */
+@layer dh-components {
+  * { box-sizing: border-box; }
+  html { background: var(--dh-page); }
+  body {
+    margin: 0;
+    background: var(--dh-page);
+    color: var(--dh-ink);
+    font-family: var(--dh-font);
+    font-size: clamp(1.15rem, 0.95rem + 0.9vw, 1.375rem);
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: inherit; text-underline-offset: .1em; }
+  a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+
+  .dh-head {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: .6rem clamp(1rem, 4vw, 2rem);
+    background: var(--dh-glass);
+    backdrop-filter: blur(12px);
+    font-size: .8rem;
+  }
+  .dh-head__name { font-weight: 700; letter-spacing: .02em; text-decoration: none; }
+  .dh-head__nav { display: flex; gap: 1.2rem; margin-block: 0; }
+
+  .dh-main { padding: 2rem clamp(1.3rem, 6vw, 2rem) 4rem; }
+  .dh-col { max-inline-size: 42rem; margin-inline: auto; }
+
+  .dh-title {
+    margin: 2rem 0 1.5rem;
+    font-size: clamp(2.2rem, 1rem + 4vw, 3.5625rem);
+    line-height: 1;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+  }
+  .dh-prose h2 { margin: 2.2em 0 .6em; font-size: 1.1868em; line-height: 1.1; letter-spacing: -0.015em; font-weight: 700; }
+  .dh-prose h3 { margin: 1.8em 0 .4em; font-size: .909em; line-height: 1.5; font-weight: 700; }
+  .dh-prose p { margin: 0 0 1em; }
+  .dh-prose li { margin-block-start: .25em; }
+  .dh-lede { color: var(--dh-ink-muted); }
+
+  /* 對齊參考線：一條 1px 直線畫在段落左緣（data-guide="on" 時）—— 讓「記號左緣＝段落左緣」看得見 */
+  .dh-col { position: relative; }
+  [data-guide="on"] .dh-col::before {
+    content: ""; position: absolute; inset-block: 0; inset-inline-start: 0;
+    inline-size: 1px; background: var(--dh-guide); pointer-events: none;
+  }
+
+  .dh-btn {
+    display: inline-flex; align-items: center; gap: .4em;
+    padding: .8rem 1.5rem; border: 1px solid transparent; border-radius: 999px;
+    background: var(--dh-btn); color: var(--dh-on-btn);
+    font: 700 1rem/1 var(--dh-font);
+    box-shadow: var(--dh-shadow-button);
+    cursor: pointer;
+    transition: transform .2s ease, background-color .2s ease, color .2s ease;
+  }
+  .dh-btn:hover { transform: scale(1.03); }
+  .dh-btn--quiet { background: var(--dh-btn-2); color: var(--dh-on-btn-2); padding-block: .95rem; }
+  .dh-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 2.5rem; }
+
+  .dh-cards {
+    display: grid; gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    margin-block: 2rem;
+  }
+  .dh-card {
+    padding: 1.5rem; border-radius: 12px;
+    background: var(--dh-card);
+    box-shadow: 0 0 0 1px var(--dh-card-edge), 0 8px 18px rgb(0 0 0 / 0.05), 0 18px 36px rgb(0 0 0 / 0.05);
+    font-size: .909em; line-height: 2em;
+  }
+  .dh-card__title { margin: 0 0 .35em; font-size: inherit; font-weight: 700; }
+  .dh-card li { margin: 0 0 .5em; line-height: 1.5; }
+  .dh-card li a { text-decoration: none; }
+  .dh-card li a::after { content: " ›"; }      /* 原站 .card ul>li a::after —— 連結的方向記號，不是清單記號 */
+  .dh-card li a:hover { text-decoration: underline; }
+
+  .dh-notes { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--dh-ink-muted); font-size: .727em; line-height: 1.5; }
+  .dh-notes li { padding-bottom: 1em; }
+  .dh-notes li p { margin: 0 0 0 .5em; font-family: var(--dh-font-note); }
+  .dh-notes h2 { font-size: 1rem; margin: 0 0 .5rem; }
+
+  .dh-tokens { inline-size: 100%; border-collapse: collapse; font-size: .727em; }
+  .dh-tokens th, .dh-tokens td { text-align: start; padding: .4em .6em; border-bottom: 1px solid var(--dh-ink-muted); vertical-align: top; }
+  .dh-tokens code { font-family: var(--dh-font); }
+  .dh-scroll { overflow-x: auto; position: relative; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dh-btn { transition: none; }
+    .dh-btn:hover { transform: none; }
+  }
+  @media (forced-colors: active) {
+    .dh-btn { border-color: ButtonText; }
+    .dh-card { border: 1px solid CanvasText; }
+    [data-guide="on"] .dh-col::before { background: Highlight; }
+  }
+}

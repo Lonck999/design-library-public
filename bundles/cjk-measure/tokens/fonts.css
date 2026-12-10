@@ -1,0 +1,209 @@
+/* @no-webfonts */
+/* CJK Measure — 字型與排版尺標
+ * 拆解自 https://api.example.com/（擷取 2026-10-05，報告日 2026-10-06）
+ *
+ * 🔴 這份 bundle 的主張不在「字型長什麼樣」，而在
+ *    **斷行的位置是誰決定的**。所以這個檔案的重點是最下面那一節
+ *    「斷行與字間」—— 上面的字級／字距只是讓那一節有東西可以作用。
+ *
+ * 🔴 字型不內嵌，而且是刻意的（與 marginalia / tategaki-column 相反）：
+ *    原站的字族是 **純系統字體堆疊**，一個 @font-face 都沒有 ——
+ *    "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+ *    "Noto Sans JP", "BIZ UDPGothic", Meiryo, sans-serif（實測 360 處）。
+ *    ⚠ 這不是「沒做好」，而是本主張的前提：
+ *    **換字型後留白與斷行要自己對**，所以不可以把字型釘死。
+ *    → 本 bundle 帶 `.no-webfonts` 標記（verify-fonts.mjs 認這個）。
+ */
+
+:root {
+  /* ── 字族（實測 draft.json typography.allStacks）──────────────
+     🔴 順序有意義，不要重排：
+        ① Helvetica Neue / Arial —— 拉丁字母與半角數字
+        ② Hiragino Sans / Hiragino Kaku Gothic ProN —— macOS 日文
+        ③ Noto Sans JP —— 跨平台後備
+        ④ BIZ UDPGothic —— Windows 11 的 UD 字型（P = 比例寬）
+        ⑤ Meiryo —— 舊 Windows
+     ⚠ 拉丁字型排在日文字型**前面**才會讓英數用拉丁字形，
+        日文落到後面的字型 —— 反過來排的話日文字型的半角英數
+        會被用上，而那通常是等寬的、看起來鬆。 */
+  --cm-font-sans:
+    "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+    "Noto Sans JP", "BIZ UDPGothic", Meiryo, sans-serif;
+
+  /* 原站 monoStack 實測為 null —— 程式碼區塊用的是 highlight.js 的樣式，
+     不是設計系統的一部分（G-7：第三方的東西不要寫成本站的 token）。
+     這裡給一個中性的等寬堆疊，並標明它是加法。 */
+  --cm-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* 加法 */
+
+  /* ── 字級（實測 computed，draft.json typography.elements）──────
+     h1 32px/700 · h2 32px/700 · h3 16px · body 16px */
+  --cm-text-3xl: 32px;   /* 實測 h1 與 h2 */
+  --cm-text-xl:  20px;   /* 加法：h1 與 h3 之間落差 2 倍太大，補一階 */
+  --cm-text-m:   16px;   /* 實測 h3 / body / button */
+  --cm-text-s:   14px;   /* 加法：卡片後設資訊（日期、分類）*/
+  --cm-text-xs:  12px;   /* 加法 */
+
+  /* ── 行高 ────────────────────────────────────────────────
+     🔴 原站把行高當成**語言的屬性**，用 :lang() 分派（實測 16 處 :lang(ja)）：
+          .article:lang(ja)                   line-height: 200%
+          .site_info-sections_item p:lang(ja) line-height: 1.75
+          .author-desc:lang(ja)               line-height: 1.75
+        而未標 ja 的元素用瀏覽器預設（normal，約 1.2）。
+     ⚠ 為什麼日文要更鬆：方塊字的字身填滿行盒，字與字之間沒有
+        拉丁字母那種天然空隙 —— 行距不加大的話整段會讀成一塊方陣。 */
+  --cm-leading-tight: normal;  /* 實測：標題與拉丁文字用 UA 預設 */
+  --cm-leading-ja:    1.75;    /* 實測：日文段落 */
+  --cm-leading-article: 2;     /* 實測：文章本文 200% */
+
+  /* ── 字距 ────────────────────────────────────────────────
+     實測 h2 1.6px @ 32px = 0.05em、h3 1.2px @ 16px = 0.075em、
+     heroSpace h1 2px @ 32px = 0.0625em、heroSpace p 0.16px @ 16px = 0.01em。
+     🔴 一律存 em 不存 px —— px 在改字級時會脫鉤（換算不是改值）。
+     ⚠ 這些字距與下面的 palt 是一組的：palt 先把全角標點的空隙收掉，
+        字距再把整體撐開一點。只做字距不做 palt 會讓標點看起來各自孤立。 */
+  --cm-track-h2:   0.05em;    /* 實測 1.6px @ 32px */
+  --cm-track-h3:   0.075em;   /* 實測 1.2px @ 16px */
+  --cm-track-hero: 0.0625em;  /* 實測 2px @ 32px */
+  --cm-track-lede: 0.01em;    /* 實測 0.16px @ 16px */
+
+  /* ── 間距（實測 spacing.steps，base 4 信心 0.93，12 個樣本）──
+     [3, 4, 6, 8, 10, 12, 14, 16, 32, 48]
+     ⚠ 只收實測出現過的值，沒有插補 24 / 40 這類「看起來該有」的階。 */
+  --cm-space-3xs: 3px;
+  --cm-space-2xs: 4px;
+  --cm-space-xs:  6px;
+  --cm-space-s:   8px;
+  --cm-space-m:   12px;
+  --cm-space-l:   16px;
+  --cm-space-xl:  32px;
+  --cm-space-2xl: 48px;
+
+  /* 容器（實測 containerMaxWidth 1080，mainRatio 75% @ 1440）*/
+  --cm-container: 1080px;
+
+  /* ── 圓角（實測 radius.steps [0, 4, 6]）─────────────────── */
+  --cm-radius-none: 0px;
+  --cm-radius-s:    4px;   /* 實測：按鈕、標籤 */
+  --cm-radius-m:    6px;   /* 實測 */
+}
+
+/* ==========================================================================
+   🔴 斷行與字間 —— 這一節就是這份 bundle 的主張
+   ==========================================================================
+
+   一句話：**斷行的位置不是作者排的，是瀏覽器用語言知識算的。**
+
+   傳統做法是作者自己插手：`<br>` 硬換行、`<wbr>` 給提示、
+   或用 `&thinsp;` 手動塞空隙、甚至用 JS 量寬度再切字。
+   那些做法的共同問題是**內容一改就要重排**，而且換語言全部失效。
+
+   原站把這件事整個交出去，而且**依語言分派**（實測 :lang(ja) 16 處 / :lang(en) 9 處）：
+
+   | 決定什麼 | 交給誰 | 實測 computed |
+   |---|---|---|
+   | 日文要斷在哪 | UA 的形態素解析 | word-break: auto-phrase（10 處）|
+   | 行首行末不能放什麼 | JIS 禁則表 | line-break: strict（body）|
+   | 英文段落的末行孤字 | UA 的 pretty 演算 | text-wrap: pretty（只給 :lang(en)）|
+   | 全角標點的空隙 | 字型的 palt 表 | font-feature-settings: "palt"（12 處）|
+   | 漢字的字身寬度 | 字型的比例度量 | font-variant-east-asian: proportional-width |
+   | 真的塞不下時 | UA | overflow-wrap: anywhere（body）|
+
+   🔴 auto-phrase 真的生效且真的改變斷行 —— 不是「CSS 裡寫了」而已：
+      scripts/_ics-claims-2026-10-06.mjs 用 CDP 掃 4 句日文 × 9 個容器寬度，
+      **27/36 組的每行寬度與 word-break: normal 不同**；
+      對照組 keep-all 只有 1/36 不同（證明那個量法不是在亂報差異）。
+      首例 @180px：auto-phrase [80,175,144,144] vs normal [176,175,176,16]
+      —— normal 的最後一行只剩 16px（一個字），auto-phrase 把它分散開了。
+
+   ⚠ 這也是為什麼字型不可以釘死（見本檔開頭）：
+     palt 與 proportional-width 問的都是**字型**要幾寬，
+     內嵌一套字型就等於把那個答案寫死，主張自己就不成立了。
+   ========================================================================== */
+
+:root {
+  /* 把「交給誰」做成可切換的 token，而不是散在各元件裡。
+     ⚠ 這是本 bundle 的加法：原站直接寫在選擇器上。
+        做成 token 的理由是「同一份版面要能換語言」。 */
+  --cm-wordbreak-ja:  auto-phrase;  /* 日文：UA 依詞組斷 */
+  --cm-wordbreak-en:  normal;       /* 拉丁：UA 依空白斷 */
+  --cm-linebreak:     strict;       /* JIS 禁則：行首不出現 、。」等 */
+  --cm-textwrap-en:   pretty;       /* 拉丁段落：避免末行孤字 */
+  --cm-eastasian:     proportional-width;
+}
+
+/* 基底：每個頁面都該有的三條（實測 body 的 computed）*/
+.cm-root {
+  font-family: var(--cm-font-sans);
+  font-size: var(--cm-text-m);
+  line-break: var(--cm-linebreak);          /* 實測 body: strict */
+  word-break: normal;                        /* 實測 body: normal */
+  overflow-wrap: anywhere;                   /* 實測 body: anywhere */
+}
+
+/* 🔴 依語言分派 —— 這是原站的做法，照抄
+      ⚠ 前提是 HTML 要有 lang 屬性。沒有 lang 的話這整節靜默失效，
+        而且**畫面不壞、不報錯**（只是斷行變回 UA 預設）。
+        examples/index.html 有一個「忘記寫 lang」的對照區塊。 */
+.cm-root:lang(ja),
+[lang="ja"] .cm-root {
+  line-height: var(--cm-leading-ja);
+  font-feature-settings: "palt";             /* 實測 12 處 */
+}
+
+/* 日文的標題與卡片標題：交給 UA 依詞組斷
+   實測原站用在 .entry-title 與 *-preview-title（74 個標題，6/6 抽樣皆 auto-phrase）*/
+.cm-phrase:lang(ja),
+[lang="ja"] .cm-phrase {
+  word-break: var(--cm-wordbreak-ja);
+}
+
+/* 拉丁段落：交給 UA 避免末行孤字
+   🔴 實測原站只給 :lang(en)，ja 的 text-wrap 是 wrap（UA 預設）——
+      這證明它是「分派」不是「全站套一個新屬性」。
+   ⚠ 為什麼不給日文：pretty 的演算是為了「最後一行不要只剩一個字」，
+      而日文每個字都能斷，本來就不會出現那種孤字；
+      套上去只是讓 UA 多做白工。 */
+.cm-root:lang(en) :is(h1, h2, h3, h4, h5, h6, p),
+[lang="en"] :is(h1, h2, h3, h4, h5, h6, p) {
+  text-wrap: var(--cm-textwrap-en);
+}
+
+/* 文章本文：日文行距 200%、小標用比例寬度
+   實測 .article:lang(ja) line-height 200%，
+   .article h3/h4/h5:lang(ja) font-variant-east-asian: proportional-width（內頁實測 30 個）*/
+.cm-article:lang(ja),
+[lang="ja"] .cm-article {
+  line-height: var(--cm-leading-article);
+}
+.cm-article:lang(ja) :is(h3, h4, h5),
+[lang="ja"] .cm-article :is(h3, h4, h5) {
+  font-variant-east-asian: var(--cm-eastasian);
+  letter-spacing: 0.025em;                   /* 實測 */
+}
+
+/* 標題字距（實測，見上面 --cm-track-*）*/
+.cm-article h2 { letter-spacing: var(--cm-track-h2); }
+.cm-article h3 { letter-spacing: var(--cm-track-h3); }
+
+/* ── 漸進增強：本族還有兩個屬性，Chrome 154 尚未支援 ───────────
+   🔴 實測（CSS.supports，Chrome 154.0.8037.95）：
+        text-spacing-trim  → 原站只有 `normal`（＝預設值，不算用了它）
+        text-autospace     → 原站只有 `normal`（同上）
+      所以本 bundle **不把它們寫成識別度**，只放在 @supports 裡當增強。
+   ⚠ 這是 tategaki-column 踩過的坑（hanging-punctuation 當成生效的特徵）：
+      沒查支援度就宣告成立。 */
+@supports (text-spacing-trim: trim-start) {
+  .cm-root:lang(ja),
+  [lang="ja"] .cm-root {
+    /* 全角標點擠壓：行首的「（」與行末的「）」把多出來的半個字身收掉。
+       palt 做的是字型層面的比例調整，這個做的是**行首行末**的特例。 */
+    text-spacing-trim: trim-start;
+  }
+}
+@supports (text-autospace: normal) {
+  .cm-root:lang(ja),
+  [lang="ja"] .cm-root {
+    /* 漢字與半角英數之間的四分空 —— 取代手動插 &thinsp; 的做法 */
+    text-autospace: normal;
+  }
+}

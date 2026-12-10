@@ -1,0 +1,64 @@
+/* ══════════════════════════════════════════════════════════════
+   Sweep Rim — 色票、角色、圓角、間距
+   色票：原站 sentry.io :root 逐字抄（captures/sentry-ring/theme-modes.json 的 vars）。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  /* ── 原站色票（逐字） ─────────────────────────────────── */
+  --color-white: #fff;
+  --color-rich-black: #1f1633;
+  --color-utility-black: #181225;
+  --color-gray-2: #ececf1;
+  --color-gray-3: #cfcfdb;
+  --color-lt-violet: #79628c;
+  --color-lt-pink: #fa7faa;
+  --color-lt-orange: #ffb287;
+  --color-lt-yellow: #ffdb4a;
+  --color-md-violet: #584674;
+  --color-dk-violet: #362d59;
+  --color-dk-purple: #452650;
+  --color-dk-pink: #c73852;
+  --color-blurple: #6a5fc1;
+  --color-dk-blurple: #4e2a9a;
+  --color-alt-dk-blurple: #422082;
+
+  /* ── 圓角（原站 .btn-new 0.5rem、下拉面板 12px、卡片 0.6625rem） ── */
+  --sw-r-btn: .5rem;
+  --sw-r-card: .6625rem;
+  --sw-r-panel: 12px;
+
+  /* ── 間距（原站 4 的倍數） ───────────────────────────── */
+  --sw-s-1: 4px;
+  --sw-s-2: 8px;
+  --sw-s-3: 12px;
+  --sw-s-4: 16px;
+  --sw-s-6: 24px;
+  --sw-s-10: 40px;
+  --sw-s-16: 64px;
+}
+
+/* ── 表面：底色與字色（顏料角色在 tokens/rim.css，同一個表面選擇器上） ──
+   深色表面＝原站頁面（#1F1633）；淺色表面＝原站下拉面板與 .btn-new.default 那一側（#FFF／#F6F6F8）。 */
+[data-surface="dark"] {
+  --sw-bg: var(--color-rich-black);
+  --sw-bg-2: #150f23;                 /* 原站卡片底（computed card-bg）*/
+  --sw-ink: var(--color-white);
+  --sw-ink-2: var(--color-gray-2);
+  --sw-line: rgba(255, 255, 255, .12);
+  --sw-focus: var(--color-lt-pink);   /* 原站 primary-dark 的 outline 色 */
+  --sw-solid: var(--color-white);     /* 主按鈕平時的實心底（原站 primary-dark）*/
+  --sw-on-solid: var(--color-rich-black);
+  background-color: var(--sw-bg);
+  color: var(--sw-ink);
+}
+[data-surface="light"] {
+  --sw-bg: var(--color-white);
+  --sw-bg-2: #f6f6f8;                 /* 原站 .btn-new.default 底 */
+  --sw-ink: var(--color-rich-black);
+  --sw-ink-2: var(--color-dk-violet);
+  --sw-line: var(--color-gray-2);
+  --sw-focus: var(--color-blurple);   /* 原站 .btn-new:focus outline 色 */
+  --sw-solid: var(--color-dk-purple); /* 原站 primary-light 的實心底 rgb(69,38,80) */
+  --sw-on-solid: var(--color-white);
+  background-color: var(--sw-bg);
+  color: var(--sw-ink);
+}

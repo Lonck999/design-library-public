@@ -1,0 +1,170 @@
+/* ========================================
+   TTY Code — 色彩系統
+   ========================================
+   
+   原站實測（probe-theme）：
+   - dualTheme: false（只有一套，就是深色）
+   - bg: #000000（純黑）
+   - ink: #E5F2FF（帶藍味的近白）
+   - isDark: true
+   
+   這套系統預設深色，淺色是為了 bundle 完整性補的。
+   
+   核心理念：
+   1. 底色是純黑或近白，沒有「深灰」這個選項
+   2. 主色只有橙色（游標、連結、CTA）
+   3. 其他都是白/灰/黑的灰階
+   4. 語法高亮用傳統終端機的 ANSI 色
+*/
+
+:root {
+  /* ==========================================
+     深色模式（原站實測，這是預設）
+     ========================================== */
+  
+  /* 底色：純黑，不是深灰 */
+  --color-bg: #000000;
+  
+  /* 次級底色：導覽列、卡片、輸入框 
+     原站實測：rgb(21, 23, 25) = #151719 */
+  --color-surface: #151719;
+  
+  /* 文字色：帶藍味的近白
+     原站實測：rgba(229, 242, 255, 0.47) 用於次要文字
+              rgb(255, 255, 255) 用於主要文字
+
+     🔴 但原站的 0.47 未達 WCAG AA（2026-09-09 實算）：
+          on bg #000000  4.30
+          on surface     4.37
+        本 bundle 提高到 0.58（6.19 / 5.99）。原值保留於 -asis 備查。 */
+  --color-ink: #FFFFFF;
+  --color-ink-muted: rgba(229, 242, 255, 0.58);
+  --color-ink-muted-asis: rgba(229, 242, 255, 0.47);   /* 原站值，僅供還原原站外觀 */
+
+  /* 行號色：比 muted 更淡一點
+     ⚠ 原本 0.30 只有 2.30 / 2.53 —— 行號是可讀資訊（要數得出第幾行），
+       不是裝飾。提高到 0.55（5.63 / 5.51），仍比 muted 淡，層級關係不變。 */
+  --color-line-number: rgba(229, 242, 255, 0.55);
+  
+  /* 主色：橙色（游標、連結、強調）
+     原站實測：rgb(255, 94, 0) = #FF5E00 */
+  --color-accent: #FF5E00;
+  --color-accent-hover: #FF7A2B;
+  
+  /* 語法高亮（傳統 ANSI 色，深底版本）
+     這些不是原站實測的，是為了程式碼區塊補的 */
+  --color-syntax-comment: #8B949E;   /* #6A737D 對 bg 4.36 / surface 3.73，兩者皆不過 */
+  --color-syntax-keyword: #FF7B72;
+  --color-syntax-string: #A5D6FF;
+  --color-syntax-function: #D2A8FF;
+  --color-syntax-number: #79C0FF;
+  --color-syntax-variable: #FFA657;
+  
+  /* 狀態色 */
+  --color-success: #3FB950;
+  --color-error: #F85149;
+  --color-warning: #D29922;
+  
+  /* 邊框：極淡的白，用於分隔線
+     原站實測：rgba(225, 240, 254, 0.14) */
+  --color-border: rgba(225, 240, 254, 0.14);
+  
+  /* 選取背景 */
+  --color-selection: rgba(255, 94, 0, 0.3);
+}
+
+/* 深色主題明確聲明（手動切換用） */
+[data-theme="dark"] {
+  --color-bg: #000000;
+  --color-surface: #151719;
+  --color-ink: #FFFFFF;
+  --color-ink-muted: rgba(229, 242, 255, 0.58);    /* 原站 0.47 只有 4.30/4.37，未達 AA */
+  --color-line-number: rgba(229, 242, 255, 0.55);   /* 0.30 只有 2.30/2.53，實算後改 */
+  --color-accent: #FF5E00;
+  --color-accent-hover: #FF7A2B;
+  --color-syntax-comment: #8B949E;   /* #6A737D 對 bg 4.36 / surface 3.73，兩者皆不過 */
+  --color-syntax-keyword: #FF7B72;
+  --color-syntax-string: #A5D6FF;
+  --color-syntax-function: #D2A8FF;
+  --color-syntax-number: #79C0FF;
+  --color-syntax-variable: #FFA657;
+  --color-success: #3FB950;
+  --color-error: #F85149;
+  --color-warning: #D29922;
+  --color-border: rgba(225, 240, 254, 0.14);
+  --color-selection: rgba(255, 94, 0, 0.3);
+}
+
+/* ==========================================
+   淺色模式（補的，原站沒有）
+   
+   ⚠ 原站只有深色（probe-theme 實測 dualTheme: false）。
+   這套淺色是為了 bundle 完整性補的，不是原站行為。
+   
+   設計邏輯：
+   - 底色換成近白，不是純白（避免刺眼）
+   - 文字色換成近黑
+   - 橙色主色維持不變，但要確保對比達標
+   - 語法高亮換成淺底版本
+   ========================================== */
+
+[data-theme="light"] {
+  --color-bg: #FAFAFA;
+  --color-surface: #FFFFFF;
+  --color-ink: #1A1A1A;
+  --color-ink-muted: rgba(26, 26, 26, 0.65);       /* 0.55 只有 3.85/3.89 */
+  --color-line-number: rgba(26, 26, 26, 0.62);      /* 0.35 只有 2.18/2.20 */
+  
+  /* 橙色在白底對比只有 2.9，要壓暗 */
+  /* 🔴 #CC4A00 on #FAFAFA 只有 4.42，差 0.08 就過 —— 差一點也是不過。
+     實算 #C24600 = 4.82，留了餘裕又幾乎看不出色差（2026-09-09）。
+     ⚠ 深色的 #FF5E00 維持原站值：它在 #000000 上是 5.6x，本來就合格。 */
+  --color-accent: #C24600;
+  --color-accent-hover: #A83D00;
+  
+  /* 語法高亮（淺底版本，GitHub Light 風格） */
+  --color-syntax-comment: #5F686F;   /* #6A737D 對 bg 4.61 / surface 4.82，前者不過 */
+  --color-syntax-keyword: #C42B38;   /* #D73A49 對 bg 4.38，不過 */
+  --color-syntax-string: #032F62;
+  --color-syntax-function: #6F42C1;
+  --color-syntax-number: #005CC5;
+  --color-syntax-variable: #BF4F00;  /* #E36209 只有 3.34/3.49 */
+  
+  --color-success: #28A745;
+  --color-error: #C42B38;            /* 同 keyword，#D73A49 對 bg 4.38 */
+  --color-warning: #B08800;
+  
+  --color-border: rgba(26, 26, 26, 0.12);
+  --color-selection: rgba(204, 74, 0, 0.15);
+}
+
+/* 自動跟隨系統偏好（只在沒有手動設定時生效） */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --color-bg: #FAFAFA;
+    --color-surface: #FFFFFF;
+    --color-ink: #1A1A1A;
+    --color-ink-muted: rgba(26, 26, 26, 0.65);       /* 0.55 只有 3.85/3.89 */
+    --color-line-number: rgba(26, 26, 26, 0.62);      /* 0.35 只有 2.18/2.20 */
+    /* 見上方 [data-theme="light"] 的完整說明。兩處必須一致。 */
+    --color-accent: #C24600;
+    --color-accent-hover: #A83D00;
+    --color-syntax-comment: #5F686F;   /* #6A737D 對 bg 4.61 / surface 4.82，前者不過 */
+    --color-syntax-keyword: #C42B38;   /* #D73A49 對 bg 4.38，不過 */
+    --color-syntax-string: #032F62;
+    --color-syntax-function: #6F42C1;
+    --color-syntax-number: #005CC5;
+    --color-syntax-variable: #BF4F00;  /* #E36209 只有 3.34/3.49 */
+    --color-success: #28A745;
+    --color-error: #C42B38;            /* 同 keyword，#D73A49 對 bg 4.38 */
+    --color-warning: #B08800;
+    --color-border: rgba(26, 26, 26, 0.12);
+    --color-selection: rgba(204, 74, 0, 0.15);
+  }
+}
+
+/* 選取文字的樣式 */
+::selection {
+  background: var(--color-selection);
+  color: var(--color-ink);
+}

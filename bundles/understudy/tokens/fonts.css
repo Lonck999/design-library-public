@@ -1,0 +1,114 @@
+/* ══════════════════════════════════════════════════════════════
+   Understudy — 字型與替身（本份的識別度全在這支）
+   拆解自 lemonde.fr（Le Monde 首頁），擷取 2026-10-22。
+   風格分類 metric-matched-fallback —— 新分類第 1 份（1/2）
+
+   ── 這一份在講什麼 ────────────────────────────────────────────
+   網頁字型要下載。下載完之前，瀏覽器先拿堆疊裡的下一支字排版；
+   下載完再換回來 —— 那一換，字寬不同、行盒高不同，**整頁跳一次**。
+
+   舊的兩種解法都要放棄東西：
+     ① JS 監聽 document.fonts.ready 再加 class（fontfaceobserver）—— 跳照樣跳，只是延後
+     ② font-display: optional —— 不跳，但慢網路的人永遠看不到品牌字型
+
+   Le Monde 的做法：替身（understudy）不是「隨便一支系統字」，
+   而是**另外宣告一個 @font-face**，src 指向使用者機器上的 Georgia／Arial，
+   再用四個描述子把它的度量**改成跟正式字型一樣**：
+
+     size-adjust        整支字放大縮小  ⇒ 平均字寬對上
+     ascent-override    基線以上留多高  ⇒ 行盒上半對上
+     descent-override   基線以下留多深  ⇒ 行盒下半對上
+     line-gap-override  行距額外加多少  ⇒ line-height: normal 時的行高對上
+
+   原站實測（node scripts/_lm-origin-2026-10-22.mjs，23/23）：
+     首頁 24 個標題與導言，把正式字型拿掉 ——
+       只剩替身   總高 2072 → 2102（跳 30px）
+       沒有替身   總高 2072 → 2249（跳 🔴 177px）
+
+   🔴 原站 28 個替身 face、**每個字重一組獨立數字**（Bold 與 Regular 的度量不同，
+      共用一組就會在粗體標題那裡對不上）。本份照做：每個字重各一條 @font-face。
+
+   ── 本份的四個數字是**算出來的**，不是抄原站的 ──────────────────
+   原站的正式字型（The Antiqua B、Marr Sans）是 Le Monde 委製的商用字型，
+   不可內嵌（本 repo 會推上 GitHub ＝ 再散布）。所以本份換成兩支 OFL-1.1 字型：
+
+     The Antiqua B（襯線，標題） → Libertinus Serif（OFL-1.1）
+     Marr Sans（無襯線，內文）   → Source Sans 3（OFL-1.1，可變 wght 200–900）
+
+   🔴 換了正式字型，原站那四個百分比就**全部不能用**（那是 Antiqua 對 Georgia 的比）。
+      所以本份的數字由 scripts/_us-metrics-2026-10-22.py 從字型檔直接算：
+
+        size-adjust       = 正式字型平均字寬 ÷ 系統字平均字寬（法文字頻加權）
+        ascent-override   = 正式字型 hhea.ascent  ÷ upm ÷ size-adjust
+        descent-override  = |正式字型 hhea.descent| ÷ upm ÷ size-adjust
+        line-gap-override = 正式字型 hhea.lineGap ÷ upm ÷ size-adjust
+
+      ⚠ 為什麼除以 size-adjust：override 的百分比是相對**縮放後**的替身字身。
+        不除的話，size-adjust 一改，行盒高就跟著漂。
+      ⚠ 可變字型（Source Sans 3）先用 fontTools instancer 釘在 400／600 再量 ——
+        字重越粗字越寬，這就是「每個字重一組」的原因。
+
+   換正式字型時：改 PAIRS → 重跑那支 → 把印出來的四行貼回來。**不要用手調。**
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 正式字型（OFL-1.1，授權檔在 assets/fonts 底下兩個子目錄的 OFL.txt）── */
+@font-face {
+  font-family: "Understudy Serif";
+  font-weight: 400; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/LibertinusSerif/LibertinusSerif-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Understudy Serif";
+  font-weight: 400; font-style: italic; font-display: swap;
+  src: url("../assets/fonts/LibertinusSerif/LibertinusSerif-Italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Understudy Serif";
+  font-weight: 600; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/LibertinusSerif/LibertinusSerif-Semibold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Understudy Sans";
+  font-weight: 200 900; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/SourceSans3/SourceSans3Var-Upright.woff2") format("woff2-variations"),
+       url("../assets/fonts/SourceSans3/SourceSans3Var-Upright.woff2") format("woff2");
+}
+
+/* ── 替身（_us-metrics-2026-10-22.py 的輸出，逐字貼上）──
+   🔴 src 只准 local()：替身的全部意義是「不用下載」。寫 url() 就變成另一支要等的字。
+   🔴 font-display 不寫：local() 沒有下載期，寫了也不生效。 */
+@font-face {
+  font-family: "Understudy Serif Fallback";
+  font-weight: 400;
+  src: local("Georgia");
+  size-adjust: 92.83%; ascent-override: 96.3%; descent-override: 26.5%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Understudy Serif Fallback";
+  font-weight: 600;
+  src: local("Georgia Bold"), local("Georgia-Bold");
+  size-adjust: 82.19%; ascent-override: 108.77%; descent-override: 29.93%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Understudy Sans Fallback";
+  font-weight: 400;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 94.04%; ascent-override: 106.34%; descent-override: 34.67%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Understudy Sans Fallback";
+  font-weight: 600;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 89.66%; ascent-override: 111.53%; descent-override: 36.36%; line-gap-override: 0%;
+}
+
+/* ── 堆疊：替身一律排在第二順位，緊接正式字型 ──
+   原站逐字（變數名照原站）：
+     --font-antiqua-b-bold: "The Antiqua B Bold","The Antiqua B Bold Fallback","Georgia","Times Roman",serif
+     --font-marr-sans:      "Marr Sans","Marr Sans Fallback",Roboto,sans-serif
+   🔴 替身後面還要留真正的系統字：local() 在沒有 Georgia 的機器（多數 Android）上找不到，
+      那時候堆疊要能繼續往下掉，而不是掉到 UA 預設的 Times。 */
+:root {
+  --us-font-serif: "Understudy Serif", "Understudy Serif Fallback", Georgia, "Times Roman", serif;
+  --us-font-sans:  "Understudy Sans", "Understudy Sans Fallback", Arial, Roboto, sans-serif;
+}

@@ -1,0 +1,13 @@
+零載入 bundle：原站（piccalil.li）用 Moderat 與 Rosart，
+兩者都是商業授權字型（原站自架 /fonts/*.woff2），**不得內嵌散布**。
+
+已改為等價的系統字體堆疊，定義在 tokens/scale.css：
+  --fm-font-display  無襯線（對應原站 Moderat，用於標題與 UI）
+  --fm-font-body     襯線（對應原站 Rosart，用於內文）
+  --fm-font-mono     等寬（對應原站 Moderat Mono）
+
+audit-fonts.mjs 不得補 web font，也不得改寫這三個堆疊。
+理由同 foundry-grid：那會改掉原站資料，不只是多幾個檔案。
+
+⚠ 本 bundle 的識別度來自「流體尺標 + 容器查詢」，不來自字體本身，
+所以換成系統字體不影響它要示範的東西。

@@ -1,0 +1,71 @@
+/* Depth Stage — 基底
+ * 拆解自 animista.net（擷取 2026-09-24）
+ * 主張：深度是入場的那一下，平常靠底色三階撐住遠近。
+ */
+@import url("./tokens/colors.css");
+@import url("./tokens/scale.css");
+@import url("./tokens/fonts.css");
+@import url("./components/components.css");
+@import url("./components/depth.css");
+@import url("./components/layout.css");
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ds-stage);
+  color: var(--ds-ink);
+  font-family: var(--ds-font-body);
+  font-size: var(--ds-text-base);
+  font-weight: var(--ds-weight-body);
+  line-height: var(--ds-lh-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 🔴 標題全部用顯示字 ＋ 全大寫 ＋ 字距，而且字級極接近
+ * （實測 h1 18px / h4 12px）—— 這個系統靠「大小寫與字距」分層，
+ * 不靠字級落差。不要把它改成常見的 h1>h2>h3 遞減階梯。 */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--ds-font-display);
+  font-weight: var(--ds-weight-bold);
+  line-height: var(--ds-lh-tight);
+  text-transform: uppercase;
+  color: var(--ds-ink);
+}
+h1 { font-size: var(--ds-text-lg); letter-spacing: var(--ds-ls-button); }
+h2 { font-size: var(--ds-text-base); letter-spacing: var(--ds-ls-label); }
+h3,
+h4 { font-size: var(--ds-text-xs); letter-spacing: var(--ds-ls-label); }
+
+/* ⚠ 原站 p 實測也是 uppercase ＋ ls 1px（12px），但那是它的
+ * 介面說明文字，不是文章段落。本 bundle 的 p 保持一般大小寫 ——
+ * 要原站那種介面標籤請用 .ds-label。這個取捨明寫在此。 */
+p {
+  margin: 0 0 var(--ds-space-lg);
+  font-size: var(--ds-text-base);
+}
+
+a { color: var(--ds-accent-strong); }
+
+ul, ol { margin: 0; padding: 0; }
+
+code, pre {
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-xs);
+}
+pre {
+  margin: 0;
+  padding: var(--ds-space-xl);
+  background: var(--ds-surface-deep);
+  color: var(--ds-on-deep);
+  overflow-x: auto;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--ds-line);
+  margin: var(--ds-space-3xl) 0;
+}

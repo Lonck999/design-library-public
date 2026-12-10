@@ -1,0 +1,366 @@
+/* ══════════════════════════════════════════════════════════════
+   Capline Trim — 版面
+   拆解自 glyphsapp.com，擷取 2026-10-04。
+
+   🔴 這一份的版面規則只有一條：
+      **垂直方向的每一個留白都要能回答「它是從什麼算出來的」。**
+      答得出字型度量（cap / ex / ch / lh）→ 文字之間的留白
+      答得出作者的網格（rem）→ 元件內部的留白
+      答不出來 → 那是挑的數字，不該出現在這份 bundle 裡
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 🔴 全站砍 half-leading（本份的核心，原站寫在 * 上）────────
+   原站：
+     *, ::before, ::after {
+       · line-height: calc(var(--line-height) * var(--line-height-scale, 1));
+       · text-box: cap alphabetic;
+     }
+
+   ⚠️ 原站的簡寫是 `text-box: cap alphabetic`（省略 trim 值）。
+      computed 解出來是 `trim-both | cap alphabetic`（主張①實測 9/9 元素）
+      —— 省略 trim-* 時預設是 trim-both。本份寫完整值，因為
+      「看 CSS 就知道它在做什麼」比「跟原站字面一致」重要。
+
+   🔴 `@supports` 是必要的：text-box-trim 的支援度還在推進中，
+      不支援時這一行會被整個忽略 —— 那是好的退化（回到一般的行盒），
+      但**所有以 lh / cap 為單位的外距在不支援時會偏大**，
+      因為 half-leading 又回來了。這不會壞，只會鬆一點。 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  line-height: calc(var(--ct-leading, 1.25) * var(--ct-leading-scale, 1));
+}
+
+@supports (text-box-trim: trim-both) {
+  *,
+  *::before,
+  *::after {
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+  }
+}
+
+/* 退路：不支援 text-box-trim 時，至少把大標的行高收緊到 1，
+   讓它不要比 trim 版鬆太多。
+   ⚠️ 這**不能**完全取代 trim —— 行高 1 會讓 descender 被切，
+      而 trim 是把「多出來的空白」拿掉、不動字形。
+      所以只套在大標（descender 少的場合），不套在正文。 */
+@supports not (text-box-trim: trim-both) {
+  .ct-display,
+  h1,
+  h2 {
+    --ct-leading: 1;
+  }
+}
+
+html {
+  /* 🔴 刻意不寫 font-size（原站寫 20px）——
+     那會覆蓋使用者在瀏覽器設的字級偏好。見 tokens/fonts.css 的說明。 */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ct-page);
+  color: var(--ct-ink);
+  font-family: var(--ct-font-body);
+  font-size: var(--ct-text-base);
+  --ct-leading: var(--ct-leading-normal);
+  font-variation-settings:
+    "SRFF" var(--ct-axis-serif),
+    "wght" var(--ct-axis-weight),
+    "slnt" var(--ct-axis-slant);
+}
+
+/* ── 容器 ──────────────────────────────────────────────────── */
+.ct-container {
+  max-inline-size: var(--ct-container);
+  margin-inline: auto;
+  padding-inline: var(--ct-gutter);
+}
+
+/* 🔴 內容欄用 ch 不用 rem：約束的是「每行幾個字」而非「幾像素寬」。
+   換一支較寬的字型時，rem 版本會讓每行字數變少，ch 版本不會。 */
+.ct-prose {
+  max-inline-size: var(--ct-measure-prose);
+}
+
+.ct-measure {
+  max-inline-size: var(--ct-measure-base);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   🔴 垂直節奏：兩層，差別見 tokens/fonts.css
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── em 層：基底規則（原站 `p { margin-block: 0 0.5em }`）──────
+   只跟字級走。語系係數改了它不動。
+   實測主張④：7 個段落落在這一層，倍數 0.5。 */
+p {
+  margin-block: 0 var(--ct-gap-em);
+}
+
+/* ── lh 層：散文節奏（原站 `.Article-main p { 1lh }`、
+            `.Highlight hgroup p { 0.66lh }`）────────────────────
+   🔴 跟行高走 ⇒ 語系係數一改，段距跟著改。
+   實測主張④：13 個段落落在這一層，倍數 0.66 與 1.00。 */
+.ct-flow > * {
+  margin-block: 0;
+}
+
+.ct-flow > * + * {
+  margin-block-start: var(--ct-flow-base);
+}
+
+/* 緊一階：hgroup 內的副標（原站 0.66lh）*/
+.ct-flow--prose > * + * {
+  margin-block-start: var(--ct-flow-prose);
+}
+
+.ct-flow--tight > * + * {
+  margin-block-start: var(--ct-flow-tight);
+}
+
+.ct-flow--section > * + * {
+  margin-block-start: var(--ct-flow-section);
+}
+
+/* 🔴 hgroup：標題與副標之間用 lh，而且用的是**副標自己的** lh。
+   因為它們字級不同 ⇒ 1lh 的值不同 ⇒
+   寫 `margin-top: 12px` 會在其中一個字級下是錯的。 */
+hgroup {
+  margin-block: 0;
+}
+
+hgroup > * {
+  margin-block: 0;
+}
+
+hgroup > * + * {
+  margin-block-start: var(--ct-flow-prose);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   標題階梯
+   ⚠️ 原站 h1 與 h2 的實測值相同（都是 80px / lineHeight 92px）——
+      那不是抓錯，是這個站**靠位置與上下留白區分層級，不靠字級**。
+      本份忠實保留，不硬拉開一階（同 nhs-forced 的 h2/h3 皆 22px）。
+   ══════════════════════════════════════════════════════════════ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-block: 0;
+  font-family: var(--ct-font-display);
+  color: var(--ct-heading);
+  --ct-axis-weight: 700;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  font-size: var(--ct-text-3xl);
+  --ct-leading: var(--ct-leading-tight);
+}
+
+h3 {
+  font-size: var(--ct-text-2xl);
+  --ct-leading: var(--ct-leading-snug);
+}
+
+h4 {
+  font-size: var(--ct-text-lg);
+  --ct-leading: var(--ct-leading-snug);
+}
+
+h5,
+h6 {
+  font-size: var(--ct-text-base);
+  --ct-leading: var(--ct-leading-normal);
+}
+
+/* 🔴 標題之後的那個外距：用**標題自己的** lh 收緊，
+   而不是用下一個元素的。原站 .PluginCard h3 用 0.4em。
+   ⚠️ 這裡用 em（而非 lh）是刻意的：標題與它的正文屬於同一個「語意塊」，
+      而塊內的距離該跟著標題的字級走，不跟著它的行高走
+      —— 行高是為了讓多行標題好讀，不代表它跟下一段的關係。 */
+.ct-flow > :is(h1, h2, h3, h4, h5, h6) + * {
+  margin-block-start: 0.4em;
+}
+
+/* 標題之前要鬆一階（分段的訊號）*/
+.ct-flow > * + :is(h2, h3) {
+  margin-block-start: var(--ct-flow-section);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   🔴 cap 補償：巨型標題 trim 之後的視覺落差
+   原站 .Footer glyphs-giant-hover-title：
+     · margin-block-end: calc(0.5cap + 0.0333em - 0.5lh);
+   實測（主張⑤）fontSize 479.92 / 1cap 333.531 ⇒ **−57.213px**（負值）
+
+   它把外距往回收，因為 trim-both 砍掉 descender 空間後，
+   大字的視覺重心比盒底高一截。那一截＝0.5cap 與 0.5lh 的差。
+   ⚠️ 補償量**只能算不能挑** —— 換字型就是另一個數字。
+   ══════════════════════════════════════════════════════════════ */
+.ct-display {
+  margin-block: 0 var(--ct-cap-correction);
+  font-family: var(--ct-font-display);
+  font-size: var(--ct-text-3xl);
+  --ct-leading: var(--ct-leading-tight);
+  --ct-axis-weight: 700;
+  font-weight: 800;
+  color: var(--ct-heading);
+  text-wrap: balance;
+}
+
+/* ── 清單 ──────────────────────────────────────────────────── */
+ul,
+ol {
+  margin-block: var(--ct-flow-base);
+  padding-inline-start: var(--ct-measure-narrow);
+  padding-inline-start: 2ch;  /* 縮排用 ch：跟著字寬走 */
+}
+
+li + li {
+  /* 項目之間比段落之間緊：用 lh 的分數階 */
+  margin-block-start: var(--ct-flow-tight);
+}
+
+/* ── 連結與底線 ────────────────────────────────────────────── */
+a {
+  color: var(--ct-link);
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  /* 🔴 粗細用 em 配 max(…, 1px) 保底（原站的寫法）：
+     純 em 在小字下會算出不到 1px 的粗細，某些引擎會四捨五入成 0 ⇒ 底線消失。 */
+  text-decoration-thickness: max(var(--ct-underline-thickness), 1px);
+  text-underline-offset: calc(
+    var(--ct-underline-offset) * var(--ct-underline-offset-scale, 1)
+  );
+}
+
+a:visited {
+  color: var(--ct-link-visited);
+}
+
+/* 🔴 焦點環用 outline 不用 box-shadow
+   （box-shadow 在 forced-colors: active 下會被整個移除）。 */
+:focus-visible {
+  outline: var(--ct-focus-width) solid var(--ct-focus-color);
+  outline-offset: var(--ct-focus-offset);
+}
+
+/* ── 分隔線 ────────────────────────────────────────────────── */
+hr {
+  margin-block: var(--ct-flow-section);
+  border: 0;
+  border-block-start: 1px solid var(--ct-divider);
+}
+
+/* ── 等寬 ──────────────────────────────────────────────────── */
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--ct-font-mono);
+  /* 🔴 等寬字的 x-height 通常比正文字小，同一個 font-size 看起來更小。
+     原站用 font-size: 0.9em 這類做法；本份改用 font-size-adjust：
+     讓瀏覽器**依兩支字型的 ex 高度比**自動調整，而不是我挑一個係數。
+     ⚠️ from-font 需要字型內有 xHeight 度量；沒有時退回 none（不調整），
+        不會壞。原站 CSS 有 font-size-adjust 但只在 :is(code,kbd,samp)
+        用了一個 fallback 變數，沒用 from-font —— 這是本份的延伸，
+        🔴 驗證腳本不對它做主張。 */
+  font-size-adjust: ex-height from-font;
+}
+
+pre {
+  margin-block: var(--ct-flow-base);
+  padding: var(--ct-space-1);
+  overflow-x: auto;
+  background: var(--ct-surface-sink);
+  border: 1px solid var(--ct-border);
+  border-radius: var(--ct-radius-sm);
+  /* 行寬用 ch：程式碼的「80 欄」是字數約束 */
+  max-inline-size: 100%;
+}
+
+pre code {
+  font-size: inherit;
+  font-size-adjust: none;  /* pre 已經是等寬，不需再調 */
+}
+
+/* ── 表格 ──────────────────────────────────────────────────── */
+table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  margin-block: var(--ct-flow-base);
+}
+
+th,
+td {
+  /* 🔴 垂直內距用 lh 的分數：讓列高跟著文字節奏走。
+     原站 .Apps-links a 的寫法同型：
+       · padding-block-start: calc(var(--space-1) - .25lh);
+       · padding-block-end: 0.25lh;
+     那個 calc 很值得看：上方留白是「網格的 1rem **減掉** 四分之一行」——
+     因為 trim 之後文字上緣已經貼齊了，再給整個 1rem 會顯得太鬆。 */
+  padding-block: 0.25lh;
+  padding-inline: var(--ct-space-05);
+  text-align: start;
+  border-block-end: 1px solid var(--ct-divider);
+}
+
+th {
+  --ct-axis-weight: 700;
+  font-weight: 700;
+}
+
+/* ── 圖片 ──────────────────────────────────────────────────── */
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+figure {
+  margin-block: var(--ct-flow-section);
+  margin-inline: 0;
+}
+
+figcaption {
+  margin-block-start: var(--ct-flow-tight);
+  font-size: var(--ct-text-sm);
+  color: var(--ct-muted);
+}
+
+/* ── 引用 ──────────────────────────────────────────────────── */
+blockquote {
+  margin-block: var(--ct-flow-section);
+  margin-inline: 0;
+  padding-inline-start: var(--ct-space-1);
+  border-inline-start: 2px solid var(--ct-border-strong);
+}
+
+/* ── 格線 ──────────────────────────────────────────────────── */
+.ct-grid {
+  display: grid;
+  gap: var(--ct-space-2);
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--ct-measure-base), 100%), 1fr));
+}
+
+/* 🔴 格線的 row-gap 用 rem 不用 lh：
+   格子之間的距離是版面的事，不是文字節奏的事。
+   ⚠️ 這個分界很容易被「統一成一種單位」的衝動破壞 ——
+      統一之後按鈕的 padding 會隨行高跳動。 */
+.ct-grid--prose {
+  row-gap: var(--ct-flow-section);
+}

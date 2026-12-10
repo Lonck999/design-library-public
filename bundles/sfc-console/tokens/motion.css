@@ -1,0 +1,134 @@
+/* ==========================================================
+   SFC Console — Motion
+
+   ⚠ 這套系統的動效核心是 steps()，不是 ease。
+
+     16-bit 主機沒有補間動畫（tweening）——所有動態都是
+     一格一格切換的。用 cubic-bezier 會立刻變成現代網頁，
+     那是這個風格最容易破功的地方之一。
+
+   ⚠ steps() 的格數決定顆粒粗細：
+       格數越少 = 顆粒越粗 = 越像老主機
+       超過 6 格就看不出顆粒感了，跟 ease 沒兩樣
+   ========================================================== */
+
+:root {
+  /* ---------- 動畫時長 ----------
+     全部很短。主機的反應是即時的，沒有優雅的過場。
+
+     ⚠ 命名用 --dur-* 而非 --motion-*，因為 spacing.css 的
+        --motion-press / --motion-hover 存的是完整 transition 語法，
+        名稱撞到會把按鈕的按壓效果覆蓋掉。 */
+  --dur-press:  .06s;    /* 按鈕按壓 */
+  --dur-fast:   .1s;     /* 濾鏡、亮度 */
+  --dur-screen: .18s;    /* 畫面切換 */
+
+  /* ---------- steps 曲線 ----------
+     每個用途對應一個格數，見下方對照表 */
+  --steps-press:  steps(2);              /* 上／下兩態 */
+  --steps-blink:  steps(2, jump-none);   /* 明暗各半，無中間態 */
+  --steps-star:   steps(3);              /* 三階亮度 */
+  --steps-screen: steps(4);              /* 四格刷新 */
+}
+
+/* ==========================================================
+   1. 對話框游標閃爍
+
+   RPG 文字視窗右下角的三角形提示。
+   ⚠ jump-none 讓明暗各佔一半，不會出現半透明的中間態。
+   ========================================================== */
+@keyframes sfc-blink {
+  50% { opacity: 0; transform: translateY(3px); }
+}
+.sfc-caret,
+.sfc-dialogue::after {
+  animation: sfc-blink 1.1s var(--steps-blink) infinite;
+}
+
+/* ==========================================================
+   2. 畫面切換 —— 4 格淡入
+
+   模擬主機的分段刷新，不是平滑淡入。
+   ========================================================== */
+@keyframes sfc-screen-in {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+.sfc-screen.is-active {
+  animation: sfc-screen-in var(--dur-screen) var(--steps-screen) 1 forwards;
+}
+
+/* ==========================================================
+   3. 星光閃爍 —— 縮放與透明度同步，3 格
+
+   像 16-bit 遊戲的調色盤動畫（palette cycling）。
+   ========================================================== */
+@keyframes sfc-twinkle {
+  0%, 100% { opacity: .25; transform: scale(.7); }
+  50%      { opacity: 1;   transform: scale(1.15); }
+}
+.sfc-sparkle {
+  animation: sfc-twinkle 1.6s var(--steps-star) infinite;
+}
+
+/* 多顆星星錯開：用負延遲，不要逐一寫正延遲 */
+.sfc-sparkle:nth-child(2n)   { animation-delay: -.5s; }
+.sfc-sparkle:nth-child(3n)   { animation-delay: -1s;  }
+.sfc-sparkle:nth-child(5n+1) { animation-duration: 2.1s; }
+
+/* ==========================================================
+   4. 選單游標 —— 左右跳動的箭頭
+
+   RPG 選單常見：▶ 在選項左邊一格一格移動。
+   ========================================================== */
+@keyframes sfc-cursor-nudge {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(4px); }
+}
+.sfc-menu-cursor {
+  animation: sfc-cursor-nudge .7s var(--steps-press) infinite;
+}
+
+/* ==========================================================
+   5. 傷害／錯誤震動 —— 4 格硬切位移
+
+   ⚠ 不要用平滑的 shake，那是現代 UI 的做法。
+     主機的震動是整個畫面「跳」到另一個位置。
+   ========================================================== */
+@keyframes sfc-shake {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-3px, 1px); }
+  50%  { transform: translate(3px, -1px); }
+  75%  { transform: translate(-2px, 0); }
+  100% { transform: translate(0, 0); }
+}
+.sfc-shake, .is-invalid {
+  animation: sfc-shake .24s var(--steps-screen) 1;
+}
+
+/* ==========================================================
+   6. 進場：直接顯示，不做淡入
+
+   ⚠ 這套系統沒有捲動觸發的進場動畫。
+
+     16-bit 主機的畫面是整幅切換的，不是元素一個個飄進來。
+     加了 fade-in-on-scroll 會立刻失去主機感。
+
+     如果真的需要，用 .sfc-screen.is-active 的 4 格切換，
+     而且是「整個畫面」一起，不是逐一元素。
+   ========================================================== */
+
+/* ==========================================================
+   7. 降級
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .sfc-caret,
+  .sfc-dialogue::after,
+  .sfc-sparkle,
+  .sfc-menu-cursor,
+  .sfc-shake { animation: none; }
+
+  .sfc-caret, .sfc-dialogue::after { opacity: 1; }
+  .sfc-sparkle { opacity: 1; transform: none; }
+  .sfc-screen.is-active { animation: none; opacity: 1; }
+}

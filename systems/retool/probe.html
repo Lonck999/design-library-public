@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #E9EBDF;
+  --color-secondary: #242424;
+  --color-tertiary: #518DD2;
+  --color-neutral: #8B867F;
+  --color-background: #151515;
+  --color-text: #E9EBDF;
+  --color-ink: #E9EBDF;
+  --color-surface: #242424;
+  --color-border: #433E38;
+  --color-onPrimary: #151515;
+  --color-onSecondary: #E9EBDF;
+  --color-bgPage: #151515;
+  --color-bgRaised: #242424;
+  --color-bgDeep: #000000;
+  --color-bgHover: #2E2F2D;
+  --color-inkSubtle: #CBCCC4;
+  --color-inkMuted: #B6B8AF;
+  --color-inkFaint: #94958E;
+  --color-white0: #FFFFFF;
+  --color-white1: #F7F8F4;
+  --color-black1: #0E0E0E;
+  --color-black5: #3F403D;
+  --color-accentBlue: #518DD2;
+  --color-accentGreen: #4D9987;
+  --color-accentGreenDeep: #0E352C;
+  --color-accentOrange: #E8765E;
+  --color-accentLime: #E0D643;
+  --color-accentPink: #CC64CE;
+  --color-grayLightest: #DED9D3;
+  --color-grayDarkest: #282522;
+  --color-link: #E9EBDF;
+  --color-focus: #8B867F;
+  --color-selectionBg: #E9EBDF;
+  --color-selectionText: #151515;
+  --rounded-none: 0px;
+  --rounded-xs: 4px;
+  --rounded-sm: 5px;
+  --rounded-md: 8px;
+  --rounded-lg: 16px;
+  --rounded-xl: 20px;
+  --rounded-2xl: 36px;
+  --rounded-full: 9999px;
+  --space-2xs: 2px;
+  --space-xs: 4px;
+  --space-s: 8px;
+  --space-m: 16px;
+  --space-l: 24px;
+  --space-xl: 32px;
+  --space-2xl: 40px;
+  --space-3xl: 64px;
+  --space-4xl: 80px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #151515;
+  color: #E9EBDF;
+  font-family: "ui-sans-serif, system-ui, sans-serif", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: "saansFont, ui-sans-serif, system-ui, sans-serif", system-ui, sans-serif; font-size: 72px; font-weight: 300; line-height: 1.05; letter-spacing: -1.584px; }
+[data-typo="h2"] { font-family: "saansFont, ui-sans-serif, system-ui, sans-serif", system-ui, sans-serif; font-size: 18px; font-weight: 300; line-height: 1.5; letter-spacing: 0.18px; }
+[data-typo="h3"] { font-family: "saansFont, ui-sans-serif, system-ui, sans-serif", system-ui, sans-serif; font-size: 24px; font-weight: 380; line-height: 1.2; letter-spacing: -0.24px; }
+[data-typo="h4"] { font-family: "saansFont, ui-sans-serif, system-ui, sans-serif", system-ui, sans-serif; font-size: 24px; font-weight: 380; line-height: 1.2; letter-spacing: -0.24px; }
+[data-typo="p"] { font-family: "saansFont, ui-sans-serif, system-ui, sans-serif", system-ui, sans-serif; font-size: 16px; font-weight: 300; line-height: 1.5; letter-spacing: 0.16px; }
+[data-typo="body"] { font-family: "ui-sans-serif, system-ui, sans-serif", system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 1.5; }
+[data-typo="a"] { font-family: "ui-sans-serif, system-ui, sans-serif", system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 1.5; }
+[data-typo="button"] { font-family: "pxGroteskFont, ui-sans-serif, system-ui, sans-serif", system-ui, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.2; letter-spacing: 0.14px; }
+[data-typo="ui-label"] { font-family: "pxGroteskFont, ui-sans-serif, system-ui, sans-serif", system-ui, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.2; letter-spacing: 0.14px; }
+[data-typo="small"] { font-family: "saansFont, ui-sans-serif, system-ui, sans-serif", system-ui, sans-serif; font-size: 14px; font-weight: 300; line-height: 1.5; }
+[data-comp="button"] { background-color: #E9EBDF; color: #151515; border-radius: 9999px; padding: 0px 20px; font-size: 14px; font-family: "pxGroteskFont, ui-sans-serif, system-ui, sans-serif", system-ui, sans-serif; font-weight: 400; }
+[data-comp="button-primary"] { background-color: #E9EBDF; color: #151515; border-radius: 9999px; padding: 0px 20px; font-size: 14px; font-family: "pxGroteskFont, ui-sans-serif, system-ui, sans-serif", system-ui, sans-serif; font-weight: 400; }
+[data-comp="button-secondary"] { background-color: #151515; color: #E9EBDF; border-radius: 9999px; padding: 0px 20px; font-size: 14px; font-family: "pxGroteskFont, ui-sans-serif, system-ui, sans-serif", system-ui, sans-serif; font-weight: 400; }
+[data-comp="card"] { background-color: #242424; color: #E9EBDF; border-radius: 0px; padding: 40px; }
+[data-comp="panel"] { background-color: #242424; color: #E9EBDF; border-radius: 0px; padding: 40px; }
+[data-comp="input"] { background-color: #242424; color: #E9EBDF; border-radius: 8px; padding: 8px 12px; }
+[data-comp="tag"] { background-color: #242424; color: #E9EBDF; border-radius: 8px; padding: 4px 8px; }
+[data-comp="figure"] { background-color: #242424; color: #E9EBDF; border-radius: 20px; padding: 0px; }
+[data-comp="dialogue"] { background-color: #242424; color: #E9EBDF; border-radius: 16px; padding: 24px; }
+[data-comp="link"] { color: #E9EBDF; font-size: 16px; font-family: "ui-sans-serif, system-ui, sans-serif", system-ui, sans-serif; font-weight: 400; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+:root {
+  --dvt-site-max-width: 2240px;
+  --dvt-grid-inner-max: 1440px;
+  --dvt-document-width: min(100dvw, var(--dvt-site-max-width));
+  --dvt-grid-items: 26;                                   /* 手機 26 欄 */
+  --dvt-grid-col: calc(var(--dvt-document-width) / var(--dvt-grid-items));
+  --dvt-grid-outer: var(--dvt-grid-col);
+  --dvt-grid-inner: calc(var(--dvt-grid-col) * var(--dvt-grid-items)
+                         - var(--dvt-grid-outer) * 2);
+}
+@media (min-width: 768px) {
+  :root { --dvt-grid-items: 36; }                         /* 桌機 36 欄 */
+}
+@media (min-width: 1440px) {
+  :root { --dvt-grid-col: calc(var(--dvt-grid-inner-max) / var(--dvt-grid-items)); }
+}
+
+
+.grid-wrapper {
+  --grid-space: calc(var(--dvt-document-width, 100vw) / 36);
+  grid-template-columns:
+    [start-edge] 1fr
+    [start-inner]  repeat(10, var(--grid-space))
+    [start-third]  repeat(7,  var(--grid-space))
+    [center]       repeat(2,  var(--grid-space))
+    [off-center]   repeat(9,  var(--grid-space))
+    [aside]        repeat(6,  var(--grid-space))
+    [end-inner] 1fr [end-edge];
+  grid-auto-rows: minmax(2rem, auto);
+  grid-auto-flow: row;
+}
+.grid-span-start-edge-to-end-edge   { grid-column: start-edge / end-edge; }
+.grid-span-start-inner-to-end-inner { grid-column: start-inner / end-inner; }
+
+
+.subgrid-item    { display: grid; grid-template-columns: subgrid; }
+.pricingGridItem { grid-row: 1 / -1; grid-template-rows: subgrid; row-gap: 1.5rem; }
+
+
+--dvt-ease-in-out: cubic-bezier(.72, 0, .12, 1);   /* 90 次 transition 都用它 */
+
+
+/* 本 bundle 的特徵：具名格線 + span 落位 + subgrid 巢狀對齊。
+   完整實作見 bundles/atlas-thirtysix/。
+
+   ⚠ 選擇器一律 class / 屬性，不加元素限定（G-44）：
+      verify.mjs 的探針頁用 <span> 渲染，加 div 限定永遠比對不到。 */
+
+/* ---- 一、全站格線（整份 bundle 的核心） ---- */
+.at36-grid,
+[data-layout="grid"] {
+  --at36-items: 26;
+  --at36-col: calc(var(--at36-doc-width, min(100dvw, 2240px)) / var(--at36-items));
+  display: grid;
+  grid-template-columns:
+    [start-edge] 1fr
+    [start-inner]  repeat(8, var(--at36-col))
+    [start-third]  repeat(4, var(--at36-col))
+    [center]       repeat(2, var(--at36-col))
+    [off-center]   repeat(4, var(--at36-col))
+    [aside]        repeat(6, var(--at36-col))
+    [end-inner] 1fr [end-edge];
+  grid-auto-rows: minmax(2rem, auto);
+  grid-auto-flow: row;
+  justify-content: center;
+  margin-inline: auto;
+  max-width: 1440px;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .at36-grid, [data-layout="grid"] { --at36-items: 36; }
+}
+
+/* ---- 二、落位：具名線區間 ---- */
+.at36-span-edge   { grid-column: start-edge / end-edge; }
+.at36-span-inner  { grid-column: start-inner / end-inner; }
+.at36-span-lead   { grid-column: start-inner / center; }
+.at36-span-trail  { grid-column: center / end-inner; }
+.at36-span-aside  { grid-column: aside / end-inner; }
+
+/* ---- 三、subgrid：巢狀層繼承母格線 ---- */
+.at36-subgrid,
+[data-layout="subgrid"] { display: grid; grid-template-columns: subgrid; }
+.at36-stack-card {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;   /* 卡內四個部位跨卡橫向對齊 */
+  row-gap: 1.5rem;
+}
+
+/* ---- 四、元件：方容器 + 膠囊按鈕（實測 0px ×1318 vs pill ×13） ---- */
+.at36-card,
+.card, [data-comp="card"], [data-comp="panel"] {
+  background-color: var(--at36-bg-raised, #242424);
+  border-radius: 0;
+  padding: 40px 40px 32px;
+}
+.at36-button,
+.btn, [data-comp="button"], [data-comp="button-primary"] {
+  background-color: var(--at36-ink, #E9EBDF);
+  color: var(--at36-bg, #151515);
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  padding: 0 20px;
+  height: 40px;
+  transition: color .3s var(--at36-ease, cubic-bezier(.72,0,.12,1)),
+              background-color .3s var(--at36-ease, cubic-bezier(.72,0,.12,1)),
+              border-color .3s var(--at36-ease, cubic-bezier(.72,0,.12,1));
+}
+.at36-button[data-variant="secondary"],
+[data-comp="button-secondary"] {
+  background-color: transparent;
+  color: var(--at36-ink, #E9EBDF);
+  border: 1px solid var(--at36-line-strong, #8B867F);
+}
+.at36-input,
+.input, [data-comp="input"] {
+  background-color: var(--at36-bg-raised, #242424);
+  border: 1px solid var(--at36-line, #433E38);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.at36-figure,
+.figure, [data-comp="figure"] { border-radius: 20px; overflow: hidden; }
+
+/* 🔴 全站唯一的陰影：hero 的 Prompt builder 外框
+   實測 0px 68px 116px 0px #00000059（第一方 class，非第三方 chrome）
+   ⚠ 不是通用卡片樣式 —— 1318 個直角容器沒有一個有陰影。
+   原站那個元素是 role="group" aria-label="Prompt builder" 的
+   複合輸入面板，在本系統的元件語彙裡對應 dialogue。 */
+.at36-elevated,
+.dialogue, [data-comp="dialogue"] {
+  position: relative;
+  background-color: var(--at36-bg-raised, #242424);
+  border-radius: 1.25rem;
+  box-shadow: 0 68px 116px 0 rgba(0, 0, 0, .35);
+  backdrop-filter: blur(6px);
+}
+.at36-elevated::before,
+[data-comp="dialogue"]::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  border: 1px solid var(--at36-line, rgba(233,235,223,.12)); pointer-events: none;
+}
+
+/* 🔴 全站唯一的漸層：連結底線。
+   用 background-image 而不是 text-decoration，因為 background-size 可動畫。
+   顏色跟著 currentcolor，換主題不必改。 */
+.at36-link,
+[data-comp="link"] {
+  --at36-underline-color: color-mix(in srgb, currentcolor 60%, transparent);
+  text-decoration: none;
+  background-image: linear-gradient(var(--at36-underline-color), var(--at36-underline-color));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  transition: background-size .4s var(--at36-ease, cubic-bezier(.72,0,.12,1));
+}
+
+/* ---- 五、互動狀態（原站 interactionStates 實測 6 條） ---- */
+.at36-button:hover,
+.btn:hover, [data-comp="button"]:hover, [data-comp="button-primary"]:hover {
+  background-color: var(--at36-white-0, #FFFFFF);
+  color: var(--at36-bg, #151515);
+}
+.at36-button[data-variant="secondary"]:hover,
+[data-comp="button-secondary"]:hover {
+  border-color: var(--at36-ink, #E9EBDF);
+}
+.at36-link:hover,
+[data-comp="link"]:hover { opacity: 1; transform: translateY(8%); }
+.at36-button:focus-visible,
+.at36-link:focus-visible,
+.at36-input:focus-visible,
+.btn:focus-visible, [data-comp="button"]:focus-visible,
+[data-comp="input"]:focus-visible, [data-comp="link"]:focus-visible {
+  outline: 2px solid var(--at36-line-strong, #8B867F);
+  outline-offset: 2px;
+}
+
+/* ---- 六、動效：單一緩動曲線（原站 90 次 transition 都用它） ---- */
+@keyframes at36-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes at36-shimmer {
+  from { background-position: 200% center; }
+  to   { background-position: -200% center; }
+}
+@keyframes at36-fade-in-up {
+  from { opacity: 0; transform: translateY(1rem); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at36-marquee, .at36-shimmer, .at36-fade-in-up { animation: none; }
+}
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#E9EBDF"></i><b>primary</b><code>#E9EBDF</code></div>
+<div class="sw"><i style="background:#242424"></i><b>secondary</b><code>#242424</code></div>
+<div class="sw"><i style="background:#518DD2"></i><b>tertiary</b><code>#518DD2</code></div>
+<div class="sw"><i style="background:#8B867F"></i><b>neutral</b><code>#8B867F</code></div>
+<div class="sw"><i style="background:#151515"></i><b>background</b><code>#151515</code></div>
+<div class="sw"><i style="background:#E9EBDF"></i><b>text</b><code>#E9EBDF</code></div>
+<div class="sw"><i style="background:#E9EBDF"></i><b>ink</b><code>#E9EBDF</code></div>
+<div class="sw"><i style="background:#242424"></i><b>surface</b><code>#242424</code></div>
+<div class="sw"><i style="background:#433E38"></i><b>border</b><code>#433E38</code></div>
+<div class="sw"><i style="background:#151515"></i><b>onPrimary</b><code>#151515</code></div>
+<div class="sw"><i style="background:#E9EBDF"></i><b>onSecondary</b><code>#E9EBDF</code></div>
+<div class="sw"><i style="background:#151515"></i><b>bgPage</b><code>#151515</code></div>
+<div class="sw"><i style="background:#242424"></i><b>bgRaised</b><code>#242424</code></div>
+<div class="sw"><i style="background:#000000"></i><b>bgDeep</b><code>#000000</code></div>
+<div class="sw"><i style="background:#2E2F2D"></i><b>bgHover</b><code>#2E2F2D</code></div>
+<div class="sw"><i style="background:#CBCCC4"></i><b>inkSubtle</b><code>#CBCCC4</code></div>
+<div class="sw"><i style="background:#B6B8AF"></i><b>inkMuted</b><code>#B6B8AF</code></div>
+<div class="sw"><i style="background:#94958E"></i><b>inkFaint</b><code>#94958E</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>white0</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#F7F8F4"></i><b>white1</b><code>#F7F8F4</code></div>
+<div class="sw"><i style="background:#0E0E0E"></i><b>black1</b><code>#0E0E0E</code></div>
+<div class="sw"><i style="background:#3F403D"></i><b>black5</b><code>#3F403D</code></div>
+<div class="sw"><i style="background:#518DD2"></i><b>accentBlue</b><code>#518DD2</code></div>
+<div class="sw"><i style="background:#4D9987"></i><b>accentGreen</b><code>#4D9987</code></div>
+<div class="sw"><i style="background:#0E352C"></i><b>accentGreenDeep</b><code>#0E352C</code></div>
+<div class="sw"><i style="background:#E8765E"></i><b>accentOrange</b><code>#E8765E</code></div>
+<div class="sw"><i style="background:#E0D643"></i><b>accentLime</b><code>#E0D643</code></div>
+<div class="sw"><i style="background:#CC64CE"></i><b>accentPink</b><code>#CC64CE</code></div>
+<div class="sw"><i style="background:#DED9D3"></i><b>grayLightest</b><code>#DED9D3</code></div>
+<div class="sw"><i style="background:#282522"></i><b>grayDarkest</b><code>#282522</code></div>
+<div class="sw"><i style="background:#E9EBDF"></i><b>link</b><code>#E9EBDF</code></div>
+<div class="sw"><i style="background:#8B867F"></i><b>focus</b><code>#8B867F</code></div>
+<div class="sw"><i style="background:#E9EBDF"></i><b>selectionBg</b><code>#E9EBDF</code></div>
+<div class="sw"><i style="background:#151515"></i><b>selectionText</b><code>#151515</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h4</span><span data-typo="h4">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">p</span><span data-typo="p">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">a</span><span data-typo="a">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">button</span><span data-typo="button">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">ui-label</span><span data-typo="ui-label">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">small</span><span data-typo="small">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button</span><span data-comp="button" class="chip">button</span></div>
+<div class="row"><span class="label">button-primary</span><span data-comp="button-primary" class="chip">button-primary</span></div>
+<div class="row"><span class="label">button-secondary</span><span data-comp="button-secondary" class="chip">button-secondary</span></div>
+<div class="row"><span class="label">card</span><span data-comp="card" class="chip">card</span></div>
+<div class="row"><span class="label">panel</span><span data-comp="panel" class="chip">panel</span></div>
+<div class="row"><span class="label">input</span><span data-comp="input" class="chip">input</span></div>
+<div class="row"><span class="label">tag</span><span data-comp="tag" class="chip">tag</span></div>
+<div class="row"><span class="label">figure</span><span data-comp="figure" class="chip">figure</span></div>
+<div class="row"><span class="label">dialogue</span><span data-comp="dialogue" class="chip">dialogue</span></div>
+<div class="row"><span class="label">link</span><span data-comp="link" class="chip">link</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

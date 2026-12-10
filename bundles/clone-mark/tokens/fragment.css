@@ -1,0 +1,126 @@
+/* ══════════════════════════════════════════════════════════════
+   Clone Mark — 本份識別度：行內裝飾跨行時，每一段各自完整
+   🔴 必須最後載入
+
+   原站 polypane.app 有 17 條 box-decoration-break: clone（線上 CSSOM 實數），
+   三種用途，本份全收，並補上原站沒做的兩種（mark、inline code）。
+
+   規則只有一條：
+     裝飾畫在 background／padding／border-radius／box-shadow 上的行內元素，
+     一律 clone —— 換行處每一段都拿到自己的左右 padding、圓角、陰影、漸層起點。
+     要「一條帶子貫穿整句」才寫 slice，而且要寫出來（.cm-flow），不靠預設值。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── ① 連結：底線是 2px 高的背景，hover 撐滿成螢光筆 ───────────────
+   原站逐字：background: linear-gradient(mark, mark) 100% 100% / 100% 2px no-repeat;
+             padding: 2px; margin: -2px; clone; transition: background-size .25s ease-out
+   padding 2px ＋ margin -2px ＝ 盒子外擴、文字不動；clone 讓斷行處兩端也各留 2px。
+   🔴 :not(.cm-tag)：標籤也是 <a>，不排除的話 prose 規則會把底線、clone、-2px margin 全套到 inline-block 標籤上（_cm-claims ⑦ 抓到）。 */
+.cm-link,
+.cm-prose a:not(.cm-tag) {
+  color: var(--cm-link-ink);
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(var(--cm-link-mark), var(--cm-link-mark)) 100% 100% / 100% 2px no-repeat;
+  padding: 2px;
+  margin: -2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size var(--cm-ease);
+  cursor: pointer;
+}
+.cm-link:hover,
+.cm-prose a:not(.cm-tag):hover,
+.cm-link:focus-visible,
+.cm-prose a:not(.cm-tag):focus-visible {
+  background-size: 100% 100%;
+}
+/* 焦點環：outline 本來就逐段畫，不必 clone；加 offset 讓它不壓到 2px 底線 */
+.cm-link:focus-visible,
+.cm-prose a:not(.cm-tag):focus-visible {
+  outline: 2px solid var(--cm-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ── ② 漸層字（原站 punchout）：background-clip: text ＋ clone ──────
+   不 clone 時，漸層是沿「把所有行接成一行」的總寬度畫的 ⇒ 第二行拿到的是漸層的後半段。
+   clone 後每一行都從起點色開始。
+   ⚠ 原站 .Punchout 另外寫了 white-space: nowrap —— 那是「不准斷」，本份不抄（見 README 偏離）。
+   ⚠ 停點用 --cm-*-text（≥4.5）不是原站亮色（2.3～2.5）—— 見 colors.css。 */
+.cm-punch {
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--cm-green-text), var(--cm-blue-text)) text;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--cm-blue-text);              /* 不支援 clip:text 時的退路 */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.cm-punch--gold { background-image: linear-gradient(135deg, var(--cm-gold-text-a), var(--cm-gold-text-b)); }
+.cm-punch--teal { background-image: linear-gradient(135deg, var(--cm-teal-text), var(--cm-green-text)); }
+
+/* ── ③ 螢光筆 mark（原站沒有，basecamp.com 同型：oklch 底＋clone）───
+   有圓角與左右 padding 的底色塊，最怕斷行：slice 時第一行右端與第二行左端是直角、沒有 padding。 */
+.cm-mark,
+.cm-prose mark {
+  color: inherit;
+  background-color: var(--cm-mark);
+  padding: .1em .4em;
+  border-radius: .35em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.cm-mark--strong { background-color: var(--cm-mark-strong); }
+
+/* ── ④ inline code（原站有底色＋padding＋圓角但沒 clone；本份補上）── */
+.cm-code,
+.cm-prose code {
+  font-family: var(--cm-font-mono);
+  font-size: .9em;
+  background: var(--cm-code-bg);
+  padding: .15em .35em;
+  border-radius: var(--cm-radius-sm);
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ── ⑤ 刻意 slice：一條帶子貫穿整句（漸層沿整句流動）─────────────
+   這才是 slice 該出現的地方：要的就是「第二行接著第一行的顏色」。 */
+.cm-flow {
+  background: linear-gradient(90deg, var(--cm-green), var(--cm-blue)) 0 100% / 100% 3px no-repeat;
+  padding-block-end: 3px;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+}
+
+/* ── ⑥ 不會斷的東西不要寫 box-decoration-break ────────────────────
+   原站 .responsive-website-test…link 是 display: inline-block 卻寫 slice ——
+   inline-block 根本不會被切成多段，那行宣告是空的。本份的標籤就是 inline-block、什麼都不寫。 */
+.cm-tag {
+  display: inline-block;
+  color: #0069A1;                           /* 原站逐字 rgb(0,105,161)，5.68:1 */
+  background: rgba(16, 125, 181, .07);
+  border-radius: 20px;
+  padding: 4px 10px;
+  line-height: 1.25;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* ── 降級 ──────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .cm-link, .cm-prose a:not(.cm-tag) { transition: none; }
+}
+/* 強制色彩：背景畫的底線會被系統色蓋掉 ⇒ 改回真的 text-decoration，連結才認得出來 */
+@media (forced-colors: active) {
+  .cm-link, .cm-prose a:not(.cm-tag) { text-decoration: underline; background: none; }
+  .cm-punch { -webkit-text-fill-color: currentColor; background: none; }
+  .cm-mark, .cm-prose mark { background-color: Mark; color: MarkText; forced-color-adjust: none; }
+}
+@media print {
+  .cm-link, .cm-prose a:not(.cm-tag) { background: none; text-decoration: underline; }
+  .cm-punch { -webkit-text-fill-color: currentColor; background: none; color: #000; }
+}

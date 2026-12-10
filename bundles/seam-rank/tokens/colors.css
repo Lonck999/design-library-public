@@ -1,0 +1,46 @@
+/* ══════════════════════════════════════════════════════════════
+   Seam Rank — 色彩
+   拆解自 getbootstrap.com/docs/6.0（Bootstrap v6，MIT），擷取 2026-11-13，強制淺色（CAPTURE_SCHEME=light）。
+   原站的色階是 color-mix(in oklch, white|black N%, <500 那格>)；下面寫的是**真瀏覽器 computed 解析後**的 oklch
+   （_ss-orig-2026-11-13.mjs／_tmp 變數解析），hex 是 sRGB 近似（藍、綠在 sRGB 外，hex 已夾限，⚠ 只當註解看）。
+   只收淺色：capture theme-modes dualTheme false（原站有 light-dark()，但本份不捏造暗色）。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  color-scheme: light;
+
+  --sr-bg-body:  #FFFFFF;                          /* --bs-bg-body */
+  --sr-bg-1:     oklch(0.976 0.00125 245);         /* #F6F7F8  --bs-bg-1 */
+  --sr-bg-2:     oklch(0.96 0.00204 245);          /* #F1F2F3  --bs-bg-2（input-group-text 底）*/
+  --sr-bg-3:     oklch(0.92 0.00404 245);          /* #E2E5E7  --bs-bg-3 */
+  --sr-fg-body:  oklch(0.216 0.0072 245);          /* #171A1D  --bs-fg-body */
+  --sr-fg-2:     oklch(0.408 0.0136 245);          /* #444B51  --bs-fg-2 */
+  --sr-fg-3:     oklch(0.504 0.0168 245);          /* #5D666E  --bs-fg-3 */
+  --sr-border:   oklch(0.84 0.00803 245);          /* #C6CBCF  --bs-border-color（＝gray-200）*/
+  --sr-border-strong: oklch(0.76 0.01202 245);     /* #ABB2B8  --bs-secondary-border（＝gray-300，btn-outline 次要鈕的框）*/
+
+  --sr-primary:        oklch(0.6 0.24 240);        /* #0087FE  --bs-primary-base／-bg */
+  --sr-primary-fg:     oklch(0.504 0.2016 240);    /* #006AC9  --bs-primary-fg（＝blue-600）*/
+  --sr-primary-border: oklch(0.76 0.14402 240);    /* #49BCFF  --bs-primary-border */
+  --sr-primary-subtle: oklch(0.92 0.04804 240);    /* #C9EAFF  --bs-primary-bg-subtle */
+  --sr-primary-fg-emphasis: oklch(0.312 0.1248 240); /* #003D7F  --bs-primary-fg-emphasis（＝blue-800）；原站 .menu-item:hover 用它配 bg-subtle */
+  --sr-focus-ring:     oklch(0.8 0.12 240);        /* #6FC8FF  --bs-primary-focus-ring（實測 outline-color）*/
+
+  /* 🔴 偏離 #1：原站 .btn-solid.theme-primary 白字壓 --bs-primary-bg（#0087FE）＝ 3.56:1，不到 AA。
+     本份實心鈕底改用原站自己的 --bs-primary-fg（#006AC9，白字 5.38:1）；hover／active 照原站公式
+     oklch(from bg calc(l*.95) calc(c*1.1) h)／calc(l*.9) calc(c*1.15) 算 */
+  --sr-solid-bg:        var(--sr-primary-fg);
+  --sr-solid-bg-hover:  oklch(from var(--sr-solid-bg) calc(l * .95) calc(c * 1.1) h);
+  --sr-solid-bg-active: oklch(from var(--sr-solid-bg) calc(l * .9) calc(c * 1.15) h);
+  --sr-on-solid:        #FFFFFF;
+
+  --sr-success-border: oklch(0.784 0.13202 160);   /* #60D29B  --bs-success-border */
+  --sr-success-fg:     oklch(0.5376 0.1848 160);   /* #008C45  --bs-success-fg */
+  --sr-success-ring:   oklch(0.82 0.11 160);       /* #80DAAC  --bs-success-focus-ring */
+  --sr-danger-border:  oklch(0.76 0.13202 20);     /* #FA8D8E  --bs-danger-border */
+  --sr-danger-fg:      oklch(0.504 0.1848 20);     /* #B61E35  --bs-danger-fg */
+  --sr-danger-ring:    oklch(0.8 0.11 20);         /* #FDA1A0  --bs-danger-focus-ring */
+
+  --sr-shadow-inset: inset 0 1px 2px rgb(0 0 0 / .08);                                         /* --bs-box-shadow-inset（.form-control 的 --bs-control-box-shadow；computed 38 處）*/
+  --sr-shadow-lg: 0 .125rem .375rem -.0625rem rgb(0 0 0 / .05), 0 .375rem 1rem -.1875rem rgb(0 0 0 / .06),
+                  0 .75rem 2rem -.375rem rgb(0 0 0 / .07), 0 1.5rem 3.5rem -.75rem rgb(0 0 0 / .08);  /* --bs-box-shadow-lg（shadow-strength 1）*/
+}

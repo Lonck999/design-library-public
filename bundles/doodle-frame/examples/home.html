@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doodle Frame — 手繪筆記本</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  body { margin: 0; }
+  .hero { padding-block: var(--df-space-10) var(--df-space-8); text-align: center; }
+  .hero h1 { margin-bottom: var(--df-space-4); }
+  .hero p { max-width: 46ch; margin-inline: auto; margin-bottom: var(--df-space-6); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--df-space-6); }
+  section { padding-block: var(--df-space-8); }
+  section > h2 { margin-bottom: var(--df-space-6); }
+  footer.site { padding-block: var(--df-space-8); border-top: var(--df-border-width) solid var(--df-primary-light); }
+</style>
+</head>
+<body>
+
+<div class="df-container">
+  <nav class="df-nav">
+    <a class="df-nav__brand" href="#">Doodle Frame</a>
+    <div class="df-nav__links">
+      <a class="df-nav__link" href="#" aria-current="page">Home</a>
+      <a class="df-nav__link" href="ui-kit.html">UI Kit</a>
+    </div>
+  </nav>
+</div>
+
+<div class="df-container">
+
+  <div class="hero">
+    <h1>不那麼正式</h1>
+    <p>四個角的弧度都不一樣，因為手畫的每一筆都不一樣。
+       這不是把圓角調大，是把「規則」拿掉。</p>
+    <div id="hero-cta"></div>
+  </div>
+
+  <section>
+    <h2>三件事</h2>
+    <div class="grid df-hand-drawn" id="features"></div>
+  </section>
+
+  <section>
+    <div id="note"></div>
+  </section>
+
+  <section>
+    <h2>常見問題</h2>
+    <div id="faq"></div>
+  </section>
+
+  <section>
+    <h2>留個話</h2>
+    <div style="max-width: 420px" id="contact"></div>
+  </section>
+
+</div>
+
+<div class="df-container">
+  <footer class="site">
+    <p>Doodle Frame — 拆解自 <a href="https://api.example.com">getpapercss.com</a>。</p>
+  </footer>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  var D = window.DoodleFrame;
+
+  document.getElementById('hero-cta').innerHTML =
+    D.Button({ label: '開始使用', tone: 'secondary', size: 'lg' }) +
+    D.Button({ label: '看元件', href: 'ui-kit.html' });
+
+  document.getElementById('features').innerHTML =
+    D.Card({ title: '歪邊是算出來的',
+             text: '六組橢圓圓角交替使用，水平半徑與垂直半徑刻意不同，做出「筆帶過去」的弧。' }) +
+    D.Card({ title: '按下去是往下沉',
+             text: 'hover 位移 2px、陰影收緊變濃 —— 紙被按向桌面，不是元件彈起來。' }) +
+    D.Card({ title: '兩種筆跡',
+             text: '標題是簽字筆寫的大字，內文是原子筆寫的小字。合併成一支就沒有筆記感了。' });
+
+  document.getElementById('note').innerHTML =
+    D.Paper({ title: '為什麼紙是直角的？',
+              text: '因為紙是裁出來的。歪的是畫在紙上的東西 —— 框、按鈕、標籤。' +
+                    '如果連紙都歪，畫面上就沒有任何一條直線可以當參考，整體會散掉。' });
+
+  document.getElementById('faq').innerHTML =
+    D.Collapsible({ title: '半徑寫 255px 是筆誤嗎？',
+                    text: '不是。CSS 會等比縮放超出元件尺寸的半徑，縮放後四個角的比例差異仍然保留，' +
+                          '所以同一組數值套在小按鈕和大卡片上都成立。',
+                    open: true }) +
+    D.Collapsible({ title: '為什麼標題不加粗？',
+                    text: '手寫字體本身就有筆壓，再加粗會糊掉。層級靠字級拉開（80／60／40／30）。' }) +
+    D.Collapsible({ title: '彩色按鈕可以用飽和底配白字嗎？',
+                    text: '不建議。warning 的 #DDCD45 配白字對比只有 1.6，直接不合格。' +
+                          '一律用「-light 底 + -text 字 + 主階框」三件套。' });
+
+  document.getElementById('contact').innerHTML =
+    D.Field({ label: '名字', placeholder: '你叫什麼' }) +
+    D.Field({ label: '想說的話', type: 'textarea', placeholder: '……' }) +
+    D.Check({ label: '寄一份副本給我' }) +
+    D.Button({ label: '送出', tone: 'success' });
+
+  D.mount();
+</script>
+</body>
+</html>

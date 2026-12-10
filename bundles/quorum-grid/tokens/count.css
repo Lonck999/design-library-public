@@ -1,0 +1,123 @@
+/* ══════════════════════════════════════════════════════════════
+   Quorum Grid — 🔴 本份識別度：版面依「有幾個」分支（count-adaptive）
+
+   全 bundle 唯一出現數量偽類（:nth-child／:nth-last-child／:only-child／:has(> :nth-child(N))）的檔。
+   規則：
+   1. 數量分支掛在容器上（:has(> :nth-child(N):last-child) ＝ 剛好 N 個；:has(> :nth-child(N)) ＝ 至少 N 個），
+      裡面只寫自訂屬性 —— 模板、列高、每一格的位置與比例都是 token，元件 CSS 只讀 token。
+   2. 數量分支不進 @media。寬度層只在檔尾一條 @media，把 -n（窄）/-w（寬）兩組 token 接到元件讀的那一組。
+      原站把 5 個數量 × 2 個寬度各寫一條（.hri-bento-box:has(> :nth-child(5):last-child) 出現兩次，一次在 @media 裡）。
+   3. 沒有任何分支命中時（6 個以上）也有設計好的樣子：預設值就是「領頭格 2×2、其餘方格自動排」。
+      原站只寫到 5：第 6 個沒有 grid-area、模板變成 none ⇒ _bc-orig 量到 6／7 張時 10 組格子互相重疊。
+   4. 一格的位置由它是第幾個決定（:nth-child(k) → --qg-pk），不靠 class；換數量不改任何一格的 markup。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── bento：預設＝「6 個以上」那一支（也是任何數量都不會疊在一起的退路） ───────────── */
+.qg-bento {
+  --qg-areas-n: none;                 --qg-areas-w: none;
+  --qg-rows-n: none;                  --qg-rows-w: none;
+  --qg-p1-n: auto / span 2;           --qg-p1-w: span 2 / span 2;
+  --qg-p2-n: auto; --qg-p3-n: auto; --qg-p4-n: auto; --qg-p5-n: auto;
+  --qg-p2-w: auto; --qg-p3-w: auto; --qg-p4-w: auto; --qg-p5-w: auto;
+  --qg-r1-n: 1 / 1;                   --qg-r1-w: auto;
+  --qg-r2-n: 6 / 7; --qg-r3-n: 6 / 7; --qg-r4-n: 6 / 7; --qg-r5-n: 6 / 7;
+  --qg-rs-w: 1 / 1;                   /* 寬層：領頭格以外一律方格 ⇒ 領頭 2×2 ＝ 兩格加一個 gap 的正方形；剛好 2～5 個時改 auto（跟著模板拉伸） */
+  --qg-rs-n: 6 / 7;                   /* 窄層第 6 格以後 */
+}
+
+/* 剛好 1 個：窄層正方形；寬層整列 12:7（原站 1440 寬 1 張時高 1568 —— 是 2～5 張的兩倍，本份壓回同一個高度級） */
+.qg-bento:has(> :nth-child(1):last-child) {
+  --qg-areas-n: "a a";                --qg-areas-w: "a a a a";
+  --qg-p1-n: a; --qg-p1-w: a;
+  --qg-r1-n: 1 / 1;                   --qg-r1-w: 12 / 7;
+}
+/* 剛好 2 個 */
+.qg-bento:has(> :nth-child(2):last-child) {
+  --qg-areas-n: "a a" "b b";          --qg-areas-w: "a a b b";
+  --qg-p1-n: a; --qg-p2-n: b;         --qg-p1-w: a; --qg-p2-w: b;
+  --qg-r1-n: 1 / 1; --qg-r2-n: 1 / 1; --qg-r1-w: 6 / 7; --qg-rs-w: auto;
+}
+/* 剛好 3 個（原站寬層 3 張高 1164、2／4／5 張都是 777 —— 本份 3 張也由領頭格 6:7 決定，回到 777） */
+.qg-bento:has(> :nth-child(3):last-child) {
+  --qg-areas-n: "a a" "b c";          --qg-areas-w: "a a b b" "a a c c";
+  --qg-p1-n: a; --qg-p2-n: b; --qg-p3-n: c;
+  --qg-p1-w: a; --qg-p2-w: b; --qg-p3-w: c;
+  --qg-r1-n: 1 / 1; --qg-r2-n: 6 / 7; --qg-r3-n: 6 / 7; --qg-r1-w: 6 / 7; --qg-rs-w: auto;
+}
+/* 剛好 4 個 */
+.qg-bento:has(> :nth-child(4):last-child) {
+  --qg-areas-n: "a a" "b b" "c d";    --qg-areas-w: "a a b b" "a a c d";
+  --qg-p1-n: a; --qg-p2-n: b; --qg-p3-n: c; --qg-p4-n: d;
+  --qg-p1-w: a; --qg-p2-w: b; --qg-p3-w: c; --qg-p4-w: d;
+  --qg-r1-n: 1 / 1; --qg-r2-n: 1 / 1; --qg-r3-n: 6 / 7; --qg-r4-n: 6 / 7; --qg-r1-w: 6 / 7; --qg-rs-w: auto;
+}
+/* 剛好 5 個：c、d 錯開半格（窄層第 3 列 1rem ＝ 原站量到的 16px；寬層 1fr 1fr 2fr ≈ 原站 184／186／382） */
+.qg-bento:has(> :nth-child(5):last-child) {
+  --qg-areas-n: "a a" "b c" "d c" "d e";  --qg-areas-w: "a a b c" "a a d c" "a a d e";
+  --qg-rows-n: auto auto 1rem auto;       --qg-rows-w: 1fr 1fr 2fr;
+  --qg-p1-n: a; --qg-p2-n: b; --qg-p3-n: c; --qg-p4-n: d; --qg-p5-n: e;
+  --qg-p1-w: a; --qg-p2-w: b; --qg-p3-w: c; --qg-p4-w: d; --qg-p5-w: e;
+  --qg-r1-n: 1 / 1; --qg-r2-n: 1 / 1; --qg-r3-n: auto; --qg-r4-n: auto; --qg-r5-n: 1 / 1; --qg-r1-w: 6 / 7; --qg-rs-w: auto;
+}
+
+/* 每一格「是第幾個」→ 讀哪一組 token（位置偽類，不是數量偽類；放這裡是為了讓 :nth-child 只出現在一個檔） */
+.qg-bento > :nth-child(1) { grid-area: var(--qg-p1); aspect-ratio: var(--qg-r1); }
+.qg-bento > :nth-child(2) { grid-area: var(--qg-p2); aspect-ratio: var(--qg-r2); }
+.qg-bento > :nth-child(3) { grid-area: var(--qg-p3); aspect-ratio: var(--qg-r3); }
+.qg-bento > :nth-child(4) { grid-area: var(--qg-p4); aspect-ratio: var(--qg-r4); }
+.qg-bento > :nth-child(5) { grid-area: var(--qg-p5); aspect-ratio: var(--qg-r5); }
+.qg-bento > :nth-child(n + 6) { grid-area: auto / auto / auto / span var(--qg-tail-span); aspect-ratio: var(--qg-tail-ratio); }
+
+/* 6 張以上：最後一列補滿（經典數量查詢 —— 從「第幾個」與「倒數第幾個」同時成立推出餘數）
+   寬層 4 欄、領頭格佔 4 個格位 ⇒ 第 6 張起每 4 張一列；餘 1 張 ⇒ 那張跨 4 欄、餘 2 ⇒ 各跨 2、餘 3 ⇒ 第一張跨 2。
+   窄層 2 欄、領頭格佔一整列 ⇒ 第 2 張起每 2 張一列；第 6 張以後落單的那張跨 2 欄。
+   沒有這段時，6 張的寬層第三列只有一張、右邊空 3 格（第一版 Q6 的格子座標印出來才看到）。 */
+.qg-bento > :nth-child(4n + 6):last-child { --qg-tail-span-w: 4; --qg-tail-ratio-w: 4 / 1; }
+.qg-bento > :nth-child(4n + 6):nth-last-child(2),
+.qg-bento > :nth-child(4n + 6):nth-last-child(2) + * { --qg-tail-span-w: 2; --qg-tail-ratio-w: 2 / 1; }
+.qg-bento > :nth-child(4n + 6):nth-last-child(3) { --qg-tail-span-w: 2; --qg-tail-ratio-w: 2 / 1; }
+.qg-bento > :nth-child(2n + 6):last-child { --qg-tail-span-n: 2; --qg-tail-ratio-n: 12 / 7; }
+
+/* ── 輪播：只有一張時，收掉只為「多張」存在的東西（原站 .listing-dot-indicator__dot-container:only-child
+      { visibility: hidden }、.hnf-overflow-carousel__content:has(> :only-child) { grid-auto-columns: 100% }） ── */
+.qg-rail { --qg-rail-col: calc((100% - var(--qg-gap)) / 1.25); --qg-rail-nav: flex; }
+.qg-rail:has(.qg-rail__track > :only-child) { --qg-rail-col: 100%; --qg-rail-nav: none; }
+
+/* ── 麵包屑：窄層只留上一層（:nth-last-child(2)）當返回連結；寬層全列，超過 4 層時中間收成「…」
+      原站窄層靠 server 在中間項目加 --expandable class 再 display:none —— 本份改由數量決定，markup 不帶 class ── */
+.qg-crumbs { --qg-crumb-mid: flex; --qg-crumb-gap-mark: ""; }
+.qg-crumbs:has(> :nth-child(5)) { --qg-crumb-mid: none; --qg-crumb-gap-mark: "\00a0\2026\00a0\203A"; }   /* 「› … ›」：第一項後面接省略號與下一個分隔符 */
+/* 每一項先拿「一般項」的 token，再依位置覆寫；display／::before／::after 在 layout.css 只讀這四個 token */
+.qg-crumbs > li { --qg-crumb-show: var(--qg-crumb-rest); --qg-crumb-sep: "›"; --qg-crumb-back: none; --qg-crumb-tail: ""; }
+.qg-crumbs > li:not(:first-child):nth-last-child(n + 3) { --qg-crumb-show: var(--qg-crumb-mid-on); }
+.qg-crumbs > li:first-child:nth-last-child(n + 3) { --qg-crumb-tail: var(--qg-crumb-gap-mark); }
+.qg-crumbs > li:nth-last-child(2) { --qg-crumb-show: flex; --qg-crumb-sep: var(--qg-crumb-sep-parent); --qg-crumb-back: var(--qg-crumb-back-mark); }
+.qg-crumbs > li:last-child { --qg-crumb-show: var(--qg-crumb-last); --qg-crumb-sep: none; }
+
+/* ── 寬度層：唯一的 @media。只把 -n／-w 接到元件讀的那一組；裡面沒有任何數量偽類 ── */
+.qg-bento {
+  --qg-cols: 2;
+  --qg-areas: var(--qg-areas-n); --qg-rows: var(--qg-rows-n);
+  --qg-p1: var(--qg-p1-n); --qg-p2: var(--qg-p2-n); --qg-p3: var(--qg-p3-n); --qg-p4: var(--qg-p4-n); --qg-p5: var(--qg-p5-n);
+  --qg-r1: var(--qg-r1-n); --qg-r2: var(--qg-r2-n); --qg-r3: var(--qg-r3-n); --qg-r4: var(--qg-r4-n); --qg-r5: var(--qg-r5-n);
+  --qg-rs: var(--qg-rs-n);
+}
+.qg-bento > * { --qg-tail-span: var(--qg-tail-span-n, 1); --qg-tail-ratio: var(--qg-tail-ratio-n, var(--qg-rs)); }
+.qg-crumbs {
+  --qg-crumb-rest: none; --qg-crumb-mid-on: none; --qg-crumb-last: none;
+  --qg-crumb-back-mark: "‹"; --qg-crumb-sep-parent: none;
+}
+@media screen and (width >= 56.25em) {
+  .qg-bento {
+    --qg-cols: 4;
+    --qg-areas: var(--qg-areas-w); --qg-rows: var(--qg-rows-w);
+    --qg-p1: var(--qg-p1-w); --qg-p2: var(--qg-p2-w); --qg-p3: var(--qg-p3-w); --qg-p4: var(--qg-p4-w); --qg-p5: var(--qg-p5-w);
+    --qg-r1: var(--qg-r1-w); --qg-r2: var(--qg-rs-w); --qg-r3: var(--qg-rs-w); --qg-r4: var(--qg-rs-w); --qg-r5: var(--qg-rs-w);
+    --qg-rs: var(--qg-rs-w);
+  }
+  .qg-bento > * { --qg-tail-span: var(--qg-tail-span-w, 1); --qg-tail-ratio: var(--qg-tail-ratio-w, var(--qg-rs)); }
+  .qg-crumbs {
+    --qg-crumb-rest: flex; --qg-crumb-mid-on: var(--qg-crumb-mid); --qg-crumb-last: flex;
+    --qg-crumb-back-mark: none; --qg-crumb-sep-parent: "›";
+  }
+}

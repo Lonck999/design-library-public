@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pointer Branch — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* ⚠️ 本頁自己的版面樣式一律用 token，不寫死顏色 ——
+        G-42：example 頁裡寫死的顏色不會跟著主題走。 */
+  body { padding: var(--pb-space-32) var(--pb-space-24); }
+  .kit { max-width: var(--pb-container); margin-inline: auto; }
+  .kit > section { margin-block: var(--pb-space-32); }
+  .kit h2 {
+    font-size: var(--pb-text-h3);
+    border-bottom: var(--pb-border-w) solid var(--pb-border);
+    padding-bottom: var(--pb-space-8);
+    margin-bottom: var(--pb-space-16);
+  }
+  .note {
+    font-family: var(--pb-font-mono);
+    font-size: var(--pb-text-code);
+    line-height: 20px;
+    color: var(--pb-ink-muted);
+    margin-block: var(--pb-space-8) 0;
+    max-width: var(--pb-measure);
+  }
+  .specimen {
+    display: flex; flex-wrap: wrap; gap: var(--pb-space-16);
+    align-items: center;
+  }
+  .pair {
+    display: grid;
+    gap: var(--pb-space-16);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+  .pair > div {
+    padding: var(--pb-space-16);
+    border: var(--pb-border-w) solid var(--pb-border);
+    border-radius: var(--pb-radius-8);
+  }
+  .pair h3 {
+    font-size: var(--pb-text-sm);
+    font-family: var(--pb-font-mono);
+    margin-bottom: var(--pb-space-12);
+  }
+  .listdemo { display: grid; }
+  .swatches { display: flex; flex-wrap: wrap; gap: var(--pb-space-12); }
+  .sw { display: grid; gap: var(--pb-space-4); font-size: var(--pb-text-code); }
+  .sw i {
+    display: block; inline-size: 5rem; block-size: 3rem;
+    border: var(--pb-border-w) solid var(--pb-border);
+    border-radius: var(--pb-radius-4);
+  }
+  .sw code { font-family: var(--pb-font-mono); color: var(--pb-ink-muted); }
+  /* 把命中區的實際高度畫出來 —— 它會隨 pointer 分支改變 */
+  .ruler {
+    display: grid; place-items: center;
+    inline-size: 12rem;
+    background-color: var(--pb-c1);
+    border-radius: var(--pb-radius-4);
+    font-family: var(--pb-font-mono);
+    font-size: var(--pb-text-code);
+  }
+  .wide { inline-size: 40rem; max-inline-size: 100%; }
+  .widecontent { inline-size: 64rem; padding: var(--pb-space-12); }
+</style>
+</head>
+<body>
+<main class="kit">
+
+  <h1>Pointer Branch</h1>
+  <p class="pb-prose">
+    拆解自 <a class="pb-link" href="https://api.example.com/react/components/select" data-comp="link">base-ui.com</a>（Base UI 官方文件站）。
+    風格分類 <code>input-capability</code> —— 第 2 份（2/2）。
+  </p>
+  <p class="pb-prose">
+    <strong>每一條依賴 hover 的樣式，都必須有一條「不能 hover 時」的對應寫法。</strong>
+    不是少給效果，是換一條路徑。
+  </p>
+
+  <!-- ══ 🔴 這一區最重要：本份的識別度在一般瀏覽下看不見 ══ -->
+  <section>
+    <h2>① 當下偵測到的裝置能力</h2>
+    <dl class="pb-cap" data-comp="cap">
+      <dt>hover 能力</dt>
+      <dd data-cap="hover"></dd>
+      <dt>主要指標精度</dt>
+      <dd data-cap="pointer"></dd>
+      <dt>任一指標精度</dt>
+      <dd data-cap="any"></dd>
+    </dl>
+    <p class="note">
+      🔴 這三個值由純 CSS 的 <code>content</code> ＋ 能力查詢產生，<strong>沒有用 JS</strong>。
+      用 JS 顯示會削弱主張 —— 那變成「JS 偵測得到」而不是「CSS 自己就知道」。<br>
+      ⚠️ 在桌機開發者工具切換「裝置模擬」，這三行會跟著變，
+      而下面所有元件的行為也會跟著換路徑。
+    </p>
+  </section>
+
+  <!-- ══ 分支成對 ══ -->
+  <section>
+    <h2>② 按鈕：hover 兩段式 ↔ 觸控直接給重的那階</h2>
+    <div class="specimen">
+      <button class="pb-btn" data-comp="button" type="button">Ghost 按鈕</button>
+      <button class="pb-btn pb-btn--solid" data-comp="button-solid" type="button">實底按鈕</button>
+      <button class="pb-btn" data-comp="button" type="button" disabled>停用</button>
+      <button class="pb-icon-btn" data-comp="icon-button" type="button" aria-label="清除">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M2 2 L10 10 M10 2 L2 10"/>
+        </svg>
+      </button>
+    </div>
+    <p class="note">
+      🔴 <strong>全部透明底、無邊框</strong>（忠實還原原站實測：
+      TypeRefTrigger 79 顆 / GhostButton 36 顆 / SideNavLink 55 顆 / DemoTab 8 顆，
+      <strong>底色全是 <code>rgba(0,0,0,0)</code></strong>）。<br>
+      ⇒ 靜止狀態完全沒有外觀，存在感<strong>全部來自互動回饋</strong> ——
+      這正是「hover 不能用時必須換路徑」在這個站特別關鍵的理由：
+      一顆透明底無邊框的按鈕，連按壓回饋都沒有的話，
+      在觸控裝置上<strong>與純文字無法區分</strong>。
+    </p>
+    <div class="pair">
+      <div>
+        <h3>@media (hover: hover)</h3>
+        <p class="note">
+          hover → <code>--pb-c1</code>（輕：游標只是經過）<br>
+          active → <code>--pb-c2</code>（重：真的按下）<br>
+          過渡 75ms ＋ <strong>延遲 25ms</strong>（游標快速掠過時不閃底色）
+        </p>
+      </div>
+      <div>
+        <h3>@media not (hover: hover)</h3>
+        <p class="note">
+          🔴 <strong>跳過 c1，active 直接給 c2</strong>（重的那階）<br>
+          理由：手指會遮住元件本體，輕微變化在手指底下看不見；
+          而且觸控沒有「經過」這個中間態。<br>
+          <strong>按壓不延遲</strong>（<code>--pb-dur-press: 0ms</code>）。
+        </p>
+      </div>
+    </div>
+    <p class="note">
+      ⚠️ <code>not (hover: hover)</code> 不等於 <code>(hover: none)</code>：
+      前者在<strong>瀏覽器不認識 hover 特性時也成立</strong>（整個查詢為 false ⇒ not 為 true）。
+      所以它是保守側 —— 不確定的裝置會拿到觸控那套，
+      而觸控那套在滑鼠上仍然可用（<code>:active</code> 滑鼠也有），反過來不成立。
+      🔴 這個方向性是刻意的，不是寫法偏好。
+    </p>
+  </section>
+
+  <!-- ══ 命中區 ══ -->
+  <section>
+    <h2>③ 命中區：由指標精度決定，不是視窗寬度</h2>
+    <div class="specimen">
+      <div class="ruler pb-hit" data-comp="hit">min-height 跟著 pointer 走</div>
+    </div>
+    <p class="note">
+      實測原站：<code>pointer: fine</code> 下 28px、<code>pointer: coarse</code> 下 36px
+      （原站 <code>2.25rem</code>）。<br>
+      🔴 <strong>視窗寬度在兩輪量測中都是 1440px</strong> ——
+      所以高度的改變只能來自能力查詢，不是 RWD。
+      若不固定視窗，「按鈕變高」可能只是換版造成的，
+      那就會變成拿錯的證據支持對的結論。
+    </p>
+  </section>
+
+  <!-- ══ 格線重分配 ══ -->
+  <section>
+    <h2>④ 列表項：格線重新分配，不是等比放大</h2>
+    <div class="pb-popup" data-comp="popup" style="max-width:20rem">
+      <div class="listdemo">
+        <a class="pb-item" data-comp="item" href="#" aria-selected="true">
+          <span aria-hidden="true">✓</span><span></span><span></span><span>Apple（已選）</span><span></span>
+        </a>
+        <a class="pb-item" data-comp="item" href="#">
+          <span></span><span></span><span></span><span>Banana</span><span>⌘B</span>
+        </a>
+        <a class="pb-item" data-comp="item" href="#">
+          <span></span><span></span><span></span><span>Cherry</span><span>⌘C</span>
+        </a>
+      </div>
+    </div>
+    <p class="note">
+      實測兩輪 computed（同一個 <code>.SelectItem</code>，兩輪都先點開同一個 listbox）：<br>
+      <code>pointer: fine</code> &nbsp;→&nbsp; <code>10px 16px 6px auto 28px</code>，字級 13px，高 28px<br>
+      <code>pointer: coarse</code> → <code>8px 16px 8px auto 24px</code>，字級 15px，高 36px<br>
+      🔴 前導留白<strong>縮小</strong>（10→8）、圖示與文字的間隙<strong>放大</strong>（6→8）、
+      尾欄<strong>縮小</strong>（28→24）<br>
+      ⇒ <strong>不是等比放大</strong>，是把空間從裝飾欄挪給命中與文字。
+    </p>
+    <p class="note">
+      ⚠️ 鋪底用 <code>::before</code> 而不是 <code>background-color</code>，
+      因為項目之間有 inset 的留白（<code>inset-inline: var(--pb-space-4)</code>）——
+      直接上底色會鋪到容器邊緣，壓掉那個留白。實測原站就是這樣做的。
+    </p>
+  </section>
+
+  <!-- ══ any-pointer ══ -->
+  <section>
+    <h2>⑤ 輸入框：用 any-pointer 不用 pointer</h2>
+    <div class="specimen">
+      <label>
+        <span class="pb-visually-hidden">示範輸入框</span>
+        <input class="pb-field" data-comp="field" type="text" placeholder="字級跟著 any-pointer 走">
+      </label>
+    </div>
+    <p class="note">
+      實測兩輪（number-field 頁的 demo input，視窗寬度兩輪皆 1440px）：<br>
+      <code>any-pointer: fine</code> → 14px / 行高 20px&nbsp;&nbsp;·&nbsp;&nbsp;
+      <code>any-pointer: coarse</code> → <strong>16px</strong> / 行高 24px
+    </p>
+    <p class="note">
+      🔴 <strong>16px 是硬門檻不是風格</strong>：iOS Safari 對 &lt;16px 的輸入框
+      會在聚焦時自動縮放整頁，而縮放之後版面就回不去了。<br>
+      🔴 <strong>為什麼用 <code>any-pointer</code> 而不是 <code>pointer</code></strong>：
+      <code>pointer</code> 問「主要裝置是哪個」，<code>any-pointer</code> 問「有沒有任一個」。
+      筆電接觸控螢幕時 <code>pointer: fine</code> 但 <code>any-pointer: coarse</code> ——
+      用 <code>pointer</code> 的話那台機器會拿到 14px，
+      而使用者真的用手指點下去時整頁就被縮放了。
+    </p>
+    <p class="note">
+      ⚠️ 上一段關於「混合裝置」的敘述是<strong>規格推論，不是實測</strong> ——
+      headless 的觸控模擬是整組切換的，
+      做不出 <code>pointer: fine</code> ＋ <code>any-pointer: coarse</code> 這個組合（工具限制）。
+      <strong>實測到的只有「這個分支真的生效」（14px → 16px）。</strong>
+    </p>
+  </section>
+
+  <!-- ══ 手勢分軸 ══ -->
+  <section>
+    <h2>⑥ 手勢：分軸授權，不是整頁攔截</h2>
+    <div class="pb-scroll-x" data-comp="scroll-x">
+      <div class="widecontent" style="inline-size:64rem">
+        <code>touch-action: pan-x</code> —— 橫向給這個容器，
+        <strong>縱向留給瀏覽器</strong>。在這塊區域上往下滑，整頁仍然會捲動。
+      </div>
+    </div>
+    <p class="note">
+      🔴 JS 的 <code>preventDefault</code> 做不到這件事 ——
+      它只能選擇攔或不攔，攔了就整個方向都不能用。<br>
+      ⚠️ 反向立場：<code>body</code> 的 <code>touch-action</code> 明寫 <code>auto</code>
+      （實測原站就是 auto）。整頁攔手勢正是本份要反對的做法，
+      所以明寫出來而不是留白 —— 留白看不出立場，寫出來才能被驗證。
+    </p>
+    <p class="note">
+      <code>overscroll-behavior-x: contain</code> —— 捲到頭不要把整頁往後拉。
+      實測原站 <code>.DemoPlayground</code> 就是這個值。
+    </p>
+  </section>
+
+  <!-- ══ 捲軸 ══ -->
+  <section>
+    <h2>⑦ 捲軸用標準屬性</h2>
+    <div class="pb-scroll-y" data-comp="scroll-y">
+      <p>捲軸用 <code>scrollbar-width: thin</code> ＋ <code>scrollbar-color</code>。</p>
+      <p>原站實測有 <strong>6 處 <code>::-webkit-scrollbar</code></strong>（舊做法、只有 Blink 支援），
+         本 bundle <strong>0 處</strong>。</p>
+      <p>⚠️ 誠實記錄：原站的 <code>scrollbar-gutter</code> 是 <strong>0 處</strong> ——
+         第 1 份（radix-input）有 2 處。這是本份的空洞，不補。</p>
+      <p>&nbsp;</p><p>&nbsp;</p><p>（撐高讓捲軸出現）</p>
+    </div>
+  </section>
+
+  <!-- ══ 偏好層 ══ -->
+  <section>
+    <h2>⑧ 能力層與偏好層互不取代</h2>
+    <p class="note">
+      <code>prefers-reduced-motion</code> 是<strong>偏好</strong>（使用者選的），
+      <code>pointer</code> / <code>hover</code> 是<strong>能力</strong>（硬體決定的）。<br>
+      🔴 關掉動態會讓 transition 歸 0s，但<strong>命中區仍然是 36px</strong> ——
+      那是兩件無關的事。<br>
+      ⚠️ 「偏好層把能力層蓋掉」是個很容易發生又完全看不出來的 bug，
+      所以驗證腳本對它有專門一條斷言。
+    </p>
+  </section>
+
+  <!-- ══ 色票 ══ -->
+  <section>
+    <h2>⑨ 互動層：成對的兩階</h2>
+    <div class="swatches">
+      <span class="sw"><i style="background-color:var(--pb-c1)"></i><code>--pb-c1</code> 輕 / hover</span>
+      <span class="sw"><i style="background-color:var(--pb-c2)"></i><code>--pb-c2</code> 重 / active</span>
+      <span class="sw"><i style="background-color:var(--pb-c3)"></i><code>--pb-c3</code> 最重 / 圖示鈕</span>
+      <span class="sw"><i style="background-color:var(--pb-bg-subtle)"></i><code>--pb-bg-subtle</code></span>
+      <span class="sw"><i style="background-color:var(--pb-bg-raised)"></i><code>--pb-bg-raised</code></span>
+    </div>
+    <p class="note">
+      🔴 <strong>為什麼互動層必須有兩階</strong>：
+      能 hover 的裝置走 c1 → c2（兩段式回饋）；
+      不能 hover 的裝置<strong>跳過 c1 直接用 c2</strong>（它沒有「經過」這件事）。<br>
+      ⇒ 只有一階的話，觸控的按壓回饋會跟桌機的 hover 一樣輕，
+      在手指遮住元件的情況下幾乎看不見。
+      <strong>這是本份的色彩必須分兩階的唯一理由。</strong>
+    </p>
+  </section>
+
+</main>
+</body>
+</html>

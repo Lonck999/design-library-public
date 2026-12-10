@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="cb-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chain Brake — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="cb-page">
+
+<header class="cb-header">
+  <div class="cb-container" style="display:flex;align-items:center;gap:16px;width:100%">
+    <span class="cb-header__brand">Chain&nbsp;Brake</span>
+    <span class="cb-tag">UI Kit</span>
+    <nav class="cb-header__nav">
+      <a href="home.html">回首頁</a>
+      <a href="#theme">主題</a>
+    </nav>
+  </div>
+</header>
+
+<div class="cb-container">
+<main class="cb-main">
+
+  <section class="cb-section">
+    <div class="cb-section__head">
+      <h1>UI Kit</h1>
+      <p class="cb-text-muted">
+        所有元件與 token。切換主題用右上的鍵 ——
+        捲軸的顏色會跟著換，因為它也是 token。
+      </p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="cb-btn cb-btn--primary" data-theme-set="dark">深色</button>
+      <button type="button" class="cb-btn cb-btn--ghost" data-theme-set="light">淺色</button>
+      <button type="button" class="cb-btn" data-theme-set="system">跟隨系統</button>
+      <span class="cb-tag cb-tag--accent" id="theme-now">—</span>
+    </div>
+  </section>
+
+  <!-- ── 按鈕 ── -->
+  <section class="cb-section">
+    <div class="cb-section__head"><h2>按鈕</h2>
+      <p class="cb-section__note">
+        實測：字級 14px / 行高 20px / 字重 500 / 圓角 8px / 最小高 36px。
+      </p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button type="button" class="cb-btn cb-btn--primary">Primary</button>
+      <button type="button" class="cb-btn">Default</button>
+      <button type="button" class="cb-btn cb-btn--ghost">Ghost</button>
+      <button type="button" class="cb-btn cb-btn--danger">Danger</button>
+      <button type="button" class="cb-btn cb-btn--primary cb-btn--pill">Pill</button>
+      <button type="button" class="cb-btn" disabled>Disabled</button>
+    </div>
+  </section>
+
+  <!-- ── 標籤 ── -->
+  <section class="cb-section">
+    <div class="cb-section__head"><h2>標籤</h2></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <span class="cb-tag">Default</span>
+      <span class="cb-tag cb-tag--accent">Accent</span>
+      <span class="cb-tag">contain</span>
+      <span class="cb-tag">stable</span>
+      <span class="cb-tag">clip</span>
+    </div>
+  </section>
+
+  <!-- ── 卡片 ── -->
+  <section class="cb-section">
+    <div class="cb-section__head"><h2>卡片</h2></div>
+    <div class="cb-grid">
+      <article class="cb-card">
+        <h3 class="cb-card__title">圓角 16px</h3>
+        <p class="cb-card__body">實測圓角尺標 0 / 6 / 8 / 12 / 16 / 20 / 24 ＋ pill。</p>
+      </article>
+      <article class="cb-card">
+        <h3 class="cb-card__title">間距基數 4px</h3>
+        <p class="cb-card__body">
+          實測尺標含 2 / 6 / 10 三個半階 —— 照抄而不是四捨五入成「漂亮的尺標」。
+        </p>
+      </article>
+      <article class="cb-card">
+        <h3 class="cb-card__title">單一字族</h3>
+        <p class="cb-card__body">
+          原站只有 Inter（83 處，無 mono stack）。本 bundle 不內嵌字型。
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── 捲動容器的四種變體 ── -->
+  <section class="cb-section">
+    <div class="cb-section__head">
+      <h2>捲動容器（本 bundle 的主角）</h2>
+      <p class="cb-section__note">
+        四種變體。每一個下面都有唯讀的量測面板 ——
+        🔴 最後一行「真的可捲」是重點：宣告在不可捲的元素上完全沒有效果。
+      </p>
+    </div>
+
+    <div class="cb-grid">
+      <article class="cb-card">
+        <h3 class="cb-card__title">contain（原站 11 處的值）</h3>
+        <div class="cb-scroll-contain cb-scrollbar" id="k-contain" tabindex="0"
+             style="max-height:150px;display:grid;gap:8px;align-content:start;padding:12px;border:1px solid var(--cb-line);border-radius:12px">
+          <div class="cb-feed__item">捲到底之後祖先不動</div>
+          <div class="cb-feed__item">保留 overscroll 效果</div>
+          <div class="cb-feed__item">（Android 下拉更新仍可用）</div>
+          <div class="cb-feed__item">鍵盤 PageDown 正常</div>
+          <div class="cb-feed__item">沒有任何 JS 攔事件</div>
+          <div class="cb-feed__item">第六行</div>
+          <div class="cb-feed__item">第七行</div>
+        </div>
+        <dl class="cb-readout" data-readout-for="k-contain" style="margin-top:12px">
+          <dt>overscroll-behavior</dt><dd data-cb="ob">—</dd>
+          <dt>scrollbar-gutter</dt><dd data-cb="gutter">—</dd>
+          <dt>overflow-anchor</dt><dd data-cb="anchor">—</dd>
+          <dt>真的可捲</dt><dd data-cb="scrollable">—</dd>
+        </dl>
+      </article>
+
+      <article class="cb-card">
+        <h3 class="cb-card__title">contain ＋ gutter stable（本 bundle 延伸）</h3>
+        <div class="cb-scroll-contain cb-scrollbar" id="k-stable"
+             data-cb-scrollbar-gutter="stable" tabindex="0"
+             style="max-height:150px;display:grid;gap:8px;align-content:start;padding:12px;border:1px solid var(--cb-line);border-radius:12px">
+          <div class="cb-feed__item">槽永遠佔著位置</div>
+          <div class="cb-feed__item">內容變長時版面不橫跳</div>
+          <div class="cb-feed__item">代價：不滿一頁時也留著</div>
+          <div class="cb-feed__item">原站沒做這件事</div>
+          <div class="cb-feed__item">stable 在原站出現 0 次</div>
+          <div class="cb-feed__item">第六行</div>
+          <div class="cb-feed__item">第七行</div>
+        </div>
+        <dl class="cb-readout" data-readout-for="k-stable" style="margin-top:12px">
+          <dt>overscroll-behavior</dt><dd data-cb="ob">—</dd>
+          <dt>scrollbar-gutter</dt><dd data-cb="gutter">—</dd>
+          <dt>overflow-anchor</dt><dd data-cb="anchor">—</dd>
+          <dt>真的可捲</dt><dd data-cb="scrollable">—</dd>
+        </dl>
+      </article>
+
+      <article class="cb-card">
+        <h3 class="cb-card__title">邊緣淡出（原站 scroll-shadow）</h3>
+        <div class="cb-scroll-shadow" id="k-shadow" tabindex="0"
+             style="max-height:150px;display:grid;gap:8px;align-content:start;padding:12px;border:1px solid var(--cb-line);border-radius:12px">
+          <div class="cb-feed__item">用 mask-image 不是疊漸層 div</div>
+          <div class="cb-feed__item">疊 div 會蓋住捲軸</div>
+          <div class="cb-feed__item">也會吃掉點擊</div>
+          <div class="cb-feed__item">而且 gutter stable 時位置對不上</div>
+          <div class="cb-feed__item">借用原站兩組 keyframes</div>
+          <div class="cb-feed__item">其餘 25 組不搬（會稀釋識別度）</div>
+          <div class="cb-feed__item">第七行</div>
+        </div>
+        <dl class="cb-readout" data-readout-for="k-shadow" style="margin-top:12px">
+          <dt>overscroll-behavior</dt><dd data-cb="ob">—</dd>
+          <dt>scrollbar-gutter</dt><dd data-cb="gutter">—</dd>
+          <dt>overflow-anchor</dt><dd data-cb="anchor">—</dd>
+          <dt>真的可捲</dt><dd data-cb="scrollable">—</dd>
+        </dl>
+      </article>
+
+      <article class="cb-card">
+        <h3 class="cb-card__title">🔴 反例：宣告了但不可捲</h3>
+        <p class="cb-card__body">
+          這個容器帶著 <code>overscroll-behavior: contain</code>，
+          但內容只有兩行、沒有超出 ——
+          <strong>宣告完全沒有效果</strong>，而 CSS 看起來完全正確。
+        </p>
+        <div class="cb-scroll-contain cb-scrollbar" id="k-inert"
+             style="max-height:150px;display:grid;gap:8px;align-content:start;padding:12px;border:1px dashed var(--cb-danger);border-radius:12px">
+          <div class="cb-feed__item">只有兩行</div>
+          <div class="cb-feed__item">所以不可捲</div>
+        </div>
+        <dl class="cb-readout" data-readout-for="k-inert" style="margin-top:12px">
+          <dt>overscroll-behavior</dt><dd data-cb="ob">—</dd>
+          <dt>scrollbar-gutter</dt><dd data-cb="gutter">—</dd>
+          <dt>overflow-anchor</dt><dd data-cb="anchor">—</dd>
+          <dt>真的可捲</dt><dd data-cb="scrollable">—</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── 橫向 ── -->
+  <section class="cb-section">
+    <div class="cb-section__head">
+      <h2>單軸截斷</h2>
+      <p class="cb-section__note">
+        橫向輪播只截橫向，縱向仍要能帶動整頁 ——
+        <code>overscroll-behavior-x: contain</code>。
+      </p>
+    </div>
+    <div class="cb-scroll-contain-x cb-scrollbar" id="k-x"
+         style="display:flex;gap:12px;padding:12px;border:1px solid var(--cb-line);border-radius:12px">
+      <div class="cb-feed__item" style="min-width:200px">卡片 1</div>
+      <div class="cb-feed__item" style="min-width:200px">卡片 2</div>
+      <div class="cb-feed__item" style="min-width:200px">卡片 3</div>
+      <div class="cb-feed__item" style="min-width:200px">卡片 4</div>
+      <div class="cb-feed__item" style="min-width:200px">卡片 5</div>
+      <div class="cb-feed__item" style="min-width:200px">卡片 6</div>
+      <div class="cb-feed__item" style="min-width:200px">卡片 7</div>
+    </div>
+  </section>
+
+  <!-- ── 表格 ── -->
+  <section class="cb-section">
+    <div class="cb-section__head"><h2>表格（橫向捲動 ＋ sticky 表頭）</h2></div>
+    <div class="cb-table-wrap">
+      <div class="cb-table-scroll cb-scrollbar">
+        <table class="cb-table">
+          <thead><tr>
+            <th>屬性</th><th>取代了什麼</th><th>選錯時的症狀</th><th>原站用量</th>
+          </tr></thead>
+          <tbody>
+            <tr><td>overscroll-behavior</td><td>wheel/touchmove 的 preventDefault</td><td>iOS 上完全無效</td><td>11 處</td></tr>
+            <tr><td>overflow-anchor</td><td>存還原 scrollTop 的補償</td><td>永遠慢一帧</td><td>0 處</td></tr>
+            <tr><td>scrollbar-gutter</td><td>量捲軸寬度補 padding</td><td>overlay 平台量到 0</td><td>22 處</td></tr>
+            <tr><td>overflow: clip</td><td>overflow: hidden</td><td>意外變成捲動容器</td><td>12 處</td></tr>
+            <tr><td>scroll-padding</td><td>手算 sticky header 高度</td><td>錨點躲在 header 下</td><td>4 處</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 浮層與抽屜 ── -->
+  <section class="cb-section">
+    <div class="cb-section__head"><h2>浮層與抽屜</h2></div>
+    <div class="cb-grid">
+      <article class="cb-card">
+        <h3 class="cb-card__title">ListBox</h3>
+        <ul class="cb-popover cb-listbox cb-scrollbar" role="listbox" style="list-style:none;margin:8px 0 0">
+          <li class="cb-popover__item cb-listbox__option" role="option" aria-selected="true">Alpha</li>
+          <li class="cb-popover__item cb-listbox__option" role="option">Bravo</li>
+          <li class="cb-popover__item cb-listbox__option" role="option">Charlie</li>
+          <li class="cb-popover__item cb-listbox__option" role="option">Delta</li>
+          <li class="cb-popover__item cb-listbox__option" role="option">Echo</li>
+          <li class="cb-popover__item cb-listbox__option" role="option">Foxtrot</li>
+          <li class="cb-popover__item cb-listbox__option" role="option">Golf</li>
+          <li class="cb-popover__item cb-listbox__option" role="option">Hotel</li>
+        </ul>
+      </article>
+      <article class="cb-card">
+        <h3 class="cb-card__title">Drawer</h3>
+        <section class="cb-drawer" style="margin-top:8px">
+          <header class="cb-drawer__head"><h3 class="cb-card__title">標題</h3></header>
+          <div class="cb-drawer__body cb-scroll-contain cb-scrollbar" tabindex="0">
+            <p>三段式：head / body / foot，只有 body 捲。</p>
+            <p><code>min-height: 0</code> 是必要的 —— grid 項目不歸零會被內容撐開。</p>
+            <p>撐開的話永遠不捲，於是 contain 寫了也沒有效果。</p>
+            <p>而這個坑完全靜默：CSS 都對、宣告都在，就是不捲。</p>
+            <p>外框用 <code>overflow: clip</code> 不是 hidden。</p>
+            <p>clip 不會建立捲動容器，所以它不會吃掉子孫的 scrollIntoView。</p>
+            <p>而 hidden 會 —— 那是「版面莫名偏移」最常見的來源之一。</p>
+            <p>捲軸的外觀來自四個 token：thumb、track、width、gutter。</p>
+            <p>切換主題時只要換那四個，22 個元件一起跟著換。</p>
+          </div>
+          <footer class="cb-drawer__foot">
+            <button type="button" class="cb-btn cb-btn--ghost">Cancel</button>
+            <button type="button" class="cb-btn cb-btn--primary">Confirm</button>
+          </footer>
+        </section>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── 色票 ── -->
+  <section class="cb-section" id="theme">
+    <div class="cb-section__head">
+      <h2>色票與對比</h2>
+      <p class="cb-section__note">
+        深色模式的主色沿用原站 <code>#0088F6</code>（底上 5.65）；
+        🔴 淺色模式改用 <code>#0063C4</code> ——
+        原站淺色仍用 #0088F6，白字在它上面只有 3.59，不到 AA。
+        那是本 bundle 的調整，不是原站的值。
+      </p>
+    </div>
+    <div class="cb-grid">
+      <article class="cb-card"><h3 class="cb-card__title">ink</h3>
+        <p class="cb-card__body">正文色。深色 #FCFCFC（19.77）／淺色 #18181B（16.25）</p></article>
+      <article class="cb-card"><h3 class="cb-card__title">ink-muted</h3>
+        <p class="cb-card__body cb-text-muted">
+          次要文字。深色 #9E9FA9（7.71）／淺色 #52525C（7.08）</p></article>
+      <article class="cb-card"><h3 class="cb-card__title">accent</h3>
+        <p class="cb-card__body cb-text-accent">
+          主色文字階。深色 #61A8FB（8.21）／淺色 #0063C4（5.38）</p></article>
+      <article class="cb-card"><h3 class="cb-card__title">danger</h3>
+        <p class="cb-card__body cb-text-danger">
+          深色 #EB7872（7.21）／淺色 #C0282B（5.38）</p></article>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<footer class="cb-footer">
+  <div class="cb-container">
+    Chain Brake — scroll-boundary (1/2) · 拆解自 heroui.com，擷取 2026-10-10
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+/* 唯讀回報 ＋ 主題切換。不攔任何捲動事件。 */
+(function () {
+  "use strict";
+
+  /* 所有量測面板一次接上 */
+  document.querySelectorAll("[data-readout-for]").forEach(function (panel) {
+    var target = document.getElementById(panel.getAttribute("data-readout-for"));
+    cb.bindReadout(panel, target);
+  });
+
+  /* 主題切換：class 與屬性雙寫（照原站的做法） */
+  var root = document.documentElement;
+  var now = document.getElementById("theme-now");
+  var label = { dark: "深色", light: "淺色", system: "跟隨系統" };
+  function apply(mode) {
+    root.classList.remove("cb-dark", "cb-light");
+    root.removeAttribute("data-cb-theme");
+    if (mode === "dark") { root.classList.add("cb-dark"); root.setAttribute("data-cb-theme", "dark"); }
+    if (mode === "light") { root.classList.add("cb-light"); root.setAttribute("data-cb-theme", "light"); }
+    now.textContent = label[mode];
+    /* 主題換了之後捲軸顏色也換了 —— 重新回報一次 */
+    document.querySelectorAll("[data-readout-for]").forEach(function (panel) {
+      cb.bindReadout(panel, document.getElementById(panel.getAttribute("data-readout-for")));
+    });
+  }
+  document.querySelectorAll("[data-theme-set]").forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.getAttribute("data-theme-set")); });
+  });
+  apply("dark");
+
+  /* 紅線稽核跑一次（結果印在 console，這一頁沒有面板） */
+  try { cb.assertNoJsScrollHacks(document); }
+  catch (e) { console.error(e.message); }
+})();
+</script>
+</body>
+</html>

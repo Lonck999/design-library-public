@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer Ladder — 範例頁</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 範例頁自己的版面。宣告成最後一層，不動 bundle 任何檔案。 */
+  @layer ll.demo {
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--ll-space-m);
+      padding: var(--ll-space-m) var(--ll-page-gutter);
+      border-block-end: var(--ll-border-width-s) solid var(--ll-color-surface-border);
+      background-color: var(--ll-color-surface-default);
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 5;
+    }
+
+    .site-logo {
+      display: flex;
+      align-items: center;
+      gap: var(--ll-space-xs);
+      font-weight: var(--ll-font-weight-bold);
+      font-size: var(--ll-font-size-l);
+    }
+
+    .site-logo-mark {
+      display: grid;
+      place-items: center;
+      inline-size: 1.75rem;
+      block-size: 1.75rem;
+      border-radius: var(--ll-border-radius-s);
+      background-color: var(--ll-color-brand-fill-loud);
+      color: var(--ll-color-brand-on-loud);
+      font-size: var(--ll-font-size-s);
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ll-space-m);
+      font-size: var(--ll-font-size-s);
+    }
+
+    .site-nav a {
+      color: var(--ll-color-text-quiet);
+      text-decoration: none;
+    }
+
+    .site-nav a:hover {
+      color: var(--ll-color-text-normal);
+      text-decoration: var(--ll-link-decoration-hover);
+    }
+
+    .hero {
+      padding: var(--ll-space-4xl) var(--ll-page-gutter);
+      text-align: center;
+      background-color: var(--ll-color-surface-sunken);
+      border-block-end: var(--ll-border-width-s) solid var(--ll-color-surface-border);
+    }
+
+    .hero h1 {
+      font-size: var(--ll-font-size-4xl);
+      margin-block-end: var(--ll-space-m);
+      line-height: 1.1;
+    }
+
+    .hero p {
+      margin-inline: auto;
+      color: var(--ll-color-text-quiet);
+      font-size: var(--ll-font-size-l);
+      max-inline-size: 48ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: var(--ll-space-s);
+      margin-block-start: var(--ll-space-xl);
+    }
+
+    .section {
+      padding: var(--ll-space-4xl) var(--ll-page-gutter);
+      max-inline-size: 1100px;
+      margin-inline: auto;
+    }
+
+    .section-head {
+      margin-block-end: var(--ll-space-xl);
+    }
+
+    .section-head h2 {
+      font-size: var(--ll-font-size-2xl);
+      margin-block-end: var(--ll-space-xs);
+    }
+
+    .section-head p {
+      color: var(--ll-color-text-quiet);
+      margin: 0;
+    }
+
+    .pricing {
+      display: grid;
+      gap: var(--ll-space-l);
+      grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+      align-items: start;
+    }
+
+    .price {
+      font-size: var(--ll-font-size-3xl);
+      font-weight: var(--ll-font-weight-bold);
+      line-height: 1;
+    }
+
+    .price small {
+      font-size: var(--ll-font-size-s);
+      font-weight: var(--ll-font-weight-normal);
+      color: var(--ll-color-text-quiet);
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--ll-space-xs);
+      font-size: var(--ll-font-size-s);
+      color: var(--ll-color-text-quiet);
+    }
+
+    .site-footer {
+      padding: var(--ll-space-xl) var(--ll-page-gutter);
+      border-block-start: var(--ll-border-width-s) solid var(--ll-color-surface-border);
+      color: var(--ll-color-text-quiet);
+      font-size: var(--ll-font-size-s);
+      text-align: center;
+    }
+
+    /* 側欄版面：文件頁常見結構 */
+    .docs {
+      display: grid;
+      gap: var(--ll-space-xl);
+      grid-template-columns: 1fr;
+    }
+
+    @container ll-page (width >= 56rem) {
+      .docs {
+        grid-template-columns: 14rem minmax(0, 1fr);
+      }
+    }
+
+    .docs-nav {
+      container-type: inline-size;
+      font-size: var(--ll-font-size-s);
+    }
+
+    .docs-nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--ll-space-2xs);
+    }
+
+    .docs-nav a {
+      display: block;
+      padding: var(--ll-space-2xs) var(--ll-space-xs);
+      border-radius: var(--ll-border-radius-s);
+      color: var(--ll-color-text-quiet);
+      text-decoration: none;
+    }
+
+    .docs-nav a:hover {
+      background-color: var(--ll-color-neutral-fill-quiet);
+      color: var(--ll-color-text-normal);
+    }
+
+    .docs-nav a[aria-current="page"] {
+      background-color: var(--ll-color-brand-fill-quiet);
+      color: var(--ll-color-brand-on-quiet);
+      font-weight: var(--ll-font-weight-semibold);
+    }
+  }
+</style>
+</head>
+<body class="ll-page">
+
+<header class="site-header">
+  <div class="site-logo">
+    <span class="site-logo-mark" aria-hidden="true">LL</span>
+    Layer Ladder
+  </div>
+  <nav class="site-nav" aria-label="主導覽">
+    <a href="#features">特徵</a>
+    <a href="#pricing">方案</a>
+    <a href="#docs">文件</a>
+    <a href="ui-kit.html">UI Kit</a>
+  </nav>
+  <div class="ll-cluster">
+    <button class="ll-btn ll-btn-s ll-quiet" id="theme-toggle" type="button">切換深淺</button>
+    <button class="ll-btn ll-btn-s ll-brand ll-loud" type="button">開始使用</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>覆蓋權由層序決定</h1>
+  <p>
+    不必再靠加長選擇器來贏。八層具名層一行宣告完，
+    後面的層就是贏 —— 特異性完全不參與比較。
+  </p>
+  <div class="hero-actions">
+    <button class="ll-btn ll-btn-l ll-brand ll-loud" type="button">讀 5 分鐘上手</button>
+    <button class="ll-btn ll-btn-l ll-outline" type="button">看層序表</button>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="section-head">
+    <h2>三個識別特徵</h2>
+    <p>每一項都是量過原站 CSS 之後才寫下來的。</p>
+  </div>
+  <div class="ll-grid">
+    <article class="ll-card">
+      <h3 class="ll-card-title">八層層序</h3>
+      <p class="ll-card-body">
+        native → base → utilities → color-palette → color-variant
+        → theme → theme-dimension → theme-overrides。
+      </p>
+      <span class="ll-badge ll-brand">@layer</span>
+    </article>
+    <article class="ll-card">
+      <h3 class="ll-card-title">三軸色彩網格</h3>
+      <p class="ll-card-body">
+        語意 × 角色 × 強度。要什麼顏色用講話的方式就拼得出來，
+        不必查色票。
+      </p>
+      <span class="ll-badge ll-brand">token</span>
+    </article>
+    <article class="ll-card">
+      <h3 class="ll-card-title">一個旋鈕縮放整組</h3>
+      <p class="ll-card-body">
+        間距、字級、圓角各自只有一個倍率變數，
+        改一個數字整組等比變化。
+      </p>
+      <span class="ll-badge ll-brand">scale</span>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="section-head">
+    <h2>方案</h2>
+    <p>示範同一個元件在不同強度下的樣子。</p>
+  </div>
+  <div class="pricing">
+    <article class="ll-card">
+      <span class="ll-badge">Free</span>
+      <p class="price">$0 <small>/ 月</small></p>
+      <ul class="feature-list">
+        <li>八層層序</li>
+        <li>完整色階</li>
+        <li>社群支援</li>
+      </ul>
+      <button class="ll-btn ll-outline" type="button">開始使用</button>
+    </article>
+
+    <article class="ll-card ll-brand">
+      <span class="ll-badge ll-brand ll-loud">推薦</span>
+      <p class="price">$12 <small>/ 月</small></p>
+      <ul class="feature-list">
+        <li>以上全部</li>
+        <li>容器查詢版面</li>
+        <li>深淺雙主題</li>
+      </ul>
+      <button class="ll-btn ll-brand ll-loud" type="button">升級</button>
+    </article>
+
+    <article class="ll-card">
+      <span class="ll-badge">Team</span>
+      <p class="price">$40 <small>/ 月</small></p>
+      <ul class="feature-list">
+        <li>以上全部</li>
+        <li>自訂層插入點</li>
+        <li>優先支援</li>
+      </ul>
+      <button class="ll-btn ll-outline" type="button">聯絡我們</button>
+    </article>
+  </div>
+
+  <div class="ll-callout ll-warning" style="margin-block-start: var(--ll-space-xl)">
+    <div>
+      <strong>warning 的文字色是深棕不是白色。</strong>
+      因為黃色的 key = 80（≥ 60），機制自動挑了深色文字 ——
+      對比 10.21，而原站首頁那顆白字徽章只有 3.00。
+    </div>
+  </div>
+</section>
+
+<section class="section" id="docs">
+  <div class="section-head">
+    <h2>文件頁版面</h2>
+    <p>側欄 + 主欄，換版靠容器查詢而不是視窗斷點。</p>
+  </div>
+  <div class="docs">
+    <nav class="docs-nav" aria-label="文件導覽">
+      <ul>
+        <li><a href="#docs" aria-current="page">層序</a></li>
+        <li><a href="#docs">色階與 key</a></li>
+        <li><a href="#docs">語意軸</a></li>
+        <li><a href="#docs">尺度旋鈕</a></li>
+        <li><a href="#docs">容器查詢</a></li>
+        <li><a href="#docs">動效紀律</a></li>
+      </ul>
+    </nav>
+    <div class="ll-prose">
+      <h3>為什麼層序比特異性好用</h3>
+      <p>
+        靠特異性的系統裡，「想蓋掉某條規則」只有兩條路：
+        把選擇器寫得更長，或用 <code>!important</code>。
+        兩者都會讓 CSS 隨時間單向膨脹 —— 因為每次覆蓋都必須比上一次更強。
+      </p>
+      <p>
+        層序把這件事換了個問法：不問「誰寫得比較精確」，
+        只問「誰在後面的層」。於是重設樣式可以大方用
+        <code>*</code>，工具類可以只用一個 class，
+        照樣蓋得掉元件裡兩三個 class 串起來的規則。
+      </p>
+      <h3>實務上最大的好處</h3>
+      <p>
+        層序在第一行就宣告完了，所以這份 CSS
+        <strong>可以任意順序合併、壓縮、拆檔，覆蓋關係都不會變</strong>。
+        靠特異性與匯入順序的寫法，換個打包器就可能壞掉。
+      </p>
+      <div class="ll-callout ll-brand">
+        <div>
+          唯一的要求：宣告層序的那一行必須最先執行。
+          本 bundle 把它放在 <code>tokens/colors.css</code> 第一行，
+          而 <code>styles.css</code> 第一個就匯入它。
+        </div>
+      </div>
+      <table class="ll-table" style="margin-block-start: var(--ll-space-l)">
+        <thead>
+          <tr><th>層</th><th>放什麼</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ll.native</td><td>瀏覽器預設修正</td></tr>
+          <tr><td>ll.base</td><td>元素預設樣式</td></tr>
+          <tr><td>ll.utilities</td><td>低階工具（會被元件蓋掉）</td></tr>
+          <tr><td>ll.color-palette</td><td>11 階色梯與 key</td></tr>
+          <tr><td>ll.color-variant</td><td>語意轉接變數</td></tr>
+          <tr><td>ll.theme</td><td>元件本體</td></tr>
+          <tr><td>ll.theme-dimension</td><td>尺度與容器查詢</td></tr>
+          <tr><td>ll.theme-overrides</td><td>強度切換與工具類（最強）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  Layer Ladder — 拆解自 webawesome.com（2026-09-19 擷取）·
+  風格分類 cascade-layered（Library 第 2 份）
+</footer>
+
+<script>
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    document.body.classList.toggle('ll-light');
+  });
+</script>
+</body>
+</html>

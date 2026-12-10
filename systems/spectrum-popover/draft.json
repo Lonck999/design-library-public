@@ -1,0 +1,819 @@
+{
+  "slug": "spectrum-popover",
+  "source": {
+    "url": "https://opensource.adobe.com/spectrum-css/iframe.html?id=components-popover--docs&viewMode=docs",
+    "title": "components-popover--docs",
+    "capturedAt": "2026-11-08T19:14:10.772Z",
+    "style": "silhouette-shadow",
+    "note": "silhouette-shadow 第 1 份（新分類）：filter: drop-shadow 讓影子跟著「盒子＋SVG 尖角」的合成輪廓走；Popover 25 個 withTip、tip 是 svg path（fill＝背景色、stroke＝邊框色）；換成 box-shadow 截圖差 10,132 px（_ds-ant-2026-11-09 SHOT）"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-11-08T19:18:04.252Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "light",
+    "pageBackground": "#FFFFFF",
+    "pageBackgroundFrom": "div.sbdocs",
+    "pageBackgroundImage": "none",
+    "pageInk": "#292929",
+    "bodyContrast": 14.55
+  },
+  "palette": [
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "card-bg",
+        "background",
+        "button-bg"
+      ],
+      "weight": 4094,
+      "contrastOnPageBg": 1,
+      "isNeutral": true
+    },
+    {
+      "hex": "#292929",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 16.1
+      },
+      "usedAs": [
+        "background",
+        "text",
+        "button-bg",
+        "button-text"
+      ],
+      "weight": 1284,
+      "contrastOnPageBg": 14.55,
+      "isNeutral": true
+    },
+    {
+      "hex": "#131313",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 7.5
+      },
+      "usedAs": [
+        "text",
+        "button-text"
+      ],
+      "weight": 470,
+      "contrastOnPageBg": 18.58,
+      "isNeutral": true
+    },
+    {
+      "hex": "#2E3438",
+      "hsl": {
+        "h": 204,
+        "s": 9.8,
+        "l": 20
+      },
+      "usedAs": [
+        "text",
+        "button-text"
+      ],
+      "weight": 420,
+      "contrastOnPageBg": 12.62,
+      "isNeutral": true
+    },
+    {
+      "hex": "#E9E9E9",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 91.4
+      },
+      "usedAs": [
+        "button-bg"
+      ],
+      "weight": 300,
+      "contrastOnPageBg": 1.21,
+      "isNeutral": true
+    },
+    {
+      "hex": "#F8F8F8",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 97.3
+      },
+      "usedAs": [
+        "background",
+        "text",
+        "button-text"
+      ],
+      "weight": 256,
+      "contrastOnPageBg": 1.06,
+      "isNeutral": true
+    },
+    {
+      "hex": "#E1E1E1",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 88.2
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 190,
+      "contrastOnPageBg": 1.31,
+      "isNeutral": true
+    },
+    {
+      "hex": "#C6C6C6",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 77.6
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 140,
+      "contrastOnPageBg": 1.71,
+      "isNeutral": true
+    },
+    {
+      "hex": "#265573",
+      "hsl": {
+        "h": 203,
+        "s": 50.3,
+        "l": 30
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 130,
+      "contrastOnPageBg": 7.99,
+      "isNeutral": false
+    },
+    {
+      "hex": "#0000EE",
+      "hsl": {
+        "h": 240,
+        "s": 100,
+        "l": 46.7
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 40,
+      "contrastOnPageBg": 9.4,
+      "isNeutral": false
+    },
+    {
+      "hex": "#E6E6E6",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 90.2
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 20,
+      "contrastOnPageBg": 1.25,
+      "isNeutral": true
+    },
+    {
+      "hex": "#ECF4F9",
+      "hsl": {
+        "h": 203,
+        "s": 52,
+        "l": 95.1
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 20,
+      "contrastOnPageBg": 1.11,
+      "isNeutral": false
+    },
+    {
+      "hex": "#FF4400",
+      "hsl": {
+        "h": 16,
+        "s": 100,
+        "l": 50
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 10,
+      "contrastOnPageBg": 3.45,
+      "isNeutral": false
+    },
+    {
+      "hex": "#079355",
+      "hsl": {
+        "h": 153,
+        "s": 90.9,
+        "l": 30.2
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 0,
+      "contrastOnPageBg": 3.95,
+      "isNeutral": false
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#265573",
+      "hsl": {
+        "h": 203,
+        "s": 50.3,
+        "l": 30
+      },
+      "usedAs": [
+        "border"
+      ]
+    },
+    {
+      "hex": "#079355",
+      "hsl": {
+        "h": 153,
+        "s": 90.9,
+        "l": 30.2
+      },
+      "usedAs": [
+        "background"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "adobe-clean, \"adobe clean\", \"Source Sans Pro\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Ubuntu, \"Trebuchet MS\", \"Lucida Grande\", sans-serif",
+    "monoStack": "\"Source Code Pro\", Monaco, monospace",
+    "allStacks": [
+      {
+        "stack": "adobe-clean, \"adobe clean\", \"Source Sans Pro\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Ubuntu, \"Trebuchet MS\", \"Lucida Grande\", sans-serif",
+        "count": 76
+      },
+      {
+        "stack": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", \"system-ui\", \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "count": 25
+      },
+      {
+        "stack": "\"Source Code Pro\", Monaco, monospace",
+        "count": 20
+      },
+      {
+        "stack": "ui-monospace, Menlo, Monaco, \"Roboto Mono\", \"Oxygen Mono\", \"Ubuntu Monospace\", \"Source Code Pro\", \"Droid Sans Mono\", \"Courier New\", monospace",
+        "count": 4
+      }
+    ],
+    "elements": {
+      "h1": {
+        "fontFamily": "adobe-clean, \"adobe clean\", \"Source Sans Pro\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Ubuntu, \"Trebuchet MS\", \"Lucida Grande\", sans-serif",
+        "fontSize": "18px",
+        "fontWeight": "700",
+        "lineHeight": "23.4px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.3
+      },
+      "h2": {
+        "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", \"system-ui\", \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      },
+      "h3": {
+        "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", \"system-ui\", \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "fontSize": "20px",
+        "fontWeight": "700",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      },
+      "p": {
+        "fontFamily": "adobe-clean, \"adobe clean\", \"Source Sans Pro\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Ubuntu, \"Trebuchet MS\", \"Lucida Grande\", sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "a": {
+        "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", \"system-ui\", \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      },
+      "button": {
+        "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", \"system-ui\", \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "fontSize": "11px",
+        "fontWeight": "700",
+        "lineHeight": "20px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.82
+      },
+      "code": {
+        "fontFamily": "\"Source Code Pro\", Monaco, monospace",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "li": {
+        "fontFamily": "adobe-clean, \"adobe clean\", \"Source Sans Pro\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Ubuntu, \"Trebuchet MS\", \"Lucida Grande\", sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "18.2px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.3
+      },
+      "body": {
+        "fontFamily": "adobe-clean, \"adobe clean\", \"Source Sans Pro\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Ubuntu, \"Trebuchet MS\", \"Lucida Grande\", sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      }
+    }
+  },
+  "spacing": {
+    "base": 4,
+    "baseConfidence": 0.57,
+    "steps": [
+      3.5,
+      4,
+      6,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      30
+    ],
+    "sampleCount": 11,
+    "sampleWeight": 323,
+    "measured": true,
+    "containerMaxWidth": 1000
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 0.93,
+    "steps": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      8
+    ],
+    "sampleCount": 6,
+    "sampleWeight": 595,
+    "measured": true,
+    "hasPill": true,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "Design guidelinesSpectrum website",
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "textColor": "#131313",
+        "borderRadius": "5px",
+        "padding": "0px 0px 0px 0px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(230, 230, 230)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 18.58,
+        "contrastBasis": "own-background(合成後)"
+      },
+      {
+        "sample": "Actions",
+        "backgroundColor": "#292929",
+        "backgroundImage": null,
+        "textColor": "#F8F8F8",
+        "borderRadius": "8px",
+        "padding": "1px 11px 1px 11px",
+        "fontSize": "13.3333px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "boxShadow": null,
+        "transition": "border-color 0.13s ease-in-out",
+        "contrast": 13.7,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Show code",
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "textColor": "#2E3438",
+        "borderRadius": "4px 0px 0px",
+        "padding": "4px 10px 4px 10px",
+        "fontSize": "12px",
+        "fontWeight": "700",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgba(38, 85, 115, 0.15)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 12.62,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Source",
+        "backgroundColor": "#E9E9E9",
+        "backgroundImage": null,
+        "textColor": "#292929",
+        "borderRadius": "8px",
+        "padding": "1px 11px 1px 11px",
+        "fontSize": "13.3333px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "boxShadow": null,
+        "transition": "border-color 0.13s ease-in-out",
+        "contrast": 11.98,
+        "contrastBasis": "own-background"
+      }
+    ],
+    "cards": [
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "5px",
+        "border": "1px solid rgb(230, 230, 230)",
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "5px",
+        "border": "1px solid rgb(230, 230, 230)",
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "5px",
+        "border": "1px solid rgb(230, 230, 230)",
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "5px",
+        "border": "1px solid rgb(230, 230, 230)",
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "4px",
+        "border": "1px solid rgba(38, 85, 115, 0.15)",
+        "boxShadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "10px solid rgba(0, 0, 0, 0)",
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "4px",
+        "border": "1px solid rgba(38, 85, 115, 0.15)",
+        "boxShadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "4px",
+        "border": "1px solid rgba(38, 85, 115, 0.15)",
+        "boxShadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      }
+    ]
+  },
+  "signature": {
+    "notes": [
+      "原站有 11 組自訂 CSS 動畫（sb-rotate360, sb-glow, __pulse_a0eaq_1, __indeterminate_loop_a0eaq_1, __spectrum_fill_mask_1_a0eaq_1, __spectrum_fill_mask_2_a0eaq_1, __spectrum_fills_rotate_a0eaq_1, spectrum-fill-mask-1, spectrum-fill-mask-2, spectrum-fills-rotate, animation-u07e3c）——可完整複製，務必寫進特徵 CSS",
+      "存在全圓角（pill）元件"
+    ],
+    "css": {
+      "shadows": [
+        "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px"
+      ],
+      "transitions": [
+        "transform, opacity, visibility | 0.13s, 0.13s, 0s | ease-in-out, ease-in-out, linear",
+        "background-color | 0.13s | ease-in-out",
+        "border-color | 0.13s | ease-in-out",
+        "color | 0.13s | ease-in-out"
+      ],
+      "interactionStates": [
+        {
+          "selector": ".__spectrum_actionbutton_a0eaq_3939:focus, .__spectrum_button_a0eaq_3940:focus, .__spectrum_closebutton_a0eaq_",
+          "declarations": {
+            "outline-color": "initial",
+            "outline-style": "none",
+            "outline-width": "initial"
+          }
+        },
+        {
+          "selector": ".__spectrum_actionbutton_a0eaq_3939:focus-visible",
+          "declarations": {
+            "--mod-actionbutton-background-color-default": "var(--mod-actionbutton-background-color-focus,var(--spectrum-actionbutton-background-color-focus))",
+            "--mod-actionbutton-border-color-default": "var(--mod-actionbutton-border-color-focus,var(--spectrum-actionbutton-border-color-focus))",
+            "--mod-actionbutton-content-color-default": "var(--mod-actionbutton-content-color-focus,var(--spectrum-neutral-content-color-key-focus))"
+          }
+        },
+        {
+          "selector": ".__spectrum_actionbutton_a0eaq_3939:active",
+          "declarations": {
+            "--mod-actionbutton-background-color-default": "var(--mod-actionbutton-background-color-down,var(--spectrum-actionbutton-background-color-down))",
+            "--mod-actionbutton-border-color-default": "var(--mod-actionbutton-border-color-down,var(--spectrum-actionbutton-border-color-down))",
+            "--mod-actionbutton-content-color-default": "var(--mod-actionbutton-content-color-down,var(--spectrum-neutral-content-color-down))"
+          }
+        },
+        {
+          "selector": ".__spectrum_actionbutton_a0eaq_3939:focus-visible",
+          "declarations": {
+            "box-shadow": "none",
+            "outline-color": "initial",
+            "outline-style": "none",
+            "outline-width": "initial"
+          }
+        },
+        {
+          "selector": ".__spectrum_actionbutton_a0eaq_3939:focus-visible::after",
+          "declarations": {
+            "box-shadow": "0 0 0 var(--spectrum-actionbutton-focus-indicator-thickness) var(--spectrum-actionbutton-focus-indic"
+          }
+        },
+        {
+          "selector": ".__spectrum_assetcard_a0eaq_4529.__is_selected_a0eaq_4099 .__spectrum_assetcard_assetcontainer_a0eaq_4593::aft",
+          "declarations": {
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": ""
+          }
+        },
+        {
+          "selector": ".__spectrum_assetcard_a0eaq_4529:active .__spectrum_assetcard_assetcontainer_a0eaq_4593::after",
+          "declarations": {
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": ""
+          }
+        },
+        {
+          "selector": ".__spectrum_assetcard_a0eaq_4529:focus-visible .__spectrum_assetcard_assetcontainer_a0eaq_4593::before",
+          "declarations": {
+            "opacity": "1"
+          }
+        },
+        {
+          "selector": ".__spectrum_assetcard_a0eaq_4529.__is_drop_target_a0eaq_4711:active .__spectrum_assetcard_assetcontainer_a0eaq",
+          "declarations": {
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": ""
+          }
+        },
+        {
+          "selector": ".__spectrum_assetlist_item_a0eaq_4773.__is_navigated_a0eaq_4826, .__spectrum_assetlist_item_a0eaq_4773.__is_na",
+          "declarations": {
+            "background-color": "var(--mod-assetlist-item-background-color-down,var(--spectrum-assetlist-item-background-color-down))"
+          }
+        },
+        {
+          "selector": ".__spectrum_avatar_a0eaq_4851.__is_focused_a0eaq_4818:not(.__is_disabled_a0eaq_3820)::after, .__spectrum_avata",
+          "declarations": {
+            "border-top-style": "solid",
+            "border-right-style": "solid",
+            "border-bottom-style": "solid",
+            "border-left-style": "solid",
+            "border-top-width": "",
+            "border-right-width": "",
+            "border-bottom-width": "",
+            "border-left-width": "",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": "",
+            "border-top-left-radius": "",
+            "border-top-right-radius": "",
+            "border-bottom-right-radius": "",
+            "border-bottom-left-radius": ""
+          }
+        },
+        {
+          "selector": ".__spectrum_breadcrumbs_itemlink_a0eaq_5290[href]:focus-visible, .__spectrum_breadcrumbs_itemlink_a0eaq_5290[t",
+          "declarations": {
+            "text-decoration-line": "underline",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial",
+            "text-decoration-thickness": "var(--mod-breadcrumbs-text-decoration-thickness,var(--spectrum-breadcrumbs-text-decoration-thickness"
+          }
+        },
+        {
+          "selector": ".__spectrum_breadcrumbs_item_a0eaq_5222.__is_dragged_a0eaq_5344 .__spectrum_breadcrumbs_itemlink_a0eaq_5290::b",
+          "declarations": {
+            "border-top-width": "",
+            "border-right-width": "",
+            "border-bottom-width": "",
+            "border-left-width": "",
+            "border-top-style": "solid",
+            "border-right-style": "solid",
+            "border-bottom-style": "solid",
+            "border-left-style": "solid",
+            "border-top-left-radius": "",
+            "border-top-right-radius": "",
+            "border-bottom-right-radius": "",
+            "border-bottom-left-radius": "",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": ""
+          }
+        },
+        {
+          "selector": ".__spectrum_button_a0eaq_3940:focus-visible",
+          "declarations": {
+            "background-color": "var(--highcontrast-button-background-color-focus,var(--mod-button-background-color-focus,var(--spect",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": "",
+            "color": "var(--highcontrast-button-content-color-focus,var(--mod-button-content-color-focus,var(--spectrum-bu",
+            "box-shadow": "none",
+            "outline-color": "initial",
+            "outline-style": "none",
+            "outline-width": "initial"
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "sb-rotate360",
+          "css": "@keyframes sb-rotate360 { \n  0% { transform: rotate(0deg); }\n  100% { transform: rotate(360deg); }\n}"
+        },
+        {
+          "name": "sb-glow",
+          "css": "@keyframes sb-glow { \n  0%, 100% { opacity: 1; }\n  50% { opacity: 0.4; }\n}"
+        },
+        {
+          "name": "__pulse_a0eaq_1",
+          "css": "@keyframes __pulse_a0eaq_1 { \n  0% { transform: scale(var(--spectrum-coach-indicator-animation-keyframe-scale-initial)); opacity: 0; }\n  50% { transform: scale(1.5); opacity: 1; }\n  100% { transform: scale(2); opacity: 0; }\n}"
+        },
+        {
+          "name": "__indeterminate_loop_a0eaq_1",
+          "css": "@keyframes __indeterminate_loop_a0eaq_1 { \n  0% { transform: translate(calc(var(--spectrum-progressbar-dir-indeterminate-multiplier)*-1*var(--spectrum-progressbar-fill-size-indeterminate))); }\n  100% { transform: translate(calc(var(--spectrum-progressbar-dir-indeterminate-multiplier)*var(--spectrum-progressbar-size-default))); }\n}"
+        },
+        {
+          "name": "__spectrum_fill_mask_1_a0eaq_1",
+          "css": "@keyframes __spectrum_fill_mask_1_a0eaq_1 { \n  0% { transform: rotate(90deg); }\n  1.69% { transform: rotate(72.3deg); }\n  3.39% { transform: rotate(55.5deg); }\n  5.08% { transform: rotate(40.3deg); }\n  6.78% { transform: rotate(25deg); }\n  8.47% { transform: rotate(10.6deg); }\n  10.17% { transform: rotate(0deg); }\n  11.86% { transform: rotate(0deg); }\n  13.56% { transform: rotate(0deg); }\n  15.25% { transform: rotate(0deg); }\n  16.95% { transform: rotate(0deg); }\n  18.64% { transform: rotate(0deg); }\n  20.34% { transform: rotate(0deg); }\n  22.03% { transform: rotate(0deg); }\n  23.73% { transform: rotate(0deg); }\n  25.42% { transform: rotate(0deg); }\n  27.12% { transform: rotate(0deg); }\n  28.81% { transform: rotate(0deg); }\n  30.51% { transform: rotate(0deg); }\n  32.2% { transform: rotate(0deg); }\n  33.9% { transform: rotate(0deg); }\n  35.59% { transform: rotate(0deg); }\n  37.29% { transform: rotate(0deg); }\n  38.98% { transform: rotate(0deg); }\n  40.68% { transform: rotate(0deg); }\n  42.37% { transform: rotate(5.3deg); }\n  44.07% { transform: rotate(13.4deg); }\n  45.76% { transform: rotate(20.6deg); }\n  47.46% { transform: rotate(29deg); }\n  49.15% { transform: rotate(36.5deg); }\n"
+        },
+        {
+          "name": "__spectrum_fill_mask_2_a0eaq_1",
+          "css": "@keyframes __spectrum_fill_mask_2_a0eaq_1 { \n  0% { transform: rotate(180deg); }\n  1.69% { transform: rotate(180deg); }\n  3.39% { transform: rotate(180deg); }\n  5.08% { transform: rotate(180deg); }\n  6.78% { transform: rotate(180deg); }\n  8.47% { transform: rotate(180deg); }\n  10.17% { transform: rotate(179.2deg); }\n  11.86% { transform: rotate(164deg); }\n  13.56% { transform: rotate(151.8deg); }\n  15.25% { transform: rotate(140.8deg); }\n  16.95% { transform: rotate(130.3deg); }\n  18.64% { transform: rotate(120.4deg); }\n  20.34% { transform: rotate(110.8deg); }\n  22.03% { transform: rotate(101.6deg); }\n  23.73% { transform: rotate(93.5deg); }\n  25.42% { transform: rotate(85.4deg); }\n  27.12% { transform: rotate(78.1deg); }\n  28.81% { transform: rotate(71.2deg); }\n  30.51% { transform: rotate(89.1deg); }\n  32.2% { transform: rotate(105.5deg); }\n  33.9% { transform: rotate(121.3deg); }\n  35.59% { transform: rotate(135.5deg); }\n  37.29% { transform: rotate(148.4deg); }\n  38.98% { transform: rotate(161deg); }\n  40.68% { transform: rotate(173.5deg); }\n  42.37% { transform: rotate(180deg); }\n  44.07% { transform: rotate(180deg); }\n  45.76% { transform: rotate(180deg); }\n  47.46% { transf"
+        },
+        {
+          "name": "__spectrum_fills_rotate_a0eaq_1",
+          "css": "@keyframes __spectrum_fills_rotate_a0eaq_1 { \n  0% { transform: rotate(-90deg); }\n  100% { transform: rotate(270deg); }\n}"
+        },
+        {
+          "name": "spectrum-fill-mask-1",
+          "css": "@keyframes spectrum-fill-mask-1 { \n  0% { transform: rotate(90deg); }\n  1.69% { transform: rotate(72.3deg); }\n  3.39% { transform: rotate(55.5deg); }\n  5.08% { transform: rotate(40.3deg); }\n  6.78% { transform: rotate(25deg); }\n  8.47% { transform: rotate(10.6deg); }\n  10.17% { transform: rotate(0deg); }\n  11.86% { transform: rotate(0deg); }\n  13.56% { transform: rotate(0deg); }\n  15.25% { transform: rotate(0deg); }\n  16.95% { transform: rotate(0deg); }\n  18.64% { transform: rotate(0deg); }\n  20.34% { transform: rotate(0deg); }\n  22.03% { transform: rotate(0deg); }\n  23.73% { transform: rotate(0deg); }\n  25.42% { transform: rotate(0deg); }\n  27.12% { transform: rotate(0deg); }\n  28.81% { transform: rotate(0deg); }\n  30.51% { transform: rotate(0deg); }\n  32.2% { transform: rotate(0deg); }\n  33.9% { transform: rotate(0deg); }\n  35.59% { transform: rotate(0deg); }\n  37.29% { transform: rotate(0deg); }\n  38.98% { transform: rotate(0deg); }\n  40.68% { transform: rotate(0deg); }\n  42.37% { transform: rotate(5.3deg); }\n  44.07% { transform: rotate(13.4deg); }\n  45.76% { transform: rotate(20.6deg); }\n  47.46% { transform: rotate(29deg); }\n  49.15% { transform: rotate(36.5deg); }\n  50.85% {"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": ".sb-loader",
+          "animation": "0.7s linear 0s infinite normal none running sb-rotate360"
+        },
+        {
+          "selector": ".sb-previewBlock_icon",
+          "animation": "1.5s ease-in-out 0s infinite normal none running sb-glow"
+        },
+        {
+          "selector": ".sb-previewBlock_body",
+          "animation": "1.5s ease-in-out 0s infinite normal none running sb-glow"
+        },
+        {
+          "selector": ".sb-argstableBlock th span, .sb-argstableBlock td span",
+          "animation": "1.5s ease-in-out 0s infinite normal none running sb-glow"
+        },
+        {
+          "selector": ".sb-argstableBlock-body button",
+          "animation": "1.5s ease-in-out 0s infinite normal none running sb-glow"
+        },
+        {
+          "selector": ".__spectrum_progressbar__indeterminate_a0eaq_11145 .__spectrum_progressbar_fill_a0eaq_11139",
+          "animation": "__indeterminate_loop_a0eaq_1"
+        },
+        {
+          "selector": ".__spectrum_progresscircle__indeterminate_a0eaq_11239 .__spectrum_progresscircle_fills_a0eaq_11197",
+          "animation": "1s cubic-bezier(0.25, 0.78, 0.48, 0.89) 0s infinite normal none running __spectrum_fills_rotate_a0eaq_1"
+        },
+        {
+          "selector": ".__spectrum_progresscircle__indeterminate_a0eaq_11239 .__spectrum_progresscircle_fillsubmask1_a0eaq_11228",
+          "animation": "1s linear 0s infinite normal none running __spectrum_fill_mask_1_a0eaq_1"
+        },
+        {
+          "selector": ".__spectrum_progresscircle__indeterminate_a0eaq_11239 .__spectrum_progresscircle_fillsubmask2_a0eaq_11229",
+          "animation": "1s linear 0s infinite normal none running __spectrum_fill_mask_2_a0eaq_1"
+        },
+        {
+          "selector": ".__spectrum_progresscircle__indeterminate_fill_submask_2_a0eaq_11255",
+          "animation": "1s linear 0s infinite normal none running __spectrum_fill_mask_2_a0eaq_1"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 11,
+      "frameworkKeyframes": 0,
+      "jsLibs": [],
+      "svgCount": 58,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 0,
+    "colorVars": {}
+  },
+  "warnings": [
+    "間距基數 4px 信心偏低（0.57，樣本 11 個 / 加權 323），尺標可能不規則"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

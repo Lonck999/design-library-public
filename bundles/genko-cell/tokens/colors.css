@@ -1,0 +1,25 @@
+/* ══════════════════════════════════════════════════════════════
+   Genko Cell — 色彩
+   拆解自 www.bunshun.co.jp（文藝春秋），擷取 2026-11-01。vertical-writing 第 2 份（2/2）。
+
+   原站是純中性色（extract：accent 候選 0）。顏色只有黑、白、四階灰 ——
+   識別度不在顏色，在 components/genko.css（字落在格子裡）。
+   ⚠ 原站單一主題（probe-theme：dualTheme false、mechanism 全空），本份只做淺色。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --gc-paper:     #ffffff;  /* body background 逐字 */
+  --gc-ink:       #000000;  /* html,body color 逐字 —— 白底 21 */
+  --gc-ink-2:     #333333;  /* palette text #333 —— 白底 12.63 */
+  --gc-muted:     #666666;  /* 加法：原站日期色 #A5A5A5 白底只有 2.46（不及格），改深到 5.74 */
+  --gc-line:      #d7d7d7;  /* .linkBtn a border 1px 逐字 —— 只畫框不承載文字 */
+  --gc-line-dark: #222222;  /* .megaMenu .linkBtn a border 逐字 */
+  --gc-night:     #111111;  /* footer 大色塊（palette background #111，weight 1051）*/
+  --gc-on-night:  #ffffff;  /* #111 上白字 18.88 */
+
+  /* 🔴 原稿用紙的格線色：直接讀原站 bg_introduction.png（33×24 px）的像素 ——
+        線 #F6F6F6（94 px）、上緣橫線中段 #F8F8F8（24 px）、其餘 #FFFFFF。
+        白底對比 1.08：**刻意幾乎看不見**，格子是給字對齊的，不是給眼睛讀的。
+        ⇒ 純裝飾，不承載資訊（WCAG 1.4.11 不適用），forced-colors 下消失是正確的。 */
+  --gc-rule:      #f6f6f6;
+  --gc-rule-mid:  #f8f8f8;
+}

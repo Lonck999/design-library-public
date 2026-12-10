@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omnira Tactical HUD — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<link rel="stylesheet" href="../motion/motion.tokens.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<style>
+  /* 只給這頁的展示用樣式，不屬於設計系統 */
+  .kit-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 24px; }
+  .kit-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .kit-swatch { padding: 16px; border: 1px solid var(--om-border); }
+  .kit-chip { height: 40px; margin-bottom: 8px; }
+  .kit-note { color: var(--om-ink-subtle); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="om-hud-frame"></div>
+
+<div class="om-container">
+  <nav class="om-nav">
+    <div class="om-label">OMNIRA / UI KIT</div>
+    <div>
+      <a href="#colors">COLORS</a>
+      <a href="#type">TYPE</a>
+      <a href="#components">COMPONENTS</a>
+      <a href="#motion">MOTION</a>
+    </div>
+    <a class="om-btn om-btn--outline om-btn--nav" data-comp="button-secondary" href="#">LET&rsquo;S TALK</a>
+  </nav>
+
+  <section class="om-section">
+    <span class="om-brackets">TACTICAL HUD</span>
+    <h1>UI KIT</h1>
+    <p>拆解自 omnira.framer.website，四頁全抓。所有數值皆為 computed style 實測。</p>
+    <p class="kit-note">切角尺寸 = height / 7.3　·　全站 border-radius: 0　·　層次靠透明白，無第二個灰</p>
+  </section>
+
+  <hr class="om-divider">
+
+  <!-- ============ 色彩 ============ -->
+  <section class="om-section" id="colors">
+    <h2>Colors</h2>
+    <p class="kit-note">只有三個真實色。層次完全由白色透明度堆出，不要調新的灰。</p>
+    <div class="kit-swatches">
+      <div class="kit-swatch">
+        <div class="kit-chip" style="background:var(--om-accent)"></div>
+        <div class="om-label">accent</div><div class="kit-note">#FF9800 · 對黑底 9.74</div>
+      </div>
+      <div class="kit-swatch">
+        <div class="kit-chip" style="background:var(--om-status)"></div>
+        <div class="om-label">status</div><div class="kit-note">#80B82C · 僅狀態點</div>
+      </div>
+      <div class="kit-swatch">
+        <div class="kit-chip" style="background:var(--om-ink)"></div>
+        <div class="om-label">ink</div><div class="kit-note">白 100% · 標題</div>
+      </div>
+      <div class="kit-swatch">
+        <div class="kit-chip" style="background:var(--om-ink-muted)"></div>
+        <div class="om-label">ink-muted</div><div class="kit-note">白 70% · 內文</div>
+      </div>
+      <div class="kit-swatch">
+        <div class="kit-chip" style="background:var(--om-ink-faint)"></div>
+        <div class="om-label">ink-faint</div><div class="kit-note">白 30% · 對比 2.46，僅限裝飾</div>
+      </div>
+      <div class="kit-swatch">
+        <div class="kit-chip" style="background:var(--om-surface); border:1px solid var(--om-border)"></div>
+        <div class="om-label">surface</div><div class="kit-note">白 5% · 面板底</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="om-divider">
+
+  <!-- ============ 字體 ============ -->
+  <section class="om-section" id="type">
+    <h2>Typography</h2>
+    <p class="kit-note">Orbitron 只給標題且一律大寫；Chakra Petch 給其餘全部。字距實測 0em，不要加。</p>
+    <h1>HERO 64 / 1.05</h1>
+    <h2>HEADING 36 / 1.22</h2>
+    <h3>SUBHEAD 24 / 1.33</h3>
+    <h4>MINOR 18 / 1.33</h4>
+    <p>Body 16 / 1.5 — Chakra Petch。內文用白色 70% 透明度，不是純白，這讓標題有足夠的對比階差。</p>
+    <p class="om-label">UI LABEL 12 / 500 / UPPERCASE</p>
+  </section>
+
+  <hr class="om-divider">
+
+  <!-- ============ 元件 ============ -->
+  <section class="om-section" id="components">
+    <h2>Components</h2>
+
+    <h3>Buttons</h3>
+    <div class="kit-row">
+      <button class="om-btn" data-comp="button">VIEW WORKS</button>
+      <button class="om-btn om-btn--outline" data-comp="button-secondary">LET&rsquo;S TALK</button>
+      <button class="om-btn om-btn--ghost" data-comp="button-ghost">EXPLORE PROCESS</button>
+      <button class="om-btn om-btn--nav" data-comp="button">NAV SIZE</button>
+    </div>
+    <div class="kit-row">
+      <button class="om-btn om-chamfer--notched" data-comp="button"
+              style="min-width:340px">GET STARTED（頂邊凹槽版）</button>
+    </div>
+    <p class="kit-note">外框鈕的描邊是雙層偽元素做的假描邊 —— clip-path 會削掉真 border。</p>
+
+    <h3>Tags</h3>
+    <div class="kit-row">
+      <span class="om-tag om-tag--active" data-comp="tag-active">ALL</span>
+      <span class="om-tag" data-comp="tag">BRANDING</span>
+      <span class="om-tag" data-comp="tag">WEB DESIGN</span>
+      <span class="om-tag" data-comp="tag">MOTION</span>
+    </div>
+
+    <h3>Brackets &amp; Status</h3>
+    <div class="kit-row">
+      <span class="om-brackets">INTERFACE DESIGNER</span>
+      <span class="om-label"><span class="om-status-dot" data-comp="status-dot"></span> STATUS: AVAILABLE FOR HIRE</span>
+    </div>
+
+    <h3>Panels</h3>
+    <div class="om-grid">
+      <div class="om-panel om-enter" data-comp="panel">
+        <h3>PANEL</h3>
+        <p>白 5% 底、1px 白 10% 邊、切角 6px。</p>
+      </div>
+      <div class="om-panel om-scan om-enter" data-comp="panel">
+        <h3>SCAN</h3>
+        <p>加上 <code>.om-scan</code> 會有掃描線掃過。</p>
+      </div>
+      <div class="om-card om-enter" data-comp="card">
+        <h3>CARD</h3>
+        <p>原站沒有卡片，Card 與 Panel 是同一個東西。</p>
+      </div>
+    </div>
+
+    <h3>Form</h3>
+    <div class="om-container--narrow" style="padding:0">
+      <label class="om-label" for="k-name">NAME</label>
+      <input class="om-input" data-comp="input" id="k-name" placeholder="YOUR NAME">
+      <div style="height:16px"></div>
+      <label class="om-label" for="k-msg">MESSAGE</label>
+      <textarea class="om-input" data-comp="input" id="k-msg" rows="4" placeholder="TELL US ABOUT THE PROJECT"></textarea>
+      <div style="height:16px"></div>
+      <button class="om-btn" data-comp="button">SEND REQUEST</button>
+    </div>
+  </section>
+
+  <hr class="om-divider">
+
+  <!-- ============ 動作 ============ -->
+  <section class="om-section" id="motion">
+    <h2>Motion</h2>
+    <p class="kit-note">
+      動作層是選配的。移除 motion.tokens.css 與 motion.css 後，上面所有東西照樣正常，只是不會動。
+    </p>
+    <div class="kit-swatches">
+      <div class="kit-swatch"><div class="om-label">ui</div><div class="kit-note">0.18s ease<br>hover / 尺寸 / 底色</div></div>
+      <div class="kit-swatch"><div class="om-label">enter</div><div class="kit-note">0.14s ease-out<br>位移 8px</div></div>
+      <div class="kit-swatch"><div class="om-label">travel</div><div class="kit-note">0.65s<br>cubic-bezier(.76,0,.24,1)</div></div>
+      <div class="kit-swatch"><div class="om-label">draw</div><div class="kit-note">1.2s ease-in-out<br>stroke-dashoffset</div></div>
+    </div>
+
+    <h3>Path Drawing</h3>
+    <svg class="om-draw" width="280" height="60" viewBox="0 0 280 60" fill="none"
+         stroke="var(--om-accent)" stroke-width="1.5">
+      <path pathLength="1" d="M4 40 L60 40 L76 12 L100 52 L124 24 L148 40 L276 40"/>
+    </svg>
+    <p class="kit-note">pathLength=&quot;1&quot; 讓 dasharray 不必知道實際路徑長度，免去 JS 量測。</p>
+  </section>
+
+  <hr class="om-divider">
+
+  <section class="om-section">
+    <p class="om-label">DON&rsquo;T</p>
+    <p class="kit-note">
+      ✗ 加圓角（哪怕 2px）　✗ 用陰影做層次　✗ 給大寫標題加 letter-spacing<br>
+      ✗ 用 ink-faint 排正文　✗ 把綠色當第二強調色　✗ Orbitron 用於內文
+    </p>
+  </section>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  /* 首屏先顯示，其餘捲到才進場 */
+  OmniraHUD.motion.observe();
+</script>
+</body>
+</html>

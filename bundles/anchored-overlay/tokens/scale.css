@@ -1,0 +1,93 @@
+/* ============================================================
+   Anchored Overlay — 尺標 token
+   拆解自 https://api.example.com/（2026-09-22 擷取）
+
+   ============================================================
+   🔴 這份有「兩套不同性質的尺標」，不要混用
+
+   ① 一般間距／圓角：4px 基數的等差尺標（extract 量到 base 4、
+      信心 0.96、樣本 11，steps [2,8,12,16,24,28,32,48,56,96]）
+      → 用在 padding、gap、margin
+
+   ② 浮層尺寸：**具名尺標，不是 4px 的倍數**
+      width  xsmall 12rem / small 20rem / medium 30rem / large 40rem / xlarge 60rem
+      height small 16rem / medium 20rem / large 27rem / xlarge 37.5rem
+
+      27rem = 432px、37.5rem = 600px —— 都不是 4 的「漂亮倍數」，
+      它們是**內容量**決定的（能放幾列選項），不是尺標推出來的。
+
+   🔴 兩組互相正交：width 跟 height 各自挑，可任意組合。
+      所以描述一個浮層是「medium × small」兩個字，不是四個數字。
+      ⚠ 不要為了「一致」把 height 硬對齊 width 的階名意義 ——
+        同名的 medium 在兩軸上是不同的 rem 值，這是刻意的。
+   ============================================================ */
+
+:root {
+  /* ---- ① 一般尺標（4px 基數）---- */
+  --ao-space-2xs: 2px;
+  --ao-space-xs:  4px;
+  --ao-space-s:   8px;
+  --ao-space-m:   12px;
+  --ao-space-l:   16px;
+  --ao-space-xl:  24px;
+  --ao-space-2xl: 32px;
+  --ao-space-3xl: 48px;
+  --ao-space-4xl: 96px;
+
+  /* ---- 圓角（基數 8，信心 0.93）----
+     浮層 large 12、tooltip 與按鈕 s 6、卡片 m 8、品牌區塊 xl 24 */
+  --ao-radius-none: 0;
+  --ao-radius-s:    6px;
+  --ao-radius-m:    8px;
+  --ao-radius-l:    12px;
+  --ao-radius-xl:   24px;
+
+  /* ---- ② 浮層具名尺寸尺標 ---- */
+  --ao-overlay-w-xsmall: 12rem;
+  --ao-overlay-w-small:  20rem;
+  --ao-overlay-w-medium: 30rem;
+  --ao-overlay-w-large:  40rem;
+  --ao-overlay-w-xlarge: 60rem;
+
+  --ao-overlay-h-small:  16rem;
+  --ao-overlay-h-medium: 20rem;
+  --ao-overlay-h-large:  27rem;
+  --ao-overlay-h-xlarge: 37.5rem;
+
+  /* ---- 浮層內距（跟一般 padding 分開命名，因為浮層有 condensed 模式）---- */
+  --ao-overlay-pad-condensed:   8px;
+  --ao-overlay-pad-normal:      16px;
+  --ao-overlay-padblk-condensed: 4px;
+  --ao-overlay-padblk-normal:   12px;
+
+  /* 🔴 錨點與浮層之間的固定縫隙。
+     原站所有 anchor() 計算都加這個值：
+         top: calc(anchor(bottom) + var(--base-size-4, .25rem))
+     改它就整體改變「浮層離觸發器多遠」。 */
+  --ao-overlay-offset: 4px;
+
+  /* 版面 */
+  --ao-container: 1280px;
+
+  /* ---- 動效 ----
+     🔴 浮層進場刻意比一般轉場短：它是對點擊的**直接回應**，不是轉場。
+        原站實測 tooltip 0.1s ease-in、backdrop 0.2s cubic-bezier(.33,1,.68,1)。
+        拉長到 0.3s 會讓點擊感覺「延遲」而不是「流暢」。 */
+  --ao-motion-overlay:  .1s;
+  --ao-motion-backdrop: .2s;
+  --ao-ease-out: cubic-bezier(.33, 1, .68, 1);
+  --ao-ease-in:  ease-in;
+
+  /* 按鈕的過場（原站量到 0.08s cubic-bezier(.65,0,.35,1)） */
+  --ao-motion-control: .08s;
+  --ao-ease-control: cubic-bezier(.65, 0, .35, 1);
+}
+
+/* 尊重系統偏好：動效是 opt-out */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ao-motion-overlay:  .01ms;
+    --ao-motion-backdrop: .01ms;
+    --ao-motion-control:  .01ms;
+  }
+}

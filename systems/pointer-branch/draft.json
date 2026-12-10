@@ -1,0 +1,661 @@
+{
+  "slug": "pointer-branch",
+  "source": {
+    "url": "https://api.example.com/react/components/select",
+    "title": "Select · Base UI",
+    "capturedAt": "2026-10-08T19:07:17.392Z",
+    "style": "input-capability",
+    "note": "缺席維度第2份：介面依輸入裝置能力分支。_gap2-2026-10-08.sh 量到 bundle側 touch-action=1/overscroll-behavior=0/scrollbar-gutter=2 仍為缺口；base-ui.com 實測 core=49、5/5 全軸命中、246KB 全第一方、有 @media not (hover:hover) 否定語法。路線與 radix-input 的 token 收斂相反（元件各自分支），補 G-153 的空洞"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-10-08T19:12:15.808Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "dark",
+    "pageBackground": "#000000",
+    "pageBackgroundFrom": "div.RootLayoutContent",
+    "pageBackgroundImage": "none",
+    "pageInk": "#E6E6E6",
+    "bodyContrast": 16.83
+  },
+  "palette": [
+    {
+      "hex": "#E6E6E6",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 90.2
+      },
+      "usedAs": [
+        "text",
+        "button-text"
+      ],
+      "weight": 2980,
+      "contrastOnPageBg": 16.83,
+      "isNeutral": true
+    },
+    {
+      "hex": "#B3B3B3",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 70.2
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 2890,
+      "contrastOnPageBg": 10.02,
+      "isNeutral": true
+    },
+    {
+      "hex": "#5A93FF",
+      "hsl": {
+        "h": 219,
+        "s": 100,
+        "l": 67.6
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 2850,
+      "contrastOnPageBg": 7.05,
+      "isNeutral": false
+    },
+    {
+      "hex": "#000000",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+      },
+      "usedAs": [
+        "card-bg",
+        "background"
+      ],
+      "weight": 2272,
+      "contrastOnPageBg": 1,
+      "isNeutral": true
+    },
+    {
+      "hex": "#ADCEFF",
+      "hsl": {
+        "h": 216,
+        "s": 100,
+        "l": 83.9
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 1000,
+      "contrastOnPageBg": 13.05,
+      "isNeutral": false
+    },
+    {
+      "hex": "#FF7A5E",
+      "hsl": {
+        "h": 10,
+        "s": 100,
+        "l": 68.4
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 630,
+      "contrastOnPageBg": 8.2,
+      "isNeutral": false
+    },
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "border",
+        "text"
+      ],
+      "weight": 500,
+      "contrastOnPageBg": 21,
+      "isNeutral": true
+    },
+    {
+      "hex": "#A5A3FF",
+      "hsl": {
+        "h": 241,
+        "s": 100,
+        "l": 82
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 480,
+      "contrastOnPageBg": 9.28,
+      "isNeutral": false
+    },
+    {
+      "hex": "#1A1A1A",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 10.2
+      },
+      "usedAs": [
+        "background",
+        "button-bg"
+      ],
+      "weight": 319,
+      "contrastOnPageBg": 1.21,
+      "isNeutral": true
+    },
+    {
+      "hex": "#0A0A0A",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 3.9
+      },
+      "usedAs": [
+        "background",
+        "button-bg"
+      ],
+      "weight": 305,
+      "contrastOnPageBg": 1.06,
+      "isNeutral": true
+    },
+    {
+      "hex": "#131313",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 7.5
+      },
+      "usedAs": [
+        "background",
+        "card-bg"
+      ],
+      "weight": 243,
+      "contrastOnPageBg": 1.13,
+      "isNeutral": true
+    },
+    {
+      "hex": "#A1A1A1",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 63.1
+      },
+      "usedAs": [
+        "text",
+        "button-text"
+      ],
+      "weight": 230,
+      "contrastOnPageBg": 8.13,
+      "isNeutral": true
+    },
+    {
+      "hex": "#11212C",
+      "hsl": {
+        "h": 204,
+        "s": 44.3,
+        "l": 12
+      },
+      "usedAs": [
+        "background",
+        "card-bg"
+      ],
+      "weight": 157,
+      "contrastOnPageBg": 1.28,
+      "isNeutral": false
+    },
+    {
+      "hex": "#7FC08C",
+      "hsl": {
+        "h": 132,
+        "s": 34,
+        "l": 62.5
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 110,
+      "contrastOnPageBg": 9.82,
+      "isNeutral": false
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#5A93FF",
+      "hsl": {
+        "h": 219,
+        "s": 100,
+        "l": 67.6
+      },
+      "usedAs": [
+        "text"
+      ]
+    },
+    {
+      "hex": "#ADCEFF",
+      "hsl": {
+        "h": 216,
+        "s": 100,
+        "l": 83.9
+      },
+      "usedAs": [
+        "text"
+      ]
+    },
+    {
+      "hex": "#FF7A5E",
+      "hsl": {
+        "h": 10,
+        "s": 100,
+        "l": 68.4
+      },
+      "usedAs": [
+        "text"
+      ]
+    },
+    {
+      "hex": "#A5A3FF",
+      "hsl": {
+        "h": 241,
+        "s": 100,
+        "l": 82
+      },
+      "usedAs": [
+        "text"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "\"Paper Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+    "monoStack": "\"Paper Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+    "allStacks": [
+      {
+        "stack": "\"Paper Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+        "count": 522
+      },
+      {
+        "stack": "\"die grotesk a\", system-ui, sans-serif",
+        "count": 416
+      },
+      {
+        "stack": "\"die grotesk b\", system-ui, sans-serif",
+        "count": 21
+      }
+    ],
+    "elements": {
+      "h1": {
+        "fontFamily": "\"die grotesk b\", system-ui, sans-serif",
+        "fontSize": "34px",
+        "fontWeight": "700",
+        "lineHeight": "43.2px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.27
+      },
+      "h2": {
+        "fontFamily": "\"die grotesk b\", system-ui, sans-serif",
+        "fontSize": "21px",
+        "fontWeight": "700",
+        "lineHeight": "26px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.24
+      },
+      "h3": {
+        "fontFamily": "\"die grotesk b\", system-ui, sans-serif",
+        "fontSize": "18px",
+        "fontWeight": "700",
+        "lineHeight": "28px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.56
+      },
+      "p": {
+        "fontFamily": "\"die grotesk a\", system-ui, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.43
+      },
+      "a": {
+        "fontFamily": "\"die grotesk a\", system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "button": {
+        "fontFamily": "\"die grotesk a\", system-ui, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "14px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1
+      },
+      "code": {
+        "fontFamily": "\"Paper Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.54
+      },
+      "pre": {
+        "fontFamily": "\"Paper Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.54
+      },
+      "li": {
+        "fontFamily": "\"die grotesk a\", system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "body": {
+        "fontFamily": "\"die grotesk a\", system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      }
+    }
+  },
+  "spacing": {
+    "base": 4,
+    "baseConfidence": 0.66,
+    "steps": [
+      2,
+      3,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      24
+    ],
+    "sampleCount": 9,
+    "sampleWeight": 3028,
+    "measured": true,
+    "containerMaxWidth": 1424
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 0.91,
+    "steps": [
+      0,
+      4,
+      6,
+      8,
+      11,
+      12
+    ],
+    "sampleCount": 6,
+    "sampleWeight": 3996,
+    "measured": true,
+    "hasPill": true,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "Select",
+        "backgroundColor": "#1A1A1A",
+        "backgroundImage": null,
+        "textColor": "#E6E6E6",
+        "borderRadius": "6px",
+        "padding": "3px 8px 3px 8px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 13.94,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Select apple",
+        "backgroundColor": "#0A0A0A",
+        "backgroundImage": null,
+        "textColor": "#A1A1A1",
+        "borderRadius": "0px",
+        "padding": "1px 4px 1px 8px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(255, 255, 255)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 7.66,
+        "contrastBasis": "own-background"
+      }
+    ],
+    "cards": [
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgba(255, 255, 255, 0.24)",
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#000000",
+        "backgroundImage": null,
+        "borderRadius": "11px 11px 0px 0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#131313",
+        "backgroundImage": null,
+        "borderRadius": "0px 0px 12px 12px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#000000",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgba(255, 255, 255, 0.24)",
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#000000",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgba(255, 255, 255, 0.24)",
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#000000",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgba(255, 255, 255, 0.24)",
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#000000",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgba(255, 255, 255, 0.24)",
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#11212C",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 12px 0px 12px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#000000",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgba(255, 255, 255, 0.24)",
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#000000",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgba(255, 255, 255, 0.24)",
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      }
+    ]
+  },
+  "signature": {
+    "notes": [
+      "原站有 2 組自訂 CSS 動畫（accordion-overscroll-overlay, table-cell-overscroll-overlay）——可完整複製，務必寫進特徵 CSS",
+      "存在全圓角（pill）元件"
+    ],
+    "css": {
+      "interactionStates": [
+        {
+          "selector": ".toggle_button__e6Cjq:focus-visible",
+          "declarations": {
+            "outline-color": "black",
+            "outline-style": "solid",
+            "outline-width": "2px"
+          }
+        },
+        {
+          "selector": ".toggle_button__e6Cjq:not(:disabled):hover",
+          "declarations": {
+            "background-color": "var(--gray-surface-1)",
+            "outline-color": "rgb(68, 68, 68)",
+            "outline-style": "solid",
+            "outline-width": "1px",
+            "outline-offset": "-1px",
+            "color": "var(--gray-text-2)"
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "accordion-overscroll-overlay",
+          "css": "@keyframes accordion-overscroll-overlay { \n  0% { opacity: 0; }\n}"
+        },
+        {
+          "name": "table-cell-overscroll-overlay",
+          "css": "@keyframes table-cell-overscroll-overlay { \n  0% { opacity: 0; }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": ".AccordionScrollable[data-scrollable]::after",
+          "animation": "0.5s ease 0s 1 normal none running accordion-overscroll-overlay"
+        },
+        {
+          "selector": ".TableCell[data-scrollable]::after",
+          "animation": "0.5s ease 0s 1 normal none running table-cell-overscroll-overlay"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 2,
+      "frameworkKeyframes": 1,
+      "jsLibs": [],
+      "svgCount": 210,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 184,
+    "colorVars": {
+      "--color-neutral-100": "oklch(97% 0 0)",
+      "--color-neutral-200": "oklch(92.2% 0 0)",
+      "--color-neutral-300": "oklch(87% 0 0)",
+      "--color-neutral-400": "oklch(70.8% 0 0)",
+      "--color-neutral-500": "oklch(55.6% 0 0)",
+      "--color-neutral-600": "oklch(43.9% 0 0)",
+      "--color-neutral-700": "oklch(37.1% 0 0)",
+      "--color-neutral-800": "oklch(26.9% 0 0)",
+      "--color-neutral-900": "oklch(20.5% 0 0)",
+      "--color-neutral-950": "oklch(14.5% 0 0)",
+      "--color-blue-500": "oklch(62.3% .214 259.815)",
+      "--color-blue-700": "oklch(48.8% .243 264.376)",
+      "--color-blue-800": "oklch(42.4% .199 265.638)",
+      "--color-red-400": "oklch(70.4% .191 22.216)",
+      "--color-red-700": "oklch(50.5% .213 27.518)",
+      "--color-prettylights-syntax-comment": "#b3b3b3",
+      "--color-prettylights-syntax-constant": "oklch(69% .2 264)",
+      "--color-prettylights-syntax-constant-other-reference-link": "oklch(85% .1 264)",
+      "--color-prettylights-syntax-entity": "oklch(80% .24 280)",
+      "--color-prettylights-syntax-entity-tag": "oklch(75% .1 150)",
+      "--color-prettylights-syntax-keyword": "oklch(80% .22 31)",
+      "--color-prettylights-syntax-string": "oklch(85% .1 264)",
+      "--color-prettylights-syntax-string-regexp": "oklch(75% .1 150)",
+      "--color-prettylights-syntax-variable": "oklch(80% .22 31)",
+      "--color-prettylights-syntax-storage-modifier-import": "oklch(85% .1 264)",
+      "--color-prettylights-syntax-brackethighlighter-angle": "#b3b3b3",
+      "--color-prettylights-syntax-brackethighlighter-unmatched": "oklch(80% .22 31)",
+      "--color-prettylights-syntax-sublimelinter-gutter-mark": "#b3b3b3",
+      "--color-prettylights-syntax-invalid-illegal-bg": "oklch(80% .22 31)",
+      "--color-prettylights-syntax-carriage-return-bg": "oklch(80% .22 31)",
+      "--color-prettylights-syntax-markup-heading": "oklch(69% .2 264)",
+      "--color-prettylights-syntax-markup-bold": "#e6e6e6",
+      "--color-prettylights-syntax-markup-italic": "#e6e6e6",
+      "--color-prettylights-syntax-markup-list": "oklch(80% .22 31)",
+      "--color-prettylights-syntax-markup-changed-text": "oklch(80% .22 31)",
+      "--color-prettylights-syntax-markup-deleted-text": "oklch(80% .22 31)",
+      "--color-prettylights-syntax-markup-inserted-text": "oklch(75% .1 150)",
+      "--color-prettylights-syntax-markup-ignored-text": "#b3b3b3",
+      "--color-prettylights-syntax-meta-diff-range": "oklch(80% .24 280)",
+      "--color-docs-infra-syntax-number": "oklch(69% .2 264)"
+    }
+  },
+  "warnings": [
+    "間距基數 4px 信心偏低（0.66，樣本 9 個 / 加權 3028），尺標可能不規則"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

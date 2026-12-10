@@ -1,0 +1,74 @@
+/* ══════════════════════════════════════════════════════════════
+   Presence Slot — 基礎元素與版面
+   🔴 本檔不准出現 :empty（唯一來源是 tokens/presence.css）
+   ══════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  /* 原站：accent-color / caret-color 都走品牌色；interpolate-size 讓 details 能動畫到 auto */
+  accent-color: var(--ps-brand);
+  caret-color: var(--ps-brand);
+  interpolate-size: allow-keywords;
+}
+
+body {
+  margin: 0;
+  background: var(--ps-canvas);
+  color: var(--ps-ink);
+  font-family: var(--ps-font);
+  font-size: var(--ps-step-0);
+  line-height: var(--ps-leading);
+  font-optical-sizing: auto;
+}
+
+h1, h2, h3 { line-height: var(--ps-leading-tight); margin-block: 0 0.6em; }
+h1 { font-size: var(--ps-h1); font-weight: 900; letter-spacing: -1px; }
+h2 { font-size: var(--ps-h2); font-weight: 700; }
+h3 { font-size: var(--ps-step-2); font-weight: 700; }
+
+a { color: inherit; text-decoration: underline; }
+
+/* 焦點：原站逐字 —— 黑色雙線 9px 外框 ＋ 6px 白色光暈墊在下面，
+   所以在白底、黑底（.slice--black）、粉底上都看得到。
+   ⚠️ 第一版我寫成 2px 品牌粉 outline，那是從 --outline-color 這個變數名
+      **推測**的；實際生效的是下面這條（原站 --outline-color 沒被任何規則引用）。 */
+:focus-visible {
+  outline: 9px double var(--ps-focus);
+  box-shadow: 0 0 0 6px #fff;
+  position: relative; z-index: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :focus-visible { transition: outline-offset .15s linear; }
+}
+
+code, pre { font-family: var(--ps-mono); }
+
+/* skip link：原站藏在 top:-30em，focus 時落下來（黑字 on 品牌粉 6.26） */
+.ps-skip {
+  position: fixed; top: -30em; left: 50%; transform: translateX(-50%); z-index: 10;
+  padding: 1.5rem 2.5rem; background: var(--ps-brand); color: #000;
+  font-size: var(--ps-step-1); text-align: center; transition: top .1s linear;
+}
+.ps-skip:focus { top: 0; }
+@media (prefers-reduced-motion: reduce) { .ps-skip { transition: none; } }
+
+.ps-wrap { max-width: 1296px; margin-inline: auto; padding-inline: var(--ps-space-s); }
+
+.ps-header {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--ps-space-s);
+  padding-block: var(--ps-space-xs);
+  font-size: 0.85em;
+  border-bottom: 1px solid var(--ps-rule);   /* 23% 的 currentcolor —— 跟著文字色走 */
+}
+.ps-header nav { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: var(--ps-space-s); }
+.ps-header nav a { text-decoration: none; font-weight: 500; }
+.ps-header nav a[aria-current="page"] { text-decoration: underline; }
+
+.ps-main { padding-block: var(--ps-space-l); }
+
+.ps-grid { display: grid; gap: var(--ps-space-m); }
+@media (min-width: 832px)  { .ps-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .ps-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.ps-footer { padding-block: var(--ps-space-l); font-size: var(--ps-step--1); border-top: 1px solid var(--ps-rule); }

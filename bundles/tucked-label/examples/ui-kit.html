@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tucked Label — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* ── 例頁專用：X 光（把收起來的標籤攤開）── 只在 .kit-xray 裡生效；bundle 本身沒有這條。
+     選擇器要比 hidden.css 那條重、position 要 !important（原站唯一的 !important 就在 position）*/
+  .kit-xray .tl-btn--icon-only > span + span,
+  .kit-xray .tl-backlink > .tl-backlink__label {
+    position: static !important; width: auto; height: auto; margin: 0 0 0 4px; clip: auto; overflow: visible;
+    display: inline-block; padding: 0 .25em; font: 400 .75rem/1.4 var(--tl-font), var(--tl-font-zh);
+    color: #8B2418; background: #FCE9E6; outline: 1px dashed #8B2418; user-select: text; white-space: nowrap;
+  }
+  .kit-xray .tl-toc-toggle { position: static; transform: none; }
+  .kit-xray .tl-toc li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .kit-xray .tl-toc li > ul { flex-basis: 100%; }
+  .kit-section { box-sizing: border-box; max-width: var(--tl-width); margin: 0 auto; padding: var(--tl-s6) var(--tl-s5); border-top: 1px solid var(--tl-border-muted); background: var(--tl-page); }
+  .kit-section > h2 { margin: 0 0 var(--tl-s3); font: 400 var(--tl-h2) / var(--tl-h2-lh) var(--tl-font-serif); }
+  .kit-section > p { max-width: 46rem; margin: 0 0 var(--tl-s5); color: var(--tl-text-2); font-size: var(--tl-small); line-height: 1.6; }
+  .kit-table { border-collapse: collapse; width: 100%; font-size: var(--tl-small); }
+  .kit-table th, .kit-table td { text-align: start; vertical-align: top; padding: var(--tl-s3); border-bottom: 1px solid var(--tl-border-subtle); }
+  .kit-pair { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--tl-s4); list-style: none; margin: 0; padding: 0; }
+  .kit-pair li { display: flex; align-items: center; gap: var(--tl-s4); padding: var(--tl-s3); border: 1px solid var(--tl-border-subtle); border-radius: var(--tl-radius); }
+  .kit-pair code, .kit-section code { font-family: ui-monospace, menlo, consolas, monospace; font-size: .85em; }
+  .kit-xray { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--tl-s6); padding: var(--tl-s5); border: 2px dashed #8B2418; }
+  .kit-xray .tl-toc { position: static; }
+  .kit-xray .tl-titlebar, .kit-xray .tl-tools { flex-wrap: wrap; }
+  .kit-xray .tl-backlink > .tl-backlink__label { white-space: normal; }
+</style>
+</head>
+<body class="tl-page">
+<!-- C:Skip -->
+<a class="tl-skip" href="#content">跳到內容</a>
+<!-- /C:Skip -->
+<!-- C:Header -->
+<header class="tl-header"><button class="tl-btn tl-btn--quiet tl-menu tl-btn--icon-only" type="button" aria-controls="tl-mainmenu" aria-expanded="false"><span class="tl-icon tl-icon--menu"></span><span>主選單</span></button><a class="tl-brand" href="#">維基百科<small>自由的百科全書</small></a><form class="tl-search" id="tl-search" role="search" action="#"><input class="tl-search__input" type="search" name="q" aria-label="搜尋維基百科" placeholder="搜尋維基百科"><button class="tl-btn tl-btn--framed" type="submit">搜尋</button></form><div class="tl-header__end"><a class="tl-btn tl-btn--quiet tl-search-toggle tl-btn--icon-only" href="#tl-search" title="搜尋維基百科"><span class="tl-icon tl-icon--search"></span><span>搜尋</span></a></div></header>
+<!-- /C:Header -->
+<div class="tl-shell">
+<!-- C:Toc -->
+<nav class="tl-toc" id="tl-toc" aria-labelledby="tl-toc-h"><h2 class="tl-toc__title" id="tl-toc-h">目錄</h2><ul><li><a href="#intro"><span class="tl-toc__num">1</span>概述</a></li><li><a href="#history"><span class="tl-toc__num">2</span>歷史</a><button class="tl-btn tl-btn--quiet tl-btn--sm tl-toc-toggle tl-btn--icon-only" type="button" aria-controls="toc-history-sub" aria-expanded="true"><span class="tl-icon tl-icon--expand"></span><span>切換「歷史」子章節</span></button><ul id="toc-history-sub"><li><a href="#evolution"><span class="tl-toc__num">2.1</span>演變</a></li><li><a href="#digital"><span class="tl-toc__num">2.2</span>數位字型</a></li></ul></li><li><a href="#text"><span class="tl-toc__num">3</span>內文字型</a><button class="tl-btn tl-btn--quiet tl-btn--sm tl-toc-toggle tl-btn--icon-only" type="button" aria-controls="toc-text-sub" aria-expanded="true"><span class="tl-icon tl-icon--expand"></span><span>切換「內文字型」子章節</span></button><ul id="toc-text-sub"><li><a href="#legibility"><span class="tl-toc__num">3.1</span>易讀性與可讀性</a></li></ul></li><li><a href="#display"><span class="tl-toc__num">4</span>標題字型</a><button class="tl-btn tl-btn--quiet tl-btn--sm tl-toc-toggle tl-btn--icon-only" type="button" aria-controls="toc-display-sub" aria-expanded="false"><span class="tl-icon tl-icon--expand"></span><span>切換「標題字型」子章節</span></button><ul id="toc-display-sub"><li><a href="#signage"><span class="tl-toc__num">4.1</span>標誌</a></li></ul></li><li><a href="#references"><span class="tl-toc__num">5</span>參考資料</a></li></ul></nav>
+<!-- /C:Toc -->
+<main class="tl-content" id="content">
+<!-- C:TitleBar -->
+<div class="tl-titlebar"><button class="tl-btn tl-btn--quiet tl-toc-open tl-btn--icon-only" type="button" aria-controls="tl-toc" aria-expanded="false"><span class="tl-icon tl-icon--toc"></span><span>切換目錄</span></button><h1>字體排印</h1></div>
+<div class="tl-pagebar"><nav class="tl-tabs" aria-label="命名空間"><ul><li class="is-selected"><a href="#" aria-current="page">條目</a></li><li><a href="#">討論</a></li></ul></nav><div class="tl-pagebar__end"><nav class="tl-tabs" aria-label="檢視"><ul><li class="is-selected"><a href="#" aria-current="page">閱讀</a></li><li><a href="#">編輯</a></li><li><a href="#">檢視歷史</a></li></ul></nav><div class="tl-tools"><button class="tl-btn tl-btn--quiet tl-save tl-btn--icon-only" type="button" title="加入你的已儲存項目"><span class="tl-icon tl-icon--save"></span><span>儲存</span></button><button class="tl-btn tl-btn--quiet tl-tools tl-btn--icon-only" type="button"><span class="tl-icon tl-icon--tools"></span><span>工具</span></button></div></div></div>
+<!-- /C:TitleBar -->
+  <div class="tl-prose">
+    <p><b>字體排印</b>（typography）是安排文字、使書面語言在顯示時清晰、易讀、吸引人的技藝與技術<sup><a href="#ref-1" id="cite-1-a">[1]</a></sup>。字體排印包括字型、字級、行長、行距、字距的選擇，以及字間空白的調整<sup><a href="#ref-2" id="cite-2">[2]</a></sup>。</p>
+    <h2 id="history">歷史</h2>
+    <p>字體排印可以追溯到最早的打孔器與壓印模具。活字印刷讓同一個字可以重複使用，字型從此成為一套可以替換的零件<sup><a href="#ref-1" id="cite-1-b">[1]</a></sup>。</p>
+    <h3 id="evolution">演變</h3>
+    <p>從金屬活字、照相排版到數位字型，每一次技術轉換都改寫了字距與行距的預設值<sup><a href="#ref-3" id="cite-3-a">[3]</a></sup>。</p>
+    <h2 id="text">內文字型</h2>
+    <p>內文字型追求的是「讀者不會注意到它」。易讀性與可讀性是兩件事：前者關於單一字符能不能被辨認，後者關於一整段文字讀起來累不累<sup><a href="#ref-3" id="cite-3-b">[3]</a></sup>。</p>
+    <h2 id="references">參考資料</h2>
+<!-- C:Refs -->
+<ol class="tl-refs"><li id="ref-1"><span class="tl-backlink"><span class="tl-backlink__label">跳回引用處：</span>^ <a href="#cite-1-a"><sup>a</sup></a> <a href="#cite-1-b"><sup>b</sup></a></span>Bringhurst, Robert (2004). The Elements of Typographic Style. Hartley &amp; Marks.</li><li id="ref-2"><span class="tl-backlink"><span class="tl-backlink__label">跳回引用處：</span><a href="#cite-2">↑</a></span>小林章（2013）。《字型之不思議》。臉譜。</li><li id="ref-3"><span class="tl-backlink"><span class="tl-backlink__label">跳回引用處：</span>^ <a href="#cite-3-a"><sup>a</sup></a> <a href="#cite-3-b"><sup>b</sup></a></span>Lupton, Ellen (2010). Thinking with Type. Princeton Architectural Press.</li></ol>
+<!-- /C:Refs -->
+  </div>
+</main>
+</div>
+<!-- C:Footer -->
+<footer class="tl-footer"><p>本頁面最後修訂於 2026 年 11 月 22 日。文字依 CC BY-SA 4.0 授權。</p><ul><li><a href="#">隱私政策</a></li><li><a href="#">關於維基百科</a></li><li><a href="#">免責聲明</a></li><li><a href="#">行為準則</a></li><li><a href="#">開發者</a></li></ul></footer>
+<!-- /C:Footer -->
+
+<section class="kit-section" id="kit-heard">
+  <h2>看到的與聽到的</h2>
+  <p>每一列是一顆圖示按鈕或一個回連。左欄是畫面上的東西，右欄是無障礙名稱（主張腳本 T2 從無障礙樹讀回來逐字比對）。名字只有一個來源：按鈕裡被收起來的那個 <code>&lt;span&gt;</code>。</p>
+<!-- C:Heard -->
+<table class="kit-table"><thead><tr><th>角色</th><th>看到的</th><th>聽到的（無障礙名稱）</th></tr></thead><tbody><tr><td>skip link</td><td>平常看不到；Tab 進來才出現「跳到內容」</td><td>跳到內容</td></tr><tr><td>頁首：主選單</td><td>32×32 的 ☰</td><td>主選單</td></tr><tr><td>頁首（窄於 1120）：搜尋</td><td>32×32 的放大鏡（寬版是搜尋框＋有字的「搜尋」鈕）</td><td>搜尋</td></tr><tr><td>標題列（窄於 1120）：目錄</td><td>32×32 的目錄圖示</td><td>切換目錄</td></tr><tr><td>頁面工具列：儲存</td><td>32×32 的書籤；滑過出現 title</td><td>儲存（描述：加入你的已儲存項目）</td></tr><tr><td>頁面工具列：工具</td><td>32×32 的 ⋯</td><td>工具</td></tr><tr><td>目錄展開鈕（歷史）</td><td>22×22 的 ⌄（收合時轉成 ›）</td><td>切換「歷史」子章節</td></tr><tr><td>目錄展開鈕（內文字型）</td><td>22×22 的 ⌄（收合時轉成 ›）</td><td>切換「內文字型」子章節</td></tr><tr><td>目錄展開鈕（標題字型）</td><td>22×22 的 ⌄（收合時轉成 ›）</td><td>切換「標題字型」子章節</td></tr><tr><td>引用回連</td><td>^ a b ／ ↑</td><td>跳回引用處：（接著是 a、b 或 ↑ 連結）</td></tr></tbody></table>
+<!-- /C:Heard -->
+</section>
+
+<section class="kit-section" id="kit-pair-sec">
+  <h2>拿掉修飾類</h2>
+  <p>同一個元件、同一個 label，左邊 <code>iconOnly: true</code>（父層多一個 <code>.tl-btn--icon-only</code>），右邊 <code>iconOnly: false</code>。markup 只差那個 class —— 字一直都在，修飾類只決定它要不要佔版面。</p>
+<!-- C:Pair -->
+<ul class="kit-pair"><li><button class="tl-btn tl-btn--quiet tl-btn--icon-only" type="button"><span class="tl-icon tl-icon--menu"></span><span>主選單</span></button><button class="tl-btn tl-btn--quiet" type="button"><span class="tl-icon tl-icon--menu"></span><span>主選單</span></button></li><li><button class="tl-btn tl-btn--quiet tl-btn--icon-only" type="button"><span class="tl-icon tl-icon--search"></span><span>搜尋</span></button><button class="tl-btn tl-btn--quiet" type="button"><span class="tl-icon tl-icon--search"></span><span>搜尋</span></button></li><li><button class="tl-btn tl-btn--quiet tl-btn--icon-only" type="button" title="加入你的已儲存項目"><span class="tl-icon tl-icon--save"></span><span>儲存</span></button><button class="tl-btn tl-btn--quiet" type="button" title="加入你的已儲存項目"><span class="tl-icon tl-icon--save"></span><span>儲存</span></button></li><li><button class="tl-btn tl-btn--quiet tl-btn--icon-only" type="button"><span class="tl-icon tl-icon--tools"></span><span>工具</span></button><button class="tl-btn tl-btn--quiet" type="button"><span class="tl-icon tl-icon--tools"></span><span>工具</span></button></li><li><button class="tl-btn tl-btn--quiet tl-btn--sm tl-btn--icon-only" type="button"><span class="tl-icon tl-icon--expand"></span><span>切換「歷史」子章節</span></button><button class="tl-btn tl-btn--quiet tl-btn--sm" type="button"><span class="tl-icon tl-icon--expand"></span><span>切換「歷史」子章節</span></button></li></ul>
+<!-- /C:Pair -->
+</section>
+
+<section class="kit-section" id="kit-xray-sec">
+  <h2>X 光：把收起來的標籤攤開</h2>
+  <p>同一批元件套上例頁專用的 <code>.kit-xray</code>，把 <code>.tl-btn--icon-only &gt; span + span</code> 與 <code>.tl-backlink__label</code> 撐開（紅色虛線框）。這一區只給人看「名字藏在哪裡」，bundle 本身沒有這條規則。</p>
+  <div class="kit-xray" id="xray">
+<!-- C:Xray -->
+<nav class="tl-toc" id="tl-toc-x" aria-labelledby="tl-toc-hx"><h2 class="tl-toc__title" id="tl-toc-hx">目錄</h2><ul><li><a href="#history"><span class="tl-toc__num">2</span>歷史</a><button class="tl-btn tl-btn--quiet tl-btn--sm tl-toc-toggle tl-btn--icon-only" type="button" aria-controls="toc-history-subx" aria-expanded="true"><span class="tl-icon tl-icon--expand"></span><span>切換「歷史」子章節</span></button><ul id="toc-history-subx"><li><a href="#evolution"><span class="tl-toc__num">2.1</span>演變</a></li><li><a href="#digital"><span class="tl-toc__num">2.2</span>數位字型</a></li></ul></li><li><a href="#text"><span class="tl-toc__num">3</span>內文字型</a><button class="tl-btn tl-btn--quiet tl-btn--sm tl-toc-toggle tl-btn--icon-only" type="button" aria-controls="toc-text-subx" aria-expanded="true"><span class="tl-icon tl-icon--expand"></span><span>切換「內文字型」子章節</span></button><ul id="toc-text-subx"><li><a href="#legibility"><span class="tl-toc__num">3.1</span>易讀性與可讀性</a></li></ul></li></ul></nav>
+<div><div class="tl-titlebar"><button class="tl-btn tl-btn--quiet tl-toc-open tl-btn--icon-only" type="button" aria-controls="tl-toc-x" aria-expanded="false"><span class="tl-icon tl-icon--toc"></span><span>切換目錄</span></button><h1>字體排印</h1></div><div class="tl-pagebar"><nav class="tl-tabs" aria-label="命名空間"><ul><li class="is-selected"><a href="#" aria-current="page">條目</a></li><li><a href="#">討論</a></li></ul></nav><div class="tl-pagebar__end"><nav class="tl-tabs" aria-label="檢視"><ul><li class="is-selected"><a href="#" aria-current="page">閱讀</a></li><li><a href="#">編輯</a></li><li><a href="#">檢視歷史</a></li></ul></nav><div class="tl-tools"><button class="tl-btn tl-btn--quiet tl-save tl-btn--icon-only" type="button" title="加入你的已儲存項目"><span class="tl-icon tl-icon--save"></span><span>儲存</span></button><button class="tl-btn tl-btn--quiet tl-tools tl-btn--icon-only" type="button"><span class="tl-icon tl-icon--tools"></span><span>工具</span></button></div></div></div><ol class="tl-refs"><li id="ref-1x"><span class="tl-backlink"><span class="tl-backlink__label">跳回引用處：</span>^ <a href="#cite-1-a"><sup>a</sup></a> <a href="#cite-1-b"><sup>b</sup></a></span>Bringhurst, Robert (2004). The Elements of Typographic Style. Hartley &amp; Marks.</li><li id="ref-2x"><span class="tl-backlink"><span class="tl-backlink__label">跳回引用處：</span><a href="#cite-2">↑</a></span>小林章（2013）。《字型之不思議》。臉譜。</li></ol></div>
+<!-- /C:Xray -->
+  </div>
+</section>
+<script src="../components/components.bundle.js"></script>
+<script>window.TuckedLabel && window.TuckedLabel.wire(document);</script>
+</body>
+</html>

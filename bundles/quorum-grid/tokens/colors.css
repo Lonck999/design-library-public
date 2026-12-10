@@ -1,0 +1,23 @@
+/* ══════════════════════════════════════════════════════════════
+   Quorum Grid — 色票（IKEA us/en 首頁 computed，擷取 2026-11-27，淺色）
+   來源：captures/bento-count/computed.json ＋ styles.css 的 Skapa 色 token（--colour-*，括號內是原站 fallback 值）
+   ⚠ 原站 rgb(var(--colour-x, r, g, b)) 寫法：token 存三個數字、用的地方再包 rgb()。本份直接存色值。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --qg-bg: #FFFFFF;            /* body */
+  --qg-ink: #111111;           /* 標題、primary 按鈕底、--colour-text-and-icon-1 */
+  --qg-text: #484848;          /* 正文、--colour-text-and-icon-2（白底 9.15:1） */
+  --qg-muted: #767676;         /* --colour-text-and-icon-3（白底 4.54:1，只給 ≥12px 的說明字） */
+  --qg-tile: #F5F5F5;          /* bento 格底、chip 底、--colour-neutral-2 */
+  --qg-line: #DFDFDF;          /* --colour-neutral-3：分隔線、點點軌道 */
+  --qg-line-strong: #929292;   /* --colour-neutral-5：輸入框框線 */
+  --qg-primary-hover: #333333; /* --colour-interactive-primary-bg-hover */
+  --qg-primary-press: #000000; /* --colour-interactive-primary-bg-pressed */
+  --qg-blue: #0058A3;          /* --colour-interactive-emphasised-bg-default（IKEA 藍按鈕） */
+  --qg-blue-hover: #004F93;    /* emphasised hover */
+  --qg-promo: #007CC1;         /* 首頁 bento 第一格的藍色文字磚（白字 4.51:1 —— 只放 ≥24px 粗體） */
+  --qg-family: #FFDB00;        /* IKEA Family 價格標籤底（字 #111111，13.83:1） */
+  --qg-price-shadow: #CC0008;  /* 價格字的紅色錯位影（原站 2.24px 2.24px 0 0） */
+  --qg-on-dark: #FFFFFF;
+  --qg-focus-ring: #111111;    /* Skapa focus：outline 2px #111 ＋ 內圈 4px 白 */
+}

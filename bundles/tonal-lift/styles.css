@@ -1,0 +1,72 @@
+/* ==========================================================
+   Tonal Lift Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+
+   拆解自 beercss.com（Beer CSS 5.0.3），風格分類：material-tonal
+
+   ⚠ import 順序不可調換：
+     colors → shape → elevation → typography
+     （elevation 的 .tl-surface-* 用到 colors 的色調梯；
+       typography 用到 colors 的 --tl-on-surface）
+   ========================================================== */
+
+@import url('./tokens/colors.css');
+@import url('./tokens/shape.css');
+@import url('./tokens/elevation.css');
+@import url('./tokens/typography.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { max-width: 100%; }
+
+/* ---------- 連結 ----------
+   實測原站連結用 primary 色且無底線——M3 的慣例是
+   「連結靠顏色識別」，底線留給 hover。 */
+a {
+  color: var(--tl-primary);
+  text-decoration: none;
+  transition: opacity var(--tl-speed1);
+}
+a:hover { text-decoration: underline; }
+
+/* ---------- 分隔線 ----------
+   ⚠ 用 outline-variant（1.63 對比）不是 outline。
+     分隔線只需要「看得出來有條線」，不需要達 3:1。 */
+hr {
+  border: none;
+  border-block-start: .0625rem solid var(--tl-outline-variant);
+  margin: var(--tl-space-md) 0;
+}
+
+/* ---------- 🔴 狀態層（state layer）----------
+   M3 的 hover/focus 不是「改變元件底色」，
+   而是**疊一層半透明灰在原色之上**。
+
+   為什麼重要：同一個 hover 效果可以套在任何底色的元件上，
+   不必為每個顏色各寫一組 hover 色。
+   換成不透明色就會失去這個性質，且深色模式要另寫一套。 */
+.tl-state {
+  position: relative;
+  isolation: isolate;
+}
+.tl-state::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: transparent;
+  transition: background-color var(--tl-speed1);
+  pointer-events: none;
+  z-index: 1;
+}
+.tl-state:hover::after { background-color: var(--tl-active); }
+.tl-state:active::after { background-color: var(--tl-active); }
+
+/* ---------- 焦點可見性 ----------
+   無障礙必要：鍵盤操作要看得見焦點在哪。 */
+:focus-visible {
+  outline: .125rem solid var(--tl-primary);
+  outline-offset: .125rem;
+}

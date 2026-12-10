@@ -1,0 +1,323 @@
+{
+  "slug": "cloudscape",
+  "verifiedAt": "2026-10-07T20:12:22.545Z",
+  "source": "Cloudscape Demos - Table view",
+  "baseline": {
+    "frozen": true,
+    "capturedAt": "2026-09-07T19:06:07.888Z",
+    "ageDays": 30,
+    "updateCount": 0
+  },
+  "scores": {
+    "色彩基準": "2/2",
+    "原站主色覆蓋": "4/4（1 項為第三方元件，不適用）",
+    "排版": "5/5（2 項原站無對應樣本，無法驗證）",
+    "圓角": "通過",
+    "特徵CSS": "3/3"
+  },
+  "issues": [],
+  "detail": {
+    "colorChecks": [
+      {
+        "item": "頁面底色",
+        "original": "#FCFCFD",
+        "reproduced": "#FFFFFF",
+        "deltaE": 0.79,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "item": "頁面文字色",
+        "original": "#0F141A",
+        "reproduced": "#0F141A",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "originalColorCoverage": [
+      {
+        "originalColor": "#FCFCFD",
+        "nearestToken": "background",
+        "deltaE": 0.79,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#FFFFFF",
+        "nearestToken": "background",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#161D26",
+        "nearestToken": "text",
+        "deltaE": 3.28,
+        "grade": "可接受",
+        "ok": true
+      },
+      {
+        "originalColor": "#006CE0",
+        "nearestToken": "primary",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#0F1B2A",
+        "nearestToken": null,
+        "deltaE": null,
+        "grade": "不適用",
+        "ok": null,
+        "excluded": true,
+        "note": "DESIGN.md 聲明 excludeColors —— AWS Cookie Consent Shortbread 的 Customize 按鈕底，第三方同意橫幅元件，非設計系統 token（styles.css 出現 0 次）"
+      }
+    ],
+    "typography": [
+      {
+        "item": "h1",
+        "matchedAgainst": "h1",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "24px",
+          "fontWeight": "700",
+          "lineHeight": 1.25
+        },
+        "reproduced": {
+          "fontSize": "24px",
+          "fontWeight": "700",
+          "lineHeight": 1.25
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h2",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "18px",
+          "fontWeight": "700",
+          "lineHeight": 1.22
+        },
+        "reproduced": {
+          "fontSize": "18px",
+          "fontWeight": "700",
+          "lineHeight": 1.22
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h3",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對且字級差距大：原站沒有這個階層的樣本",
+        "original": {
+          "fontSize": "18px",
+          "fontWeight": "700",
+          "lineHeight": 1.22
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "700",
+          "lineHeight": 1.25
+        },
+        "fontSizeDiffPct": -11.1,
+        "lineHeightDiff": 0.03,
+        "weightMatch": true,
+        "ok": null
+      },
+      {
+        "item": "body-md",
+        "status": "原站無對應元素，略過"
+      },
+      {
+        "item": "body-sm",
+        "status": "原站無對應元素，略過"
+      },
+      {
+        "item": "ui-label",
+        "matchedAgainst": "button",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "14px",
+          "fontWeight": "700",
+          "lineHeight": 1.43
+        },
+        "reproduced": {
+          "fontSize": "14px",
+          "fontWeight": "700",
+          "lineHeight": 1.43
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "column-header",
+        "matchedAgainst": "a",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.43
+        },
+        "reproduced": {
+          "fontSize": "14px",
+          "fontWeight": "700",
+          "lineHeight": 1.43
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": false,
+        "ok": true
+      },
+      {
+        "item": "code",
+        "matchedAgainst": "a",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對跨語意族（mono → interactive）：原站沒有這個階層的樣本，比對基準不成立",
+        "original": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.43
+        },
+        "reproduced": {
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": 1.33
+        },
+        "fontSizeDiffPct": -14.3,
+        "lineHeightDiff": -0.1,
+        "weightMatch": true,
+        "ok": null
+      },
+      {
+        "item": "link",
+        "matchedAgainst": "a",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.43
+        },
+        "reproduced": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.43
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      }
+    ],
+    "radius": {
+      "originalDominant": [
+        "0px",
+        "20px",
+        "4px",
+        "8px"
+      ],
+      "reproduced": [
+        "20px",
+        "0px",
+        "16px",
+        "8px",
+        "4px"
+      ],
+      "originalAllZero": false,
+      "reproducedAllZero": false,
+      "svgShapedCount": 0,
+      "ok": true,
+      "note": null
+    },
+    "components": [
+      {
+        "item": "button",
+        "reproducedBg": "#FFFFFF",
+        "nearestOriginalBg": "#FFFFFF",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "20px"
+      },
+      {
+        "item": "button-primary",
+        "reproducedBg": "#FFFFFF",
+        "nearestOriginalBg": "#FFFFFF",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "20px"
+      },
+      {
+        "item": "button-secondary",
+        "reproducedBg": "#FFFFFF",
+        "nearestOriginalBg": "#FFFFFF",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "20px"
+      }
+    ],
+    "signatureCSS": [
+      {
+        "feature": "box-shadow",
+        "present": true,
+        "applied": true,
+        "ok": true
+      },
+      {
+        "feature": "hover/focus 狀態",
+        "present": true,
+        "applied": null,
+        "ok": true
+      },
+      {
+        "feature": "元件邊框",
+        "present": true,
+        "applied": true,
+        "ok": true
+      }
+    ]
+  },
+  "files": {
+    "probe": "probe.html",
+    "probeScreenshot": "probe.png",
+    "originalScreenshot": "../../captures/cloudscape/viewport.png"
+  }
+}

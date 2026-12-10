@@ -1,0 +1,34 @@
+/* ══════════════════════════════════════════════════════════════
+   Bulkhead — 字型
+   原站自架兩支可變字型（/assets/fonts/），本份逐檔內嵌：
+     rubik_var_latin_greek.woff2  Rubik（wght 300–900）   Copyright 2015 The Rubik Project Authors
+     playfair_caps.woff2          Playfair（opsz 5–1200 / wdth 87.5–112.5 / wght 300–900，57 字形）
+                                  Copyright 2005 The Playfair Project Authors
+   兩者皆 SIL OFL 1.1（name table 版權列指向 github.com/googlefonts/*，授權全文見 assets/fonts/OFL.txt）
+   ⇒ 可再散布。檔案原封不動，未子集化、未改名內部 family（OFL 保留字型名條款只限「修改版」）。
+
+   🔴 原站 h1 用 `font-variant: petite-caps` ＋ `font-stretch: 400%`：
+      400% 遠超 wdth 軸上限 112.5，瀏覽器夾到 112.5（最寬）—— 照抄是為了「最寬」這個意圖，不是數值。
+   ══════════════════════════════════════════════════════════════ */
+@font-face {
+  font-family: "rubik";
+  src: url("../assets/fonts/rubik-var.woff2") format("woff2-variations"),
+       url("../assets/fonts/rubik-var.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: block;   /* 原站逐字 */
+}
+@font-face {
+  font-family: "playfair-caps";
+  src: url("../assets/fonts/playfair-caps.woff2") format("woff2-variations"),
+       url("../assets/fonts/playfair-caps.woff2") format("woff2");
+  font-weight: 300 900;
+  font-stretch: 87.5% 112.5%;
+  font-display: block;
+}
+
+:root {
+  --bh-font-body: rubik, Roboto, Roboto-Light, system-ui, -apple-system, "Segoe UI", sans-serif,
+                  "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --bh-font-display: playfair-caps, Georgia, serif;
+  --bh-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}

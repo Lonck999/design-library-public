@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paint Budget — 渲染工作量的邊界由 CSS 宣告</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body data-pb-demo>
+
+<a class="pb-skip" href="#main">跳到主要內容</a>
+
+<header class="pb-band pb-band--highlight">
+  <div class="pb-container">
+    <nav class="pb-nav" aria-label="主要導覽">
+      <strong>Paint&nbsp;Budget</strong>
+      <span class="pb-tag pb-tag--accent">render-contained 1/2</span>
+      <button class="pb-btn pb-btn--small pb-nav__toggle"
+              data-pb-toggle="site-nav" aria-expanded="false" aria-controls="site-nav">選單</button>
+      <ul class="pb-drawer pb-stash" id="site-nav">
+        <li><a href="#skip">跳過與佔位</a></li>
+        <li><a href="#stash">不算且不可被找到</a></li>
+        <li><a href="#isolate">隔離範圍</a></li>
+        <li><a href="ui-kit.html">UI Kit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="pb-container">
+<main class="pb-main" id="main">
+
+  <section class="pb-band">
+    <div class="pb-measure">
+      <h1>一塊還沒被看到的內容，<br>瀏覽器該不該先算它？</h1>
+      <p>
+        一個長頁面裡，使用者第一眼只看得到最上面那一屏。
+        但瀏覽器預設會把整份文件的版面與繪製全部算完 ——
+        包括那些要捲三千像素才看得到的區塊。
+      </p>
+      <p>
+        這件事有兩種解法。一種是在 JS 裡自己做：量
+        <code>scrollTop</code>、算哪幾項在視窗內、只渲染那幾項、
+        再寫一個撐著高度的空 div 讓捲軸長度對得上。
+        另一種是在 CSS 裡宣告邊界，讓瀏覽器自己決定。
+      </p>
+      <p class="pb-card__meta">
+        拆解自 <strong>csswizardry.com</strong>，擷取 2026-10-13。
+        原站把 <code>content-visibility: auto</code> 用在
+        <strong>六個元件</strong>上，而且<strong>每一個都配一個佔位值</strong>
+        —— 那是一整套系統，不是單處修補。
+      </p>
+    </div>
+  </section>
+
+  <!-- 🔴 預算顯示器：本份的識別度在一般瀏覽下看不見，必須做一個
+       把狀態寫在畫面上的元件（G-6 同型的坑）。 -->
+  <section class="pb-band pb-band--tint">
+    <div class="pb-container">
+      <h2>這一頁現在的渲染預算</h2>
+      <p class="pb-card__meta">
+        數字由瀏覽器發出的 <code>contentvisibilityautostatechange</code>
+        事件更新，不是 JS 自己判斷可見性。捲動看看。
+      </p>
+      <div class="pb-budget-readout" role="status" aria-live="polite">
+        <span class="pb-budget-readout__item" data-pb-label="deferred" data-pb-value="—"></span>
+        <span class="pb-budget-readout__item" data-pb-label="skipped"  data-pb-value="—"></span>
+        <span class="pb-budget-readout__item" data-pb-label="rendered" data-pb-value="—"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-band" id="skip">
+    <h2>軸① 跳過 ＋ 佔位（成對，不可只寫一半）</h2>
+    <div class="pb-measure">
+      <p>
+        <code>content-visibility: auto</code> 讓瀏覽器跳過一塊內容的
+        版面與繪製。但跳過的那一刻，那塊的高度會塌成 0 ——
+        因為內容沒算，沒人知道它多高。
+      </p>
+      <p>
+        於是捲軸長度在捲動時一直變。<strong>這件事不報錯、不進
+        console</strong>，只表現為「捲軸會抽動」。
+        <code>contain-intrinsic-size</code> 就是先給一個大概的高度。
+      </p>
+    </div>
+
+    <h3>原站的五種量級</h3>
+    <ul class="pb-grid pb-grid--halves">
+      <li class="pb-card">
+        <h4 class="pb-card__title"><code>.band</code> → 1000px</h4>
+        <p class="pb-card__body">一整個區塊帶。</p>
+      </li>
+      <li class="pb-card">
+        <h4 class="pb-card__title"><code>.c-sub-content</code> → 1500px</h4>
+        <p class="pb-card__body">文章內頁的下半部，最大的一塊。</p>
+      </li>
+      <li class="pb-card">
+        <h4 class="pb-card__title"><code>h2:nth-of-type(2) ~ p</code> → 250px</h4>
+        <p class="pb-card__body">一段段落群 —— 用選擇器界定範圍，不加 class。</p>
+      </li>
+      <li class="pb-card">
+        <h4 class="pb-card__title"><code>.c-carousel__pane + …</code> → 240px</h4>
+        <p class="pb-card__body">輪播的第二頁之後。第一頁不延後，因為它一開始就在。</p>
+      </li>
+      <li class="pb-card">
+        <h4 class="pb-card__title"><code>.page-micro</code> → 100px</h4>
+        <p class="pb-card__body">頁尾小字，最小的一塊。</p>
+      </li>
+      <li class="pb-card">
+        <h4 class="pb-card__title">🔴 <code>1px</code> 不是打錯</h4>
+        <p class="pb-card__body">
+          那是行內方向的佔位值。這些都是 block 元素，寬度由版面決定，
+          所以只有高度需要猜。
+        </p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 下面五塊是真的被延後的，每一塊都帶一個佔位值 -->
+  <section class="pb-band pb-band--highlight pb-defer pb-defer--band">
+    <h2>這一塊是 <code>.pb-defer--band</code>（佔位 1000px）</h2>
+    <div class="pb-measure">
+      <p>
+        在被捲到之前，瀏覽器不算這裡的版面與繪製。
+        虛線框在示範模式下會變色：<span class="pb-tag pb-tag--accent">紅＝正在被跳過</span>
+        <span class="pb-tag pb-tag--positive">綠＝已經算了</span>
+      </p>
+      <p>
+        ⚠️ 注意這不是 lazy loading。內容一直在 DOM 裡、
+        <code>Ctrl+F</code> 找得到、螢幕閱讀器讀得到 ——
+        只是版面與繪製延後。這跟 <code>display: none</code> 完全不同。
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-band pb-defer pb-defer--article">
+    <h2>這一塊是 <code>.pb-defer--article</code>（佔位 1500px）</h2>
+    <div class="pb-measure">
+      <p>原站用在文章內頁的下半部，是五種量級裡最大的一塊。</p>
+      <p>
+        🔴 原站在 <code>min-width: 64em</code> 時<strong>把它關掉</strong>
+        —— 大螢幕上側欄內容一開始就在視窗裡，延後算一塊馬上要畫的東西
+        只會多一次重排。而且關的時候
+        <code>contain-intrinsic-size</code> 也一起 <code>none</code>，
+        否則佔位值還在、內容已經在算，兩個高度會打架。
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-band pb-band--tint" id="stash">
+    <h2>軸③ 「不算，而且不可被找到」</h2>
+    <div class="pb-measure">
+      <p>
+        <code>content-visibility: hidden</code> 的意義完全不同：
+        它不是「晚點算」，是「現在不要算，而且不可被找到」。
+        原站的抽屜式導覽用它取代 <code>display: none</code>。
+      </p>
+      <ul>
+        <li><code>display: none</code> → 子樹整個丟掉，<strong>再打開要重算，而且無法 transition</strong></li>
+        <li><code>visibility: hidden</code> → 仍佔版面、仍會被算</li>
+        <li><strong><code>content-visibility: hidden</code></strong> → 保留算過的狀態，下次打開不必重算，<strong>而且可以搭 transform transition</strong></li>
+      </ul>
+      <p class="pb-card__meta">
+        🔴 本頁右上角那顆「選單」就是它。原站真的這樣用：
+        <code>transform: translateX(100%)</code> ＋ <code>transition: .2s</code>
+        ＋ <code>contain: layout</code>。
+      </p>
+      <p class="pb-card__meta">
+        ⚠️ 最容易踩的坑：<code>hidden</code> <strong>只是不算內容，盒子還在</strong>。
+        所以它必須配一個把盒子移出畫面的手段，
+        只寫 <code>content-visibility: hidden</code> 會留下一塊
+        看不見但佔位的空白。
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-band" id="isolate">
+    <h2>軸② 隔離範圍</h2>
+    <div class="pb-grid pb-grid--thirds">
+      <div class="pb-panel">
+        <h3 class="pb-card__title"><code>contain: layout</code></h3>
+        <p>
+          這塊內部的尺寸變動不往外傳播。
+          ⚠️ 它<strong>不</strong>建立新的 containing block ——
+          裡面的 <code>position: fixed</code> 仍相對視窗。
+        </p>
+      </div>
+      <div class="pb-panel">
+        <h3 class="pb-card__title"><code>contain: paint</code></h3>
+        <p>
+          子層畫不出盒子邊界之外。
+          🔴 與 <code>overflow: hidden</code> 的差別是它
+          <strong>不建立捲動容器</strong>。
+        </p>
+      </div>
+      <div class="pb-panel">
+        <h3 class="pb-card__title"><code>contain: strict</code></h3>
+        <p>
+          ⚠️ 多含 <code>size</code>，盒子尺寸完全不看內容 ——
+          沒給明確高度就會塌成 0。本份預設給 <code>content</code>。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-band pb-band--dark pb-defer pb-defer--group">
+    <div class="pb-container">
+      <h2>延後的區塊在高對比模式下</h2>
+      <p>
+        <code>content-visibility</code> 與顏色無關，所以
+        <code>forced-colors: active</code> 下行為完全不變。
+        要顧的是別的事：這個深色帶的底色會被系統色盤換掉，
+        所以它的邊界靠邊框存活 —— 一般模式下邊框與底色同色（隱形），
+        高對比下變成 <code>CanvasText</code>（看得見）。
+      </p>
+      <p>
+        <a href="#main">回到頂端</a>
+      </p>
+    </div>
+  </section>
+
+  <ul class="pb-carousel">
+    <li class="pb-carousel__pane">
+      <div class="pb-panel">
+        <h3 class="pb-card__title">輪播第 1 頁</h3>
+        <p>不延後 —— 它一開始就在視窗裡。</p>
+      </div>
+    </li>
+    <li class="pb-carousel__pane pb-defer pb-defer--pane">
+      <div class="pb-panel">
+        <h3 class="pb-card__title">第 2 頁（佔位 240px）</h3>
+        <p>原站的選擇器是 <code>.c-carousel__pane + .c-carousel__pane</code> ——
+        用相鄰兄弟選擇器排除第一頁，不加 class。</p>
+      </div>
+    </li>
+    <li class="pb-carousel__pane pb-defer pb-defer--pane">
+      <div class="pb-panel">
+        <h3 class="pb-card__title">第 3 頁（佔位 240px）</h3>
+        <p>橫向捲動時 <code>overscroll-behavior-x: contain</code>
+        讓捲到底的動量不要傳給整頁。</p>
+      </div>
+    </li>
+  </ul>
+
+</main>
+</div>
+
+<footer class="pb-band pb-band--tint pb-defer pb-defer--micro">
+  <div class="pb-container">
+    <p class="pb-card__meta">
+      Paint Budget — <code>render-contained</code> 1/2。
+      佔位 100px，對應原站的 <code>.page-micro</code>。
+    </p>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

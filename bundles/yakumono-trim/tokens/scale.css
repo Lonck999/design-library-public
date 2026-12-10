@@ -1,0 +1,18 @@
+/* Yakumono Trim — 間距與圓角（原站 draft.json 實測 + :root 逐字） */
+:root {
+  /* 間距：extract 基數 8（信心 0.83），尺標 4 / 8 / 16 / 24 / 32 / 40 / 64 */
+  --ym-space-4: .25rem;
+  --ym-space-8: .5rem;
+  --ym-space-12: .75rem;
+  --ym-space-16: 1rem;
+  --ym-space-24: 1.5rem;
+  --ym-space-32: 2rem;
+  --ym-space-40: 2.5rem;
+  --ym-space-64: 4rem;
+  /* 圓角：實測 0 / 4 / 8 / 16 */
+  --ym-radius-s: .25rem;   /* :focus-visible border-radius */
+  --ym-radius-m: .5rem;    /* .dads-button */
+  --ym-radius-l: 1rem;     /* .card__link */
+  --ym-measure: 40em;      /* 加法：原站 .prose 在 1056px 容器裡不設行長；長文例頁限 40 字 */
+  --ym-elevation-1: 0 2px 8px 1px #0000001a, 0 1px 5px 0 #0000004d;  /* --elevation-1 逐字 */
+}

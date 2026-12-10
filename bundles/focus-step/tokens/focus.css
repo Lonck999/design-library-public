@@ -1,0 +1,94 @@
+/* ══════════════════════════════════════════════════════════════
+   Focus Step — 🔴 取景（本份的識別度全在這支）
+   拆解自 ashgrove.bdgr-demo.co.uk（Badger Commerce，Atelier 主題 on Nova），擷取 2026-12-01。
+
+   ── 一句話 ─────────────────────────────────────────────────────
+   焦點是「兩個 class」，不是一段 inline style：
+     <img class="fs-crop fs-fx-70 fs-fy-10">       ← 頭在右上的那張
+     <section class="fs-backdrop fs-fx-50 fs-fy-15 fs-photo-h1">   ← 背景圖也一樣
+   每一軸 21 格（0、5、…、100），兩軸各自獨立；下面 42 條一行規則把 class 換成 --fs-fx／--fs-fy，
+   讀取端只有兩條：<img>／<video> 讀進 object-position、背景圖讀進 background-position。
+
+   ── 原站 → 本份 ────────────────────────────────────────────────
+   原站 bdgr.css：.nova-focal-x-NN { --focal-x: NN% }／.nova-focal-y-NN { --focal-y: NN% }（42 條，_fs-orig 從
+   document.styleSheets 數到 42、21 個 x 階＋21 個 y 階），讀取端 6 條（輪播圖、hero 背景、hero slide、split hero 圖兩條、
+   .nova-responsive-image）各自寫一次 var(--focal-x,50%) var(--focal-y,50%)。
+   原站文件（docs.bdgr.co.uk/developers/design/image-focal-point/）給的理由：
+     ① 店面模板不准寫 style=""（StorefrontStyleRatchetTest）⇒ 焦點只能是 class
+     ② 5% 一格：「5% of a tall photo is a few dozen pixels, finer than a merchant's click needs」
+     ③ class 要放在「畫圖的那個元素」上、不能放在外層 ——「since custom properties inherit」
+   本份：
+     ① 照抄（ui-kit 0 個 style 屬性，主張 Q1；原站自己的首頁其實還有 100 處 style=""，含 hero 背景圖網址 ——
+        本份連背景圖網址也改成 class：.fs-photo-*，在 components/scenes.css）
+     ② 照抄（42 條，主張 Q2 從原始碼數）
+     ③ 🔴 原站靠「約定」，本份改成機制：@property 註冊兩個變數 inherits: false ——
+        class 放錯在外層時，裡面的圖照樣是 50% 50%，不會被外層的焦點拖走（主張 Q7）。
+        初始值 50% 由註冊給，讀取端不必再寫 fallback。
+        要讓子元素讀到（例：焦點指示點），子元素自己寫 --fs-fx: inherit —— 明確地要，才拿得到。
+   讀取端 6 → 2：元件 CSS 0 處 object-position／background-position（主張 Q3）。
+   ══════════════════════════════════════════════════════════════ */
+@property --fs-fx { syntax: "<percentage>"; inherits: false; initial-value: 50%; }
+@property --fs-fy { syntax: "<percentage>"; inherits: false; initial-value: 50%; }
+
+/* x 軸 21 階 */
+.fs-fx-0 { --fs-fx: 0%; }
+.fs-fx-5 { --fs-fx: 5%; }
+.fs-fx-10 { --fs-fx: 10%; }
+.fs-fx-15 { --fs-fx: 15%; }
+.fs-fx-20 { --fs-fx: 20%; }
+.fs-fx-25 { --fs-fx: 25%; }
+.fs-fx-30 { --fs-fx: 30%; }
+.fs-fx-35 { --fs-fx: 35%; }
+.fs-fx-40 { --fs-fx: 40%; }
+.fs-fx-45 { --fs-fx: 45%; }
+.fs-fx-50 { --fs-fx: 50%; }
+.fs-fx-55 { --fs-fx: 55%; }
+.fs-fx-60 { --fs-fx: 60%; }
+.fs-fx-65 { --fs-fx: 65%; }
+.fs-fx-70 { --fs-fx: 70%; }
+.fs-fx-75 { --fs-fx: 75%; }
+.fs-fx-80 { --fs-fx: 80%; }
+.fs-fx-85 { --fs-fx: 85%; }
+.fs-fx-90 { --fs-fx: 90%; }
+.fs-fx-95 { --fs-fx: 95%; }
+.fs-fx-100 { --fs-fx: 100%; }
+
+/* y 軸 21 階 */
+.fs-fy-0 { --fs-fy: 0%; }
+.fs-fy-5 { --fs-fy: 5%; }
+.fs-fy-10 { --fs-fy: 10%; }
+.fs-fy-15 { --fs-fy: 15%; }
+.fs-fy-20 { --fs-fy: 20%; }
+.fs-fy-25 { --fs-fy: 25%; }
+.fs-fy-30 { --fs-fy: 30%; }
+.fs-fy-35 { --fs-fy: 35%; }
+.fs-fy-40 { --fs-fy: 40%; }
+.fs-fy-45 { --fs-fy: 45%; }
+.fs-fy-50 { --fs-fy: 50%; }
+.fs-fy-55 { --fs-fy: 55%; }
+.fs-fy-60 { --fs-fy: 60%; }
+.fs-fy-65 { --fs-fy: 65%; }
+.fs-fy-70 { --fs-fy: 70%; }
+.fs-fy-75 { --fs-fy: 75%; }
+.fs-fy-80 { --fs-fy: 80%; }
+.fs-fy-85 { --fs-fy: 85%; }
+.fs-fy-90 { --fs-fy: 90%; }
+.fs-fy-95 { --fs-fy: 95%; }
+.fs-fy-100 { --fs-fy: 100%; }
+
+/* 🔴 讀取端 1／2：替換元素（img、video）。框的大小由元件給，這裡只管「填滿、從哪裡裁」 */
+.fs-crop {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--fs-fx) var(--fs-fy);
+}
+/* 🔴 讀取端 2／2：背景圖（hero、band）。background-position 的百分比與 object-position 同一個定義：
+   「圖上的 p% 對齊框上的 p%」⇒ 焦點落在框的同一個百分比位置、永遠在框內 */
+.fs-backdrop {
+  background-color: var(--fs-ink);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: var(--fs-fx) var(--fs-fy);
+}

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #94CBDE;
+  --color-secondary: #DE94B9;
+  --color-neutral: #73868C;
+  --color-background: #0B0D0E;
+  --color-text: #F1F3F4;
+  --color-ink: #F1F3F4;
+  --color-surface: #172429;
+  --color-border: #73868C;
+  --color-onPrimary: #0B0D0E;
+  --color-onSecondary: #0B0D0E;
+  --color-bgPage: #0B0D0E;
+  --color-bgRaised: #172429;
+  --color-bgSunken: #15252B;
+  --color-action: #94CBDE;
+  --color-accent: #DE94B9;
+  --color-link: #94CBDE;
+  --color-focus: #94CBDE;
+  --color-actionLight: #2C758E;
+  --color-accentLight: #BD3A7C;
+  --color-bgLight: #F1F3F4;
+  --color-textLight: #0B0D0E;
+  --rounded-none: 0px;
+  --rounded-sm: 3.33px;
+  --rounded-md: 5.1px;
+  --space-xxs: 2.55px;
+  --space-xs: 5.1px;
+  --space-sm: 10.2px;
+  --space-md: 15.3px;
+  --space-lg: 20.4px;
+  --space-xl: 30.6px;
+  --space-xxl: 40.8px;
+  --space-xxxl: 61.2px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #0B0D0E;
+  color: #F1F3F4;
+  font-family: "Baskerville, Palatino, Cambria, Georgia, serif", system-ui, sans-serif;
+  font-size: 27.2px;
+  line-height: 1.4;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: "\"Helvetica Neue\", Helvetica, Arial, system-ui, sans-serif", system-ui, sans-serif; font-size: 62px; font-weight: 700; line-height: 1.1; }
+[data-typo="h2"] { font-family: "\"Helvetica Neue\", Helvetica, Arial, system-ui, sans-serif", system-ui, sans-serif; font-size: 41.2px; font-weight: 700; line-height: 1.2; }
+[data-typo="h3"] { font-family: "\"Helvetica Neue\", Helvetica, Arial, system-ui, sans-serif", system-ui, sans-serif; font-size: 27.2px; font-weight: 700; line-height: 1.4; }
+[data-typo="h4"] { font-family: "\"Helvetica Neue\", Helvetica, Arial, system-ui, sans-serif", system-ui, sans-serif; font-size: 29.92px; font-weight: 700; line-height: 1.4; }
+[data-typo="p"] { font-family: "Baskerville, Palatino, Cambria, Georgia, serif", system-ui, sans-serif; font-size: 21.76px; font-weight: 400; line-height: 1.4; }
+[data-typo="body"] { font-family: "Baskerville, Palatino, Cambria, Georgia, serif", system-ui, sans-serif; font-size: 27.2px; font-weight: 400; line-height: 1.4; }
+[data-typo="a"] { font-family: "\"Helvetica Neue\", Helvetica, Arial, system-ui, sans-serif", system-ui, sans-serif; font-size: 27.2px; font-weight: 700; line-height: 1.4; }
+[data-typo="blockquote"] { font-family: "Baskerville, Palatino, Cambria, Georgia, serif", system-ui, sans-serif; font-size: 27.2px; font-weight: 400; line-height: 1.4; }
+[data-typo="li"] { font-family: "\"Helvetica Neue\", Helvetica, Arial, system-ui, sans-serif", system-ui, sans-serif; font-size: 21.76px; font-weight: 400; line-height: 1.4; }
+[data-typo="button"] { font-family: "\"Helvetica Neue\", Helvetica, Arial, system-ui, sans-serif", system-ui, sans-serif; font-size: 21.76px; font-weight: 400; }
+[data-comp="button"] { background-color: #DE94B9; color: #0B0D0E; border-radius: 5.1px; padding: 10.2px 30.6px; }
+[data-comp="card"] { background-color: #172429; color: #F1F3F4; border-radius: 5.1px; padding: 20.4px; }
+[data-comp="input"] { background-color: #172429; color: #F1F3F4; border-radius: 5.1px; padding: 10.2px 20.4px; }
+[data-comp="dropdown"] { background-color: #172429; color: #F1F3F4; border-radius: 0px; padding: 0px; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+.hero    { --column: wide; }
+.sidebar { --column: page; }
+
+
+:root {
+  --root: calc(1.25em + 0.5vw);
+  --h1:   calc(1.75rem + 1vw);   /* 自己再加一層 vw，放大得比內文快 */
+  --h2:   calc(1.25rem + 0.5vw);
+  --h3:   1.25rem;               /* 從這裡開始是固定倍數 */
+}
+
+
+/* 🔴 下面每一段特徵 CSS 都依賴這組變數。
+   ⚠ 它們**必須先被定義**，否則 `box-shadow: … var(--shadow)` 這類宣告
+     會因為 var() 解析不到而整條失效 —— CSS 對未定義變數是
+     **靜默忽略**，不報錯、不 fallback、不進 console。
+     症狀是「CSS 明明寫了卻完全沒作用」，而且看不出原因。
+
+   每個值都帶 fallback，所以這段貼到任何專案都能獨立運作；
+   若專案已有 --color-* 命名的 token，它會自動接上去。 */
+:root {
+  --accent:       var(--color-accent, #DE94B9);
+  --action:       var(--color-action, #94CBDE);
+  --active:       var(--accent);
+  --border:       var(--color-border, #73868C);
+  --shadow:       var(--color-shadow, rgba(241, 243, 244, 0.4));
+  --gutter:       0.75rem;
+  --shim:         calc(var(--gutter) / 2);
+  --quarter-shim: calc(var(--gutter) / 8);
+  --half-shim:    calc(var(--gutter) / 4);
+  --gutter-plus:  calc(var(--gutter) * 1.5);
+  --double-gutter: calc(var(--gutter) * 2);
+  --radius:       var(--half-shim);
+  --small:        0.8rem;
+  --text:         var(--color-text, #F1F3F4);
+  --on-accent:    var(--color-onSecondary, #0B0D0E);
+}
+
+
+:root {
+  --gutter: 0.75rem;
+  --shim: calc(var(--gutter) / 2);
+  --quarter-shim: calc(var(--gutter) / 8);
+  --double-gutter: calc(var(--gutter) * 2);
+  --page-margin: calc(var(--quarter-shim) + 4vw);
+  --spacer: calc(var(--double-gutter) + 3vw);
+
+  --min-page-column: 22rem;
+  --page: 30rem;
+  --wide-page: 38rem;
+  --extra: calc((var(--wide-page) - var(--page)) / 2);
+
+  /* 窄視窗：四個具名區間疊在同一個位置 */
+  --page-columns:
+    [full-start] var(--page-margin)
+    [content-start wide-start page-start] minmax(0, var(--page))
+    [page-end wide-end content-end] var(--page-margin)
+    [full-end];
+}
+
+/* 🔴 全站唯一會動到格線的斷點，而它只改欄寬 */
+@media (min-width: 38rem) {
+  :root {
+    --page-columns:
+      [full-start] var(--page-margin)
+      [content-start] minmax(0, 1fr)
+      [wide-start] minmax(0, var(--extra))
+      [page-start] minmax(var(--min-page-column), var(--page))
+      [page-end] minmax(0, var(--extra))
+      [wide-end] minmax(0, 1fr)
+      [content-end] var(--page-margin)
+      [full-end];
+  }
+}
+
+.ff-page-grid { display: grid; grid-template-columns: var(--page-columns); }
+.ff-page-grid > * { grid-column: var(--column, page); }
+
+
+.ff-subgrid {
+  display: grid;
+  grid-template-columns: inherit;   /* 舊瀏覽器降級 */
+  grid-template-columns: subgrid;
+  grid-column: var(--column, page);
+}
+
+
+:root {
+  --fast: 150ms; --mid: 300ms; --slow: 3000ms;
+  --move: transform 300ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --pop:  box-shadow 150ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --underline: text-decoration-thickness 150ms ease-out;
+}
+
+
+a {
+  color: var(--action);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  transition: text-decoration-thickness 150ms ease-out, color 150ms ease-out;
+}
+a:hover, a:focus-visible { color: var(--active); text-decoration-thickness: 3px; }
+
+
+:root {
+  --clip-angle: var(--double-gutter);
+  --clip-space: calc(var(--clip-angle) + var(--gutter));
+  --clip-left:  polygon(var(--clip-angle) 0, 100% 0, 100% 100%, 0 100%);
+  --clip-right: polygon(0 0, 100% 0, calc(100% - var(--clip-angle)) 100%, 0 100%);
+}
+.ff-clip-left  { clip-path: var(--clip-left);  padding-inline-start: var(--clip-space); }
+
+
+/* 光暈：卡片、面板浮起的唯一手法 */
+.ff-glow, .ff-card, [data-comp="card"], .panel, [data-comp="panel"] {
+  box-shadow: 0 0 var(--quarter-shim) var(--shadow);
+}
+
+/* 內描邊：強調用。實測原站是 accent 色的 2.55px inset */
+.ff-ring, .ff-glow-in, .input, [data-comp="input"] {
+  box-shadow: 0 0 0 var(--quarter-shim) var(--accent) inset;
+}
+
+
+/* 一般元件：極細邊框 + accent 焦點 */
+.ff-field__input, .input, [data-comp="input"] {
+  border: thin solid var(--border);
+}
+
+/* 🔴 下拉面板是整個系統唯一用粗實框的元件 —— 3px 實色 + 直角 + 零內距。
+   實測自 probe-interactive：background #172429 / border 3px solid #DE94B9。
+   其餘元件全走光暈，所以這個對比非常強烈，是刻意的視覺焦點。 */
+.ff-dropdown, [data-comp="dropdown"], .dialogue, [data-comp="dialogue"] {
+  border: 3px solid var(--accent);
+  border-radius: 0;
+  padding: 0;
+}
+
+
+.ff-rotate    { transform: rotate(var(--rotate, -3deg)); }
+.ff-rotate-lg { --rotate: -6deg; }
+
+
+.ff-card {
+  display: grid;
+  grid-template:
+    [post-start type-start] auto [type-end] 1fr [post-end]
+    / [post-start] 1fr [type-start] auto [type-end post-end];
+}
+.ff-card__flag { grid-area: type; place-self: start end; }
+
+
+[data-btn] {
+  --btn-bg: var(--accent);
+  --btn-text: var(--on-accent);
+  --btn-padding: var(--shim) var(--gutter-plus);
+  padding: var(--btn-padding);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: thin solid var(--btn-border, var(--btn-bg));
+}
+[data-btn~="small"]   { --btn-padding: var(--shim) var(--gutter); font-size: var(--small); }
+[data-btn~="outline"] { --btn-bg: transparent; --btn-border: var(--border); --btn-text: var(--text); }
+
+
+:where(a, button, [data-btn], input, select, textarea, summary):focus-visible {
+  outline: medium dotted var(--action);
+  outline-offset: var(--quarter-shim);
+}
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#94CBDE"></i><b>primary</b><code>#94CBDE</code></div>
+<div class="sw"><i style="background:#DE94B9"></i><b>secondary</b><code>#DE94B9</code></div>
+<div class="sw"><i style="background:#73868C"></i><b>neutral</b><code>#73868C</code></div>
+<div class="sw"><i style="background:#0B0D0E"></i><b>background</b><code>#0B0D0E</code></div>
+<div class="sw"><i style="background:#F1F3F4"></i><b>text</b><code>#F1F3F4</code></div>
+<div class="sw"><i style="background:#F1F3F4"></i><b>ink</b><code>#F1F3F4</code></div>
+<div class="sw"><i style="background:#172429"></i><b>surface</b><code>#172429</code></div>
+<div class="sw"><i style="background:#73868C"></i><b>border</b><code>#73868C</code></div>
+<div class="sw"><i style="background:#0B0D0E"></i><b>onPrimary</b><code>#0B0D0E</code></div>
+<div class="sw"><i style="background:#0B0D0E"></i><b>onSecondary</b><code>#0B0D0E</code></div>
+<div class="sw"><i style="background:#0B0D0E"></i><b>bgPage</b><code>#0B0D0E</code></div>
+<div class="sw"><i style="background:#172429"></i><b>bgRaised</b><code>#172429</code></div>
+<div class="sw"><i style="background:#15252B"></i><b>bgSunken</b><code>#15252B</code></div>
+<div class="sw"><i style="background:#94CBDE"></i><b>action</b><code>#94CBDE</code></div>
+<div class="sw"><i style="background:#DE94B9"></i><b>accent</b><code>#DE94B9</code></div>
+<div class="sw"><i style="background:#94CBDE"></i><b>link</b><code>#94CBDE</code></div>
+<div class="sw"><i style="background:#94CBDE"></i><b>focus</b><code>#94CBDE</code></div>
+<div class="sw"><i style="background:#2C758E"></i><b>actionLight</b><code>#2C758E</code></div>
+<div class="sw"><i style="background:#BD3A7C"></i><b>accentLight</b><code>#BD3A7C</code></div>
+<div class="sw"><i style="background:#F1F3F4"></i><b>bgLight</b><code>#F1F3F4</code></div>
+<div class="sw"><i style="background:#0B0D0E"></i><b>textLight</b><code>#0B0D0E</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h4</span><span data-typo="h4">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">p</span><span data-typo="p">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">a</span><span data-typo="a">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">blockquote</span><span data-typo="blockquote">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">li</span><span data-typo="li">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">button</span><span data-typo="button">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button</span><span data-comp="button" class="chip">button</span></div>
+<div class="row"><span class="label">card</span><span data-comp="card" class="chip">card</span></div>
+<div class="row"><span class="label">input</span><span data-comp="input" class="chip">input</span></div>
+<div class="row"><span class="label">dropdown</span><span data-comp="dropdown" class="chip">dropdown</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

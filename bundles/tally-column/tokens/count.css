@@ -1,0 +1,138 @@
+/* ══════════════════════════════════════════════════════════════
+   Tally Column — 🔴 本份識別度：「至少 N 則」就換排法（count-adaptive 第 2 份）
+
+   全 bundle 唯一出現結構偽類（:first-child／:nth-child／:last-child／:has(> :nth-child(N))）的檔。
+   與第 1 份 quorum-grid 的分工：那份是「剛好 N 個」（:has(> :nth-child(N):last-child)）各一張模板；
+   本份是「門檻」—— 數量越過門檻就換一種排法，門檻之間的每個數量都用同一種排法，不逐一列舉。
+
+   規則：
+   1. 門檻掛在容器 .tc-links 上、由小到大排、後面蓋前面（同權重、靠原始碼順序）：
+        預設＝只有 1 則（單則置中、沒有分隔線）
+        :has(> :nth-child(2))  至少 2 則 → 中寬改兩欄、寬層次要新聞疊在頭條文字下
+        :has(> :nth-child(3))  至少 3 則 → 寬層改 6 軌，第 2 則仍在頭條文字下，第 3 則起在圖下方三則一列
+      原站（CNN .container_standard）只有前兩級，而且「至少 2 則」只寫在 @container (480px～700px)；
+      寬層 3 則以上全部疊在 442px 的文字欄、右邊圖片下方整片空白（_sc-orig：7 則高 2219px）。
+   2. 最後一列補滿用奇偶／餘數，不數總數：
+        中寬：頭條佔第 1 個 ⇒ 最後一則是第偶數個（:last-child:nth-child(2n)）＝它一個人一列 → 跨滿並改左圖右文
+        寬層 6 軌（第 3 則起三則一列）：最後一則是第 3n 個 → 跨滿；第 3n+4 個 → 最後兩則各跨 3 軌
+      跨出去的那幾則用 subgrid 接上外層格線：跨滿那則圖 2 軌（＝一般次要新聞的寬）字 4 軌；各半那兩則圖 1 軌字 2 軌
+      （原站中寬的 :last-child:nth-of-type(2n) 跨滿但仍是上圖下文，那一則高 430px ＝ 其他的 1.5 倍。）
+   3. 分支只寫自訂屬性。寬度層只在檔尾：兩條 @container，把 -n（窄）／-m（中）／-w（寬）接到元件讀的那一組，
+      @container 裡沒有任何結構偽類。
+   4. 頭條是「第一個」不是 class：.tc-story:first-child 用 display: contents 把文字與圖片直接放進外層格線。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 預設：只有 1 則（也是每一級沒寫到的值的來源） ───────────────────────── */
+.tc-links {
+  --tc-cols-n: minmax(0, 1fr);
+  --tc-cols-m: var(--tc-text-col) minmax(0, 1fr);
+  --tc-cols-w: var(--tc-text-col) minmax(0, 1fr);
+  /* 頭條文字／圖片的 grid-area（row-start / col-start / row-end / col-end） */
+  --tc-text-at-n: 1 / 1;              --tc-media-at-n: 2 / 1;
+  --tc-text-at-m: 1 / 1;              --tc-media-at-m: 1 / 2;
+  --tc-text-at-w: 1 / 1;              --tc-media-at-w: 1 / 2;
+  /* 只有一則：文字與圖片上下置中（原站 .container_standard__item:only-child { align-self: center }） */
+  --tc-lead-self-n: start;            --tc-lead-self-m: center;          --tc-lead-self-w: center;
+}
+.tc-links > .tc-story {
+  --tc-story-display: grid;
+  --tc-t-at: t;                       --tc-m-at: m;
+  --tc-self: start;
+  --tc-rule: 1px solid var(--tc-line);
+  --tc-rule-pad: var(--tc-sp-4);
+  --tc-hl-size: var(--tc-fs-sm);      --tc-hl-lh: var(--tc-lh-sm);
+  --tc-desc: none;
+  --tc-sec-col-n: 1 / -1;             --tc-sec-col-m: 1 / -1;            --tc-sec-col-w: 1 / -1;
+  --tc-iareas-n: "m" "t";             --tc-iareas-m: "m" "t";            --tc-iareas-w: "m" "t";
+  --tc-icols-n: minmax(0, 1fr);       --tc-icols-m: minmax(0, 1fr);      --tc-icols-w: minmax(0, 1fr);
+}
+/* 頭條＝第一則：拆進外層格線、大標、有導言、沒有分隔線 */
+.tc-links > .tc-story:first-child {
+  --tc-story-display: contents;
+  --tc-t-at: var(--tc-text-at);       --tc-m-at: var(--tc-media-at);
+  --tc-self: var(--tc-lead-self);
+  --tc-rule: 0;                       --tc-rule-pad: 0;
+  --tc-hl-size: var(--tc-fs-lg);      --tc-hl-lh: var(--tc-lh-lg);
+  --tc-desc: block;
+}
+
+/* ── 至少 2 則 ──────────────────────────────────────────────────────────── */
+.tc-links:has(> :nth-child(2)) {
+  --tc-cols-m: minmax(0, 1fr) minmax(0, 1fr);
+  --tc-lead-self-m: start;            --tc-lead-self-w: start;
+  /* 寬層：圖片跨兩列，次要新聞接在頭條文字下面（原站 2 則的樣子） */
+  --tc-media-at-w: 1 / 2 / span 2 / auto;
+}
+.tc-links:has(> :nth-child(2)) > .tc-story {
+  --tc-sec-col-m: auto / span 1;
+  --tc-sec-col-w: 1 / 2;
+}
+
+/* ── 至少 3 則（原站沒有這一級）────────────────────────────────────────── */
+/* 寬層改 6 軌：頭條文字 2 軌、圖 4 軌跨兩列；第 2 則照原站接在頭條文字下（填掉文字欄下方的空白），
+   第 3 則起在圖下方三則一列。 */
+.tc-links:has(> :nth-child(3)) {
+  --tc-cols-w: repeat(6, minmax(0, 1fr));
+  --tc-text-at-w: 1 / 1 / auto / span 2;
+  --tc-media-at-w: 1 / 3 / span 2 / -1;
+}
+.tc-links:has(> :nth-child(3)) > .tc-story {
+  --tc-sec-col-w: auto / span 2;
+}
+/* 第 2 則不必另寫位置：文字佔 1～2 軌第 1 列、圖佔 3～6 軌第 1～2 列，自動排版的第一個空位就是第 2 列 1～2 軌
+   （負向控制試過「另寫 1 / 3」與「不寫」結果逐點相同 ⇒ 那條是冗餘，刪掉） */
+
+/* ── 最後一列補滿（奇偶／餘數，不數總數） ─────────────────────────────── */
+/* 中寬兩欄：最後一則是第偶數個 ⇒ 它單獨一列 → 跨滿、改左圖右文（subgrid：圖對齊上面那一欄的格線） */
+.tc-links > .tc-story:last-child:nth-child(2n) {
+  --tc-sec-col-m: 1 / -1;
+  --tc-iareas-m: "m t";
+  --tc-icols-m: subgrid;
+}
+/* 寬層 6 軌（至少 3 則才有）：圖下方從第 3 則開始三則一列 ⇒ 看「第 3 則起有幾則」除以 3 的餘數
+   最後一則是第 3n 個（3、6、9…）⇒ 餘 1 → 它一個人一列：跨滿、改左圖右文。
+   圖用 subgrid 佔 2 軌 ＝ 上面一列每一則的寬 ⇒ 圖跟上一列同大、左緣對齊，不會撐成半頁高 */
+.tc-links > .tc-story:last-child:nth-child(3n) {
+  --tc-sec-col-w: 1 / -1;
+  --tc-iareas-w: "m m t t t t";
+  --tc-icols-w: subgrid;
+}
+/* 最後一則是第 3n+4 個（4、7、10…）⇒ 餘 2 → 最後兩則各佔一半（3 軌）：圖縮成 1 軌的小圖、字佔 2 軌
+   （字欄＝上一列每一則的寬 ⇒ 標題斷行跟上一列一樣；圖 2 軌、字 1 軌的版本看圖第二意見說字被擠成三行、下方空 160px，已改） */
+.tc-links:has(> .tc-story:last-child:nth-child(3n + 4)) > .tc-story:nth-last-child(-n + 2) {
+  --tc-sec-col-w: auto / span 3;
+  --tc-iareas-w: "m t t";
+  --tc-icols-w: subgrid;
+}
+
+/* ══ 寬度層（檔尾唯一的版面條件；裡面沒有結構偽類）══════════════════════
+   門檻＝原站 @container standard：(width >= 480px) and (width <= 700px) 是中寬 ⇒ 30rem／43.75rem。
+   本份把「> 700px」當寬層（原站 > 700px 就是兩欄文字＋圖片那一套）。 */
+.tc-links {
+  --tc-cols: var(--tc-cols-n);
+  --tc-text-at: var(--tc-text-at-n);  --tc-media-at: var(--tc-media-at-n);
+  --tc-lead-self: var(--tc-lead-self-n);
+}
+.tc-links > .tc-story {
+  --tc-sec-col: var(--tc-sec-col-n);  --tc-iareas: var(--tc-iareas-n);  --tc-icols: var(--tc-icols-n);
+}
+@container tc (width >= 30rem) {
+  .tc-links {
+    --tc-cols: var(--tc-cols-m);
+    --tc-text-at: var(--tc-text-at-m);  --tc-media-at: var(--tc-media-at-m);
+    --tc-lead-self: var(--tc-lead-self-m);
+  }
+  .tc-links > .tc-story {
+    --tc-sec-col: var(--tc-sec-col-m);  --tc-iareas: var(--tc-iareas-m);  --tc-icols: var(--tc-icols-m);
+  }
+}
+@container tc (width > 43.75rem) {
+  .tc-links {
+    --tc-cols: var(--tc-cols-w);
+    --tc-text-at: var(--tc-text-at-w);  --tc-media-at: var(--tc-media-at-w);
+    --tc-lead-self: var(--tc-lead-self-w);
+  }
+  .tc-links > .tc-story {
+    --tc-sec-col: var(--tc-sec-col-w);  --tc-iareas: var(--tc-iareas-w);  --tc-icols: var(--tc-icols-w);
+  }
+}

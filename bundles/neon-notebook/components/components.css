@@ -1,0 +1,229 @@
+/* ==========================================================================
+   neon-notebook — 元件
+   拆解自 nerdy.dev，擷取於 2026-09-17 CST。
+
+   🔴 按鈕的來源說明（G-7）：
+   capture 的 sampleHealth 報「按鈕只抽到 3 個，但原始碼有 489 個線索」。
+   查證結論：489 是 474 個 like-button + icon-button 散在 383 篇貼文上的重複，
+   原站**真的沒有實心 CTA 按鈕** —— 它只有圓形圖示鈕與文字連結。
+   但抽到的 3 個樣本裡有 2 個是 Shiki 程式碼高亮的 token（.shiki / .a），
+   那是髒資料。所以本份的按鈕 token **一律取自 styles.css 的第一方
+   .icon-button / .like-button 規則**，不用 computed.json 的按鈕樣本。
+
+   第三方污染檢查：mkto / geo- / onetrust / truste_ / intercom 全部 0 次，
+   thirdPartyExcluded 為空、libs 為空。畫面檢查見 scripts/_nerdy_overlay_check.mjs。
+   ========================================================================== */
+
+/* --- 排版基礎 ------------------------------------------------------------ */
+.nn-h1 {
+  font-size: var(--nn-text-8);
+  font-weight: var(--nn-weight-black);
+  line-height: var(--nn-leading-tight);
+  letter-spacing: var(--nn-tracking-none);
+  color: var(--nn-ink);
+  text-wrap: balance;
+  margin: 0;
+}
+.nn-h2 {
+  font-size: var(--nn-text-4);
+  font-weight: var(--nn-weight-black);
+  line-height: var(--nn-leading-tight);
+  letter-spacing: var(--nn-tracking-none);
+  color: var(--nn-ink);
+  text-wrap: balance;
+  margin: 0;
+}
+.nn-h3 {
+  font-size: var(--nn-text-3);
+  font-weight: var(--nn-weight-bold);
+  line-height: var(--nn-leading-tight);
+  color: var(--nn-ink);
+  margin: 0;
+}
+
+.nn-prose {
+  font-size: var(--nn-text-3);
+  font-weight: var(--nn-weight-thin);
+  line-height: var(--nn-leading-body);
+  letter-spacing: var(--nn-tracking-body);
+  color: var(--nn-ink-body);
+  max-inline-size: var(--nn-measure-3);
+  /* text-wrap: pretty 是僅 Chromium（見 css-support-check），
+     但它失效時只是斷行沒那麼漂亮，不會破版 —— 可以裸用。 */
+  text-wrap: pretty;
+}
+.nn-prose > * + * { margin-block-start: var(--nn-space-5); }
+
+.nn-small {
+  font-size: var(--nn-text-1);
+  font-weight: var(--nn-weight-thin);
+  letter-spacing: var(--nn-tracking-body);
+  color: var(--nn-ink-subtle);
+}
+
+/* --- 連結 ---------------------------------------------------------------- */
+.nn-link {
+  color: var(--nn-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.3s var(--nn-ease-2);
+}
+.nn-link:visited { color: var(--nn-link-visited); }
+.nn-link:hover { color: var(--nn-ink); }
+
+/* --- 焦點環（全域）------------------------------------------------------
+   🔴 原站用 outline-offset 的 transition 做「聚焦時外框往內收」的效果。
+   這是少見但很好的細節：焦點出現時有動作，不是硬跳出來。 */
+:where(.nn-page) :is(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--nn-focus);
+  outline-offset: 3px;
+}
+
+/* --- 圓形圖示鈕（原站主要的按鈕形態）------------------------------------ */
+.nn-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: var(--nn-space-2);
+  border: none;
+  border-radius: var(--nn-radius-round);
+  background: transparent;
+  color: var(--nn-ink-body);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* --- like 按鈕（實心，本份唯一的實心鈕）---------------------------------
+   🔴 G-3 warning 處理：原站 #CED4DA on #FF1493 = 2.43:1，不合格。
+   本份翻成深色字 #030507 on #FF1493 = 5.61:1。
+   色相完全保留（328°），只換字色不換底色。
+   原始值以 --nn-neon-pink 留存，數字由 scripts/_nn-contrast.mjs 實算。 */
+.nn-like {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nn-space-1);
+  padding: var(--nn-space-1) var(--nn-space-2);
+  border: none;
+  border-radius: var(--nn-radius-round);
+  background: var(--nn-accent);
+  color: var(--nn-accent-ink);
+  font-family: var(--nn-font-sans);
+  font-size: var(--nn-text-2);
+  font-weight: var(--nn-weight-normal);
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.2s var(--nn-ease-elastic-3);
+}
+.nn-like:hover { transform: scale(1.08); }
+.nn-like:active { transform: scale(0.96); }
+
+/* --- 次要按鈕（外框）----------------------------------------------------- */
+.nn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nn-space-2);
+  padding: var(--nn-space-2) var(--nn-space-4);
+  border: 1px solid var(--nn-border-strong);
+  border-radius: var(--nn-radius-2);
+  background: var(--nn-bg-raised);
+  color: var(--nn-ink);
+  font-family: var(--nn-font-sans);
+  font-size: var(--nn-text-2);
+  font-weight: var(--nn-weight-light);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color 0.3s var(--nn-ease-2),
+    background-color 0.3s var(--nn-ease-2);
+}
+.nn-btn:hover { border-color: var(--nn-accent); background: var(--nn-bg-mute); }
+
+/* --- 標籤 ---------------------------------------------------------------- */
+.nn-tag {
+  display: inline-block;
+  padding: var(--nn-space-1) var(--nn-space-2);
+  border-radius: var(--nn-radius-2);
+  background: var(--nn-bg-mute);
+  color: var(--nn-ink-body);
+  font-size: var(--nn-text-0);
+  letter-spacing: var(--nn-tracking-body);
+  text-decoration: none;
+}
+.nn-tags { display: flex; flex-wrap: wrap; gap: var(--nn-space-2); }
+
+/* --- 程式碼 --------------------------------------------------------------
+   原站的程式碼區塊是這個站視覺份量最重的元件之一（它是技術部落格）。 */
+.nn-code {
+  font-family: var(--nn-font-mono);
+  font-size: var(--nn-text-3);
+  font-weight: var(--nn-weight-normal);
+  letter-spacing: var(--nn-tracking-none);
+}
+code.nn-code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--nn-radius-2);
+  background: var(--nn-bg-mute);
+  /* 🔴 用主題化 token，不可直接寫 --nn-neon-cyan。
+     cyan 在深底 14.06:1，在淺色主題底上只有 1.06:1（audit-render 抓到的）。 */
+  color: var(--nn-code-ink);
+}
+pre.nn-code {
+  margin: 0;
+  padding: var(--nn-space-5);
+  border-radius: var(--nn-radius-2);
+  background: var(--nn-bg-raised);
+  border: 1px solid var(--nn-border);
+  color: var(--nn-ink-body);
+  line-height: var(--nn-leading-body);
+  overflow-x: auto;
+}
+pre.nn-code code { background: none; padding: 0; color: inherit; }
+
+/* --- 引言 ---------------------------------------------------------------- */
+.nn-quote {
+  margin: 0;
+  padding-inline-start: var(--nn-space-5);
+  border-inline-start: 3px solid var(--nn-accent);
+  font-size: var(--nn-text-4);
+  font-weight: var(--nn-weight-thin);
+  line-height: var(--nn-leading-body);
+  color: var(--nn-ink);
+}
+
+/* --- 輸入框 -------------------------------------------------------------- */
+.nn-field {
+  inline-size: 100%;
+  padding: var(--nn-space-2) var(--nn-space-3);
+  border: 1px solid var(--nn-border-strong);
+  border-radius: var(--nn-radius-2);
+  background: var(--nn-bg-page);
+  color: var(--nn-ink);
+  font-family: var(--nn-font-sans);
+  font-size: var(--nn-text-2);
+  font-weight: var(--nn-weight-light);
+}
+.nn-field::placeholder { color: var(--nn-ink-subtle); }
+
+/* --- 分隔線 -------------------------------------------------------------- */
+.nn-divider {
+  block-size: 1px;
+  border: none;
+  background: var(--nn-border);
+  margin-block: var(--nn-space-7);
+}
+
+/* --- 主題切換鈕 ---------------------------------------------------------- */
+.nn-theme-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: var(--nn-space-2);
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius-round);
+  background: var(--nn-bg-raised);
+  color: var(--nn-ink);
+  cursor: pointer;
+  font: inherit;
+}

@@ -1,0 +1,69 @@
+/* ============================================================
+   axis-recursive — 色彩層
+   來源：recursive.design 第一方 CSS 變數（非推估）
+     --primary: #0050FF  --accent: hsl(221,100%,50%)
+     --blue0~4: hsl(220,100%, 40/60/70/80/90%)
+     --gray0~4: hsl(220,5%, 20/40/60/80/90%)
+   原站主色 #0050FF 在白底對比 5.1，可直接當文字色。
+   ============================================================ */
+
+:root {
+  /* ---- 藍階（原站 hsl(220,100%,L) 單一色相，只變明度）---- */
+  --ar-blue-0: hsl(220, 100%, 40%);
+  --ar-blue-1: hsl(220, 100%, 50%);   /* = #0050FF 主色 */
+  --ar-blue-2: hsl(220, 100%, 60%);
+  --ar-blue-3: hsl(220, 100%, 70%);
+  --ar-blue-4: hsl(220, 100%, 90%);
+
+  /* ---- 灰階（原站 hsl(220,5%,L) —— 帶一點藍的中性灰）---- */
+  --ar-gray-0: hsl(220, 5%, 20%);
+  --ar-gray-1: hsl(220, 5%, 40%);
+  --ar-gray-2: hsl(220, 5%, 60%);
+  --ar-gray-3: hsl(220, 5%, 80%);
+  --ar-gray-4: hsl(220, 5%, 90%);
+  --ar-offwhite:   hsl(220, 5%, 95%);
+  --ar-offwhite-2: hsl(220, 5%, 85%);
+
+  /* ---- 語意色 ---- */
+  --ar-bg:          #FFFFFF;
+  --ar-bg-sunken:   var(--ar-offwhite);
+  --ar-bg-invert:   #000000;
+  --ar-ink:         #000000;
+  --ar-ink-muted:   var(--ar-gray-1);
+  --ar-ink-invert:  #FFFFFF;
+  --ar-accent:      var(--ar-blue-1);
+  --ar-accent-hover: var(--ar-blue-0);
+  --ar-accent-on-dark: hsl(211, 100%, 65%);
+  --ar-border:      var(--ar-gray-3);
+  --ar-border-strong: var(--ar-gray-0);
+
+  /* 滑桿（原站 --trackBg/--thumbBg，這站的招牌元件）*/
+  --ar-track:       #BDBDBD;
+  --ar-track-focus: #CACACA;
+  --ar-thumb:       #666666;
+  --ar-track-h:     1px;
+  --ar-thumb-h:     12px;
+
+  --ar-scrim: rgba(0, 0, 0, 0.75);
+}
+
+/* 反轉區塊 —— 原站用純黑滿版襯字體樣本 */
+[data-scheme="invert"] {
+  --ar-bg:        #000000;
+  --ar-bg-sunken: hsl(220, 5%, 12%);
+  --ar-ink:       #FFFFFF;
+  --ar-ink-muted: var(--ar-gray-3);
+  --ar-ink-invert:#000000;
+  --ar-accent:    var(--ar-accent-on-dark);
+  --ar-accent-hover: var(--ar-blue-3);
+  --ar-border:    var(--ar-gray-0);
+  --ar-border-strong: var(--ar-gray-2);
+  --ar-track:     hsl(220, 5%, 30%);
+  --ar-thumb:     var(--ar-gray-3);
+  background: var(--ar-bg);
+  color: var(--ar-ink);
+}
+
+/* ⚠ 原站 theme-modes 探測結果 dualTheme:false —— 沒有深色模式切換機制。
+   這裡的 [data-scheme="invert"] 是「反轉區塊」（原站黑底樣本區），
+   不是全站深色主題。不要把它當 dark mode 用。 */

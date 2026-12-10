@@ -1,0 +1,338 @@
+{
+  "slug": "gutter-hold",
+  "verifiedAt": "2026-10-15T19:51:15.662Z",
+  "source": "Ant Design - The world's second most popular React UI framework",
+  "baseline": {
+    "frozen": false,
+    "capturedAt": "2026-10-15T19:03:28.063Z",
+    "ageDays": 0,
+    "updateCount": 0
+  },
+  "scores": {
+    "色彩基準": "2/2",
+    "原站主色覆蓋": "2/2（3 項為第三方元件，不適用）",
+    "排版": "6/6（2 項原站無對應樣本，無法驗證）",
+    "圓角": "通過",
+    "特徵CSS": "4/4"
+  },
+  "issues": [],
+  "detail": {
+    "colorChecks": [
+      {
+        "item": "頁面底色",
+        "original": "#141414",
+        "reproduced": "#141414",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "item": "頁面文字色",
+        "original": "#FFFFFF",
+        "reproduced": "#FFFFFF",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "originalColorCoverage": [
+      {
+        "originalColor": "#141414",
+        "nearestToken": "background",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#141414",
+        "rawValue": "color(srgb 0.0784314 0.0784314 0.0784314 / 0.3)",
+        "matchedVia": "raw",
+        "note": "原值 color(srgb 0.0784314 0.0784314 0.0784314 / 0.3)，以底色本身（不含 alpha）比對",
+        "nearestToken": "background",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#5939DC",
+        "nearestToken": null,
+        "deltaE": null,
+        "grade": "不適用",
+        "ok": null,
+        "excluded": true,
+        "note": "DESIGN.md 聲明 excludeColors —— 首頁 hero 的裝飾光暈：300px 圓 + blur(100px) + opacity 0.11~0.20 的 inline style，畫面上不是該色；三者在 1532KB styles.css 裡 0 次命中，只存在於 inline style，不是設計系統的色票"
+      },
+      {
+        "originalColor": "#EE35F1",
+        "nearestToken": null,
+        "deltaE": null,
+        "grade": "不適用",
+        "ok": null,
+        "excluded": true,
+        "note": "DESIGN.md 聲明 excludeColors —— 首頁 hero 的裝飾光暈：300px 圓 + blur(100px) + opacity 0.11~0.20 的 inline style，畫面上不是該色；三者在 1532KB styles.css 裡 0 次命中，只存在於 inline style，不是設計系統的色票"
+      },
+      {
+        "originalColor": "#00D6FF",
+        "nearestToken": null,
+        "deltaE": null,
+        "grade": "不適用",
+        "ok": null,
+        "excluded": true,
+        "note": "DESIGN.md 聲明 excludeColors —— 首頁 hero 的裝飾光暈：300px 圓 + blur(100px) + opacity 0.11~0.20 的 inline style，畫面上不是該色；三者在 1532KB styles.css 裡 0 次命中，只存在於 inline style，不是設計系統的色票"
+      }
+    ],
+    "typography": [
+      {
+        "item": "h1",
+        "matchedAgainst": "h1",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "38px",
+          "fontWeight": "900",
+          "lineHeight": 1.21
+        },
+        "reproduced": {
+          "fontSize": "38px",
+          "fontWeight": "900",
+          "lineHeight": 1.21
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h2",
+        "matchedAgainst": "h4",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "20px",
+          "fontWeight": "600",
+          "lineHeight": 1.4
+        },
+        "reproduced": {
+          "fontSize": "20px",
+          "fontWeight": "600",
+          "lineHeight": 1.4
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h3",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "500",
+          "lineHeight": 1.5
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "600",
+          "lineHeight": 1.5
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": false,
+        "ok": true
+      },
+      {
+        "item": "p",
+        "matchedAgainst": "li",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對且字級差距大：原站沒有這個階層的樣本",
+        "original": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 4.57
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.5
+        },
+        "fontSizeDiffPct": 14.3,
+        "lineHeightDiff": -3.07,
+        "weightMatch": true,
+        "ok": null
+      },
+      {
+        "item": "a",
+        "matchedAgainst": "a",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.57
+        },
+        "reproduced": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.57
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "li",
+        "matchedAgainst": "li",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "字級一致但行高差距大：同一標籤在原站有多種用途，擷取時只留一個代表",
+        "original": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 4.57
+        },
+        "reproduced": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.57
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": -3,
+        "weightMatch": true,
+        "ok": null
+      },
+      {
+        "item": "button",
+        "matchedAgainst": "a",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.57
+        },
+        "reproduced": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.57
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "body",
+        "matchedAgainst": "body",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.57
+        },
+        "reproduced": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.57
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      }
+    ],
+    "radius": {
+      "originalDominant": [
+        "0px",
+        "4px",
+        "8px",
+        "pill/full"
+      ],
+      "reproduced": [
+        "0px"
+      ],
+      "originalAllZero": false,
+      "reproducedAllZero": true,
+      "svgShapedCount": 0,
+      "ok": true,
+      "note": null
+    },
+    "components": [
+      {
+        "item": "button",
+        "reproducedBg": "#000000",
+        "nearestOriginalBg": "#000000",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "0px"
+      },
+      {
+        "item": "button-primary",
+        "reproducedBg": "#000000",
+        "nearestOriginalBg": "#000000",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "0px"
+      }
+    ],
+    "signatureCSS": [
+      {
+        "feature": "inset 陰影",
+        "present": true,
+        "applied": true,
+        "ok": true
+      },
+      {
+        "feature": "box-shadow",
+        "present": true,
+        "applied": true,
+        "ok": true
+      },
+      {
+        "feature": "hover/focus 狀態",
+        "present": true,
+        "applied": null,
+        "ok": true
+      },
+      {
+        "feature": "元件邊框",
+        "present": true,
+        "applied": true,
+        "ok": true
+      }
+    ]
+  },
+  "files": {
+    "probe": "probe.html",
+    "probeScreenshot": "probe.png",
+    "originalScreenshot": "../../captures/gutter-hold/viewport.png"
+  }
+}

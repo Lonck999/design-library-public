@@ -1,0 +1,23 @@
+/* ══════════════════════════════════════════════════════════════
+   Vacant Cell — 單一入口
+   拆解自 zachleat.com（文章頁與 /web/ 列表），擷取 2026-10-21。
+   風格分類 presence-driven —— 第 2 份（2/2）
+
+   > 空不一定要藏：同一個「空」，原站給了三種處置 ——
+   > 換外觀（dd:empty）、收掉整塊（:has(ol:empty)）、只拿掉跟內容綁定的間距（:not(:empty)::before）。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css          色彩（雙主題，prefers-color-scheme ＋ data-theme）
+   2. tokens/scale.css           字級與間距
+   3. components/layout.css      基礎元素與版面（不碰 :empty）
+   4. components/components.css  元件骨架（不碰 :empty）
+   5. tokens/presence.css        存在驅動 —— 本份的識別度全在這裡
+
+   ⚠️ :empty 只准出現在 presence.css，由 scripts/_vc-claims-2026-10-21.mjs 主張群 ⑥ 守著。
+   ══════════════════════════════════════════════════════════════ */
+
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("components/components.css");
+@import url("tokens/presence.css");

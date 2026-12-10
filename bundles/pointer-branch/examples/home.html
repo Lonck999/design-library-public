@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pointer Branch — 文件站版面</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* ⚠️ 本頁只用 token，不寫死顏色（G-42） */
+  .side {
+    display: grid;
+    gap: 2px;
+    align-content: start;
+    position: sticky;
+    top: var(--pb-space-24);
+  }
+  .side strong {
+    display: block;
+    font-size: var(--pb-text-code);
+    color: var(--pb-ink-muted);
+    font-family: var(--pb-font-mono);
+    margin-block: var(--pb-space-16) var(--pb-space-4);
+  }
+  .side strong:first-child { margin-top: 0; }
+  .nav-link {
+    display: flex; align-items: center;
+    padding: 2px var(--pb-space-8);
+    border-radius: var(--pb-radius-6);
+    color: var(--pb-ink);
+    text-decoration: none;
+    /* 🔴 刻意**不設 font-size** —— `.pb-item` 的字級由 tokens/input.css
+          的 pointer 分支決定（13px / 15px）。
+       ⚠️ 第一版這裡寫了 `font-size: var(--pb-text-sm)`，
+          而它與分支規則同特異性且載入在後 ⇒ **把分支蓋掉了**，
+          於是驗證腳本報「列表項字級沒變：細 14px / 粗 14px」。
+          🔴 那不是驗證器誤判，是這個頁面真的壞了（G-118 同形：
+             工具類樣式打不過/打得過 scope 規則，而畫面上看不出來）。*/
+  }
+  /* 🔴 `.nav-link` 同時帶 `.pb-item`，所以 display 也不可在這裡寫死 ——
+        `.pb-item` 必須維持 grid 才能讓格線重分配生效。
+        ✅ 改用 grid 的單欄排法達到同樣的視覺效果。*/
+  .side .nav-link { display: grid; grid-auto-flow: column; justify-content: start; align-items: center; }
+  .topbar {
+    display: flex; align-items: center; gap: var(--pb-space-16);
+    padding-block: var(--pb-space-12);
+    border-bottom: var(--pb-border-w) solid var(--pb-border);
+    margin-bottom: var(--pb-space-24);
+  }
+  .brand { font-weight: 700; font-size: var(--pb-text-h3); }
+  .spacer { margin-left: auto; }
+  .note {
+    font-family: var(--pb-font-mono);
+    font-size: var(--pb-text-code);
+    line-height: 20px;
+    color: var(--pb-ink-muted);
+    max-width: var(--pb-measure);
+  }
+  .tabs {
+    display: flex; gap: 0;
+    border-bottom: var(--pb-border-w) solid var(--pb-border);
+    margin-bottom: var(--pb-space-16);
+  }
+  .tab {
+    padding: var(--pb-space-4) var(--pb-space-12) 5px;
+    border: 0; background: transparent; color: var(--pb-ink-muted);
+    font-family: inherit; font-size: var(--pb-text-code);
+    cursor: pointer; border-radius: 0;
+  }
+  .tab[aria-selected="true"] {
+    color: var(--pb-ink);
+    box-shadow: inset 0 -2px 0 var(--pb-ink);
+  }
+</style>
+</head>
+<body>
+<div class="pb-page">
+  <div class="topbar">
+    <span class="brand">Pointer Branch</span>
+    <button class="pb-btn" data-comp="button" type="button">搜尋 <kbd>⌘K</kbd></button>
+    <span class="spacer"></span>
+    <button class="pb-icon-btn" data-comp="icon-button" type="button" aria-label="設定">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="6" cy="6" r="2.5"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="pb-shell">
+    <nav class="side" aria-label="文件導覽">
+      <strong>概念</strong>
+      <a class="pb-item nav-link" data-comp="item" href="#" aria-selected="true">能力不是偏好</a>
+      <a class="pb-item nav-link" data-comp="item" href="#">視窗寬度騙人</a>
+      <a class="pb-item nav-link" data-comp="item" href="#">hover 會黏住</a>
+      <strong>分支</strong>
+      <a class="pb-item nav-link" data-comp="item" href="#">hover ↔ active</a>
+      <a class="pb-item nav-link" data-comp="item" href="#">pointer 精度</a>
+      <a class="pb-item nav-link" data-comp="item" href="#">any-pointer</a>
+      <a class="pb-item nav-link" data-comp="item" href="#">手勢分軸</a>
+    </nav>
+
+    <main>
+      <h1>能力不是偏好</h1>
+
+      <dl class="pb-cap" data-comp="cap">
+        <dt>hover 能力</dt><dd data-cap="hover"></dd>
+        <dt>主要指標精度</dt><dd data-cap="pointer"></dd>
+        <dt>任一指標精度</dt><dd data-cap="any"></dd>
+      </dl>
+
+      <p class="pb-prose" style="margin-top:var(--pb-space-24)">
+        網頁上有三種情境查詢常被混成一種。
+        <code>@media (max-width)</code> 問<strong>視窗多寬</strong>；
+        <code>@media (prefers-*)</code> 問<strong>使用者選了什麼</strong>；
+        而 <code>@media (hover:)</code> 與 <code>(pointer:)</code> 問的是第三件事 ——
+        <strong>使用者手上真的有什麼</strong>。
+      </p>
+
+      <p class="pb-prose">
+        前兩種是本庫既有的維度。第三種由
+        <a class="pb-link" data-comp="link" href="#">radix-input</a>（第 1 份）
+        與本份（第 2 份）各用一種解法回答：第 1 份把能力<strong>收斂成 token</strong>，
+        元件只讀 token；本份把能力<strong>寫成成對的分支</strong>，兩條路徑都明寫出來。
+      </p>
+
+      <h2>為什麼要兩條路徑</h2>
+
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" type="button">能 hover</button>
+        <button class="tab" role="tab" aria-selected="false" type="button">不能 hover</button>
+      </div>
+
+      <p class="pb-prose">
+        實測這個站把<strong>幾乎全部</strong>的 hover 視覺回饋都關在
+        <code>(hover: hover)</code> 裡 —— 逐一走訪 CSSOM（含巢狀 <code>&amp;</code>）
+        數出來：hover 的 <code>background-color</code> 宣告
+        <strong>56 條在能力查詢內、1 條在外</strong>。
+      </p>
+
+      <p class="pb-prose">
+        而它的按鈕<strong>全部是透明底、無邊框</strong>
+        （TypeRefTrigger 79 顆 / GhostButton 36 顆 / SideNavLink 55 顆，底色全是透明）。
+        兩件事合起來才是重點：一顆靜止時沒有任何外觀的按鈕，
+        如果 hover 不能用、而又沒有替代路徑，
+        在觸控裝置上<strong>與純文字無法區分</strong>。
+      </p>
+
+      <div class="pb-panel" data-comp="panel">
+        <h3 style="margin-top:0">試一下</h3>
+        <div class="pb-row">
+          <button class="pb-btn" data-comp="button" type="button">Ghost</button>
+          <button class="pb-btn pb-btn--solid" data-comp="button-solid" type="button">實底</button>
+          <label>
+            <span class="pb-visually-hidden">示範輸入框</span>
+            <input class="pb-field" data-comp="field" type="text" placeholder="字級跟著 any-pointer">
+          </label>
+        </div>
+        <p class="note" style="margin-top:var(--pb-space-12)">
+          在開發者工具切換「裝置模擬」，上方三行能力值會變，
+          而按鈕的回饋路徑、命中區高度、輸入框字級全部跟著換 ——
+          <strong>視窗寬度不必改變。</strong>
+        </p>
+      </div>
+
+      <h2>橫向捲動：縱向留給瀏覽器</h2>
+      <div class="pb-scroll-x" data-comp="scroll-x">
+        <div style="inline-size:60rem;padding:var(--pb-space-12)">
+          <code>touch-action: pan-x</code> ＋ <code>overscroll-behavior-x: contain</code> ——
+          在這塊區域上往下滑，整頁仍然會捲動。JS 的 preventDefault 做不到分軸授權。
+        </div>
+      </div>
+
+      <h2>縱向捲動容器</h2>
+      <div class="pb-scroll-y" data-comp="scroll-y">
+        <p><code>touch-action: pan-y</code> ＋ <code>overscroll-behavior-y: contain</code> ——
+           捲到底不會把整頁一起往下拉。</p>
+        <p>捲軸用 <code>scrollbar-width: thin</code> ＋ <code>scrollbar-color</code>，
+           本 bundle <strong>0 處</strong> <code>::-webkit-scrollbar</code>（原站 6 處）。</p>
+        <p>⚠️ 誠實記錄：原站的 <code>scrollbar-gutter</code> 是 <strong>0 處</strong> ——
+           第 1 份（radix-input）有 2 處。這是本份的空洞，不補。</p>
+        <p>&nbsp;</p><p>（撐高讓捲軸出現）</p>
+      </div>
+
+      <p class="note" style="margin-top:var(--pb-space-24)">
+        ⚠️ 本頁刻意不放主視覺與插圖：本份的識別度完全在互動路徑上，
+        而那在靜態截圖裡看不見。這是為什麼上方的「能力顯示器」是必要的元件，
+        不是裝飾（它用純 CSS 的 <code>content</code> 做，沒有 JS）。
+      </p>
+    </main>
+  </div>
+</div>
+</body>
+</html>

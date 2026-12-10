@@ -1,0 +1,20 @@
+/* ══════════════════════════════════════════════════════════════
+   Tint Inline — 單一入口
+   拆解自 blog.master.dev（Frontend Masters 部落格）文章頁，擷取 2026-11-20。
+   原站 light-dark() ＋ color-scheme: light dark；本份同（data-scheme="dark" 可掛在任何容器上）。
+   風格分類 underline-coded —— 第 2 份。
+
+   > 底線色不是另一個顏色，是字色的淡版：行內連結的底線 = color-mix(currentColor 45%, transparent)、1px、偏移 .16em；
+   > hover／focus 時顏色從字移到線 —— 字退回正文色，底線變實心 currentColor 並加粗到 2px。
+   > 致謝行是唯一借外來色相的角色（正文色的字 ＋ 品牌紅 50% 的底線）。站頭、tag、文章卡標題、按鈕不畫底線。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css     light-dark() 色票；🔴 沒有「底線色」token（行內底線從字色混）
+   2. tokens/scale.css      系統字堆疊、字級、字距、行長
+   3. tokens/underline.css  🔴 本份識別度：混色比例、兩階粗細、純 em 偏移、過場
+   4. components/layout.css .ti-link／.ti-link--credit ＋ 不畫底線的位置
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/underline.css");
+@import url("components/layout.css");

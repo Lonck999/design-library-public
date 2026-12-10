@@ -1,0 +1,61 @@
+/* ══════════════════════════════════════════════════════════════
+   Presence Slot — 色彩
+   拆解自 sarasoueidan.com（/speaking/ 與 /newsletter/），擷取 2026-10-20。
+   風格分類 presence-driven —— 第 1 份（1/2）
+
+   🔴 所有值來源：captures/sara-speaking/presence-origin.json（CDP 實測 computed）
+      與 captures/sara-speaking/styles.css（原站宣告）。
+      對比值全部從 `python3 scripts/_ps-contrast-2026-10-20.py` 複製，不手寫（G-127）。
+
+   🔴 單一主題（淺色）：原站 CSS 的 prefers-color-scheme 是 0 處、
+      theme-modes.json 報 dualTheme:false 且 mechanism 全空 ——
+      這次不是 KNOWN-ISSUES 10-02/10-03 那種探針假陰性，是真的沒有深色。
+
+   ⚠️ extract.mjs 報「主題 dark、底色 #000000」是**錯的**：
+      原站 body 與 html 都是 transparent（畫布白），
+      extract 的 fallback 拿 backgrounds[0] = rgb(0,0,0) —— 那是頁面中段的
+      `.slice--black` 區塊（黑底 #EEE 字，/speaking/ 只有 1 個），不是頁面底。
+      截圖像素統計：viewport #FFFFFF 90.0% / #000000 6.2%；
+      full.png #FFFFFF 84.1% / #000000 10.6%。見 README「量測器的錯」。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: light;
+
+  /* ── 底與字 ── */
+  --ps-canvas:        #FFFFFF;  /* 原站沒有宣告底色 ＝ 畫布白（body/html computed 皆 transparent） */
+  --ps-ink:           #000000;  /* body computed rgb(0,0,0)；on canvas 21.00 */
+  --ps-ink-soft:      #333333;  /* figure figcaption；on canvas 12.63 */
+
+  /* 🔴 原站引用 --secondary-text-color，但**全站從未定義**（live CSS grep 0 處）
+        ⇒ 實測 .event__location computed 是 rgb(0,0,0)，也就是 inherit 退回內文色。
+        本 bundle 照實寫成 ink，不自己發明一個灰。 */
+  --ps-ink-secondary: var(--ps-ink);
+
+  /* ── 存在時才出現的表面（本份的主角都用這幾個）── */
+  --ps-tag-fill:      #DDDDDD;  /* .event__type span:not(:empty)；字 on 它 15.46 */
+  --ps-status-fill:   #D4ECD9;  /* [role=status]:not(:empty)；字 on 它 16.80 */
+  --ps-alert-fill:    #F6D6D7;  /* [role=alert]:not(:empty)；字 on 它 15.52 */
+  --ps-alert-icon:    #B32221;  /* alert ::before 的 SVG fill；on alert-fill 4.90 */
+  --ps-note-fill:     #F0F0F0;  /* aside[role=note]；字 on 它 18.43 */
+  --ps-note-update:   #C0CEE9;  /* aside[role=note].update */
+
+  /* ── 品牌 ── */
+  --ps-brand:         #FF369C;  /* --color-brand；skip-link 底，黑字 on 它 6.26 */
+  --ps-highlight:     #F8D204;  /* --color-highlight */
+  --ps-focus:         #000000;  /* 🔴 實際生效的焦點是 `outline: black double 9px` ＋ 白 6px 光暈；
+                                    --outline-color（品牌粉）有定義但 var() 引用 0 處 */
+  --ps-button:        #111111;  /* --button-background-color */
+  --ps-ui-border:     #DDDDDD;  /* --ui-border-color */
+
+  /* 🔴 header 分隔線：原站寫 color-mix(in srgb, currentcolor 23%, transparent 77%)
+        ⇒ 跟著文字色走，不是一個固定灰。合成到白底 = #C4C4C4（vs canvas 1.74） */
+  --ps-rule: color-mix(in srgb, currentcolor 23%, transparent 77%);
+}
+
+@media (forced-colors: active) {
+  /* 🔴 存在時才出現的表面在強制色模式下底色會被抹掉 ——
+        而它們的識別度只靠底色（1.25～1.36 vs 畫布），抹掉之後跟內文分不出來。
+        ⇒ 改用 CanvasText 邊框撐住「這裡有一塊東西」。 */
+  :root { --ps-presence-edge: 1px solid CanvasText; }
+}

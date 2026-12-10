@@ -1,0 +1,95 @@
+/**
+ * clipboard-glass / colors
+ * ========================
+ * Glassmorphism 風格：半透明玻璃疊在模糊漸層上
+ * 來源：Supaste (https://api.example.com)
+ */
+
+:root {
+  /* ═══════════════════════════════════════════════════════
+     頁面基底
+     ═══════════════════════════════════════════════════════ */
+  --color-page-bg: #FFFFFF;
+  --color-page-ink: #000000;
+
+  /* ═══════════════════════════════════════════════════════
+     漸層背景色（用於 blur 底層）
+     模糊漸層是 glassmorphism 的視覺基底
+     ═══════════════════════════════════════════════════════ */
+  --color-gradient-start: #190096;    /* 深紫 */
+  --color-gradient-mid: #0080FF;      /* 亮藍 */
+  --color-gradient-end: #78D2FF;      /* 淺藍 */
+
+  /* ═══════════════════════════════════════════════════════
+     主色（CTA、連結）
+     ═══════════════════════════════════════════════════════ */
+  --color-primary: #0080FF;
+  --color-primary-hover: #006BD6;
+  --color-on-primary: #FFFFFF;
+
+  /* ═══════════════════════════════════════════════════════
+     玻璃面板色
+     這些都是半透明的，配合 backdrop-filter 使用
+     ═══════════════════════════════════════════════════════ */
+  --color-glass-surface: rgba(255, 255, 255, 0.2);
+  --color-glass-surface-strong: rgba(255, 255, 255, 0.3);
+  --color-glass-border: rgba(255, 255, 255, 0.6);
+  --color-glass-border-subtle: rgba(255, 255, 255, 0.3);
+
+  /* ═══════════════════════════════════════════════════════
+     中性色
+     ═══════════════════════════════════════════════════════ */
+  --color-neutral-100: #FFFFFF;
+  --color-neutral-200: #F7F7F7;
+  --color-neutral-300: #E3E3E3;
+  --color-neutral-800: #121212;
+  --color-neutral-900: #000000;
+
+  /* ═══════════════════════════════════════════════════════
+     按鈕
+     ═══════════════════════════════════════════════════════ */
+  --color-btn-primary-bg: #000000;
+  --color-btn-primary-text: #FFFFFF;
+  --color-btn-secondary-bg: #FFFFFF;
+  --color-btn-secondary-text: #000000;
+}
+
+/* 深色區域（尚無原站雙主題，但提供建議值）
+
+   🔴 2026-09-09 修正：原本只覆寫了 page-bg / page-ink 與三個玻璃色，
+   **中性色與按鈕色整組沒翻** —— 而元件實際用的是中性色：
+     .cg-nav__link      → --color-neutral-900（純黑）
+     .cg-body-sm        → --color-neutral-800（#121212）
+     .cg-badge / 特色清單 → --color-neutral-100（純白）
+   結果深色模式下黑字對 #0D0D0D 只有 1.08，白字對白色玻璃是 1.00。
+
+   ⚠ 這個缺陷藏了很久，因為 audit-render 舊版只模擬 prefers-color-scheme，
+   而本 bundle 用 [data-theme] —— 深色那輪其實在驗淺色，永遠是綠燈。
+   （KNOWN-ISSUES「深色模式其實沒被驗到」同一條）
+
+   規則：**深色主題必須覆寫所有「有明暗語意」的 token，不是只覆寫底色。**
+   純粹的品牌色（gradient、primary）可以不動，中性色與按鈕色一定要翻。 */
+[data-theme="dark"],
+.cg-dark {
+  --color-page-bg: #0D0D0D;
+  --color-page-ink: #FFFFFF;
+
+  --color-glass-surface: rgba(255, 255, 255, 0.1);
+  --color-glass-surface-strong: rgba(255, 255, 255, 0.15);
+  --color-glass-border: rgba(255, 255, 255, 0.2);
+  --color-glass-border-subtle: rgba(255, 255, 255, 0.12);
+
+  /* 中性色整組翻轉：100 是最亮 → 深色下變最暗，900 反之。
+     語意（100=淺、900=深）在深色主題裡指的是「相對於該主題的底」。 */
+  --color-neutral-100: #121212;   /* 深色下的「最淺面」= 比底稍亮的面板 */
+  --color-neutral-200: #1C1C1C;
+  --color-neutral-300: #2E2E2E;   /* 分隔線、邊框 */
+  --color-neutral-800: #E8E8E8;   /* 內文，on #0D0D0D = 15.86 */
+  --color-neutral-900: #FFFFFF;   /* 主要文字，on #0D0D0D = 19.44 */
+
+  /* 按鈕：淺色下是「黑底白字 / 白底黑字」，深色下對調 */
+  --color-btn-primary-bg: #FFFFFF;
+  --color-btn-primary-text: #0D0D0D;
+  --color-btn-secondary-bg: rgba(255, 255, 255, 0.12);
+  --color-btn-secondary-text: #FFFFFF;
+}

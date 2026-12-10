@@ -1,0 +1,205 @@
+/* ══════════════════════════════════════════════════════════════
+   Agent Reel — 版面
+   拆解自 utilitybend.com，擷取 2026-10-02
+
+   🔴 底色畫在 body 不是 html：
+      ① 原站實測就畫在 body（theme-modes 的 bgFrom: "body"）
+      ② audit-render.mjs 的 effBg 走訪刻意排除 documentElement，
+         畫在 html 上會讓整頁文字被誤判成低對比
+         （KNOWN-ISSUES 2026-09-25 OPEN）
+
+   ⚠ 實測斷點只有一個有效值：**768px**（nav 由 display:none 變 flex）。
+     probe-responsive 的 effectiveBreakpoints 只認出 768。
+     CSS 裡另有 630（container query）與 1024（toc 出現）、1400（按鈕放大），
+     但 630 是 @container 不是 @media，而 1024/1400 在首頁沒造成
+     可觀測的版面變化。
+     🔴 這裡寫 768 與 1024（後者是 toc 的，本 bundle 有 toc 元件所以需要），
+        不把 1400 補進來（G-7：量到的才寫實測）。
+
+   ⚠ 版心 1312px = 1440 − 2×64（視窗減兩側 2xl），
+     不是一個獨立選的數字。
+   ══════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* 捲動由 CSS 控，不靠 JS smooth scroll —— 同本份的主張 */
+  scroll-behavior: smooth;
+  scroll-padding-block-start: 5rem;   /* 讓錨點不被黏頭蓋住 */
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--ar-page);
+  color: var(--ar-ink);
+  font-family: var(--ar-font-sans);
+  font-size: var(--ar-text-m);
+  line-height: var(--ar-lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- 版心 ---------- */
+.ar-container {
+  inline-size: 100%;
+  max-inline-size: var(--ar-container);
+  margin-inline: auto;
+  padding-inline: var(--ar-gutter);
+}
+
+.ar-section { padding-block: var(--ar-space-xl); }
+.ar-section + .ar-section { padding-block-start: 0; }
+
+/* ---------- 標題 ----------
+   🔴 標題用 Young Serif、字重 400。
+      ⚠ 不要對它用 700 —— Young Serif 只有一個字重，
+        瀏覽器會合成粗體，筆畫邊緣會糊（而且不會報錯）。 */
+.ar-h1, .ar-h2, .ar-h3 {
+  font-family: var(--ar-font-serif);
+  font-weight: var(--ar-weight-regular);
+  color: var(--ar-ink-muted);
+  margin-block: 0 var(--ar-space-s);
+  text-wrap: balance;
+}
+.ar-h1 { font-size: var(--ar-text-xl); line-height: var(--ar-lh-tight); letter-spacing: -.01em; }
+.ar-h2 { font-size: var(--ar-text-xl); line-height: var(--ar-lh-tight); letter-spacing: -.01em; }
+.ar-h3 { font-size: var(--ar-text-l);  line-height: var(--ar-lh-snug); }
+
+/* ---------- 正文 ----------
+   ⚠ 正文 21px 比多數系統大，那是原站的刻意選擇（實測 20.96）。
+     行長 68ch 配這個字級大約是 750px，與實測 measure 752 對上。 */
+.ar-prose {
+  max-inline-size: var(--ar-measure);
+  margin-block: 0 var(--ar-space-s);
+  text-wrap: pretty;
+}
+.ar-prose code {
+  font-family: var(--ar-font-mono);
+  font-size: .85em;
+  padding: .1em .35em;
+  border-radius: var(--ar-shape-code);
+  background: var(--ar-gray-100);
+}
+.ar-lede {
+  font-size: var(--ar-text-l);
+  color: var(--ar-ink-light);
+  max-inline-size: var(--ar-measure);
+}
+
+/* ---------- 頁首 ---------- */
+.ar-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ar-space-s);
+  padding-block: var(--ar-space-s);
+}
+.ar-logo {
+  font-family: var(--ar-font-serif);
+  font-size: var(--ar-text-l);
+  color: var(--ar-ink-muted);
+  text-decoration: none;
+}
+
+/* ⚠ nav 在窄螢幕隱藏 —— 實測的唯一有效斷點就是這件事（768px）。
+   🔴 原站窄螢幕用 popover 的 <nav popover="auto">（實測 popoverCount=1），
+      那也是「原生元件取代 JS」的一例，但它屬於 anchored-overlay
+      分類的題目（已 2/2），本份只保留隱藏／顯示不做抽屜。 */
+.ar-nav { display: none; }
+@media (width >= 768px) {
+  .ar-nav { display: flex; }
+}
+
+/* ---------- 兩欄：內文 ＋ 目錄 ----------
+   ⚠ toc 在 1024px 以下不出現（原站的做法，實測）。 */
+.ar-layout { display: grid; gap: var(--ar-space-l); }
+.ar-aside { display: none; }
+@media (width >= 1024px) {
+  .ar-layout {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    align-items: start;
+  }
+  .ar-aside {
+    display: block;
+    position: sticky;
+    inset-block-start: 6rem;
+  }
+}
+
+/* ---------- 網格 ----------
+   ⚠ 用 auto-fit ＋ minmax 而不是固定欄數 ——
+     那樣在任何容器寬度下都成立，不必加斷點。 */
+.ar-grid {
+  display: grid;
+  gap: var(--ar-space-m);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+/* ---------- 頁尾 ----------
+   🔴 頁尾是**兩種模式下都是淺底**的區塊（原站的刻意設計）：
+        --ar-footer-bg  light #F2E8F2 / dark #E3D9E8   ← 兩個都亮
+      所以裡面的文字**不能跟著頁面的 ink 翻轉** ——
+      深色模式下頁面 ink 是淺色（#E8E4DF），放在淺底上對比只有 1.08。
+
+   ⚠ audit-render 抓到的就是這個（home.html [dark] 三筆）：
+        .ar-link      #D685D1 on #E3D9E8 = 1.89
+        .colophon     #C8C3BC on #E3D9E8 = 1.28
+      🔴 根因不是「顏色不夠深」，是**一個不翻轉的底上放了會翻轉的文字色**。
+
+   修法：在頁尾內把相關 token **重新宣告成固定的淺底用值**。
+   這樣所有子元素（含 .ar-link、.ar-badge、.colophon）自動跟上，
+   不必逐一改選擇器 —— 漏一個就會再出現一次同樣的 bug。
+   實算（python3 scripts/_ar-contrast2-2026-10-02.py 同一套算法）：
+        #4B443D on #E3D9E8 = 7.00　#722C6D on #E3D9E8 = 6.69
+        #645D56 on #E3D9E8 = 4.74 */
+.ar-footer {
+  margin-block-start: var(--ar-space-2xl);
+  padding-block: var(--ar-space-xl);
+  background: var(--ar-footer-bg);
+  border-block-start: 1px solid var(--ar-surface-border);
+
+  --ar-ink:           #4B443D;
+  --ar-ink-light:     #645D56;
+  --ar-ink-muted:     #4B443D;
+  --ar-link:          #722C6D;
+  --ar-link-hover:    #663399;
+  --ar-link-visited:  #5D2D5A;
+  --ar-gray-100:      #3A342A14;
+  --ar-gray-200:      #3C362826;
+  --ar-gray-300:      #3C342C40;
+
+  color: var(--ar-ink);
+}
+
+/* ---------- 工具 ---------- */
+.ar-stack > * + * { margin-block-start: var(--ar-space-s); }
+.ar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ar-space-xs);
+  align-items: center;
+}
+.ar-visually-hidden {
+  position: absolute;
+  inline-size: 1px; block-size: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ar-relative { position: relative; }
+
+/* ---------- 選取與捲軸 ----------
+   🔴 這兩樣在 color-scheme 下會自動跟著主題走（UA 畫的），
+      這裡只是把強調色接進去。 */
+::selection {
+  background: var(--ar-highlight-strong);
+  color: var(--ar-ink);
+}
+:root {
+  scrollbar-color: var(--ar-gray-300) transparent;
+}

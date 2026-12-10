@@ -1,0 +1,42 @@
+/**
+ * Monocle Editorial — Spacing Tokens
+ * 
+ * 4px 基數，階層清晰：4 / 8 / 16 / 24 / 40 / 80
+ * 容器最大寬 1296px（原站實測）
+ */
+
+:root {
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  40px;
+  --space-2xl: 80px;
+  
+  /* 容器 */
+  --container-max: 1296px;
+  --container-padding: var(--space-md);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --container-padding: var(--space-sm);
+  }
+}
+
+/* 容器類別 */
+.me-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+/* 堆疊間距工具類別 */
+.me-stack-xs > * + * { margin-top: var(--space-xs); }
+.me-stack-sm > * + * { margin-top: var(--space-sm); }
+.me-stack-md > * + * { margin-top: var(--space-md); }
+.me-stack-lg > * + * { margin-top: var(--space-lg); }
+.me-stack-xl > * + * { margin-top: var(--space-xl); }

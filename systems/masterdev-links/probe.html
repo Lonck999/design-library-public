@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #C53E3F;
+  --color-secondary: #EBEBEB;
+  --color-tertiary: #FF3B34;
+  --color-neutral: #D0D0D0;
+  --color-background: #F8F8F8;
+  --color-surface: #EBEBEB;
+  --color-surfaceAlt: #FFFFFF;
+  --color-text: #323232;
+  --color-ink: #323232;
+  --color-heading: #323232;
+  --color-muted: #555555;
+  --color-line: #D0D0D0;
+  --color-focus: #C53E3F;
+  --color-action: #C53E3F;
+  --color-onAction: #323232;
+  --color-accent: #FF3B34;
+  --rounded-none: 0px;
+  --rounded-sm: 4px;
+  --rounded-md: 8px;
+  --rounded-lg: 12px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #F8F8F8;
+  color: #323232;
+  font-family: "system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", sans-serif", system-ui, sans-serif;
+  font-size: 20px;
+  line-height: 33px;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: "system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", sans-serif", system-ui, sans-serif; font-size: 60px; font-weight: 860; line-height: 61.2px; letter-spacing: -1.68px; }
+[data-typo="h2"] { font-family: "system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", sans-serif", system-ui, sans-serif; font-size: 36px; font-weight: 750; line-height: 41.04px; letter-spacing: -0.612px; }
+[data-typo="h3"] { font-family: "system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", sans-serif", system-ui, sans-serif; font-size: 25.6px; font-weight: 700; line-height: 32px; }
+[data-typo="body"] { font-family: "system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", sans-serif", system-ui, sans-serif; font-size: 20px; font-weight: 400; line-height: 33px; }
+[data-comp="card"] { background-color: #EBEBEB; color: #323232; border-radius: 8px; padding: 24px 24px 24px 24px; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+:root { --ti-ul-mix: 45%; --ti-ul-offset: .16em; --ti-ul-thin: 1px; --ti-ul-thick: 2px; }
+.link, [data-comp="link"] { color: #C53E3F; text-decoration-line: underline; text-decoration-style: solid; text-decoration-thickness: var(--ti-ul-thin); text-decoration-color: color-mix(in oklch, currentColor var(--ti-ul-mix), transparent); text-decoration-skip-ink: auto; text-underline-offset: var(--ti-ul-offset); transition-property: color, text-decoration-color; transition-duration: .15s; transition-timing-function: ease; }
+.link:hover, [data-comp="link"]:hover { color: #323232; text-decoration-color: currentColor; text-decoration-thickness: var(--ti-ul-thick); }
+.link:focus-visible, [data-comp="link"]:focus-visible { color: #323232; text-decoration-color: currentColor; text-decoration-thickness: var(--ti-ul-thick); outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
+.card, [data-comp="card"] { background-color: #EBEBEB; color: #323232; border: 1px solid #D0D0D0; border-radius: 8px; padding: 24px; }
+.panel, [data-comp="panel"] { background: linear-gradient(20deg, #F8F8F8 20%, #FF3B34, #F8F8F8 80%); box-shadow: 0 3px 5px rgba(0, 0, 0, .1); border-radius: 12px; padding: 1px; }
+.btn, [data-comp="btn"] { color: #323232; background-color: transparent; border: 1px solid #FF3B34; border-radius: 4px; padding: .5rem 1rem; text-decoration-line: none; }
+@media (prefers-reduced-motion: reduce) { .link, [data-comp="link"] { transition-duration: 0s; } }
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#C53E3F"></i><b>primary</b><code>#C53E3F</code></div>
+<div class="sw"><i style="background:#EBEBEB"></i><b>secondary</b><code>#EBEBEB</code></div>
+<div class="sw"><i style="background:#FF3B34"></i><b>tertiary</b><code>#FF3B34</code></div>
+<div class="sw"><i style="background:#D0D0D0"></i><b>neutral</b><code>#D0D0D0</code></div>
+<div class="sw"><i style="background:#F8F8F8"></i><b>background</b><code>#F8F8F8</code></div>
+<div class="sw"><i style="background:#EBEBEB"></i><b>surface</b><code>#EBEBEB</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>surfaceAlt</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#323232"></i><b>text</b><code>#323232</code></div>
+<div class="sw"><i style="background:#323232"></i><b>ink</b><code>#323232</code></div>
+<div class="sw"><i style="background:#323232"></i><b>heading</b><code>#323232</code></div>
+<div class="sw"><i style="background:#555555"></i><b>muted</b><code>#555555</code></div>
+<div class="sw"><i style="background:#D0D0D0"></i><b>line</b><code>#D0D0D0</code></div>
+<div class="sw"><i style="background:#C53E3F"></i><b>focus</b><code>#C53E3F</code></div>
+<div class="sw"><i style="background:#C53E3F"></i><b>action</b><code>#C53E3F</code></div>
+<div class="sw"><i style="background:#323232"></i><b>onAction</b><code>#323232</code></div>
+<div class="sw"><i style="background:#FF3B34"></i><b>accent</b><code>#FF3B34</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">card</span><span data-comp="card" class="chip">card</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

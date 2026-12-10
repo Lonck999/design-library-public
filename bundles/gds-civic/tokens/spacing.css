@@ -1,0 +1,121 @@
+/* ==========================================================
+   GDS Civic — Spacing, Radius, Shadow, Motion
+
+   ⚠ 圓角一律 0。實測 GOV.UK 全站 radii 只有一個值
+     （captures/gov-uk：0px × 417，沒有第二個值）。
+     加圓角會立刻讓它不像政府網站。
+
+   ⚠ 不用陰影做層次，只用邊框和留白。
+     全站只有一種 box-shadow 值被實際量到，而且是硬邊實色，
+     不是模糊陰影。
+   ========================================================== */
+
+:root {
+  /* ---------- 間距 ----------
+     實測基數 5px。captures/gov-uk 的間距分佈（出現次數）：
+       20×62　5×32　10×27　4×22　19×20　30×17　60×10　15×10
+     → 5 的倍數佔絕對多數，比 8pt 系統給更細的調整餘地。 */
+  --space-xs:  5px;
+  --space-sm:  10px;
+  --space-md:  15px;
+  --space-lg:  20px;   /* 最常用的一階 */
+  --space-xl:  30px;
+  --space-2xl: 40px;
+  --space-3xl: 50px;
+  --space-4xl: 60px;
+
+  /* ---------- 版面寬度 ----------
+     990px 是 capture 量到的 containerMaxWidth（.govuk-width-container）。
+
+     ⚠ probe-pages 另外揭露了一件只看首頁看不到的事：
+       內頁的內容欄不是靠容器變窄，而是**容器照舊、行寬固定**。
+       四個頁面實測 measure = 630 / 630 / 630 / 640 —— 跨頁一致。
+       所以要控制閱讀寬度請用 --measure（見 typography.css），
+       不要去改 --container-max。 */
+  --container-max: 990px;
+
+  /* ---------- 圓角 ---------- */
+  --radius-none: 0px;   /* 唯一合法值 */
+
+  /* ---------- 邊框 ---------- */
+  --border-width:       1px;   /* 卡片邊框，實測 gem-c-cards__list-item = 1px */
+  --border-width-thick: 2px;   /* 按鈕邊框，實測 .govuk-button = 2px solid transparent */
+  --border-width-focus: 3px;
+  --border-width-bar:   10px;  /* 頁首/區塊的粗色條 */
+
+  /* ---------- 陰影：只有硬邊實色，沒有模糊 ----------
+
+     ⚠ 2026-08-29 改正：主要按鈕的厚度是 **2px 不是 3px**。
+       captures/gov-uk/styles.css:
+         .govuk-button { box-shadow: rgb(8,61,41) 0px 2px 0px; }
+         .govuk-button:active { top: 2px; }
+       舊版寫 3px，來源是 .gem-c-feedback__prompt-link
+       （頁尾「這個頁面有用嗎」那組**外框式**按鈕，
+        box-shadow: rgb(11,12,12) 0px 3px 0px）——
+       那顆是 capture 唯一抽到的完整按鈕樣本，於是它的 3px
+       被當成全站按鈕的規則。值本身是真的，但指的對象錯了。 */
+  --shadow-button:         0 2px 0 var(--color-action-shadow);
+  --shadow-button-offset:  2px;   /* :active 下沉距離，與陰影同值 */
+
+  /* 外框式按鈕（feedback 那型）確實是 3px，保留成獨立 token */
+  --shadow-button-outline: 0 3px 0 var(--color-ink);
+
+  --shadow-button-secondary: 0 2px 0 var(--color-btn-secondary-shadow);
+  --shadow-button-warning:   0 2px 0 var(--color-error-shadow);
+
+  /* 焦點狀態：黃底 + 黑底線
+     兩層 box-shadow 是關鍵，單純用 outline 做不出這效果。
+     ⚠ 第二層用 --color-on-focus（固定黑），不用 --color-ink，
+       否則深色模式會變成黃底白線。 */
+  --shadow-focus: 0 -2px var(--color-focus), 0 4px var(--color-on-focus);
+
+  /* ---------- 動效 ----------
+     ⚠ 2026-08-29 誠實標註：`.15s ease-in-out` **不是 GOV.UK 的值**。
+       captures/gov-uk 的 transition 實測結果是**空陣列**，
+       keyframes 也是 0 個 —— 原站在首頁沒有任何被量到的過場。
+       唯一帶 transition 的第一方規則是 contents-list 的
+       `opacity 0.3s`，跟按鈕無關。
+
+       這裡保留一個極短的底色過場，是為了讓 hover 不會硬跳，
+       屬於**補的**。要完全忠於原站就設成 `none`。 */
+  --motion-button: background-color .15s ease-in-out;
+
+  /* ---------- 觸控目標 ----------
+     WCAG 2.5.5 建議 44x44px */
+  --touch-min: 44px;
+}
+
+/* ==========================================================
+   版面
+   ========================================================== */
+.ds-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.ds-section { margin-bottom: var(--space-2xl); }
+
+/* 兩欄版面（主內容 + 側欄）
+
+   ⚠ probe-pages 實測結果：GOV.UK 的四個受測頁面**沒有任何一頁是二欄**
+     （twoCol 全部為「無」），且 aside 只在 /（首頁）以外都不存在。
+     這個 .ds-layout 是 bundle 為了「政府服務說明頁」情境補的，
+     原站在受測範圍內沒有對應樣本。 */
+.ds-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+/* 768px = probe-responsive 實測 769px 換版點的下緣。
+   原站在 769px 把 ul.homepage-most-viewed-list 從 1 欄變 2 欄，
+   這裡用同一個點做二欄→單欄的收合，保持與原站同步。 */
+@media (max-width: 768px) {
+  .ds-layout { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

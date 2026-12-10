@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optical Index — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit { display: grid; gap: var(--oi-space-2xl); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--oi-space-md); align-items: center; }
+  .swatches { display: flex; flex-wrap: wrap; gap: var(--oi-space-sm); }
+  .sw { width: 6rem; height: 3.25rem; border: 1px solid var(--oi-border-soft);
+        display: grid; place-items: end center; padding-bottom: 3px;
+        font-size: var(--oi-text-micro);
+        font-variation-settings: 'opsz' 8, 'wght' 600; }
+  .btnwrap { max-width: 22rem; }
+</style>
+</head>
+<body>
+
+<a class="oi-skip" href="#main">跳至主要內容</a>
+
+<div class="oi-page kit">
+
+  <nav class="oi-nav">
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="#" aria-current="page">UI Kit</a></li>
+      <li><a href="#axes">Axes</a></li>
+      <li><a href="#components">Components</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+
+  <header class="oi-header">
+    <h1 class="oi-h1">UI Kit<span class="oi-badge">opsz</span></h1>
+    <p class="oi-caption-sm">
+      階層由 opsz + wght 兩個連續軸表達。這一頁沒有任何一條 <code>font-weight</code>。
+    </p>
+  </header>
+
+  <p class="oi-vf-warning oi-note">
+    你的瀏覽器不支援可變字型的軸值控制，
+    下面看到的粗細差異會是合成的，不是字型本身的軸。
+  </p>
+
+  <section id="axes">
+    <h2 class="oi-h2">opsz 對照：同字級、同字重，只差光學尺寸</h2>
+    <p>
+      這是本系統最值得看的一組。五行的 <code>font-size</code> 與 <code>wght</code> 完全相同，
+      只有 <code>opsz</code> 不同 —— 小 opsz 撐開字腔、加粗筆畫（為小字設計），
+      大 opsz 收緊字距、削細筆畫（為大字設計）。
+      <strong>離散字重系統做不到這件事。</strong>
+    </p>
+
+    <div class="oi-axis-row">
+      <span class="oi-axis-row__tag">opsz 8</span>
+      <p class="oi-opsz-demo oi-opsz-demo--8">Hamburgefonstiv</p>
+    </div>
+    <div class="oi-axis-row">
+      <span class="oi-axis-row__tag">opsz 14</span>
+      <p class="oi-opsz-demo oi-opsz-demo--14">Hamburgefonstiv</p>
+    </div>
+    <div class="oi-axis-row">
+      <span class="oi-axis-row__tag">opsz 20</span>
+      <p class="oi-opsz-demo oi-opsz-demo--20">Hamburgefonstiv</p>
+    </div>
+    <div class="oi-axis-row">
+      <span class="oi-axis-row__tag">opsz 72</span>
+      <p class="oi-opsz-demo oi-opsz-demo--72">Hamburgefonstiv</p>
+    </div>
+    <div class="oi-axis-row">
+      <span class="oi-axis-row__tag">opsz 144</span>
+      <p class="oi-opsz-demo oi-opsz-demo--144">Hamburgefonstiv</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="oi-h2">wght 連續刻度</h2>
+    <p>
+      原站實際用過的十個刻度。注意 <strong>320 / 360 / 650</strong> 這三個 ——
+      它們不在 100…900 的九檔裡，離散字重系統根本寫不出來。
+    </p>
+
+    <div class="oi-axis-row">
+      <span class="oi-axis-row__tag">wght 200</span>
+      <p class="oi-wght-demo oi-wght-demo--200">Continuous, not discrete</p>
+    </div>
+    <div class="oi-axis-row">
+      <span class="oi-axis-row__tag">wght 250</span>
+      <p class="oi-wght-demo oi-wght-demo--250">Continuous, not discrete</p>
+    </div>
+    <div class="oi-axis-row">
+      <span class="oi-axis-row__tag">wght 320</span>
+      <p class="oi-wght-demo oi-wght-demo--320">Continuous, not discrete</p>
+    </div>
+    <div class="oi-axis-row">
+      <span class="oi-axis-row__tag">wght 360</span>
+      <p class="oi-wght-demo oi-wght-demo--360">Continuous, not discrete</p>
+    </div>
+    <div class="oi-axis-row">
+      <span class="oi-axis-row__tag">wght 500</span>
+      <p class="oi-wght-demo oi-wght-demo--500">Continuous, not discrete</p>
+    </div>
+    <div class="oi-axis-row">
+      <span class="oi-axis-row__tag">wght 650</span>
+      <p class="oi-wght-demo oi-wght-demo--650">Continuous, not discrete</p>
+    </div>
+    <div class="oi-axis-row">
+      <span class="oi-axis-row__tag">wght 800</span>
+      <p class="oi-wght-demo oi-wght-demo--800">Continuous, not discrete</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="oi-h2">軸值面板（互動）</h2>
+    <p class="oi-caption-sm">拖動滑桿，上方字樣會即時改變。這是原站 67 個滑桿的核心互動。</p>
+
+    <section class="oi-axis-panel" data-oi-axes>
+      <p class="oi-specimen" data-oi-preview>Optical Index</p>
+      <div class="oi-axis-row" data-axis="opsz">
+        <label class="oi-axis-row__tag" for="k-opsz">Optical</label>
+        <input class="oi-slider" type="range" id="k-opsz" min="8" max="144" step="1"
+               value="96" data-axis-tag="opsz" aria-label="Optical size 軸">
+        <output class="oi-axis-row__val" for="k-opsz">96</output>
+      </div>
+      <div class="oi-axis-row" data-axis="wght">
+        <label class="oi-axis-row__tag" for="k-wght">Weight</label>
+        <input class="oi-slider" type="range" id="k-wght" min="100" max="1000" step="1"
+               value="800" data-axis-tag="wght" aria-label="Weight 軸">
+        <output class="oi-axis-row__val" for="k-wght">800</output>
+      </div>
+      <div class="oi-axis-row" data-axis="wdth">
+        <label class="oi-axis-row__tag" for="k-wdth">Width</label>
+        <input class="oi-slider" type="range" id="k-wdth" min="25" max="151" step="1"
+               value="65" data-axis-tag="wdth" aria-label="Width 軸">
+        <output class="oi-axis-row__val" for="k-wdth">65</output>
+      </div>
+    </section>
+  </section>
+
+  <section id="components">
+    <h2 class="oi-h2">按鈕</h2>
+    <p class="oi-caption-sm">
+      原站 <code>a.big-button</code>：三層硬邊位移陰影，hover 位移 1px 抽掉一層、
+      active 位移 2px 只剩一層。<strong>而且字重會一起變</strong> ——
+      320 → 500 → 700，按下去時字真的變重。
+    </p>
+    <div class="btnwrap">
+      <a class="oi-btn" href="#">Load more</a>
+      <a class="oi-btn oi-btn--quiet" href="#">Loading…</a>
+      <button class="oi-btn oi-btn--inline" type="button">Inline button</button>
+    </div>
+
+    <h2 class="oi-h2">標籤</h2>
+    <div class="oi-tags">
+      <a class="oi-tag" href="#">optical-sizes</a>
+      <a class="oi-tag" href="#">multiplexed</a>
+      <a class="oi-tag" href="#">variable-posture</a>
+      <a class="oi-tag" href="#">feature-variations</a>
+      <a class="oi-tag" href="#">neo-grotesque</a>
+    </div>
+
+    <h2 class="oi-h2">欄位</h2>
+    <label class="oi-field" for="kit-field">
+      <span class="oi-field__label">搜尋字型</span>
+      <input class="oi-field__input" id="kit-field" type="text" placeholder="例如 Roboto Flex">
+    </label>
+
+    <h2 class="oi-h2">警示框</h2>
+    <div class="oi-note">
+      <p>黃底粉框，邊框 0.2em —— 跟著字級縮放，不是固定 px。</p>
+    </div>
+
+    <h2 class="oi-h2">條目</h2>
+    <p class="oi-caption-sm">
+      刻意沒有卡片外觀：原站的條目只靠留白與一條細線分隔，沒有框、沒有陰影、沒有圓角。
+    </p>
+    <article class="oi-entry">
+      <h3 class="oi-entry__title">Roboto Flex</h3>
+      <div class="oi-entry__meta">
+        <span>Google Fonts</span><span>13 軸</span><span>SIL OFL 1.1</span>
+      </div>
+      <p class="oi-specimen">Variable</p>
+    </article>
+    <article class="oi-entry">
+      <h3 class="oi-entry__title">空狀態示範</h3>
+      <div class="oi-entry__meta"><span>no sample</span></div>
+      <p class="oi-empty">這一筆沒有字樣 —— 用 wght 300 讓它「輕下去」而不是「灰下去」。</p>
+    </article>
+
+    <h2 class="oi-h2">軸值動畫</h2>
+    <p class="oi-caption-sm">
+      原站把 <code>font-variation-settings</code> 直接放進 <code>@keyframes</code>。
+      一般字型只能動 opacity / transform，<strong>軸值動畫是可變字型獨有的</strong>。
+    </p>
+    <p class="oi-specimen oi-pulse">Pulse</p>
+    <p class="oi-specimen oi-sweep">Sweep</p>
+  </section>
+
+  <section>
+    <h2 class="oi-h2">色票</h2>
+    <p class="oi-caption-sm">
+      原站四個色全部低於 4.5 對比（藍 3.20、粉 3.86、灰 2.85）。
+      色相保留，明度壓到合規 —— 每個值的實算對比寫在 tokens/colors.css。
+    </p>
+    <div class="swatches">
+      <div class="sw" style="background: var(--oi-pink-ink); color: #fff">#C4004E 6.07</div>
+      <div class="sw" style="background: var(--oi-blue-ink); color: #fff">#1F6FA8 5.39</div>
+      <div class="sw" style="background: var(--oi-blue-surface); color: #fff">#1A5F90 6.81</div>
+      <div class="sw" style="background: var(--oi-gray-ink); color: #fff">#666666 5.74</div>
+      <div class="sw" style="background: var(--oi-yellow); color: var(--oi-ink-on-yellow-fixed)">#FFF457 5.30</div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="oi-footer">
+    optical-index · 來源 v-fonts.com · 字型 Roboto Flex（SIL OFL 1.1）
+  </footer>
+
+</div>
+
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

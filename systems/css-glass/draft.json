@@ -1,0 +1,321 @@
+{
+  "slug": "css-glass",
+  "source": {
+    "url": "https://api.example.com/",
+    "title": "Glassmorphism CSS Effect Generator - Glass CSS",
+    "capturedAt": "2026-09-09T14:01:31.051Z",
+    "style": "glassmorphism",
+    "note": "2026-08-28 重抓：修正 shadow DOM 穿透與第三方排除後複驗"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-09-11T10:01:49.340Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "light",
+    "pageBackground": "#FFFFFF",
+    "pageBackgroundFrom": "measured:backgrounds[0]",
+    "pageBackgroundImage": "linear-gradient(320deg, rgb(242, 113, 33), rgb(233, 64, 87), rgb(138, 35, 135))",
+    "pageInk": "#FFFFFF",
+    "bodyContrast": 1
+  },
+  "palette": [
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "background",
+        "border",
+        "card-bg",
+        "text",
+        "button-bg",
+        "button-text"
+      ],
+      "weight": 1925,
+      "contrastOnPageBg": 1,
+      "isNeutral": true
+    },
+    {
+      "hex": "#26E6FF",
+      "hsl": {
+        "h": 187,
+        "s": 100,
+        "l": 57.5
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 10,
+      "contrastOnPageBg": 1.52,
+      "isNeutral": false
+    },
+    {
+      "hex": "#2AEE62",
+      "hsl": {
+        "h": 137,
+        "s": 85.2,
+        "l": 54.9
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 5,
+      "contrastOnPageBg": 1.56,
+      "isNeutral": false
+    },
+    {
+      "hex": "#008325",
+      "hsl": {
+        "h": 137,
+        "s": 100,
+        "l": 25.7
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 1,
+      "contrastOnPageBg": 4.91,
+      "isNeutral": false
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#2AEE62",
+      "hsl": {
+        "h": 137,
+        "s": 85.2,
+        "l": 54.9
+      },
+      "usedAs": [
+        "border"
+      ]
+    },
+    {
+      "hex": "#008325",
+      "hsl": {
+        "h": 137,
+        "s": 100,
+        "l": 25.7
+      },
+      "usedAs": [
+        "background"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "Inter, -apple-system, Nunito, \"system-ui\", \"Segoe UI\", Roboto, sans-serif",
+    "monoStack": "monospace",
+    "allStacks": [
+      {
+        "stack": "Inter, -apple-system, Nunito, \"system-ui\", \"Segoe UI\", Roboto, sans-serif",
+        "count": 14
+      },
+      {
+        "stack": "monospace",
+        "count": 1
+      },
+      {
+        "stack": "Inter, sans-serif",
+        "count": 1
+      }
+    ],
+    "elements": {
+      "h1": {
+        "fontFamily": "Inter, -apple-system, Nunito, \"system-ui\", \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      },
+      "h2": {
+        "fontFamily": "Inter, -apple-system, Nunito, \"system-ui\", \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      },
+      "a": {
+        "fontFamily": "Inter, -apple-system, Nunito, \"system-ui\", \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "700",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      },
+      "button": {
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": "uppercase",
+        "lineHeightRatio": null
+      },
+      "pre": {
+        "fontFamily": "monospace",
+        "fontSize": "16px",
+        "fontWeight": "300",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      },
+      "body": {
+        "fontFamily": "Inter, -apple-system, Nunito, \"system-ui\", \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      }
+    }
+  },
+  "spacing": {
+    "base": 4,
+    "baseConfidence": 0.52,
+    "steps": [
+      7,
+      12,
+      14,
+      16,
+      18,
+      20,
+      24,
+      63
+    ],
+    "sampleCount": 8,
+    "sampleWeight": 25,
+    "measured": true,
+    "containerMaxWidth": 614
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 0.91,
+    "steps": [
+      0,
+      4,
+      8,
+      10,
+      16,
+      22
+    ],
+    "sampleCount": 6,
+    "sampleWeight": 79,
+    "measured": true,
+    "hasPill": false,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "Copy CSS to Clipboard",
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "10px",
+        "padding": "20px 20px 20px 20px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": "uppercase",
+        "border": "2px solid rgba(255, 255, 255, 0.1)",
+        "boxShadow": null,
+        "transition": "background-color 0.15s",
+        "contrast": 1,
+        "contrastBasis": "own-background(合成後)"
+      }
+    ],
+    "cards": [
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "16px",
+        "border": "1px solid rgba(255, 255, 255, 0.3)",
+        "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 30px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": "blur(5px)"
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "16px",
+        "border": "1px solid rgba(255, 255, 255, 0.3)",
+        "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 30px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": "blur(5px)"
+      }
+    ]
+  },
+  "signature": {
+    "notes": [
+      "玻璃擬態：卡片使用 backdrop-filter",
+      "原站有 1 組自訂 CSS 動畫（appear）——可完整複製，務必寫進特徵 CSS"
+    ],
+    "css": {
+      "shadows": [
+        "rgba(0, 0, 0, 0.1) 0px 4px 30px 0px"
+      ],
+      "backdropFilter": [
+        "blur(5px)"
+      ],
+      "transitions": [
+        "width, left | 0.5s | ease",
+        "left | 0.5s | ease",
+        "all | 0.1s | ease",
+        "height | 0.15s | ease"
+      ],
+      "interactionStates": [
+        {
+          "selector": ".copy-button[data-v-9efc9de6]:hover",
+          "declarations": {
+            "background-color": "rgba(255, 255, 255, 0.4)"
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "appear",
+          "css": "@keyframes appear { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": ".appear",
+          "animation": "0.1s ease 0s 1 normal none running appear"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 1,
+      "frameworkKeyframes": 0,
+      "jsLibs": [],
+      "svgCount": 0,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 0,
+    "colorVars": {}
+  },
+  "warnings": [
+    "間距基數 4px 信心偏低（0.52，樣本 8 個 / 加權 25），尺標可能不規則",
+    "1 個按鈕文字對比低於 WCAG AA 4.5:1"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

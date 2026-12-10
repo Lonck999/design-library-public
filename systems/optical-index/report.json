@@ -1,0 +1,290 @@
+{
+  "slug": "optical-index",
+  "verifiedAt": "2026-10-07T20:13:21.831Z",
+  "source": "Variable Fonts",
+  "baseline": {
+    "frozen": false,
+    "capturedAt": "2026-09-14T19:06:27.690Z",
+    "ageDays": 23,
+    "updateCount": 0
+  },
+  "scores": {
+    "色彩基準": "2/2",
+    "原站主色覆蓋": "1/1",
+    "排版": "4/4（4 項原站無對應樣本，無法驗證）",
+    "圓角": "通過",
+    "特徵CSS": "2/2"
+  },
+  "issues": [],
+  "detail": {
+    "colorChecks": [
+      {
+        "item": "頁面底色",
+        "original": "#FFFFFF",
+        "reproduced": "#FFFFFF",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "item": "頁面文字色",
+        "original": "#1F6FA8",
+        "reproduced": "#1F6FA8",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "inkOverride": "#1F6FA8",
+        "note": "原站基準由 DESIGN.md 的 inkOverride 指定為 #1F6FA8（自動判定在這站無解，四個判準全否決 —— 見 KNOWN-ISSUES）。理由：原站內文色實測 #3397D9（body 繼承值，_axis-probe.json 量到 rgb(51,151,217)），但它在白底只有 3.20 對比，不合格。色相保留、明度壓低到 #1F6FA8（5.39 ✓）。這是刻意的合規調整，不是量測誤差 —— 原站的原始值記在 tokens/colors.css 的 --oi-blue-raw。"
+      }
+    ],
+    "originalColorCoverage": [
+      {
+        "originalColor": "#FFFFFF",
+        "nearestToken": "background",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "typography": [
+      {
+        "item": "h1",
+        "matchedAgainst": "h1",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "32px",
+          "fontWeight": "400",
+          "lineHeight": 1.25
+        },
+        "reproduced": {
+          "fontSize": "32px",
+          "fontWeight": "800",
+          "lineHeight": 1.25
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": false,
+        "ok": true
+      },
+      {
+        "item": "h2",
+        "matchedAgainst": "h1",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對且字級差距大：原站沒有這個階層的樣本",
+        "original": {
+          "fontSize": "32px",
+          "fontWeight": "400",
+          "lineHeight": 1.25
+        },
+        "reproduced": {
+          "fontSize": "24px",
+          "fontWeight": "700",
+          "lineHeight": 1.25
+        },
+        "fontSizeDiffPct": -25,
+        "lineHeightDiff": 0,
+        "weightMatch": false,
+        "ok": null
+      },
+      {
+        "item": "h3",
+        "matchedAgainst": "h3",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.25
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "650",
+          "lineHeight": 1.25
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": false,
+        "ok": true
+      },
+      {
+        "item": "h4",
+        "matchedAgainst": "h3",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對且字級差距大：原站沒有這個階層的樣本",
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.25
+        },
+        "reproduced": {
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": 1.25
+        },
+        "fontSizeDiffPct": -12.5,
+        "lineHeightDiff": 0,
+        "weightMatch": false,
+        "ok": null
+      },
+      {
+        "item": "body",
+        "matchedAgainst": "body",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.25
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "320",
+          "lineHeight": 1.25
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": false,
+        "ok": true
+      },
+      {
+        "item": "link",
+        "matchedAgainst": "a",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.25
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "320",
+          "lineHeight": 1.25
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": false,
+        "ok": true
+      },
+      {
+        "item": "code",
+        "matchedAgainst": "h3",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對跨語意族（mono → heading）：原站沒有這個階層的樣本，比對基準不成立",
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.25
+        },
+        "reproduced": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.5
+        },
+        "fontSizeDiffPct": -12.5,
+        "lineHeightDiff": 0.25,
+        "weightMatch": true,
+        "ok": null
+      },
+      {
+        "item": "ui-label",
+        "matchedAgainst": "a",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對且字級差距大：原站沒有這個階層的樣本",
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.25
+        },
+        "reproduced": {
+          "fontSize": "12px",
+          "fontWeight": "360",
+          "lineHeight": 1.25
+        },
+        "fontSizeDiffPct": -25,
+        "lineHeightDiff": 0,
+        "weightMatch": false,
+        "ok": null
+      }
+    ],
+    "radius": {
+      "originalDominant": [
+        "0px",
+        "4px"
+      ],
+      "reproduced": [
+        "4px",
+        "0px"
+      ],
+      "originalAllZero": false,
+      "reproducedAllZero": false,
+      "svgShapedCount": 0,
+      "ok": true,
+      "note": null
+    },
+    "components": [
+      {
+        "item": "button",
+        "reproducedBg": "#C4004E",
+        "nearestOriginalBg": null,
+        "deltaE": null,
+        "grade": "n/a",
+        "ok": null,
+        "radius": "4px"
+      },
+      {
+        "item": "button-primary",
+        "reproducedBg": "#C4004E",
+        "nearestOriginalBg": null,
+        "deltaE": null,
+        "grade": "n/a",
+        "ok": null,
+        "radius": "4px"
+      }
+    ],
+    "signatureCSS": [
+      {
+        "feature": "box-shadow",
+        "present": true,
+        "applied": true,
+        "ok": true
+      },
+      {
+        "feature": "hover/focus 狀態",
+        "present": true,
+        "applied": null,
+        "ok": true
+      }
+    ]
+  },
+  "files": {
+    "probe": "probe.html",
+    "probeScreenshot": "probe.png",
+    "originalScreenshot": "../../captures/optical-index/viewport.png"
+  }
+}

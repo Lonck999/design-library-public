@@ -1,0 +1,82 @@
+/* Transit Sequence — 尺標 token
+ *
+ * 來源：chriscoyier.net 實測（systems/chriscoyier/draft.json，擷取 2026-09-25）
+ *   spacing.base 8　信心 0.78（樣本 9／加權 78）→ measured: true
+ *   radius.base  8　信心 0.91（樣本 5／加權 293）
+ *   containerMaxWidth 1050px
+ *
+ * ⚠ 間距實測是 [4.8, 5.6, 6.4, 7.2, 8, 12, 16, 19.2, 32]。
+ *   4.8 / 5.6 / 6.4 / 7.2 / 19.2 這些小數是 rem×0.1 的產物
+ *   （0.3rem=4.8px、0.35rem=5.6px、0.4rem=6.4px、0.45rem=7.2px、1.2rem=19.2px）。
+ *   🔴 不四捨五入進 8 的階梯 —— 那會改掉原站資料。
+ *
+ * ⚠ 圓角實測 [0, 3, 4, 6.4, 40]。6.4px 是 0.4rem，出現在每一張 .cell；
+ *   40px 是按鈕的 pill 半徑（只用在左右兩端，見 components.css）。
+ */
+:root {
+  /* ---- 間距 ---- */
+  --ts-space-3xs: 4.8px;   /* 0.3rem  —— 按鈕上緣微調 */
+  --ts-space-2xs: 5.6px;   /* 0.35rem —— 下拉選單內距 */
+  --ts-space-xs:  6.4px;   /* 0.4rem */
+  --ts-space-sm:  7.2px;   /* 0.45rem —— 選單項目縱向 */
+  --ts-space-md:  8px;
+  --ts-space-lg:  12px;
+  --ts-space-xl:  16px;
+  --ts-space-2xl: 19.2px;  /* 1.2rem  —— 標題下方 */
+  --ts-space-3xl: 32px;    /* 卡片內距，實測 32px 四邊等距 */
+
+  /* ---- 容器 ----
+   * 🔴 原站有兩層容器，職責不同，不要合併：
+   *   --ts-container 1050px ── 整頁的外框（.content）
+   *   --ts-measure     50ch ── 文章的行長（article-content）
+   * 版面寬度由 ch 決定而不是 px，是這個站排版的骨架。 */
+  --ts-container: 1050px;
+  --ts-measure:   50ch;
+  --ts-measure-wide: 65ch;  /* 原站 --wp--style--global--content-size */
+
+  /* ---- 圓角 ---- */
+  --ts-radius-0:    0;
+  --ts-radius-xs:   3px;    /* 圖片 */
+  --ts-radius-sm:   4px;    /* 程式碼區塊、選單項目 */
+  --ts-radius-md:   6.4px;  /* 0.4rem —— 卡片，最常用的那一個 */
+  --ts-radius-pill: 40px;   /* 按鈕 */
+
+  /* ---- 轉場節奏 ----
+   * 🔴 這組是本 bundle 的主張所在，每個值都有實測出處：
+   *
+   *   --ts-dur-press  0.1s   按鈕按壓（原站 .button transition: transform .1s）
+   *   --ts-dur-tap    0.15s  標題縮放（.site-title a transition .15s ease-in-out）
+   *   --ts-dur-tint   0.35s  濾鏡／底色（實測 filter .35s ease，出現 6 次）
+   *   --ts-dur-morph  0.45s  🔴 跨文件轉場：標題變形（::view-transition-group(site-title)）
+   *   --ts-dur-reflow 0.65s  🔴 跨文件轉場：格線重排（::view-transition-group(.home-grid-cell)）
+   *   --ts-dur-drift  0.8s   捲動進場（原站 transform .8s cubic-bezier(.22,1,.36,1)）
+   *
+   * ⚠ 判準：**時間長短對應「移動距離」而不是「重要性」**。
+   *   按壓只動 3%（0.1s）、標題跨頁移動半個螢幕（0.45s）、
+   *   整片格線重排（0.65s）。這是原站真正的尺標，
+   *   照抄數字而不照抄這個關係的話，轉場會變成「每個都 0.3s」的平均值。
+   */
+  --ts-dur-press:  0.1s;
+  --ts-dur-tap:    0.15s;
+  --ts-dur-tint:   0.35s;
+  --ts-dur-morph:  0.45s;
+  --ts-dur-reflow: 0.65s;
+  --ts-dur-drift:  0.8s;
+
+  /* 緩動：實測三種，各自綁定用途，不混用 */
+  --ts-ease-ui:     cubic-bezier(0.4, 0, 0.2, 1);      /* 轉場群組（material 標準） */
+  --ts-ease-inout:  ease-in-out;                        /* 格線重排 */
+  --ts-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);     /* 捲動進場，尾段拖很長 */
+  --ts-ease-bounce: linear(                             /* 原站 --search-bounce，原樣照抄 */
+    0, 0.02 4%, 0.1 9%, 0.26 17%, 0.5 25%, 0.74 33%, 0.92 40%,
+    1.04 47%, 1.14 53%, 1.1 59%, 0.98 67%, 1.03 75%, 0.99 83%, 1.01 91%, 1 100%);
+
+  /* ---- 按壓量 ----
+   * 原站按鈕按下去不是變色，是**被壓扁**：
+   *   hover  scaleY(0.9)  scaleX(0.97)
+   *   active scaleY(0.85) scaleX(0.97)
+   * 縱向壓得比橫向多，transform-origin 在 bottom —— 像實體按鍵。 */
+  --ts-press-hover:  scaleY(0.9) scaleX(0.97);
+  --ts-press-active: scaleY(0.85) scaleX(0.97);
+  --ts-press-title:  scaleY(0.97);
+}

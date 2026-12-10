@@ -1,0 +1,753 @@
+{
+  "slug": "clerk",
+  "source": {
+    "url": "https://api.example.com/",
+    "title": "Clerk | Authentication and User Management",
+    "capturedAt": "2026-11-10T19:14:48.988Z",
+    "style": "spring-eased",
+    "note": "新分類 spring-eased 第 1 份候選：_spring-live-2026-11-11 掃 50 站，clerk.com 首頁可見元素 20 個 computed timing 為多停點 linear()，7 條不同曲線，來源是 Tailwind 任意值 spring(時長,回彈)（第一方建置期取樣），全部包在 prefers-reduced-motion: no-preference。"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-11-10T19:19:25.856Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "light",
+    "pageBackground": "#F7F7F8",
+    "pageBackgroundFrom": "div.isolate",
+    "pageBackgroundImage": "none",
+    "pageInk": "#000000",
+    "bodyContrast": 19.61
+  },
+  "palette": [
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "border",
+        "button-text",
+        "background",
+        "text"
+      ],
+      "weight": 4277,
+      "contrastOnPageBg": 1.07,
+      "isNeutral": true
+    },
+    {
+      "hex": "#F7F7F8",
+      "hsl": {
+        "h": 240,
+        "s": 6.7,
+        "l": 97.1
+      },
+      "usedAs": [
+        "background",
+        "button-bg"
+      ],
+      "weight": 2845,
+      "contrastOnPageBg": 1,
+      "isNeutral": true
+    },
+    {
+      "hex": "#131316",
+      "hsl": {
+        "h": 240,
+        "s": 7.3,
+        "l": 8
+      },
+      "usedAs": [
+        "background",
+        "button-bg",
+        "button-text",
+        "text"
+      ],
+      "weight": 2411,
+      "contrastOnPageBg": 17.32,
+      "isNeutral": true
+    },
+    {
+      "hex": "#747686",
+      "hsl": {
+        "h": 233,
+        "s": 7.2,
+        "l": 49
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 640,
+      "contrastOnPageBg": 4.19,
+      "isNeutral": true
+    },
+    {
+      "hex": "#000000",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+      },
+      "usedAs": [
+        "text",
+        "border",
+        "button-text"
+      ],
+      "weight": 620,
+      "contrastOnPageBg": 19.61,
+      "isNeutral": true
+    },
+    {
+      "hex": "#9394A1",
+      "hsl": {
+        "h": 236,
+        "s": 6.9,
+        "l": 60.4
+      },
+      "usedAs": [
+        "border",
+        "text"
+      ],
+      "weight": 615,
+      "contrastOnPageBg": 2.81,
+      "isNeutral": true
+    },
+    {
+      "hex": "#42434D",
+      "hsl": {
+        "h": 235,
+        "s": 7.7,
+        "l": 28
+      },
+      "usedAs": [
+        "background",
+        "button-bg",
+        "button-text"
+      ],
+      "weight": 504,
+      "contrastOnPageBg": 9.16,
+      "isNeutral": true
+    },
+    {
+      "hex": "#212126",
+      "hsl": {
+        "h": 240,
+        "s": 7,
+        "l": 13.9
+      },
+      "usedAs": [
+        "background",
+        "text",
+        "button-bg"
+      ],
+      "weight": 442,
+      "contrastOnPageBg": 14.97,
+      "isNeutral": true
+    },
+    {
+      "hex": "#5E5F6E",
+      "hsl": {
+        "h": 236,
+        "s": 7.8,
+        "l": 40
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 400,
+      "contrastOnPageBg": 5.88,
+      "isNeutral": true
+    },
+    {
+      "hex": "#5F5F6F",
+      "hsl": {
+        "h": 240,
+        "s": 7.8,
+        "l": 40.4
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 300,
+      "contrastOnPageBg": 5.85,
+      "isNeutral": true
+    },
+    {
+      "hex": "#B7B8C2",
+      "hsl": {
+        "h": 235,
+        "s": 8.3,
+        "l": 73.9
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 160,
+      "contrastOnPageBg": 1.84,
+      "isNeutral": true
+    },
+    {
+      "hex": "#696A78",
+      "hsl": {
+        "h": 236,
+        "s": 6.7,
+        "l": 44.1
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 110,
+      "contrastOnPageBg": 4.99,
+      "isNeutral": true
+    },
+    {
+      "hex": "#2F3037",
+      "hsl": {
+        "h": 233,
+        "s": 7.8,
+        "l": 20
+      },
+      "usedAs": [
+        "background",
+        "border"
+      ],
+      "weight": 57,
+      "contrastOnPageBg": 12.27,
+      "isNeutral": true
+    },
+    {
+      "hex": "#F8F8F8",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 97.3
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 52,
+      "contrastOnPageBg": 1.01,
+      "isNeutral": true
+    },
+    {
+      "hex": "#D9D9DE",
+      "hsl": {
+        "h": 240,
+        "s": 7,
+        "l": 86.1
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 20,
+      "contrastOnPageBg": 1.31,
+      "isNeutral": true
+    },
+    {
+      "hex": "#EEEEF0",
+      "hsl": {
+        "h": 240,
+        "s": 6.2,
+        "l": 93.7
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 13,
+      "contrastOnPageBg": 1.08,
+      "isNeutral": true
+    }
+  ],
+  "accentCandidates": [],
+  "typography": {
+    "primaryStack": "geistNumbers, suisse, \"suisse Fallback\"",
+    "monoStack": "soehneMono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+    "allStacks": [
+      {
+        "stack": "geistNumbers, suisse, \"suisse Fallback\"",
+        "count": 219
+      },
+      {
+        "stack": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "count": 193
+      },
+      {
+        "stack": "soehneMono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+        "count": 13
+      }
+    ],
+    "elements": {
+      "h1": {
+        "fontFamily": "geistNumbers, suisse, \"suisse Fallback\"",
+        "fontSize": "56px",
+        "fontWeight": "700",
+        "lineHeight": "64px",
+        "letterSpacing": "-1.96px",
+        "textTransform": null,
+        "lineHeightRatio": 1.14
+      },
+      "h2": {
+        "fontFamily": "geistNumbers, suisse, \"suisse Fallback\"",
+        "fontSize": "32px",
+        "fontWeight": "600",
+        "lineHeight": "35.84px",
+        "letterSpacing": "-0.48px",
+        "textTransform": null,
+        "lineHeightRatio": 1.12
+      },
+      "h3": {
+        "fontFamily": "geistNumbers, suisse, \"suisse Fallback\"",
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.85
+      },
+      "p": {
+        "fontFamily": "geistNumbers, suisse, \"suisse Fallback\"",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.54
+      },
+      "a": {
+        "fontFamily": "geistNumbers, suisse, \"suisse Fallback\"",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "button": {
+        "fontFamily": "geistNumbers, suisse, \"suisse Fallback\"",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "code": {
+        "fontFamily": "soehneMono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.54
+      },
+      "li": {
+        "fontFamily": "geistNumbers, suisse, \"suisse Fallback\"",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "body": {
+        "fontFamily": "geistNumbers, suisse, \"suisse Fallback\"",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      }
+    }
+  },
+  "spacing": {
+    "base": 4,
+    "baseConfidence": 0.81,
+    "steps": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      16,
+      17,
+      20,
+      24,
+      32
+    ],
+    "sampleCount": 11,
+    "sampleWeight": 1035,
+    "measured": true,
+    "containerMaxWidth": 1280
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 0.94,
+    "steps": [
+      0,
+      3.37079,
+      4,
+      6,
+      8,
+      12,
+      16
+    ],
+    "sampleCount": 7,
+    "sampleWeight": 2864,
+    "measured": true,
+    "hasPill": true,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "Skip to main content",
+        "backgroundColor": "#42434D",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "6px",
+        "padding": "0px 12px 0px 12px",
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(66, 67, 77) 0px 0px 0px 0.5px, oklab(0.999994 0.0000455678 0.0000200868 / 0.07) 0px 1px 0px 0p",
+        "transition": "color 0.3s cubic-bezier(0.4, 0.36, 0, 1), background-color 0.3s cubic-bezier(0.4, 0.36, 0, 1), border-color 0.3s cubic-b",
+        "contrast": 9.81,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Add Clerk auth to my app: clerk.co",
+        "backgroundColor": "#F7F7F8",
+        "backgroundImage": null,
+        "textColor": "#42434D",
+        "borderRadius": "22px",
+        "padding": "0px 0px 0px 0px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": "rgba(0, 0, 0, 0.06) 0px 8px 16px 0px, rgba(0, 0, 0, 0.08) 0px 2px 4px -1px, rgba(0, 0, 0, 0.16) 0px 1px 1px -0.5px",
+        "transition": "all",
+        "contrast": 9.16,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Next.js",
+        "backgroundColor": "#131316",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "0px",
+        "padding": "32px 0px 32px 0px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(47, 48, 55)",
+        "boxShadow": null,
+        "transition": "border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1) 0.15s, z-index 0.15s cubic-bezier(0.4, 0, 0.2, 1) 0.15s",
+        "contrast": 18.54,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Prompt copiedBuild with agents",
+        "backgroundColor": "#131316",
+        "backgroundImage": null,
+        "textColor": "#131316",
+        "borderRadius": "pill/full",
+        "padding": "0px 12px 0px 6.24px",
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "grid-template-columns 0.13s ease-in-out, background-color 0.1s linear, color 0.1s linear",
+        "contrast": 1,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "clerk is best auth, btwNaman🦞@web",
+        "backgroundColor": "#F7F7F8",
+        "backgroundImage": null,
+        "textColor": "#131316",
+        "borderRadius": "12px",
+        "padding": "20px 20px 20px 20px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 0px 0px 0.5px, rgba(0, 0, 0, 0.06) 0px 2p",
+        "transition": "background 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
+        "contrast": 17.32,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Support",
+        "backgroundColor": "#212126",
+        "backgroundImage": null,
+        "textColor": "#000000",
+        "borderRadius": "pill/full",
+        "padding": "0px 0px 0px 0px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.075) 0px 0px 0px 6px, oklab(0.999994 0.0000455678 0.0000200868 / 0.075) 0px 1px 0p",
+        "transition": "color 0.3s cubic-bezier(0.4, 0.36, 0, 1), background-color 0.3s cubic-bezier(0.4, 0.36, 0, 1), border-color 0.3s cubic-b",
+        "contrast": 1.31,
+        "contrastBasis": "own-background"
+      }
+    ],
+    "cards": [
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "2.22222% / 2.03046%",
+        "border": null,
+        "boxShadow": "rgba(19, 19, 22, 0.024) 0px 0px 0px 1px, rgba(19, 19, 22, 0.024) 0px 1px 1px -0.5px, rgba(19, 19, 22, 0.024) 0px 3px 3px -1.5px, rgba(19, 19, 22, 0.024) 0px 6px 6px -3px, rgba(19, 19, 22, 0.024) 0px 12px 12px -6px, rgba(19, 19, 22, 0.024) 0",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "2.22222% / 1.82648%",
+        "border": null,
+        "boxShadow": "rgba(19, 19, 22, 0.024) 0px 0px 0px 1px, rgba(19, 19, 22, 0.024) 0px 1px 1px -0.5px, rgba(19, 19, 22, 0.024) 0px 3px 3px -1.5px, rgba(19, 19, 22, 0.024) 0px 6px 6px -3px, rgba(19, 19, 22, 0.024) 0px 12px 12px -6px, rgba(19, 19, 22, 0.024) 0",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "2.22222% / 2.42424%",
+        "border": null,
+        "boxShadow": "rgba(19, 19, 22, 0.024) 0px 0px 0px 1px, rgba(19, 19, 22, 0.024) 0px 1px 1px -0.5px, rgba(19, 19, 22, 0.024) 0px 3px 3px -1.5px, rgba(19, 19, 22, 0.024) 0px 6px 6px -3px, rgba(19, 19, 22, 0.024) 0px 12px 12px -6px, rgba(19, 19, 22, 0.024) 0",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "2.22222% / 3.07692%",
+        "border": null,
+        "boxShadow": "rgba(19, 19, 22, 0.024) 0px 0px 0px 1px, rgba(19, 19, 22, 0.024) 0px 1px 1px -0.5px, rgba(19, 19, 22, 0.024) 0px 3px 3px -1.5px, rgba(19, 19, 22, 0.024) 0px 6px 6px -3px, rgba(19, 19, 22, 0.024) 0px 12px 12px -6px, rgba(19, 19, 22, 0.024) 0",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "2.22222% / 5.36913%",
+        "border": null,
+        "boxShadow": "rgba(19, 19, 22, 0.024) 0px 0px 0px 1px, rgba(19, 19, 22, 0.024) 0px 1px 1px -0.5px, rgba(19, 19, 22, 0.024) 0px 3px 3px -1.5px, rgba(19, 19, 22, 0.024) 0px 6px 6px -3px, rgba(19, 19, 22, 0.024) 0px 12px 12px -6px, rgba(19, 19, 22, 0.024) 0",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "1.11111% / 1.58103%",
+        "border": null,
+        "boxShadow": "rgba(19, 19, 22, 0.024) 0px 0px 0px 1px, rgba(19, 19, 22, 0.024) 0px 1px 1px -0.5px, rgba(19, 19, 22, 0.024) 0px 3px 3px -1.5px, rgba(19, 19, 22, 0.024) 0px 6px 6px -3px, rgba(19, 19, 22, 0.024) 0px 12px 12px -6px, rgba(19, 19, 22, 0.024) 0",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "2.22222% / 1.52091%",
+        "border": null,
+        "boxShadow": "rgba(19, 19, 22, 0.024) 0px 0px 0px 1px, rgba(19, 19, 22, 0.024) 0px 1px 1px -0.5px, rgba(19, 19, 22, 0.024) 0px 3px 3px -1.5px, rgba(19, 19, 22, 0.024) 0px 6px 6px -3px, rgba(19, 19, 22, 0.024) 0px 12px 12px -6px, rgba(19, 19, 22, 0.024) 0",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "2.22222% / 3.07692%",
+        "border": null,
+        "boxShadow": "rgba(19, 19, 22, 0.024) 0px 0px 0px 1px, rgba(19, 19, 22, 0.024) 0px 1px 1px -0.5px, rgba(19, 19, 22, 0.024) 0px 3px 3px -1.5px, rgba(19, 19, 22, 0.024) 0px 6px 6px -3px, rgba(19, 19, 22, 0.024) 0px 12px 12px -6px, rgba(19, 19, 22, 0.024) 0",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "2.22222% / 1.82648%",
+        "border": null,
+        "boxShadow": "rgba(19, 19, 22, 0.024) 0px 0px 0px 1px, rgba(19, 19, 22, 0.024) 0px 1px 1px -0.5px, rgba(19, 19, 22, 0.024) 0px 3px 3px -1.5px, rgba(19, 19, 22, 0.024) 0px 6px 6px -3px, rgba(19, 19, 22, 0.024) 0px 12px 12px -6px, rgba(19, 19, 22, 0.024) 0",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "2.22222% / 2.07254%",
+        "border": null,
+        "boxShadow": "rgba(19, 19, 22, 0.024) 0px 0px 0px 1px, rgba(19, 19, 22, 0.024) 0px 1px 1px -0.5px, rgba(19, 19, 22, 0.024) 0px 3px 3px -1.5px, rgba(19, 19, 22, 0.024) 0px 6px 6px -3px, rgba(19, 19, 22, 0.024) 0px 12px 12px -6px, rgba(19, 19, 22, 0.024) 0",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      }
+    ]
+  },
+  "signature": {
+    "notes": [
+      "使用 inset 陰影做內凹/立體邊框，這是 DESIGN.md schema 表達不了的",
+      "原站有 7 組自訂 CSS 動畫（fade-in, letter-reveal, blink, float, marquee, ynmefG_tabs-fade-start, ynmefG_tabs-fade-end）——可完整複製，務必寫進特徵 CSS",
+      "SVG 路徑描繪動畫（stroke-dashoffset）——純 CSS，可複製",
+      "⚠ 頁面含 canvas/video（1/0）——那是程式繪圖或影片，不是設計系統的一部分",
+      "存在全圓角（pill）元件",
+      "明顯的字距調整：h1 -1.96px"
+    ],
+    "css": {
+      "shadows": [
+        "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+        "rgba(19, 19, 22, 0.024) 0px 0px 0px 1px, rgba(19, 19, 22, 0.024) 0px 1px 1px -0.5px, rgba(19, 19, 22, 0.024) 0px 3px 3px",
+        "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.999994 0.0",
+        "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, lab(84.5189 -31.46",
+        "rgb(217, 217, 222) 0px 0px 0px 0.5px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px, rgba(0, 0, 0, 0.08) 0px 0px 2px 0px"
+      ],
+      "transitions": [
+        "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to | 0.15s | cubic-bezier(0.4, 0, 0.2, 1)",
+        "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events | 0.5s | cubic-bezier(0.4, 0, 0.2, 1)",
+        "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background | 0.45s | cubic-bezier(0.33, 1, 0.68, 1)",
+        "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events | 0.3s | cubic-bezier(0.4, 0.36, 0, 1)"
+      ],
+      "keyframes": [
+        {
+          "name": "fade-in",
+          "css": "@keyframes fade-in { \n  0% { opacity: var(--fade-in-from,0); }\n  100% { opacity: var(--fade-in-to,1); }\n}"
+        },
+        {
+          "name": "letter-reveal",
+          "css": "@keyframes letter-reveal { \n  0% { opacity: 0; filter: blur(2px); }\n  100% { opacity: 1; filter: blur(); }\n}"
+        },
+        {
+          "name": "blink",
+          "css": "@keyframes blink { \n  0%, 100% { opacity: 1; }\n  50% { opacity: 0; }\n}"
+        },
+        {
+          "name": "float",
+          "css": "@keyframes float { \n  0%, 100% { translate: 0px; }\n  50% { translate: 0 var(--float-distance,-.75rem); }\n}"
+        },
+        {
+          "name": "marquee",
+          "css": "@keyframes marquee { \n  100% { translate: -50%; }\n}"
+        },
+        {
+          "name": "ynmefG_tabs-fade-start",
+          "css": "@keyframes ynmefG_tabs-fade-start { \n  0% { --tabs-fade-start: 0px; }\n  100% { --tabs-fade-start: var(--tabs-fade); }\n}"
+        },
+        {
+          "name": "ynmefG_tabs-fade-end",
+          "css": "@keyframes ynmefG_tabs-fade-end { \n  0% { --tabs-fade-end: var(--tabs-fade); }\n  100% { --tabs-fade-end: 0px; }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": ".animate-\\[terminal-cursor-blink_1s_steps\\(1\\,end\\)_infinite\\]",
+          "animation": "1s step-end 0s infinite normal none running terminal-cursor-blink"
+        },
+        {
+          "selector": ".animate-blink",
+          "animation": "var(--animate-blink)"
+        },
+        {
+          "selector": ".animate-fade-in",
+          "animation": "var(--animate-fade-in)"
+        },
+        {
+          "selector": ".animate-float",
+          "animation": "var(--animate-float)"
+        },
+        {
+          "selector": ".animate-letter-reveal",
+          "animation": "var(--animate-letter-reveal)"
+        },
+        {
+          "selector": ".animate-marquee",
+          "animation": "var(--animate-marquee)"
+        },
+        {
+          "selector": ".data-loaded\\:animate-\\[fade-in_1\\.4s_ease-in-out_both\\][data-loaded]",
+          "animation": "1.4s ease-in-out 0s 1 normal both running fade-in"
+        },
+        {
+          "selector": ".ynmefG_scroller",
+          "animation": "ynmefG_tabs-fade-start, ynmefG_tabs-fade-end"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 7,
+      "frameworkKeyframes": 2,
+      "jsLibs": [],
+      "svgCount": 248,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 305,
+    "colorVars": {
+      "--color-red-50": "#fef2f2",
+      "--color-red-100": "#fef2f2",
+      "--color-red-200": "#fecaca",
+      "--color-red-300": "#fca5a5",
+      "--color-red-400": "#f87171",
+      "--color-red-500": "#ef4444",
+      "--color-red-600": "#dc2626",
+      "--color-red-700": "#b91c1c",
+      "--color-red-800": "#991b1b",
+      "--color-red-900": "#7f1d1d",
+      "--color-red-950": "#450a0a",
+      "--color-orange-50": "#fff6ed",
+      "--color-orange-100": "#ffebd5",
+      "--color-orange-200": "#fed1aa",
+      "--color-orange-300": "#fdb674",
+      "--color-orange-400": "#f98c49",
+      "--color-orange-500": "#f36b16",
+      "--color-orange-600": "#ea520c",
+      "--color-orange-700": "#c23a0c",
+      "--color-orange-800": "#9a2f12",
+      "--color-orange-900": "#7c2912",
+      "--color-orange-950": "#431207",
+      "--color-amber-50": "lab(98.6252% -.635922 8.42309)",
+      "--color-amber-200": "lab(91.7203% -.505269 49.9084)",
+      "--color-amber-300": "lab(86.4156% 6.13147 78.3961)",
+      "--color-amber-500": "lab(72.7183% 31.8672 97.9407)",
+      "--color-amber-900": "lab(31.2288% 30.2627 40.0378)",
+      "--color-amber-950": "lab(15.8111% 20.9107 23.3752)",
+      "--color-yellow-50": "#fefce8",
+      "--color-yellow-100": "#fef9c3",
+      "--color-yellow-200": "#fef18a",
+      "--color-yellow-300": "#fde047",
+      "--color-yellow-400": "#efd420",
+      "--color-yellow-500": "#eab308",
+      "--color-yellow-600": "#ca8a04",
+      "--color-yellow-700": "#a16207",
+      "--color-yellow-800": "#854d0e",
+      "--color-yellow-900": "#713f12",
+      "--color-yellow-950": "#422006",
+      "--color-green-50": "#f0fdf2"
+    }
+  },
+  "warnings": [
+    "找不到彩色 accent，這是純中性色設計",
+    "2 個按鈕文字對比低於 WCAG AA 4.5:1"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

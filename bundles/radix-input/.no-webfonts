@@ -1,0 +1,34 @@
+零載入 bundle：原站 www.radix-ui.com 的主文字堆疊**本來就是系統字體**。
+
+實測 `captures/radix-input/computed.json` 的 `typography.allStacks`（153 次，最常見）：
+
+  -apple-system, "system-ui", "Segoe UI (Custom)", Roboto,
+  "Helvetica Neue", "Open Sans (Custom)", system-ui, sans-serif,
+  "Apple Color Emoji", "Segoe UI Emoji"
+
+🔴 **所以「零載入」在這一份不是妥協，是忠實還原** —— 原站的正文根本沒有 web font。
+
+另外兩套有出現但不內嵌：
+
+  soehneMono  — Klim Type Foundry（紐西蘭字體公司）的零售字型，
+                web font 授權按網域與流量計價。15 次，用於程式碼區塊。
+  untitledSans — Klim 同一家的零售字型。出現在部分標題。
+
+本 repo 有版控且會推上 GitHub，內嵌商用零售字型等於**再散布**，不可以。
+
+✅ 替代做法（已寫進 tokens/scale.css）：
+   `--ri-font-mono` 用 `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`
+   —— `ui-monospace` 會命中系統的 UI 等寬字（macOS 是 SF Mono），
+   在視覺上與 soehneMono 同一個類型，而且不必載任何東西。
+
+🔴 **這一份的識別度完全不在字型上**，所以零載入對主張沒有任何影響：
+   本 bundle 要證明的是「介面知道使用者用什麼在操作它」，
+   那是 `@media (hover:)` / `(pointer:)` 的事，與字型無關。
+   ⇒ `audit-fonts.mjs` 不得補 web font。
+
+⚠️ 堆疊裡的 `"Segoe UI (Custom)"` 與 `"Open Sans (Custom)"` 是原站寫的、
+   帶括號後綴的名字（那是 Vercel 字體子集化工具產生的命名）。
+   本 bundle 把那兩個後綴拿掉改成標準名 `"Segoe UI"`，
+   因為帶 `(Custom)` 的名字在使用者機器上**永遠不會命中任何字型** ——
+   照抄會讓堆疊多兩個無效項目，傳遞錯誤的訊號。
+   ⚠️ 這算對原站資料的偏離，已列在 README 的「刻意偏離」段。

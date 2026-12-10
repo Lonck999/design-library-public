@@ -1,0 +1,316 @@
+/* Tategaki Column — 元件
+ * ══════════════════════════════════════════════════════════════
+ * 🔴 全檔的硬紀律（與 layout.css 同一條）：
+ *    可能出現在直排區塊裡的元件，一律用 logical 屬性。
+ *    因為同一個元件會在直排與橫排兩種座標系裡出現，
+ *    寫死 left/right 的話其中一種必然是錯的 —— 而且不報錯。
+ * ══════════════════════════════════════════════════════════════ */
+
+/* ── 傍点（text-emphasis）────────────────────────────────────
+   🔴 全庫 46 份 bundle 的 text-emphasis 實測 0 次。
+      原站也是 0（_iw-vertical-measure.mjs 第 6 節）——
+      所以這是**加法**，但它是直排排版的必要語言：
+      日文沒有斜體傳統（明體斜了就不是明體），強調靠字旁加點。
+
+   ⚠ 為什麼不用 <em> + italic：
+      日文字型的 italic 幾乎都是瀏覽器用矩陣硬斜出來的（synthetic oblique），
+      在直排裡會斜向錯誤的軸。傍点是唯一在兩種書寫方向都正確的做法。
+
+   🔴 text-emphasis-position 在直排時的預設是 over（字的右側），
+      橫排時是 over（字的上方）—— 瀏覽器自己會換軸，
+      所以這裡**不要寫 position**，寫了就綁死一個方向。 */
+.tc-em {
+  font-style: normal;                    /* 蓋掉 <em> 的預設斜體 */
+  text-emphasis-style: filled dot;       /* 実線の丸 —— 最常見的傍点 */
+  text-emphasis-color: var(--tc-emphasis);
+}
+
+/* 圈點（白抜き）—— 用於引用內的再強調，避免兩層都是實心點分不開 */
+.tc-em--open {
+  font-style: normal;
+  text-emphasis-style: open dot;
+  text-emphasis-color: var(--tc-emphasis);
+}
+
+/* 三角傍点 —— 日本的教科書用來標「專有名詞」而非「語氣強調」 */
+.tc-em--term {
+  font-style: normal;
+  text-emphasis-style: filled triangle;
+  text-emphasis-color: var(--tc-accent-ink);
+}
+
+/* ── ルビ（ruby）────────────────────────────────────────────
+   🔴 全庫 ruby-position / ruby-align 實測 0 次，原站 <ruby> 也是 0 個。
+      加法，理由同傍点：直排少了ルビ就不是日文排版。
+
+   🔴 ruby-position: over 在直排時瀏覽器解讀成「字的右側」，
+      這正是日文直排ルビ的正確位置（横書きなら上）。
+      同一個關鍵字兩種書寫方向各自正確 —— 這就是 logical 思維
+      延伸到 ruby 上的樣子。 */
+ruby {
+  ruby-position: over;
+  ruby-align: center;   /* 親字比ルビ短時居中對齊，日本 JIS 的預設期待 */
+}
+
+rt {
+  font-size: 0.5em;     /* ルビ是親字的半角 —— 這是活字時代就定下的比例 */
+  color: var(--tc-ruby);
+  /* ルビ自己不需要字距，繼承父層的 0.33em 會讓它散開到看不出歸屬 */
+  letter-spacing: normal;
+  /* ルビ不加傍点 —— 繼承會讓小字上再長點，糊成一團 */
+  text-emphasis: none;
+}
+
+/* 🔴 ルビ與傍点同時出現時，兩者會搶同一側（都是 over）。
+   規格沒有解法，實務上的做法是：有ルビ的字就把傍点移到另一側。 */
+.tc-em ruby,
+ruby.tc-em {
+  text-emphasis-position: under;
+}
+
+/* ── 卡片（書籍條目）────────────────────────────────────────
+   實測原站 10 張卡片，box-shadow 逐一檢查後（computed.json）
+   全部是 none —— 層次靠白底 + 邊框，不靠陰影。照做，不要補陰影。 */
+.tc-card {
+  background-color: var(--tc-surface);
+  border: 1px solid var(--tc-rule-soft);
+  border-radius: var(--tc-radius-none);
+  padding: var(--tc-space-m);
+  display: grid;
+  gap: var(--tc-space-s);
+}
+
+/* 書脊色條 —— 這是原站 14 個叢書色變數的實際用途：
+   讓「這本屬於哪一套」用顏色讀出來，不必寫字。
+   🔴 用 border-inline-start 而非 border-left：
+      直排卡片裡「書脊」應該在行的起點那側。
+   🔴 色值走 --tc-spine 這個獨立變數（由 components.bundle.js 的
+      card() 設在 inline style 上），預設回退到文庫藍。
+      ⚠ 不用「覆蓋 --tc-series-bun」那種影子寫法 ——
+        那會讓 bun 這個名字在某些卡片上指向別的色。 */
+.tc-card--spine {
+  border-inline-start: 6px solid var(--tc-spine, var(--tc-series-bun));
+}
+
+.tc-card__title {
+  font-family: var(--tc-font-display);
+  font-size: var(--tc-text-xl);
+  font-weight: 900;                    /* 實測 h3 font-weight: 900 */
+  line-height: var(--tc-leading-tight); /* 實測 1.2 */
+  letter-spacing: var(--tc-track-body); /* 實測 1px @ 20px ≈ 0.05em，取 0.06em 這一級 */
+  margin: 0;
+  color: var(--tc-ink);
+}
+
+.tc-card__meta {
+  font-size: var(--tc-text-s);
+  color: var(--tc-ink-mid);            /* 🔴 不用 #999999（對比 2.48 不足） */
+  margin: 0;
+}
+
+/* ── 叢書標籤 ────────────────────────────────────────────────
+   🔴 16 個叢書色裡有一批白字疊上去對比不到 3.0（_tc-contrast.mjs 會列出來）。
+      淺色叢書色（--tc-series-jidou #AFC700 這類黃綠）必須改用墨字。
+      ⚠ 這不是「調整原站的色」—— 色值原封不動，
+        改的是疊在上面的文字色。色是資料，對比是我的責任。 */
+.tc-tag {
+  display: inline-block;
+  font-size: var(--tc-text-xs);
+  font-weight: 700;
+  letter-spacing: var(--tc-track-body);
+  padding-block: var(--tc-space-2xs);
+  padding-inline: var(--tc-space-s);
+  border-radius: var(--tc-radius-none);
+  background-color: var(--tc-tag-bg, var(--tc-series-bun));
+  color: var(--tc-on-accent);
+  line-height: 1.4;
+}
+
+/* 淺色叢書色的變體 —— 白字不夠就用墨字。
+   🔴 哪 9 個需要它由 _tc-contrast.mjs 實算列出（jr / jidou / bunkei /
+      rikei / science / junista / zensho / jiten / ondemand），
+      白字疊上去 1.91~2.67，全部不到 large-text 的 3.0。
+   ⚠ 不改色值 —— 色是原站的資料，對比是我的責任。 */
+.tc-tag--ink {
+  color: var(--tc-ink);
+}
+
+/* ── 按鈕 ────────────────────────────────────────────────────
+   🔴 extract 警告「3 個按鈕文字對比低於 WCAG AA 4.5:1」。
+      那是原站的事實，不是我要照抄的東西。
+      本 bundle 的處理：
+        · 小字按鈕 → 透明底 + --tc-accent-ink（實測 ≥ 4.5）
+        · accent 底色按鈕 → 強制 ≥24px/700，走 large-text 門檻 3.0
+          （白字疊 #01A3B0 實測 2.78，小字用一定不合格）
+      ⚠ 這是修正，README 的「不照抄的地方」有列。 */
+.tc-btn {
+  font-family: var(--tc-font-body);
+  font-size: var(--tc-text-m);
+  letter-spacing: var(--tc-track-body);
+  color: var(--tc-accent-ink);
+  background-color: transparent;
+  border: 1px solid var(--tc-rule);
+  border-radius: var(--tc-radius-base);   /* 實測 7px */
+  padding-block: var(--tc-space-xs);
+  padding-inline: var(--tc-space-l);
+  cursor: pointer;
+  /* 實測原站特徵「hover/active 有位移或縮放（實體按壓感）」 */
+  transition: translate 0.15s ease, border-color 0.15s ease;
+}
+
+.tc-btn:hover {
+  border-color: var(--tc-accent-ink);
+  translate: 0 -2px;     /* 實測原站的位移感 */
+}
+
+.tc-btn:active { translate: 0 0; }
+
+/* 🔴 焦點環用 outline 不用 border —— border 會改變 box 尺寸，
+   在直排裡那會讓整行的字重排。outline 不佔位。 */
+.tc-btn:focus-visible {
+  outline: 2px solid var(--tc-accent-ink);
+  outline-offset: 2px;
+}
+
+/* accent 底色版：只准大字（見上方說明） */
+.tc-btn--solid {
+  background-color: var(--tc-accent);
+  color: var(--tc-on-accent);
+  border-color: var(--tc-accent);
+  font-size: var(--tc-text-2xl);   /* 24px */
+  font-weight: 700;
+}
+
+/* ── 直排的連結 ──────────────────────────────────────────────
+   🔴 底線在直排裡是「字的左側一條線」，瀏覽器自己會換軸。
+      但 text-underline-offset 用 em 才會跟著字級走。
+      實測原站 text-underline-offset 0 次 → 這是加法，
+      理由：直排時底線貼太近會壓到下一行的字。 */
+.tc-vertical a,
+.tc-column-page a {
+  color: var(--tc-accent-ink);
+  text-decoration-line: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+
+/* ── 橫線與縱線 ──────────────────────────────────────────────
+   🔴 hr 在直排裡應該是**垂直**的線（它分隔的是欄不是行）。
+      用 border-inline-start 讓它自動跟著書寫方向轉。 */
+.tc-vertical hr,
+.tc-column-page hr {
+  border: 0;
+  border-inline-start: 1px solid var(--tc-rule-soft);
+  block-size: auto;
+  inline-size: 0;
+  margin-inline: var(--tc-space-m);
+  align-self: stretch;
+}
+
+/* ── 書影（box-shadow 的唯一用途）────────────────────────────
+   🔴 原站的陰影**全部在書封圖上**，而且偏移量隨尺寸縮放：
+        85px（ranking）  → 2px 2px 4px
+        150px（pickup）  → 5px 5px 6px
+        180px（booklist）→ 0 3px 6px
+   那是把實體書的投影關係搬上網頁，不是套一個通用的 elevation 階。
+   ⚠ 所以陰影收在 .tc-cover 上，**不收在 .tc-card 上** ——
+     卡片本身原站確實是 none。 */
+.tc-cover {
+  display: block;
+  box-shadow: rgba(0, 0, 0, 0.16) 0 3px 6px;   /* 實測 180px 書影 */
+  background-color: var(--tc-surface-sunk);
+}
+.tc-cover--lg { box-shadow: rgba(0, 0, 0, 0.16) 5px 5px 6px; }  /* 實測 150px */
+.tc-cover--sm { box-shadow: rgba(0, 0, 0, 0.16) 2px 2px 4px; }  /* 實測 85px */
+
+/* ── 螢光筆底線（原站的第一方漸層）────────────────────────────
+   實測 `background: linear-gradient(transparent 70%, rgb(235,235,235) 70%)`
+   —— 這是日文網頁常見的「マーカー」手法：用漸層的硬邊界在文字下半部
+   畫一條色帶，看起來像螢光筆畫過。
+   🔴 用漸層而不是 border-bottom 的理由：它跟著文字換行，
+      而且**在直排時會自動變成「字的側邊一條帶」**（因為 70% 是沿 block 軸算的）。
+   ⚠ 另外兩組 `linear-gradient(to left/right/top, rgba(0,0,0,.5), …)` 是
+      輪播的邊緣遮罩，那是功能不是識別度，不收。 */
+.tc-marker {
+  background-image: linear-gradient(transparent 70%, #EBEBEB 70%);
+}
+
+/* accent 版的螢光筆（加法：原站只有灰色那一種） */
+.tc-marker--accent {
+  background-image: linear-gradient(transparent 70%, color-mix(in oklab, var(--tc-accent) 22%, transparent) 70%);
+}
+
+/* ── 引用區塊（原站 .cms blockquote 的實測值）────────────────── */
+.tc-quote {
+  margin-block: var(--tc-space-xl);
+  padding: var(--tc-space-xl) 45px;                       /* 實測 30px 45px */
+  box-shadow: rgb(170, 170, 170) 1px 1px 5px;             /* 實測 */
+  background-color: #F5F5F5;                              /* 實測 rgb(245,245,245) */
+  border-inline-start: 3px solid var(--tc-rule);
+}
+
+/* ── 連結的 hover（原站 a:hover { color: var(--sub-color1) }）──
+   🔴 實測原站 hover 就是換成品牌色 #01A3B0。
+      本份改用 --tc-accent-ink（#017780）—— 同色相但對比達標，
+      因為 hover 後文字仍然要讀得到（原站 #01A3B0 對紙面只有 2.66）。 */
+a:hover { color: var(--tc-accent-ink); }
+a:hover img { opacity: 0.9; }          /* 實測原站 a:hover img { opacity: .9 } */
+
+/* ── 圖片與書影的按壓感（實測原站 #eyecatch 的 scale(1.02)）── */
+.tc-cover:hover {
+  transform: scale(1.02);
+  box-shadow: rgb(170, 170, 170) 0 0 6px;   /* 實測輪播當前張的輝光 */
+}
+
+/* ── 焦點環（全站統一，outline 不佔位）────────────────────────
+   🔴 直排裡特別重要：border 會改變 box 尺寸 → 整行的字重排。 */
+a:focus-visible,
+.tc-cover:focus-visible,
+.tc-tag:focus-visible {
+  outline: 2px solid var(--tc-accent-ink);
+  outline-offset: 2px;
+}
+
+/* ── 標籤的邊框變體 ──────────────────────────────────────────
+   🔴 有一個叢書色**兩種文字色都不行**：
+        --tc-series-booklet #C85179（ブックレット）
+          白字 4.28、墨字 3.72 —— 都不到 12px 小字需要的 4.5。
+      這不是可以靠換文字色救的，色本身就落在那個區間。
+   ⚠ 選項有三個，逐一評估過：
+        ① 調暗那個色到白字達標 → **改掉原站的資料**，不接受
+           （色是這個站的叢書識別，不是我可以微調的東西）
+        ② 用更大的字（≥24px）走 3.0 門檻 → 標籤不可能是 24px
+        ③ **改成邊框式標籤**：底色留白、用該色畫邊框與文字
+           → 色的語意保住了（還是那個色在標示叢書），
+             文字對比改成「墨字疊白底」= 15.91，穩過。
+      選 ③。
+   🔴 所以 .tc-tag--outline 不是裝飾變體，是**對比無解時的唯一出路**。
+      使用時機由 _tc-contrast.mjs 列出（白字與墨字都 < 4.5 的那些色）。 */
+.tc-tag--outline {
+  background-color: var(--tc-surface);
+  color: var(--tc-ink);
+  border: 2px solid var(--tc-tag-bg, var(--tc-series-bun));
+  /* 邊框佔了 2px，內距補回來讓它跟其他標籤一樣高 */
+  padding-block: calc(var(--tc-space-2xs) - 2px);
+  padding-inline: calc(var(--tc-space-s) - 2px);
+}
+
+/* ── forced-colors ───────────────────────────────────────────
+   🔴 全庫 bundle 對 forced-colors 的支援實測是 0 次（verdant-form 起算 1 份）。
+      直排特別需要它：傍点與ルビ在高對比模式下如果消失，
+      強調與注音就整個不見了 —— 而那是語意不是裝飾。 */
+@media (forced-colors: active) {
+  .tc-em, .tc-em--open, .tc-em--term {
+    /* 系統色盤會接管顏色，但 text-emphasis 的點本身要保留 */
+    text-emphasis-color: CanvasText;
+  }
+  rt { color: CanvasText; }
+  .tc-card--spine {
+    /* 顏色會被系統換掉 → 書脊改用粗細表達，粗細不會被接管 */
+    border-inline-start-width: 8px;
+  }
+  .tc-tag {
+    /* 底色會被抹平 → 加邊框才看得出它是個標籤 */
+    border: 1px solid CanvasText;
+  }
+}

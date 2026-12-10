@@ -1,0 +1,901 @@
+{
+  "slug": "codedex",
+  "source": {
+    "url": "https://api.example.com/",
+    "title": "Codédex | Start Your Coding Adventure ⋆˙⟡",
+    "capturedAt": "2026-09-09T14:00:41.839Z",
+    "style": "retro-game",
+    "note": "2026-08-28 重抓：修正 shadow DOM 穿透與第三方排除後複驗"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-09-11T10:01:49.339Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "dark",
+    "pageBackground": "#020617",
+    "pageBackgroundFrom": "body",
+    "pageBackgroundImage": "none",
+    "pageInk": "#FFFFFF",
+    "bodyContrast": 20.17
+  },
+  "palette": [
+    {
+      "hex": "#020617",
+      "hsl": {
+        "h": 229,
+        "s": 84,
+        "l": 4.9
+      },
+      "usedAs": [
+        "card-bg",
+        "button-bg",
+        "background"
+      ],
+      "weight": 1640,
+      "contrastOnPageBg": 1,
+      "isNeutral": false
+    },
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "button-text",
+        "text"
+      ],
+      "weight": 1350,
+      "contrastOnPageBg": 20.17,
+      "isNeutral": true
+    },
+    {
+      "hex": "#FACC15",
+      "hsl": {
+        "h": 48,
+        "s": 95.8,
+        "l": 53.1
+      },
+      "usedAs": [
+        "button-bg",
+        "background"
+      ],
+      "weight": 1213,
+      "contrastOnPageBg": 13.17,
+      "isNeutral": false
+    },
+    {
+      "hex": "#157DD0",
+      "hsl": {
+        "h": 207,
+        "s": 81.7,
+        "l": 44.9
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 1008,
+      "contrastOnPageBg": 4.68,
+      "isNeutral": false
+    },
+    {
+      "hex": "#14ADFF",
+      "hsl": {
+        "h": 201,
+        "s": 100,
+        "l": 53.9
+      },
+      "usedAs": [
+        "button-bg",
+        "border"
+      ],
+      "weight": 905,
+      "contrastOnPageBg": 8.12,
+      "isNeutral": false
+    },
+    {
+      "hex": "#000000",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+      },
+      "usedAs": [
+        "button-text",
+        "text"
+      ],
+      "weight": 830,
+      "contrastOnPageBg": 1.04,
+      "isNeutral": true
+    },
+    {
+      "hex": "#1E293B",
+      "hsl": {
+        "h": 217,
+        "s": 32.6,
+        "l": 17.5
+      },
+      "usedAs": [
+        "card-bg"
+      ],
+      "weight": 750,
+      "contrastOnPageBg": 1.38,
+      "isNeutral": false
+    },
+    {
+      "hex": "#F8FAFC",
+      "hsl": {
+        "h": 210,
+        "s": 40,
+        "l": 98
+      },
+      "usedAs": [
+        "button-text",
+        "text"
+      ],
+      "weight": 420,
+      "contrastOnPageBg": 19.28,
+      "isNeutral": false
+    },
+    {
+      "hex": "#CBD5E1",
+      "hsl": {
+        "h": 213,
+        "s": 26.8,
+        "l": 83.9
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 350,
+      "contrastOnPageBg": 13.59,
+      "isNeutral": false
+    },
+    {
+      "hex": "#007BFF",
+      "hsl": {
+        "h": 211,
+        "s": 100,
+        "l": 50
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 230,
+      "contrastOnPageBg": 5.07,
+      "isNeutral": false
+    },
+    {
+      "hex": "#94A3B8",
+      "hsl": {
+        "h": 215,
+        "s": 20.2,
+        "l": 65.1
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 90,
+      "contrastOnPageBg": 7.87,
+      "isNeutral": false
+    },
+    {
+      "hex": "#475569",
+      "hsl": {
+        "h": 215,
+        "s": 19.3,
+        "l": 34.5
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 25,
+      "contrastOnPageBg": 2.66,
+      "isNeutral": false
+    },
+    {
+      "hex": "#EAB308",
+      "hsl": {
+        "h": 45,
+        "s": 93.4,
+        "l": 47.5
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 20,
+      "contrastOnPageBg": 10.52,
+      "isNeutral": false
+    },
+    {
+      "hex": "#84CC16",
+      "hsl": {
+        "h": 84,
+        "s": 80.5,
+        "l": 44.3
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 20,
+      "contrastOnPageBg": 10.21,
+      "isNeutral": false
+    },
+    {
+      "hex": "#8B5CF6",
+      "hsl": {
+        "h": 258,
+        "s": 89.5,
+        "l": 66.3
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 20,
+      "contrastOnPageBg": 4.76,
+      "isNeutral": false
+    },
+    {
+      "hex": "#CA8A04",
+      "hsl": {
+        "h": 41,
+        "s": 96.1,
+        "l": 40.4
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 12,
+      "contrastOnPageBg": 6.87,
+      "isNeutral": false
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#14ADFF",
+      "hsl": {
+        "h": 201,
+        "s": 100,
+        "l": 53.9
+      },
+      "usedAs": [
+        "button-bg",
+        "border"
+      ]
+    },
+    {
+      "hex": "#FACC15",
+      "hsl": {
+        "h": 48,
+        "s": 95.8,
+        "l": 53.1
+      },
+      "usedAs": [
+        "button-bg",
+        "background"
+      ]
+    },
+    {
+      "hex": "#157DD0",
+      "hsl": {
+        "h": 207,
+        "s": 81.7,
+        "l": 44.9
+      },
+      "usedAs": [
+        "background"
+      ]
+    },
+    {
+      "hex": "#1E293B",
+      "hsl": {
+        "h": 217,
+        "s": 32.6,
+        "l": 17.5
+      },
+      "usedAs": [
+        "card-bg"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "Mulish, sans-serif",
+    "monoStack": null,
+    "allStacks": [
+      {
+        "stack": "Mulish, sans-serif",
+        "count": 109
+      },
+      {
+        "stack": "\"Press Start 2P\"",
+        "count": 23
+      },
+      {
+        "stack": "PixelGridM",
+        "count": 18
+      },
+      {
+        "stack": "PixelGridS, sans-serif",
+        "count": 4
+      }
+    ],
+    "elements": {
+      "h2": {
+        "fontFamily": "Mulish, sans-serif",
+        "fontSize": "18px",
+        "fontWeight": "500",
+        "lineHeight": "27px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "h3": {
+        "fontFamily": "PixelGridM",
+        "fontSize": "32px",
+        "fontWeight": "700",
+        "lineHeight": "44.8px",
+        "letterSpacing": "0.96px",
+        "textTransform": null,
+        "lineHeightRatio": 1.4
+      },
+      "h4": {
+        "fontFamily": "PixelGridM",
+        "fontSize": "32px",
+        "fontWeight": "700",
+        "lineHeight": "44.8px",
+        "letterSpacing": "0.96px",
+        "textTransform": null,
+        "lineHeightRatio": 1.4
+      },
+      "p": {
+        "fontFamily": "Mulish, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "a": {
+        "fontFamily": "\"Press Start 2P\"",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "button": {
+        "fontFamily": "\"Press Start 2P\"",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "0.48px",
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "body": {
+        "fontFamily": "\"Press Start 2P\"",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      }
+    }
+  },
+  "spacing": {
+    "base": 4,
+    "baseConfidence": 0.81,
+    "steps": [
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      16,
+      24,
+      32,
+      64
+    ],
+    "sampleCount": 12,
+    "sampleWeight": 290,
+    "measured": true,
+    "containerMaxWidth": 1408
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 0.99,
+    "steps": [
+      0,
+      4,
+      8
+    ],
+    "sampleCount": 3,
+    "sampleWeight": 603,
+    "measured": true,
+    "hasPill": true,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "Sign up",
+        "backgroundColor": "#FACC15",
+        "backgroundImage": null,
+        "textColor": "#000000",
+        "borderRadius": "0px",
+        "padding": "10px 16px 10px 16px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": "0.48px",
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "transform 0.1s, background 0.1s",
+        "contrast": 13.71,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Sign up",
+        "backgroundColor": "#FACC15",
+        "backgroundImage": null,
+        "textColor": "#000000",
+        "borderRadius": "0px",
+        "padding": "10px 16px 10px 16px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": "0.48px",
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "transform 0.1s, background 0.1s",
+        "contrast": 13.71,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Explore All Courses",
+        "backgroundColor": "#14ADFF",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "0px",
+        "padding": "10px 16px 10px 16px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": "0.48px",
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "transform 0.1s, background 0.1s",
+        "contrast": 2.48,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Explore All Courses",
+        "backgroundColor": "#14ADFF",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "0px",
+        "padding": "10px 16px 10px 16px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": "0.48px",
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "transform 0.1s, background 0.1s",
+        "contrast": 2.48,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Join Club now",
+        "backgroundColor": "#FACC15",
+        "backgroundImage": null,
+        "textColor": "#000000",
+        "borderRadius": "0px",
+        "padding": "10px 16px 10px 16px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": "0.48px",
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "transform 0.1s, background 0.1s",
+        "contrast": 13.71,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Join Club now",
+        "backgroundColor": "#FACC15",
+        "backgroundImage": null,
+        "textColor": "#000000",
+        "borderRadius": "0px",
+        "padding": "10px 16px 10px 16px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": "0.48px",
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "transform 0.1s, background 0.1s",
+        "contrast": 13.71,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Read Alan's story",
+        "backgroundColor": "#020617",
+        "backgroundImage": null,
+        "textColor": "#F8FAFC",
+        "borderRadius": "0px",
+        "padding": "10px 16px 10px 16px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": "0.48px",
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "transform 0.1s, background 0.1s",
+        "contrast": 19.28,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Read Alan's story",
+        "backgroundColor": "#020617",
+        "backgroundImage": null,
+        "textColor": "#F8FAFC",
+        "borderRadius": "0px",
+        "padding": "10px 16px 10px 16px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": "0.48px",
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "transform 0.1s, background 0.1s",
+        "contrast": 19.28,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Start Learning for Free",
+        "backgroundColor": "#14ADFF",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "0px",
+        "padding": "10px 16px 10px 16px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": "0.48px",
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "transform 0.1s, background 0.1s",
+        "contrast": 2.48,
+        "contrastBasis": "own-background"
+      }
+    ],
+    "cards": [
+      {
+        "backgroundColor": "#1E293B",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#020617",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#1E293B",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#020617",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#1E293B",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#020617",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#1E293B",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#020617",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#1E293B",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#020617",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      }
+    ]
+  },
+  "signature": {
+    "notes": [
+      "hover/active 有位移或縮放（實體按壓感）",
+      "原站有 12 組自訂 CSS 動畫（blink, wave, glowing, glowing-white, react-loading-skeleton, react-spinners-BeatLoader-beat, rainbow, oscillate, skyMove, dWTQVU, hvDblM, kKikvh）——可完整複製，務必寫進特徵 CSS",
+      "⚠ 頁面含 canvas/video（0/2）——那是程式繪圖或影片，不是設計系統的一部分",
+      "存在全圓角（pill）元件"
+    ],
+    "css": {
+      "transitions": [
+        "all | 0.2s | ease",
+        "transform, background | 0.1s, 0.1s | ease, ease",
+        "transform | 0.1s | ease",
+        "transform | 0.2s | ease-in-out"
+      ],
+      "interactionStates": [
+        {
+          "selector": "a:hover",
+          "declarations": {
+            "color": "rgb(0, 86, 179)",
+            "text-decoration-line": "underline",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": "a:not([href]):not([tabindex]), a:not([href]):not([tabindex]):focus, a:not([href]):not([tabindex]):hover",
+          "declarations": {
+            "color": "inherit",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": "a:not([href]):not([tabindex]):focus",
+          "declarations": {
+            "outline-color": "initial",
+            "outline-style": "initial",
+            "outline-width": "0px"
+          }
+        },
+        {
+          "selector": "button:focus",
+          "declarations": {
+            "outline-color": "-webkit-focus-ring-color",
+            "outline-style": "auto",
+            "outline-width": "5px"
+          }
+        },
+        {
+          "selector": ".nes-btn:hover",
+          "declarations": {
+            "color": "rgb(33, 37, 41)",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial",
+            "background-color": "rgb(231, 231, 231)"
+          }
+        },
+        {
+          "selector": ".nes-btn:hover::after",
+          "declarations": {
+            "box-shadow": "rgb(173, 175, 188) -6px -6px inset"
+          }
+        },
+        {
+          "selector": ".nes-btn:focus",
+          "declarations": {
+            "box-shadow": "rgba(173, 175, 188, 0.3) 0px 0px 0px 6px"
+          }
+        },
+        {
+          "selector": ".nes-btn:active:not(.is-disabled)::after",
+          "declarations": {
+            "box-shadow": "rgb(173, 175, 188) 4px 4px inset"
+          }
+        },
+        {
+          "selector": ".nes-btn:focus",
+          "declarations": {
+            "outline-color": "initial",
+            "outline-style": "initial",
+            "outline-width": "0px"
+          }
+        },
+        {
+          "selector": ".nes-btn.is-disabled, .nes-btn.is-disabled:focus, .nes-btn.is-disabled:hover",
+          "declarations": {
+            "color": "rgb(33, 37, 41)",
+            "background-color": "rgb(211, 211, 211)",
+            "box-shadow": "rgb(173, 175, 188) -4px -4px inset",
+            "opacity": "0.6"
+          }
+        },
+        {
+          "selector": ".nes-btn.is-primary:hover",
+          "declarations": {
+            "color": "rgb(255, 255, 255)",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial",
+            "background-color": "rgb(16, 141, 224)"
+          }
+        },
+        {
+          "selector": ".nes-btn.is-primary:hover::after",
+          "declarations": {
+            "box-shadow": "rgb(0, 107, 179) -6px -6px inset"
+          }
+        },
+        {
+          "selector": ".nes-btn.is-primary:focus",
+          "declarations": {
+            "box-shadow": "rgba(0, 107, 179, 0.3) 0px 0px 0px 6px"
+          }
+        },
+        {
+          "selector": ".nes-btn.is-primary:active:not(.is-disabled)::after",
+          "declarations": {
+            "box-shadow": "rgb(0, 107, 179) 4px 4px inset"
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "blink",
+          "css": "@keyframes blink { \n  0% { opacity: 1; }\n  50% { opacity: 0; }\n}"
+        },
+        {
+          "name": "wave",
+          "css": "@keyframes wave { \n  50% { width: 6px; height: 6px; color: rgb(51, 51, 51); box-shadow: 24px 6px, 78px 6px, 24px 12px, 30px 12px, 72px 12px, 78px 12px, 24px 18px, 30px 18px, 36px 18px, 42px 18px, 48px 18px, 54px 18px, 60px 18px, 66px 18px, 72px 18px, 78px 18px, 18px 24px, 24px 24px, 30px 24px, 36px 24px, 42px 24px, 48px 24px, 54px 24px, 60px 24px, 66px 24px, 72px 24px, 78px 24px, 84px 24px, 18px 30px, 24px 30px, 30px 30px, 36px 30px, 42px 30px, 48px 30px, 54px 30px, 60px 30px, 66px 30px, 72px 30px, 78px 30px, 84px 30px, 18px 36px, 24px 36px, 30px 36px, rgb(255, 222, 196) 36px 36px, rgb(255, 222, 196) 42px 36px, rgb(255, 222, 196) 48px 36px, rgb(255, 222, 196) 54px 36px, rgb(255, 222, 196) 60px 36px, rgb(255, 222, 196) 66px 36px, 72px 36px, 78px 36px, 84px 36px, 18px 42px, 24px 42px, rgb(255, 222, 196) 30px 42px, rgb(255, 222, 196) 36px 42px, rgb(255, 222, 196) 42px 42px, rgb(255, 222, 196) 48px 42px, rgb(255, 222, 196) 54px 42px, rgb(255, 222, 196) 60px 42px, rgb(255, 222, 196) 66px 42px, rgb(255, 222, 196) 72px 42px, 78px 42px, 84px 42px, 12px 48px, 18px 48px, 24px 48px, rgb(255, 222, 196) 30px 48px, rgb(203, 112, 102) 36px 48px, rgb(255, 222, 196) 42px 48px, rgb(255, 222, 196) 48"
+        },
+        {
+          "name": "glowing",
+          "css": "@keyframes glowing { \n  0% { background-color: rgb(32, 156, 238); box-shadow: rgb(32, 156, 238) 0px 0px 5px; }\n  50% { background-color: rgb(5, 122, 199); box-shadow: rgb(5, 122, 199) 0px 0px 5px; }\n  100% { background-color: rgb(32, 156, 238); box-shadow: rgb(32, 156, 238) 0px 0px 5px; }\n}"
+        },
+        {
+          "name": "glowing-white",
+          "css": "@keyframes glowing-white { \n  0% { background-color: rgba(255, 255, 255, 0.7); box-shadow: rgba(255, 255, 255, 0.7) 0px 0px 5px; }\n  50% { background-color: rgb(255, 255, 255); box-shadow: rgb(255, 255, 255) 0px 0px 20px; }\n  100% { background-color: rgba(255, 255, 255, 0.7); box-shadow: rgba(255, 255, 255, 0.7) 0px 0px 5px; }\n}"
+        },
+        {
+          "name": "react-loading-skeleton",
+          "css": "@keyframes react-loading-skeleton { \n  100% { transform: translateX(100%); }\n}"
+        },
+        {
+          "name": "react-spinners-BeatLoader-beat",
+          "css": "@keyframes react-spinners-BeatLoader-beat { \n  50% { transform: scale(0.75); opacity: 0.2; }\n  100% { transform: scale(1); opacity: 1; }\n}"
+        },
+        {
+          "name": "rainbow",
+          "css": "@keyframes rainbow { \n  0% { background-position: 100% 50%; }\n  25% { background-position: 0% 20%; }\n  50% { background-position: 100% 50%; }\n  75% { background-position: 0% 60%; }\n  100% { background-position: 100% 50%; }\n}"
+        },
+        {
+          "name": "oscillate",
+          "css": "@keyframes oscillate { \n  0% { top: 5px; }\n  100% { top: -5px; }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": ".nes-radio:checked:focus + span::before, .nes-radio:checked:hover + span::before",
+          "animation": "1s steps(1) 0s infinite normal none running blink"
+        },
+        {
+          "selector": ".nes-octocat.animate::before",
+          "animation": "0.5s steps(1) 0s infinite normal none running wave"
+        },
+        {
+          "selector": ".glow-white",
+          "animation": "2s ease 0s infinite normal none running glowing-white"
+        },
+        {
+          "selector": ".react-loading-skeleton::after",
+          "animation": "react-loading-skeleton"
+        },
+        {
+          "selector": ".gCmNEq span.club-notification",
+          "animation": "10s ease-in-out 0s infinite normal none running rainbow"
+        },
+        {
+          "selector": ".fxlkse .animate",
+          "animation": "0.2s ease-in 0s 1 normal none running dWTQVU"
+        },
+        {
+          "selector": ".fxlkse.animate-exit",
+          "animation": "0.2s ease-out 0s 1 normal none running dWTQVU"
+        },
+        {
+          "selector": ".bhShxE .skip-btn.skip-btn.hide",
+          "animation": "3s ease 0s 1 normal none running hvDblM"
+        },
+        {
+          "selector": ".gIPpws",
+          "animation": "2s linear 0s infinite alternate none running oscillate"
+        },
+        {
+          "selector": ".cXvuVM",
+          "animation": "200s linear 0s infinite normal none running skyMove"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 12,
+      "frameworkKeyframes": 1,
+      "jsLibs": [],
+      "svgCount": 42,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 2,
+    "colorVars": {
+      "--swiper-theme-color": "#007aff"
+    }
+  },
+  "warnings": [
+    "3 個按鈕文字對比低於 WCAG AA 4.5:1"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

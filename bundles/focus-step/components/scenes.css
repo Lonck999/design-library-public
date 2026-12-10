@@ -1,0 +1,5 @@
+/* Focus Step — 背景圖的網址也是 class（ui-kit 0 個 style 屬性）
+   原站 hero 用 inline style="--hero-bg-image: url(...)" 帶網址 —— 跟它自己「模板不准寫 style」的規則衝突。
+   本份把每張背景照片收成一個 class；焦點仍是另外兩個 class（fs-fx-NN fs-fy-NN）。 */
+.fs-photo-h1 { background-image: url("../assets/scenes/H1.svg"); }   /* 下緣淡出在 .fs-hero::after，不疊進背景層 */
+.fs-photo-h2 { background-image: url("../assets/scenes/H2.svg"); }

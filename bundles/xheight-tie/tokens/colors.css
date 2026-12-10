@@ -1,0 +1,99 @@
+/* ══════════════════════════════════════════════════════════════
+   xheight-tie — 色彩 token
+   原站 clagnut.com /css/all.css 193～283 行：--color-l-* / --color-d-* 兩組，
+   再用 light-dark() 收斂成單一組 --color-*（不支援 light-dark() 時退回淺色組）。
+   本份照抄這個「兩組 → 一組」的形狀，值逐字取自原站 hsl()。
+
+   🔴 兩處偏離原站（對比實算見 scripts/_xt-contrast-2026-10-28.py）：
+     --xt-l-link-hover  原站 hsl(3 99% 46%) ＝ #E90D01，在頁底 #DDDAD5 上只有 3.31
+                        ⇒ 改 hsl(3 99% 34%)（實算 5.35），色相不動
+     --xt-l-h1-span     原站 hsl(0 0% 0% / .4) 疊在頁底只有 2.72（h1 內大字門檻 3.0）
+                        ⇒ alpha 改 .45（實算 3.16）
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── 淺色組（原站 --color-l-*）── */
+  --xt-l-headfoot:        hsl(0 0% 100% / .6);
+  --xt-l-headfoot-link:   hsl(0 0% 100%);
+  --xt-l-headfoot-bg:     hsl(30 3% 26%);      /* #444240 */
+  --xt-l-headfoot-line:   hsl(0 0% 100% / .2);
+  --xt-l-spine-bg:        hsl(3 70% 55%);      /* #DD443C 左側紅色書脊 */
+  --xt-l-page:            hsl(0 0% 0%);
+  --xt-l-page-bg:         hsl(37 10% 85%);     /* #DDDAD5 紙色 */
+  --xt-l-linkline:        hsl(0 0% 0% / .3);
+  --xt-l-linkline-hover:  hsl(0 0% 0% / .6);
+  --xt-l-link-hover:      hsl(3 99% 34%);      /* 🔴 原站 46%，見檔頭 */
+  --xt-l-h1:              hsl(0 0% 0% / .8);
+  --xt-l-h1-span:         hsl(0 0% 0% / .45);  /* 🔴 原站 .4，見檔頭 */
+  --xt-l-note:            hsl(0 0% 33%);
+  --xt-l-codeblock:       hsl(0 0% 100% / .5);
+  --xt-l-button:          hsl(0 0% 33%);
+  --xt-l-button-bg:       hsl(0 0% 100%);
+  --xt-l-line:            hsl(0 0% 0% / .13);
+
+  /* ── 深色組（原站 --color-d-*）── */
+  --xt-d-headfoot:        hsl(0 0% 100% / .6);
+  --xt-d-headfoot-link:   hsl(0 0% 100%);
+  --xt-d-headfoot-bg:     hsl(30 3% 8%);
+  --xt-d-headfoot-line:   hsl(0 0% 100% / .2);
+  --xt-d-spine-bg:        hsl(3 60% 30%);
+  --xt-d-page:            hsl(37 10% 85%);
+  --xt-d-page-bg:         hsl(30 3% 13%);
+  --xt-d-linkline:        hsl(0 0% 100% / .3);
+  --xt-d-linkline-hover:  hsl(0 0% 100% / .6);
+  --xt-d-link-hover:      hsl(186 99% 46%);
+  --xt-d-h1:              hsl(0 0% 100% / .8);
+  --xt-d-h1-span:         hsl(0 0% 100% / .5);
+  --xt-d-note:            hsl(0 0% 66%);
+  --xt-d-codeblock:       hsl(0 0% 0% / .3);
+  --xt-d-button:          hsl(0 0% 100%);
+  --xt-d-button-bg:       hsl(0 0% 33%);
+  --xt-d-line:            hsl(0 0% 100% / .18);
+
+  /* ── 退路：不支援 light-dark() 的瀏覽器只拿得到淺色 ── */
+  --xt-headfoot:        var(--xt-l-headfoot);
+  --xt-headfoot-link:   var(--xt-l-headfoot-link);
+  --xt-headfoot-bg:     var(--xt-l-headfoot-bg);
+  --xt-headfoot-line:   var(--xt-l-headfoot-line);
+  --xt-spine-bg:        var(--xt-l-spine-bg);
+  --xt-page:            var(--xt-l-page);
+  --xt-page-bg:         var(--xt-l-page-bg);
+  --xt-linkline:        var(--xt-l-linkline);
+  --xt-linkline-hover:  var(--xt-l-linkline-hover);
+  --xt-link-hover:      var(--xt-l-link-hover);
+  --xt-h1:              var(--xt-l-h1);
+  --xt-h1-span:         var(--xt-l-h1-span);
+  --xt-note:            var(--xt-l-note);
+  --xt-codeblock:       var(--xt-l-codeblock);
+  --xt-button:          var(--xt-l-button);
+  --xt-button-bg:       var(--xt-l-button-bg);
+  --xt-line:            var(--xt-l-line);
+}
+
+@supports (color: light-dark(#fff, #000)) {
+  :root {
+    --xt-headfoot:        light-dark(var(--xt-l-headfoot),       var(--xt-d-headfoot));
+    --xt-headfoot-link:   light-dark(var(--xt-l-headfoot-link),  var(--xt-d-headfoot-link));
+    --xt-headfoot-bg:     light-dark(var(--xt-l-headfoot-bg),    var(--xt-d-headfoot-bg));
+    --xt-headfoot-line:   light-dark(var(--xt-l-headfoot-line),  var(--xt-d-headfoot-line));
+    --xt-spine-bg:        light-dark(var(--xt-l-spine-bg),       var(--xt-d-spine-bg));
+    --xt-page:            light-dark(var(--xt-l-page),           var(--xt-d-page));
+    --xt-page-bg:         light-dark(var(--xt-l-page-bg),        var(--xt-d-page-bg));
+    --xt-linkline:        light-dark(var(--xt-l-linkline),       var(--xt-d-linkline));
+    --xt-linkline-hover:  light-dark(var(--xt-l-linkline-hover), var(--xt-d-linkline-hover));
+    --xt-link-hover:      light-dark(var(--xt-l-link-hover),     var(--xt-d-link-hover));
+    --xt-h1:              light-dark(var(--xt-l-h1),             var(--xt-d-h1));
+    --xt-h1-span:         light-dark(var(--xt-l-h1-span),        var(--xt-d-h1-span));
+    --xt-note:            light-dark(var(--xt-l-note),           var(--xt-d-note));
+    --xt-codeblock:       light-dark(var(--xt-l-codeblock),      var(--xt-d-codeblock));
+    --xt-button:          light-dark(var(--xt-l-button),         var(--xt-d-button));
+    --xt-button-bg:       light-dark(var(--xt-l-button-bg),      var(--xt-d-button-bg));
+    --xt-line:            light-dark(var(--xt-l-line),           var(--xt-d-line));
+  }
+}
+
+/* 主題切換（原站 #theme-switcher 寫 data-color-scheme）：只改 color-scheme，token 自己跟著走 */
+:root[data-color-scheme="light"] { color-scheme: light; }
+:root[data-color-scheme="dark"]  { color-scheme: dark; }

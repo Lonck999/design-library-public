@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090A">
+<title>Midnight Precision — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit-section { margin: var(--space-4xl) 0; }
+  .kit-label {
+    font-size: 12px; color: var(--color-ink-4-text);
+    font-weight: 510; margin: 0 0 var(--space-md);
+  }
+  .kit-grid { display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fill, minmax(230px,1fr)); }
+  .kit-sw { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
+  .kit-sw span { font-size: 12px; color: var(--color-ink-4-text); }
+  .kit-sw i {
+    display: block; width: 88px; height: 52px;
+    border-radius: var(--radius-lg); margin-bottom: var(--space-xs);
+    box-shadow: var(--ring);
+  }
+  .kit-type { display: flex; align-items: baseline; gap: var(--space-xl); margin-bottom: var(--space-lg); }
+  .kit-type .kit-label { width: 110px; flex: none; margin: 0; }
+</style>
+</head>
+<body>
+<!-- ⚠ 切換鈕放左下角。右上角是最容易衝突的位置 ——
+     topbar 的 CTA、購物車、使用者選單都習慣擺在那裡，
+     fixed 元素放右上遲早會疊上去（pixel-quest 就撞到 Sign Up）。 -->
+<button id="themeBtn" class="mp-btn" style="position:fixed;bottom:16px;left:16px;z-index:999;font-size:12px;padding:6px 12px;background:var(--color-surface,#fff)">切換主題</button>
+
+
+<a class="ds-skip" href="#main">跳至主要內容</a>
+
+<div class="ds-container ds-container--wide">
+  <div id="topbar"></div>
+</div>
+
+<div class="ds-container ds-container--wide" style="padding-top:var(--space-xxl); padding-bottom:var(--space-5xl)">
+
+  <h1 class="ds-h1">Midnight Precision</h1>
+  <p class="ds-lead">暗黑科技 · 用 1px 的線把畫面切開，而不是用顏色</p>
+
+  <main id="main">
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Colors</h2>
+      <p class="kit-label">四階近黑 —— 色差不到 3%，分層真正靠的是描邊</p>
+      <div class="kit-sw" id="swBg"></div>
+      <p class="kit-label" style="margin-top:var(--space-xl)">文字四階</p>
+      <div class="kit-sw" id="swInk"></div>
+      <p class="kit-label" style="margin-top:var(--space-xl)">強調色 —— ⚠ 只用於插圖與圖表，不參與介面配色</p>
+      <div class="kit-sw" id="swAccent"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Typography</h2>
+      <p class="kit-label">字重 510 / 590 是可變字體的中間值，不是打錯</p>
+      <div class="kit-type"><span class="kit-label">h1 · 64 · 510</span><span class="ds-h1" style="margin:0">Precision</span></div>
+      <div class="kit-type"><span class="kit-label">h2 · 48 · 510</span><span class="ds-h2" style="margin:0">Section</span></div>
+      <div class="kit-type"><span class="kit-label">h3 · 20 · 590</span><span class="ds-h3" style="margin:0">Subsection</span></div>
+      <div class="kit-type" style="align-items:flex-start">
+        <span class="kit-label">lead · 24</span>
+        <p class="ds-lead" style="margin:0">字級越大，字距收得越緊。大字不收字距會顯得鬆散業餘。</p>
+      </div>
+      <div class="kit-type" style="align-items:flex-start">
+        <span class="kit-label">body · 16</span>
+        <p class="ds-prose" style="margin:0">
+          深色介面最常見的失敗是「所有東西都糊在一起」。這套系統的解法不是加陰影或提高色差，
+          而是用極低對比的 <code>1px</code> 描邊畫出每個區塊的邊界。
+        </p>
+      </div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Button</h2>
+      <p class="kit-label">主要行動用最亮的白 —— 深色介面裡最亮的東西就是最重要的動作</p>
+      <div class="ds-row" id="btnRow"></div>
+      <div class="ds-row" id="btnRow2" style="margin-top:var(--space-md)"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Tag</h2>
+      <div class="ds-row" id="tagRow"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Avatar</h2>
+      <p class="kit-label">疊加顯示是這類產品的慣例</p>
+      <div class="ds-row" id="avatarRow"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Input</h2>
+      <div style="max-width:360px" id="fieldBox"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Card</h2>
+      <div class="kit-grid" id="cardGrid"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Motion</h2>
+      <p class="kit-label">招牌手法是 clip-path 揭露 —— 內容像「被擦出來」而不是浮現</p>
+      <div style="display:grid;gap:var(--space-xxl);
+                  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+                  padding:var(--space-xl);box-shadow:var(--ring);border-radius:var(--radius-xl)">
+        <div>
+          <p class="kit-label">分段揭露 · steps(1)</p>
+          <span class="mp-reveal-loop" style="font-size:20px;font-weight:590;
+                letter-spacing:-.012em">Ship faster</span>
+        </div>
+
+        <div>
+          <p class="kit-label">Skeleton · background-position</p>
+          <div class="mp-shimmer" style="height:14px;width:100%;margin-bottom:6px"></div>
+          <div class="mp-shimmer" style="height:14px;width:70%"></div>
+        </div>
+
+        <div>
+          <p class="kit-label">對話框回饋 · 只縮 2%</p>
+          <span class="mp-dialog-confirm" style="display:inline-block;padding:8px 16px;
+                background:var(--color-surface);box-shadow:var(--ring);
+                border-radius:var(--radius-lg);font-size:13px">Confirm</span>
+        </div>
+      </div>
+
+      <p class="kit-label" style="margin-top:var(--space-xl)">
+        點陣網格 · steps(1) 硬切 + 負延遲錯開（原站是程序化生成 100+ 組 keyframes，這裡用 nth-child）
+      </p>
+      <div style="padding:var(--space-lg);box-shadow:var(--ring);border-radius:var(--radius-xl)"
+           id="dotGridBox"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">List — 高密度資訊列</h2>
+      <p class="kit-label">dark-tech 最常見的版面：一行一筆，靠 1px 細線分隔</p>
+      <div id="listBox"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Figure</h2>
+      <p class="kit-label">外描邊 + 內暗角，讓亮色截圖在深底上不會浮太多</p>
+      <div style="max-width:520px" id="figBox"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Breadcrumb</h2>
+      <div id="crumbBox"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">CodeBlock</h2>
+      <div id="codeBox"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var M = MidnightPrecision, $ = function (s) { return document.querySelector(s); };
+
+  $('#topbar').innerHTML = M.Topbar({ raw:true,
+    content: '<strong style="font-weight:590;letter-spacing:-0.012em">◧ Midnight</strong>' +
+      '<div style="flex:1"></div>' +
+      M.Nav({ items:[
+        { label:'UI Kit', href:'#', current:true },
+        { label:'首頁', href:'home.html' },
+        { label:'Docs', href:'#' }
+      ]}) +
+      M.Button({ label:'Sign up', variant:'primary', size:'sm' })
+  });
+
+  function sw(el, list) {
+    $(el).innerHTML = list.map(function (c) {
+      return '<span><i style="background:' + c[0] + '"></i>' + c[1] + '</span>';
+    }).join('');
+  }
+  sw('#swBg', [
+    ['var(--color-bg)','bg #08090A'],
+    ['var(--color-surface)','surface #0F1011'],
+    ['var(--color-surface-hi)','hi #101112'],
+    ['var(--color-surface-top)','top #121314'],
+    ['var(--color-border)','border #23252A']
+  ]);
+  sw('#swInk', [
+    ['var(--color-ink)','ink #F7F8F8'],
+    ['var(--color-ink-2)','ink-2 #D0D6E0'],
+    ['var(--color-ink-3)','ink-3 #8A8F98'],
+    ['var(--color-ink-4)','ink-4 #62666D']
+  ]);
+  sw('#swAccent', [
+    ['var(--accent-pink)','pink'],
+    ['var(--accent-amber)','amber'],
+    ['var(--accent-lime)','lime']
+  ]);
+
+  $('#btnRow').innerHTML =
+    M.Button({ label:'Sign up', variant:'primary' }) +
+    M.Button({ label:'Open app' }) +
+    M.Button({ label:'Learn more', variant:'ghost' }) +
+    M.Button({ label:'Disabled', disabled:true });
+
+  $('#btnRow2').innerHTML =
+    M.Button({ label:'Small primary', variant:'primary', size:'sm' }) +
+    M.Button({ label:'Small', size:'sm' });
+
+  $('#tagRow').innerHTML =
+    M.Tag({ label:'Backlog' }) +
+    M.Tag({ label:'In Progress', variant:'warn', dot:true }) +
+    M.Tag({ label:'Done', variant:'ok', dot:true }) +
+    M.Tag({ label:'Blocked', variant:'error', dot:true }) +
+    M.Tag({ label:'v2.1', variant:'solid' });
+
+  $('#avatarRow').innerHTML =
+    M.Avatars({ items:[{ name:'Lonck' }, { name:'AB' }, { name:'CD' }, { name:'EF' }] }) +
+    '<span style="width:16px"></span>' +
+    M.Avatar({ name:'地瓜球', size:'lg' });
+
+  $('#fieldBox').innerHTML =
+    M.Field({ label:'Workspace name', placeholder:'acme-inc' }) +
+    '<div style="height:var(--space-lg)"></div>' +
+    M.Field({ label:'Description', multiline:true, rows:3, placeholder:'Optional' });
+
+  $('#cardGrid').innerHTML =
+    M.Card({ title:'1px 描邊分層', tag:'核心', date:'2026-08-21', href:'#',
+      body:'inset 0 0 0 1px 不佔 box model，hover 切換時不會造成位移抖動。' }) +
+    M.Card({ title:'字重 510 / 590', tag:'排版', date:'2026-08-21', href:'#',
+      body:'可變字體才有的中間值。用 600 會顯得太粗太商業。' }) +
+    M.Card({ title:'最亮 = 最重要', tag:'原則', date:'2026-08-21', href:'#',
+      body:'深色介面的主要行動用白色，不需要品牌色。' });
+
+  $('#listBox').innerHTML = M.List({ items:[
+    { id:'ENG-142', title:'Fix rate limiting on webhook ingest', tag:'In Progress',
+      tagVariant:'warn', dot:true, avatar:'LK', href:'#' },
+    { id:'ENG-141', title:'Add OTel spans to the sync worker', tag:'Done',
+      tagVariant:'ok', dot:true, avatar:'AB', href:'#' },
+    { id:'ENG-138', title:'Migrate settings page to the new form primitives', tag:'Backlog',
+      avatar:'CD', href:'#' },
+    { id:'ENG-133', title:'Investigate p99 latency spike in EU region', tag:'Blocked',
+      tagVariant:'error', dot:true, avatar:'EF', href:'#' }
+  ]});
+
+  $('#figBox').innerHTML = M.Figure({ raw:true,
+    caption:'產品截圖容器：外描邊 + 內暗角',
+    content:'<div style="aspect-ratio:16/10;background-color:#0C0D0F;background-image:linear-gradient(135deg,#16181C,#0C0D0F);' +
+            'display:flex;align-items:center;justify-content:center;color:#828790;font-size:13px">' +
+            'screenshot placeholder</div>'
+  });
+
+  $('#crumbBox').innerHTML = M.Breadcrumb({
+    items:[{ label:'Workspace', href:'#' }, { label:'Engineering', href:'#' }, { label:'Cycle 24' }]
+  });
+
+  $('#codeBox').innerHTML = M.CodeBlock({
+    filename:'midnight.css', raw:true,
+    code:
+      '<span class="c">/* 分層描邊 —— 整套系統的核心手法 */</span>\n' +
+      '<span class="f">.panel</span> {\n' +
+      '  <span class="k">background</span>: #0F1011;\n' +
+      '  <span class="k">border-radius</span>: <span class="n">12px</span>;\n' +
+      '  <span class="k">box-shadow</span>: inset <span class="n">0 0 0 1px</span> #23252A;\n' +
+      '}\n\n' +
+      '<span class="c">/* 巨大標題：字級越大，字距收越緊 */</span>\n' +
+      '<span class="f">.h1</span> {\n' +
+      '  <span class="k">font-size</span>: <span class="n">64px</span>;\n' +
+      '  <span class="k">font-weight</span>: <span class="n">510</span>;\n' +
+      '  <span class="k">letter-spacing</span>: <span class="n">-0.022em</span>;\n' +
+      '  <span class="k">line-height</span>: <span class="n">1</span>;\n' +
+      '}'
+  });
+  $('#dotGridBox').innerHTML = M.DotGrid({ count: 120, cols: 30 });
+
+  M.initMotion();
+  if (MidnightPrecision.theme) { MidnightPrecision.theme.restore();
+    var _tb = document.getElementById('themeBtn');
+    if (_tb) _tb.addEventListener('click', function () { MidnightPrecision.theme.toggle(); });
+  }
+
+})();
+</script>
+</body>
+</html>

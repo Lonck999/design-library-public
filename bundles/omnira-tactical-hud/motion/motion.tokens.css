@@ -1,0 +1,67 @@
+/* ==========================================================
+   Motion Tokens —— 動作語言的 token 層
+
+   與 colors / spacing / typography 同級：
+   它們定義「長什麼樣」，這一支定義「怎麼動」。
+
+   🔴 全部值皆為原站實測，不是設計慣例。
+      來源：captures/omnira-<page>/computed.json 的 motion 欄位
+      （四頁交集，home 與 about 皆命中）
+
+   ⚠ 註解裡絕對不可出現 glob 星號斜線的組合（例如寫成 omnira-星號斜線）——
+     那兩個字元會提前關閉註解，後面的文字變成非法 CSS，
+     錯誤回復會一路吞到下一個大括號，把整個 :root 區塊吃掉。
+     症狀很陰險：檔案照樣載入、@media 照樣生效，只有變數全部消失。
+     2026-09-09 實測踩到（AGENT-LESSONS G-36）。
+
+   ⚠ 這一層零相依、零副作用：只宣告變數，不套用任何規則。
+     單獨載入不會讓任何東西動起來。
+   ========================================================== */
+
+:root {
+  /* ---------- 時長 ----------
+     實測三檔，各有明確分工，不要混用：
+
+       ui      互動回饋（hover / active / 尺寸與底色變化）
+       enter   元素進場（opacity / transform / filter）
+       travel  大位移轉場
+
+     ⚠ 0.18 與 0.14 這種非整數是原站的實際值。
+       四捨五入成 0.2 / 0.15 會讓互動手感變鈍 ——
+       這套系統的「銳利」有一半來自它比慣例快一點。 */
+  --om-dur-ui:     0.18s;
+  --om-dur-enter:  0.14s;
+  --om-dur-travel: 0.65s;
+
+  /* ---------- 緩動 ----------
+     ui/enter 用瀏覽器內建，travel 用強 ease-in-out：
+     cubic-bezier(.76, 0, .24, 1) 前後極慢、中段極快，
+     是 HUD 面板「咬合」的手感，不是一般的滑動。 */
+  --om-ease-ui:     ease;
+  --om-ease-enter:  ease-out;
+  --om-ease-travel: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* ---------- 位移量 ----------
+     進場位移刻意小（8px）：這套系統的進場是「浮現」不是「飛入」，
+     大位移只留給 travel 級的版面轉場。 */
+  --om-shift-enter: 8px;
+
+  /* ---------- 路徑描繪 ----------
+     原站 strokeDashArray: true、321 個 SVG。
+     線條描繪是它的簽名動作之一，純 CSS 可重現。 */
+  --om-dur-draw: 1.2s;
+  --om-ease-draw: ease-in-out;
+}
+
+/* 🔴 尊重使用者的減少動態偏好。
+   原站實測 prefersReducedMotion: true —— 這是照抄原站行為，不是我們加的。
+   把時長歸零而不是刪掉規則，這樣終點樣式仍然正確。 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --om-dur-ui:     0.01ms;
+    --om-dur-enter:  0.01ms;
+    --om-dur-travel: 0.01ms;
+    --om-dur-draw:   0.01ms;
+    --om-shift-enter: 0px;
+  }
+}

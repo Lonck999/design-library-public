@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CJK Measure — 斷行由 UA 決定（拆解自 ics.media）</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 這個檔案自己的示範用樣式 —— 不是 bundle 的一部分 */
+  body { margin: 0; }
+  .demo-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--cm-space-l);
+    margin-block: var(--cm-space-l);
+  }
+  .demo-box {
+    border: 1px dashed var(--cm-border);
+    border-radius: var(--cm-radius-s);
+    padding: var(--cm-space-m);
+    /* 🔴 固定行寬 —— 斷行差異只在「一行剛好塞不下」時看得出來 */
+    inline-size: 260px;
+    max-inline-size: 100%;
+  }
+  .demo-label {
+    font-size: var(--cm-text-xs);
+    color: var(--cm-ink-muted);
+    font-family: var(--cm-font-mono);
+    margin-block-end: var(--cm-space-s);
+  }
+  .demo-box p { margin: 0; line-height: var(--cm-leading-ja); }
+  .demo-note {
+    background: var(--cm-bg-raised);
+    border-radius: var(--cm-radius-m);
+    padding: var(--cm-space-m);
+    font-size: var(--cm-text-s);
+    margin-block: var(--cm-space-m);
+  }
+  /* 對照用：明確關掉本 bundle 的斷行規則 */
+  .demo-off { word-break: normal !important; line-break: auto !important; }
+</style>
+</head>
+<body class="cm-page cm-root">
+<div class="cm-container">
+
+  <section class="cm-section">
+    <h1 class="cm-section-title">CJK Measure</h1>
+    <p class="cm-measure">
+      斷行の位置は作者が決めるものではなく、ブラウザが言語の知識を使って計算するものです。
+      このバンドルは <strong class="cm-mark">ics.media</strong> から取り出した
+      「改行をUAに任せる」という設計言語をまとめたものです。
+    </p>
+
+    <div class="demo-note">
+      🔴 <strong>この頁の見かたです。</strong>下の左右は<strong>同じ文章・同じ幅（260px）</strong>です。
+      ちがうのは <code>word-break</code> だけ。右は <code>auto-phrase</code>（UAが文節で折る）、
+      左は <code>normal</code>（入るところまで詰める）。
+      実測では4つの文章 × 9つの幅のうち <strong>27組で各行の幅が変わりました</strong>
+      （<code>scripts/_ics-claims-2026-10-06.mjs</code>）。
+    </div>
+  </section>
+
+  <!-- ===== ① 斷行位置的對照 ===== -->
+  <section class="cm-section">
+    <h2 class="cm-section-title">① 折り返しの位置</h2>
+
+    <div class="demo-pair">
+      <div class="demo-box">
+        <div class="demo-label">word-break: normal（従来）</div>
+        <p class="demo-off">ブラウザの自動改行機能を利用して読みやすい日本語の文章を実現する方法</p>
+      </div>
+      <div class="demo-box">
+        <div class="demo-label">word-break: auto-phrase ← bundle</div>
+        <p class="cm-phrase">ブラウザの自動改行機能を利用して読みやすい日本語の文章を実現する方法</p>
+      </div>
+    </div>
+
+    <div class="demo-pair">
+      <div class="demo-box">
+        <div class="demo-label">word-break: normal（従来）</div>
+        <p class="demo-off">東京都渋谷区に本社を置く株式会社の新しいウェブサイトを制作しました</p>
+      </div>
+      <div class="demo-box">
+        <div class="demo-label">word-break: auto-phrase ← bundle</div>
+        <p class="cm-phrase">東京都渋谷区に本社を置く株式会社の新しいウェブサイトを制作しました</p>
+      </div>
+    </div>
+
+    <div class="demo-note">
+      ⚠ <strong>差がでない組み合わせもあります。</strong>
+      文章と幅のくみあわせによっては折り返し位置がおなじになります
+      （実測 36組のうち9組）。
+      🔴 これは「機能していない」のではありません ——
+      <strong>ひとつの標本で差がでないことは、差がないことを意味しません</strong>。
+      わたしは最初この罠にはまり、「機能していない」と結論づけるところでした。
+    </div>
+  </section>
+
+  <!-- ===== ② 禁則処理 ===== -->
+  <section class="cm-section">
+    <h2 class="cm-section-title">② 禁則処理（JIS）</h2>
+    <div class="demo-pair">
+      <div class="demo-box">
+        <div class="demo-label">line-break: auto</div>
+        <p class="demo-off">これは「行頭に句読点がきてしまう」例です。だめですね、ほんとうに。</p>
+      </div>
+      <div class="demo-box">
+        <div class="demo-label">line-break: strict ← bundle</div>
+        <p>これは「行頭に句読点がきてしまう」例です。だめですね、ほんとうに。</p>
+      </div>
+    </div>
+    <div class="demo-note">
+      <code>line-break: strict</code> は行頭に <code>、</code> <code>。</code>
+      <code>」</code> がこないように、UAがJISの禁則表をみて調整します。
+      実測で原站の <code>body</code> がこの値でした。
+    </div>
+  </section>
+
+  <!-- ===== ③ 言語でわける ===== -->
+  <section class="cm-section">
+    <h2 class="cm-section-title">③ 規則は言語ごと（lang 属性が前提）</h2>
+
+    <div class="demo-pair">
+      <div class="demo-box" lang="en">
+        <div class="demo-label">lang="en" → text-wrap: pretty</div>
+        <p>This paragraph gets the pretty algorithm so the last line never ends up with a single orphaned word.</p>
+      </div>
+      <div class="demo-box">
+        <div class="demo-label">lang="ja" → pretty は使わない</div>
+        <p>日本語はどの字でも折れるので、最後の行に一文字だけ残ることがもともと起きません。</p>
+      </div>
+    </div>
+
+    <div class="demo-note">
+      🔴 <strong>lang 属性がないと、この節はまるごと黙って効かなくなります。</strong>
+      画面はこわれず、エラーもでません —— 折り返しがUAの既定にもどるだけです。
+      下のブロックが「lang を書きわすれた」ばあいです（<code>:lang()</code> がはずれます）。
+    </div>
+
+    <div class="demo-box" style="inline-size:100%">
+      <div class="demo-label">🔴 lang なし（div に lang を書いていない）</div>
+      <p class="cm-phrase" style="font-feature-settings: normal">
+        ウェブデザイナーとフロントエンジニアのための必読メディアです。
+        palt も auto-phrase も、lang がなければ適用されません。
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== ④ 元件 ===== -->
+  <section class="cm-section">
+    <h2 class="cm-section-title">④ 元件</h2>
+
+    <p class="demo-label">ボタン（対比はすべて実算済み：scripts/_cm-contrast-2026-10-06.py）</p>
+    <p>
+      <button class="cm-btn">もっと見る</button>
+      <button class="cm-btn cm-btn-primary">#1976D2（白字 4.60）</button>
+      <button class="cm-btn cm-btn-accent">accent + #1A1A1A（4.67）</button>
+      <button class="cm-btn cm-btn-ghost">ghost</button>
+      <button class="cm-btn cm-btn-ripple cm-btn-primary">ripple</button>
+    </p>
+
+    <p class="demo-label">分段控件（原站の「新着／人気」—— 角丸が左右で分かれています）</p>
+    <div class="cm-segment" role="tablist">
+      <button class="cm-btn" role="tab" aria-selected="true">新着</button>
+      <button class="cm-btn" role="tab" aria-selected="false">人気</button>
+    </div>
+
+    <p class="demo-label" style="margin-block-start:var(--cm-space-l)">
+      カード（🔴 底色・枠線・影がゼロ ＝ 実測どおり。平たく見えても影を足さないでください）
+    </p>
+    <div class="cm-grid">
+      <article class="cm-card">
+        <div class="cm-card-thumb"></div>
+        <h3 class="cm-card-title cm-phrase">ブラウザの自動改行機能を利用して読みやすい日本語を実現する</h3>
+        <div class="cm-card-meta"><time>2026.10.06</time><span>CSS</span></div>
+      </article>
+      <article class="cm-card">
+        <div class="cm-card-thumb"></div>
+        <h3 class="cm-card-title cm-phrase">東京都渋谷区に本社を置く株式会社の新しいウェブサイトを制作しました</h3>
+        <div class="cm-card-meta"><time>2026.10.05</time><span>制作事例</span></div>
+      </article>
+      <article class="cm-card">
+        <div class="cm-card-thumb"></div>
+        <h3 class="cm-card-title cm-phrase">日本語組版処理の要件について解説する記事を公開いたしました</h3>
+        <div class="cm-card-meta"><time>2026.10.04</time><span>組版</span></div>
+      </article>
+    </div>
+
+    <p class="demo-label" style="margin-block-start:var(--cm-space-l)">
+      コードブロック（🔴 auto-phrase を明示的に切っています —— 識別子が途中で折れると別の語に見えます）
+    </p>
+    <pre class="cm-code"><code>body {
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+.entry-title:lang(ja) { word-break: auto-phrase; }</code></pre>
+  </section>
+
+  <!-- ===== ⑤ 文章内頁 ===== -->
+  <section class="cm-section cm-article">
+    <h2 class="cm-section-title">⑤ 本文（line-height 200%）</h2>
+    <div class="cm-measure-narrow">
+      <h3>見出しは proportional-width（内頁で実測30個）</h3>
+      <p>
+        本文の行間は実測で 200% です。全角の文字は字面が行ボックスをうめてしまうので、
+        ラテン文字のような字間のすきまがありません。行間をひろげないと、
+        段落ぜんたいが一つの方陣として読まれてしまいます。
+      </p>
+      <p>
+        行長は <code>44ch</code>（≒22文字）にしてあります。
+        🔴 <code>em</code> ではなく <code>ch</code> を使うのは、
+        日本語の組版が気にするのは「一行が何文字か」だからです。
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<footer class="cm-footer">
+  <div class="cm-container">
+    <p>CJK Measure — 拆解自 <a class="cm-link" href="https://api.example.com/">ics.media</a>（2026-10-05 擷取）</p>
+    <p style="font-size:var(--cm-text-xs)">
+      🔴 主張驗證：<code>node scripts/_ics-claims-2026-10-06.mjs</code>（13/13）<br>
+      🔴 鑑別力：<code>bash scripts/_ics-negctl-2026-10-06.sh</code>（8/8，6 個植入各自只掉在預期那一條）<br>
+      🔴 對比實算：<code>python3 scripts/_cm-contrast-2026-10-06.py</code>（27/27）
+    </p>
+  </div>
+</footer>
+</body>
+</html>

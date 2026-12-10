@@ -1,0 +1,60 @@
+/* ══════════════════════════════════════════════════════════════
+   Unseen Cue — 🔴 本份識別度：「看不見但念得到」只有一種寫法
+   拆解自 design-system.service.gov.uk（govuk-frontend 6.6.0）.govuk-visually-hidden／-focusable／.govuk-skip-link，擷取 2026-11-21。
+   原站實測（captures/govuk-hidden/_gh-orig.json）：頁上 36 個隱藏元素，computed 只有 2 種簽名 ——
+     35 個 = 下面的 .uc-vh 全套＋前後各補一個空白；1 個 = skip link（同一套，但不補空白）。
+
+   每一行各防一種壞法（README「為什麼每一行都在」逐條有反事實）：
+     position:absolute＋1px＋margin/padding/border 0  → 不佔版面，但仍在無障礙樹裡（display:none／visibility:hidden 會把它整個拿掉）
+     overflow:hidden＋clip＋clip-path                  → 1px 盒子裡的字不會溢出被看見；clip 是舊瀏覽器、clip-path 是新的，兩個都寫
+     white-space:nowrap                                → 1px 寬的盒子會讓字一字一行換行（主張 U3 量盒內行數）；對讀屏器的影響是社群文件的說法，本機未用讀屏器驗
+     user-select:none                                  → 使用者選取複製旁邊的字時，不會把看不見的字一起帶走（_gh-orig D：選取結果不含）
+     !important                                        → 這是工具類，元件自己的 position／width 不准贏它（_gh-orig C：注入同類別 static／auto 仍是 absolute 1×1）
+     ::before／::after content " "                     → 隱藏文字前後補空白（原站 35/35 都有），防「另開新分頁」＋「：二分之一欄」黏成一個字。
+                                                          ⚠ 在 Chrome 量不到差別：拿掉這兩行，無障礙名稱仍是「另開新分頁檢視範例 ：二分之一欄」——
+                                                          Chrome 自己會在 absolute 的子元素前後補空白（負向控制 pseudodel 只紅 U2、U5 照綠）。
+                                                          它防的是別的瀏覽器／讀屏器，本機沒量；照抄原站，理由寫在 README「沒量的」
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --uc-vh-size: 1px;            /* 原站 1px（不是 0）；0×0 在各讀屏器的行為本機未量，照抄原站 */
+  --uc-vh-gap: " ";             /* 前後補的空白（原站 content " "）*/
+  --uc-reveal-bg: var(--uc-focus);
+  --uc-reveal-text: var(--uc-focus-text);
+  --uc-reveal-ring: 3px;        /* 還原後的外框寬（原站 outline 3px）*/
+  --uc-skip-pad-block: 10px;    /* 原站 padding 10px 15px */
+  --uc-skip-pad-inline: 15px;
+}
+
+/* 1 ── 純隱藏：給從來不需要被看見的字 ─────────────────────────── */
+.uc-vh {
+  user-select: none;
+  position: absolute !important;
+  width: var(--uc-vh-size) !important;
+  height: var(--uc-vh-size) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+.uc-vh::before,
+.uc-vh::after { content: var(--uc-vh-gap); }
+
+/* 2 ── 可聚焦的隱藏：聚焦或按下時還原（skip link、「回到頂端」）──
+   🔴 :active 也要還原：滑鼠按下的瞬間如果縮回 1px，click 會落空（_gh-orig E.activeOnly：只有 :active 也是 1280×40）
+   ⚠ 這一支不補前後空白：它自己就是一顆連結，不會黏在別的字旁邊 */
+.uc-vh-focusable:not(:active):not(:focus) {
+  user-select: none;
+  position: absolute !important;
+  width: var(--uc-vh-size) !important;
+  height: var(--uc-vh-size) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}

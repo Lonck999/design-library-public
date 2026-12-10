@@ -1,0 +1,19 @@
+/* ══════════════════════════════════════════════════════════════
+   Tally Column — 單一入口
+   拆解自 CNN 首頁（www.cnn.com）的 .container_standard，擷取 2026-11-29（只做淺色）。
+   風格分類 count-adaptive —— 第 2 份。capture slug standard-count。
+
+   > 「至少 N 則」就換排法。同一份 <ul class="tc-links">，放 1 則是左文右圖置中、
+   > 至少 2 則時中寬改兩欄（寬層次要新聞疊在頭條文字下）、至少 3 則時寬層改 6 軌（第 2 則仍在頭條文字下、第 3 則起在圖下方三則一列）；
+   > 最後一列用奇偶／餘數補滿（:last-child:nth-child(2n)、3n、3n+4），不數總數。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css     CNN 淺色 computed 色票
+   2. tokens/scale.css      字級、間距、圓角
+   3. tokens/count.css      🔴 本份識別度：門檻 → token（全 bundle 唯一有結構偽類的檔）＋檔尾寬度層
+   4. components/layout.css 頁首、按鈕、Standard 容器、新聞、圖（只讀 token）
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/count.css");
+@import url("components/layout.css");

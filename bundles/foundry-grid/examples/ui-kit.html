@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundry Grid — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit-section { margin: var(--space-4xl) 0; }
+  .kit-label {
+    font-size: var(--text-sm); color: var(--color-ink-muted-aa);
+    margin: 0 0 var(--space-md);
+  }
+  .kit-row { display: flex; gap: var(--space-md); align-items: center; flex-wrap: wrap; margin-bottom: var(--space-md); }
+  .kit-sw { font-size: var(--text-xs); }
+  .kit-sw i { display: block; width: 88px; height: 56px; border: 1px solid var(--color-border); margin-bottom: 4px; }
+  .kit-swatches { display: flex; flex-wrap: wrap; gap: var(--space-md); }
+  .kit-grid-demo > div {
+    background: var(--color-surface);
+    padding: var(--space-sm);
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted-on-surface);
+    text-align: center;
+  }
+  .kit-type { display: flex; align-items: baseline; gap: var(--space-xl); margin-bottom: var(--space-md); flex-wrap: wrap; }
+  .kit-type .kit-label { width: 120px; flex: none; margin: 0; }
+</style>
+</head>
+<body>
+<!-- 切換鈕放左下角：右上角容易與 topbar 的 CTA / 使用者選單疊到 -->
+<button id="themeBtn" class="fg-btn" style="position:fixed;bottom:16px;left:16px;z-index:999;font-size:12px;min-height:auto;padding:6px 12px">切換主題</button>
+
+<a class="fg-skip" href="#main">跳至主要內容</a>
+
+<div class="fg-container">
+  <header class="fg-header">
+    <div class="fg-col-side" style="font-size:var(--text-body)">Foundry Grid</div>
+    <div class="fg-col-main">
+      <nav class="fg-nav" aria-label="Main" id="navSlot"></nav>
+    </div>
+  </header>
+  <hr class="fg-rule" style="margin:var(--space-md) 0">
+</div>
+
+<main id="main" class="fg-container" style="padding-bottom:var(--space-4xl)">
+
+  <h1 class="fg-h1">Foundry Grid UI Kit</h1>
+  <p class="fg-prose" style="max-width:60ch">
+    字體鑄造廠的設計語言：14 欄網格、語意標題全部 16px、
+    展示字用 vw 隨畫面呼吸、純中性色、零陰影。
+    拆解自 <a href="https://api.example.com">grillitype.com</a>。
+  </p>
+
+  <!-- ============ 展示字 ============ -->
+  <section class="kit-section">
+    <h2 class="fg-h2" style="margin-bottom:var(--space-lg)">Display / Specimen</h2>
+    <p class="kit-label">
+      ⚠ 這些字級是 vw —— 縮放瀏覽器視窗會看到它們連續改變。
+      三個斷點（&lt;600 / ≥600 / ≥1100）各有一組值。
+    </p>
+    <div id="specimens"></div>
+  </section>
+
+  <hr class="fg-rule">
+
+  <!-- ============ 語意字級 ============ -->
+  <section class="kit-section">
+    <h2 class="fg-h2" style="margin-bottom:var(--space-lg)">Typography</h2>
+    <p class="kit-label">
+      🔴 h1 / h2 / h3 與內文**同樣是 16px**，這是原站實測結果（五個頁面一致）。
+      階層靠位置與留白表達，不靠字級。
+    </p>
+    <div class="kit-type"><span class="kit-label">h1 (16px/1.75)</span><span class="fg-h1">Independent Swiss Type Foundry</span></div>
+    <div class="kit-type"><span class="kit-label">h2 (16px/1.375)</span><span class="fg-h2">Retail typefaces</span></div>
+    <div class="kit-type"><span class="kit-label">h4 (20px)</span><span class="fg-h4">Commissions</span></div>
+    <div class="kit-type"><span class="kit-label">body (16px)</span><span>Grilli Type trial fonts allow you to use the fonts for mockups.</span></div>
+    <div class="kit-type"><span class="kit-label">meta (12px)</span><span class="fg-meta">GT Alpina — 2024</span></div>
+  </section>
+
+  <hr class="fg-rule">
+
+  <!-- ============ 14 欄網格 ============ -->
+  <section class="kit-section">
+    <h2 class="fg-h2" style="margin-bottom:var(--space-lg)">14-Column Grid</h2>
+    <p class="kit-label">
+      實測 repeat(14, 1fr) 出現 65 次（12 欄只有 10 次）。
+      下面是原站實際用到的四種跨度。
+    </p>
+
+    <p class="kit-label" style="margin-top:var(--space-xl)">1 / 8 ＋ 8 / 15（對半，7＋7）</p>
+    <div class="fg-grid kit-grid-demo">
+      <div class="fg-col-half-l">1 / 8</div><div class="fg-col-half-r">8 / 15</div>
+    </div>
+
+    <p class="kit-label" style="margin-top:var(--space-xl)">1 / 3 ＋ 3 / 15（側標 ＋ 主欄）</p>
+    <div class="fg-grid kit-grid-demo">
+      <div class="fg-col-side">1 / 3</div><div class="fg-col-main">3 / 15</div>
+    </div>
+
+    <p class="kit-label" style="margin-top:var(--space-xl)">1 / 3 ＋ 3 / 12 ＋ 12 / 15</p>
+    <div class="fg-grid kit-grid-demo">
+      <div class="fg-col-side">1 / 3</div><div class="fg-col-mid">3 / 12</div><div class="fg-col-end">12 / 15</div>
+    </div>
+
+    <p class="kit-label" style="margin-top:var(--space-xl)">14 欄全展開</p>
+    <div class="fg-grid kit-grid-demo" id="grid14"></div>
+  </section>
+
+  <hr class="fg-rule">
+
+  <!-- ============ 顏色 ============ -->
+  <section class="kit-section">
+    <h2 class="fg-h2" style="margin-bottom:var(--space-lg)">Colors</h2>
+    <p class="kit-label">純中性，零彩色。層次只靠 #FFFFFF 與 #F9F9F9 的 2.4% 亮度差。</p>
+    <div class="kit-swatches" id="swatches"></div>
+  </section>
+
+  <hr class="fg-rule">
+
+  <!-- ============ 元件 ============ -->
+  <section class="kit-section">
+    <h2 class="fg-h2" style="margin-bottom:var(--space-lg)">Buttons</h2>
+    <p class="kit-label">
+      實測：白底、1px #A0A0A0 框、5px 圓角（全站唯一的圓角）、40px 高。
+      hover 時邊框轉黑。「Primary」是本 bundle 補的，原站沒有實心按鈕。
+    </p>
+    <div class="kit-row" id="buttons"></div>
+
+    <h2 class="fg-h2" style="margin:var(--space-4xl) 0 var(--space-lg)">Cards</h2>
+    <p class="kit-label">
+      ⚠ 原站卡片樣本 0 個 —— 查證後確認是「真的沒有盒子型卡片」，
+      它的卡片是圖片＋一行字，無框無底色。這裡忠於原站。
+    </p>
+    <div class="fg-grid" id="cards"></div>
+
+    <h2 class="fg-h2" style="margin:var(--space-4xl) 0 var(--space-lg)">Forms</h2>
+    <div class="fg-grid">
+      <div class="fg-col-half-l" id="fields"></div>
+      <div class="fg-col-half-r" id="checks"></div>
+    </div>
+
+    <h2 class="fg-h2" style="margin:var(--space-4xl) 0 var(--space-lg)">Tags</h2>
+    <div class="kit-row" id="tags"></div>
+  </section>
+
+</main>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var FG = window.FoundryGrid;
+
+  FG.theme.restore();
+  document.getElementById('themeBtn').addEventListener('click', function () { FG.theme.toggle(); });
+
+  document.getElementById('navSlot').outerHTML = FG.Nav({
+    links: [
+      { text: 'Typefaces', href: '#', current: true },
+      { text: 'Free Trials', href: '#' },
+      { text: 'Commissions', href: '#' },
+      { text: 'Blog', href: '#' },
+      { text: 'Information', href: '#' }
+    ]
+  });
+
+  document.getElementById('specimens').innerHTML =
+    FG.Specimen({ text: 'Aa Bb Cc', size: 'xxl' }) +
+    FG.Specimen({ text: 'Handgloves', size: 'xl' }) +
+    FG.Specimen({ text: 'Typeface Sample' });
+
+  var cells = '';
+  for (var i = 1; i <= 14; i++) cells += '<div>' + i + '</div>';
+  document.getElementById('grid14').innerHTML = cells;
+
+  var swatchNames = [
+    'bg', 'surface', 'ink', 'ink-muted', 'ink-muted-aa',
+    'border', 'border-strong', 'focus'
+  ];
+  document.getElementById('swatches').innerHTML = swatchNames.map(function (n) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue('--color-' + n).trim();
+    return '<div class="kit-sw"><i style="background:var(--color-' + n + ')"></i>' +
+      '<b>' + n + '</b><br><code>' + v + '</code></div>';
+  }).join('');
+
+  document.getElementById('buttons').innerHTML =
+    FG.Button({ label: 'Download trial fonts' }) +
+    FG.Button({ label: 'Primary action', variant: 'primary' }) +
+    FG.Button({ label: 'As link', href: '#' }) +
+    FG.Button({ label: 'Disabled', disabled: true });
+
+  document.getElementById('cards').innerHTML = [
+      '<div style="grid-column:1/6">' + FG.Card({
+        title: 'Museu Terra',
+        body: 'A rebranding for a 1988 cultural center in Tarragona, Spain.',
+        meta: 'GT Alpina',
+        href: '#'
+      }) + '</div>',
+      '<div style="grid-column:6/11">' + FG.Card({
+        title: 'Farshad Farzankia',
+        body: 'Studio portrait and identity work.',
+        meta: 'GT Maru',
+        href: '#'
+      }) + '</div>',
+      '<div style="grid-column:11/15">' + FG.Card({
+        title: 'Swiss Center for Design and Health',
+        meta: 'GT Haptik',
+        ruled: true,
+        href: '#'
+      }) + '</div>'
+    ].join('');
+
+  document.getElementById('fields').innerHTML =
+    FG.Field({ label: 'Email', type: 'email', placeholder: 'user@example.com', hint: '用來寄送試用字體下載連結' }) +
+    '<div style="height:var(--space-lg)"></div>' +
+    FG.Field({ label: 'Studio name', value: 'Grilli Type' });
+
+  document.getElementById('checks').innerHTML =
+    FG.Checkbox({ label: '訂閱電子報', checked: true }) +
+    '<div style="height:var(--space-md)"></div>' +
+    FG.Checkbox({ label: '我同意授權條款' }) +
+    '<div style="height:var(--space-md)"></div>' +
+    FG.Checkbox({ label: '已停用的選項', disabled: true });
+
+  document.getElementById('tags').innerHTML =
+    FG.Tag('Retail') + FG.Tag('Variable') + FG.Tag('Trial available');
+})();
+</script>
+</body>
+</html>

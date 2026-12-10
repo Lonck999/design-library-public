@@ -1,0 +1,84 @@
+/* ==========================================================
+   Quiet Editorial — Motion
+
+   ⚠ 原站 19 組 keyframes 全部是 WordPress 框架產物
+     （components-modal__*、__wp-base-styles-*）。
+     真正屬於這套設計的只有一個淡入。
+
+   ⚠⚠ 這套系統的動效原則是「慢」。
+      hover 0.5s、淡入 0.8s —— 比一般網站慢一倍。
+      急促的互動會破壞安靜感。
+   ========================================================== */
+
+/* ==========================================================
+   1. 淡入 —— 唯一的進場動畫
+   ========================================================== */
+
+@keyframes qe-fade-in {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* ⚠ 預設不掛動畫。
+   backwards + paused 會讓元素永久停在 opacity: 0 ——
+   JS 沒載入時內容整段消失。
+   只有 JS 確認環境後加上 .qe-motion-ready 才進入等待狀態。 */
+.qe-motion-ready .qe-fade {
+  animation: qe-fade-in var(--dur-fade) ease backwards;
+  animation-play-state: paused;
+}
+.qe-motion-ready .qe-fade.is-visible {
+  animation-play-state: running;
+}
+
+/* ==========================================================
+   2. 依序進場
+
+   ⚠ 用負 delay 讓大量元素錯開起點，比逐一寫 delay 乾淨。
+      但這裡的間隔是 120ms —— 比一般的 60ms 慢一倍。
+   ========================================================== */
+
+.qe-motion-ready .qe-stagger > * {
+  animation: qe-fade-in var(--dur-fade) ease backwards;
+  animation-play-state: paused;
+}
+.qe-motion-ready .qe-stagger.is-visible > * { animation-play-state: running; }
+.qe-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.qe-stagger > *:nth-child(2) { animation-delay: 120ms; }
+.qe-stagger > *:nth-child(3) { animation-delay: 240ms; }
+.qe-stagger > *:nth-child(4) { animation-delay: 360ms; }
+.qe-stagger > *:nth-child(5) { animation-delay: 480ms; }
+.qe-stagger > *:nth-child(6) { animation-delay: 600ms; }
+
+/* ==========================================================
+   3. hover：只降透明度，不換色
+
+   ⚠ 這是這套系統最一致的互動規則。
+      按鈕、連結、卡片、圖片全部用同一種反應。
+   ========================================================== */
+
+.qe-hover-fade {
+  transition: opacity var(--dur-hover) var(--ease-out);
+}
+.qe-hover-fade:hover { opacity: .6; }
+
+/* 圖片 hover：極輕微放大，配合慢速過場 */
+.qe-img-zoom { overflow: hidden; }
+.qe-img-zoom img {
+  transition: transform 1.2s var(--ease-out);   /* ← 1.2s，很慢 */
+}
+.qe-img-zoom:hover img { transform: scale(1.03); }   /* 只有 3% */
+
+/* ==========================================================
+   4. 降級
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .qe-fade,
+  .qe-stagger > * {
+    animation: none;
+    opacity: 1;
+  }
+  .qe-img-zoom:hover img { transform: none; }
+  * { transition-duration: .01ms !important; }
+}

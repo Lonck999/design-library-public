@@ -1,0 +1,271 @@
+/* ==========================================================
+   Midnight Precision — Colors
+
+   ⚠ 四階近黑，色差不到 3%。肉眼幾乎分不出來。
+
+     分層真正靠的是 1px 描邊（--color-border），
+     色差只是輔助。不要為了「看得清楚」把色差拉大，
+     那會變成一般的深色網站。
+   ========================================================== */
+
+:root {
+  /* ---------- 四階近黑 ----------
+     ⚠ 只有 --color-bg 是原站的具名 token（`--color-bg-primary: #08090a`）。
+        另外三階是從 capture 的 topBackgrounds 取的實測畫面色
+        （#0F1011 命中 6 次、#101112 命中 1 次），**不是原站的變數名**。
+        原站自己的階層命名是另一套：
+          --color-bg-primary   #08090a   ← 對得上 --color-bg
+          --color-bg-tint      #141516
+          --color-bg-panel     #161718
+          --color-bg-secondary #1c1c1f
+          --color-bg-tertiary  #232326
+          --color-bg-quaternary#28282c
+        本 bundle 的四階刻意比原站的階梯更密（08→0F→10→12），
+        因為那是實際畫在首頁上的顏色；原站的 secondary 以上
+        主要用在產品 UI 截圖裡。**這是設計選擇，不是實測值。** */
+  --color-bg:          #08090A;   /* 原站 --color-bg-primary，實測 */
+  --color-surface:     #0F1011;   /* 實測畫面色（topBackgrounds 第 2 名） */
+  --color-surface-hi:  #101112;   /* 實測畫面色 */
+  --color-surface-top: #121314;   /* 補的：介於 #101112 與原站 --color-bg-tint #141516 之間 */
+  --color-bg-blur:     rgba(8, 9, 10, 0.8);   /* sticky topbar 的半透明底 */
+
+  /* ---------- 描邊（這套系統的分層主力） ----------
+     只比底色亮一點點，在亮環境下幾乎不可見 —— 這是刻意的。
+     ⚠ 三階全部對得上原站的具名 token（2026-08-29 從 styles.css 查證）：
+         --color-border-primary   #23252a  ✓ 完全一致
+         --color-border-secondary #34343a  ← 本 bundle 用 #3A3D43（補的，差一階）
+         --color-border-tertiary  #3e3e44  ← 本 bundle 用 #4A4E57（補的，差一階）
+       另有兩個半透明版本：
+         --color-border-translucent        #ffffff0d
+         --color-border-translucent-strong #ffffff14
+       （卡片實測用的就是後者：`1px solid rgba(255,255,255,0.08)`）*/
+  --color-border:       #23252A;   /* 原站 --color-border-primary，實測 */
+  --color-border-hover: #3A3D43;   /* 補的；原站對應階是 #34343A */
+  --color-border-focus: #4A4E57;   /* 補的；原站對應階是 #3E3E44 */
+  --color-border-alpha:        rgba(255, 255, 255, 0.05);  /* 原站 --color-border-translucent */
+  --color-border-alpha-strong: rgba(255, 255, 255, 0.08);  /* 原站 …-strong，卡片實測用這個 */
+
+  /* ---------- 文字四階 ----------
+     四個值全部對得上原站的具名 token（2026-08-29 查證）：
+       --color-text-primary    #f7f8f8  ✓
+       --color-text-secondary  #d0d6e0  ✓
+       --color-text-tertiary   #8a8f98  ✓
+       --color-text-quaternary #62666d  ✓
+     四個完全一致，不動。 */
+  --color-ink:      #F7F8F8;   /* 主文，不是純白（純白太刺眼） */
+  --color-ink-2:    #D0D6E0;   /* 次要 */
+  --color-ink-3:    #8A8F98;   /* 更次要（深底對比 6.13） */
+  --color-ink-4:    #62666D;   /* 最淡：⚠ 深底對比只有 3.45，**不到 AA** */
+
+  /* 🔴 --color-ink-4 是原站真實的 token，值不能改（G-8：不要誤刪真實的值）。
+     但它拿來畫可讀文字時對比不足（#08090A 上 3.45、#0F1011 上 3.30）。
+     原站敢這樣用是因為那些位置多半是「掃視用的 metadata」而不是要讀的內容。
+
+     解法照 KNOWN-ISSUES #16 的模式：**拆成兩個 token**。
+       --color-ink-4       裝飾用，保留原站值
+       --color-ink-4-text  文字用，壓亮到過 AA
+     元件裡凡是畫「使用者要讀的字」都改吃後者。 */
+  --color-ink-4-text: #828790;   /* 深底對比 5.52 / 卡片底 5.28 ✓ */
+
+  /* ---------- 主要行動 ----------
+     ⚠ 深色介面裡「最亮的東西就是最重要的動作」，
+        不需要品牌色。 */
+  --color-primary:       #E5E5E6;
+  --color-primary-hover: #FFFFFF;
+  --color-on-primary:    #08090A;
+
+  /* ---------- 強調色 ----------
+     ⚠ 初版寫「只用在插圖與圖表，不參與介面配色」—— **那是錯的**。
+        2026-08-29 逐一 grep 原站後查出它們真正的角色：
+
+          #F79CE0  是 `--token-keyword`（程式碼關鍵字）
+          #F7BF8B  是 `--token-variable`（程式碼變數）
+          #E4F222  是客戶推薦卡的**內聯底色**（`.Dc5tqa_mobileCard`
+                   `style="background:#e4f222"`，同一組還有 #1C85E8 藍）
+
+        也就是說「不進介面」的說法只對 #E4F222 成立（它是卡片底不是介面），
+        另外兩個**本來就是介面的一部分 —— 程式碼區塊**。
+        兩個名字都因此改到 --syntax-* 那一組，見下方。 */
+  --accent-lime:  #E4F222;   /* 推薦卡底色，原站實測（page.html 內聯樣式） */
+  --accent-blue:  #1C85E8;   /* 推薦卡底色的第二個，原站實測 */
+  /* 相容別名：這兩個名字在 ui-kit 色票裡引用中。值不變（都是原站實測），
+     但它們的真實角色是程式碼 token，不是「插圖用的強調色」。 */
+  --accent-pink:  #F79CE0;
+  --accent-amber: #F7BF8B;
+
+  /* ---------- 語法高亮 ----------
+     🔴 2026-08-29 全部換成原站實測值。
+
+        初版用的是 Material Palenight 的預設色
+        （#C792EA / #C3E88D / #F78C6C / #82AAFF）——
+        **這四個色在 linear.app 的 page.html 與 styles.css 裡命中數都是 0**，
+        跟原站完全沒有關係，是憑印象填的。
+
+        原站是一整組 `--token-*` 內聯變數，抄在下面。 */
+  --syntax-keyword:     #F79CE0;   /* --token-keyword，原站實測 */
+  --syntax-string:      #FFDF9F;   /* --token-string */
+  --syntax-constant:    #8FA6FF;   /* --token-constant */
+  --syntax-variable:    #F7BF8B;   /* --token-variable */
+  --syntax-entity:      #83DCDC;   /* --token-entity */
+  --syntax-punctuation: #D2D7DE;   /* --token-punctuation */
+  --syntax-text:        #E2E4E7;   /* --token-text */
+  --syntax-comment:     #8B93A1;   /* --token-comment */
+  /* 相容用的別名：舊 CSS 有引用這兩個名字 */
+  --syntax-number:      #F7BF8B;
+  --syntax-func:        #8FA6FF;
+
+  /* ---------- diff 顏色（原站實測，同一組內聯變數） ---------- */
+  --diff-old:    #F34E52;
+  --diff-old-bg: rgba(243, 78, 82, 0.1);
+  --diff-new:    #27A644;
+  --diff-new-bg: rgba(39, 166, 68, 0.07);
+
+  /* ---------- 狀態 ----------
+     ⚠ #4CB782（成功綠）在原站命中 0 次，改用原站的 --color-green #27A644。
+        警告黃 #F2C94C 與錯誤紅 #EB5757 各命中 1 次，**保留**
+        （對應原站的 --color-yellow #F0BF00 與 --color-red #EB5757；
+         紅色完全一致，黃色差一階但 #F2C94C 在深底對比更好，保留並註記）。 */
+  --color-ok:    #27A644;
+  --color-warn:  #F2C94C;
+  --color-error: #EB5757;
+}
+
+/* ==========================================================
+   淺色模式
+
+   🔴 **原站有淺色模式。** probe-theme 2026-08-29 實測 `dualTheme: true`：
+
+       切換機制  [data-theme="light"]（另有 prefersColorScheme: true）
+       淺色      bg #FFFFFF / ink #282A30 / isDark false
+       深色      bg #08090A / ink #F7F8F8 / isDark true
+
+     ⚠ **舊 README 白紙黑字寫 Linear「沒有淺色模式」，那是錯的。**
+       同一份 bundle 的 README 已知限制那段又同時在講「原站的淺色模式
+       看起來比深色平」——**兩句話自相矛盾**，代表當初沒有實測，
+       只是憑印象各寫了一句。2026-08-29 重建時以 probe 實測為準更正。
+
+   ⚠⚠ 但下面這個觀察仍然成立，而且是使用這套系統最該知道的事：
+
+     深色版的分層靠「四階近黑 + 幾乎看不見的描邊」。
+     直接把底色換成白、描邊維持 #23252A，那條 1px 會變成
+     刺眼的深灰線，整個精緻感立刻消失。
+
+     所以淺色模式不是「反轉色值」，是**換一套分層策略**：
+       深色 → 靠 surface 的四階明度差
+       淺色 → 靠 border 的一階灰，surface 幾乎不變
+
+   ⚠ **實測只量到 bg 與 ink 兩個值。** 下面除了 #FFFFFF 與 #282A30，
+     其餘（surface 三階、描邊三階、文字 2~4 階、強調色、語法高亮）
+     **全部是補的**，不是原站量到的。
+   ========================================================== */
+
+[data-theme="light"] {
+  /* ---------- 四階變兩階 ----------
+     淺色底沒有足夠的明度空間做四階，硬做會顯得髒 */
+  --color-bg:          #FFFFFF;   /* ← 原站實測值 */
+  --color-surface:     #FFFFFF;   /* 跟底色一樣 —— 靠描邊分隔 */
+  --color-surface-hi:  #F9F9FA;
+  --color-surface-top: #FFFFFF;   /* 彈出層用白 + 陰影 */
+  --color-bg-blur:     rgba(255, 255, 255, 0.85);
+
+  /* ---------- 描邊變成主力 ----------
+     深色模式的描邊幾乎看不見，淺色模式反過來 —— 它是唯一的分隔手段 */
+  --color-border:       #E6E6E8;
+  --color-border-hover: #D0D0D4;
+  --color-border-focus: #A8A8B0;
+
+  /* ---------- 文字 ---------- */
+  --color-ink:      #282A30;   /* ← 原站實測值，不是純黑 */
+  --color-ink-2:    #4A4D55;
+  --color-ink-3:    #666B73;   /* ⚠ 原本 #6E7178 對比 4.89 勉強過，壓到 5.36 更穩 */
+  --color-ink-4:    #8A8F98;   /* 裝飾用；白底對比只有 3.25，**不要拿來畫文字** */
+  --color-ink-4-text: #696E76; /* 文字用，白底對比 5.13 ✓ */
+
+  /* ---------- 主要行動 ----------
+     深色模式是「最亮的最重要」，淺色模式反過來變成「最深的最重要」 */
+  --color-primary:       #26282D;
+  --color-primary-hover: #08090A;
+  --color-on-primary:    #FFFFFF;
+
+  /* ---------- 強調色：淺底上要壓暗一階 ----------
+     #E4F222 這種螢光色在白底上會看不見。
+     ⚠ 以下全部是**補的**：probe-theme 只量到淺色的 bg/ink 兩個值
+       （#FFFFFF / #282A30），原站淺色模式下的強調色與程式碼 token
+       **沒有被量到**，這裡是依深色版壓暗算對比得出的。 */
+  --accent-pink:  #C74BA8;
+  --accent-amber: #C77A2E;
+  --accent-lime:  #7A8500;
+  --accent-blue:  #1264A3;
+
+  /* ---------- 語法高亮：淺底版本 ----------
+     ⚠ 同上，**全部是補的**。深色版是原站實測的 --token-* 內聯變數，
+       淺色版原站沒量到 —— 這裡是把深色版逐一壓暗到在 #F4F4F5 的
+       code block 底上達 AA（≥4.5）。 */
+  --syntax-keyword:     #A32B84;   /* 深色 #F79CE0 的壓暗版 */
+  --syntax-string:      #8A5A00;   /* #FFDF9F */
+  --syntax-constant:    #2A4FCC;   /* #8FA6FF */
+  --syntax-variable:    #96521A;   /* #F7BF8B */
+  --syntax-entity:      #1F6E6E;   /* #83DCDC */
+  --syntax-punctuation: #4A4D55;   /* #D2D7DE */
+  --syntax-text:        #282A30;   /* #E2E4E7 */
+  --syntax-comment:     #64696F;   /* #8B93A1 */
+  --syntax-number:      #96521A;
+  --syntax-func:        #2A4FCC;
+
+  --diff-old:    #C0292D;
+  --diff-old-bg: rgba(192, 41, 45, 0.08);
+  --diff-new:    #1B7A32;
+  --diff-new-bg: rgba(27, 122, 50, 0.08);
+
+  /* ---------- 狀態：加深以維持對比 ----------
+     ⚠ 2026-08-29 audit-render 抓到兩個不到 AA 的，已壓深：
+       --color-ok    #2E8B5F → 4.22 ✗   改 #1B7A32 → 5.42 ✓
+       --color-warn  #B8860B → 3.25 ✗   改 #8A6508 → 5.32 ✓
+     （白底 #FFFFFF 上量的。這兩個色只在淺色模式用。） */
+  --color-ok:    #1B7A32;
+  --color-warn:  #8A6508;
+  --color-error: #C43A3A;
+}
+
+/* 自動跟隨系統 */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --color-bg:          #FFFFFF;
+    --color-surface:     #FFFFFF;
+    --color-surface-hi:  #F9F9FA;
+    --color-surface-top: #FFFFFF;
+    --color-bg-blur:     rgba(255, 255, 255, 0.85);
+    --color-border:       #E6E6E8;
+    --color-border-hover: #D0D0D4;
+    --color-border-focus: #A8A8B0;
+    --color-ink:      #282A30;
+    --color-ink-2:    #4A4D55;
+    --color-ink-3:    #666B73;
+    --color-ink-4:    #8A8F98;
+    --color-ink-4-text: #696E76;
+    --color-primary:       #26282D;
+    --color-primary-hover: #08090A;
+    --color-on-primary:    #FFFFFF;
+    --accent-pink:  #C74BA8;
+    --accent-amber: #C77A2E;
+    --accent-lime:  #7A8500;
+    --accent-blue:  #1264A3;
+    --syntax-keyword:     #A32B84;
+    --syntax-string:      #8A5A00;
+    --syntax-constant:    #2A4FCC;
+    --syntax-variable:    #96521A;
+    --syntax-entity:      #1F6E6E;
+    --syntax-punctuation: #4A4D55;
+    --syntax-text:        #282A30;
+    --syntax-comment:     #64696F;
+    --syntax-number:      #96521A;
+    --syntax-func:        #2A4FCC;
+    --diff-old:    #C0292D;
+    --diff-old-bg: rgba(192, 41, 45, 0.08);
+    --diff-new:    #1B7A32;
+    --diff-new-bg: rgba(27, 122, 50, 0.08);
+    --color-ok:    #1B7A32;
+    --color-warn:  #8A6508;
+    --color-error: #C43A3A;
+  }
+}

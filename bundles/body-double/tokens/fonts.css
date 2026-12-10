@@ -1,0 +1,104 @@
+/* ══════════════════════════════════════════════════════════════
+   Body Double — 字型與替身（本份的識別度全在這支）
+   拆解自 astro.build（Astro 官網首頁），擷取 2026-10-23。
+   風格分類 metric-matched-fallback —— 第 2 份（2/2）
+
+   ── 跟第 1 份 understudy 的分工 ──────────────────────────────────
+   understudy（lemonde.fr）：報紙、每個字重一組、四個描述子永遠寫滿。
+   本份（astro.build）：產品站、**三支字型三種寫法** ——
+
+     原站 inter-fallback     → local(Arial)        四個全寫
+     原站 obviously-fallback → local(Verdana)      size-adjust ＋ line-gap
+     原站 md-io-fallback     → local(Courier New)  只有 line-gap（等寬對等寬，字寬本來就一樣）
+
+   ⇒ 本份的規則：**替身只寫「系統字跟正式字型不一樣」的那幾項**。
+     判斷依據不是 0，是「系統字自己的度量」：描述子沒寫時，瀏覽器用的是
+     系統字自己的 ascent／descent／lineGap，所以要比的是「正式值 vs 系統字值」。
+
+   ── 本份的四組數字是**算出來的**（scripts/_bd-metrics-2026-10-23.py）──
+   原站正式字型 Inter（OFL）、Obviously（OH no Type 商用）、MD IO（Mass-Driver 商用）
+   後兩支不可內嵌。本份換成兩支 OFL-1.1 字型，並保留「一支寬體展示字＋一支內文字＋一支等寬」
+   的結構：
+
+     Obviously（寬體展示）→ Mona Sans wdth 125（可變，同一個檔）
+     Inter（內文）         → Mona Sans wdth 100
+     MD IO（等寬）         → IBM Plex Mono
+
+   🔴 Mona Sans 一個檔、兩個寬度 ⇒ **兩組替身數字**（寬度不同，平均字寬就不同）。
+      正式字型是同一個 family，替身是兩個 family —— 堆疊在元件上分開寫。
+   🔴 Mona Sans 還有 opsz 軸，而 font-optical-sizing 預設 auto ＝ opsz 跟著 px 字級走。
+      數字釘在實際用到的字級量：內文 opsz 16、展示字 opsz 36（第一版釘 0，內文字寬差 2.1%）。
+
+   算出來的結果（省略的那幾項是腳本判的，不是手刪的）：
+     Display 700 → Verdana Bold  省 line-gap（兩邊都 0）
+     Sans 400    → Arial         🔴 line-gap-override: 0% **不能省**：Arial 自己的 lineGap 是 3.27%
+     Sans 600    → Arial Bold    同上
+     Mono 400    → Courier New   省 size-adjust（advance 0.600 vs 0.600）與 line-gap（兩邊都 0）
+
+   ⚠ 省略的代價：「系統字自己的值」是在這台 macOS 的字型檔上量的。
+     Windows／Linux 的 Arial、Courier New 度量若不同，省掉的那一項就不再等於 0 誤差。
+     原站也接受了這個代價（md-io-fallback 只寫一項）。要零假設就四項全寫 —— 那是 understudy 的寫法。
+
+   換正式字型時：改 PAIRS → 重跑那支 → 把印出來的行貼回來。**不要用手調。**
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 正式字型（OFL-1.1，授權檔在 assets/fonts 底下兩個子目錄的 OFL.txt）── */
+@font-face {
+  font-family: "Body Double Sans";
+  font-weight: 200 900; font-stretch: 75% 125%; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/MonaSans/MonaSans-VF.woff2") format("woff2-variations"),
+       url("../assets/fonts/MonaSans/MonaSans-VF.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Body Double Mono";
+  font-weight: 400; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/IBMPlexMono/IBMPlexMono-Regular.woff2") format("woff2");
+}
+
+/* ── 替身（_bd-metrics-2026-10-23.py 的輸出，逐字貼上）──
+   🔴 src 只准 local()：替身的全部意義是「不用下載」。
+   🔴 font-display 不寫：local() 沒有下載期，寫了也不生效。 */
+
+/* 寬體展示字 → Verdana Bold（原站同樣挑 Verdana 接寬體：系統字裡最寬的無襯線） */
+@font-face {
+  font-family: "Body Double Display Fallback";
+  font-weight: 700;
+  src: local("Verdana Bold"), local("Verdana-Bold");
+  size-adjust: 93.5%; ascent-override: 116.57%; descent-override: 34.22%;
+  /* line-gap-override 省略：Mona Sans 與 Verdana Bold 的 lineGap 都是 0 */
+}
+/* 內文 → Arial（四項全寫：Arial 的 lineGap 3.27% 要用 0% 壓掉） */
+@font-face {
+  font-family: "Body Double Sans Fallback";
+  font-weight: 400;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 101.85%; ascent-override: 107.02%; descent-override: 31.42%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Body Double Sans Fallback";
+  font-weight: 600;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 96.72%; ascent-override: 112.7%; descent-override: 33.09%; line-gap-override: 0%;
+}
+/* 等寬 → Courier New（只改行盒：兩支等寬字的 advance 都是 0.6em，size-adjust 寫了也是 100%） */
+@font-face {
+  font-family: "Body Double Mono Fallback";
+  font-weight: 400;
+  src: local("Courier New"), local("CourierNewPSMT");
+  ascent-override: 102.52%; descent-override: 27.5%;
+  /* size-adjust 省略：算出 99.98%；line-gap-override 省略：兩邊都 0 */
+}
+
+/* ── 堆疊：替身一律排在第二順位，緊接正式字型 ──
+   原站逐字：
+     font-family: Obviously, obviously-fallback, system-ui, sans-serif
+     font-family: Inter, inter-fallback, system-ui, sans-serif
+     font-family: MDIO, md-io-fallback, monospace
+   🔴 展示字與內文的正式字型是同一個 family（Mona Sans），但**替身不同** ——
+      所以是兩條堆疊，不是一條堆疊加 font-stretch。 */
+:root {
+  --bd-font-display: "Body Double Sans", "Body Double Display Fallback", Verdana, system-ui, sans-serif;
+  --bd-font-sans:    "Body Double Sans", "Body Double Sans Fallback", Arial, system-ui, sans-serif;
+  --bd-font-mono:    "Body Double Mono", "Body Double Mono Fallback", "Courier New", monospace;
+  --bd-display-stretch: 125%;
+}

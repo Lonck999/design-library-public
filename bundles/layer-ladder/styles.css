@@ -1,0 +1,79 @@
+/* ============================================================
+   Layer Ladder
+   語意 × 角色 × 強度 的三軸 token 網格，
+   覆蓋權由八層具名層的先後順序決定。
+
+   拆解自 https://api.example.com/（2026-09-19 擷取）
+   風格分類：cascade-layered（Library 第 2 份）
+
+   ============================================================
+   🔴 與第 1 份 cascade-layered（layer-cascade / daisyui）的分工
+
+   兩份都符合分類判準（覆蓋權由具名層先後決定），
+   但**手法完全不同**，所以不是重複收藏：
+
+   |            | layer-cascade（daisyui） | layer-ladder（本份）        |
+   |---|---|---|
+   | 層命名     | 巢狀點號 daisyui.l1..l4  | 扁平八層 native→overrides   |
+   | 顏色       | 每角色 2 個值，其餘推導  | 11 階明度階梯 + 語意指派    |
+   | 尺度       | 旋鈕控「效果強弱」(0/1)  | 旋鈕控「尺寸倍率」(任意數)  |
+   | RWD        | 視窗斷點                 | **容器查詢為主**            |
+   | 站別       | 框架文件站               | 元件庫官方站                |
+
+   ============================================================
+   🔴 這份的三個識別特徵
+
+   ① 八層層序，一行宣告完
+      native → base → utilities → color-palette → color-variant
+             → theme → theme-dimension → theme-overrides
+
+      對應原站 dist/styles/layers.css 的原文
+      （wa-native, wa-base, wa-utilities, wa-color-palette,
+        wa-color-variant, wa-theme, wa-theme-dimension, wa-theme-overrides）。
+
+      ⚠ 值得注意的是 utilities 放在**很前面**（第 3 層）——
+      工具類不是最強的，最終覆蓋權留給 theme-overrides。
+      「叫 utilities 就能蓋掉一切」是錯的直覺。
+
+   ② 顏色分三個垂直軸，任何一格都拼得出來
+      語意（brand/neutral/success/warning/danger）
+      × 角色（fill 底／border 框／on 其上文字）
+      × 強度（quiet／normal／loud）
+
+      → 「品牌色的底、最重那階」＝ brand-fill-loud
+
+   ③ 每條尺度只有一個旋鈕
+      --ll-space-scale / --ll-font-size-scale /
+      --ll-border-radius-scale / --ll-border-width-scale
+      改一個數字，整組等比縮放，不必動任何 rem 值。
+
+   ============================================================
+   🔴 最值得抄走的一招：用 clamp() 當布林值
+
+   每條色階記錄「最飽和的是第幾階」（key），
+   用它自動決定疊在上面的文字該黑還是白，純 CSS 無 JS：
+
+       gte-60 = calc(100% - (clamp(0, 60 - key, 1) * 100%))
+       on     = color-mix(in oklab, {hue}-10 var(gte-60), white)
+
+   clamp(0, X, 1) 把任意數字壓成 0 或 1 —— 一個沒有 if 的 if。
+   詳見 tokens/colors.css 檔頭。
+
+   ============================================================
+   匯入順序
+
+   🔴 tokens/colors.css 必須第一個 —— 它的第一行是層序宣告。
+   若先匯入別的檔案，層會按「首次出現順序」自動建立，順序就錯了。
+
+   ⚠ 本檔刻意不在註解裡寫任何 CSS 宣告（G-15：說明段落裡的裸宣告
+   會被 verify 當成真的樣式），也不寫巢狀註解
+   （CSS 註解不能嵌套，內層的結束符會提前關掉外層）。
+   ============================================================ */
+
+/* colors.css 必須第一個 —— 它的第一行宣告層序 */
+@import url('tokens/colors.css');
+@import url('tokens/fonts.css');
+@import url('tokens/scale.css');
+@import url('components/layout.css');
+@import url('components/components.css');
+@import url('components/motion.css');

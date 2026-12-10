@@ -1,0 +1,262 @@
+{
+  "slug": "short-fold",
+  "verifiedAt": "2026-11-24T19:44:27.148Z",
+  "source": "Apple Vision Pro - Apple",
+  "baseline": {
+    "frozen": false,
+    "capturedAt": "2026-11-24T19:13:57.396Z",
+    "ageDays": 0,
+    "updateCount": 0
+  },
+  "scores": {
+    "色彩基準": "2/2",
+    "原站主色覆蓋": "5/5",
+    "排版": "4/4（1 項原站無對應樣本，無法驗證）",
+    "圓角": "通過",
+    "特徵CSS": "2/3"
+  },
+  "issues": [
+    "特徵 CSS 缺少「互動位移 transform」——原站有，DESIGN.md 沒寫"
+  ],
+  "detail": {
+    "colorChecks": [
+      {
+        "item": "頁面底色",
+        "original": "#FFFFFF",
+        "reproduced": "#FFFFFF",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "item": "頁面文字色",
+        "original": "#1D1D1F",
+        "reproduced": "#1D1D1F",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "originalColorCoverage": [
+      {
+        "originalColor": "#F5F5F7",
+        "nearestToken": "tertiary",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#FAFAFC",
+        "rawValue": "rgba(250, 250, 252, 0.8)",
+        "matchedVia": "raw",
+        "note": "原值 rgba(250, 250, 252, 0.8)，以底色本身（不含 alpha）比對",
+        "nearestToken": "navSurface",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#FAFAFC",
+        "nearestToken": "navSurface",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#1D1D1F",
+        "nearestToken": "primary",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#0071E3",
+        "nearestToken": "secondary",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "typography": [
+      {
+        "item": "h1",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "56px",
+          "fontWeight": "600",
+          "lineHeight": 1.07
+        },
+        "reproduced": {
+          "fontSize": "56px",
+          "fontWeight": "600",
+          "lineHeight": 1.07
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h2",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "56px",
+          "fontWeight": "600",
+          "lineHeight": 1.07
+        },
+        "reproduced": {
+          "fontSize": "56px",
+          "fontWeight": "600",
+          "lineHeight": 1.07
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h3",
+        "matchedAgainst": "h3",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "32px",
+          "fontWeight": "700",
+          "lineHeight": 1.13
+        },
+        "reproduced": {
+          "fontSize": "32px",
+          "fontWeight": "700",
+          "lineHeight": 1.13
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "body",
+        "matchedAgainst": "body",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "17px",
+          "fontWeight": "400",
+          "lineHeight": 1.47
+        },
+        "reproduced": {
+          "fontSize": "17px",
+          "fontWeight": "400",
+          "lineHeight": 1.47
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "button",
+        "matchedAgainst": "button",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "字級一致但行高差距大：同一標籤在原站有多種用途，擷取時只留一個代表",
+        "original": {
+          "fontSize": "17px",
+          "fontWeight": "400",
+          "lineHeight": 1.47
+        },
+        "reproduced": {
+          "fontSize": "17px",
+          "fontWeight": "400",
+          "lineHeight": 1.18
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": -0.29,
+        "weightMatch": true,
+        "ok": null
+      }
+    ],
+    "radius": {
+      "originalDominant": [
+        "0px",
+        "20px",
+        "pill/full",
+        "36px"
+      ],
+      "reproduced": [
+        "980px",
+        "20px",
+        "0px",
+        "11px"
+      ],
+      "originalAllZero": false,
+      "reproducedAllZero": false,
+      "svgShapedCount": 0,
+      "ok": true,
+      "note": null
+    },
+    "components": [
+      {
+        "item": "button",
+        "reproducedBg": "#1D1D1F",
+        "nearestOriginalBg": "#1D1D1F",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "980px"
+      },
+      {
+        "item": "button-primary",
+        "reproducedBg": "#000000",
+        "nearestOriginalBg": "#1D1D1F",
+        "deltaE": 6.69,
+        "grade": "明顯偏移",
+        "ok": false,
+        "radius": "0px"
+      }
+    ],
+    "signatureCSS": [
+      {
+        "feature": "hover/focus 狀態",
+        "present": true,
+        "applied": null,
+        "ok": true
+      },
+      {
+        "feature": "互動位移 transform",
+        "present": false,
+        "applied": null,
+        "ok": false
+      },
+      {
+        "feature": "元件邊框",
+        "present": true,
+        "applied": true,
+        "ok": true
+      }
+    ]
+  },
+  "files": {
+    "probe": "probe.html",
+    "probeScreenshot": "probe.png",
+    "originalScreenshot": "../../captures/short-fold/viewport.png"
+  }
+}

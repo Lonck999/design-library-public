@@ -1,0 +1,37 @@
+/* Spatial Stage — 字型 token
+ *
+ * 🔴 原站主字型是 ClashGrotesk（Indian Type Foundry 商業字型），
+ *    本 bundle **不內嵌**，見同層 `.no-webfonts`。
+ *    改用系統無襯線堆疊逼近其調性（幾何感、稍窄字面）。
+ *    等寬字原站實測就是 "IBM Plex Mono", Menlo, "DejaVu Sans Mono",
+ *    "Lucida Console", monospace —— 照抄，末端本來就有系統回退。
+ *
+ * 實測字級（1440px）：h1 32 / h2 24 / h3 14（uppercase, ls 1.6px）
+ *                     p 18 / a 16 / button 16
+ * 實測行高比：1.4（h1/h2/p）、1.2（a）
+ * ⚠ h3 是「小字大字距的全大寫標籤」，不是比 h2 小一號的標題 ——
+ *   它在原站的角色是分區標籤。照抄這個角色，不要把它改成連續階梯。
+ */
+:root {
+  --ss-font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --ss-font-mono:
+    "IBM Plex Mono", Menlo, "DejaVu Sans Mono", "Lucida Console", monospace;
+
+  --ss-text-h1: 32px;
+  --ss-text-h2: 24px;
+  --ss-text-h3: 14px;
+  --ss-text-p:  18px;
+  --ss-text-a:  16px;
+
+  --ss-lh-tight: 1.2;
+  --ss-lh-base:  1.4;
+
+  --ss-ls-tight: 0.2px;
+  --ss-ls-base:  0.3px;
+  --ss-ls-label: 1.6px;
+
+  --ss-weight-body:   500;
+  --ss-weight-strong: 600;
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dash Inline — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .kit { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem 4rem; }
+  .kit > h1 { font: 400 var(--di-h1) / var(--di-h1-lh) var(--di-font-display); margin: 2rem 0 .5rem; }
+  .kit h2.sec { font: var(--di-w-medium) var(--di-h3) / var(--di-h3-lh) var(--di-font-display); margin: 2.5rem 0 .5rem; }
+  .kit .note { text-wrap: pretty; max-width: 46rem; margin: .25rem 0 1rem; color: var(--di-text-2); font-size: var(--di-ui); line-height: var(--di-ui-lh); }
+  .kit code { font: .9em var(--di-font-mono); white-space: nowrap; }
+  .sizes { display: grid; gap: 1rem; }
+  .sizes .di-prose { max-inline-size: none; }
+  .sizes .di-prose p { margin: 0; }
+  .themes { display: grid; gap: 1.5rem; }   /* 上下疊：並排時正文欄只剩 ~16rem，中文連結被切成行尾孤字（claude -p 看圖第一輪）*/
+  .theme { border-radius: 6px; padding: 1.5rem; display: grid; gap: 1.25rem; align-content: start; border: 1px solid var(--di-line); }
+  .theme > .tag { font: .75rem var(--di-font-mono); color: var(--di-text-2); }
+  .layout { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  .exgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+</style>
+</head>
+<body class="di-page">
+<main class="kit">
+  <h1>Dash Inline</h1>
+  <p class="note">底線是有規則的語意通道：只有夾在句子裡的連結畫底線 —— <code>dashed</code>、1px、底線色比字色低一階、偏移 <code>max(5px, .28em)</code> 隨字級長；hover／focus 時底線色接上字色、往下退到 <code>max(6px, .33em)</code>。導覽、麵包屑、卡片連結清單、帶箭頭的 CTA 不畫底線，各自用不靠顏色的線索。拆解自 Red Hat Design System，2026-11-19。</p>
+
+  <h2 class="sec">偏移隨字級長（同一個 token）</h2>
+  <p class="note">16px 時停在下限 5px；24px → 6.72px；32px → 8.96px。小字不會讓底線貼到字，大字的底線不會擠在字腳。</p>
+  <div class="sizes" id="sizes">
+    <!-- C:Sizes -->
+    <div class="di-prose" id="sz-16" style="font-size:16px"><p>16px：<a class="di-link" href="#s16">底線偏移跟著字級</a>長。</p></div>
+    <div class="di-prose" id="sz-24" style="font-size:24px"><p>24px：<a class="di-link" href="#s24">底線偏移跟著字級</a>長。</p></div>
+    <div class="di-prose" id="sz-32" style="font-size:32px"><p>32px：<a class="di-link" href="#s32">底線偏移跟著字級</a>長。</p></div>
+    <!-- /C:Sizes -->
+  </div>
+
+  <h2 class="sec">兩種主題（同一組 token，容器切 color-scheme）</h2>
+  <div class="themes">
+    <section class="theme di-scheme" data-scheme="light" id="t-light">
+      <span class="tag">data-scheme="light"</span>
+      <!-- C:Light -->
+    <nav class="di-crumbs" aria-label="麵包屑 light"><ol><li><a class="di-crumb__link" href="#">設計系統</a></li><li><a class="di-crumb__link" href="#">基礎</a></li><li><a class="di-crumb__link" href="#">互動</a></li><li><span aria-current="page">連結</span></li></ol></nav>
+      <div class="layout">
+      <nav class="di-nav" aria-label="章節 light"><ul class="di-nav__list"><li><a class="di-nav__link" href="#">總覽</a></li><li><a class="di-nav__link" href="#" aria-current="page">連結</a></li><li><a class="di-nav__link" href="#">焦點指示</a></li></ul></nav>
+      <div class="di-prose" id="prose-light"><h2>行內連結</h2><p>夾在段落或清單項目裡、旁邊有非連結文字的連結，一律畫虛線底線；<a class="di-link" href="#c">連結顏色 token</a> 決定字色，<a class="di-link" href="#u">底線色</a> 比字色低一階。</p><ul><li>底線粗細固定 1px，見 <a class="di-link" href="#b">邊框寬度</a>。</li><li>偏移用 <code>max(5px, .28em)</code>，大字會跟著長。</li></ul><p>需要說明的時候，<a class="di-link" href="#n">開一個新段落</a>比把整句話做成連結好。按 <kbd class="di-kbd">Tab</kbd> 走到連結時，底線與 hover 一樣，外加焦點框。</p></div>
+      </div>
+      <a class="di-cta" href="#">看完整規範<span class="di-cta__arrow" aria-hidden="true">→</span></a>
+    <!-- /C:Light -->
+    </section>
+    <section class="theme di-scheme" data-scheme="dark" id="t-dark">
+      <span class="tag">data-scheme="dark"</span>
+      <!-- C:Dark -->
+    <nav class="di-crumbs" aria-label="麵包屑 dark"><ol><li><a class="di-crumb__link" href="#">設計系統</a></li><li><a class="di-crumb__link" href="#">基礎</a></li><li><a class="di-crumb__link" href="#">互動</a></li><li><span aria-current="page">連結</span></li></ol></nav>
+      <div class="layout">
+      <nav class="di-nav" aria-label="章節 dark"><ul class="di-nav__list"><li><a class="di-nav__link" href="#">總覽</a></li><li><a class="di-nav__link" href="#" aria-current="page">連結</a></li><li><a class="di-nav__link" href="#">焦點指示</a></li></ul></nav>
+      <div class="di-prose" id="prose-dark"><h2>行內連結</h2><p>夾在段落或清單項目裡、旁邊有非連結文字的連結，一律畫虛線底線；<a class="di-link" href="#c">連結顏色 token</a> 決定字色，<a class="di-link" href="#u">底線色</a> 比字色低一階。</p><ul><li>底線粗細固定 1px，見 <a class="di-link" href="#b">邊框寬度</a>。</li><li>偏移用 <code>max(5px, .28em)</code>，大字會跟著長。</li></ul><p>需要說明的時候，<a class="di-link" href="#n">開一個新段落</a>比把整句話做成連結好。按 <kbd class="di-kbd">Tab</kbd> 走到連結時，底線與 hover 一樣，外加焦點框。</p></div>
+      </div>
+      <a class="di-cta" href="#">看完整規範<span class="di-cta__arrow" aria-hidden="true">→</span></a>
+    <!-- /C:Dark -->
+    </section>
+  </div>
+
+  <h2 class="sec">不畫底線的位置</h2>
+  <p class="note">導覽（左側指示條標目前頁）、卡片裡的連結清單（每列箭頭）、CTA（箭頭，hover 推 4px）。它們不會出現在非連結文字旁邊，畫底線只會變成噪音。</p>
+  <div class="exgrid" id="exceptions">
+    <!-- C:Exceptions -->
+    <section class="di-card"><h3 class="di-card__title">相關資源</h3><ul class="di-linklist"><li><a class="di-linklist__link" href="#">顏色 token<span class="di-linklist__arrow" aria-hidden="true">→</span></a></li><li><a class="di-linklist__link" href="#">焦點指示<span class="di-linklist__arrow" aria-hidden="true">→</span></a></li><li><a class="di-linklist__link" href="#">無障礙檢查表<span class="di-linklist__arrow" aria-hidden="true">→</span></a></li></ul></section>
+    <section class="di-card"><h3 class="di-card__title">元件</h3><ul class="di-linklist"><li><a class="di-linklist__link" href="#">按鈕<span class="di-linklist__arrow" aria-hidden="true">→</span></a></li><li><a class="di-linklist__link" href="#">CTA<span class="di-linklist__arrow" aria-hidden="true">→</span></a></li><li><a class="di-linklist__link" href="#">導覽<span class="di-linklist__arrow" aria-hidden="true">→</span></a></li></ul></section>
+    <section class="di-card"><h3 class="di-card__title">行動</h3><p class="note">卡片裡只有一個行動時，用 CTA：箭頭就是可點線索，不需要底線。</p><a class="di-cta" href="#">開始使用<span class="di-cta__arrow" aria-hidden="true">→</span></a></section>
+    <!-- /C:Exceptions -->
+  </div>
+</main>
+</body>
+</html>

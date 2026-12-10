@@ -1,0 +1,119 @@
+/* ══════════════════════════════════════════════════════════════
+   Flyover Tier — 元件
+   🔴 紅線（_ft-claims 逐條量）：
+     1. 元件 CSS 不准寫 z-index 數字 —— 一律 var(--ft-z-*)，或 var(--ft元件-zIndex, var(--ft-z-*))
+     2. 🔴 元件別名「只讀不宣告」：var(--ftOverlay-zIndex, var(--ft-z-flyover))。
+        別名在任何地方都沒有宣告 ⇒ 預設永遠指回全域階；要改單一實例就在那個實例上設別名（原站 saltOverlayPanel 同款）。
+        ⚠ 不可寫成 .ft-overlay { --ftOverlay-zIndex: var(--ft-z-flyover) } —— 那樣外層設的別名會被元件自己蓋掉
+     3. 浮層一律 portal 到 provider 底下（不放進 dialog／drawer 裡），所以 flyover 必須是最高階
+     4. scrim 只用推導值 --ft-z-scrim，不自己挑數字
+     5. 全域階宣告在 .ft-provider，不在 :root —— 巢狀 provider 可以整段改寫
+   ══════════════════════════════════════════════════════════════ */
+.ft-page { margin: 0; font: 400 var(--ft-text)/var(--ft-text-lh) var(--ft-font); color: var(--ft-fg); background: var(--ft-bg); }
+
+/* ── 按鈕：bordered（預設）／solid／transparent ────────────────── */
+.ft-btn {
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: var(--ft-space-half);
+  min-height: var(--ft-size-base); padding: 0 11px;      /* 原站 padding-inline 11px（框 1px ＋ 12 對齊）*/
+  font: 500 var(--ft-text)/var(--ft-text-lh) var(--ft-font); cursor: pointer; white-space: nowrap;
+  color: var(--ft-fg); background: transparent;
+  border: var(--ft-line) solid var(--ft-neutral); border-radius: var(--ft-curve);
+}
+.ft-btn:hover { background: var(--ft-hover); }
+.ft-btn:focus-visible { outline: var(--ft-focus-w) dotted var(--ft-focus); outline-offset: 0; }
+.ft-btn--solid { color: var(--ft-on-accent); background: var(--ft-accent); border-color: var(--ft-accent); }
+.ft-btn--solid:hover { background: linear-gradient(rgb(0 0 0 / .15), rgb(0 0 0 / .15)) var(--ft-accent); }   /* 原站 accented-bold-background-hover */
+.ft-btn--transparent { border-color: transparent; }
+
+/* ── 頂列：appHeader 階 ─────────────────────────────────────── */
+.ft-header {
+  position: fixed; inset-block-start: 0; inset-inline: 0; z-index: var(--ft-z-appHeader);
+  display: flex; align-items: center; gap: var(--ft-space); min-height: 52px; padding: 0 var(--ft-space-2); box-sizing: border-box;
+  background: var(--ft-bg); border-block-end: var(--ft-line) solid var(--ft-border);
+}
+.ft-header__brand { font-weight: 700; }
+.ft-header__bar { inline-size: 4px; block-size: 24px; background: var(--ft-accent); border-radius: 2px; }
+
+/* ── 清單（option list）：段一 —— 選取那格的框線用 box-shadow 畫出 1px，蓋到下一格上 ── */
+.ft-list {
+  margin: 0; padding: 0; list-style: none; min-inline-size: 12rem; box-sizing: border-box;
+  background: var(--ft-bg); border: var(--ft-line) solid var(--ft-accent); border-radius: var(--ft-corner); overflow: hidden auto;
+}
+.ft-option {
+  position: relative;                                    /* z-index 要生效 */
+  display: flex; align-items: center; min-block-size: calc(var(--ft-size-base) + 0px); padding: 0 var(--ft-space);
+  color: var(--ft-fg); background: transparent; cursor: pointer;
+}
+.ft-option:hover, .ft-option.is-active { background: var(--ft-hover); }
+.ft-option[aria-selected="true"] {
+  z-index: var(--ft-z-default);                          /* 原站 .saltOption[aria-selected=true]：z default */
+  background: var(--ft-selected);
+  /* 原站逐字的三層陰影：左側 2px 底色帶、左框＋外擴 1px、上框 —— 外擴那 1px 會壓到下一格 */
+  box-shadow: calc(var(--ft-line) * -2) 0 0 0 var(--ft-hover),
+              calc(var(--ft-line) * -1) 0 0 var(--ft-line) var(--ft-accent),
+              0 calc(var(--ft-line) * -1) 0 var(--ft-accent);
+}
+.ft-option.is-focus-visible { outline: var(--ft-focus-w) dotted var(--ft-focus); outline-offset: calc(var(--ft-line) * -2); }
+
+/* ── 浮層（menu／listbox popup）：flyover 階，可由實例覆寫 ──────── */
+.ft-overlay {
+  position: absolute;
+  z-index: var(--ftOverlay-zIndex, var(--ft-z-flyover));  /* 🔴 紅線 2：別名只讀不宣告 */
+  box-sizing: border-box; min-inline-size: 10em; padding: var(--ft-space-half) 0;
+  background: var(--ft-bg); border: var(--ft-line) solid var(--ft-accent); border-radius: var(--ft-corner);
+  box-shadow: var(--ft-shadow-popout);
+}
+.ft-overlay[hidden] { display: none; }
+.ft-overlay > .ft-list { border: 0; border-radius: 0; }
+
+.ft-tooltip {
+  position: absolute; z-index: var(--ftTooltip-zIndex, var(--ft-z-flyover));
+  max-inline-size: 18rem; padding: calc(var(--ft-space-half) - var(--ft-line)) var(--ft-space); font-size: var(--ft-text); line-height: var(--ft-text-lh);   /* 原站 tooltip 用 --salt-text-fontSize、padding calc(spacing-75 − 1px) spacing-100 */
+  color: var(--ft-fg); background: var(--ft-bg); border: var(--ft-line) solid var(--ft-border); border-radius: var(--ft-curve);
+  box-shadow: var(--ft-shadow);
+}
+
+/* ── scrim ＋ dialog ＋ drawer ───────────────────────────────── */
+.ft-scrim { position: fixed; inset: 0; z-index: var(--ft-z-scrim); background: var(--ft-scrim-bg); }
+.ft-dialog {
+  position: fixed; z-index: var(--ft-z-modal);
+  box-sizing: border-box; inline-size: min(28rem, 90%); padding: var(--ft-space-2);
+  color: var(--ft-fg); background: var(--ft-bg);
+  border: var(--ft-line) solid var(--ft-border); border-radius: var(--ft-corner); box-shadow: var(--ft-shadow-modal);
+}
+.ft-dialog h3 { margin: 0 0 var(--ft-space); font-size: 16px; }
+.ft-dialog__actions { display: flex; justify-content: flex-end; gap: var(--ft-space-half); margin-block-start: var(--ft-space-2); }
+.ft-drawer {
+  position: fixed; inset-block: 0; inset-inline-start: 0; z-index: var(--ft-z-drawer);
+  inline-size: 16rem; padding: var(--ft-space-2); box-sizing: border-box;
+  background: var(--ft-bg-2); box-shadow: var(--ft-shadow-modal);
+}
+
+/* ── 通知 ──────────────────────────────────────────────────── */
+.ft-toast {
+  position: fixed; inset-block-end: var(--ft-space-2); inset-inline-end: var(--ft-space-2); z-index: var(--ft-z-notification);
+  max-inline-size: 22rem; padding: var(--ft-space) var(--ft-space); box-sizing: border-box;
+  color: var(--ft-fg); background: var(--ft-bg);
+  border: var(--ft-line) solid var(--ft-border); border-inline-start: 4px solid var(--ft-success); border-radius: var(--ft-curve);
+  box-shadow: var(--ft-shadow-popout);
+}
+
+/* ── 舞台：例頁把 fixed 元件關進一個 position:relative 的框（不開堆疊脈絡）── */
+.ft-stage { position: relative; overflow: hidden; }
+.ft-stage :is(.ft-header, .ft-scrim, .ft-dialog, .ft-drawer, .ft-toast) { position: absolute; }
+
+/* ── 階梯圖（例頁用）────────────────────────────────────────── */
+.ft-ladder { display: grid; grid-template-columns: auto 3rem 13rem 1fr; align-items: center; gap: 2px var(--ft-space); font: var(--ft-mono-sm)/1.5 var(--ft-font-mono); color: var(--ft-fg-2); }
+.ft-ladder dt { color: var(--ft-fg); }
+.ft-ladder dd { margin: 0; }
+.ft-ladder__bar { display: block; block-size: 8px; background: var(--ft-accent); border-radius: 2px; }
+
+@media (forced-colors: active) {
+  .ft-option[aria-selected="true"] { forced-color-adjust: none; color: HighlightText; background: Highlight; box-shadow: none; }
+  .ft-btn--solid { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; }
+  .ft-btn:focus-visible, .ft-option.is-focus-visible { outline-color: Highlight; }
+  .ft-overlay, .ft-dialog, .ft-toast, .ft-tooltip { border-color: CanvasText; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ft-btn, .ft-option { transition: background-color .15s ease-in-out; }
+}

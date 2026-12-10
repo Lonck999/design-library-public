@@ -1,0 +1,79 @@
+/**
+ * Typing Mono — Typography Tokens
+ * 
+ * 全等寬設計，只有兩個字體：
+ * - Roboto Mono：主字體，程式碼 / 打字文字 / 按鈕
+ * - Lexend Deca：品牌標題（monkeytype logo 旁的 "monkey see"）
+ * 
+ * 這是 terminal-mono 風格的核心：「整個介面都是終端機」
+ */
+
+:root {
+  /* ─────────────────────────────────────────────────────────────
+     Font Stacks
+     ───────────────────────────────────────────────────────────── */
+  --tm-font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --tm-font-display: 'Lexend Deca', system-ui, sans-serif;
+
+  /* ─────────────────────────────────────────────────────────────
+     Scale — 原站實測值
+     ───────────────────────────────────────────────────────────── */
+  --tm-text-xs: 12px;    /* 按鈕、小標籤 */
+  --tm-text-sm: 14px;    /* 次要文字 */
+  --tm-text-base: 16px;  /* body、連結 */
+  --tm-text-lg: 20px;    /* 重要提示 */
+  --tm-text-xl: 24px;    /* 小標題 */
+  --tm-text-2xl: 32px;   /* h1、品牌名 */
+
+  /* ─────────────────────────────────────────────────────────────
+     Line Heights
+     ───────────────────────────────────────────────────────────── */
+  --tm-leading-tight: 1.0;    /* 標題，緊湊 */
+  --tm-leading-normal: 1.25;  /* body、打字區 */
+  --tm-leading-relaxed: 1.5;  /* 長段落（說明文字） */
+
+  /* ─────────────────────────────────────────────────────────────
+     Font Weights
+     ───────────────────────────────────────────────────────────── */
+  --tm-weight-normal: 400;
+  --tm-weight-medium: 500;
+  --tm-weight-bold: 700;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   Base Typography Styles
+   ───────────────────────────────────────────────────────────────── */
+
+body, .tm-body {
+  font-family: var(--tm-font-mono);
+  font-size: var(--tm-text-base);
+  font-weight: var(--tm-weight-normal);
+  line-height: var(--tm-leading-normal);
+  color: var(--tm-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, .tm-h1 {
+  font-family: var(--tm-font-display);
+  font-size: var(--tm-text-2xl);
+  font-weight: var(--tm-weight-normal);
+  line-height: var(--tm-leading-tight);
+  letter-spacing: -0.01em;
+}
+
+h2, .tm-h2 {
+  font-family: var(--tm-font-mono);
+  font-size: var(--tm-text-xl);
+  font-weight: var(--tm-weight-medium);
+  line-height: var(--tm-leading-tight);
+}
+
+/* 打字區文字 — 這是核心 */
+.tm-typing {
+  font-family: var(--tm-font-mono);
+  font-size: var(--tm-text-2xl);
+  font-weight: var(--tm-weight-normal);
+  line-height: var(--tm-leading-normal);
+  letter-spacing: 0.02em;  /* 等寬字微微加寬，提高可讀性 */
+}

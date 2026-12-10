@@ -1,0 +1,70 @@
+/* ══════════════════════════════════════════════════════════════
+   Dash Hang — 清單記號（全 bundle 唯一宣告記號的地方，不進 layer）
+   原站 ia.net：`ul{list-style:"– ";padding:0}` ＋ `ul{margin:… 1.1em}` —— 記號字串全站一條，好；
+   但左邊距 1.1em 是手打的，跟記號實際寬度（iA Sans 的 "– " ＝ 0.873em）沒關係 ⇒
+   記號左緣比段落左緣往右偏 3px（1280）／4.5px（390）（scripts/_im-orig-2026-12-08.mjs B）。
+   本份：記號字串與它的寬度放在一起，左邊距直接讀寬度 ⇒ 記號左緣＝段落左緣（主張 H1／H2，像素量）。
+
+   清單的角色決定記號：
+     ul（正文）         "– "            懸掛：左邊距＝記號寬
+     ol（正文）         decimal          數字靠右對齊在內容左緣（瀏覽器的 outside 記號本來就這樣）；
+                                         一位數的 "1. " 剛好懸到段落左緣，兩位數多出的一位伸進左側留白
+     [data-list="plain"] 不畫記號        導覽、卡片裡的連結清單；仍是清單（HTML 補 role="list"，見 README）
+     .dh-notes ol       counter ＋ ::before  註腳：粗體 sans 數字浮在左邊、固定寬（::marker 不能設寬度／字族以外的版面）
+
+   🔴 --dh-hang 是用 iA Writer Quattro 量的（"– " ＝ 0.6em ＋ 0.45em 空白 ＝ 1.05em）。換字型 ⇒ 重量、改這一行。
+   🔴 左邊距只准讀 token：元件不准自己寫 ul 的 margin／padding-inline-start（主張 A2）。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --dh-marker-ul: "– ";
+  --dh-hang: 1.05em;          /* = "– " 在 iA Writer Quattro 的寬度 */
+  --dh-hang-ol: 1.65em;       /* = "1. "（一位數記號）的寬度 */
+  --dh-marker-ink: currentColor;   /* 原站記號色＝字色（computed 兩種主題都相同）—— 想要淡一點的記號，改這個 token，不改元件 */
+  --dh-marker-weight: inherit;
+  --dh-note-hang: 1.25em;     /* 註腳數字欄寬（原站 width 1.25em ＋ margin-left -1.25em）*/
+}
+
+.dh-prose ul:not([data-list]) {
+  list-style-type: var(--dh-marker-ul);
+  list-style-position: outside;
+  padding: 0;
+  margin-inline-start: var(--dh-hang);
+}
+.dh-prose ol:not([data-list]) {
+  list-style-type: decimal;
+  list-style-position: outside;
+  padding: 0;
+  margin-inline-start: var(--dh-hang-ol);
+}
+.dh-prose :is(ul, ol):not([data-list]) > li::marker {
+  color: var(--dh-marker-ink);
+  font-weight: var(--dh-marker-weight);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 正文規則都帶 :not([data-list]) ⇒ 正文裡的 plain 清單不會被權重較高的正文規則畫回記號（不靠權重贏）
+   不畫記號、但仍是清單：用空字串而不是 none —— 語意交給 HTML 的 role="list"（Safari 對 none 的處理本份沒量，見 README）*/
+[data-list="plain"] {
+  list-style-type: "";
+  padding: 0;
+  margin-inline-start: 0;
+}
+
+/* 註腳：::marker 給不了「固定寬＋浮動」，改 counter ＋ ::before */
+.dh-notes ol {
+  list-style-type: "";
+  counter-reset: dh-note;
+  padding: 0 0 0 var(--dh-note-hang);
+  margin: 0;
+}
+.dh-notes ol > li { counter-increment: dh-note; }
+.dh-notes ol > li::before {
+  content: counter(dh-note);
+  float: inline-start;
+  inline-size: var(--dh-note-hang);
+  margin-inline-start: calc(-1 * var(--dh-note-hang));
+  font-family: var(--dh-font);
+  font-weight: 700;
+  font-variant-numeric: oldstyle-nums;
+  color: var(--dh-marker-ink);
+}

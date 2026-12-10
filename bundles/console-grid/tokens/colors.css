@@ -1,0 +1,117 @@
+/* ==========================================================
+   Console Grid — 色彩 token
+   拆解自 cloudscape.design（AWS Cloudscape Design System）
+   擷取日期：2026-09-08
+
+   對比全部用 WCAG 公式實算（scripts/_cg-contrast.py），非目測。
+   ========================================================== */
+
+:root {
+  /* ---------- 中性色階 21 階 ----------
+     資料密集介面需要這麼多階，是因為分層全靠底色微差。
+     行銷頁只需要「底 / 卡片 / 邊框」三階就夠。 */
+  --cg-neutral-50:   #FCFCFD;
+  --cg-neutral-100:  #F9F9FA;
+  --cg-neutral-150:  #F6F6F9;
+  --cg-neutral-200:  #F3F3F7;
+  --cg-neutral-250:  #EBEBF0;
+  --cg-neutral-300:  #DEDEE3;
+  --cg-neutral-350:  #C6C6CD;
+  --cg-neutral-400:  #B4B4BB;
+  --cg-neutral-450:  #A4A4AD;
+  --cg-neutral-500:  #8C8C94;
+  --cg-neutral-550:  #72747E;
+  --cg-neutral-600:  #656871;
+  --cg-neutral-650:  #424650;
+  --cg-neutral-700:  #333843;
+  --cg-neutral-750:  #232B37;
+  --cg-neutral-800:  #1B232D;
+  --cg-neutral-850:  #161D26;
+  --cg-neutral-900:  #131920;
+  --cg-neutral-950:  #0F141A;
+  --cg-neutral-1000: #06080A;
+
+  /* ---------- 主色階 ---------- */
+  --cg-primary-50:   #F0FBFF;
+  --cg-primary-100:  #D1F1FF;
+  --cg-primary-200:  #B8E7FF;
+  --cg-primary-300:  #75CFFF;
+  --cg-primary-400:  #42B4FF;
+  --cg-primary-500:  #0099FF;
+  --cg-primary-600:  #006CE0;
+  --cg-primary-700:  #004A9E;
+  --cg-primary-800:  #003B8F;
+  --cg-primary-900:  #002B66;
+  --cg-primary-950:  #00204D;
+  --cg-primary-1000: #001129;
+
+  /* ---------- 語意底色 ----------
+     ⚠ 頁面底比容器底「暗」，不是反過來。
+       表格是主角，所以表格底用最亮的白，周圍全部退後。
+       這是它與行銷頁最大的視覺差異。 */
+  --cg-bg-page:      var(--cg-neutral-150);  /* #F6F6F9 */
+  --cg-bg-raised:    #FFFFFF;                /* 容器 / 表格底 */
+  --cg-bg-shaded:    var(--cg-neutral-150);  /* 強調欄底 */
+  --cg-bg-input:     #FFFFFF;
+  --cg-bg-inverse:   var(--cg-neutral-950);
+  --cg-row-hover:    var(--cg-neutral-200);  /* #F3F3F7 */
+  --cg-row-selected: var(--cg-primary-50);   /* #F0FBFF */
+
+  /* ---------- 邊框 ----------
+     兩階：主分隔線用 350，欄內次級分隔線用 250。
+     資料密集介面的「分層」靠這兩階，不靠陰影。 */
+  --cg-border:        var(--cg-neutral-350);  /* #C6C6CD */
+  --cg-border-subtle: var(--cg-neutral-250);  /* #EBEBF0 */
+  --cg-border-strong: var(--cg-neutral-500);  /* 輸入框 */
+
+  /* ---------- 文字 ---------- */
+  --cg-text:          var(--cg-neutral-950);  /* 18.50 on 白  AAA */
+  --cg-text-subtle:   var(--cg-neutral-650);  /*  9.44 on 白  AAA */
+  --cg-text-col-head: var(--cg-neutral-650);  /* 欄位標題同次要文字 */
+  --cg-text-inverse:  #FFFFFF;
+
+  /* 🔴 禁用色 #B4B4BB on 白 = 2.06，不達 AA。
+     這是原站的值（--color-text-interactive-disabled → neutral-400）。
+     WCAG 2.x 對 disabled 元素無對比要求，所以「不算違規」，
+     但不代表使用者看得清楚。
+     需要無障礙合規時改用下面那行（neutral-550，4.72，AA）。 */
+  --cg-text-disabled: var(--cg-neutral-400);
+  /* --cg-text-disabled: var(--cg-neutral-550); */
+
+  /* ---------- 互動 ---------- */
+  --cg-link:        var(--cg-primary-600);   /* 4.97 on 白  AA */
+  --cg-link-hover:  var(--cg-primary-900);   /* 13.66 on 白 AAA */
+  --cg-primary:     var(--cg-primary-600);
+  --cg-primary-hover: var(--cg-primary-900);
+  --cg-primary-subtle: var(--cg-primary-50);
+  --cg-focus:       var(--cg-primary-600);
+
+  /* ---------- 狀態 ----------
+     ⚠ 三個狀態色都取「深階」而非鮮豔階，因為它們是文字色。
+       警告尤其明顯：warning-600 #F2B100 在白底上只有 1.90（FAIL），
+       所以文字用 warning-900 #855900（6.13，AA）。
+       黃色系一定要往深階取文字色。 */
+  --cg-status-danger:   #DB0000;  /* 5.23 AA */
+  --cg-status-success:  #00802F;  /* 5.09 AA */
+  --cg-status-warning:  #855900;  /* 6.13 AA */
+  --cg-status-info:     var(--cg-primary-600);
+  --cg-status-inactive: var(--cg-neutral-600);
+
+  /* 狀態底色：極淡，用來當整列或整格的底，文字仍讀得清楚 */
+  --cg-status-danger-bg:  #FFF5F5;
+  --cg-status-success-bg: #EFFFF1;
+  --cg-status-warning-bg: #FFFEF0;
+  --cg-status-info-bg:    var(--cg-primary-50);
+
+  /* ---------- 陰影 ----------
+     全套只有 4 類，用途嚴格區分：
+       container    浮起的面（兩層：1px 描邊 + 8px 擴散）
+       sticky       黏在頂端的列，往下打
+       sticky-col-* 黏在側邊的欄，往「內容那一側」打
+     ⚠ sticky 欄的兩個陰影方向相反且不對稱
+       （first 用 #000716、last 用 #001C24），這是原站的值。 */
+  --cg-shadow-container:       0px 0px 1px 1px #E9EBED, 0px 1px 8px 2px #0007161F;
+  --cg-shadow-sticky:          0px 4px 8px 1px #0007161A;
+  --cg-shadow-sticky-col-first: 4px 0px 8px 1px #0007161A;
+  --cg-shadow-sticky-col-last: -4px 0px 8px 1px #001C241A;
+}

@@ -1,0 +1,25 @@
+/* ══════════════════════════════════════════════════════════════
+   Pixel Glove — 色彩（NES.css 原站色，逐字；原站沒有 CSS 變數，值從 nes.min.css 原文抄）
+   原站白字配主色鈕對比不到 AA（#FFF on #209CEE 2.98、on #92CC41 2.0、on #E76E55 3.0）
+   ⇒ 本份四色鈕一律用墨色字（--pg-on-color），底色不改（識別度在底色）。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  color-scheme: light;
+  --pg-page: #FFFFFF;
+  --pg-ink: #212529;
+  --pg-line: #000000;
+  --pg-dark: #212529;
+  --pg-on-dark: #FFFFFF;
+  --pg-hover: #E7E7E7;
+  --pg-shade: #ADAFBC;          /* 白鈕右下內陰影 */
+  --pg-disabled: #D3D3D3;
+  --pg-link: #006BB3;           /* 原站 a{#007bff} 是 bootstrap 殘留；改用主色的深階（原站 primary:active 陰影色）*/
+
+  --pg-primary: #209CEE;   --pg-primary-hover: #108DE0;   --pg-primary-shade: #006BB3;
+  --pg-success: #92CC41;   --pg-success-hover: #76C442;   --pg-success-shade: #4AA52E;
+  --pg-warning: #F7D51D;   --pg-warning-hover: #F2C409;   --pg-warning-shade: #E59400;
+  --pg-error:   #E76E55;   --pg-error-hover:   #CE372B;   --pg-error-shade:   #8C2022;
+  --pg-on-color: #212529;
+
+  --pg-px: 4px;                  /* 一個「像素」：邊框、陰影、位移都用它的倍數 */
+}

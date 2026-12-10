@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>為什麼你的網站不需要那麼多裝飾 — Brutalist Raw</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+</head>
+<body>
+
+<a class="ds-skip" href="#main">跳至主要內容</a>
+
+<div class="ds-container">
+
+  <div id="nav"></div>
+  <div id="crumb"></div>
+
+  <main id="main">
+
+    <article>
+      <!-- ⚠ h1 用 .ds-h1，字級隨斷點變：<480px 是 63px，以上才 105px。
+           h2 用 .ds-h2--sub（32px）—— probe-pages 實測原站內頁的 h2
+           全部是這一級，47px 那級只用在極少數大標。 -->
+      <h1 class="ds-h1">為什麼你的網站<br>不需要那麼多裝飾</h1>
+
+      <p class="ds-muted" style="margin-bottom:var(--space-xl)">
+        2026-08-20 · 約 8 分鐘 · <span id="tags"></span>
+      </p>
+
+      <div class="ds-prose">
+
+        <p>
+          過去幾年前端的預設做法是：先鋪一層卡片、加上圓角、疊個陰影、放幾個圖示，
+          然後在上面填內容。這篇想討論的是<strong>把這些全部拿掉之後會發生什麼事</strong>。
+        </p>
+
+        <blockquote class="br-quote">
+          Raw content true to its construction.<br>
+          網頁的原始材料是 HTML、CSS、JavaScript，設計不該掩蓋這件事。
+        </blockquote>
+
+        <h2 class="ds-h2 ds-h2--sub">裝飾在遮什麼</h2>
+
+        <p>
+          陰影和圓角最常見的用途是「把東西分開」——這張卡片跟那張卡片不一樣。
+          但如果內容本身的層級夠清楚，你根本不需要框線來輔助分辨。
+        </p>
+
+        <p>
+          這頁的 h1 是 105px，內文是 21px，差五倍。
+          你一眼就知道哪個是標題，<strong>不需要任何框線或色塊來強化</strong>。
+          這個比例本身就是設計。
+        </p>
+
+        <h3 class="ds-h3">可以拿掉的東西</h3>
+
+        <ul>
+          <li>卡片外框（用留白區隔就好）</li>
+          <li>陰影（除非真的要表達層疊關係）</li>
+          <li>圓角（沒有任何功能性用途）</li>
+          <li>圖示（文字標籤永遠比較明確）</li>
+          <li>捲動動畫（會延遲使用者讀到內容的時間）</li>
+        </ul>
+
+        <h2 class="ds-h2 ds-h2--sub">不能拿掉的東西</h2>
+
+        <p>
+          有些東西看起來像裝飾，其實是功能。<strong>連結的底線就是最好的例子。</strong>
+        </p>
+
+        <p>
+          很多設計會把 <code>text-decoration: none</code> 加上去，理由是「比較乾淨」。
+          但底線是使用者判斷「這裡可以點」的主要線索，
+          對色盲使用者來說更是唯一的線索——他們看不出藍色和黑色的差別。
+        </p>
+
+        <p>
+          拿掉底線省下的視覺雜訊很少，付出的代價是<a href="#">一部分人無法使用你的網站</a>。
+        </p>
+
+        <h3 class="ds-h3">其他不能省的</h3>
+
+        <ul>
+          <li>焦點狀態（鍵盤使用者靠它導航）</li>
+          <li>按鈕要長得像按鈕（不要用 div 假裝）</li>
+          <li>足夠的對比度</li>
+          <li>可讀的字級（這頁是 21px）</li>
+        </ul>
+
+        <div id="figure"></div>
+
+        <h2 class="ds-h2 ds-h2--sub">實際做起來會怎樣</h2>
+
+        <p>
+          你會發現寫的 CSS 少很多。沒有 <code>box-shadow</code> 要調、
+          沒有 <code>border-radius</code> 要統一、沒有漸層要對齊。
+          剩下的只有排版和間距這兩件事，而它們本來就是最難的。
+        </p>
+
+        <p>
+          另一個副作用是<strong>內容品質會變得非常明顯</strong>。
+          少了裝飾遮掩，寫得不好的文案無所遁形。
+          這對某些網站是壞消息，對真的有東西要說的網站是好消息。
+        </p>
+
+        <div class="br-invert">
+          <p style="margin:0">
+            這是反轉區塊。淺底深字，連結色自動切換成<a href="#">深藍</a>。
+            用來強調段落，不需要卡片或陰影。
+          </p>
+        </div>
+
+        <h2 class="ds-h2 ds-h2--sub">什麼時候不該用</h2>
+
+        <p>
+          這個風格不適合需要引導使用者完成流程的產品介面。
+          沒有視覺層級可以指路，使用者會不知道下一步該點哪裡。
+        </p>
+
+        <p>
+          它適合的是<strong>內容是唯一主角</strong>的場合：技術文件、宣言型長文、個人網站。
+        </p>
+
+      </div>
+    </article>
+
+    <hr>
+
+    <h2 class="ds-h3">延伸閱讀</h2>
+    <div style="display:grid;gap:var(--space-lg);margin-bottom:var(--space-2xl)" id="related"></div>
+
+    <hr>
+
+    <div style="display:flex;gap:var(--space-lg);flex-wrap:wrap" id="pager"></div>
+
+  </main>
+
+  <footer style="margin-top:var(--space-2xl);padding-top:var(--space-lg);border-top:1px solid var(--color-border-subtle)">
+    <p class="ds-muted" style="margin:0">
+      Brutalist Raw Design System · 拆解自 brutalist-web.design
+    </p>
+  </footer>
+
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var B = BrutalistRaw, $ = function (s) { return document.querySelector(s); };
+
+  $('#nav').innerHTML = B.Nav({
+    items:[{ label:'首頁', href:'#' }, { label:'文章', href:'#' },
+           { label:'原則', href:'#' }, { label:'關於', href:'#' }]
+  });
+
+  $('#crumb').innerHTML = B.Breadcrumb({
+    items:[{ label:'首頁', href:'#' }, { label:'文章', href:'#' }, { label:'不需要那麼多裝飾' }]
+  });
+
+  $('#tags').innerHTML = B.Tag({ label:'設計' }) + ' ' + B.Tag({ label:'CSS' });
+
+  $('#figure').innerHTML =
+    '<figure class="br-figure" tabindex="0">' +
+    '<div style="border:1px solid var(--color-border);padding:var(--space-2xl);text-align:center;font-size:var(--text-body-sm);color:var(--color-ink-muted)">' +
+    '［圖片位置：一張沒有圓角、沒有陰影的圖］</div>' +
+    '<figcaption>圖說用襯線體。圖片本身不加任何框飾，只有取得焦點時會出現光暈——那是可及性需求，不是裝飾。</figcaption>' +
+    '</figure>';
+
+  $('#related').innerHTML =
+    B.Card({ title:'Content is readable on all devices', href:'#', tag:'原則',
+      body:'不要為了視覺效果犧牲可讀性。' }) +
+    B.Card({ title:'Performance is a feature', href:'#', tag:'原則',
+      body:'不下載 web font，零載入時間，任何裝置都能立刻算繪。' });
+
+  $('#pager').innerHTML =
+    B.Button({ label:'← 上一篇', variant:'outline', href:'#' }) +
+    B.Button({ label:'下一篇 →', variant:'outline', href:'#' });
+
+  B.theme.restore();
+})();
+</script>
+</body>
+</html>

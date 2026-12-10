@@ -1,0 +1,80 @@
+/* ==========================================================
+   Tonal Lift — Elevation（層級）
+   拆解自 beercss.com（Beer CSS 5.0.3，capturedAt 2026-09-05）
+
+   ## 🔴 這是這套系統最該讀的一支
+
+   M3 的層級是**兩個機制同時作用**，不是只有陰影：
+
+     ① 色調（tonal）：元件底色往色調梯上爬一階
+     ② 陰影（shadow）：--tl-elevate1/2/3
+
+   實測原站 `article`（卡片）同時做了兩件事：
+
+     background-color: var(--surface-container-low);   ← 色調升一階
+     box-shadow: var(--elevate1);                      ← 陰影升一階
+
+   ⚠ **只做陰影不做色調，是這套系統最常見的誤用。**
+     那會退回成「Bootstrap 加了個陰影」——因為 M3 的陰影很淡
+     （elevate1 只有 2px 模糊），真正把層級撐開的是色調差。
+
+   ## 只有三階，不是無限階
+
+   實測整份 beer.css 只定義 elevate1/2/3，對應三個 class：
+     .small-elevate / .elevate  → elevate1
+     .medium-elevate            → elevate2
+     .large-elevate             → elevate3
+
+   ⚠ 不要自己加第四階。M3 的層級是語意的（卡片 / 浮動按鈕 / 對話框），
+     不是「想要多明顯就調多大」。階數一多，使用者就分不出主次。
+   ========================================================== */
+
+:root {
+  /* ---------- 三階陰影 ----------
+     實測原值（rem 制，跟著 --tl-size 縮放）：
+       elevate1  0 .125rem .125rem 0  rgb(0 0 0 / .32)
+       elevate2  0 .25rem  .5rem   0  rgb(0 0 0 / .4)
+       elevate3  0 .375rem .75rem  0  rgb(0 0 0 / .48)
+
+     🔴 三個數字**同時**放大：y 位移、模糊半徑、不透明度。
+        這是「離頁面越遠，影子越大越糊越濃」的物理直覺。
+        只放大其中一個（例如只加深顏色）會得到「髒」而不是「高」。
+
+     ⚠ 沒有 spread（第四個值恆為 0），也沒有第二層環境光陰影。
+        M3 在這裡刻意比 Material 2 收斂——M2 的雙層陰影在深色模式
+        會糊成一團。 */
+  --tl-elevate1: 0 .125rem .125rem 0 rgb(0 0 0 / .32);
+  --tl-elevate2: 0 .25rem  .5rem   0 rgb(0 0 0 / .4);
+  --tl-elevate3: 0 .375rem .75rem  0 rgb(0 0 0 / .48);
+
+  /* ---------- 動效速度 ----------
+     實測原站四階，元件轉場一律引用這些值而非寫死秒數。
+     ⚠ speed3 (.3s) 是元件形變（圓角、padding、transform）的預設，
+       speed1 (.1s) 只用在按鈕這種需要「立刻回應」的地方。 */
+  --tl-speed1: .1s;
+  --tl-speed2: .2s;
+  --tl-speed3: .3s;
+  --tl-speed4: .4s;
+}
+
+/* ---------- 層級工具類 ----------
+   ⚠ 原站用 !important，因為這些是覆寫用的工具類，
+     必須贏過元件自己的 box-shadow。這裡保留同樣行為。 */
+.tl-elevate-1 { box-shadow: var(--tl-elevate1) !important; }
+.tl-elevate-2 { box-shadow: var(--tl-elevate2) !important; }
+.tl-elevate-3 { box-shadow: var(--tl-elevate3) !important; }
+.tl-elevate-0 { box-shadow: none !important; }
+
+/* ---------- 色調層級工具類 ----------
+   🔴 這幾個才是 M3 的靈魂。搭配上面的陰影一起用：
+
+     <div class="tl-surface-2 tl-elevate-1">   ← 卡片
+     <div class="tl-surface-4 tl-elevate-3">   ← 對話框
+
+   數字對應色調梯的階數，不是陰影階數——兩者可以不同步，
+   但方向必須一致（色調高的，陰影不能比色調低的淺）。 */
+.tl-surface-0 { background-color: var(--tl-surface-container-lowest); color: var(--tl-on-surface); }
+.tl-surface-1 { background-color: var(--tl-surface-container-low);    color: var(--tl-on-surface); }
+.tl-surface-2 { background-color: var(--tl-surface-container);        color: var(--tl-on-surface); }
+.tl-surface-3 { background-color: var(--tl-surface-container-high);   color: var(--tl-on-surface); }
+.tl-surface-4 { background-color: var(--tl-surface-container-highest);color: var(--tl-on-surface); }

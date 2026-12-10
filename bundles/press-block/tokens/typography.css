@@ -1,0 +1,79 @@
+/* ==========================================================
+   Press Block — Typography
+
+   原站字體：**DM Sans**（實測 261 個元素使用，佔絕對多數）
+   等寬只有 4 個元素用到，且是系統等寬堆疊，不是自訂字體。
+
+   ⚠ 與 section-broadsheet（aeon）不同：
+     aeon 用的 Academica / Atlas Grotesk 是商業授權，不能打包；
+     **DM Sans 是 SIL OFL 授權，可以合法內嵌**，
+     所以本 bundle 有內嵌字型、沒有 .no-webfonts 標記。
+
+   ── 來源 ──────────────────────────────────────────────────
+   字級、字重、行高全部來自 captures/neobrutalism/computed.json
+   的 typography.elements（實測算繪值）。
+   ========================================================== */
+
+:root {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system,
+               'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+               'Liberation Mono', 'Courier New', monospace;
+
+  /* ---------- 🔴 兩段式字重（原站原文變數） ----------
+     --heading-font-weight: 700  ← 標題一律 Bold
+     --base-font-weight:    500  ← 內文 Medium，**不是 400**
+
+     這是識別度的一部分：整站沒有 Regular(400)。
+     內文用 500 讓文字在高彩度色塊上仍然站得住，
+     與 2px 黑框的視覺重量相稱。字重調回 400 會立刻鬆掉。 */
+  --heading-font-weight: 700;
+  --base-font-weight: 500;
+
+  /* ---------- 字級（computed.json 實測） ---------- */
+  --text-h1: 48px;   /* 實測 48px / 700 / line-height 72px（比 1.5）*/
+  --text-h2: 48px;   /* 實測 48px / 700 / line-height 48px（比 1.0）*/
+  --text-h3: 18px;   /* 實測 18px / 700 / line-height 28px（比 1.56）*/
+  --text-h4: 14px;   /* 實測 14px / 700 / line-height 20px（比 1.43）*/
+  --text-body: 20px; /* 實測 20px / 500 / line-height 28px（比 1.4）*/
+  --text-sm: 14px;   /* 連結、次要文字 */
+  --text-btn: 16px;  /* 實測 16px / 700 / line-height 24px */
+
+  --leading-tight: 1;
+  --leading-snug: 1.4;
+  --leading-normal: 1.5;
+}
+
+/* ⚠ 實測到的行高有一個反直覺處：
+   h1 是 48px/72px（比 1.5，很鬆），h2 卻是 48px/48px（比 1.0，很緊）。
+   同樣 48px 字級、行高差 24px。
+
+   這**不是**擷取錯誤 —— 兩者角色不同：
+   h1 是頁面唯一大標（實測 count=1）通常單行，行高鬆不影響；
+   h2 有 5 個，是段落分隔標題，多行時要緊成字塊。
+   （page-patterns.json 實測首頁 h1×1 / h2×5 / h3×12 / h4×11）*/
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: var(--base-font-weight);
+  line-height: var(--leading-snug);
+  color: var(--foreground);
+  background: var(--background);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: var(--heading-font-weight);
+  margin: 0;
+}
+
+h1 { font-size: var(--text-h1); line-height: 72px; }
+h2 { font-size: var(--text-h2); line-height: 48px; }
+h3 { font-size: var(--text-h3); line-height: 28px; }
+h4 { font-size: var(--text-h4); line-height: 20px; }
+
+p { font-size: var(--text-body); line-height: 28px; margin: 0 0 var(--space-6); }
+a { font-size: var(--text-sm); font-weight: var(--base-font-weight); color: inherit; }
+
+code, kbd, pre, samp { font-family: var(--font-mono); }

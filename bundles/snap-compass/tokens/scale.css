@@ -1,0 +1,78 @@
+/* ══════════════════════════════════════════════════════════════
+   Snap Compass — 尺標
+   拆解自 chrome.dev/carousel，擷取 2026-10-05
+
+   extract 實測：間距基數 4（信心 0.92，樣本 7）尺標 [4,8,16,24,45,64,135]
+   圓角 base 8（信心 0.98）階 [0,5,16] ＋ pill
+
+   ⚠️ 45 / 135 不是尺標的一階：
+     45px  是 ::scroll-marker-group 的 block-size 44px 量到的鄰值
+     135px 是卡片內 figcaption 的 padding 合成值
+     ⇒ 不假裝它們是間距階（G-7：量到的才寫實測）。
+
+   🔴 原站的間距全部走 Open Props 的 --size-N（[繼承]）。
+      實測對照：--size-2=.5rem(8) / --size-3=1rem(16) / --size-5=1.5rem(24)
+      / --size-7=2rem(32) / --size-8=3rem(48) / --size-9=4rem(64)
+      所以 4px 基數是對的，但那是 Open Props 的尺標不是本站的。
+
+   ── 本份真正該講的尺寸只有兩個，而它們是無障礙需求不是美感 ──
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ---------- 間距（[繼承] Open Props --size-N 的實測值）---------- */
+  --sc-space-3xs: 4px;
+  --sc-space-2xs: 8px;
+  --sc-space-xs:  12px;
+  --sc-space-s:   16px;
+  --sc-space-m:   24px;
+  --sc-space-l:   32px;
+  --sc-space-xl:  48px;
+  --sc-space-2xl: 64px;
+
+  /* ---------- 圓角 ---------- */
+  --sc-radius-1: 5px;      /* 小標籤，實測 5px */
+  --sc-radius-2: 8px;
+  --sc-radius-3: 16px;     /* 卡片，實測 16px */
+  --sc-radius-round: 1e5px;/* 控件全圓，實測 computed 100000px */
+
+  /* ══════════════════════════════════════════════════════════
+     🔴 控件尺寸 —— 這兩個值不可調小，理由是無障礙不是視覺
+     ══════════════════════════════════════════════════════════ */
+
+  /* 方向鍵 44x44（實測 computed width/height 都是 44px）。
+     🔴 44px 是 WCAG 2.5.5 Target Size (Enhanced) 的最小值。
+        偽元素一樣要被手指點到 —— 它不是裝飾。
+     ⚠️ ::scroll-marker-group 的 block-size 也實測為 44px，
+        兩者對齊不是巧合：整條控件帶就是一個觸控列。 */
+  --sc-ctrl-size: 44px;
+
+  /* 圓點 14x14（實測）。grid-auto-columns 用 --size-3(16px) ＋ gap --size-2(8px)。
+     🔴 圓點本身 14px 小於 44px，但它的**可點區域**由
+        scroll-marker-group 的 44px 高度 ＋ padding 5px/10px 撐出來 ——
+        視覺小、命中區大。這是本份最容易抄壞的一格：
+        把 group 的高度拿掉，圓點就變成 14px 的點擊目標。 */
+  --sc-dot-size: 14px;
+  --sc-dot-gap: 8px;
+  --sc-dot-track-pad-block: 5px;
+  --sc-dot-track-pad-inline: 10px;
+
+  /* 圓點軌道最大寬（實測 min(90cqi, 210px)）——
+     超過就自己變成可捲的，而那個「可捲」又是 UA 管的。 */
+  --sc-dot-track-max: 210px;
+
+  /* ---------- 版面 ---------- */
+  --sc-measure: 1138px;          /* 實測 containerMaxWidth */
+  --sc-card-inline: 454px;       /* 實測卡片 454x500 */
+  --sc-card-block: 500px;
+  --sc-breakpoint: 1024px;       /* 實測唯一有效斷點（nav 隱藏→顯示） */
+
+  /* ---------- 動作 ----------
+     實測 transition: transform .3s cubic-bezier(.25,0,.3,1) 等 */
+  --sc-ease: cubic-bezier(.25, 0, .3, 1);
+  --sc-ease-spring: cubic-bezier(.5, -.5, .1, 1.5);  /* 原站 --ease-spring-2 近似 */
+  --sc-duration: .3s;
+}
+
+/* 🔴 這兩個值在 forced-colors / 高對比下也不得縮小 —— 不設任何覆寫。
+   （寫出來是為了讓「為什麼這裡沒有 media query」有答案，
+     而不是讓下一個人以為漏了。） */

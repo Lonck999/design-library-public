@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press Ledger — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  /* 僅此頁的展示用樣式，不是設計系統的一部分 */
+  .demo-section { margin-bottom: var(--pl-space-gap-group-to-group-v-default); }
+  .demo-label {
+    font-size: var(--pl-text-body-sm);
+    color: var(--pl-text-subtle);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: var(--pl-space-gap-text-to-element-default);
+    border-bottom: 1px solid var(--pl-border);
+    padding-bottom: var(--pl-space-gap-text-to-element-compact);
+  }
+  .demo-swatches { display: flex; flex-wrap: wrap; gap: var(--pl-space-gap-control-to-control); }
+  .demo-sw {
+    width: 92px; padding: var(--pl-space-control-v-default) var(--pl-space-control-h-compact);
+    font-size: var(--pl-text-xs); border: 1px solid var(--pl-border);
+  }
+  .demo-scale-row {
+    display: flex; align-items: center; gap: var(--pl-space-gap-group-h);
+    font-size: var(--pl-text-body-sm); margin-bottom: 2px;
+  }
+  .demo-bar { background: var(--pl-brand); height: 12px; }
+  .demo-note {
+    background: var(--pl-status-info-bg); color: var(--pl-status-info-text);
+    padding: var(--pl-space-control-v-default) var(--pl-space-control-h-default);
+    border-left: 3px solid var(--pl-status-info-border);
+    font-size: var(--pl-text-body-sm);
+  }
+</style>
+</head>
+<body>
+<div class="pl-page">
+
+  <header class="demo-section">
+    <h1>Press Ledger</h1>
+    <p style="color:var(--pl-text-subtle)">
+      資料密集介面的設計語言 —— 拆解自 patternfly.org（Red Hat PatternFly v6）。
+      識別度在<strong>間距的三層間接</strong>：語意角色 → t-shirt 階 → 數字階。
+    </p>
+    <button type="button" class="pl-btn pl-btn--secondary" onclick="document.documentElement.classList.toggle('pl-theme-light');document.body.classList.toggle('pl-theme-light')">
+      切換淺色模式
+    </button>
+  </header>
+
+  <!-- ============ 1. 密度：本份的招牌 ============ -->
+  <section class="demo-section">
+    <div class="demo-label">1 ・ 密度開關（招牌特徵）</div>
+    <div class="demo-note">
+      🔴 下面兩張表的 HTML <strong>完全相同</strong>，元件也沒有任何參數差異。
+      右邊只是外層多了 <code>class="pl-density-compact"</code>。
+      密度切換改的是「語意角色指向哪一階」，不是改數值。
+    </div>
+
+    <div class="pl-density-demo" style="margin-top:var(--pl-space-gap-group-to-group-v-default)">
+      <div>
+        <div class="demo-label">預設（control-v → sm 8px / control-h → md 16px）</div>
+        <div id="t-default"></div>
+      </div>
+      <div class="pl-density-compact">
+        <div class="demo-label">Compact（control-v → xs 4px / control-h → sm 8px）</div>
+        <div id="t-compact"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. 間距三層 ============ -->
+  <section class="demo-section">
+    <div class="demo-label">2 ・ 間距的三層間接</div>
+    <div id="scale-demo"></div>
+  </section>
+
+  <!-- ============ 3. 完整表格 ============ -->
+  <section class="demo-section">
+    <div class="demo-label">3 ・ 資料表格（斑馬紋 + 排序 + 狀態 + 分頁）</div>
+    <div class="pl-panel">
+      <div id="toolbar"></div>
+      <div id="big-table"></div>
+      <div id="pager"></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. 黏性表頭 ============ -->
+  <section class="demo-section">
+    <div class="demo-label">4 ・ 黏性表頭（捲動看效果）</div>
+    <div id="sticky-table"></div>
+  </section>
+
+  <!-- ============ 5. 按鈕 ============ -->
+  <section class="demo-section">
+    <div class="demo-label">5 ・ 按鈕（水平內距 = action 階，垂直 = control 階）</div>
+    <div class="pl-row" id="buttons"></div>
+  </section>
+
+  <!-- ============ 6. 表單 ============ -->
+  <section class="demo-section">
+    <div class="demo-label">6 ・ 表單控制項</div>
+    <div class="pl-row" style="align-items:flex-start" id="fields"></div>
+  </section>
+
+  <!-- ============ 7. 狀態 ============ -->
+  <section class="demo-section">
+    <div class="demo-label">7 ・ 狀態標籤與圓點</div>
+    <div class="pl-row" id="labels"></div>
+    <p style="margin-top:var(--pl-space-gap-group-v)">
+      <span class="pl-dot pl-dot--success"></span>Running
+      <span style="display:inline-block;width:16px"></span>
+      <span class="pl-dot pl-dot--warning"></span>Degraded
+      <span style="display:inline-block;width:16px"></span>
+      <span class="pl-dot pl-dot--danger"></span>Failed
+    </p>
+    <div class="demo-note" style="margin-top:var(--pl-space-gap-group-v)">
+      ⚠ warning 的<strong>文字色與圖示色不同</strong>：原站文字 token 解析後是
+      #DCA614，對白底對比只有 2.21（未達 AA 4.5）。它在原站主要用於圖示與邊框，
+      那樣是成立的。本份保留原值給圖示（<code>--pl-status-warning-icon</code>），
+      另用同一條橙色階的深階 #9E4A06（對比 6.11）給文字。
+    </div>
+  </section>
+
+  <!-- ============ 8. 色票 ============ -->
+  <section class="demo-section">
+    <div class="demo-label">8 ・ 背景階與文字階</div>
+    <div class="demo-swatches" id="swatches"></div>
+  </section>
+
+  <!-- ============ 9. 數字 ============ -->
+  <section class="demo-section">
+    <div class="demo-label">9 ・ 等寬數字（tabular-nums）對齊</div>
+    <div id="num-table"></div>
+    <div class="demo-note" style="margin-top:var(--pl-space-gap-group-v)">
+      沒有 <code>font-variant-numeric: tabular-nums</code> 的話，
+      比例字型的 1 比 8 窄，小數點就對不齊。
+      ⚠ 原站沒有這組 token（全站只有 5 處 font-variant-numeric），
+      這是本份補的 —— 因為表格 bundle 沒有它不能用。
+    </div>
+  </section>
+
+  <!-- ============ 10. 浮層與說明列表 ============ -->
+  <section class="demo-section">
+    <div class="demo-label">10 ・ 選單浮層（實測 156px / radius 10px）與說明列表</div>
+    <div class="pl-row" style="align-items:flex-start">
+      <div id="menu"></div>
+      <div id="dl" style="flex:1;min-width:260px"></div>
+    </div>
+  </section>
+
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var PL = window.PressLedger;
+
+  var cols = [
+    { label: 'Service' },
+    { label: 'Status' },
+    { label: 'Requests', numeric: true },
+    { label: 'p99 (ms)', numeric: true }
+  ];
+  var rows = [
+    ['api-gateway',  { text: 'Running',  status: 'success' }, '1,284,003', '128'],
+    ['auth-service', { text: 'Degraded', status: 'warning' }, '842,110',   '1,904'],
+    ['billing',      { text: 'Running',  status: 'success' }, '38,207',    '96'],
+    ['search-index', { text: 'Failed',   status: 'danger' },  '0',         '—']
+  ];
+
+  document.getElementById('t-default').innerHTML =
+    PL.Table({ columns: cols, rows: rows, bordered: true });
+  document.getElementById('t-compact').innerHTML =
+    PL.Table({ columns: cols, rows: rows, bordered: true });
+
+  /* 三層間接的視覺化 */
+  var steps = [
+    ['100', 4, 'xs',  'control-v-compact / gap-control-to-control'],
+    ['200', 8, 'sm',  'control-v-default / control-h-compact'],
+    ['300', 16, 'md', 'control-h-default / action-h-compact / gutter'],
+    ['400', 24, 'lg', 'action-h-default / gap-group-to-group-v'],
+    ['500', 32, 'xl', 'action-h-spacious'],
+    ['600', 48, '2xl','gap-group-to-group-h-default'],
+    ['700', 64, '3xl','—'],
+    ['800', 80, '4xl','—']
+  ];
+  document.getElementById('scale-demo').innerHTML =
+    '<table class="pl-table pl-table--striped">' +
+    '<thead><tr>' +
+      '<th class="pl-table__th">L1 數字階</th>' +
+      '<th class="pl-table__th pl-table__th--num">px</th>' +
+      '<th class="pl-table__th">L2 t-shirt</th>' +
+      '<th class="pl-table__th">L3 語意角色（誰指向它）</th>' +
+      '<th class="pl-table__th">比例</th>' +
+    '</tr></thead><tbody>' +
+    steps.map(function (s) {
+      return '<tr>' +
+        '<td class="pl-table__td"><code>--pl-space-' + s[0] + '</code></td>' +
+        '<td class="pl-table__td pl-table__td--num">' + s[1] + '</td>' +
+        '<td class="pl-table__td"><code>' + s[2] + '</code></td>' +
+        '<td class="pl-table__td" style="font-size:var(--pl-text-xs);color:var(--pl-text-subtle)">' + s[3] + '</td>' +
+        '<td class="pl-table__td"><div class="demo-bar" style="width:' + s[1] + 'px"></div></td>' +
+      '</tr>';
+    }).join('') + '</tbody></table>';
+
+  document.getElementById('toolbar').innerHTML = PL.Toolbar({
+    title: 'Deployments',
+    actions: [
+      { text: 'Filter', variant: 'plain' },
+      { text: 'Export', variant: 'secondary' },
+      { text: 'New deployment', variant: 'primary' }
+    ]
+  });
+
+  document.getElementById('big-table').innerHTML = PL.Table({
+    columns: [
+      { label: 'Name', sort: 'ascending' },
+      { label: 'Environment' },
+      { label: 'Status' },
+      { label: 'Replicas', numeric: true, sort: true },
+      { label: 'Updated' }
+    ],
+    rows: [
+      ['checkout-web', 'production', { text: 'Running', status: 'success' }, '12', '2 min ago'],
+      ['checkout-web', 'staging',    { text: 'Running', status: 'success' }, '3',  '18 min ago'],
+      ['ledger-api',   'production', { text: 'Updating', status: 'info' },   '8',  '1 hr ago'],
+      ['ledger-api',   'staging',    { text: 'Degraded', status: 'warning' },'2',  '4 hr ago'],
+      ['report-worker','production', { text: 'Failed',   status: 'danger' }, '0',  '6 hr ago']
+    ],
+    striped: true
+  });
+
+  document.getElementById('pager').innerHTML = PL.Pagination({ page: 1, total: 9, info: '1–5 of 43' });
+
+  var many = [];
+  for (var i = 1; i <= 24; i++) {
+    many.push(['node-' + String(i).padStart(3, '0'),
+      { text: i % 7 === 0 ? 'Draining' : 'Ready', status: i % 7 === 0 ? 'warning' : 'success' },
+      String((i * 1731) % 9000 + 1000),
+      String((i * 37) % 90 + 5) + '%']);
+  }
+  document.getElementById('sticky-table').innerHTML = PL.Table({
+    columns: [{ label: 'Node' }, { label: 'State' }, { label: 'Pods', numeric: true }, { label: 'CPU', numeric: true }],
+    rows: many, sticky: true, striped: true
+  });
+
+  document.getElementById('buttons').innerHTML =
+    PL.Button({ text: 'Primary', variant: 'primary' }) +
+    PL.Button({ text: 'Secondary', variant: 'secondary' }) +
+    PL.Button({ text: 'Plain', variant: 'plain' }) +
+    PL.Button({ text: 'Danger', variant: 'danger' }) +
+    PL.Button({ text: 'Disabled', variant: 'primary', disabled: true });
+
+  document.getElementById('fields').innerHTML =
+    '<div style="flex:1;min-width:200px">' + PL.Field({ label: 'Cluster name', placeholder: 'my-cluster' }) + '</div>' +
+    '<div style="flex:1;min-width:200px">' + PL.Field({ label: 'Namespace', placeholder: 'default', help: '必填', error: true }) + '</div>';
+
+  document.getElementById('labels').innerHTML =
+    PL.Label({ text: 'Success', status: 'success' }) +
+    PL.Label({ text: 'Warning', status: 'warning' }) +
+    PL.Label({ text: 'Danger', status: 'danger' }) +
+    PL.Label({ text: 'Info', status: 'info' }) +
+    PL.Label({ text: 'Neutral', status: 'neutral' });
+
+  var sw = [
+    ['bg-surface', 'var(--pl-bg-surface)', 'var(--pl-text)'],
+    ['bg-page', 'var(--pl-bg-page)', 'var(--pl-text)'],
+    ['bg-raised', 'var(--pl-bg-raised)', 'var(--pl-text)'],
+    ['row-stripe', 'var(--pl-bg-row-stripe)', 'var(--pl-text)'],
+    ['row-hover', 'var(--pl-bg-row-hover)', 'var(--pl-text)'],
+    ['row-selected', 'var(--pl-bg-row-selected)', 'var(--pl-text)'],
+    ['brand', 'var(--pl-brand)', 'var(--pl-on-brand)'],
+    ['bg-inverse', 'var(--pl-bg-inverse)', 'var(--pl-text-inverse)']
+  ];
+  document.getElementById('swatches').innerHTML = sw.map(function (s) {
+    return '<div class="demo-sw" style="background:' + s[1] + ';color:' + s[2] + '">' + s[0] + '</div>';
+  }).join('');
+
+  document.getElementById('num-table').innerHTML = PL.Table({
+    columns: [{ label: 'Account' }, { label: 'Balance', numeric: true }, { label: 'Change', numeric: true }],
+    rows: [
+      ['Operating',  '1,284,003.50', { text: '' }],
+      ['Reserve',    '11.09',        { text: '' }],
+      ['Payroll',    '888,888.88',   { text: '' }],
+      ['Petty cash', '1,111.11',     { text: '' }]
+    ],
+    bordered: true
+  });
+
+  document.getElementById('menu').innerHTML = PL.Menu([
+    { text: 'Edit' }, { text: 'Duplicate' }, '-', { text: 'Delete' }
+  ]);
+
+  document.getElementById('dl').innerHTML = PL.DescList([
+    { term: '風格分類', desc: 'data-dense' },
+    { term: '來源', desc: 'patternfly.org (PatternFly v6)' },
+    { term: '擷取日期', desc: '2026-09-07' },
+    { term: '招牌特徵', desc: '間距三層間接：26 個語意角色 → 8 個 t-shirt 階 → 8 個數字階' },
+    { term: '字型', desc: '不內嵌（.no-webfonts）' }
+  ]);
+})();
+</script>
+</body>
+</html>

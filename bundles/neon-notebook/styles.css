@@ -1,0 +1,77 @@
+/* ==========================================================================
+   neon-notebook — 匯入點
+   拆解自 nerdy.dev（Adam Argyle），擷取於 2026-09-17 CST。
+   風格分類 scroll-linked —— Library 第 2 份。
+
+   用法：
+     <link rel="stylesheet" href="styles.css">
+     <script src="components/components.bundle.js"></script>
+
+   ⚠ 順序有意義：token 先、版面次之、元件再次、動作最後。
+   motion.css 放最後是因為它只加效果不改結構 ——
+   🔴 **整份 motion.css 拿掉，版面與元件完全不受影響**（選配承諾）。
+   verify-motion.mjs 驗的就是這件事。
+   ========================================================================== */
+
+@import url("tokens/colors.css");
+@import url("tokens/fonts.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("components/components.css");
+@import url("components/motion.css");
+
+/* --------------------------------------------------------------------------
+   🔴 .no-webfonts —— 這是「刻意不用網頁字型」的宣告，不是漏做。
+
+   原站實測：@font-face 0 個、字型檔 0 個。
+   font-family 只有兩種堆疊，兩種都是系統字／使用者已安裝的字型：
+     system-ui, sans-serif                        （1021 次）
+     "Dank Mono", …, ui-monospace, …, monospace   （36 次）
+
+   verify-fonts.mjs 的判準是「沒有這個標記、又沒有內嵌字型 → 字型會 404」。
+   有標記代表已確認過，是健康的（對照 foundry-grid 84KB / 0 個 woff2）。
+   -------------------------------------------------------------------------- */
+.no-webfonts {
+  /* 本 bundle 不載入任何 webfont，字體全部來自系統堆疊 */
+  font-family: var(--nn-font-sans);
+}
+
+/* --------------------------------------------------------------------------
+   基礎重設（最小限度）
+   -------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  block-size: 100%;
+  color-scheme: dark light;
+  /* ⚠ 原站明確設 scroll-behavior: auto 而非 smooth。
+     理由推測與捲動驅動動畫有關：平滑捲動會讓動畫在「程式觸發的捲動」期間
+     跑得跟手勢不一致。但這是推測不是原站寫的，所以保留原值不加註解宣稱原因。 */
+  scroll-behavior: auto;
+  /* 目錄錨點跳轉時不要被 sticky 導覽列蓋住 */
+  scroll-padding-block-start: calc(var(--nn-nav-height) + 1rem);
+}
+
+body { margin: 0; min-block-size: 100%; }
+
+img, svg, video { max-inline-size: 100%; block-size: auto; }
+
+/* token 展示表（ui-kit 用） */
+.nn-specimen {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-family: var(--nn-font-mono);
+  font-size: var(--nn-text-1);
+  color: var(--nn-ink-body);
+}
+.nn-specimen th,
+.nn-specimen td {
+  text-align: start;
+  padding: var(--nn-space-2) var(--nn-space-3);
+  border-block-end: 1px solid var(--nn-border);
+}
+.nn-specimen th {
+  color: var(--nn-ink-subtle);
+  font-weight: var(--nn-weight-normal);
+  letter-spacing: var(--nn-tracking-body);
+}

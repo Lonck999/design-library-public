@@ -1,0 +1,86 @@
+/* ==========================================================
+   Foundry Grid Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → spacing → typography
+     （typography 用到 spacing 的 --space-lg）
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/typography.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color .1s ease-out, color .1s ease-out;
+}
+
+html, body { max-width: 100%; overflow-x: hidden; }
+
+/* ⚠ overflow-x: hidden 是必要的保險：
+   展示字用 vw，在極窄視窗下配上長英文字仍可能溢出。
+   原站 .sample-xxl 用 white-space: nowrap 會直接橫向溢出，
+   本 bundle 不照抄那個行為。 */
+
+/* ---------- 連結 ----------
+   實測：a 靜止 #8C8C8C、a:hover #000000，**沒有底線**。
+   ⚠ 無底線 + 3.36 對比，連結在內文中幾乎無法辨識。
+     本 bundle 在**內文情境**補上底線（.fg-prose a），
+     導覽列維持原站的無底線做法。理由見 README。 */
+a {
+  color: var(--color-link);
+  text-decoration: none;
+  transition: var(--motion-fast);
+}
+a:hover { color: var(--color-link-hover); }
+
+/* 內文裡的連結一定要看得出來 */
+.fg-prose a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+.fg-prose a:hover { text-decoration-thickness: 2px; }
+
+/* ---------- 無障礙 ---------- */
+.fg-skip {
+  position: absolute;
+  left: -9999px;
+  /* ⚠ 未聚焦狀態也要設顏色。KNOWN-ISSUES 有一條 WATCH 記著
+     `.ce-skip` 因為沒設顏色而在深色模式變成白底白字。 */
+  background: var(--color-bg);
+  color: var(--color-ink);
+  padding: var(--space-md) var(--space-xl);
+  border: var(--border-width) solid var(--color-border-strong);
+}
+.fg-skip:focus {
+  left: var(--space-xl);
+  top: var(--space-xl);
+  z-index: 99;
+}
+
+/* 全域 focus 樣式。
+   🔴 原站實測 `.button:focus { outline: none }` 且沒補任何替代 ——
+      本 bundle **刻意不照抄**，理由見 README「刻意偏離原站的地方」。 */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- 圖片 ----------
+   ⚠ 圓角 0。全站 233/234 元素是直角，圖片加圓角會破壞網格的硬邊感。 */
+img { max-width: 100%; height: auto; display: block; border-radius: var(--radius-none); }

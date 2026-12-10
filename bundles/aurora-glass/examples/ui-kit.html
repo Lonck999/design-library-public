@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 暗紗合成後的平均色（= --color-bg-flat），不是原站的 #CC4755 --><meta name="theme-color" content="#9E394D">
+<title>Aurora Glass — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit-section { margin: var(--space-3xl) 0; }
+  .kit-label {
+    font-size: var(--text-body-sm); color: var(--color-ink-dim);
+    text-transform: uppercase; letter-spacing: .08em; margin: 0 0 var(--space-sm);
+  }
+  .kit-grid { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); }
+  .kit-swatches { display: flex; flex-wrap: wrap; gap: var(--space-md); }
+  .kit-sw { font-size: var(--text-body-sm); color: var(--color-ink-soft); }
+  .kit-sw i {
+    display: block; width: 92px; height: 56px;
+    border-radius: var(--radius-md); margin-bottom: var(--space-2xs);
+    border: 1px solid var(--glass-border);
+  }
+  .kit-type { display: flex; align-items: baseline; gap: var(--space-lg); margin-bottom: var(--space-md); }
+  .kit-type .kit-label { width: 100px; flex: none; margin: 0; }
+</style>
+</head>
+<body>
+<!-- ⚠ 切換鈕放左下角。右上角是最容易衝突的位置 ——
+     topbar 的 CTA、購物車、使用者選單都習慣擺在那裡，
+     fixed 元素放右上遲早會疊上去（pixel-quest 就撞到 Sign Up）。 -->
+<!-- ⚠ 2026-08-29 修正：這裡原本寫死 inline style
+     `background: var(--color-surface,#fff)`。
+     本 bundle 沒有 --color-surface 這個 token（玻璃層用的是 --glass），
+     所以它一律 fallback 到 #fff —— 白底配 .ag-btn 的白字，對比 1。
+     這是 KNOWN-ISSUES #12「共用 CSS 不能有字面色值」的同型錯誤。
+     改為完全交給 .ag-btn 的玻璃樣式。 -->
+<button id="themeBtn" class="ag-btn" style="position:fixed;bottom:16px;left:16px;z-index:999;font-size:12px;padding:6px 12px">切換主題</button>
+
+
+<a class="ds-skip" href="#main">跳至主要內容</a>
+
+<div class="ds-container ds-container--wide" style="padding-top:var(--space-2xl); padding-bottom:var(--space-4xl)">
+
+  <div class="ds-row" style="margin-bottom:var(--space-2xl)">
+    <h1 class="ds-h1" style="margin:0">Aurora Glass</h1>
+    <div style="margin-left:auto" id="navBox"></div>
+  </div>
+  <p class="ds-muted" style="margin:0 0 var(--space-3xl)">玻璃擬態 · 深度來自折射，不是陰影</p>
+
+  <main id="main">
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Colors</h2>
+      <p class="kit-label">底色漸層三停駐點（整套系統的地基）</p>
+      <div class="kit-swatches" id="swAurora"></div>
+      <p class="kit-label" style="margin-top:var(--space-lg)">玻璃層四階不透明度</p>
+      <div class="kit-swatches" id="swGlass"></div>
+      <p class="kit-label" style="margin-top:var(--space-lg)">文字與狀態</p>
+      <div class="kit-swatches" id="swInk"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Typography</h2>
+      <div class="kit-type"><span class="kit-label">h1 / 40</span><span class="ds-h1" style="margin:0">Aurora</span></div>
+      <div class="kit-type"><span class="kit-label">h2 / 28</span><span class="ds-h2" style="margin:0">Section</span></div>
+      <div class="kit-type"><span class="kit-label">h3 / 20</span><span class="ds-h3" style="margin:0">Subsection</span></div>
+      <div class="kit-type" style="align-items:flex-start">
+        <span class="kit-label">body / 16</span>
+        <p class="ds-prose" style="margin:0">
+          玻璃層上的文字一律加 <code>text-shadow</code>。半透明背景會讓文字邊緣和背景混在一起，
+          一道極淡的陰影能把字「拉」出來。<strong>不要用細字重</strong>——對比本來就不足了。
+        </p>
+      </div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Panel</h2>
+      <p class="kit-label">五個屬性缺一不可：半透明底、高光邊、圓角、淡陰影、backdrop-filter</p>
+      <div id="panelBox"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Button</h2>
+      <p class="kit-label">hover 只加不透明度，不做位移 —— 玻璃是浮著，不是彈跳</p>
+      <div class="ds-row" id="btnRow"></div>
+      <div class="ds-row" id="btnRow2" style="margin-top:var(--space-sm)"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Tag</h2>
+      <div class="ds-row" id="tagRow"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Avatar</h2>
+      <div class="ds-row" id="avatarRow"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Input</h2>
+      <p class="kit-label">focus 時出現綠色光暈（原站唯一的狀態色）</p>
+      <div style="max-width:380px" id="fieldBox"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Motion</h2>
+      <p class="kit-label">⚠ 這套系統的動畫刻意極少 —— 玻璃視覺已經很重，再加動態會變吵</p>
+      <div class="ag-panel" style="display:grid;gap:var(--space-xl);
+           grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+        <div>
+          <p class="kit-label">出現 · .1s（原站唯一）</p>
+          <span class="ag-appear ag-tag">appear</span>
+        </div>
+        <div>
+          <p class="kit-label">光暈脈動 · 狀態提示</p>
+          <span class="ag-tag ag-tag--success ag-glow">Copied</span>
+        </div>
+        <div>
+          <p class="kit-label">底色漸層流動 · 20s</p>
+          <div class="ag-aurora-animate" style="height:44px;border-radius:var(--radius-md);
+               background-image:var(--gradient-page)"></div>
+        </div>
+      </div>
+      <p class="kit-label" style="margin-top:var(--space-md)">
+        ✗ 不要動 backdrop-filter —— 每幀重算模糊會掉到個位數 FPS
+      </p>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Card</h2>
+      <div class="kit-grid" id="cardGrid"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Breadcrumb</h2>
+      <div id="crumbBox"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">CodeBlock</h2>
+      <p class="kit-label">程式碼區塊用較深的底，否則字會和背景糊在一起</p>
+      <div id="codeBox"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var A = AuroraGlass, $ = function (s) { return document.querySelector(s); };
+
+  function sw(el, list) {
+    $(el).innerHTML = list.map(function (c) {
+      return '<span class="kit-sw"><i style="background:' + c[0] + '"></i>' + c[1] + '</span>';
+    }).join('');
+  }
+  sw('#swAurora', [
+    ['var(--color-aurora-1)','#F27121 橘'],
+    ['var(--color-aurora-2)','#E94057 紅'],
+    ['var(--color-aurora-3)','#8A2387 紫'],
+    ['var(--gradient-page)','漸層 320deg']
+  ]);
+  sw('#swGlass', [
+    ['var(--glass-subtle)','subtle .10'],
+    ['var(--glass)','glass .20'],
+    ['var(--glass-strong)','strong .40'],
+    ['var(--glass-solid)','solid .60']
+  ]);
+  sw('#swInk', [
+    ['var(--color-ink)','ink'],
+    ['var(--color-ink-soft)','ink-soft'],
+    ['var(--color-ink-dim)','ink-dim'],
+    ['var(--color-success)','success']
+  ]);
+
+  $('#navBox').innerHTML = A.Nav({
+    items:[{ label:'Kit', href:'#', current:true }, { label:'首頁', href:'home.html' }]
+  });
+
+  $('#panelBox').innerHTML = A.Panel({
+    raw: true,
+    content: '<h3 class="ds-h3" style="margin-top:0">玻璃面板</h3>' +
+      '<p class="ds-muted" style="margin:0">' +
+      'backdrop-filter: blur(5px) 模糊背後的漸層，製造「這是一塊玻璃」的錯覺。' +
+      '少了背後那層彩色漸層，效果會直接消失。</p>'
+  });
+
+  $('#btnRow').innerHTML =
+    A.Button({ label:'Get started', variant:'primary' }) +
+    A.Button({ label:'Copy CSS' }) +
+    A.Button({ label:'Ghost', variant:'ghost' }) +
+    A.Button({ label:'Disabled', disabled:true });
+
+  $('#btnRow2').innerHTML =
+    A.Button({ label:'Small primary', variant:'primary', size:'sm' }) +
+    A.Button({ label:'Small', size:'sm' });
+
+  $('#tagRow').innerHTML =
+    A.Tag({ label:'Glass' }) + A.Tag({ label:'Copied', variant:'success' }) +
+    A.Tag({ label:'Solid', variant:'solid' });
+
+  $('#avatarRow').innerHTML = A.Avatar({ name:'Lonck' }) + A.Avatar({ name:'地瓜球', size:'lg' });
+
+  $('#fieldBox').innerHTML = A.Field({ label:'Email', type:'email', placeholder:'you@example.com' });
+
+  $('#cardGrid').innerHTML =
+    A.Card({ title:'Backdrop Filter', tag:'CSS', date:'2026-08-21', href:'#',
+      body:'模糊背後的內容，而不是自己。這是玻璃擬態和半透明卡片的根本差異。' }) +
+    A.Card({ title:'高光邊框', tag:'技巧', date:'2026-08-21', href:'#',
+      body:'1px 的半透明白邊模擬玻璃邊緣的折射亮線。拿掉它，玻璃會變得像貼紙。' }) +
+    A.Card({ title:'效能取捨', tag:'注意', tagVariant:'success', date:'2026-08-21', href:'#',
+      body:'backdrop-filter 很吃 GPU。同一畫面疊三層以上會明顯掉幀。' });
+
+  $('#crumbBox').innerHTML = A.Breadcrumb({
+    items:[{ label:'Home', href:'#' }, { label:'Design', href:'#' }, { label:'Glassmorphism' }]
+  });
+
+  $('#codeBox').innerHTML = A.CodeBlock({
+    filename:'glass.css', raw:true,
+    code:
+      '<span class="c">/* 五個屬性缺一不可 */</span>\n' +
+      '<span class="f">.glass</span> {\n' +
+      '  <span class="k">background</span>: <span class="s">rgba(255, 255, 255, 0.2)</span>;\n' +
+      '  <span class="k">border</span>: <span class="n">1px</span> solid <span class="s">rgba(255, 255, 255, 0.3)</span>;\n' +
+      '  <span class="k">border-radius</span>: <span class="n">16px</span>;\n' +
+      '  <span class="k">box-shadow</span>: <span class="n">0 4px 30px</span> <span class="s">rgba(0, 0, 0, 0.1)</span>;\n' +
+      '  <span class="k">backdrop-filter</span>: <span class="f">blur</span>(<span class="n">5px</span>);\n' +
+      '}'
+  });
+  A.initMotion();
+  if (AuroraGlass.theme) { AuroraGlass.theme.restore();
+    var _tb = document.getElementById('themeBtn');
+    if (_tb) _tb.addEventListener('click', function () { AuroraGlass.theme.toggle(); });
+  }
+
+})();
+</script>
+</body>
+</html>

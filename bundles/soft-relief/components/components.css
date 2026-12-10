@@ -1,0 +1,390 @@
+/* ==========================================================
+   Soft Relief — Components CSS
+
+   核心：元件背景 = 頁面背景，深度全靠雙向陰影。
+
+   ⚠ 光源一致性是這套系統的生死線：
+       左上亮（負偏移）+ 右下暗（正偏移）
+     任何一個元件反過來，整體立體感會崩掉。
+   ========================================================== */
+
+/* ==========================================================
+   Panel / Card — 凸起
+   ========================================================== */
+.sr-panel,
+.sr-card {
+  background: var(--color-surface);   /* 和頁面底色完全相同 */
+  border: none;                        /* 絕對不要邊框 */
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-raised);
+  padding: var(--space-xl);
+  color: var(--color-ink);
+}
+
+.sr-card {
+  display: block;
+  text-decoration: none;
+  transition: transform var(--motion-normal), box-shadow var(--motion-normal);
+}
+
+/* hover 微浮：位移小 + 陰影同步放大，光源邏輯才一致 */
+.sr-card--interactive { cursor: pointer; }
+.sr-card--interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-raised-lg);
+}
+.sr-card--interactive:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-inset-sm);
+}
+
+.sr-card__title {
+  font-size: var(--text-h3);
+  font-weight: var(--text-h3-w);
+  line-height: var(--text-h3-lh);
+  color: var(--color-ink);
+  margin: 0 0 var(--space-xs);
+}
+.sr-card__meta {
+  display: flex; gap: var(--space-xs); align-items: center; flex-wrap: wrap;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-soft);
+  margin-bottom: var(--space-sm);
+}
+.sr-card__body {
+  font-size: var(--text-body-sm);
+  line-height: var(--text-body-sm-lh);
+  color: var(--color-ink-soft);
+  margin: 0;
+}
+
+/* 凹陷變體（選中、已讀） */
+.sr-panel--inset,
+.sr-card--inset { box-shadow: var(--shadow-inset); }
+
+/* ==========================================================
+   Button
+   ⚠ 小元件要等比縮小陰影，不能直接沿用 20px/60px
+   ========================================================== */
+.sr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  font-weight: var(--text-ui-w);
+  line-height: var(--text-ui-lh);
+
+  padding: var(--space-sm) var(--space-xl);
+  min-height: var(--touch-min);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-raised-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: box-shadow var(--motion-normal), transform var(--motion-normal);
+}
+
+.sr-btn:hover { box-shadow: var(--shadow-raised); }
+
+/* 按下：陰影改成 inset，做出「壓進去」 */
+.sr-btn:active {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-inset-sm);
+}
+
+.sr-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: var(--shadow-raised-sm);
+}
+
+/* ==========================================================
+   主要行動 —— 刻意跳出新擬態
+
+   ⚠ 這是整套系統最重要的可及性決定。
+
+   🔴 2026-08-29 更正：舊註解寫「新擬態按鈕對比只有 1.07（原站實測）」——
+      **值是真的，但指錯了對象**（跟 G-8 的 #393939 是同一型錯誤）。
+
+      1.07 不是按鈕**文字**的對比。原站三顆新擬態按鈕的文字對比實測是：
+        .neu-button「Press me」 rgb(77,77,77)  on #E0E0E0 → 6.40 ✓
+        .button   「Click me」 rgb(9,9,9)     on #E8E8E8 → 16.25 ✓
+        .button   「Like」     rgb(134,124,124) on #E8E8E8 → 3.30 ✗
+
+      1.07 是**元件邊界**的對比：卡片 #E8E8E8 對頁面底 #E0E0E0 = 1.0774。
+      這才是新擬態真正的可及性天花板 —— 它適用的是 WCAG 1.4.11
+      「非文字對比」（門檻 3.0），不是 1.4.3 的文字對比。
+
+      **而且它無解**：新擬態的定義就是「元件和背景同色」。
+      連最強的亮陰影 #FFFFFF 對底色也只有 1.32，仍然遠低於 3.0。
+
+   → 所以主要按鈕跳出新擬態用實心深藍（文字對比 12.55、
+     邊界對比 12.55），不是因為文字讀不到，
+     而是因為**使用者看不出那裡有一顆按鈕**。
+   ========================================================== */
+.sr-btn--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: none;               /* 沒有雙向陰影 */
+  border-radius: var(--radius-md);
+}
+.sr-btn--primary:hover {
+  background: var(--color-primary-hover);
+  box-shadow: none;
+}
+.sr-btn--primary:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* ==========================================================
+   Pill 按鈕 —— 直接對應原站的 .neu-button（2026-08-29 補）
+
+   原站實測值，逐項照抄：
+     background:    rgb(224,224,224)   = --color-surface
+     border-radius: 50px               = --radius-2xl
+     padding:       15px 40px
+     font-size:     18px
+     box-shadow:    inset 4px 4px 10px #BCBCBC,
+                    inset -4px -4px 10px #FFFFFF
+     transition:    0.2s ease-in-out
+
+   ⚠ 它**預設就是凹的**（inset），不是按下才凹 ——
+     這是新擬態的另一種用法：把按鈕做成「嵌在面板裡的凹槽」。
+     所以它的 :active 反過來變凸，用「彈出來」表示被按下。
+
+   ⚠ 文字色用 --color-ink（對比 12.55），不用原站的 rgb(77,77,77)（6.40）——
+     原站值過 AA 但沒有理由在自己的系統裡降級。原站數字已記在上面。
+   ========================================================== */
+.sr-btn--pill {
+  border-radius: var(--radius-2xl);
+  padding: 15px 40px;
+  font-size: 18px;
+  box-shadow: var(--shadow-inset-btn);
+  transition: box-shadow 0.2s ease-in-out;
+}
+.sr-btn--pill:hover { box-shadow: var(--shadow-inset-sm); }
+.sr-btn--pill:active {
+  transform: none;                       /* 凹槽型按鈕不做位移 */
+  box-shadow: var(--shadow-raised-md);   /* 反過來凸出 = 被按下 */
+}
+
+/* 外框：低調但邊界清楚 */
+.sr-btn--outline {
+  background: transparent;
+  box-shadow: none;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+}
+.sr-btn--outline:hover {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised-sm);
+}
+
+.sr-btn--sm {
+  font-size: var(--text-ui-sm);
+  padding: var(--space-xs) var(--space-md);
+  min-height: 34px;
+  border-radius: var(--radius-md);
+}
+.sr-btn--block { width: 100%; }
+
+/* 圓形圖示按鈕 —— 新擬態最經典的形狀 */
+.sr-btn--icon {
+  width: 52px; height: 52px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+}
+
+/* ==========================================================
+   Tag
+   小元件用小陰影，不然會糊成一團
+   ========================================================== */
+.sr-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 var(--space-sm);
+  font-size: var(--text-ui-sm);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-ink-soft);
+  background: var(--color-surface);
+  border-radius: var(--radius-pill);
+  box-shadow: 3px 3px 6px var(--color-shadow-dark),
+              -3px -3px 6px var(--color-shadow-light);
+}
+.sr-tag--inset {
+  box-shadow: inset 3px 3px 6px var(--color-shadow-dark),
+              inset -3px -3px 6px var(--color-shadow-light);
+}
+.sr-tag--solid {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: none;
+}
+/* ⚠ 標籤是「文字用」的場合，必須用 -ink 版本。
+   舊版直接吃 --color-success（#3B843C，底色用），
+   在 #E0E0E0 上對比只有 3.49 —— 這正是 KNOWN-ISSUES #16
+   「彩色墨水當底色 vs 當文字色必須是兩組值」。 */
+.sr-tag--success { color: var(--color-success-ink); }
+.sr-tag--info    { color: var(--color-info-ink); }
+.sr-tag--warning { color: var(--color-warning-ink); }
+.sr-tag--danger  { color: var(--color-danger-ink); }
+
+/* ==========================================================
+   Avatar
+   ========================================================== */
+.sr-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px; height: 48px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised-sm);
+  color: var(--color-ink);
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  object-fit: cover;
+  overflow: hidden;
+}
+.sr-avatar--lg { width: 68px; height: 68px; font-size: var(--text-body); }
+
+/* ==========================================================
+   Input — 凹陷
+
+   ⚠ 這是全系統唯一允許出現邊框的地方。
+      純靠 inset 陰影時，輸入框的可點擊範圍在視覺上非常模糊，
+      加一道極淡的邊框是可及性的必要妥協。
+   ========================================================== */
+.sr-input,
+.sr-textarea {
+  display: block;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  color: var(--color-ink);
+  background: var(--color-bg);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-inset-xs);
+  transition: box-shadow var(--motion-normal);
+}
+.sr-input::placeholder { color: var(--color-ink-dim); }
+.sr-input:focus,
+.sr-textarea:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  box-shadow: inset 6px 6px 12px var(--color-shadow-dark),
+              inset -6px -6px 12px var(--color-shadow-light);
+}
+.sr-textarea { min-height: 100px; resize: vertical; }
+
+.sr-label {
+  display: block;
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-bottom: var(--space-2xs);
+}
+
+/* ==========================================================
+   Toggle / Switch — 新擬態的招牌元件
+   ========================================================== */
+.sr-toggle {
+  position: relative;
+  display: inline-block;
+  width: 60px; height: 32px;
+  background: var(--color-bg);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-inset-xs);
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+.sr-toggle__knob {
+  position: absolute;
+  top: 4px; left: 4px;
+  width: 24px; height: 24px;
+  background: var(--color-surface);
+  border-radius: var(--radius-pill);
+  box-shadow: 3px 3px 6px var(--color-shadow-dark),
+              -3px -3px 6px var(--color-shadow-light);
+  transition: transform var(--motion-normal);
+}
+.sr-toggle[aria-checked="true"] .sr-toggle__knob { transform: translateX(28px); }
+.sr-toggle[aria-checked="true"] { box-shadow: inset 2px 2px 5px rgba(0,31,63,.25); }
+
+/* ==========================================================
+   Breadcrumb
+   ========================================================== */
+.sr-breadcrumb {
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-soft);
+}
+.sr-breadcrumb ol {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; align-items: center; gap: var(--space-xs); flex-wrap: wrap;
+}
+.sr-breadcrumb a {
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.sr-breadcrumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sr-breadcrumb__sep { color: var(--color-ink-dim); }
+
+/* ==========================================================
+   CodeBlock
+   深色底是唯一允許打破「同色」規則的地方
+   ========================================================== */
+.sr-code {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-raised-sm);
+  margin: var(--space-xl) 0;
+}
+.sr-code__bar {
+  display: flex; align-items: center; gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: var(--text-ui-sm);
+  color: var(--color-ink-soft);
+}
+.sr-code pre {
+  margin: 0;
+  padding: var(--space-md);
+  background: var(--color-code-bg);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  line-height: var(--text-code-lh);
+  color: var(--color-code-text);
+}
+.sr-code .k { color: #C792EA; }
+.sr-code .s { color: #C3E88D; }
+.sr-code .n { color: #F78C6C; }
+/* ⚠ 註解色改吃 token：舊值 #697098 在 --color-code-bg (#111827) 上
+   對比只有 3.69，不到 AA。新值 #8189B0 是 5.19。 */
+.sr-code .c { color: var(--color-code-comment); }
+.sr-code .f { color: #82AAFF; }
+
+/* ==========================================================
+   ⚠ 使用比例的建議
+
+   不要把新擬態用在「所有」元件上，整頁會糊成一團。
+
+   建議比例：
+     70% 一般元素（文字、清單、表格）—— 沒有陰影
+     25% 新擬態容器（卡片、面板、輸入框）
+      5% 實心元素（主要按鈕、標籤）—— 確保對比
+   ========================================================== */

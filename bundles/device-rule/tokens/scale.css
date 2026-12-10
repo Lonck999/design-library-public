@@ -1,0 +1,24 @@
+/* ══════════════════════════════════════════════════════════════
+   Device Rule — 字型與尺寸
+   原站：Inter Variable（510／590 字重）＋ Berkeley Mono（商用，不收）。本份系統堆疊，見 .no-webfonts。
+   字級取自 draft.json：h1 64／-1.408px、h2 48／-1.056px、h3 20／590、body 16／24。
+   圓角階取自 draft.json radius.steps [2,4,6,8,9,12] ＋ pill。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --dr-font: "Inter Variable", "SF Pro Display", -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", "PingFang TC", "Noto Sans TC", sans-serif;
+  --dr-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --dr-h1: 4rem;        --dr-h1-track: -.022em;
+  --dr-h2: 3rem;        --dr-h2-track: -.022em;
+  --dr-h3: 1.25rem;     --dr-h3-track: -.012em;
+  --dr-text-size: 1rem; --dr-text-lh: 1.5;
+  --dr-small: .8125rem;
+  --dr-w-medium: 510;
+  --dr-w-semibold: 590;
+  --dr-radius-sm: 4px;
+  --dr-radius-md: 6px;
+  --dr-radius-card: 9px;
+  --dr-radius-lg: 12px;
+  --dr-radius-pill: 9999px;
+  --dr-space-1: 4px; --dr-space-2: 8px; --dr-space-3: 12px; --dr-space-4: 16px; --dr-space-6: 24px;
+  --dr-ease: cubic-bezier(.25, .46, .45, .94);
+}

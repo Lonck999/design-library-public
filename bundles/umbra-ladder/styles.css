@@ -1,0 +1,360 @@
+/* ==========================================================
+   Umbra Ladder Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+
+   拆解自 material.angular.dev（Angular Material M3），風格分類：material-tonal
+
+   ⚠ import 順序不可調換：
+     colors → shape → elevation → typography
+     （elevation 的 .ul-surface-* 用到 colors 的色調梯與狀態層不透明度；
+       shape 的 --ul-space-* 被 typography 的標題 margin 使用；
+       typography 用到 colors 的 --ul-on-surface）
+   ========================================================== */
+
+@import url('./tokens/colors.css');
+@import url('./tokens/shape.css');
+@import url('./tokens/elevation.css');
+@import url('./tokens/typography.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { max-width: 100%; }
+
+/* ---------- 連結 ----------
+   實測原站連結用 primary #005CBB（對比 6.17，達 AA）且無底線。
+   ⚠ 底線留給 hover——M3 的連結靠顏色識別。 */
+a {
+  color: var(--ul-primary);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+a:focus-visible {
+  outline: 2px solid var(--ul-primary);
+  outline-offset: 2px;
+  border-radius: var(--ul-corner-xs);
+}
+
+/* ---------- 內文段落 ----------
+   ⚠ 實測原站 `p` 是 16px / 28px（比值 1.75），
+     比 M3 規範的 body-large（1rem/1.5rem ＝ 1.5）鬆。
+     差異來自那是**文件站的長文排版**，不是元件內文。
+     此處與 h1 同樣的處理原則：token 依規範、基礎元素依原站實測，
+     兩者都標明來源（見 tokens/typography.css 的 h1 說明）。
+     元件內文（.ul-card__dek 等）仍走 1.5 的 body token。 */
+p {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.75;
+  margin: 0 0 var(--ul-space-md);
+}
+
+/* ---------- 分隔線 ----------
+   ⚠ 用 outline-variant 不是 outline：分隔線只需要「看得出有條線」。
+     實測原站 mat-divider 就是這個值。 */
+hr {
+  border: none;
+  border-top: 1px solid var(--ul-outline-variant);
+  margin: var(--ul-space-md) 0;
+}
+
+/* ---------- 程式碼 ----------
+   ⚠ 原站沒有量到獨立的 mono 字族（extract 的 monoStack 為 null），
+     此處用系統 mono 堆疊，並套 surface-container 當底——
+     這是照色調梯的邏輯延伸，非原站實測值，已在 README 標明。 */
+code, kbd, samp {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: .875em;
+  background-color: var(--ul-surface-container);
+  padding: .125em .375em;
+  border-radius: var(--ul-corner-xs);
+}
+pre {
+  background-color: var(--ul-surface-container);
+  padding: var(--ul-space-md);
+  border-radius: var(--ul-corner-md);
+  overflow-x: auto;
+}
+pre code { background: none; padding: 0; }
+
+/* ---------- 清單 ---------- */
+ul, ol { padding-left: var(--ul-space-lg); margin: 0 0 var(--ul-space-md); }
+li { margin-bottom: var(--ul-space-xs); }
+
+/* ---------- 引言 ---------- */
+blockquote {
+  margin: 0 0 var(--ul-space-md);
+  padding: var(--ul-space-sm) var(--ul-space-md);
+  border-left: 4px solid var(--ul-primary);
+  background-color: var(--ul-surface-container-low);
+  color: var(--ul-on-surface-variant);
+  border-radius: var(--ul-corner-lg-end);
+}
+
+/* ==========================================================
+   按鈕 —— M3 五種變體
+   實測 material.angular.dev/components/button/overview，
+   五種變體全部 border-radius: pill/full、padding: 0 24px、
+   font 500 14px、letter-spacing .096px。
+   🔴 差別只在「底色與陰影」，形狀完全相同。
+   ========================================================== */
+
+.ul-btn,
+.btn,
+[data-comp="button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ul-space-sm);
+  min-height: 40px;
+  padding: 0 var(--ul-space-lg);
+  border: none;
+  border-radius: var(--ul-corner-full);
+  font: var(--ul-label-large);
+  letter-spacing: var(--ul-label-tracking);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  /* 預設＝filled（實測 mdc-button--unelevated）*/
+  background-color: var(--ul-primary);
+  color: var(--ul-on-primary);
+  box-shadow: none;
+}
+
+/* 狀態層：不換底色，疊 currentColor 半透明 */
+.ul-btn::after,
+.btn::after,
+[data-comp="button"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity .15s linear;
+  pointer-events: none;
+  z-index: -1;
+}
+.ul-btn:hover::after,
+.btn:hover::after          { opacity: var(--ul-hover-opacity); }
+.ul-btn:focus-visible::after,
+.btn:focus-visible::after  { opacity: var(--ul-focus-opacity); }
+.ul-btn:active::after,
+.btn:active::after         { opacity: var(--ul-pressed-opacity); }
+
+/* filled（主要動作）*/
+.ul-btn--filled,
+[data-comp="button-primary"] {
+  background-color: var(--ul-primary);
+  color: var(--ul-on-primary);
+  box-shadow: none;
+}
+
+/* elevated —— 實測底色是 surface #FAF9FD、字 primary、帶 level1 陰影
+   ⚠ 這是唯一預設帶陰影的按鈕變體。 */
+.ul-btn--elevated {
+  background-color: var(--ul-surface);
+  color: var(--ul-primary);
+  box-shadow: var(--ul-level1);
+}
+.ul-btn--elevated:hover { box-shadow: var(--ul-level2); }
+
+/* tonal —— 實測 secondary-container 底、on-secondary-container 字
+   🔴 這是 M3 特有的「中間強度」按鈕，比 outlined 重、比 filled 輕。 */
+.ul-btn--tonal {
+  background-color: var(--ul-secondary-container);
+  color: var(--ul-on-secondary-container);
+  box-shadow: none;
+}
+
+/* outlined —— 實測透明底、1px solid outline #74777F、字 primary */
+.ul-btn--outlined {
+  background-color: transparent;
+  color: var(--ul-primary);
+  border: 1px solid var(--ul-outline);
+  box-shadow: none;
+}
+
+/* text —— 實測透明底、無框、padding 較窄(12px) */
+.ul-btn--text {
+  background-color: transparent;
+  color: var(--ul-primary);
+  padding: 0 var(--ul-space-md);
+  box-shadow: none;
+}
+
+/* FAB —— 🔴 唯一不是膠囊的：實測 16px(large)，mini 為 12px(medium) */
+.ul-fab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: none;
+  border-radius: var(--ul-corner-lg);
+  background-color: var(--ul-primary-container);
+  color: var(--ul-on-primary-container);
+  box-shadow: var(--ul-level3);
+  cursor: pointer;
+}
+.ul-fab--mini {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ul-corner-md);
+}
+
+/* ==========================================================
+   卡片
+   實測原站首頁 mat-mdc-card：
+     背景 #FAF9FD(surface) / 圓角 12px(medium) /
+     邊框 1px solid #C4C6D0(outline-variant) / 陰影 level0
+   🔴 注意它用 level0＋邊框，不是靠陰影分界——
+      這是 M3 的 "outlined card" 型態。
+   ========================================================== */
+.ul-card,
+.card,
+[data-comp="card"] {
+  background-color: var(--ul-surface);
+  color: var(--ul-on-surface);
+  border: 1px solid var(--ul-outline-variant);
+  border-radius: var(--ul-corner-md);
+  box-shadow: var(--ul-level0);
+  padding: var(--ul-space-md);
+  transition: box-shadow .2s ease, background-color .2s ease;
+}
+
+/* elevated card：拿掉邊框、改用色調 + 陰影同時升階
+   🔴 這就是 M3 層級的核心用法——色調與陰影一起動。 */
+.ul-card--elevated {
+  border-color: transparent;
+  background-color: var(--ul-surface-container-low);
+  box-shadow: var(--ul-level1);
+}
+.ul-card--elevated:hover {
+  background-color: var(--ul-surface-container);
+  box-shadow: var(--ul-level2);
+}
+
+/* ==========================================================
+   面板 / 對話框
+   最高層：extra-large 圓角 + level5 + 色調梯頂端
+   ========================================================== */
+.ul-panel,
+.panel,
+[data-comp="panel"] {
+  background-color: var(--ul-surface-container-high);
+  color: var(--ul-on-surface);
+  border-radius: var(--ul-corner-xl);
+  padding: var(--ul-space-lg);
+  box-shadow: var(--ul-level5);
+}
+
+/* ==========================================================
+   輸入框
+   實測 M3 filled 型：surface-variant 底、只圓上兩角、底線一條
+   🔴 這是 corner-xs-top 方向性變體的實際用途。
+   ========================================================== */
+.ul-input,
+.input,
+[data-comp="input"] {
+  display: block;
+  width: 100%;
+  background-color: var(--ul-surface-variant);
+  color: var(--ul-on-surface);
+  border: none;
+  border-bottom: 1px solid var(--ul-on-surface-variant);
+  border-radius: var(--ul-corner-xs-top);
+  padding: var(--ul-space-md);
+  font: var(--ul-body-large);
+}
+.ul-input:focus,
+.input:focus {
+  outline: none;
+  border-bottom: 2px solid var(--ul-primary);
+}
+.ul-input::placeholder { color: var(--ul-on-surface-variant); }
+
+/* ==========================================================
+   標籤 / Chip
+   實測 mat-mdc-list-item 用 secondary-container 底 + pill
+   ========================================================== */
+.ul-tag,
+.tag,
+[data-comp="tag"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ul-space-xs);
+  background-color: var(--ul-secondary-container);
+  color: var(--ul-on-secondary-container);
+  border-radius: var(--ul-corner-full);
+  padding: var(--ul-space-sm) var(--ul-space-md);
+  font: var(--ul-label-large);
+  letter-spacing: var(--ul-label-tracking);
+}
+
+/* ==========================================================
+   分段控制（segmented）
+   🔴 corner-lg-start / corner-lg-end 的實際用途：
+      第一顆左圓右平、最後一顆右圓左平，中間全平。
+   ========================================================== */
+.ul-segmented { display: inline-flex; }
+.ul-segmented > * {
+  border: 1px solid var(--ul-outline);
+  border-radius: 0;
+  margin-left: -1px;
+}
+.ul-segmented > *:first-child { border-radius: var(--ul-corner-lg-start); margin-left: 0; }
+.ul-segmented > *:last-child  { border-radius: var(--ul-corner-lg-end); }
+
+/* ==========================================================
+   Tooltip / Snackbar（反相表面）
+   實測 probe-interactive 抓到原站 tooltip：
+     底色 #2F3033(inverse-surface) / 圓角 4px(xs) / padding 4px 8px
+   ========================================================== */
+.ul-tooltip {
+  display: inline-block;
+  background-color: var(--ul-inverse-surface);
+  color: var(--ul-inverse-on-surface);
+  border-radius: var(--ul-corner-xs);
+  padding: var(--ul-space-xs) var(--ul-space-sm);
+  font: var(--ul-body-small);
+}
+
+/* ==========================================================
+   Bottom sheet / 抽屜
+   🔴 corner-xl-top 的實際用途：上圓下平貼齊視窗邊緣
+   ========================================================== */
+.ul-sheet {
+  background-color: var(--ul-surface-container-low);
+  color: var(--ul-on-surface);
+  border-radius: var(--ul-corner-xl-top);
+  padding: var(--ul-space-lg);
+  box-shadow: var(--ul-level4);
+}
+
+/* ==========================================================
+   版面
+   實測斷點：max-width 720 / 850 / 884 / 959（probe-responsive）
+   ⚠ 這四個不是等距尺標，是元件各自的需求疊出來的。
+     主要的版面切換點是 959（側邊欄收起）。
+   ========================================================== */
+.ul-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--ul-space-md);
+}
+.ul-grid {
+  display: grid;
+  gap: var(--ul-space-md);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+@media (max-width: 959px) {
+  .ul-container { padding: 0 var(--ul-space-md); }
+}
+@media (max-width: 720px) {
+  h1 { font-size: 36px; line-height: 40px; }
+  .ul-grid { grid-template-columns: 1fr; }
+}

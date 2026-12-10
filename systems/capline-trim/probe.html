@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #9AFF00;
+  --color-secondary: #F66A06;
+  --color-tertiary: #42242E;
+  --color-neutral: #BFBFBF;
+  --color-background: #000000;
+  --color-text: #FFFFFF;
+  --color-ink: #FFFFFF;
+  --color-surface: #1A1A1A;
+  --color-surfaceLift: #262626;
+  --color-surfaceSink: #0D0D0D;
+  --color-border: #303030;
+  --color-borderStrong: #BFBFBF;
+  --color-onPrimary: #1E3219;
+  --color-onSecondary: #42242E;
+  --color-heading: #FFFFFF;
+  --color-muted: #BFBFBF;
+  --color-link: #E9F3EB;
+  --color-visited: #DDD0E4;
+  --color-focus: #FFFFFF;
+  --color-accent: #9AFF00;
+  --color-accentStrong: #1E3219;
+  --color-accentHover: #1E3219;
+  --color-accentActive: #604900;
+  --color-greenSubtle: #1E3219;
+  --color-greenStrong: #E9F3EB;
+  --color-yellowSubtle: #604900;
+  --color-yellowStrong: #F9F5EC;
+  --color-orangeSubtle: #4D2F1A;
+  --color-orangeStrong: #F5F0ED;
+  --color-cyanSubtle: #243F42;
+  --color-cyanStrong: #EEF5F6;
+  --color-cherrySubtle: #442222;
+  --color-cherryStrong: #F7EEF1;
+  --color-neutralMuted: #BFBFBF;
+  --color-neutralStrong: #EEEEEE;
+  --color-divider: #262626;
+  --color-headerBg: #000000;
+  --color-footerBg: #000000;
+  --color-selection: #E9318D;
+  --color-success: #E9F3EB;
+  --color-warning: #F9F5EC;
+  --color-error: #E9318D;
+  --color-disabled: #303030;
+  --rounded-none: 0px;
+  --rounded-sm: 5px;
+  --rounded-base: 10px;
+  --space-3xs: 5px;
+  --space-2xs: 10px;
+  --space-xs: 20px;
+  --space-s: 30px;
+  --space-m: 40px;
+  --space-l: 45px;
+  --space-xl: 50px;
+  --space-2xl: 60px;
+  --space-3xl: 80px;
+  --space-4xl: 100px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #000000;
+  color: #FFFFFF;
+  font-family: ""ABC Arizona Serif", "Accia", Georgia, serif", system-ui, sans-serif;
+  font-size: 20px;
+  line-height: 1.44;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: ""ABC Arizona Serif", "Accia", Georgia, serif", system-ui, sans-serif; font-size: 80px; font-weight: 800; line-height: 1.15; }
+[data-typo="h2"] { font-family: ""ABC Arizona Serif", "Accia", Georgia, serif", system-ui, sans-serif; font-size: 80px; font-weight: 800; line-height: 1.15; }
+[data-typo="h3"] { font-family: ""ABC Arizona Serif", "Accia", Georgia, serif", system-ui, sans-serif; font-size: 20px; font-weight: 800; line-height: 1.44; }
+[data-typo="p"] { font-family: ""ABC Arizona Serif", "Accia", Georgia, serif", system-ui, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.15; }
+[data-typo="a"] { font-family: ""ABC Arizona Serif", "Accia", Georgia, serif", system-ui, sans-serif; font-size: 20px; font-weight: 400; line-height: 1.44; }
+[data-typo="li"] { font-family: ""ABC Arizona Serif", "Accia", Georgia, serif", system-ui, sans-serif; font-size: 20px; font-weight: 400; line-height: 1.44; }
+[data-typo="button"] { font-family: ""ABC Arizona Serif", "Accia", Georgia, serif", system-ui, sans-serif; font-size: 14px; font-weight: 800; line-height: 1.64; }
+[data-typo="blockquote"] { font-family: ""ABC Arizona Serif", "Accia", Georgia, serif", system-ui, sans-serif; font-size: 50px; font-weight: 300; line-height: 1.27; }
+[data-typo="small"] { font-family: ""ABC Arizona Serif", "Accia", Georgia, serif", system-ui, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.64; }
+[data-typo="body"] { font-family: ""ABC Arizona Serif", "Accia", Georgia, serif", system-ui, sans-serif; font-size: 20px; font-weight: 400; line-height: 1.44; }
+[data-comp="button"] { background-color: #9AFF00; color: #1E3219; border-radius: 5px; padding: 18px; font-size: 14px; font-family: ""ABC Arizona Serif", "Accia", Georgia, serif", system-ui, sans-serif; font-weight: 800; }
+[data-comp="button-primary"] { background-color: #9AFF00; color: #1E3219; border-radius: 5px; padding: 18px; font-size: 14px; font-family: ""ABC Arizona Serif", "Accia", Georgia, serif", system-ui, sans-serif; font-weight: 800; }
+[data-comp="button-secondary"] { background-color: #F66A06; color: #42242E; border-radius: 5px; padding: 18px; font-size: 14px; font-family: ""ABC Arizona Serif", "Accia", Georgia, serif", system-ui, sans-serif; font-weight: 800; }
+[data-comp="button-outline"] { background-color: #000000; color: #FFFFFF; border-radius: 5px; padding: 18px; font-size: 14px; font-family: ""ABC Arizona Serif", "Accia", Georgia, serif", system-ui, sans-serif; font-weight: 800; }
+[data-comp="card"] { background-color: #1A1A1A; color: #FFFFFF; border-radius: 10px; padding: 30px; }
+[data-comp="panel"] { background-color: #262626; color: #FFFFFF; border-radius: 10px; padding: 30px; }
+[data-comp="figure"] { background-color: #0D0D0D; color: #BFBFBF; border-radius: 10px; padding: 10px; }
+[data-comp="alert"] { background-color: #262626; color: #FFFFFF; border-radius: 5px; padding: 20px; }
+[data-comp="input"] { background-color: #262626; color: #FFFFFF; border-radius: 5px; padding: 10px; }
+[data-comp="dialogue"] { background-color: #1A1A1A; color: #FFFFFF; border-radius: 10px; padding: 30px; }
+[data-comp="link"] { color: #E9F3EB; font-size: 20px; font-family: ""ABC Arizona Serif", "Accia", Georgia, serif", system-ui, sans-serif; font-weight: 400; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+h2 { margin-bottom: 24px; }
+
+
+*, ::before, ::after {
+  line-height: calc(var(--line-height) * var(--line-height-scale, 1));
+  text-box: cap alphabetic;   /* ← computed 解出 trim-both cap alphabetic */
+}
+
+
+.Footer glyphs-giant-hover-title {
+  margin-block-end: calc(0.5cap + 0.0333em - 0.5lh);
+}
+
+
+:root {
+  /* 🔴 全站砍 half-leading —— 原站寫在 * 上，不是元件的修飾 */
+  --ct-trim-edge: cap alphabetic;
+
+  /* lh 倍數階（原站宣告過的，不是我挑的）*/
+  --ct-flow-tight: 0.33lh;
+  --ct-flow-prose: 0.66lh;   /* 原站 .Highlight hgroup p */
+  --ct-flow-base: 1lh;       /* 原站 .Article-main p，全站 23 次 */
+  --ct-flow-section: 1.75lh;
+  --ct-gap-em: 0.5em;        /* 原站基底 p 規則 */
+
+  /* 🔴 cap 補償：trim 之後大字的視覺重心比盒底高一截，把它扣掉。
+     實測 font-size 479.92 / 1cap 333.531 ⇒ -57.213px（負值）。
+     只能算不能挑 —— 換字型就是另一個數字。 */
+  --ct-cap-correction: calc(0.5cap + 0.0333em - 0.5lh);
+
+  /* 玻璃層（原站 glyphs-header 的實測值）*/
+  --ct-glass-blur: 8px;
+  --ct-glass-saturation: 180%;
+  --ct-glass-highlight: rgba(255, 255, 255, 0.4);
+  --ct-glass-inner-glow: rgba(255, 255, 255, 0.15);
+  --ct-glass-border: rgba(255, 255, 255, 0.5);
+
+  --ct-dur: 0.35s;           /* 原站 --nav-underline-duration */
+  --ct-ease: cubic-bezier(0.2, 0, 0.1, 1);
+}
+
+/* ══ ① 全站砍 half-leading（本份的前提）══════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+
+@supports (text-box-trim: trim-both) {
+  *, *::before, *::after {
+    text-box-trim: trim-both;
+    text-box-edge: var(--ct-trim-edge);
+  }
+}
+
+/* 退路：不支援時把大標行高收緊，讓它別比 trim 版鬆太多。
+   🔴 這不能取代 trim —— 行高 1 會切 descender，trim 只拿掉空白。
+   所以只套大標，不套正文。 */
+@supports not (text-box-trim: trim-both) {
+  h1, h2 { line-height: 1; }
+}
+
+/* ══ ② 玻璃黏頭：原站唯一的 box-shadow，而且是 inset ════════
+   實測 glyphs-header：
+     · box-shadow: inset 0 2px 0 0 var(--glass-highlight),
+                   inset 0 0 20px 0 var(--glass-inner-glow);
+     · backdrop-filter: blur(8px) saturate(180%);
+     · border-block-end: .5px solid var(--glass-border);
+
+   🔴 inset 的第一條是「上緣一道 2px 的亮線」—— 那不是陰影，
+      是模擬玻璃邊緣的反光。用 inset 而非 border 的理由：
+      border 會參與版面計算（撐高 2px），inset 陰影不會。
+   ⚠ 原站用 `hsl(from var(--page-surface) h s l / 0.4)`（相對色語法）；
+      本份改寫成具體的 rgba，因為相對色在 token 層會讓
+      「這個值是什麼顏色」無法靜態讀出。 */
+.panel, [data-comp="panel"] {
+  position: sticky;
+  inset-block-start: -1px;
+  z-index: 100;
+  /* 🔴 padding-block 用 rem（元件層），不用 lh */
+  padding-block: 0.5rem;
+  background-color: color-mix(in srgb, var(--ct-page) 50%, transparent);
+  backdrop-filter: blur(var(--ct-glass-blur)) saturate(var(--ct-glass-saturation));
+  border-block-end: 0.5px solid var(--ct-glass-border);
+  box-shadow:
+    inset 0 2px 0 0 var(--ct-glass-highlight),
+    inset 0 0 20px 0 var(--ct-glass-inner-glow);
+  transition: padding-block var(--ct-dur) var(--ct-ease);
+}
+
+/* ══ ③ 按鈕：垂直內距 = 網格的半個 rem + 四分之一行 ══════════
+   原站 .Apps-links a 的手法：
+     · padding-block-start: calc(var(--space-1) - .25lh);
+     · padding-block-end: 0.25lh;
+
+   🔴 為什麼不是「上下都給 0.5rem」：
+      trim 之後文字上緣已經貼齊了，給滿一個 rem 會上鬆下緊。
+      那個 `- .25lh` 就是在補這件事。
+   ⚠ 原站 5 顆按鈕樣本裡 3 顆是 .Button--square（圖示鈕，3.5px 均等），
+      所以文字按鈕不照抄 3.5px，以 secondary 實測的 18px 為基準（G-7）。 */
+.btn, [data-comp="button"],
+.gds-button, [data-comp="button-primary"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5ch;                                      /* ch：跟字寬走 */
+  padding-block: calc(0.5rem + 0.25lh);
+  padding-inline: 1rem;
+  border: 2px solid transparent;                   /* 元件邊框 */
+  border-radius: 5px;
+  line-height: 1;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--ct-page);
+  color: var(--ct-ink);
+  transition: background var(--ct-dur) var(--ct-ease),
+              color var(--ct-dur) var(--ct-ease);
+}
+
+.gds-button, [data-comp="button-primary"] {
+  background: #9AFF00;
+  color: #1E3219;
+  border-color: #9AFF00;
+}
+
+/* 🔴 hover 把前後景互換，不是把底色調暗
+   —— 原站 --button-hover-color / --button-hover-background 就是互換的。 */
+.btn:hover, [data-comp="button"]:hover,
+.gds-button:hover, [data-comp="button-primary"]:hover {
+  background: #1E3219;
+  color: #9AFF00;
+  border-color: #1E3219;
+}
+
+/* 🔴 焦點環用 outline 不用 box-shadow
+   （box-shadow 在 forced-colors: active 下會被整個移除）。
+   ⚠ offset 用 ex 而非 rem —— 本份的偏離，讓它跟著字型走。 */
+.btn:focus-visible, [data-comp="button"]:focus-visible,
+.gds-button:focus-visible, [data-comp="button-primary"]:focus-visible,
+.input:focus-visible, [data-comp="input"]:focus-visible,
+.link:focus-visible, [data-comp="link"]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 0.25ex;
+}
+
+/* ══ ④ 卡片：padding 用 rem，內文節奏用 lh ═══════════════════
+   🔴 兩種單位同時出現在一個元件上是刻意的：
+      外框是版面的事（rem），內文是文字節奏的事（lh）。
+      統一成一種會讓其中一邊錯。
+   ⚠ 卡片實測 boxShadow 全部 none —— 用邊框與底色分層，不補陰影。 */
+.card, [data-comp="card"] {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;                                 /* rem：元件層 */
+  background: var(--ct-surface);
+  border: 1px solid var(--ct-border);              /* 元件邊框 */
+  border-radius: 10px;
+}
+
+.card > * + *, [data-comp="card"] > * + * {
+  margin-block-start: var(--ct-flow-prose);        /* lh：文字層 */
+}
+
+/* 原站 .Testimonial--regular：只圓上緣（形狀語言，不是「圓角多大」）*/
+.card--top-rounded { border-radius: 10px 10px 0 0; }
+
+/* ══ ⑤ 圖說：距離用 lh 的分數 ════════════════════════════════ */
+.figure, [data-comp="figure"] {
+  margin-block: var(--ct-flow-section);
+  padding: 0.5rem;
+  background: var(--ct-surface-sink);
+  border: 1px solid var(--ct-border);
+  border-radius: 10px;
+}
+
+.figure > figcaption, [data-comp="figure"] figcaption {
+  margin-block-start: var(--ct-flow-tight);
+  font-size: 0.8rem;
+  color: var(--ct-muted);
+}
+
+/* ══ ⑥ 輸入框：寬度用 ch —— 「預期輸入幾個字」而非「幾像素」═══ */
+.input, [data-comp="input"] {
+  padding-block: calc(0.5rem + 0.25lh);
+  padding-inline: 0.5rem;
+  inline-size: 100%;
+  max-inline-size: 34ch;                           /* ch：跟字寬走 */
+  background: var(--ct-surface-lift);
+  color: var(--ct-ink);
+  border: 1px solid var(--ct-border);              /* 元件邊框 */
+  border-radius: 5px;
+  font: inherit;
+}
+
+/* ══ ⑦ 對話框 ═══════════════════════════════════════════════ */
+.dialogue, [data-comp="dialogue"] {
+  padding: 1.5rem;
+  background: var(--ct-surface);
+  border: 1px solid var(--ct-border);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 2px 0 0 var(--ct-glass-highlight),
+    inset 0 0 20px 0 var(--ct-glass-inner-glow);
+}
+
+.dialogue > * + *, [data-comp="dialogue"] > * + * {
+  margin-block-start: var(--ct-flow-base);
+}
+
+/* ══ ⑧ 連結：底線粗細與距離都用 em ══════════════════════════
+   🔴 粗細用 em 配 max(…, 1px) 保底（原站的寫法）：
+      純 em 在小字下會算出不到 1px，某些引擎四捨五入成 0 ⇒ 底線消失。
+   ⚠ --underline-offset-scale 在原站的 zh-Hans 下是 2
+      （中文的底線要離得更遠）—— 這一條本份保留。 */
+.link, [data-comp="link"] {
+  color: var(--ct-link);
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: max(0.05em, 1px);
+  text-underline-offset: calc(0.15em * var(--ct-underline-offset-scale, 1));
+  transition: text-decoration-color var(--ct-dur) var(--ct-ease);
+}
+
+.link:hover, [data-comp="link"]:hover {
+  text-decoration-thickness: max(0.08em, 2px);
+}
+
+/* ══ ⑨ 語系係數：原站真的有這一段 ═══════════════════════════
+   實測切 locale 後 1lh 25 → 28.75，而 1cap 不變。
+   🔴 這是整份 bundle 最重要的一條證據：
+      lh 層的外距會跟著變，em 層的不會。 */
+:root:lang(zh-Hans), :root:lang(zh-Hant),
+:root:lang(ja), :root:lang(ko),
+html[lang="zh-hans"] {
+  --ct-leading-scale: 1.15;
+  --ct-underline-offset-scale: 2;
+}
+
+/* ══ ⑩ prefers-reduced-motion ═══════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  :root { --ct-dur: 0.01ms; }
+}
+
+/* ══ 🔴 forced-colors：停用態改靠 GrayText ═════════════════════
+   ⚠ 這一段**原站沒有**，是從 nhs-forced／contrast-yield 兩份學的。
+      GrayText 是系統色盤唯一保證「弱但看得到」的值。 */
+@media (forced-colors: active) {
+  .btn:disabled, [data-comp="button"]:disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}
+
+
+/* ❌ 把三層統一成一種單位 */
+.card { padding: 1lh; }        /* 按鈕與卡片的內距會隨行高跳動 */
+.ct-flow > * + * { margin-block-start: 1rem; }  /* 段距不再跟著語系係數走 */
+
+/* ❌ 把 cap 補償寫成固定 px */
+.ct-display { margin-block-end: -57px; }
+/* 那個數字只在 ABC Arizona Serif、font-size 479.92px 下是對的 */
+
+/* ❌ 用 line-height: 1 取代 text-box-trim */
+h1 { line-height: 1; }
+/* 那會切掉 descender（g / y / p 的尾巴），trim 只拿掉空白不動字形 */
+
+/* ❌ 照抄原站的 html { font-size: 20px } */
+/* 會讓使用者搬 token 時所有 rem 憑空放大 1.25 倍，
+   並覆蓋瀏覽器的字級偏好 */
+
+/* ❌ 補一組元件陰影「讓它看起來現代」 */
+.card { box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+/* 卡片實測 boxShadow 全部 none —— 這個站用邊框與底色分層。
+   原站唯一的 box-shadow 是玻璃黏頭的兩道 inset，語意完全不同 */
+
+/* ❌ 把 Symbol Helper 當正文字型留在堆疊首位 */
+font-family: "Symbol Helper", "ABC Arizona Serif", serif;
+/* 它的 unicode-range 只有 U+2318 U+2325 U+21E7（⌘⌥⇧），
+   留著會讓使用者以為那是正文字型 */
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#9AFF00"></i><b>primary</b><code>#9AFF00</code></div>
+<div class="sw"><i style="background:#F66A06"></i><b>secondary</b><code>#F66A06</code></div>
+<div class="sw"><i style="background:#42242E"></i><b>tertiary</b><code>#42242E</code></div>
+<div class="sw"><i style="background:#BFBFBF"></i><b>neutral</b><code>#BFBFBF</code></div>
+<div class="sw"><i style="background:#000000"></i><b>background</b><code>#000000</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>text</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>ink</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#1A1A1A"></i><b>surface</b><code>#1A1A1A</code></div>
+<div class="sw"><i style="background:#262626"></i><b>surfaceLift</b><code>#262626</code></div>
+<div class="sw"><i style="background:#0D0D0D"></i><b>surfaceSink</b><code>#0D0D0D</code></div>
+<div class="sw"><i style="background:#303030"></i><b>border</b><code>#303030</code></div>
+<div class="sw"><i style="background:#BFBFBF"></i><b>borderStrong</b><code>#BFBFBF</code></div>
+<div class="sw"><i style="background:#1E3219"></i><b>onPrimary</b><code>#1E3219</code></div>
+<div class="sw"><i style="background:#42242E"></i><b>onSecondary</b><code>#42242E</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>heading</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#BFBFBF"></i><b>muted</b><code>#BFBFBF</code></div>
+<div class="sw"><i style="background:#E9F3EB"></i><b>link</b><code>#E9F3EB</code></div>
+<div class="sw"><i style="background:#DDD0E4"></i><b>visited</b><code>#DDD0E4</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>focus</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#9AFF00"></i><b>accent</b><code>#9AFF00</code></div>
+<div class="sw"><i style="background:#1E3219"></i><b>accentStrong</b><code>#1E3219</code></div>
+<div class="sw"><i style="background:#1E3219"></i><b>accentHover</b><code>#1E3219</code></div>
+<div class="sw"><i style="background:#604900"></i><b>accentActive</b><code>#604900</code></div>
+<div class="sw"><i style="background:#1E3219"></i><b>greenSubtle</b><code>#1E3219</code></div>
+<div class="sw"><i style="background:#E9F3EB"></i><b>greenStrong</b><code>#E9F3EB</code></div>
+<div class="sw"><i style="background:#604900"></i><b>yellowSubtle</b><code>#604900</code></div>
+<div class="sw"><i style="background:#F9F5EC"></i><b>yellowStrong</b><code>#F9F5EC</code></div>
+<div class="sw"><i style="background:#4D2F1A"></i><b>orangeSubtle</b><code>#4D2F1A</code></div>
+<div class="sw"><i style="background:#F5F0ED"></i><b>orangeStrong</b><code>#F5F0ED</code></div>
+<div class="sw"><i style="background:#243F42"></i><b>cyanSubtle</b><code>#243F42</code></div>
+<div class="sw"><i style="background:#EEF5F6"></i><b>cyanStrong</b><code>#EEF5F6</code></div>
+<div class="sw"><i style="background:#442222"></i><b>cherrySubtle</b><code>#442222</code></div>
+<div class="sw"><i style="background:#F7EEF1"></i><b>cherryStrong</b><code>#F7EEF1</code></div>
+<div class="sw"><i style="background:#BFBFBF"></i><b>neutralMuted</b><code>#BFBFBF</code></div>
+<div class="sw"><i style="background:#EEEEEE"></i><b>neutralStrong</b><code>#EEEEEE</code></div>
+<div class="sw"><i style="background:#262626"></i><b>divider</b><code>#262626</code></div>
+<div class="sw"><i style="background:#000000"></i><b>headerBg</b><code>#000000</code></div>
+<div class="sw"><i style="background:#000000"></i><b>footerBg</b><code>#000000</code></div>
+<div class="sw"><i style="background:#E9318D"></i><b>selection</b><code>#E9318D</code></div>
+<div class="sw"><i style="background:#E9F3EB"></i><b>success</b><code>#E9F3EB</code></div>
+<div class="sw"><i style="background:#F9F5EC"></i><b>warning</b><code>#F9F5EC</code></div>
+<div class="sw"><i style="background:#E9318D"></i><b>error</b><code>#E9318D</code></div>
+<div class="sw"><i style="background:#303030"></i><b>disabled</b><code>#303030</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">p</span><span data-typo="p">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">a</span><span data-typo="a">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">li</span><span data-typo="li">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">button</span><span data-typo="button">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">blockquote</span><span data-typo="blockquote">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">small</span><span data-typo="small">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button</span><span data-comp="button" class="chip">button</span></div>
+<div class="row"><span class="label">button-primary</span><span data-comp="button-primary" class="chip">button-primary</span></div>
+<div class="row"><span class="label">button-secondary</span><span data-comp="button-secondary" class="chip">button-secondary</span></div>
+<div class="row"><span class="label">button-outline</span><span data-comp="button-outline" class="chip">button-outline</span></div>
+<div class="row"><span class="label">card</span><span data-comp="card" class="chip">card</span></div>
+<div class="row"><span class="label">panel</span><span data-comp="panel" class="chip">panel</span></div>
+<div class="row"><span class="label">figure</span><span data-comp="figure" class="chip">figure</span></div>
+<div class="row"><span class="label">alert</span><span data-comp="alert" class="chip">alert</span></div>
+<div class="row"><span class="label">input</span><span data-comp="input" class="chip">input</span></div>
+<div class="row"><span class="label">dialogue</span><span data-comp="dialogue" class="chip">dialogue</span></div>
+<div class="row"><span class="label">link</span><span data-comp="link" class="chip">link</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

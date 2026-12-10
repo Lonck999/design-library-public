@@ -1,0 +1,89 @@
+/* Relay Passage — 尺標 token
+ *
+ * 來源：una.im 實測（systems/relay-passage/draft.json，擷取 2026-09-26）
+ *   spacing.base 8　信心 0.95（樣本 6／加權 73）→ measured: true
+ *   間距實測階梯 [4, 8, 16, 24, 32, 64]
+ *   radius 實測 [0] ＋ hasPill（搜尋框 --input-radius: 100px）
+ *   containerMaxWidth 1433px（視窗 1440 減捲軸，非設計值 —— 見下）
+ *
+ * 🔴 容器寬度不要用 containerMaxWidth 那個 1433。
+ *    那是量到的「最寬元素」，也就是滿版區塊被視窗撐出來的寬度。
+ *    原站的設計值寫在第一方 CSS 的變數裡，是 **ch 而不是 px**：
+ *      --pageWidth: 120ch     整頁外框
+ *      --postWidth:  72ch     文章行長
+ *    用字元寬度定版面是這個站排版的骨架 —— 換字型時版面會跟著走，
+ *    這是刻意的，不要換成 px。
+ *
+ * 🔴 斷點有兩套，職責不同，不要混：
+ *      @media   550 / 600 / 750 / 850 / 1100px  → 整頁版面
+ *      @container 450 / 550px（blog-section）   → 文章卡自己的內部版面
+ *    後者是「卡片依自己的寬度換版」，與視窗多寬無關 ——
+ *    所以同一張卡片放進側欄或主欄會各自換版。
+ *    ⚠ responsive.json 量到 `container: true` 的那一筆（450px）就是它。
+ */
+:root {
+  /* ---- 間距（實測階梯，8 為基數）---- */
+  --rp-space-2xs: 4px;
+  --rp-space-xs:  8px;
+  --rp-space-sm:  16px;   /* = 1rem，最常用 */
+  --rp-space-md:  24px;   /* = 1.5rem，卡片列表內距 */
+  --rp-space-lg:  32px;   /* = 2rem */
+  --rp-space-xl:  48px;   /* = 3rem，區塊之間（原站 margin-top: 3rem） */
+  --rp-space-2xl: 64px;   /* = 4rem */
+
+  /* ---- 容器（🔴 ch 不是 px，見檔頭）---- */
+  --rp-page-width: 120ch;   /* 原站 --pageWidth */
+  --rp-post-width: 72ch;    /* 原站 --postWidth，文章行長 */
+
+  /* ---- 文章卡的縮圖尺標 ----
+   * 原站 --blogFigSize 隨斷點改：預設 ?、850px→100px、750px→120px。
+   * 🔴 卡片的欄寬是「用它算出來的」而不是各自寫死：
+   *     grid-template-columns: calc(3/2 * var(--blogFigSize)) 1fr
+   *   縮圖是 3:2，所以欄寬 = 高 × 1.5 —— 改一個數字整排跟著對齊。 */
+  --rp-fig-size: 120px;
+
+  /* ---- 圓角 ----
+   * 實測只有 0 與 pill 兩種：卡片與圖片全是直角，
+   * 只有搜尋框是 100px（--input-radius）。
+   * 🔴 「直角為主、單一元件 pill」本身是設計主張，不要補中間值。 */
+  --rp-radius-0: 0;
+  --rp-radius-pill: 100px;
+
+  /* ---- 邊框 ----
+   * 實測 `.events` 用 10px solid、`.newsletter` 用 4px double。
+   * ⚠ 4px double 在 4px 下只會畫出兩條 1px 線 + 間隙，是刻意的細節。 */
+  --rp-border-thick: 10px;
+  --rp-border-double: 4px;
+
+  /* ==========================================================
+     時間尺標
+     ----------------------------------------------------------
+     🔴 這個站的時間長短對應**位移距離**，不是「重要性」。
+        實測（captures/relay-passage/computed.json 的 transition 欄）：
+          0.2s  filter        頁首圖示變色（原地，不動）
+          0.25s filter+transform  縮圖放大（scale 1.1，小位移）
+          0.25s transform     導覽底線 scaleX 0→1（一條線的長度）
+          0.45s 跨頁轉場      實測位移 7977px（見 _una-vt-live.mjs ⑤）
+        ⚠ 0.45s 不是原站宣告值 —— 原站沒有覆寫 ::view-transition 的
+          animation-duration，所以走瀏覽器預設。本 bundle 明確寫出來，
+          並在 transitions.css 說明為什麼要寫出來。
+     ========================================================== */
+  --rp-dur-tint:   0.2s;    /* 原地變色 */
+  --rp-dur-nudge:  0.25s;   /* 小位移／小縮放 */
+  --rp-dur-morph:  0.45s;   /* 跨頁變形（大位移） */
+
+  --rp-ease-out:   cubic-bezier(0.22, 1, 0.36, 1);
+  --rp-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* 斷點值在這裡只作為文件記錄 —— CSS 自訂屬性不能用在 @media 條件裡。
+ * 🔴 不要試著寫 `@media (max-width: var(--rp-bp-md))`，那會靜默失效。 */
+/*
+  --rp-bp-sm:  550px    行動版：頁首改直排、h1 縮到 clamp 下限
+  --rp-bp-md:  750px    連結列換行、--blogFigSize → 120px
+  --rp-bp-lg:  850px    --blogFigSize → 100px
+  --rp-bp-xl: 1100px    h2 縮到 2rem、卡片列表邊距收斂
+  容器查詢（blog-section）：
+  550px  文章卡改 150px + 1fr
+  450px  文章卡改單欄、縮圖隱藏、摘要行數 3 → 4
+*/

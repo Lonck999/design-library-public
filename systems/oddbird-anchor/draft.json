@@ -1,0 +1,574 @@
+{
+  "slug": "oddbird-anchor",
+  "source": {
+    "url": "https://api.example.com/",
+    "title": "CSS Anchor Positioning Polyfill",
+    "capturedAt": "2026-09-23T19:03:47.038Z",
+    "style": "anchored-overlay",
+    "note": "CSS anchor positioning 的活體樣本：anchor() 56/83、@position-try 4 區塊、position-anchor 15、popover 4，全第一方（選站前實測，G-14）"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-09-23T19:08:05.582Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "dark",
+    "pageBackground": "#0C252C",
+    "pageBackgroundFrom": "html",
+    "pageBackgroundImage": "none",
+    "pageInk": "#FFFFFF",
+    "bodyContrast": 15.95
+  },
+  "palette": [
+    {
+      "hex": "#999999",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 60
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 8930,
+      "contrastOnPageBg": 5.6,
+      "isNeutral": true
+    },
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "button-text",
+        "text",
+        "border"
+      ],
+      "weight": 2535,
+      "contrastOnPageBg": 15.95,
+      "isNeutral": true
+    },
+    {
+      "hex": "#990055",
+      "hsl": {
+        "h": 327,
+        "s": 100,
+        "l": 30
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 1920,
+      "contrastOnPageBg": 1.89,
+      "isNeutral": false
+    },
+    {
+      "hex": "#669900",
+      "hsl": {
+        "h": 80,
+        "s": 100,
+        "l": 30
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 1070,
+      "contrastOnPageBg": 4.65,
+      "isNeutral": false
+    },
+    {
+      "hex": "#DD4A68",
+      "hsl": {
+        "h": 348,
+        "s": 68.4,
+        "l": 57.8
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 960,
+      "contrastOnPageBg": 3.99,
+      "isNeutral": false
+    },
+    {
+      "hex": "#FF3886",
+      "hsl": {
+        "h": 336,
+        "s": 100,
+        "l": 61
+      },
+      "usedAs": [
+        "background",
+        "text",
+        "button-bg"
+      ],
+      "weight": 832,
+      "contrastOnPageBg": 4.68,
+      "isNeutral": false
+    },
+    {
+      "hex": "#768084",
+      "hsl": {
+        "h": 197,
+        "s": 5.6,
+        "l": 49
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 575,
+      "contrastOnPageBg": 3.94,
+      "isNeutral": true
+    },
+    {
+      "hex": "#516972",
+      "hsl": {
+        "h": 196,
+        "s": 16.9,
+        "l": 38.2
+      },
+      "usedAs": [
+        "background",
+        "button-bg"
+      ],
+      "weight": 311,
+      "contrastOnPageBg": 2.74,
+      "isNeutral": false
+    },
+    {
+      "hex": "#E70D72",
+      "hsl": {
+        "h": 332,
+        "s": 89.3,
+        "l": 47.8
+      },
+      "usedAs": [
+        "button-bg"
+      ],
+      "weight": 300,
+      "contrastOnPageBg": 3.57,
+      "isNeutral": false
+    },
+    {
+      "hex": "#EFEFEF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 93.7
+      },
+      "usedAs": [
+        "button-bg"
+      ],
+      "weight": 300,
+      "contrastOnPageBg": 13.87,
+      "isNeutral": true
+    },
+    {
+      "hex": "#000000",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+      },
+      "usedAs": [
+        "border",
+        "button-text"
+      ],
+      "weight": 210,
+      "contrastOnPageBg": 1.32,
+      "isNeutral": true
+    },
+    {
+      "hex": "#0C252C",
+      "hsl": {
+        "h": 193,
+        "s": 57.1,
+        "l": 11
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 203,
+      "contrastOnPageBg": 1,
+      "isNeutral": false
+    },
+    {
+      "hex": "#708090",
+      "hsl": {
+        "h": 210,
+        "s": 12.6,
+        "l": 50.2
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 160,
+      "contrastOnPageBg": 3.93,
+      "isNeutral": false
+    },
+    {
+      "hex": "#294149",
+      "hsl": {
+        "h": 195,
+        "s": 28.1,
+        "l": 22.4
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 138,
+      "contrastOnPageBg": 1.48,
+      "isNeutral": false
+    },
+    {
+      "hex": "#0077AA",
+      "hsl": {
+        "h": 198,
+        "s": 100,
+        "l": 33.3
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 80,
+      "contrastOnPageBg": 3.2,
+      "isNeutral": false
+    },
+    {
+      "hex": "#9A6E3A",
+      "hsl": {
+        "h": 33,
+        "s": 45.3,
+        "l": 41.6
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 70,
+      "contrastOnPageBg": 3.54,
+      "isNeutral": false
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#FF3886",
+      "hsl": {
+        "h": 336,
+        "s": 100,
+        "l": 61
+      },
+      "usedAs": [
+        "background",
+        "text",
+        "button-bg"
+      ]
+    },
+    {
+      "hex": "#516972",
+      "hsl": {
+        "h": 196,
+        "s": 16.9,
+        "l": 38.2
+      },
+      "usedAs": [
+        "background",
+        "button-bg"
+      ]
+    },
+    {
+      "hex": "#E70D72",
+      "hsl": {
+        "h": 332,
+        "s": 89.3,
+        "l": 47.8
+      },
+      "usedAs": [
+        "button-bg"
+      ]
+    },
+    {
+      "hex": "#990055",
+      "hsl": {
+        "h": 327,
+        "s": 100,
+        "l": 30
+      },
+      "usedAs": [
+        "text"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "Consolas, Monaco, \"Andale Mono\", \"Ubuntu Mono\", monospace",
+    "monoStack": "Consolas, Monaco, \"Andale Mono\", \"Ubuntu Mono\", monospace",
+    "allStacks": [
+      {
+        "stack": "Consolas, Monaco, \"Andale Mono\", \"Ubuntu Mono\", monospace",
+        "count": 439
+      },
+      {
+        "stack": "freight-sans-pro, \"Helvetica Neue\", helvetica, arial, sans-serif",
+        "count": 118
+      },
+      {
+        "stack": "freight-text-pro, baskerville, palatino, cambria, georgia, serif",
+        "count": 66
+      },
+      {
+        "stack": "monospace",
+        "count": 55
+      },
+      {
+        "stack": "Arial",
+        "count": 4
+      }
+    ],
+    "elements": {
+      "h1": {
+        "fontFamily": "freight-sans-pro, \"Helvetica Neue\", helvetica, arial, sans-serif",
+        "fontSize": "48.7px",
+        "fontWeight": "700",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      },
+      "h2": {
+        "fontFamily": "freight-sans-pro, \"Helvetica Neue\", helvetica, arial, sans-serif",
+        "fontSize": "36.6px",
+        "fontWeight": "700",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      },
+      "h3": {
+        "fontFamily": "freight-sans-pro, \"Helvetica Neue\", helvetica, arial, sans-serif",
+        "fontSize": "22.932px",
+        "fontWeight": "700",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      },
+      "p": {
+        "fontFamily": "freight-text-pro, baskerville, palatino, cambria, georgia, serif",
+        "fontSize": "19.6px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      },
+      "a": {
+        "fontFamily": "freight-text-pro, baskerville, palatino, cambria, georgia, serif",
+        "fontSize": "19.6px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      },
+      "button": {
+        "fontFamily": "Arial",
+        "fontSize": "13.3333px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      },
+      "code": {
+        "fontFamily": "Consolas, Monaco, \"Andale Mono\", \"Ubuntu Mono\", monospace",
+        "fontSize": "15.876px",
+        "fontWeight": "400",
+        "lineHeight": "23.814px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "pre": {
+        "fontFamily": "Consolas, Monaco, \"Andale Mono\", \"Ubuntu Mono\", monospace",
+        "fontSize": "17.64px",
+        "fontWeight": "400",
+        "lineHeight": "26.46px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "li": {
+        "fontFamily": "freight-text-pro, baskerville, palatino, cambria, georgia, serif",
+        "fontSize": "19.6px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      },
+      "body": {
+        "fontFamily": "freight-text-pro, baskerville, palatino, cambria, georgia, serif",
+        "fontSize": "19.6px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      }
+    }
+  },
+  "spacing": {
+    "base": null,
+    "baseConfidence": null,
+    "steps": [
+      6.66667,
+      8.82,
+      9.8,
+      14.64,
+      17.64,
+      19.6,
+      22.932,
+      30,
+      30.378,
+      58.8
+    ],
+    "sampleCount": 11,
+    "sampleWeight": 648,
+    "measured": false,
+    "reason": "最佳候選 5 的整除率僅 0.13（< 0.5），這批數值不構成等差尺標 —— 可能是 clamp(rem) 之類的流體尺標",
+    "containerMaxWidth": 1000
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 1,
+    "steps": [
+      0,
+      4,
+      4.9
+    ],
+    "sampleCount": 3,
+    "sampleWeight": 1899,
+    "measured": true,
+    "hasPill": false,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "No Polyfill Needed",
+        "backgroundColor": "#516972",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "4.9px 9.8px",
+        "padding": "9.8px 19.6px 9.8px 19.6px",
+        "fontSize": "19.6px",
+        "fontWeight": "700",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "3px solid rgba(0, 0, 0, 0)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 5.81,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Copy",
+        "backgroundColor": "#FF3886",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "4px 8px",
+        "padding": "4px 8px 4px 8px",
+        "fontSize": "16px",
+        "fontWeight": "700",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "3px solid rgb(255, 255, 255)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 3.41,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Anchor (click to open)",
+        "backgroundColor": "#E70D72",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "0px",
+        "padding": "6.66667px 6.66667px 6.66667px 6.66667px",
+        "fontSize": "13.3333px",
+        "fontWeight": "700",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid lch(52.953 4.391 229.55)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 4.47,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Toggle anchor width",
+        "backgroundColor": "#EFEFEF",
+        "backgroundImage": null,
+        "textColor": "#000000",
+        "borderRadius": "0px",
+        "padding": "1px 6px 1px 6px",
+        "fontSize": "13.3333px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "2px outset rgb(0, 0, 0)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 18.26,
+        "contrastBasis": "own-background"
+      }
+    ],
+    "cards": []
+  },
+  "signature": {
+    "notes": [],
+    "css": {
+      "transitions": [
+        "all | 0.2s | ease-in-out"
+      ],
+      "interactionStates": [
+        {
+          "selector": "a:any-link:hover, a:any-link:focus",
+          "declarations": {
+            "color": "var(--link-focus)"
+          }
+        },
+        {
+          "selector": "[data-button]:hover, [data-button]:focus, [data-button]:active",
+          "declarations": {
+            "--button-bg-color": "var(--bg)"
+          }
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 0,
+      "frameworkKeyframes": 0,
+      "jsLibs": [],
+      "svgCount": 0,
+      "verdict": "none — 未偵測到自訂動畫"
+    }
+  },
+  "originalCssVariables": {
+    "total": 18,
+    "colorVars": {}
+  },
+  "warnings": [
+    "沒抓到卡片樣本",
+    "🔴 間距基數【未測得】：最佳候選 5 的整除率僅 0.13（< 0.5），這批數值不構成等差尺標 —— 可能是 clamp(rem) 之類的流體尺標。樣本 11 個（加權 648）。寫 DESIGN.md 時 spacing.base 留空，不要填推測值",
+    "2 個按鈕文字對比低於 WCAG AA 4.5:1"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

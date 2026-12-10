@@ -1,0 +1,84 @@
+/* ==========================================================
+   Longform Editorial — Motion
+
+   ⚠ 閱讀型網站不該有東西在動。
+
+     原站有 29 組 keyframes，但其中 27 組是 WordPress／
+     Gutenberg 框架產物（components-modal__*、__wp-base-styles-*）。
+     真正屬於這個設計的只有兩組淡入。
+
+     ⚠⚠ 位移動畫會打斷閱讀。這套系統只做 opacity。
+   ========================================================== */
+
+:root {
+  --dur-fade: .4s;
+  --dur-image: .3s;
+}
+
+/* ==========================================================
+   1. 內容淡入 —— 純 opacity，不做位移
+   ========================================================== */
+
+@keyframes le-fade-in {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* ⚠ 預設不掛動畫。
+   animation-fill-mode: backwards + paused 會讓元素永久停在
+   opacity: 0 —— JS 沒載入時內容整段消失。
+   只有 JS 確認環境後加上 .le-motion-ready 才進入等待狀態。 */
+.le-motion-ready .le-fade {
+  animation: le-fade-in var(--dur-fade) ease backwards;
+  animation-play-state: paused;
+}
+.le-motion-ready .is-visible .le-fade,
+.le-motion-ready .le-fade.is-visible {
+  animation-play-state: running;
+}
+
+/* ==========================================================
+   2. 圖片載入後顯示
+   ========================================================== */
+
+@keyframes le-show-image {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.le-img[data-loaded="true"] {
+  animation: le-show-image var(--dur-image) ease both;
+}
+
+/* ==========================================================
+   3. 互動：位移，不是變色
+
+   原站的按鈕與卡片 hover 會實際位移，做出「按得下去」的感覺。
+   這是全站唯一有 transform 的地方。
+   ========================================================== */
+
+.le-btn:hover  { transform: translateY(-1px); }
+.le-btn:active { transform: translateY(1px); }
+
+.le-card {
+  transition: transform var(--dur-fast) var(--ease);
+}
+.le-card:hover { transform: translateY(-2px); }
+
+/* ==========================================================
+   4. 降級
+
+   ⚠ 原站有 prefers-reduced-motion 支援，複製時務必保留。
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .le-fade,
+  .le-img[data-loaded="true"] {
+    animation: none;
+    opacity: 1;
+  }
+  .le-btn:hover,
+  .le-btn:active,
+  .le-card:hover { transform: none; }
+  * { transition-duration: .01ms !important; }
+}

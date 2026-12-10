@@ -1,0 +1,120 @@
+/* ==========================================================
+   Wobble Orchard — Typography
+
+   原站實測（computed style，非推論）：
+
+     h1   64px / 64px  ratio 1.00   InnocentSans Bold
+     h3   40px / 48px  ratio 1.20   InnocentSans Bold
+     p    16px / 24px  ratio 1.50   InnocentSans Light
+     a    16px / 18.4px ratio 1.15  InnocentSans Bold
+     li   16px / 32px  ratio 2.00   InnocentSans Bold
+     按鈕 19px                      InnocentSans Bold
+
+   ⚠ 三個要注意的地方：
+
+   ① **h1 的 line-height 是 1.0**（64/64）。
+      大標題完全不留行距，這是原站「字塞滿」的觀感來源。
+      改成 1.2 會讓標題鬆掉，整個活潑感會弱掉一截。
+
+   ② **按鈕字（19px）比內文（16px）大。**
+      一般設計系統是反過來的（按鈕 14px、內文 16px）。
+      innocent 的按鈕是頁面上的主角之一，不是附屬控制項。
+
+   ③ **內文用 Light（細），標題用 Bold（粗），中間沒有東西。**
+      原站沒有 medium 字重的用法 —— 對比是二元的。
+   ========================================================== */
+
+:root {
+  /* ---------- 字級 ----------
+     ⚠ 這不是等比級數。原站實測值就是跳的（64 → 40 → 16），
+        中間的 48/32/25 是內頁量到的。硬套 1.25 倍率會失真。 */
+  --text-display: 64px;
+  --text-h1:      48px;
+  --text-h2:      40px;
+  --text-h3:      25px;
+  --text-lg:      19px;   /* 按鈕與導覽也用這一級 */
+  --text-body:    16px;
+  --text-sm:      14px;
+  --text-xs:      12px;
+
+  /* ---------- 行高 ----------
+     ⚠ display 是 1.0，body 是 1.5 —— 落差很大，這是刻意的。 */
+  --lh-display: 1;
+  --lh-heading: 1.2;
+  --lh-body:    1.5;
+  --lh-ui:      1.15;
+
+  /* ---------- 字距 ----------
+     原站沒有設定 letter-spacing（實測全部 normal）。
+     圓端字體本來字腔就開，再加字距會散掉。 */
+  --tracking-normal: normal;
+  --tracking-tight:  -0.01em;   /* 只給 display 級用 */
+}
+
+/* ==========================================================
+   標題與內文的基本樣式
+   ========================================================== */
+
+.ds-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: var(--lh-display);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-ink);
+}
+
+.ds-h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  line-height: var(--lh-display);
+  font-weight: var(--weight-strong);
+  color: var(--color-ink);
+}
+
+.ds-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  line-height: var(--lh-heading);
+  font-weight: var(--weight-strong);
+  color: var(--color-ink);
+}
+
+.ds-h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  line-height: var(--lh-heading);
+  font-weight: var(--weight-medium);
+  color: var(--color-ink);
+}
+
+.ds-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  font-weight: var(--weight-body);
+  color: var(--color-ink);
+}
+
+.ds-lead {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  line-height: var(--lh-body);
+  font-weight: var(--weight-body);
+  color: var(--color-ink);
+}
+
+.ds-small {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: var(--lh-body);
+  font-weight: var(--weight-body);
+  color: var(--color-ink-dim);
+}
+
+/* ⚠ 小寫是這個品牌的一部分。
+   innocent 全站標題都是小寫（"a bit about us"、"things we make"），
+   包括 h1。這不是排版疏漏，是語氣 —— 大寫會讓它變嚴肅。
+   但**不要用 text-transform: lowercase 強制**，
+   那會把專有名詞（B Corp）也弄小寫。交給文案。 */
+.ds-lowercase-hint { /* 純標記用，無樣式 */ }

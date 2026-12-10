@@ -1,0 +1,11 @@
+零載入 bundle：原站（matcha.mizu.sh）實測就是系統字體堆疊。
+
+查證：`grep -c "@font-face" captures/matcha-css/styles.css` → **0**，
+整份 54KB 的 CSS 沒有任何 `url(...woff2)`。
+原站兩個堆疊都是 OS 內建：
+  --ft      -apple-system, system-ui, "Segoe UI", "Noto Sans", Helvetica, Arial, …
+  --ft-mono ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, …
+
+audit-fonts.mjs 不得補 web font，也不得改寫字體堆疊。
+這是 matcha.css 的核心賣點之一（drop-in、零請求），
+補字型等於改掉原站的設計決策，不只是多幾個檔案。

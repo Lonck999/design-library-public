@@ -1,0 +1,41 @@
+/* ══════════════════════════════════════════════════════════════
+   Edge Swap — 方向 token（🔴 本份識別度）
+   拆解自 apple.com/ae-ar（globalheader.css／home-gallery.built.css），擷取 2026-11-23。
+
+   版面的「起點／終點」一律寫邏輯屬性（padding-inline-start、inset-inline-end、text-align: start），
+   瀏覽器自己會依 direction 翻。這份檔只處理**邏輯屬性碰不到的三件事**，原站每一件都有實例：
+
+     碰不到的東西                 原站寫法（_fa-orig B／F 欄）                         本份 token
+     ─────────────────────────────────────────────────────────────────────────────────────────────
+     translate／transform 的 X   translate(calc(-8px * var(--r-globalnav-logical-factor)))   --es-factor（1／-1）
+                                 dotnav-shift-* 8 組 keyframes 都乘 --sk-dotnav-logical-factor
+     env(safe-area-inset-*)      只有 left／right，沒有 start／end ⇒                   --es-safe-start／--es-safe-end
+                                 rtl 時 start 取 env(…-right)；padding-inline-start: max(22px, var(…start))
+     transform-origin／float      transform-origin: var(--r-globalnav-end)、float: var(--r-localnav-start)   --es-start／--es-end（關鍵字 left／right）
+     （關鍵字值，不是屬性名）
+
+   🔴 token 掛在「有 dir 屬性的那個元素」上，不是只掛 :root：
+      原站 html 與 #globalnav 各宣告一次（globalnav 自己帶 dir）；
+      自訂屬性會繼承，所以 RTL 頁裡的 dir="ltr" 孤島（原站：zh-TW 的地區選擇橫幅）自己重設一組，子孫拿到的是孤島的方向。
+      ⇒ 選擇器是 [dir="ltr"]／[dir="rtl"]，不是 html[dir=…]。
+
+   🔴 元件不准自己寫 [dir="rtl"] 分支：要方向就 var(--es-factor)／var(--es-start)，
+      元件層要別名就 --元件-factor: var(--es-factor, 1)（原站 dotnav 的寫法 --sk-dotnav-logical-factor: var(--r-sk-logical-factor, 1)）。
+   ══════════════════════════════════════════════════════════════ */
+
+:root,
+[dir="ltr"] {
+  --es-start: left;
+  --es-end: right;
+  --es-factor: 1;
+  --es-safe-start: env(safe-area-inset-left, 0px);
+  --es-safe-end: env(safe-area-inset-right, 0px);
+}
+
+[dir="rtl"] {
+  --es-start: right;
+  --es-end: left;
+  --es-factor: -1;
+  --es-safe-start: env(safe-area-inset-right, 0px);
+  --es-safe-end: env(safe-area-inset-left, 0px);
+}

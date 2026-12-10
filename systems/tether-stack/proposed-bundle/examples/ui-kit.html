@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tether Stack — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 這頁自己的示範版面，不屬於 bundle */
+  body { margin: 0; }
+  .demo__note { max-width: 70ch; }
+  .demo__stage {
+    position: relative;
+    display: flex; gap: 96px; flex-wrap: wrap; justify-content: center;
+    padding: 72px 32px 160px;
+    margin-block: 24px;
+    background: var(--ts-callout);
+    border: 1px dotted var(--ts-border);
+  }
+  .demo__hint { font-size: 1rem; color: var(--ts-text); opacity: .8; max-width: 70ch; }
+  code { font-family: var(--ts-font-mono); font-size: .9em;
+         background: var(--ts-callout); padding: 2px 6px; }
+  /* 每個示範用自己的錨名，避開「同名撞錨」那個坑 */
+  #kit-a  { anchor-name: --kit-a; }
+  #kit-b  { anchor-name: --kit-b; }
+  #kit-c  { anchor-name: --kit-c; }
+  #kit-d  { anchor-name: --kit-d; }
+  #ov-a { position-anchor: --kit-a; }
+  #ov-b { position-anchor: --kit-b; }
+  #ov-c { position-anchor: --kit-c; }
+  #ov-d { position-anchor: --kit-d; }
+</style>
+</head>
+<body class="ts-root">
+
+<div class="ts-page">
+
+  <header class="ts-header">
+    <strong>Tether Stack</strong>
+    <span> · anchored-overlay 第 2 份</span>
+  </header>
+
+  <main class="ts-main">
+
+    <h1 class="ts-h1">Tether Stack</h1>
+    <p class="demo__note">
+      浮層的<strong>位置</strong>與<strong>尺寸</strong>都由錨定關係算出。
+      拆解自 <a class="ts-link" href="https://api.example.com/">anchor-positioning.oddbird.net</a>
+      （OddBird，BSD-3-Clause），2026-10-01 擷取。
+    </p>
+    <p class="demo__hint">
+      🔴 <strong>把視窗縮窄</strong>看浮層自己換位置 —— 那是
+      <code>position-try-fallbacks</code> 在工作，沒有任何 JavaScript 參與定位。
+      <strong>拖動下面的滑桿</strong>看浮層寬度跟著錨點變 —— 那是
+      <code>anchor-size()</code>，全庫第一次出現。
+    </p>
+
+    <h2 class="ts-h2">1. 貼邊 ＋ 尺寸連動</h2>
+    <p class="demo__hint">
+      浮層寬度寫的是 <code>width: anchor-size(width)</code> ——
+      沒有任何數字，它就是錨點的寬度。
+    </p>
+    <div class="demo__stage">
+      <div>
+        <button class="ts-anchor" id="kit-a" type="button">錨點 A</button>
+        <div class="ts-overlay" id="ov-a">跟著 A 同寬</div>
+      </div>
+      <div>
+        <label class="demo__hint" for="width-slider">錨點 A 寬度</label><br>
+        <input class="ts-input" type="range" id="width-slider"
+               min="90" max="320" value="120" style="width: 14rem">
+        <output class="demo__hint" id="width-out">120px</output>
+      </div>
+    </div>
+
+    <h2 class="ts-h2">2. 戰術翻面（flip-*）</h2>
+    <p class="demo__hint">
+      <code>position-try-fallbacks: flip-block, flip-inline, flip-start</code> ——
+      瀏覽器把定位鏡射到對面，你不用寫目標位置。
+    </p>
+    <div class="demo__stage">
+      <div>
+        <button class="ts-anchor" id="kit-b" type="button">錨點 B</button>
+        <div class="ts-overlay" id="ov-b">空間不夠就翻面</div>
+      </div>
+    </div>
+
+    <h2 class="ts-h2">3. 具名退路（@position-try）</h2>
+    <p class="demo__hint">
+      每個方案是一整組宣告，可以連寬度一起換。最後一層
+      <code>--ts-corner-fixed</code> 放棄跟寬，改固定 12rem 塞進角落 ——
+      「保證看得見」比「保持比例」重要。
+      🔴 不要和 flip-* 用在同一個元件上。
+    </p>
+    <div class="demo__stage">
+      <div>
+        <button class="ts-anchor" id="kit-c" type="button">錨點 C</button>
+        <div class="ts-overlay--named" id="ov-c">三層具名退路</div>
+      </div>
+    </div>
+
+    <h2 class="ts-h2">4. position-area：用九宮格講位置</h2>
+    <p class="demo__hint">
+      不寫四個邊，寫 <code>position-area: block-end span-inline-end</code>。
+    </p>
+    <div class="demo__stage">
+      <div>
+        <button class="ts-anchor" id="kit-d" type="button">錨點 D</button>
+        <div class="ts-overlay--area" id="ov-d">九宮格定位</div>
+      </div>
+    </div>
+
+    <h2 class="ts-h2">5. popover ＋ 錨定（top layer）</h2>
+    <p class="demo__hint">
+      🔴 進了 top layer 之後浮層脫離原本的 DOM 位置去渲染，
+      所以 <code>position-anchor</code> <strong>必須用具名錨</strong>，
+      不能靠 DOM 關係隱式取得。疊序靠開啟順序，不靠 z-index。
+    </p>
+    <div class="demo__stage">
+      <button class="ts-anchor" id="pop-anchor" type="button"
+              popovertarget="pop-menu" style="anchor-name: --pop-anchor">
+        開啟選單
+      </button>
+      <div class="ts-popover" id="pop-menu" popover
+           style="position-anchor: --pop-anchor">
+        <div>選項一</div>
+        <div>選項二</div>
+        <div>選項三</div>
+      </div>
+    </div>
+
+    <h2 class="ts-h2">6. 欄位提示（anchor-scope 的正確用法）</h2>
+    <p class="demo__hint">
+      🔴 <code>anchor-scope</code> 把同名錨的可及範圍關進子樹 ——
+      不必保證全域唯一，只要在自己的 scope 唯一。
+      這是「同名撞錨」的正解（本次實際踩過那個坑）。
+    </p>
+    <div class="demo__stage" style="display:block">
+      <div class="ts-field" style="max-width: 24rem; margin-bottom: 80px">
+        <input class="ts-field__input" type="email" placeholder="第一個欄位">
+        <div class="ts-field__hint">提示跟著這一格同寬</div>
+      </div>
+      <div class="ts-field" style="max-width: 14rem">
+        <input class="ts-field__input" type="text" placeholder="第二個">
+        <div class="ts-field__hint">這一格較窄，提示也較窄</div>
+      </div>
+    </div>
+
+    <h2 class="ts-h2">7. 一般元件</h2>
+    <div class="demo__stage" style="display:block">
+      <p>
+        <button class="ts-button" type="button">主按鈕</button>
+        <button class="ts-button ts-button--accent" type="button">強調</button>
+        <button class="ts-button" type="button" disabled>停用</button>
+      </p>
+      <p class="demo__hint">
+        🔴 按鈕的邊框是 <code>3px solid rgba(0,0,0,0)</code> ——
+        幾何先佔位，hover / focus 只換顏色，所以按鈕不會跳動。
+      </p>
+      <div class="ts-card">
+        <strong>卡片 / callout</strong><br>
+        底色是 <code>--ts-callout</code>，深淺主題各有一個值。
+      </div>
+      <pre class="ts-code">#panel {
+  position-anchor: --btn;
+  top: anchor(bottom);
+  width: anchor-size(width);
+  position-try-fallbacks: flip-block;
+}</pre>
+    </div>
+
+  </main>
+
+  <footer class="ts-footer">
+    Tether Stack · 拆解自 anchor-positioning.oddbird.net（BSD-3-Clause）· 2026-10-01
+  </footer>
+
+</div>
+
+<script>
+  /* 唯一的 JS：把滑桿的值寫進錨點的寬度。
+     🔴 定位與尺寸計算完全沒有 JS 參與 —— 這支只是改一個 width，
+        浮層跟著變是 anchor-size() 做的。 */
+  const slider = document.getElementById('width-slider');
+  const out = document.getElementById('width-out');
+  const anchor = document.getElementById('kit-a');
+  const sync = () => {
+    anchor.style.width = slider.value + 'px';
+    out.textContent = slider.value + 'px';
+  };
+  slider.addEventListener('input', sync);
+  sync();
+</script>
+
+</body>
+</html>

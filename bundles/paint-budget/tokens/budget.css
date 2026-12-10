@@ -1,0 +1,264 @@
+/* ══════════════════════════════════════════════════════════════
+   Paint Budget — 🔴 本份 bundle 的識別度在這個檔案裡
+   拆解自 csswizardry.com（CSS Wizardry / Harry Roberts），擷取 2026-10-13。
+   風格分類 render-contained —— 第 1 份（1/2）
+
+   > 一塊還沒被看到的內容，瀏覽器該不該先算它？
+   > 這件事由 CSS 宣告，不是用 JS 做虛擬捲動。
+
+   ══════════════════════════════════════════════════════════════
+   這個維度在問什麼（與既有 bundle 的分界，G-22）
+   ══════════════════════════════════════════════════════════════
+
+   🔴 全庫有 **38 份**碰 `@container`，但那是**尺寸查詢** ——
+      「這個元件依容器多寬換版」。本維度問的是**渲染隔離** ——
+      「瀏覽器可以不要算哪一塊」。
+
+   兩者共用 `contain` 這個字，但方向正好相反：
+
+   | | 建立 containment 是為了 |
+   |---|---|
+   | `@container` / `container-type` | **能問**容器的尺寸 |
+   | `contain` / `content-visibility` | **不算**這塊的內容 |
+
+   ⚠️ 這個分界必須寫清楚，否則下一個人會看到 `contain` 就以為撞題。
+      `container-type: size` 確實會順便建立 containment，但那是副作用，
+      它的目的是「讓子層能查詢我的尺寸」。
+
+   實測佐證（`bash scripts/_gap-2026-10-13.sh`，62 bundle / 73 capture，
+   剝註解 ＋ 排除 `unset`/`initial`/`inherit`/`revert` 展開值）：
+
+        軸                           bundle   capture
+        contain: layout|paint|size      0        33     ← 🔴 真空缺
+        content-visibility              0        22     ← 🔴 真空缺
+        contain-intrinsic-size          0        21     ← 🔴 真空缺
+        will-change                     3       245     ← 不是缺口（對照）
+        @container                     38       298     ← 已滿額（對照）
+
+   對照組 `line-height` 554 / 11098 證明尺沒壞。
+
+   🔴 `will-change` 刻意不算進本維度：它是**合成層提示**
+      （告訴瀏覽器「這個會動，先開一層」），不是 containment
+      （告訴瀏覽器「這塊不必算」）。capture 側 245 處也不是缺口。
+      ⚠️ 兩者很容易混成「效能相關的 CSS」一類 —— 那會讓本維度
+      變成一個雜物抽屜，而雜物抽屜沒有識別度。
+
+   ⚠️ 既有 `scroll-cinema` 有 `contain: 1` 處 —— 逐一確認過，
+      那是它 scroll-linked 動畫容器的配套宣告，不是主題。
+      🔴 所以本份的立足點是「在那 1 處裡它是配角，在這裡是主題」，
+      不是「沒人用過」。寫弱的真話，不寫強的假話。
+
+   ══════════════════════════════════════════════════════════════
+   原站實測（全部可重跑）
+   ══════════════════════════════════════════════════════════════
+
+   `node scripts/_pb-hygiene-2026-10-13.mjs`（8/8 斷言）在線上量到
+   **12 個元素**真的帶著 containment，而且分成兩種用法：
+
+   ① **六個元件各自「跳過 ＋ 佔位」成對出現**（這是系統，不是 hack）
+
+        選擇器                              content-visibility  佔位值
+        .band                               auto                1px 1000px
+        .c-sub-content                      auto                1px 1500px
+        .s-post > h2:nth-of-type(2) ~ p     auto                1px  250px
+        .c-carousel__pane + .c-carousel__pane auto              1px  240px
+        .page-micro                         auto                1px  100px
+
+      🔴 **每一個 `auto` 都配一個佔位值** —— 這是本份最值得抄的一件事。
+         `content-visibility: auto` 單獨用會讓那塊的高度塌成 0
+         （因為內容沒算），於是捲軸長度在捲動時一直變。
+         ⚠️ 而它**不報錯、不進 console**，只在長頁面上表現為「捲軸會抽動」。
+
+   ② **一個元件用 `hidden` / `visible` 當開關**（不是為了效能）
+
+        .site-nav__list            content-visibility: hidden  ＋ contain: layout
+        .is-open .site-nav__list   content-visibility: visible
+        @media (min-width: 45em)
+          .site-nav__list          content-visibility: visible
+
+      🔴 這一組的意義完全不同：`hidden` 不是「延後算」而是
+         「**現在不要算，而且不可被找到**」。它取代的是
+         `display: none` 與 `visibility: hidden` 的老問題：
+         - `display: none` → 子樹整個丟掉，**再打開時要重算，且無法 transition**
+         - `visibility: hidden` → 仍佔版面、仍會被算
+         - `content-visibility: hidden` → **保留算過的狀態**，
+           下次打開不必重算，而且**可以搭 transform transition**
+           （原站真的這樣用：`transform: translateX(100%)` ＋ `transition: .2s`）
+
+      ⚠️ 配 `contain: layout` 是必要的：抽屜是 `position: fixed`，
+         沒有 layout containment 的話它內部的版面變動會往外傳播。
+
+   ③ **兩處「關掉」的宣告，證明這是有條件的系統而不是全站開關**
+
+        @media (min-width: 64em) .c-sub-content {
+          content-visibility: visible; contain-intrinsic-size: none;
+        }
+        .s-post .c-cross-sell.c-cross-sell + p { content-visibility: visible; }
+
+      🔴 **大螢幕上把它關掉**，因為那時側欄內容一開始就在視窗裡 ——
+         延後算一塊馬上要畫的東西只會多一次重排。
+      ⚠️ 關的時候 `contain-intrinsic-size` 也要一起 `none`，
+         否則佔位值還在、而內容已經在算，兩個高度會打架。
+
+   ══════════════════════════════════════════════════════════════
+   🔴 這個維度的三種失敗模式，全部是靜默的
+   ══════════════════════════════════════════════════════════════
+
+   1. **`auto` 沒配佔位值** → 捲軸抽動。CSS 完全合法、不報錯。
+   2. **佔位值猜太小／太大** → 捲動時版面跳。只在長頁面看得出來。
+   3. **`hidden` 當成 `display: none` 用** → 元素還佔著版面空間
+      （`hidden` 只是不算內容，**盒子還在**）。
+      ⚠️ 這條最容易踩：兩者在「看不到」這件事上表現一樣。
+
+   🔴 所以驗證必須量 **computed 值 ＋ 該元素的實際幾何**，
+      不是量「規則存在嗎」。見 `scripts/_pb-claims-2026-10-13.mjs`。
+
+   ══════════════════════════════════════════════════════════════ */
+
+/* ──────────────────────────────────────────────────────────────
+   軸① 渲染跳過 ＋ 佔位（成對，不可只寫一半）
+   ────────────────────────────────────────────────────────────── */
+
+/* 🔴 這個 class 的唯一職責是「這塊可以晚點算」。
+      每一個用它的地方都**必須**同時給一個佔位值 —— 本份把五種量級
+      做成五個 modifier，讓使用者沒有「忘了給」的路徑。
+      ⚠️ 不提供「不帶佔位值的 .pb-defer」，那正是失敗模式 1。 */
+.pb-defer,
+[data-comp="defer"] {
+  content-visibility: auto;
+  /* 預設給 band 級，避免漏寫 modifier 時直接變成 0 高 */
+  contain-intrinsic-size: 1px var(--pb-budget-band);
+}
+
+.pb-defer--band    { contain-intrinsic-size: 1px var(--pb-budget-band); }
+.pb-defer--article { contain-intrinsic-size: 1px var(--pb-budget-article); }
+.pb-defer--group   { contain-intrinsic-size: 1px var(--pb-budget-group); }
+.pb-defer--pane    { contain-intrinsic-size: 1px var(--pb-budget-pane); }
+.pb-defer--micro   { contain-intrinsic-size: 1px var(--pb-budget-micro); }
+
+/* 🔴 「關掉」也要是一等公民 —— 原站在大螢幕關掉側欄的延後，
+      而若只提供「開」不提供「關」，使用者只能靠覆蓋 `auto`，
+      那會漏掉 `contain-intrinsic-size: none` 這一半（失敗模式 2）。 */
+.pb-defer--off,
+[data-comp="defer-off"] {
+  content-visibility: visible;
+  contain-intrinsic-size: none;
+}
+
+/* 本份對原站的延伸：`auto` 關鍵字，讓瀏覽器記住上次量到的真實高度。
+   ⚠️ 原站沒有用這個關鍵字（實測 `↳帶auto = 0`），所以它是**本份的加法**。
+
+   🔴 **而且本份無法驗證它有沒有生效 —— 這點必須講清楚，不可含糊帶過。**
+      實測（`_pb-cis-2026-10-13.mjs`）兩件事讓它變成不可驗證：
+        ① Chrome 的 computed 值對 `1px 250px` 與 `auto 1px auto 250px`
+           **解出完全相同的字串**（都是 `auto 1px auto 250px`）
+        ② 被算過一次之後，**兩種寫法的行為也一樣**
+           （盒高都從佔位值變成真實內容高）
+      ⇒ 在 Chrome 154 上，這個 class 與不加它**量不出差別**。
+
+   ⚠️ 所以它留在這裡的理由是「語意上明確宣告意圖」，
+      不是「實測有效」。驗證腳本對它不做任何主張。
+      🔴 不要因為「加了它數字變好看」就宣稱它有效 —— 數字沒有變。 */
+.pb-defer--remember {
+  contain-intrinsic-size: auto 1px auto var(--pb-budget-band);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   軸② 隔離範圍
+   ────────────────────────────────────────────────────────────── */
+
+/* 版面隔離：這塊內部的尺寸變動不往外傳播。
+   🔴 用在「內容會變但不該推動周圍」的地方（抽屜、浮層、即時更新區）。
+   ⚠️ 它**不**建立新的 containing block（那是 transform／filter 的事），
+      所以裡面的 position: fixed 仍然相對視窗 —— 這點常被搞混。 */
+.pb-isolate,
+[data-comp="isolate"] { contain: layout; }
+
+/* 繪製隔離：子層畫不出這個盒子的邊界之外。
+   🔴 與 `overflow: hidden` 的差別是它**不建立捲動容器** ——
+      `overflow: hidden` 會，於是那塊變成可捲（而且可以用鍵盤捲），
+      這是「意外變成可捲容器」這個 bug 的來源。 */
+.pb-isolate--paint { contain: paint; }
+
+/* 全隔離：layout + paint + style。
+   ⚠️ `contain: strict` 多含 `size`，那會讓盒子的尺寸**完全不看內容**，
+      沒給明確高度就會塌成 0 —— 所以本份預設給 `content` 不給 `strict`，
+      並把 `strict` 留給有明確尺寸的場合。 */
+.pb-isolate--content { contain: content; }
+.pb-isolate--strict  { contain: strict; }
+
+/* ──────────────────────────────────────────────────────────────
+   軸③ 「不算且不可被找到」的開關（原站的抽屜用法）
+   ────────────────────────────────────────────────────────────── */
+
+/* 🔴 `hidden` 不是 `display: none` 的同義詞，三個差別必須記住：
+      ① 盒子還在（仍佔版面）—— 所以外層要自己處理位置
+      ② 算過的狀態保留 —— 再打開不必重算
+      ③ 可以搭 transition —— `display: none` 不行
+
+   ⚠️ 本 class 必須配一個把盒子移出畫面的手段（本份用 translate），
+      只寫 `content-visibility: hidden` 會留下一塊看不見但佔位的空白
+      （失敗模式 3）。 */
+.pb-stash,
+[data-comp="stash"] {
+  content-visibility: hidden;
+  contain: layout;
+  transform: translateX(100%);
+  transition: transform var(--pb-dur) var(--pb-ease);
+  will-change: transform;
+}
+
+.pb-stash.is-open,
+[data-comp="stash"].is-open {
+  content-visibility: visible;
+  transform: none;
+}
+
+/* 🔴 「大螢幕把 stash 關掉」必須住在**這個檔案**，不是 components.css。
+      理由是本輪實際踩到的 bug（完整經過寫在 components.css 末尾）：
+      media query 不增加特異性，而 budget.css 後載入 ⇒
+      寫在 components.css 的 `content-visibility: visible` 會被
+      這裡的 `.pb-stash { content-visibility: hidden }` 蓋掉，
+      於是桌機版整組導覽消失，而且三層都不報錯。
+
+   🔴 判準：**containment 的「開」與「關」必須在同一個檔案裡。**
+      ⚠️ 不要靠提高特異性去解（`.pb-nav .pb-drawer` 之類）——
+      那只是把同一個陷阱推給下一個加規則的人。 */
+@media (min-width: 45em) {
+  .pb-drawer.pb-stash,
+  .pb-drawer[data-comp="stash"] {
+    content-visibility: visible;
+    contain: none;
+    transform: none;
+  }
+}
+
+/* 🔴 降低動態偏好時把 will-change 歸還 —— 原站就是這樣寫的
+      （`.site-nav__list { transition: none; will-change: auto }`）。
+      ⚠️ 留著 `will-change: transform` 等於要求瀏覽器一直維持一個
+      合成層，而那個層永遠不會動 —— 白耗記憶體且無訊號。
+   ⚠️ 這裡**不**關掉 content-visibility（它不是動畫，見 scale.css 的註解）。 */
+@media (prefers-reduced-motion: reduce) {
+  .pb-stash,
+  [data-comp="stash"] {
+    transition: none;
+    will-change: auto;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   🔴 高對比模式：containment 不受影響，但「看得見」要自己顧
+   ────────────────────────────────────────────────────────────── */
+
+/* ⚠️ `content-visibility` 在 forced-colors 下行為不變（它與顏色無關），
+      所以本區塊不碰它。要顧的是：被延後的區塊一旦進場，
+      它的邊界必須靠邊框而不是底色 —— 底色會被系統色盤換掉。
+   🔴 選擇器刻意避開 BEM 子元素（`__`），因為 KNOWN-ISSUES 2026-10-10
+      有一條：`verify-forced-colors.mjs` 的 `[class*="card"]` 會把
+      `card__title` 當成卡片本體。本份的 class 命名避免讓它誤判。 */
+@media (forced-colors: active) {
+  .pb-stash,
+  [data-comp="stash"] {
+    border: 1px solid CanvasText;
+  }
+}

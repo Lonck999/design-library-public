@@ -1,0 +1,23 @@
+/* ══════════════════════════════════════════════════════════════
+   Tally Strip — 單一入口
+   拆解自 2024.stateofcss.com/en-US/features/（Devographics monorepo，程式碼 MIT），擷取 2026-10-30。
+   風格分類 value-drawn —— 第 2 份（2/2）
+
+   > 一列是一張選票的分佈。
+   > 每一段只帶自己的數字；起點、縫、顏色都不必寫進資料。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/fonts.css           IBM Plex Mono 300/400/600 ＋ Bebas Neue（本地 @font-face）
+   2. tokens/colors.css          深底、經驗三色、情緒三色
+   3. tokens/scale.css           間距、段高、🔴 縫寬
+   4. components/layout.css      240px 側欄 ＋ 主欄
+   5. components/strip.css       🔴 本份識別度：--value／--part 兩層比例 → 堆疊長條
+   6. components/components.css  按鈕、區段切換、圖例、KPI
+   ══════════════════════════════════════════════════════════════ */
+
+@import url("tokens/fonts.css");
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("components/strip.css");
+@import url("components/components.css");

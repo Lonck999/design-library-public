@@ -1,0 +1,541 @@
+{
+  "slug": "chriscoyier",
+  "source": {
+    "url": "https://api.example.com",
+    "title": "Chris Coyier – Web craftsman, blogger, author, speaker.",
+    "capturedAt": "2026-09-24T19:05:49.773Z",
+    "style": "view-transitioned",
+    "note": "檢視轉場維度：@view-transition navigation:auto + 具名轉場落在站外殼 + view-transition-class 群組轉場。G-121/G-125 已用 _vt-live.mjs 實測通過。"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-09-24T19:11:35.099Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "dark",
+    "pageBackground": "#000000",
+    "pageBackgroundFrom": "measured:backgrounds[0]",
+    "pageBackgroundImage": "none",
+    "pageInk": "#FFFFFF",
+    "bodyContrast": 21
+  },
+  "palette": [
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "text",
+        "button-text"
+      ],
+      "weight": 1650,
+      "contrastOnPageBg": 21,
+      "isNeutral": true
+    },
+    {
+      "hex": "#000000",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+      },
+      "usedAs": [
+        "background",
+        "button-bg"
+      ],
+      "weight": 303,
+      "contrastOnPageBg": 1,
+      "isNeutral": true
+    },
+    {
+      "hex": "#00A9E9",
+      "hsl": {
+        "h": 196,
+        "s": 100,
+        "l": 45.7
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 200,
+      "contrastOnPageBg": 7.85,
+      "isNeutral": false
+    },
+    {
+      "hex": "#333333",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 20
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 105,
+      "contrastOnPageBg": 1.66,
+      "isNeutral": true
+    },
+    {
+      "hex": "#7E7E7E",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 49.4
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 5,
+      "contrastOnPageBg": 5.17,
+      "isNeutral": true
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#00A9E9",
+      "hsl": {
+        "h": 196,
+        "s": 100,
+        "l": 45.7
+      },
+      "usedAs": [
+        "text"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "\"DM Sans\", system-ui, sans-serif",
+    "monoStack": null,
+    "allStacks": [
+      {
+        "stack": "\"DM Sans\", system-ui, sans-serif",
+        "count": 152
+      },
+      {
+        "stack": "\"Times New Roman\", Times, serif",
+        "count": 7
+      },
+      {
+        "stack": "\"Instrument Serif\", serif",
+        "count": 6
+      }
+    ],
+    "elements": {
+      "h2": {
+        "fontFamily": "\"Instrument Serif\", serif",
+        "fontSize": "40px",
+        "fontWeight": "900",
+        "lineHeight": "40px",
+        "letterSpacing": "-1.2px",
+        "textTransform": null,
+        "lineHeightRatio": 1
+      },
+      "p": {
+        "fontFamily": "\"DM Sans\", system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "a": {
+        "fontFamily": "\"DM Sans\", system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "17.6px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.1
+      },
+      "button": {
+        "fontFamily": "\"DM Sans\", system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "16px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1
+      },
+      "body": {
+        "fontFamily": "\"DM Sans\", system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      }
+    }
+  },
+  "spacing": {
+    "base": 8,
+    "baseConfidence": 0.78,
+    "steps": [
+      4.8,
+      5.6,
+      6.4,
+      7.2,
+      8,
+      12,
+      16,
+      19.2,
+      32
+    ],
+    "sampleCount": 9,
+    "sampleWeight": 78,
+    "measured": true,
+    "containerMaxWidth": 1050
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 0.91,
+    "steps": [
+      0,
+      3,
+      4,
+      6.4,
+      40
+    ],
+    "sampleCount": 5,
+    "sampleWeight": 293,
+    "measured": true,
+    "hasPill": false,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "Copy",
+        "backgroundColor": "#000000",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "40px 0px 0px 40px",
+        "padding": "5.6px 17.6px 7.2px 20px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": "rgb(255, 255, 255) 0px 1px 2px -1px inset",
+        "transition": "transform 0.1s",
+        "contrast": 21,
+        "contrastBasis": "own-background"
+      }
+    ],
+    "cards": [
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "6.4px",
+        "border": "1px solid rgb(51, 51, 51)",
+        "boxShadow": "rgba(0, 0, 0, 0.28) 0px 3px 2.7px 0px, rgba(0, 0, 0, 0.48) 0px 16px 27.2px 3px",
+        "padding": "32px 32px 32px 32px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "6.4px",
+        "border": "1px solid rgb(51, 51, 51)",
+        "boxShadow": "rgba(0, 0, 0, 0.28) 0px 3px 2.7px 0px, rgba(0, 0, 0, 0.48) 0px 16px 27.2px 3px",
+        "padding": "32px 32px 32px 32px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "6.4px",
+        "border": "1px solid rgb(51, 51, 51)",
+        "boxShadow": "rgba(0, 0, 0, 0.28) 0px 3px 2.7px 0px, rgba(0, 0, 0, 0.48) 0px 16px 27.2px 3px",
+        "padding": "32px 32px 32px 32px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "6.4px",
+        "border": "1px solid rgb(51, 51, 51)",
+        "boxShadow": "rgba(0, 0, 0, 0.28) 0px 3px 2.7px 0px, rgba(0, 0, 0, 0.48) 0px 16px 27.2px 3px",
+        "padding": "32px 32px 32px 32px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "6.4px",
+        "border": "1px solid rgb(51, 51, 51)",
+        "boxShadow": "rgba(0, 0, 0, 0.28) 0px 3px 2.7px 0px, rgba(0, 0, 0, 0.48) 0px 16px 27.2px 3px",
+        "padding": "32px 32px 32px 32px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "6.4px",
+        "border": "1px solid rgb(51, 51, 51)",
+        "boxShadow": "rgba(0, 0, 0, 0.28) 0px 3px 2.7px 0px, rgba(0, 0, 0, 0.48) 0px 16px 27.2px 3px",
+        "padding": "32px 32px 32px 32px",
+        "backdropFilter": null
+      }
+    ]
+  },
+  "signature": {
+    "notes": [
+      "使用 inset 陰影做內凹/立體邊框，這是 DESIGN.md schema 表達不了的",
+      "hover/active 有位移或縮放（實體按壓感）",
+      "原站有 7 組自訂 CSS 動畫（footer-flip-in, css-tricks-logo-spin, glitch-base, glitch-a, glitch-b, ruby-rainbow-spin, emoji-orbit-spin）——可完整複製，務必寫進特徵 CSS",
+      "原站有 prefers-reduced-motion 支援，複製時一併保留",
+      "明顯的字距調整：h2 -1.2px"
+    ],
+    "css": {
+      "shadows": [
+        "rgba(0, 0, 0, 0.28) 0px 3px 2.7px 0px, rgba(0, 0, 0, 0.48) 0px 16px 27.2px 3px",
+        "rgb(255, 255, 255) 0px 1px 2px -1px inset"
+      ],
+      "transitions": [
+        "filter | 0.35s | ease",
+        "transform | 0.8s | cubic-bezier(0.22, 1, 0.36, 1)",
+        "transform | 0.1s | ease",
+        "transform | 0.15s | ease-in-out"
+      ],
+      "interactionStates": [
+        {
+          "selector": ".month-list a:hover",
+          "declarations": {
+            "color": "var(--orange)"
+          }
+        },
+        {
+          "selector": "dialog button[command=\"close\"]:hover, dialog button[command=\"close\"]:focus-visible",
+          "declarations": {
+            "color": "red"
+          }
+        },
+        {
+          "selector": ".submit:focus, .submit:hover, .button:focus, .comment-reply-link:focus, .button:hover, .comment-reply-link:hov",
+          "declarations": {
+            "transform": "scaleY(0.9) scaleX(0.97)"
+          }
+        },
+        {
+          "selector": ".submit:active, .button:active, .comment-reply-link:active, .pagination a:active",
+          "declarations": {
+            "transform": "scaleY(0.85) scaleX(0.97)"
+          }
+        },
+        {
+          "selector": ".site-title a:hover, .site-title a:focus-visible",
+          "declarations": {
+            "transform": "scaleY(0.97)"
+          }
+        },
+        {
+          "selector": "article a:not(:is(:hover, :focus)), .comment a:not(:is(:hover, :focus))",
+          "declarations": {
+            "text-decoration-color": "color-mix(in srgb, currentcolor 25%, transparent 75%)"
+          }
+        },
+        {
+          "selector": ".comment-author cite a:hover, .comment-author cite a:focus",
+          "declarations": {
+            "text-decoration-line": "underline",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".comment-meta a:hover, .comment-meta a:focus, .comment-metadata a:hover, .comment-metadata a:focus",
+          "declarations": {
+            "text-decoration-line": "underline",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".comment-form input[type=\"text\"]:focus, .comment-form input[type=\"email\"]:focus, .comment-form input[type=\"url",
+          "declarations": {
+            "outline-color": "",
+            "outline-style": "",
+            "outline-width": "",
+            "outline-offset": "2px"
+          }
+        },
+        {
+          "selector": ".jetpack-instant-search__scroll-button:focus",
+          "declarations": {
+            "outline-offset": "inherit",
+            "outline-color": "-webkit-focus-ring-color",
+            "outline-style": "auto",
+            "outline-width": "1px"
+          }
+        },
+        {
+          "selector": "input.jetpack-instant-search__box-input.search-field:focus, input.jetpack-instant-search__box-input.search-fie",
+          "declarations": {
+            "background-image": "initial",
+            "background-position-x": "initial",
+            "background-position-y": "initial",
+            "background-size": "initial",
+            "background-repeat": "initial",
+            "background-attachment": "initial",
+            "background-origin": "initial",
+            "background-clip": "initial",
+            "background-color": "rgb(255, 255, 255)",
+            "color": "rgb(10, 17, 45)"
+          }
+        },
+        {
+          "selector": ".jetpack-instant-search__box :is(input[type=\"button\"]:focus, input[type=\"button\"]:hover), .jetpack-instant-sea",
+          "declarations": {
+            "background-image": "none",
+            "background-position-x": "initial",
+            "background-position-y": "initial",
+            "background-size": "initial",
+            "background-repeat": "initial",
+            "background-attachment": "initial",
+            "background-origin": "initial",
+            "background-clip": "initial",
+            "background-color": "initial",
+            "box-shadow": "none",
+            "outline-color": "initial",
+            "outline-style": "none",
+            "outline-width": "initial"
+          }
+        },
+        {
+          "selector": ".jetpack-instant-search__box :is(input[type=\"button\"]:focus, input[type=\"button\"]:hover)",
+          "declarations": {
+            "color": "rgb(60, 67, 74)"
+          }
+        },
+        {
+          "selector": ".jetpack-instant-search__box input[type=\"button\"]:focus",
+          "declarations": {
+            "outline-offset": "inherit",
+            "outline-color": "-webkit-focus-ring-color",
+            "outline-style": "auto",
+            "outline-width": "1px"
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "footer-flip-in",
+          "css": "@keyframes footer-flip-in { \n  0% { opacity: 0; translate: 0px -550px; }\n}"
+        },
+        {
+          "name": "css-tricks-logo-spin",
+          "css": "@keyframes css-tricks-logo-spin { \n  100% { transform: rotate(720deg); }\n}"
+        },
+        {
+          "name": "glitch-base",
+          "css": "@keyframes glitch-base { \n  0%, 100% { filter: saturate(1) contrast(1); transform: translate(0px); }\n  20% { filter: saturate(2.4) contrast(1.25) hue-rotate(12deg); transform: translate(-3px, 1px); }\n  40% { filter: saturate(3) contrast(1.45) hue-rotate(-18deg); transform: translate(4px, -2px); }\n  60% { filter: saturate(2.6) contrast(1.35) hue-rotate(28deg); transform: translate(-2px, 3px); }\n  80% { filter: saturate(2.8) contrast(1.5) hue-rotate(-8deg); transform: translate(3px, 2px); }\n}"
+        },
+        {
+          "name": "glitch-a",
+          "css": "@keyframes glitch-a { \n  0% { clip-path: inset(8% 0px 72%); transform: translate(-12px, 4px) skewX(-4deg); }\n  20% { clip-path: inset(48% 0px 18%); transform: translate(10px, -6px) skewX(3deg); }\n  40% { clip-path: inset(22% 0px 58%); transform: translate(-8px, 8px) skewX(-2deg); }\n  60% { clip-path: inset(62% 0px 4%); transform: translate(14px, 2px) skewX(5deg); }\n  80% { clip-path: inset(2% 0px 88%); transform: translate(-10px, -5px) skewX(-3deg); }\n  100% { clip-path: inset(35% 0px 42%); transform: translate(8px, 6px) skewX(2deg); }\n}"
+        },
+        {
+          "name": "glitch-b",
+          "css": "@keyframes glitch-b { \n  0% { clip-path: inset(78% 0px 2%); transform: translate(11px, -4px) skewY(3deg); }\n  25% { clip-path: inset(12% 0px 68%); transform: translate(-13px, 7px) skewY(-4deg); }\n  50% { clip-path: inset(38% 0px 36%); transform: translate(9px, -8px) skewY(2deg); }\n  75% { clip-path: inset(4% 0px 86%); transform: translate(-7px, 5px) skewY(-2deg); }\n  100% { clip-path: inset(55% 0px 15%); transform: translate(12px, 3px) skewY(4deg); }\n}"
+        },
+        {
+          "name": "ruby-rainbow-spin",
+          "css": "@keyframes ruby-rainbow-spin { \n  100% { transform: rotate(360deg); }\n}"
+        },
+        {
+          "name": "emoji-orbit-spin",
+          "css": "@keyframes emoji-orbit-spin { \n  100% { transform: rotate(360deg); }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": ".site-footer",
+          "animation": "footer-flip-in"
+        },
+        {
+          "selector": ".css-tricks-cell:hover .css-tricks-logo",
+          "animation": "0.9s cubic-bezier(0.45, 0.05, 0.25, 1) 0s 1 normal none running css-tricks-logo-spin"
+        },
+        {
+          "selector": ".glitch-cell__surface.is-glitching",
+          "animation": "1.05s steps(6) 0s infinite normal none running glitch-base"
+        },
+        {
+          "selector": ".glitch-cell__surface.is-glitching::before",
+          "animation": "1.35s steps(5) 0s infinite normal none running glitch-a"
+        },
+        {
+          "selector": ".glitch-cell__surface.is-glitching::after",
+          "animation": "1.15s steps(4) 0s infinite reverse none running glitch-b"
+        },
+        {
+          "selector": ".ruby-cell:hover::before",
+          "animation": "2.5s linear 0s infinite normal none running ruby-rainbow-spin"
+        },
+        {
+          "selector": ".emoji-orbit__trigger:is(:hover, :focus-visible) .emoji-orbit__ring:nth-child(1) .emoji-orbit__ring-spin",
+          "animation": "26s linear 0s infinite normal none running emoji-orbit-spin"
+        },
+        {
+          "selector": ".emoji-orbit__trigger:is(:hover, :focus-visible) .emoji-orbit__ring:nth-child(2) .emoji-orbit__ring-spin",
+          "animation": "34s linear 0s infinite reverse none running emoji-orbit-spin"
+        },
+        {
+          "selector": ".emoji-orbit__trigger:is(:hover, :focus-visible) .emoji-orbit__ring:nth-child(3) .emoji-orbit__ring-spin",
+          "animation": "42s linear 0s infinite normal none running emoji-orbit-spin"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 7,
+      "frameworkKeyframes": 0,
+      "jsLibs": [],
+      "svgCount": 1,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 72,
+    "colorVars": {
+      "--dark": "oklch(0.2 0 0)",
+      "--accent": "oklch(0.7528 0.2068 52.09)",
+      "--code-1": "#ffb100",
+      "--code-2": "#a4bb98",
+      "--code-3": "#fbc254",
+      "--code-4": "#fe7032",
+      "--wp-block-synced-color": "#7a00df",
+      "--wp-bound-block-color": "#7a00df",
+      "--wp-editor-canvas-background": "#ddd",
+      "--wp-admin-theme-color": "#007cba",
+      "--wp-admin-theme-color-darker-10": "#006ba1",
+      "--wp-admin-theme-color-darker-20": "#005a87",
+      "--wp--preset--color--black": "#000000",
+      "--wp--preset--color--cyan-bluish-gray": "#abb8c3",
+      "--wp--preset--color--white": "#ffffff",
+      "--wp--preset--color--pale-pink": "#f78da7",
+      "--wp--preset--color--vivid-red": "#cf2e2e",
+      "--wp--preset--color--luminous-vivid-orange": "#ff6900",
+      "--wp--preset--color--luminous-vivid-amber": "#fcb900",
+      "--wp--preset--color--light-green-cyan": "#7bdcb5",
+      "--wp--preset--color--vivid-green-cyan": "#00d084",
+      "--wp--preset--color--pale-cyan-blue": "#8ed1fc",
+      "--wp--preset--color--vivid-cyan-blue": "#0693e3",
+      "--wp--preset--color--vivid-purple": "#9b51e0"
+    }
+  },
+  "warnings": [],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

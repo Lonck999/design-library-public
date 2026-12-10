@@ -1,0 +1,65 @@
+/* ══════════════════════════════════════════════════════════════
+   Void Mark — 色彩方案（Dawn 的 color scheme，逐字）
+   原站每個區塊掛一個 .color-<scheme> class，class 上宣告「RGB 三元組」：
+     --color-background: 255,255,255; --color-foreground: 18,18,18; …
+   元件讀 rgba(var(--color-foreground), .75) —— 透明度在讀取端組，所以巢狀區塊換方案，元件自己換色。
+   本份照抄這個結構（三元組改成空白分隔，讀取端寫 rgb(var(--vm-fg) / α)）。
+
+   數值逐字來自 captures/dawn-strike/page.html 的 .color-background-1／-2／inverse／accent-1／accent-2。
+   ══════════════════════════════════════════════════════════════ */
+:root,
+.vm-scheme-1 {            /* 原站 .color-background-1 */
+  --vm-bg: 255 255 255;
+  --vm-fg: 18 18 18;
+  --vm-button: 18 18 18;
+  --vm-button-text: 255 255 255;
+  --vm-badge-bg: 255 255 255;
+  --vm-badge-fg: 18 18 18;
+}
+.vm-scheme-2 {            /* 原站 .color-background-2（卡片圖框、次要區塊）*/
+  --vm-bg: 243 243 243;
+  --vm-fg: 18 18 18;
+  --vm-button: 18 18 18;
+  --vm-button-text: 243 243 243;
+  --vm-badge-bg: 243 243 243;
+  --vm-badge-fg: 18 18 18;
+}
+.vm-scheme-inverse {      /* 原站 .color-inverse（「Sold out」徽章、深色帶）*/
+  --vm-bg: 36 40 51;
+  --vm-fg: 255 255 255;
+  --vm-button: 255 255 255;
+  --vm-button-text: 0 0 0;
+  --vm-badge-bg: 36 40 51;
+  --vm-badge-fg: 255 255 255;
+}
+.vm-scheme-accent-1 {     /* 原站 .color-accent-1 */
+  --vm-bg: 18 18 18;
+  --vm-fg: 255 255 255;
+  --vm-button: 255 255 255;
+  --vm-button-text: 18 18 18;
+  --vm-badge-bg: 18 18 18;
+  --vm-badge-fg: 255 255 255;
+}
+.vm-scheme-accent-2 {     /* 原站 .color-accent-2（「Sale」徽章）*/
+  --vm-bg: 51 79 180;
+  --vm-fg: 255 255 255;
+  --vm-button: 255 255 255;
+  --vm-button-text: 51 79 180;
+  --vm-badge-bg: 51 79 180;
+  --vm-badge-fg: 255 255 255;
+}
+
+/* 每個方案自己畫底與字：原站 body 與 .color-* 的字是 rgba(fg, .75)，標題是實心 fg */
+:root,
+.vm-scheme-1, .vm-scheme-2, .vm-scheme-inverse, .vm-scheme-accent-1, .vm-scheme-accent-2 {
+  background-color: rgb(var(--vm-bg));
+  color: rgb(var(--vm-fg) / .75);
+}
+
+:root {
+  --vm-radius-pill: 40px;          /* 原站 --variant-pills-radius、--badge-corner-radius: 4.0rem */
+  --vm-pill-border-alpha: .55;     /* 原站 --variant-pills-border-opacity */
+  --vm-line-alpha: .1;             /* 原站 rgba(fg, .1) 的分隔線、卡片框 */
+  --vm-page-width: 1200px;         /* 原站 .page-width max-width 120rem */
+  --vm-gutter: 50px;               /* 原站 .page-width padding 0 5rem（≥750px）*/
+}

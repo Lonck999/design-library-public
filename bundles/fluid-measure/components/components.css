@@ -1,0 +1,248 @@
+/* ============================================================
+   Fluid Measure — 元件
+   來源：piccalil.li，擷取 2026-09-08
+
+   🔴 選擇器一律只用 class 與屬性，不加元素限定（G-24）：
+      [data-comp="button"] ✓　button[data-comp="button"] ✗
+      verify.mjs 的探針頁一律用 <span> 渲染，加了元素限定永遠比對不到。
+
+   本站的分隔語彙很特別：**幾乎不用容器**。
+   實測 .promotion-card ×3 的 background/border/box-shadow 全部為 0，
+   .post ×5 只有一條 1px 下框線。分層靠留白與線條，不靠盒子。
+   ============================================================ */
+
+/* ---------- 基礎 ---------- */
+.fm-root,
+[data-comp="page"] {
+  background-color: var(--fm-bg);
+  color: var(--fm-ink);
+  font-family: var(--fm-font-body);
+  font-size: var(--fm-step-0);
+  line-height: var(--fm-leading-body);
+}
+
+/* ---------- 標題 ---------- */
+.fm-h1, [data-comp="h1"] {
+  font-family: var(--fm-font-display);
+  font-size: var(--fm-step-7);
+  font-weight: 700;
+  line-height: var(--fm-leading-flat);
+  letter-spacing: var(--fm-tracking-tight);
+  text-wrap: balance;
+}
+.fm-h2, [data-comp="h2"] {
+  font-family: var(--fm-font-display);
+  font-size: var(--fm-step-6);
+  font-weight: 700;
+  line-height: var(--fm-leading-tight);
+  letter-spacing: var(--fm-tracking-tight);
+  text-wrap: balance;
+}
+.fm-h3, [data-comp="h3"] {
+  font-family: var(--fm-font-display);
+  font-size: var(--fm-step-4);
+  font-weight: 700;
+  line-height: var(--fm-leading-tight);
+  text-wrap: balance;
+}
+
+/* ---------- 內文與行長 ---------- */
+.fm-prose, [data-comp="prose"] {
+  max-inline-size: var(--fm-measure);
+  font-size: var(--fm-step-0);
+  line-height: var(--fm-leading-body);
+  text-wrap: pretty;
+}
+.fm-lede { font-size: var(--fm-step-1); color: var(--fm-ink); }
+.fm-subtle { color: var(--fm-ink-subtle); font-size: var(--fm-step--1); }
+
+/* 垂直節奏：相鄰元素之間才有間距（owl selector），不用 margin 疊加 */
+.fm-flow > * + * { margin-block-start: var(--fm-flow); }
+
+/* ---------- 連結 ----------
+   原站的互動語彙是「底線的出現與加粗」，不是換底色。
+   ⚠ 兩個方向相反，不可統一：
+     內文連結  預設有底線 → hover 加粗
+     標題連結  預設無底線 → hover 才出現（原站用 :not(:hover) 寫）*/
+.fm-link, [data-comp="link"] {
+  color: var(--fm-link);
+  font-size: var(--fm-step--1);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+.fm-link:hover, [data-comp="link"]:hover { text-decoration-thickness: 2px; }
+
+/* 標題裡的連結：反過來 */
+.fm-h1 a, .fm-h2 a, .fm-h3 a { text-decoration-line: none; color: inherit; }
+.fm-h1 a:hover, .fm-h2 a:hover, .fm-h3 a:hover { text-decoration-line: underline; }
+
+/* 媒體連結：原站唯一改 opacity 的 hover */
+.fm-media-link:hover img { opacity: 0.8; }
+
+/* ---------- 按鈕 ----------
+   原站實測：padding 11.82px 23.64px（= --space-xs / --space-l 的當下值）、
+   圓角 0、1px 邊框、字級 13.94px、字重 700、無陰影。 */
+.fm-button, [data-comp="button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--fm-space-xs);
+  padding-inline: var(--fm-space-l);
+  border: var(--fm-border-width) solid var(--fm-ink);
+  border-radius: var(--fm-radius);
+  background-color: var(--fm-ink);
+  color: var(--fm-bg);
+  font-family: var(--fm-font-display);
+  font-size: var(--fm-step--3);
+  font-weight: 700;
+  line-height: var(--fm-leading-tight);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.fm-button--primary, [data-comp="button-primary"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--fm-space-xs);
+  padding-inline: var(--fm-space-l);
+  border: var(--fm-border-width) solid var(--fm-primary);
+  border-radius: var(--fm-radius);
+  background-color: var(--fm-primary);
+  color: var(--fm-on-primary);
+  font-family: var(--fm-font-display);
+  font-size: var(--fm-step--3);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.fm-button--ghost, [data-comp="button-secondary"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--fm-space-xs);
+  padding-inline: var(--fm-space-l);
+  border: var(--fm-border-width) solid var(--fm-ink);
+  border-radius: var(--fm-radius);
+  background-color: transparent;
+  color: var(--fm-ink);
+  font-family: var(--fm-font-display);
+  font-size: var(--fm-step--3);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.fm-button:hover, [data-comp="button"]:hover {
+  background-color: var(--fm-primary);
+  border-color: var(--fm-primary);
+  color: var(--fm-on-primary);
+}
+.fm-button:focus-visible,
+.fm-button--primary:focus-visible,
+.fm-button--ghost:focus-visible,
+[data-comp="button"]:focus-visible {
+  outline: 2px solid var(--fm-focus);
+  outline-offset: 3px;
+}
+
+/* ---------- 徽章 ----------
+   原站：透明底、1px 邊框、padding 3.94/7.88px、圓角 0。 */
+.fm-badge, [data-comp="tag"] {
+  display: inline-flex;
+  align-items: center;
+  padding-block: var(--fm-space-3xs);
+  padding-inline: var(--fm-space-2xs);
+  border: var(--fm-border-width) solid var(--fm-border);
+  border-radius: var(--fm-radius);
+  background-color: transparent;
+  color: var(--fm-ink);
+  font-family: var(--fm-font-display);
+  font-size: var(--fm-step--3);
+  font-weight: 700;
+}
+
+/* ---------- 卡片：刻意「無盒子」----------
+   🔴 這不是漏寫。原站 .promotion-card 實測 bg/border/shadow 全為 0，
+   卡片之間靠 grid 的 gap 分隔。要有邊界時才加 .fm-card--ruled。 */
+.fm-card, [data-comp="card"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fm-space-s);
+  padding: 0;
+  border: 0;
+  border-radius: var(--fm-radius);
+  background-color: transparent;
+  color: var(--fm-ink);
+}
+.fm-card--ruled {
+  border-block-end: var(--fm-border-width) solid var(--fm-border);
+  padding-block-end: var(--fm-space-m);
+}
+.fm-card--filled, [data-comp="panel"] {
+  padding: var(--fm-space-m);
+  border: var(--fm-border-width) solid var(--fm-border);
+  border-radius: var(--fm-radius);
+  background-color: var(--fm-surface);
+  color: var(--fm-ink);
+}
+
+/* ---------- 文章列：唯一的分隔線 ---------- */
+.fm-post {
+  display: grid;
+  gap: var(--fm-space-xs);
+  padding-block-end: var(--fm-space-m);
+  border-block-end: var(--fm-border-width) solid var(--fm-border);
+}
+
+/* ---------- 輸入 ---------- */
+.fm-input, [data-comp="input"] {
+  padding-block: var(--fm-space-xs);
+  padding-inline: var(--fm-space-s);
+  border: var(--fm-border-width) solid var(--fm-border);
+  border-radius: var(--fm-radius);
+  background-color: transparent;
+  color: var(--fm-ink);
+  font-family: var(--fm-font-body);
+  font-size: var(--fm-step-0);
+  inline-size: 100%;
+}
+.fm-input:focus-visible, [data-comp="input"]:focus-visible {
+  outline: 2px solid var(--fm-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- 對話框 ---------- */
+.fm-dialogue, [data-comp="dialogue"] {
+  padding: var(--fm-space-m);
+  border: var(--fm-border-width) solid var(--fm-border);
+  border-radius: var(--fm-radius);
+  background-color: var(--fm-surface);
+  color: var(--fm-ink);
+}
+
+/* ---------- 圖說 ---------- */
+.fm-figure, [data-comp="figure"] {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--fm-ink);
+}
+.fm-figure figcaption {
+  margin-block-start: var(--fm-space-2xs);
+  color: var(--fm-ink-subtle);
+  font-size: var(--fm-step--2);
+}
+
+/* ---------- 程式碼 ---------- */
+.fm-code, [data-comp="code"] {
+  font-family: var(--fm-font-mono);
+  font-size: var(--fm-step--1);
+  color: var(--fm-code-ink);
+}
+
+/* ---------- 標記（原站的漸層 mark）---------- */
+.fm-mark {
+  background-image: linear-gradient(
+    0deg, transparent 20%, var(--fm-primary) 20%, var(--fm-primary) 84%, transparent 84%);
+  color: var(--fm-on-primary);
+}

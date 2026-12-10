@@ -1,0 +1,30 @@
+/* ══════════════════════════════════════════════════════════════
+   Yakumono Trim — 色彩
+   拆解自 design.digital.go.jp/dads/（デジタル庁デザインシステム β 版）:root token 逐字，擷取 2026-10-31。
+   cjk-line-breaking 第 2 份（2/2）。
+
+   ⚠ 本份的識別度不在顏色（見 components/yakumono.css）。這裡只收原站真的用到的那幾個值，
+     名字照原站的 primitive／neutral 兩層，不另取語意名以外的花名。
+   ⚠ 原站單一主題（probe-theme：dualTheme false、prefers 兩輪無差異），本份只收淺色。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --ym-page:       #ffffff;  /* --color-neutral-white；viewport 像素最大桶 92.6% */
+  --ym-surface:    #ffffff;
+  --ym-surface-2:  #f2f2f2;  /* --color-neutral-solid-gray-50 */
+  --ym-ink:        #333333;  /* --color-neutral-solid-gray-800（.prose color）—— 白底 12.63 */
+  --ym-ink-2:      #666666;  /* --color-neutral-solid-gray-600 —— 白底 5.74 */
+  --ym-line:       #949494;  /* --color-neutral-solid-gray-420（.card__link border）—— 白底 3.03，只畫框不承載文字 */
+  --ym-line-soft:  #cccccc;  /* --color-neutral-solid-gray-200 */
+  --ym-brand:      #0017c1;  /* --color-primitive-blue-900（.dads-button --button-color）—— 白字 11.10 */
+  --ym-brand-hover:#00118f;  /* --color-primitive-blue-1000（--button-hover-color）*/
+  --ym-brand-active:#000060; /* --color-primitive-blue-1200（--button-active-color）*/
+  --ym-link:       #00118f;  /* .card__title color = blue-1000 —— 白底 14.22 */
+  --ym-tint:       #e8f1fe;  /* --color-primitive-blue-50 */
+  --ym-on-brand:   #ffffff;
+  /* 焦點：原站逐字 —— outline 4px 黑 ＋ outline-offset 2px ＋ 2px 黃 box-shadow（--color-primitive-yellow-300）。
+     黑＋黃兩層：落在白底看得到黑、落在藍按鈕上看得到黃 */
+  --ym-focus-ring: #000000;
+  --ym-focus-halo: #ffd43d;
+  --ym-disabled-bg:#b3b3b3;  /* --color-neutral-solid-gray-300（solid-fill:disabled）*/
+  --ym-disabled-fg:#f2f2f2;  /* gray-50 —— 原站逐字；⚠ 對比 1.92，停用態不承載必要資訊（WCAG 1.4.3 豁免）*/
+}

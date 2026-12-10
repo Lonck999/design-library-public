@@ -1,0 +1,100 @@
+/* ==========================================================
+   Marginalia — Typography
+
+   ⚠ 手繪風最常見的失敗：整頁都用手寫字體。
+
+     手寫字體的可讀性天生比無襯線差 30% 以上。
+     整頁手寫 = 讀者三行就放棄。
+
+     這套系統的規則很硬：
+       標題、標籤、旁批  → 手寫字（Caveat / Zhi Mang Xing）
+       內文、表格、表單  → 文楷（LXGW WenKai TC）
+
+     文楷本身已經是楷體，有溫度但可讀 —— 它負責承接「手感」
+     而不犧牲閱讀。手寫字只出現在「量少、字大」的地方。
+   ========================================================== */
+
+:root {
+  /* 手寫字級要比一般大 1.2 倍才等效可讀 */
+  --text-h1: 56px;  --text-h1-w: 700; --text-h1-lh: 1.1;
+  --text-h2: 40px;  --text-h2-w: 700; --text-h2-lh: 1.2;
+  --text-h3: 28px;  --text-h3-w: 600; --text-h3-lh: 1.3;
+  --text-h4: 22px;  --text-h4-w: 400; --text-h4-lh: 1.4;   /* ⚠ 內文字體只有 400 */
+
+  --text-lg:   19px; --text-lg-w: 400; --text-lg-lh: 1.85;
+  --text-body: 17px; --text-body-w:400; --text-body-lh:1.9;   /* 楷體要更鬆的行高 */
+  --text-sm:   15px; --text-sm-w: 400; --text-sm-lh: 1.7;
+  --text-xs:   13px; --text-xs-w: 400; --text-xs-lh: 1.6;
+
+  --text-hand:  20px;  /* 旁批、註記 */
+  --text-ui:    17px;  /* 按鈕、標籤 */
+}
+
+h1, .ds-h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-h1); font-weight: var(--text-h1-w);
+  line-height: var(--text-h1-lh);
+  color: var(--color-ink); margin: 0 0 var(--space-md);
+}
+h2, .ds-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2); font-weight: var(--text-h2-w);
+  line-height: var(--text-h2-lh);
+  color: var(--color-ink); margin: 0 0 var(--space-sm);
+}
+h3, .ds-h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-h3); font-weight: var(--text-h3-w);
+  line-height: var(--text-h3-lh);
+  color: var(--color-ink); margin: 0 0 var(--space-xs);
+}
+h4, .ds-h4 {
+  font-family: var(--font-body);   /* ⚠ h4 開始用內文字體 —— 這裡是分界 */
+  /* ⚠ 文楷只內嵌 400 一個字重（見 fonts.css 的體積說明）。
+     h4 靠「字級 + 顏色」跟內文區分，不靠字重 ——
+     楷體加粗會讓筆畫糊在一起，本來就不該用。 */
+  font-size: var(--text-h4); font-weight: 400;
+  line-height: var(--text-h4-lh);
+  color: var(--color-ink); margin: 0 0 var(--space-xxs);
+}
+
+p { margin: 0 0 var(--space-sm); }
+.ds-lead  { font-size: var(--text-lg); line-height: var(--text-lg-lh); color: var(--color-ink-2); }
+.ds-copy  { font-size: var(--text-body); line-height: var(--text-body-lh); color: var(--color-ink-2); }
+.ds-small { font-size: var(--text-sm); line-height: var(--text-sm-lh); color: var(--color-ink-3); }
+
+/* ==========================================================
+   旁批（marginalia）—— 這套系統的名字來源
+
+   書頁邊緣的手寫註記。刻意用手寫字 + 微傾斜 + 強調色。
+   ========================================================== */
+.m-note {
+  font-family: var(--font-hand);
+  font-size: var(--text-hand);
+  color: var(--color-accent-ink);   /* ⚠ 文字用 -ink 版本，不是底色用的 terracotta */
+  transform: rotate(-1.5deg);
+  display: inline-block;
+}
+.m-note--right { transform: rotate(1.2deg); }
+
+/* 螢光筆標記。⚠ 用 background-image 而不是 background-color，
+   這樣可以做「沒塗滿」的手感（左右各留 2%）。 */
+.m-hl {
+  background-image: linear-gradient(var(--hl-yellow), var(--hl-yellow));
+  background-size: 96% 58%;
+  background-position: 2% 88%;
+  background-repeat: no-repeat;
+  padding: 0 2px;
+}
+.m-hl--green { background-image: linear-gradient(var(--hl-green), var(--hl-green)); }
+.m-hl--pink  { background-image: linear-gradient(var(--hl-pink), var(--hl-pink)); }
+
+a {
+  color: var(--color-ink);
+  text-decoration-color: var(--color-accent-ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--color-accent-ink); }
+
+code, kbd, samp { font-family: var(--font-mono); font-size: .92em; }

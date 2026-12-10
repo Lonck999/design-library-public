@@ -1,0 +1,108 @@
+/* ══════════════════════════════════════════════════════════════
+   Paper Trail — 元件（螢幕）
+   列印時每個元件變成什麼，全部寫在 components/print.css —— 這支不碰 @media print。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 文字連結：原站 .rpl-text-link 底線、藍、visited 紫 ── */
+.pt-link { color: var(--pt-primary, #0052c2); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.pt-link:visited { color: var(--pt-link-visited, #9f46b1); }
+.pt-link:hover { text-decoration-thickness: 2px; }
+
+/* ── 焦點：原站橘色 #ff9e1b，outline 不用 box-shadow（forced-colors 下 shadow 會消失）── */
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--pt-focus, #ff9e1b);
+  outline-offset: 2px;
+  border-radius: var(--pt-radius-2, 4px);
+}
+
+/* ── 按鈕：原站 .rpl-button（filled／elevated） ── */
+.pt-btn {
+  display: inline-flex; align-items: center; gap: var(--pt-sp-2, 8px);
+  min-block-size: 48px; padding: var(--pt-sp-3, 12px) var(--pt-sp-5, 20px);
+  border: var(--pt-border-2, 2px) solid var(--pt-primary, #0052c2); border-radius: var(--pt-radius-2, 4px);
+  background: var(--pt-primary, #0052c2); color: #fff;
+  font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+  transition: transform .12s ease-out, background-color .12s ease-out;
+}
+.pt-btn:hover { background: var(--pt-primary-alt, #003174); border-color: var(--pt-primary-alt, #003174); }
+.pt-btn:active { transform: translateY(1px); }
+.pt-btn--elevated { background: #fff; color: var(--pt-primary, #0052c2); border: 1px solid var(--pt-line-soft, #e6e6e6); box-shadow: var(--pt-elevation-1); }
+.pt-btn--elevated:hover { background: #fff; border-color: var(--pt-line-soft, #e6e6e6); box-shadow: var(--pt-elevation-2); }
+.pt-btn__icon { transition: transform .12s ease-out; }
+.pt-btn:hover .pt-btn__icon { transform: translateX(var(--pt-sp-1, 4px)); }
+
+/* ── 卡片：原站 .rpl-card--promo（1px #ccc、4px 圓角、整張可點） ── */
+.pt-cards { display: grid; gap: var(--pt-sp-6, 24px); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.pt-card { position: relative; display: flex; flex-direction: column; gap: var(--pt-sp-3, 12px); padding: var(--pt-sp-6, 24px); border: 1px solid var(--pt-line, #ccc); border-radius: var(--pt-radius-2, 4px); background: #fff; }
+.pt-card:hover { box-shadow: var(--pt-elevation-1); }
+.pt-card__title { font-size: var(--pt-size-3, 2rem); line-height: var(--pt-lh-3, 2.8rem); }
+.pt-card__title a { color: var(--pt-primary, #0052c2); text-decoration: none; }
+.pt-card__title a::before { content: ""; position: absolute; inset: 0; }  /* 整張可點 */
+.pt-card__title a:hover { text-decoration: underline; }
+.pt-card__meta { color: var(--pt-ink-3, #666); font-size: var(--pt-size-1, 1.4rem); }
+
+/* ── 頁內導覽：原站 .rpl-in-page-navigation（左邊框是六色漸層） ── */
+.pt-toc { border-left: var(--pt-border-3, 4px) solid; border-image: var(--pt-gradient-v) 1 100%; padding-left: var(--pt-sp-4, 16px); }
+.pt-toc__title { font-size: var(--pt-size-2, 1.6rem); margin-bottom: var(--pt-sp-2, 8px); }
+.pt-toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--pt-sp-2, 8px); }
+
+/* ── 提示框：原站 .rpl-callout（左粗線＋淺底） ── */
+.pt-callout { padding: var(--pt-sp-5, 20px) var(--pt-sp-6, 24px); border-left: var(--pt-border-3, 4px) solid var(--pt-info, #005ba5); background: var(--pt-info-bg, #e6eff6); }
+.pt-callout--warning { border-left-color: var(--pt-warning, #924900); background: var(--pt-warning-bg, #f8efe6); }
+.pt-callout__title { font-size: var(--pt-size-2, 1.6rem); margin-bottom: var(--pt-sp-2, 8px); }
+
+/* ── 摺疊：原站 .rpl-accordion（按鈕 ＋ hidden 面板，有「全部展開」） ── */
+.pt-accordion { border-top: 1px solid var(--pt-line, #ccc); }
+.pt-accordion__bar { display: flex; justify-content: flex-end; margin-bottom: var(--pt-sp-2, 8px); }
+.pt-accordion__item { border-bottom: 1px solid var(--pt-line, #ccc); }
+.pt-accordion__toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--pt-sp-4, 16px);
+  inline-size: 100%; padding: var(--pt-sp-5, 20px) 0; border: 0; background: none;
+  color: var(--pt-ink, #1a1a1a); font: inherit; font-size: var(--pt-size-3, 2rem); line-height: var(--pt-lh-3, 2.8rem); font-weight: 700; text-align: start; cursor: pointer;
+}
+.pt-accordion__icon { flex: none; inline-size: 12px; block-size: 12px; border-right: 2px solid var(--pt-primary, #0052c2); border-bottom: 2px solid var(--pt-primary, #0052c2); transform: rotate(45deg); transition: transform .3s; }
+.pt-accordion__toggle[aria-expanded="true"] .pt-accordion__icon { transform: rotate(-135deg); }
+.pt-accordion__panel { padding-bottom: var(--pt-sp-6, 24px); }
+.pt-linkbtn { border: 0; background: none; padding: 0; color: var(--pt-primary, #0052c2); font: inherit; text-decoration: underline; cursor: pointer; }
+
+/* ── 原生 <details>（🔴 補：原站沒有。closed 的 details 內容不是 display:none 而是 slot 不渲染，
+      print.css 的 [hidden] 規則管不到它 —— 要另走 ::details-content，見 print.css ②b） ── */
+.pt-disclosure { border: 1px solid var(--pt-line, #ccc); border-radius: var(--pt-radius-2, 4px); padding: var(--pt-sp-4, 16px) var(--pt-sp-5, 20px); }
+.pt-disclosure > summary { cursor: pointer; font-weight: 700; color: var(--pt-primary, #0052c2); }
+.pt-disclosure > p { margin-top: var(--pt-sp-3, 12px); }
+
+/* ── 表格：原站 .rpl-table__scroll-container（螢幕上橫向捲動） ── */
+.pt-table-scroll { overflow-x: auto; border: 1px solid var(--pt-line, #ccc); }
+.pt-table { border-collapse: collapse; min-inline-size: 720px; inline-size: 100%; font-size: var(--pt-size-1, 1.4rem); line-height: var(--pt-lh-1, 2rem); }
+.pt-table caption { text-align: start; font-weight: 700; padding: var(--pt-sp-3, 12px) var(--pt-sp-4, 16px); }
+.pt-table th, .pt-table td { padding: var(--pt-sp-3, 12px) var(--pt-sp-4, 16px); text-align: start; vertical-align: top; border-top: 1px solid var(--pt-line, #ccc); }
+.pt-table thead th { background: var(--pt-bg-alt, #f5f5f5); }
+
+/* ── 文件連結：原站 .rpl-document（圖示＋檔名＋類型大小） ── */
+.pt-docs { display: grid; gap: var(--pt-sp-4, 16px); margin: 0; padding: 0; list-style: none; }
+.pt-doc { display: flex; gap: var(--pt-sp-4, 16px); align-items: flex-start; color: var(--pt-primary, #0052c2); text-decoration: none; }
+.pt-doc__icon { flex: none; inline-size: 32px; block-size: 40px; border: 2px solid currentColor; border-radius: 2px; position: relative; }
+.pt-doc__icon::after { content: ""; position: absolute; top: -2px; right: -2px; inline-size: 10px; block-size: 10px; background: #fff; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; }
+.pt-doc__name { text-decoration: underline; font-weight: 700; }
+.pt-doc__info { display: block; color: var(--pt-ink-3, #666); font-size: var(--pt-size-1, 1.4rem); }
+
+/* ── 螢幕專屬／列印專屬：原站 .rpl-u-screen-only／.rpl-u-print-only（一對，全站唯一的開關） ── */
+.pt-print-only { display: none; }
+
+/* ── 內容評分（原站 tide-content-rating，紙上沒意義） ── */
+.pt-rating { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pt-sp-3, 12px); padding: var(--pt-sp-5, 20px); background: var(--pt-bg-alt, #f5f5f5); }
+
+/* ── 回到頂端（原站 .rpl-back-to-top，elevated 按鈕，capture 唯一的按鈕樣本） ── */
+.pt-back-to-top { position: sticky; bottom: var(--pt-sp-4, 16px); margin-inline-start: auto; display: flex; justify-content: flex-end; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-btn, .pt-btn__icon, .pt-accordion__icon { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .pt-callout, .pt-card, .pt-accordion__item, .pt-table-scroll, .pt-disclosure { border: 1px solid CanvasText; }
+  .pt-btn--elevated { border: 1px solid ButtonText; }
+  .pt-toc { border-image: none; border-left-color: CanvasText; }
+  /* 摺疊鈕與「Open all」在螢幕上是無框文字按鈕；高對比模式下底色塌掉後看不出可以按 ⇒ 給框（verify-forced-colors 報出） */
+  .pt-accordion__toggle, .pt-linkbtn { border: 1px solid ButtonText; padding-inline: var(--pt-sp-3, 12px); }
+}

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #5294FF;
+  --color-secondary: #FF7A05;
+  --color-tertiary: #A985FF;
+  --color-neutral: #FFFFFF;
+  --color-background: #DCEBFE;
+  --color-text: #000000;
+  --color-ink: #000000;
+  --color-inkOnMain: #000000;
+  --color-surface: #FFFFFF;
+  --color-border: #000000;
+  --color-borderStrong: #000000;
+  --color-focus: #000000;
+  --color-accentGreen: #05E17A;
+  --color-accentOrange: #FF7A05;
+  --color-accentPurple: #A985FF;
+  --color-darkBackground: #20294B;
+  --color-darkSurface: #1F1F1F;
+  --color-darkText: #E6E6E6;
+  --rounded-none: 0px;
+  --rounded-base: 5px;
+  --space-xs: 4px;
+  --space-sm: 6px;
+  --space-md: 8px;
+  --space-lg: 10px;
+  --space-xl: 12px;
+  --space-xxl: 16px;
+  --space-xxxl: 20px;
+  --space-xxxxl: 24px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #DCEBFE;
+  color: #000000;
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: "DM Sans", system-ui, sans-serif; font-size: 3rem; font-weight: 700; line-height: 1.5; }
+[data-typo="h2"] { font-family: "DM Sans", system-ui, sans-serif; font-size: 3rem; font-weight: 700; line-height: 1; }
+[data-typo="h3"] { font-family: "DM Sans", system-ui, sans-serif; font-size: 1.125rem; font-weight: 700; line-height: 1.56; }
+[data-typo="h4"] { font-family: "DM Sans", system-ui, sans-serif; font-size: 0.875rem; font-weight: 700; line-height: 1.43; }
+[data-typo="body-md"] { font-family: "DM Sans", system-ui, sans-serif; font-size: 1.25rem; font-weight: 500; line-height: 1.4; }
+[data-typo="body-sm"] { font-family: "DM Sans", system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; line-height: 1.43; }
+[data-typo="ui-label"] { font-family: "DM Sans", system-ui, sans-serif; font-size: 1rem; font-weight: 700; line-height: 1.5; }
+[data-comp="button"] { background-color: #FFFFFF; color: #000000; border-radius: 5px; padding: 16px; height: 40px; font-size: 1rem; font-family: "DM Sans", system-ui, sans-serif; font-weight: 700; }
+[data-comp="button-hover"] { background-color: #FFFFFF; color: #000000; }
+[data-comp="button-secondary"] { background-color: #5294FF; color: #000000; border-radius: 5px; padding: 16px; height: 40px; font-size: 1rem; font-family: "DM Sans", system-ui, sans-serif; font-weight: 700; }
+[data-comp="card"] { background-color: #FFFFFF; color: #000000; border-radius: 5px; padding: 24px; }
+[data-comp="input"] { background-color: #FFFFFF; color: #000000; border-radius: 5px; padding: 12px; height: 40px; }
+[data-comp="tag"] { background-color: #FFFFFF; color: #000000; border-radius: 5px; padding: 6px; }
+[data-comp="link"] { color: #000000; font-size: 0.875rem; font-family: "DM Sans", system-ui, sans-serif; font-weight: 500; }
+[data-comp="link-hover"] { color: #5294FF; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+:root {
+  --box-shadow-x:  4px;
+  --box-shadow-y:  4px;
+  --reverse-box-shadow-x: -4px;
+  --reverse-box-shadow-y: -4px;
+  --shadow: var(--box-shadow-x) var(--box-shadow-y) 0px 0px var(--border);
+}
+
+
+.hover\:translate-x-boxShadowX:hover { --tw-translate-x: var(--box-shadow-x); }
+.hover\:translate-y-boxShadowY:hover { --tw-translate-y: var(--box-shadow-y); }
+.hover\:shadow-none:hover { box-shadow: none; }
+
+
+.dark {
+  --background: oklch(29.12% .0633 270.86);
+  --secondary-background: oklch(23.93% 0 0);
+  --foreground: oklch(92.49% 0 0);
+  --main-foreground: oklch(0% 0 0);
+  --border: oklch(0% 0 0);     /* 🔴 仍是純黑 */
+  --ring: oklch(100% 0 0);     /* 唯一換白的 */
+}
+
+
+:root {
+  --heading-font-weight: 700;   /* 標題一律 Bold */
+  --base-font-weight:    500;   /* 內文 Medium，不是 400 */
+}
+
+
+:root {
+  --box-shadow-x: 4px;
+  --box-shadow-y: 4px;
+  --reverse-box-shadow-x: -4px;
+  --reverse-box-shadow-y: -4px;
+  --border-width: 2px;
+  --border-color: #000000;
+  --shadow: var(--box-shadow-x) var(--box-shadow-y) 0px 0px var(--border-color);
+  --ease: cubic-bezier(.4, 0, .2, 1);
+}
+
+/* 🔴 三件事同時成立才是 neo-brutalism：
+   2px 純黑框、零模糊硬陰影、hover 位移剛好一個陰影的量。 */
+.btn, .card, .panel, .input {
+  border: var(--border-width) solid var(--border-color);
+  border-radius: 5px;
+  box-shadow: var(--shadow);
+  transition: translate .2s var(--ease), box-shadow .2s var(--ease);
+}
+
+/* 按下去：往右下移動，剛好壓進自己的陰影裡 */
+.btn:hover, .card:hover, .panel:hover {
+  translate: var(--box-shadow-x) var(--box-shadow-y);
+  box-shadow: none;
+}
+
+/* 反向：往左上浮起、陰影加倍 */
+.panel.lift:hover {
+  translate: var(--reverse-box-shadow-x) var(--reverse-box-shadow-y);
+  box-shadow: calc(var(--box-shadow-x) * 2) calc(var(--box-shadow-y) * 2)
+              0px 0px var(--border-color);
+}
+
+/* 方格紙底紋（原站原文，實測唯一一組漸層）：
+   1px 灰線 + 透明，20px 一格，強化印刷／工程紙的質感。 */
+.panel {
+  background-image:
+    linear-gradient(90deg, rgba(128, 128, 128, .2) 1px, rgba(0, 0, 0, 0) 0px),
+    linear-gradient(rgba(128, 128, 128, .2) 1px, rgba(0, 0, 0, 0) 0px);
+  background-size: 20px 20px;
+}
+
+/* 對焦環讀 --ring 而非 --border —— 深色模式下黑框看不見 */
+:focus-visible {
+  outline: var(--border-width) solid var(--ring, #000);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .card, .panel { transition: none; }
+  .btn:hover, .card:hover, .panel:hover {
+    translate: none;
+    box-shadow: var(--shadow);
+  }
+}
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#5294FF"></i><b>primary</b><code>#5294FF</code></div>
+<div class="sw"><i style="background:#FF7A05"></i><b>secondary</b><code>#FF7A05</code></div>
+<div class="sw"><i style="background:#A985FF"></i><b>tertiary</b><code>#A985FF</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>neutral</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#DCEBFE"></i><b>background</b><code>#DCEBFE</code></div>
+<div class="sw"><i style="background:#000000"></i><b>text</b><code>#000000</code></div>
+<div class="sw"><i style="background:#000000"></i><b>ink</b><code>#000000</code></div>
+<div class="sw"><i style="background:#000000"></i><b>inkOnMain</b><code>#000000</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>surface</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#000000"></i><b>border</b><code>#000000</code></div>
+<div class="sw"><i style="background:#000000"></i><b>borderStrong</b><code>#000000</code></div>
+<div class="sw"><i style="background:#000000"></i><b>focus</b><code>#000000</code></div>
+<div class="sw"><i style="background:#05E17A"></i><b>accentGreen</b><code>#05E17A</code></div>
+<div class="sw"><i style="background:#FF7A05"></i><b>accentOrange</b><code>#FF7A05</code></div>
+<div class="sw"><i style="background:#A985FF"></i><b>accentPurple</b><code>#A985FF</code></div>
+<div class="sw"><i style="background:#20294B"></i><b>darkBackground</b><code>#20294B</code></div>
+<div class="sw"><i style="background:#1F1F1F"></i><b>darkSurface</b><code>#1F1F1F</code></div>
+<div class="sw"><i style="background:#E6E6E6"></i><b>darkText</b><code>#E6E6E6</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h4</span><span data-typo="h4">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body-md</span><span data-typo="body-md">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body-sm</span><span data-typo="body-sm">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">ui-label</span><span data-typo="ui-label">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button</span><span data-comp="button" class="chip">button</span></div>
+<div class="row"><span class="label">button-hover</span><span data-comp="button-hover" class="chip">button-hover</span></div>
+<div class="row"><span class="label">button-secondary</span><span data-comp="button-secondary" class="chip">button-secondary</span></div>
+<div class="row"><span class="label">card</span><span data-comp="card" class="chip">card</span></div>
+<div class="row"><span class="label">input</span><span data-comp="input" class="chip">input</span></div>
+<div class="row"><span class="label">tag</span><span data-comp="tag" class="chip">tag</span></div>
+<div class="row"><span class="label">link</span><span data-comp="link" class="chip">link</span></div>
+<div class="row"><span class="label">link-hover</span><span data-comp="link-hover" class="chip">link-hover</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

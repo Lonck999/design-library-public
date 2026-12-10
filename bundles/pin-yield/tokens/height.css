@@ -1,0 +1,66 @@
+/* ══════════════════════════════════════════════════════════════
+   Pin Yield — 高度 token（🔴 本份識別度；全 bundle 唯一有「高度」@media 的檔）
+
+   釘住是用視窗高度買的：舞台（hero）釘在 localnav 下面、下一段從底下蓋上來，
+   前提是「舞台的構圖塞得進一個視窗」。塞不進 —— 視窗高度 ≤ 這一層的地板 ——
+   就不釘了：舞台變成一般會捲走的區塊，高度固定在「地板 − 導覽」，下一段不再蓋上來。
+
+   規則（原站 apple.com/apple-vision-pro 的做法，_sf-orig-2026-11-25 量）：
+   1. 地板由寬度層決定：≥1069 → 725、735–1068 → 680、≤734 → 560（原站 --hero-min-height）
+   2. 🔴 高度門檻＝同一層的地板值。原站只有一條 (min-width:735) and (max-height:725) 給平板與桌機共用，
+      平板的地板卻是 680 ⇒ 1024×700 明明塞得下 680 的構圖也被放棄釘住（_sf-orig tab-700）。
+      本份每層一條，門檻與地板同數 —— _py-claims P2 讀這個檔的文字，比對 @media 數字與 --py-floor。
+   3. 手機直向不放棄釘住（原站只有 landscape 那條）；改成 ≤600 時把文案間距收緊（38→25、26→12）
+   4. 越矮遮罩越長：構圖被裁切後，文案壓住的照片面積變大（原站桌機 ≤850 → 75%／.85）
+   5. 舞台往上鑽到產品導覽底下（margin-block-start: −top，導覽半透明）⇒ 放棄釘住時舞台從全站導覽下緣開始，
+      高度「地板 − 全站導覽」剛好讓舞台底＝地板 —— 視窗高度剛好等於門檻時，整個構圖（含 CTA）恰好填滿一個視窗（P16）
+   6. 🔴 分支裡只換 token 的值，不放其他宣告；元件讀 token（components/layout.css 沒有任何高度 @media）
+
+   ⚠ @media 裡不能用 var() ⇒ 門檻數字只能手寫兩次（這裡的 @media 與上面的 --py-floor）——這正是 P2 存在的理由。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  /* 寬度層：只決定地板、導覽高度 */
+  --py-nav: 44px;               /* #globalnav --r-globalnav-height */
+  --py-top: 52px;               /* localnav 高＝釘住的 top（原站 --padding-top: var(--r-localnav-height)） */
+  --py-floor: 725px;            /* ≥1069 */
+  --py-runway: 100svh;          /* 釘住期間下一段蓋上來的距離（原站 hero 200svh＝一個視窗的跑道） */
+
+  /* 狀態：高度分支只換這幾個 */
+  --py-pin: sticky;
+  --py-pin-top: var(--py-top);  /* 釘住的位置；放棄時 0 —— 🔴 第一版漏了這個：relative ＋ top 52 把舞台往下推 52px，留一條灰帶（claude -p 看圖抓到，P16 補量） */
+  --py-stage-h: calc(100svh + var(--py-runway));
+  --py-pin-h: calc(100svh - var(--py-top));
+  --py-overlap: calc(-1 * var(--py-runway));
+
+  --py-scrim-h: 45%;            /* .hero-gradient 預設 45%、rgba(255,255,255,.65) */
+  --py-scrim-a: .65;
+  --py-copy-pb: 58px;           /* .hero-copy padding-bottom */
+  --py-copy-gap: 0px;           /* .copy-wrap margin-bottom */
+}
+@media (min-width: 735px) and (max-width: 1068px) {
+  :root { --py-floor: 680px; }
+}
+@media (max-width: 734px) {
+  :root { --py-nav: 48px; --py-top: 48px; --py-floor: 560px; --py-copy-pb: 38px; --py-copy-gap: 26px; }
+}
+
+/* ── 放棄釘住：視窗高度 ≤ 該層地板（三條門檻＝三個 --py-floor） ── */
+@media (min-width: 1069px) and (max-height: 725px) {
+  :root { --py-pin: relative; --py-pin-top: 0px; --py-stage-h: calc(var(--py-floor) - var(--py-nav)); --py-pin-h: 100%; --py-overlap: 0px; }
+}
+@media (min-width: 735px) and (max-width: 1068px) and (max-height: 680px) {
+  :root { --py-pin: relative; --py-pin-top: 0px; --py-stage-h: calc(var(--py-floor) - var(--py-nav)); --py-pin-h: 100%; --py-overlap: 0px; }
+}
+@media (max-width: 734px) and (orientation: landscape) and (max-height: 560px) {
+  :root { --py-pin: relative; --py-pin-top: 0px; --py-stage-h: calc(var(--py-floor) - var(--py-nav)); --py-pin-h: 100%; --py-overlap: 0px; }
+}
+
+/* ── 越矮遮罩越長 ── */
+@media (max-height: 959px) {
+  :root { --py-scrim-h: 75%; --py-scrim-a: .85; }
+}
+
+/* ── 手機直向矮視窗：不放棄釘住，收文案間距 ── */
+@media (max-width: 734px) and (max-height: 600px) {
+  :root { --py-copy-pb: 25px; --py-copy-gap: 12px; }
+}

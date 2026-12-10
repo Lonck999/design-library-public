@@ -1,0 +1,63 @@
+/* ==========================================================
+   Foundry Grid — Fonts
+
+   ⚠ **原站的字體無法散布，本 bundle 不內嵌任何 web font。**
+
+   captures/grillitype 實測的字體堆疊：
+     GT-Corporate-Web, GT-Corporate-Web-LCGV   ×70  ← 主力
+     GT-Mechanik-Semi-Regular                  ×1
+     GT-Canon-L-Standard-Medium                ×1
+     GT-Era-Display-Regular                    ×1
+     GT-Standard-L-Standard-Regular            ×1
+     GT-Flaire-Basic-Regular                   ×1
+
+   這些全部是 Grilli Type 的**商業字體**（那正是他們賣的東西）。
+   把它們打包進 bundle 既不合法也不可能 —— 所以這裡走
+   brutalist-raw 的路線：**用系統字體，零下載**。
+
+   ⚠ 這會損失什麼，講清楚：
+     GT Corporate 是一款中性偏工業的無襯線體，字身較窄、
+     x-height 偏高。換成系統字體後，**行寬會變**，
+     14 欄網格裡的文字換行位置會跟原站不同。
+     版面比例仍然成立，但「那個味道」會少一截。
+
+     這是這份 bundle 誠實的邊界：**版面與比例可以還原，
+     字體本身不行。** 不要假裝可以。
+
+   ⚠ 這也是為什麼 assets/fonts/ 是空的 ——
+     不是漏了，是刻意的。若有工具警示「缺少品牌字型」，
+     那是誤報（同 brutalist-raw 的情況）。
+   ========================================================== */
+
+:root {
+  /* 替代堆疊：挑字身較窄、幾何感較強的系統字體，
+     盡量靠近 GT Corporate 的調性。
+     ⚠ Helvetica Neue 放第一是因為它在 macOS 上最接近；
+       Windows 會落到 Arial，字身略寬，行寬會再長一點。 */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, "Inter",
+               system-ui, -apple-system, "PingFang TC",
+               "Noto Sans TC", sans-serif;
+
+  /* 原站沒有等寬字（monoStack 實測為 null）。
+     這一條是本 bundle 補的，只給程式碼／數字對齊用。 */
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* ==========================================================
+   若你有授權的 GT 字體
+
+   把 woff2 放進 assets/fonts/ 後，取消下面的註解並改路徑。
+   ⚠ 這段是**範例，不是可用設定** —— 檔案不存在，
+     取消註解前務必先放好字型檔。
+
+   @font-face {
+     font-family: "GT Corporate";
+     src: url(../assets/fonts/gt-corporate.woff2) format("woff2");
+     font-weight: 400;
+     font-display: swap;
+   }
+   :root { --font-sans: "GT Corporate", "Helvetica Neue", sans-serif; }
+
+   ⚠ 換上真字體後要重新檢查 14 欄網格裡的換行 ——
+     字身寬度變了，原本剛好一行的標題可能會斷成兩行。
+   ========================================================== */

@@ -1,0 +1,85 @@
+/* ==========================================================
+   Oat Punk Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+   <link rel="stylesheet" href="components/components.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → spacing → typography → motion
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/typography.css');
+@import url('./tokens/motion.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ==========================================================
+   方格紙背景
+
+   ⚠ 線的透明度只有 7% —— 要淡到幾乎看不見。
+     一旦加深就變成試算表，不是筆記本。
+
+   原站是一張 SVG，這裡用雙 linear-gradient 重現，
+   零檔案、可無限縮放、換色只要改一個變數。
+   ========================================================== */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(var(--grid-line) var(--line-base), transparent var(--line-base)),
+    linear-gradient(90deg, var(--grid-line) var(--line-base), transparent var(--line-base));
+  background-size: var(--grid-size) var(--grid-size);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: var(--text-body-lh);
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body { max-width: 100%; overflow-x: hidden; }
+input, button, textarea, select { font-family: inherit; }
+img, svg, video { max-width: 100%; height: auto; }
+
+/* 🔴 未聚焦時只設 position/left 而**沒有設 color**，
+      會落到瀏覽器預設的連結藍 #0000EE，在多數底色上對比不足。
+      因為它平常在畫面外（left:-9999px），目視截圖與人工瀏覽都看不到，
+      只有 audit-render 逐節點量對比才抓得到。
+      這是 KNOWN-ISSUES `.ce-skip` 那條 WATCH 的復發（2026-08-29 全庫掃補）。
+   通則：任何「平常在畫面外」的元件，未聚焦狀態也要把顏色設好。 */
+.ds-skip { position: absolute; left: -9999px;
+  color: var(--color-ink);
+  background: var(--color-bg);
+}
+.ds-skip:focus {
+  left: var(--space-md); top: var(--space-md); z-index: 99;
+  background: var(--color-surface); color: var(--color-ink);
+  border: var(--line-base) solid var(--color-line);
+  box-shadow: var(--shadow-hard);
+  padding: var(--space-sm) var(--space-md);
+}
+
+/* ==========================================================
+   全域 focus
+
+   ⚠ 用實線粗框，不用虛線也不用光暈。
+     這套系統沒有柔和的東西，focus 也一樣。
+   ========================================================== */
+:focus-visible {
+  outline: var(--line-bold) solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+::selection { background: var(--color-ink); color: var(--color-bg); }
+
+/* 分隔線：純黑實線，沒有漸層沒有虛線 */
+hr {
+  border: none;
+  border-top: var(--line-bold) solid var(--color-line);
+  margin: var(--space-xl) 0;
+}

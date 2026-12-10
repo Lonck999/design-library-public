@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #2F3834;
+  --color-secondary: #5D755A;
+  --color-tertiary: #DED4CC;
+  --color-neutral: #685844;
+  --color-background: #FFF6F5;
+  --color-text: #222222;
+  --color-ink: #222222;
+  --color-surface: #F3E8E5;
+  --color-surfaceLift: #ECD2C5;
+  --color-border: #ECD2C5;
+  --color-borderSoft: #D2C8AC;
+  --color-onPrimary: #F8F8F2;
+  --color-onSecondary: #F8F8F2;
+  --color-heading: #222222;
+  --color-muted: #2F3834;
+  --color-link: #C61F72;
+  --color-focus: #5D755A;
+  --color-accent: #C61F72;
+  --color-paintKhaki: #D2C8AC;
+  --color-paintOffwhite: #F8F8F2;
+  --color-paintBeige: #DED4CC;
+  --color-paintTan: #C0AB92;
+  --color-paintLightrose: #F3E8E5;
+  --color-paintPeach: #ECD2C5;
+  --color-paintPeachBg: #FFF6F5;
+  --color-paintLightbrown: #9F8A6F;
+  --color-paintMidbrown: #685844;
+  --color-paintGunmetal: #2F3834;
+  --color-paintDarkgunmetal: #151C19;
+  --color-paintTeal: #8FB6B0;
+  --color-paintForest: #5D755A;
+  --color-paintDarkforest: #40533E;
+  --color-paintDimgreengray: #464F4E;
+  --color-paintDeeppink: #C61F72;
+  --color-codeColorLight: #587055;
+  --color-linkDark: #9FC7C0;
+  --rounded-none: 0px;
+  --rounded-pill: 100px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-s: 16px;
+  --space-m: 24px;
+  --space-l: 32px;
+  --space-xl: 48px;
+  --space-2xl: 64px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #FFF6F5;
+  color: #222222;
+  font-family: ""Azeret Mono", monospace", system-ui, sans-serif;
+  font-size: 14.4px;
+  line-height: 1.5;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: "Aboreto, serif", system-ui, sans-serif; font-size: 64px; font-weight: 400; line-height: 1.25; }
+[data-typo="h2"] { font-family: "Gloock, serif", system-ui, sans-serif; font-size: 40px; font-weight: 400; line-height: 1; letter-spacing: 1.2px; }
+[data-typo="h3"] { font-family: "Gloock, serif", system-ui, sans-serif; font-size: 20.8px; font-weight: 400; line-height: 1.4; }
+[data-typo="p"] { font-family: ""Azeret Mono", monospace", system-ui, sans-serif; font-size: 14.4px; font-weight: 300; line-height: 1.5; }
+[data-typo="a"] { font-family: ""Azeret Mono", monospace", system-ui, sans-serif; font-size: 14.4px; font-weight: 300; line-height: 1.5; }
+[data-typo="li"] { font-family: ""Azeret Mono", monospace", system-ui, sans-serif; font-size: 14.4px; font-weight: 300; line-height: 1.5; }
+[data-typo="button"] { font-family: ""Azeret Mono", monospace", system-ui, sans-serif; font-size: 16px; font-weight: 300; line-height: 1; }
+[data-typo="body"] { font-family: ""Azeret Mono", monospace", system-ui, sans-serif; font-size: 14.4px; font-weight: 300; line-height: 1.5; }
+[data-comp="button"] { background-color: #2F3834; color: #F8F8F2; border-radius: 0px; padding: 8px; font-size: 16px; font-family: ""Azeret Mono", monospace", system-ui, sans-serif; font-weight: 300; }
+[data-comp="card"] { background-color: #F3E8E5; color: #222222; border-radius: 0px; padding: 0px; }
+[data-comp="panel"] { background-color: #F3E8E5; color: #222222; border-radius: 0px; padding: 24px; }
+[data-comp="input"] { background-color: #FFF6F5; color: #222222; border-radius: 100px; padding: 4px; }
+[data-comp="tag"] { background-color: #DED4CC; color: #685844; border-radius: 0px; padding: 4px; }
+[data-comp="link"] { color: #C61F72; font-size: 14.4px; font-family: ""Azeret Mono", monospace", system-ui, sans-serif; font-weight: 300; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+/* 三個機制：開關 → 身分 → 分類。缺一個就安靜地壞掉。
+   🔴 原站用的是 `not (prefers-reduced-motion: reduce)`，
+      不是 `(prefers-color-scheme: no-preference)` ——
+      兩者在不支援該媒體特性的瀏覽器上行為相反。照抄原站。 */
+@media not (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: auto; }
+}
+
+::view-transition { pointer-events: none; }
+
+/* 🔴 root 快照刻意**不關**（與 transit-sequence 相反）。
+   判準是配對元素佔畫面的比例：只佔一則清單項時，
+   留著 root 當背景交叉淡化反而比較自然
+   —— 兩頁高度差 3912px，其餘內容是真的換掉了。 */
+
+/* 身分由資料生成，寫在 inline style（CSS 寫不出動態值）：
+     <a data-rp-slug="my-post">  →  view-transition-name: my-post-title
+   分類由 CSS 指定，參數才套得上去： */
+.rp-card-figure,
+.rp-post-figure  { view-transition-class: rp-figure; }
+.rp-card-headline,
+.rp-post-headline { view-transition-class: rp-headline; }
+
+/* 照片：形狀會變 → 關掉交叉淡化用變形，cover 保比例 */
+@media not (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.rp-figure) {
+    overflow: clip;
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  ::view-transition-old(.rp-figure),
+  ::view-transition-new(.rp-figure) {
+    animation: none;
+    mix-blend-mode: normal;
+    inset: 0; block-size: 100%; inline-size: 100%;
+    object-fit: cover; object-position: center;
+  }
+
+  /* 文字：字級 16px → 88px。🔴 object-position: left top 錨住第一行的頂，
+     否則兩張點陣快照拉伸時基線會漂（字先飄上去再落下）。
+     ⚠ transit-sequence 用 left bottom —— 那是單行站名，基線在底部。 */
+  ::view-transition-group(.rp-headline) {
+    overflow: clip;
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  ::view-transition-old(.rp-headline),
+  ::view-transition-new(.rp-headline) {
+    animation: none;
+    mix-blend-mode: normal;
+    inset: 0; block-size: 100%; inline-size: 100%;
+    object-fit: fill; object-position: left top;
+  }
+}
+
+/* 減少動態：硬停不是放慢（實測位移 7977px，沒有溫和版本） */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+
+/* 實測 interactionStates 五筆裡有三筆是同一個手法：
+     transform: scaleX(1); transform-origin: left center
+   nav a::before、.links-link a::before、.sign-up-btn::before 都是。
+   🔴 它是一條從左端長出來的色塊，不是淡入的底線 ——
+      transform-origin 決定它從哪一端長，換成 center 就變成「從中間展開」，
+      那是完全不同的感覺。 */
+.rp-nav a { position: relative; }
+.rp-nav a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #ECD2C5;              /* --nav-hover-bg（深色主題 #5D755A） */
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rp-nav a:hover::before,
+.rp-nav a:focus-visible::before { transform: scaleX(1); }
+
+/* 主題切換鈕：實測只轉色相，不動位置也不變底色 */
+.rp-theme-toggle:hover,
+.rp-theme-toggle:focus-within { filter: hue-rotate(-40deg); }
+
+/* 🔴 按鈕的 hover 實測只有 `transition: color 0.2s` ——
+   不動位置、不變底色，只有文字顏色淡一下。
+   ⚠ 與 transit-sequence 的「被壓扁」完全相反，不要互相套用。 */
+.rp-button { transition: color 0.2s; }
+.rp-button:hover,
+.rp-button:focus-visible { color: #D2C8AC; }
+
+
+/* 實測 .blog:focus img { filter: none; transform: scale(1.1) }
+   🔴 原站只寫了 :focus —— 滑鼠使用者完全看不到回饋。
+      本 bundle 兩個都寫，這是**修正不是照抄**，所以標出來。
+   ⚠ filter: none 是把列表統一濾鏡拿掉 → hover 時看到原色，
+     那個「回復原色」本身就是回饋的一部分。 */
+.rp-card-figure img {
+  filter: sepia(0.25) saturate(0.75) hue-rotate(-10deg);
+  transition: filter 0.25s, transform 0.25s;
+}
+.rp-card:hover .rp-card-figure img,
+.rp-card:focus-visible .rp-card-figure img {
+  filter: none;
+  transform: scale(1.1);
+}
+
+/* 提示浮層：實測 opacity 0→1 ＋ translateY 收回到 0
+   （水平的 translate(-50%) 是定位不是動畫，必須一起寫在兩個狀態裡，
+    🔴 只寫 translateY 會讓浮層在動畫過程中橫向跳掉。） */
+.rp-tooltip {
+  opacity: 0;
+  transform: translate(-50%) translateY(4px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.rp-link:hover .rp-tooltip,
+.rp-link:focus-within .rp-tooltip {
+  opacity: 1;
+  transform: translate(-50%) translateY(0);
+}
+
+
+/* 實測 525×193、底 --card-bg、radius 0、border 0、shadow none、padding 0。
+   🔴 padding 在子元素上不在卡片上，所以縮圖能貼齊邊緣滿版裁切。
+   🔴 欄寬是算出來的：縮圖 3:2，欄寬 = 高 × 1.5。
+      改 --rp-fig-size 一個數字，整排縮圖與欄寬一起對齊。 */
+.rp-card {
+  display: grid;
+  grid-template-columns: calc(3 / 2 * var(--rp-fig-size)) 1fr;
+  align-items: center;
+  background-color: #F3E8E5;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  text-decoration: none;
+}
+/* 縮圖比卡片矮 2rem（上下各留 1rem）→ 圖是「嵌在」卡片裡而不是填滿 */
+.rp-card-figure { height: calc(100% - 32px); overflow: hidden; }
+
+
+/* 實測原站 .blogs { container: blog-section / inline-size }
+   🔴 同一張卡片放進側欄或主欄會各自換版 —— 媒體查詢做不到這件事。
+   ⚠ 原站附了 @supports not 的退路，照抄。 */
+@supports (container-type: inline-size) {
+  .rp-card-list { container: rp-card-section / inline-size; }
+  @container rp-card-section (width <= 550px) {
+    .rp-card { grid-template-columns: 150px 1fr; }
+    .rp-card-summary { -webkit-line-clamp: 2; line-clamp: 2; }
+  }
+  @container rp-card-section (width <= 450px) {
+    .rp-card { grid-template-columns: 1fr; }
+    .rp-card-figure { display: none; }
+    .rp-card-summary { -webkit-line-clamp: 4; line-clamp: 4; }
+  }
+}
+@supports not (container-type: inline-size) {
+  .rp-card { grid-template-columns: 1fr; }
+  .rp-card-figure { display: none; }
+}
+
+
+/* 🔴 淺色角色必須同時掛在 :root[data-theme="light"] 上：
+     :root[data-theme="light"]      → (0,2,0)
+     @media dark { :root { … } }    → (0,1,0)   ← media 不加特異性
+   帶屬性的那條贏，所以使用者在深色系統下切「淺色」才真的變淺色。
+   ⚠ 只寫 `color-scheme: light` 不夠 —— 那只換捲軸與表單控制項，
+     角色變數停在深色，畫面幾乎沒變化而且不報錯。
+   （第一版就是這樣寫的，靠 scripts/_rp-theme-switch-check.mjs 第三格才抓到，
+     負向控制：把它還原成只掛 :root → 只有第三格變紅。） */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --rp-page-bg: #FFF6F5;
+  --rp-card-bg: #F3E8E5;
+  --rp-copy: #222222;
+  --rp-link: #C61F72;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --rp-page-bg: #151C19;
+    --rp-card-bg: #40533E;
+    --rp-copy: #F8F8F2;
+    --rp-link: oklch(0.798 0.0428 184.79);   /* --teal 解過 L，見 G-130 段 */
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --rp-page-bg: #151C19;
+  --rp-card-bg: #40533E;
+  --rp-copy: #F8F8F2;
+  --rp-link: oklch(0.798 0.0428 184.79);
+}
+
+/* 🔴 底色畫在 body 不是 html：實測原站 body 的 computed
+   backgroundColor 就是 #FFF6F5、html 是透明的。
+   ⚠ 附帶好處是避開 audit-render 的 effBg 不走 documentElement
+     那個誤報（KNOWN-ISSUES 2026-09-25 OPEN）—— 但那是巧合不是動機。
+
+   ⚠⚠ 實際的 `body { background: var(--rp-page-bg) }` **刻意不寫在這個區塊裡**，
+   它在 bundles/relay-passage/styles.css。原因是工具鏈而非設計：
+   verify.mjs 的探針頁自己在 body 上寫了正確的基準色（probe.html:55），
+   而特徵 CSS 是**注入在它後面**的 —— 同特異性、後者勝，
+   於是這一行會把探針頁的基準整個蓋掉。
+   又因為探針頁沒有模擬 prefers-color-scheme（這台機器的 headless
+   Chrome 預設深色），蓋掉之後 --rp-page-bg 解析成 #151C19，
+   verify 就報「重現 #151C19」。
+
+   🔴 那是我把**頁面層的上色**寫進了「特徵」區塊，不是 verify 的錯：
+      特徵 CSS 的用途是示範 schema 表達不了的機制（下面那三段選擇器），
+      頁面底色本來就由 colors 那組 token 表達，不需要也不該在這裡重寫一次。
+      查證過既有 48 份 bundle 沒有任何一份在特徵 CSS 裡寫 `body { background }`
+      —— 本份是唯一的例外，所以是本份寫錯（G-67：不要為了通過測試扭曲設計，
+      但這裡相反 —— 拿掉它同時讓設計更正確且讓測試有效）。 */
+
+/* 單色圖示在深色主題整張反轉（原站 .invertable） */
+@media (prefers-color-scheme: dark) { .rp-invertable { filter: invert(1); } }
+:root[data-theme="dark"] .rp-invertable { filter: invert(1); }
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#2F3834"></i><b>primary</b><code>#2F3834</code></div>
+<div class="sw"><i style="background:#5D755A"></i><b>secondary</b><code>#5D755A</code></div>
+<div class="sw"><i style="background:#DED4CC"></i><b>tertiary</b><code>#DED4CC</code></div>
+<div class="sw"><i style="background:#685844"></i><b>neutral</b><code>#685844</code></div>
+<div class="sw"><i style="background:#FFF6F5"></i><b>background</b><code>#FFF6F5</code></div>
+<div class="sw"><i style="background:#222222"></i><b>text</b><code>#222222</code></div>
+<div class="sw"><i style="background:#222222"></i><b>ink</b><code>#222222</code></div>
+<div class="sw"><i style="background:#F3E8E5"></i><b>surface</b><code>#F3E8E5</code></div>
+<div class="sw"><i style="background:#ECD2C5"></i><b>surfaceLift</b><code>#ECD2C5</code></div>
+<div class="sw"><i style="background:#ECD2C5"></i><b>border</b><code>#ECD2C5</code></div>
+<div class="sw"><i style="background:#D2C8AC"></i><b>borderSoft</b><code>#D2C8AC</code></div>
+<div class="sw"><i style="background:#F8F8F2"></i><b>onPrimary</b><code>#F8F8F2</code></div>
+<div class="sw"><i style="background:#F8F8F2"></i><b>onSecondary</b><code>#F8F8F2</code></div>
+<div class="sw"><i style="background:#222222"></i><b>heading</b><code>#222222</code></div>
+<div class="sw"><i style="background:#2F3834"></i><b>muted</b><code>#2F3834</code></div>
+<div class="sw"><i style="background:#C61F72"></i><b>link</b><code>#C61F72</code></div>
+<div class="sw"><i style="background:#5D755A"></i><b>focus</b><code>#5D755A</code></div>
+<div class="sw"><i style="background:#C61F72"></i><b>accent</b><code>#C61F72</code></div>
+<div class="sw"><i style="background:#D2C8AC"></i><b>paintKhaki</b><code>#D2C8AC</code></div>
+<div class="sw"><i style="background:#F8F8F2"></i><b>paintOffwhite</b><code>#F8F8F2</code></div>
+<div class="sw"><i style="background:#DED4CC"></i><b>paintBeige</b><code>#DED4CC</code></div>
+<div class="sw"><i style="background:#C0AB92"></i><b>paintTan</b><code>#C0AB92</code></div>
+<div class="sw"><i style="background:#F3E8E5"></i><b>paintLightrose</b><code>#F3E8E5</code></div>
+<div class="sw"><i style="background:#ECD2C5"></i><b>paintPeach</b><code>#ECD2C5</code></div>
+<div class="sw"><i style="background:#FFF6F5"></i><b>paintPeachBg</b><code>#FFF6F5</code></div>
+<div class="sw"><i style="background:#9F8A6F"></i><b>paintLightbrown</b><code>#9F8A6F</code></div>
+<div class="sw"><i style="background:#685844"></i><b>paintMidbrown</b><code>#685844</code></div>
+<div class="sw"><i style="background:#2F3834"></i><b>paintGunmetal</b><code>#2F3834</code></div>
+<div class="sw"><i style="background:#151C19"></i><b>paintDarkgunmetal</b><code>#151C19</code></div>
+<div class="sw"><i style="background:#8FB6B0"></i><b>paintTeal</b><code>#8FB6B0</code></div>
+<div class="sw"><i style="background:#5D755A"></i><b>paintForest</b><code>#5D755A</code></div>
+<div class="sw"><i style="background:#40533E"></i><b>paintDarkforest</b><code>#40533E</code></div>
+<div class="sw"><i style="background:#464F4E"></i><b>paintDimgreengray</b><code>#464F4E</code></div>
+<div class="sw"><i style="background:#C61F72"></i><b>paintDeeppink</b><code>#C61F72</code></div>
+<div class="sw"><i style="background:#587055"></i><b>codeColorLight</b><code>#587055</code></div>
+<div class="sw"><i style="background:#9FC7C0"></i><b>linkDark</b><code>#9FC7C0</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">p</span><span data-typo="p">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">a</span><span data-typo="a">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">li</span><span data-typo="li">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">button</span><span data-typo="button">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button</span><span data-comp="button" class="chip">button</span></div>
+<div class="row"><span class="label">card</span><span data-comp="card" class="chip">card</span></div>
+<div class="row"><span class="label">panel</span><span data-comp="panel" class="chip">panel</span></div>
+<div class="row"><span class="label">input</span><span data-comp="input" class="chip">input</span></div>
+<div class="row"><span class="label">tag</span><span data-comp="tag" class="chip">tag</span></div>
+<div class="row"><span class="label">link</span><span data-comp="link" class="chip">link</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

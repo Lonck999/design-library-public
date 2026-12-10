@@ -1,0 +1,134 @@
+/* ══════════════════════════════════════════════════════════════
+   Capline Trim — 色彩 token
+   拆解自 glyphsapp.com，擷取 2026-10-04。
+   風格分類 metric-derived-spacing —— 第 1 份（1/2）
+
+   ⚠️ 顏色**不是**這一份的識別度所在（識別度在留白怎麼算出來的）。
+      但色彩層仍須忠實還原，否則 verify.mjs 的色差比對會對不上，
+      而且 UI Kit 看起來會不像原站。
+
+   ── 原站的色彩結構：三層 ──────────────────────────────────────
+   原站不是一組色票，是一條「語意 → 色相 → 強弱」的鏈：
+
+     --_tone-<色相>-<強弱>    內部色相階（subtle / muted / strong）
+     --_tone-page-surface     語意層（頁面底／內容色）
+     --button-background      元件層（指向語意層）
+
+   🔴 `_` 開頭的那些是原站的「私有」慣例（作者標記為不該被外部引用），
+      本 bundle 改名為 `--ct-tone-*` 並拉平成兩層，
+      因為 bundle 的使用者就是外部引用者 —— 照抄 `_` 前綴會傳遞錯誤的訊號。
+
+   ── 🔴 雙主題：驗過的不是採信的 ───────────────────────────────
+   `theme-modes.json` 報 dualTheme=true / method=prefers-color-scheme。
+   但 KNOWN-ISSUES 2026-09-25 與 2026-10-02 各有一條 probe-theme 的假陰性，
+   所以另用 CDP 強制 prefers-color-scheme 兩輪量 computed
+   （主張⑥，node scripts/_ct-claims-2026-10-04.mjs）：
+
+     10 個欄位有 **7 個真的變**
+       usedColorScheme  light → dark
+       bodyBg           rgb(255,255,255) → rgb(0,0,0)
+       bodyColor        rgb(0,0,0) → rgb(255,255,255)
+       h1               rgb(30,50,25) → rgb(255,255,255)
+       --_tone-page-surface  #ffffff → #000000
+       --_tone-primary-surface #9aff00 → #e9f3eb
+
+   ⚠️ 沒變的 3 個（btnBg / btnColor / --button-background）是刻意的：
+      那顆亮綠 #9AFF00 是品牌色，兩個主題下都一樣。
+      🔴 不可因為「有欄位沒變」就判定雙主題不成立 ——
+         品牌色恆定與主題失效在數據上長得一樣，要逐欄位看是哪些。
+
+   ── capture 抓到哪一套 ────────────────────────────────────────
+   ⚠️ `capture.mjs` 抓到的是 **dark**（bodyBg #000000）。
+      那不是原站預設也不是我挑的，是 headless Chrome 的系統偏好決定的。
+      YAML token 用 dark 的解析值以對得上 computed.json，
+      但本 bundle 的 CSS **兩套都給**。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── 色相階（原站 --_tone-<色相>-<強弱>，實測讀出的字面值）────
+     🔴 每個色相有 subtle（深）與 strong（淺）兩端，
+        而「哪一端拿來當底、哪一端當字」由主題決定 ——
+        這就是為什麼原站不需要兩組色票，只需要兩種「指派」。 */
+  --ct-green-subtle:   #1E3219;
+  --ct-green-strong:   #E9F3EB;
+  --ct-yellow-subtle:  #604900;
+  --ct-yellow-strong:  #F9F5EC;
+  --ct-orange-subtle:  #4D2F1A;
+  --ct-orange-strong:  #F5F0ED;
+  --ct-cyan-subtle:    #243F42;
+  --ct-cyan-strong:    #EEF5F6;
+  --ct-cherry-subtle:  #442222;
+  --ct-cherry-strong:  #F7EEF1;
+  --ct-neutral-subtle: #303030;
+  --ct-neutral-muted:  #BFBFBF;
+  --ct-neutral-strong: #EEEEEE;
+
+  /* 品牌色：兩個主題下都不變（實測 btnBg 兩輪皆 rgb(154,255,0)）*/
+  --ct-brand: #9AFF00;
+  --ct-brand-ink: #1E3219;   /* 亮綠底上的字（實測 btnColor）*/
+  --ct-secondary: #F66A06;   /* 實測 .Button--secondary 底色 */
+  /* 🔴 橘底上的字是 #42242E，**不是白色**（原站實測 color: rgb(66,36,46)）。
+     我第一版寫了白色，audit-render 抓到對比 3.01 不足 4.5 ——
+     而那是我自己編的值不是原站的：#42242E on #F66A06 實算 4.58，原站是過的。
+     ⚠️ 這個坑的形狀跟 G-8 的「A 是錯的不代表 A 的值是錯的」相反：
+        不是原站的值有問題，是我沒去查原站的值就填了一個「看起來合理」的。
+        白字配橘底是很常見的組合，所以它不會觸發懷疑。 */
+  --ct-secondary-ink: #42242E;
+  --ct-accent-cherry: #E9318D;  /* ::selection 底色 */
+  --ct-accent-plum: #42242E;    /* Feature 區塊底 */
+  --ct-accent-amber: #F2AD0D;
+
+  /* ── 語意層：用 light-dark() 讓 UA 決定哪一支生效 ──────────
+     🔴 原站首頁的實作其實是 `@media (prefers-color-scheme: dark)` 重新指派
+        `--_tone-*`，不是 light-dark()。
+        本 bundle 改用 light-dark() 的理由：
+        ① 兩個值永遠同時存在，看 CSS 就知道兩個主題各是什麼
+        ② 不需要重複整組宣告
+        ⚠️ **這是本份對原站的偏離，不是實測值** ——
+           實測的是「兩輪 computed 有 7 個欄位變了」這件事，
+           不是「原站用 light-dark()」。原站 light-dark() 用 0 次。 */
+  --ct-page: light-dark(#FFFFFF, #000000);
+  --ct-ink: light-dark(#000000, #FFFFFF);
+  --ct-heading: light-dark(var(--ct-green-subtle), #FFFFFF);
+  --ct-muted: light-dark(#4B4B4B, #BFBFBF);
+
+  --ct-surface: light-dark(#F7EEF1, #1A1A1A);
+  --ct-surface-lift: light-dark(#FFFFFF, #262626);
+  --ct-surface-sink: light-dark(#EEEEEE, #0D0D0D);
+
+  --ct-border: light-dark(#BFBFBF, #303030);
+  --ct-border-strong: light-dark(#303030, #BFBFBF);
+  --ct-divider: light-dark(#E6E6E6, #262626);
+
+  --ct-link: light-dark(var(--ct-green-subtle), var(--ct-green-strong));
+  --ct-link-visited: light-dark(#3C2A42, #DDD0E4);
+
+  /* ── 焦點環 ───────────────────────────────────────────────
+     原站用 --focus-outline-* 四個自訂屬性（width 2px / offset 0.25rem /
+     style solid / color currentColor）。
+     🔴 用 outline 而非 box-shadow：box-shadow 在 forced-colors: active
+        下會被整個移除（規格要求），outline 會被換成系統色並保留。
+        這一條是從 nhs-forced / contrast-yield 兩份學到的，不是原站寫的註解。
+     ⚠️ offset 原站是 0.25rem；本份改用 0.25ex 讓它跟著字型走
+        —— 這是本份的偏離，列在 README 的「不照抄」表。 */
+  --ct-focus-width: 2px;
+  --ct-focus-offset: 0.25ex;
+  --ct-focus-color: currentColor;
+
+  /* 狀態色 */
+  --ct-success: light-dark(var(--ct-green-subtle), var(--ct-green-strong));
+  --ct-warning: light-dark(var(--ct-yellow-subtle), var(--ct-yellow-strong));
+  --ct-error: #E9318D;          /* 原站 --status-error-content */
+  --ct-disabled: light-dark(#BFBFBF, #303030);
+
+  /* 選取 */
+  --ct-selection-bg: #E9318D;
+  --ct-selection-ink: #000000;
+}
+
+::selection {
+  background: var(--ct-selection-bg);
+  color: var(--ct-selection-ink);
+}

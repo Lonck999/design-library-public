@@ -1,0 +1,50 @@
+/* ==========================================================
+   Geist Precision Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → spacing → typography
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/typography.css');
+@import url('./tokens/motion.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-lg);
+  line-height: var(--text-body-lg-lh);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color .15s var(--easing), color .15s var(--easing);
+}
+
+html, body { max-width: 100%; overflow-x: hidden; }
+
+/* 無障礙：跳至主要內容 */
+/* 🔴 未聚焦時只設 position/left 而**沒有設 color**，
+      會落到瀏覽器預設的連結藍 #0000EE，在多數底色上對比不足。
+      因為它平常在畫面外（left:-9999px），目視截圖與人工瀏覽都看不到，
+      只有 audit-render 逐節點量對比才抓得到。
+      這是 KNOWN-ISSUES `.ce-skip` 那條 WATCH 的復發（2026-08-29 全庫掃補）。
+   通則：任何「平常在畫面外」的元件，未聚焦狀態也要把顏色設好。 */
+.ds-skip { position: absolute; left: -9999px;
+  color: var(--color-ink);
+  background: var(--color-bg);
+}
+.ds-skip:focus { left: var(--space-lg); top: var(--space-lg); z-index: 99; }
+
+/* 全域 focus 樣式 */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+}

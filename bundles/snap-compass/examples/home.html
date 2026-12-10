@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snap Compass — 首頁示範</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .hero { padding-block: var(--sc-space-2xl) var(--sc-space-m); }
+  .hero .sc-h1 { max-inline-size: 24ch; }
+  .sc-support { list-style: none; padding: 0; display: grid; gap: var(--sc-space-3xs);
+                font-size: var(--sc-text-2xs); color: var(--sc-ink-2); }
+  .colophon { font-size: var(--sc-text-2xs); color: var(--sc-ink-2); max-inline-size: 65ch; }
+  /* 示範用的假圖：純 CSS 漸層，不依賴外部資源 */
+  .shot { aspect-ratio: 1; display: grid; place-items: center;
+          font-size: 48px; font-weight: 900; color: #fff0; }
+  .shot-1 { background: linear-gradient(135deg, #663399, #1A63FF); }
+  .shot-2 { background: linear-gradient(135deg, #0B7285, #15AABF); }
+  .shot-3 { background: linear-gradient(135deg, #A61E4D, #F06595); }
+  .shot-4 { background: linear-gradient(135deg, #5C940D, #94D82D); }
+  .shot-5 { background: linear-gradient(135deg, #D9480F, #FFA94D); }
+  .dot-row { display: flex; gap: var(--sc-space-2xs); flex-wrap: wrap;
+             margin-block-start: var(--sc-space-2xs); }
+</style>
+</head>
+<body>
+<a class="sc-skip" href="#main">跳至主要內容</a>
+
+<div class="sc-shell">
+
+  <aside class="sc-sidebar">
+    <a class="sc-h1" href="#main" style="text-decoration:none">Snap&nbsp;Compass</a>
+    <p class="sc-small">「現在在第幾張」由每一張自己回答。</p>
+
+    <h2>章節</h2>
+    <nav class="sc-toc" aria-label="目錄">
+      <a href="#reel">圖輯</a>
+      <a href="#why">為什麼不用 JS</a>
+      <a href="#degrade">不支援時會怎樣</a>
+      <a href="#support">這台瀏覽器支援什麼</a>
+    </nav>
+
+    <h2>來源</h2>
+    <p class="sc-small">
+      拆解自 chrome.dev/carousel<br>擷取 2026-10-05<br>
+      分類 <code class="sc-mono">ua-generated-ui</code>（2/2）
+    </p>
+  </aside>
+
+  <main class="sc-main" id="main">
+    <div class="sc-container">
+
+      <section class="hero">
+        <h1 class="sc-h1">方向鍵不在這一頁的 HTML 裡</h1>
+        <p class="sc-lede">
+          下面那組箭頭與圓點，**沒有任何一個是元素**。
+          它們是瀏覽器看到「這個容器裝不下內容」之後自己長出來的，
+          而「現在哪一顆該變灰」也是瀏覽器算的。
+        </p>
+        <div class="dot-row">
+          <span class="sc-badge">0 個 scroll 事件監聽</span>
+          <span class="sc-badge">0 個 IntersectionObserver</span>
+          <span class="sc-badge">0 個 currentIndex</span>
+        </div>
+      </section>
+
+      <section class="sc-section" id="reel">
+        <h2 class="sc-h2">圖輯</h2>
+        <p class="sc-prose">
+          試著把它捲到最左或最右 ——
+          <strong>到頭的那一側，箭頭會自己變成不可按的狀態</strong>。
+          那個 <code class="sc-mono">:disabled</code> 不是我寫的。
+        </p>
+
+        <div class="sc-reel-wrap">
+          <div class="sc-reel sc-reel--dots" id="gallery" tabindex="0" role="group"
+               aria-label="作品圖輯">
+            <div class="sc-slide" data-label="賽博跳者">
+              <article class="sc-card"><figure>
+                <div class="shot shot-1" aria-hidden="true">01</div>
+                <figcaption>
+                  <h3 class="sc-h3">賽博跳者</h3>
+                  <p>說明文字只在這一張被吸附住時才升起來。</p>
+                </figcaption>
+              </figure></article>
+            </div>
+            <div class="sc-slide" data-label="果醬支架">
+              <article class="sc-card"><figure>
+                <div class="shot shot-2" aria-hidden="true">02</div>
+                <figcaption>
+                  <h3 class="sc-h3">果醬支架</h3>
+                  <p>每一張卡片各自是一個 scroll-state 容器。</p>
+                </figcaption>
+              </figure></article>
+            </div>
+            <div class="sc-slide" data-label="機械之愛">
+              <article class="sc-card"><figure>
+                <div class="shot shot-3" aria-hidden="true">03</div>
+                <figcaption>
+                  <h3 class="sc-h3">機械之愛</h3>
+                  <p>沒有人在算「現在是第幾張」。</p>
+                </figcaption>
+              </figure></article>
+            </div>
+            <div class="sc-slide" data-label="耐心等待">
+              <article class="sc-card"><figure>
+                <div class="shot shot-4" aria-hidden="true">04</div>
+                <figcaption>
+                  <h3 class="sc-h3">耐心等待</h3>
+                  <p>圓點的名字來自 data-label。</p>
+                </figcaption>
+              </figure></article>
+            </div>
+            <div class="sc-slide" data-label="新的開始很美">
+              <article class="sc-card"><figure>
+                <div class="shot shot-5" aria-hidden="true">05</div>
+                <figcaption>
+                  <h3 class="sc-h3">新的開始很美</h3>
+                  <p>捲到這裡時，右邊的箭頭會自己失效。</p>
+                </figcaption>
+              </figure></article>
+            </div>
+          </div>
+
+          <nav class="sc-fallback-nav" aria-label="圖輯導覽">
+            <a href="#gallery">賽博跳者</a>
+            <a href="#gallery">果醬支架</a>
+            <a href="#gallery">機械之愛</a>
+            <a href="#gallery">耐心等待</a>
+            <a href="#gallery">新的開始很美</a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="sc-section" id="why">
+        <h2 class="sc-h2">為什麼不用 JS</h2>
+        <div class="sc-note">
+          <p class="sc-prose">
+            一般的做法會監聽 <code class="sc-mono">scroll</code>，
+            算 <code class="sc-mono">scrollLeft</code>，再去設
+            <code class="sc-mono">prev.disabled</code>。
+          </p>
+          <p class="sc-prose" style="margin-block-end:0">
+            問題不是那樣寫不會動 —— 是
+            <strong>「能不能往左捲」這個事實被複製成了兩份</strong>。
+            真相在 <code class="sc-mono">scrollLeft</code>，副本在
+            <code class="sc-mono">disabled</code>。
+            副本會在視窗縮放、字型載入後重排、項目增減時過期，
+            而<strong>過期不會報錯</strong> ——
+            只會留下一顆看起來能按、按了沒反應的按鈕。
+          </p>
+        </div>
+      </section>
+
+      <section class="sc-section" id="degrade">
+        <h2 class="sc-h2">不支援時會怎樣</h2>
+        <p class="sc-prose">
+          拿到的是<strong>一個可以用手指滑、可以用鍵盤捲的容器</strong>，
+          外加一排真的連結 —— 不是壞掉的版面。
+          說明文字在不支援 <code class="sc-mono">scroll-state</code> 時
+          <strong>一律展開</strong>，不會永久藏住。
+        </p>
+      </section>
+
+      <section class="sc-section" id="support">
+        <h2 class="sc-h2">這台瀏覽器支援什麼</h2>
+        <div class="sc-panel">
+          <div id="support-slot"></div>
+        </div>
+        <p class="colophon" style="margin-block-start:var(--sc-space-m)">
+          🔴 來源誠實度：原站 602 個自訂屬性有 555 個（92%）是 Open Props 預設，
+          色票與動畫不是這個站的設計決策，本 bundle 不那樣呈現。
+          真正第一方的是機制層 —— scroll-button / scroll-marker /
+          scroll-marker-group / anchor-name / position-anchor /
+          target-current / scroll-state 在 Open Props 裡命中 0。
+        </p>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  /* 唯讀的能力偵測 —— CSS 能換樣式但沒辦法把結果寫成文字 */
+  document.getElementById('support-slot').innerHTML = window.SnapCompass.SupportPanel();
+</script>
+</body>
+</html>

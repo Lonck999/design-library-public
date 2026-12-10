@@ -1,0 +1,17 @@
+/* ══════════════════════════════════════════════════════════════
+   Turn Signal — 單一入口
+   拆解自 careem.com/ar-AE（＋/rides/），擷取 2026-11-24。風格分類 direction-mirrored —— 第 2 份。
+
+   > 起點終點全寫邏輯屬性；方向分支只用 :dir(rtl)、整份沒有 [dir] 選擇器 ——
+   > :dir() 看的是元素自己的方向，所以 RTL 頁裡 dir="ltr" 的孤島不必重設任何東西。
+   > 每條 :dir(rtl) 只改該元件自己的一個 token：遮罩／漸層角度 90↔270deg、箭頭 ±1、
+   > clip-path 多邊形 X 的 ±1（一個公式算出兩個方向的鏡像）。字族跟 :lang() 走，不跟方向走。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css     careem 淺色 computed 色票
+   2. tokens/scale.css      字級、尺寸；字族掛在 :lang(ar)／:lang(en) 上
+   3. components/layout.css header、hero、服務卡、箭頭面板、淡出軌道、LTR 孤島引言卡、footer
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");

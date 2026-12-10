@@ -1,0 +1,175 @@
+/* ============================================================
+   Scroll Cinema — 靜態元件層
+
+   這一層刻意「無捲動動畫」。理由：
+   捲動驅動的識別度全在 motion.css，元件本身必須在**完全靜止**的
+   狀態下就可用、可讀、可操作。動態是加分項，不是前提。
+   ============================================================ */
+
+/* ---- 基底 ---- */
+.sc-body {
+  margin: 0;
+  background: var(--sc-bg-page);
+  color: var(--sc-ink-body);
+  font-family: var(--sc-font-sans);
+  font-size: var(--sc-text-base);
+  font-weight: var(--sc-weight-body);
+  line-height: var(--sc-leading-normal);
+}
+
+.sc-h1, .sc-h2, .sc-h3 {
+  font-family: var(--sc-font-serif);
+  color: var(--sc-ink);
+  font-weight: var(--sc-weight-bold);
+  margin-block: 0 var(--sc-space-4);
+}
+.sc-h1 { font-size: var(--sc-text-3xl); line-height: var(--sc-leading-tight); }
+.sc-h2 { font-size: var(--sc-text-2xl); line-height: var(--sc-leading-normal); }
+.sc-h3 { font-size: var(--sc-text-xl);  line-height: var(--sc-leading-normal); }
+
+.sc-prose { max-inline-size: var(--sc-measure); }
+.sc-prose p { margin-block: 0 var(--sc-space-4); }
+
+.sc-link {
+  color: var(--sc-blue);
+  text-underline-offset: 0.2em;
+}
+.sc-link:hover,
+.sc-link:focus-visible { color: var(--sc-blue-deep); }
+
+/* 🔴 焦點樣式與卡片的 hover 外框共用「點狀外框」語彙 ——
+   這套系統用 dotted outline 表達「這個東西現在是作用中的」，
+   不管作用來自滑鼠、鍵盤還是網址 hash。 */
+:where(.sc-btn, .sc-link, .sc-card, .sc-marker):focus-visible {
+  outline: var(--sc-outline-dotted) dotted var(--sc-focus);
+  outline-offset: 0.25rem;
+}
+
+/* ---- 按鈕 ----
+   原站三種變體都是「淺底 + 同色系深字 + 同色系粗邊框」，
+   沒有任何實心填色按鈕。邊框寬度就是層級：4px = 主要、2px = 次要。 */
+.sc-btn {
+  display: inline-block;
+  font-family: inherit;
+  font-size: var(--sc-text-lg);
+  font-weight: var(--sc-weight-body);
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: var(--sc-space-em-md);
+  border-radius: var(--sc-radius-md);
+  border: var(--sc-border-thin) solid var(--sc-blue);
+  background: var(--sc-bg-raised);
+  color: var(--sc-blue);
+  cursor: pointer;
+  transition: color 0.25s ease-in-out, background-color 0.25s ease-in-out;
+}
+.sc-btn:hover,
+.sc-btn:focus-visible { color: var(--sc-blue-deep); }
+
+.sc-btn--primary {
+  font-weight: var(--sc-weight-bold);
+  border-width: var(--sc-border-thick);
+}
+
+.sc-btn--special {
+  font-weight: var(--sc-weight-bold);
+  border-width: var(--sc-border-thick);
+  border-color: var(--sc-gold);
+  background: var(--sc-bg-warm);
+  color: var(--sc-gold);
+}
+.sc-btn--special:hover,
+.sc-btn--special:focus-visible { color: var(--sc-gold-deep); }
+
+.sc-btn--muted {
+  border-color: var(--sc-border-mute);
+  background: var(--sc-bg-mute);
+  color: var(--sc-ink-body);
+}
+
+.sc-btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+/* ---- 卡片 ----
+   🔴 原站的卡片**預設完全沒有視覺容器**：無底色、無邊框、無陰影
+   （實測 18/18 張 background 皆 rgba(0,0,0,0)，border 0px，shadow none
+   —— 見 scripts/_sda-sample-probe.mjs）。
+   容器只在 hover / focus-within / :target 時以點狀外框浮現。
+   這是刻意的：捲動時畫面上不該有一堆方框在跑。 */
+.sc-card {
+  display: grid;
+  gap: var(--sc-space-3);
+  padding: var(--sc-space-3);
+  border-radius: var(--sc-radius-md);
+  background: transparent;
+  grid-template-areas:
+    "title title"
+    "cover cover"
+    "body  body"
+    "act1  act2";
+  grid-template-rows: 3em auto auto auto;
+}
+.sc-card:hover,
+.sc-card:focus-within {
+  background: color-mix(in srgb, var(--sc-bg-raised) 64%, transparent);
+  outline: var(--sc-outline-dotted) dotted var(--sc-blue);
+}
+.sc-card:target {
+  background: color-mix(in srgb, var(--sc-green) 16%, transparent);
+  outline: var(--sc-outline-dotted) dotted var(--sc-green);
+}
+
+.sc-card__title  { grid-area: title; align-self: end; font-size: var(--sc-text-lg); margin: 0; }
+.sc-card__cover  { grid-area: cover; inline-size: 100%; block-size: auto; display: block;
+                   border-radius: var(--sc-radius-sm); }
+.sc-card__body   { grid-area: body; font-size: var(--sc-text-sm); margin: 0; }
+.sc-card__act-1  { grid-area: act1; }
+.sc-card__act-2  { grid-area: act2; }
+.sc-card--single { grid-template-areas: "title title" "cover cover" "act1 act1"; }
+
+/* ---- 輪播標記點 ---- */
+.sc-carousel__markers {
+  display: flex;
+  gap: var(--sc-space-2);
+  justify-content: center;
+  padding: var(--sc-space-3) 0;
+  margin: 0;
+  list-style: none;
+}
+.sc-marker {
+  display: block;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: var(--sc-radius-full);
+  background: var(--sc-marker-idle);
+}
+
+/* ---- 捲動容器 ---- */
+.sc-scroller {
+  max-block-size: 18rem;
+  padding-inline: var(--sc-space-4);
+  border-radius: var(--sc-radius-md);
+  background: var(--sc-bg-raised);
+}
+
+/* ---- 頁首 ---- */
+.sc-header__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sc-space-4);
+  block-size: 8rem;
+  padding-inline: var(--sc-space-5);
+  border-block-end: var(--sc-border-thin) solid var(--sc-bg-mute);
+}
+.sc-header__title { margin: 0; font-size: var(--sc-text-2xl); font-family: var(--sc-font-serif); }
+
+/* ---- 說明標籤 ---- */
+.sc-tag {
+  display: inline-block;
+  font-size: var(--sc-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: var(--sc-space-1) var(--sc-space-2);
+  border: 1px solid var(--sc-border-mute);
+  border-radius: var(--sc-radius-sm);
+  color: var(--sc-ink-body);
+}

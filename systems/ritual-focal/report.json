@@ -1,0 +1,246 @@
+{
+  "slug": "ritual-focal",
+  "verifiedAt": "2026-11-29T20:25:24.927Z",
+  "source": "Ritual",
+  "baseline": {
+    "frozen": false,
+    "capturedAt": "2026-11-29T19:20:05.088Z",
+    "ageDays": 0,
+    "updateCount": 0
+  },
+  "scores": {
+    "色彩基準": "1/2",
+    "原站主色覆蓋": "2/2",
+    "排版": "5/5",
+    "圓角": "通過",
+    "特徵CSS": "4/5"
+  },
+  "issues": [
+    "色彩「頁面底色」ΔE=42.94（完全不同）：原 #C9584C → 重現 #FFFFFF",
+    "特徵 CSS 缺少「互動位移 transform」——原站有，DESIGN.md 沒寫"
+  ],
+  "detail": {
+    "colorChecks": [
+      {
+        "item": "頁面底色",
+        "original": "#C9584C",
+        "reproduced": "#FFFFFF",
+        "deltaE": 42.94,
+        "grade": "完全不同",
+        "ok": false
+      },
+      {
+        "item": "頁面文字色",
+        "original": "#000000",
+        "reproduced": "#000000",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "originalColorCoverage": [
+      {
+        "originalColor": "#C9584C",
+        "nearestToken": "tertiary",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#FFFFFF",
+        "nearestToken": "background",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "typography": [
+      {
+        "item": "h1",
+        "matchedAgainst": "h1",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "72px",
+          "fontWeight": "700",
+          "lineHeight": 1
+        },
+        "reproduced": {
+          "fontSize": "72px",
+          "fontWeight": "700",
+          "lineHeight": 1
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h3",
+        "matchedAgainst": "h3",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "48px",
+          "fontWeight": "700",
+          "lineHeight": 1.1
+        },
+        "reproduced": {
+          "fontSize": "48px",
+          "fontWeight": "700",
+          "lineHeight": 1.1
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h4",
+        "matchedAgainst": "h4",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "14px",
+          "fontWeight": "700",
+          "lineHeight": 1.1
+        },
+        "reproduced": {
+          "fontSize": "14px",
+          "fontWeight": "700",
+          "lineHeight": 1.1
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "body",
+        "matchedAgainst": "body",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.4
+        },
+        "reproduced": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.4
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "button",
+        "matchedAgainst": "button",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": null
+        },
+        "reproduced": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.4
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": null,
+        "weightMatch": true,
+        "ok": true
+      }
+    ],
+    "radius": {
+      "originalDominant": [
+        "0px",
+        "2px"
+      ],
+      "reproduced": [
+        "0px"
+      ],
+      "originalAllZero": false,
+      "reproducedAllZero": true,
+      "svgShapedCount": 0,
+      "ok": true,
+      "note": null
+    },
+    "components": [
+      {
+        "item": "button",
+        "reproducedBg": "#000000",
+        "nearestOriginalBg": "#000000",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "0px"
+      },
+      {
+        "item": "button-primary",
+        "reproducedBg": "#000000",
+        "nearestOriginalBg": "#000000",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "0px"
+      }
+    ],
+    "signatureCSS": [
+      {
+        "feature": "inset 陰影",
+        "present": true,
+        "applied": true,
+        "ok": true
+      },
+      {
+        "feature": "box-shadow",
+        "present": true,
+        "applied": true,
+        "ok": true
+      },
+      {
+        "feature": "hover/focus 狀態",
+        "present": true,
+        "applied": null,
+        "ok": true
+      },
+      {
+        "feature": "互動位移 transform",
+        "present": false,
+        "applied": null,
+        "ok": false
+      },
+      {
+        "feature": "元件邊框",
+        "present": true,
+        "applied": true,
+        "ok": true
+      }
+    ]
+  },
+  "files": {
+    "probe": "probe.html",
+    "probeScreenshot": "probe.png",
+    "originalScreenshot": "../../captures/ritual-focal/viewport.png"
+  }
+}

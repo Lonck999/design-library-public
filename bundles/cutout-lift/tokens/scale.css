@@ -1,0 +1,42 @@
+/* ══════════════════════════════════════════════════════════════
+   Cutout Lift — 字型與尺標
+
+   字型：原站 Sharp Grotesk（標題，Sharp Type 商用）＋ Atlas Grotesk（內文，Commercial Type 商用）
+         —— 兩套都不可再散布 ⇒ 不內嵌（bundle 根目錄有 .no-webfonts）。
+   🔴 用原站堆疊**自己寫的退路**：-apple-system, system-ui, "Segoe UI", "Helvetica Neue", Helvetica, Arial。
+      中文由系統補（原站 zh_TW 頁面 body 實際算繪成 PingFang TC）。
+
+   尺標：draft.json 間距基數 4（信心 0.99）、尺標 4/8/12/16/24/32/48/72/120；
+         圓角 0/8/12/16/20（按鈕 12 與 16 兩種，plank 0）。
+   字級：h1 40/48 500（<768 降成 32）、h2 20/24 500、h3 18/21.6 500、p 16/24、小字連結 14/22。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --cl-font: -apple-system, system-ui, "Segoe UI", "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Noto Sans TC", sans-serif;
+
+  --cl-h1: 40px;  --cl-h1-lh: 48px;
+  --cl-h2: 20px;  --cl-h2-lh: 24px;
+  --cl-h3: 18px;  --cl-h3-lh: 1.2;
+  --cl-body: 16px; --cl-body-lh: 24px;
+  --cl-small: 14px; --cl-small-lh: 22px;
+
+  --cl-space-1: 4px;
+  --cl-space-2: 8px;
+  --cl-space-3: 12px;
+  --cl-space-4: 16px;
+  --cl-space-6: 24px;
+  --cl-space-8: 32px;
+  --cl-space-12: 48px;
+  --cl-space-18: 72px;
+  --cl-space-30: 120px;   /* plank 上方留白（draft cards padding-top 120）*/
+
+  --cl-radius-0: 0px;     /* plank、媒體框 */
+  --cl-radius-control: 12px;  /* 「開始使用」nav 按鈕 */
+  --cl-radius-cta: 16px;      /* hero／plank CTA */
+
+  --cl-container: 1440px;
+  --cl-ease: cubic-bezier(0.4, 0, 0.6, 1);         /* 按鈕底色 .1s */
+  --cl-ease-rise: cubic-bezier(0.4, -0.01, 0.4, 1.01); /* 分享 UI 由下往上 .75s */
+}
+@media (max-width: 767px) {
+  :root { --cl-h1: 32px; --cl-h1-lh: 38px; }
+}

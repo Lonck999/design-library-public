@@ -1,0 +1,52 @@
+/* ============================================================
+   axis-recursive — 間距層
+   ⚠ extract.mjs 報「基數 8px 信心 0.55，尺標可能不規則」——
+     這是 KNOWN-ISSUES 2026-09-10 OPEN 的已知現象（px 空間找 GCD，
+     rem-based 系統會被浮點尾數拉低信心）。
+     依該條目的繞過方式，改讀原站第一方變數：
+       --padding-unit: 1rem   --nav_height: 3rem   --cap-spacing: .025em
+     以 1rem = 16px 為基底，尺標本身是規則的。
+   ============================================================ */
+
+:root {
+  --ar-unit: 1rem;              /* 原站 --padding-unit */
+
+  --ar-space-3xs: 0.125rem;     /*  2px */
+  --ar-space-2xs: 0.25rem;      /*  4px */
+  --ar-space-xs:  0.5rem;       /*  8px */
+  --ar-space-sm:  0.75rem;      /* 12px */
+  --ar-space-md:  1rem;         /* 16px  = --ar-unit */
+  --ar-space-lg:  1.5rem;       /* 24px */
+  --ar-space-xl:  2rem;         /* 32px */
+  --ar-space-2xl: 3rem;         /* 48px  = --nav_height */
+  --ar-space-3xl: 4.5rem;       /* 72px */
+  --ar-space-4xl: 7rem;         /* 112px 區塊間距 */
+
+  --ar-nav-h: 3rem;             /* 原站 --nav_height，fixed nav 實測 48px */
+
+  /* 版面寬度 —— 來自 page-patterns 實測 /process 的 grid：
+     185px 185px 700px 185px 185px（中欄 700 = 正文，兩側各 370 留白/註解）*/
+  --ar-measure: 700px;          /* 正文欄寬，實測 measure=700 */
+  --ar-rail: 185px;             /* 邊欄單位 */
+  --ar-page-max: 1440px;
+
+  --ar-radius-none: 0;
+  --ar-radius-sm: 3px;
+  --ar-radius-md: 5px;
+  --ar-radius-lg: 16px;
+  --ar-radius-pill: 999px;
+
+  --ar-border-w: 1px;
+  --ar-border-w-thick: 2px;
+}
+
+/* RWD 斷點 —— 來自 responsive.json 實測，非推估。
+   有效換版點：767.98 / 768（nav 2 欄 → 1 欄）
+   其餘宣告過的：500 / 515 / 600 / 850 / 991.98 / 1800 */
+@media (max-width: 767.98px) {
+  :root {
+    --ar-space-4xl: 4rem;
+    --ar-space-3xl: 2.5rem;
+    --ar-measure: 100%;
+  }
+}

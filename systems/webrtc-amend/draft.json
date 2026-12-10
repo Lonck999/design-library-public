@@ -1,0 +1,705 @@
+{
+  "slug": "webrtc-amend",
+  "source": {
+    "url": "https://www.w3.org/TR/webrtc/",
+    "title": "WebRTC: Real-Time Communication in Browsers",
+    "capturedAt": "2026-12-06T19:02:07.594Z",
+    "style": "strike-voided",
+    "note": "strike-voided 第 2 份：文件修訂作廢 <del>/<ins> 成對（W3C REC candidate amendments，del 191／ins 268，三選一檢視切換）"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-12-06T19:06:23.354Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "light",
+    "pageBackground": "#FFFFFF",
+    "pageBackgroundFrom": "body",
+    "pageBackgroundImage": "url(\"https://www.w3.org/StyleSheets/TR/2021/logos/REC.svg\")",
+    "pageInk": "#000000",
+    "bodyContrast": 21
+  },
+  "palette": [
+    {
+      "hex": "#000000",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 9030,
+      "contrastOnPageBg": 21,
+      "isNeutral": true
+    },
+    {
+      "hex": "#034575",
+      "hsl": {
+        "h": 205,
+        "s": 95,
+        "l": 23.5
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 6940,
+      "contrastOnPageBg": 9.94,
+      "isNeutral": false
+    },
+    {
+      "hex": "#006100",
+      "hsl": {
+        "h": 120,
+        "s": 100,
+        "l": 19
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 1300,
+      "contrastOnPageBg": 7.75,
+      "isNeutral": false
+    },
+    {
+      "hex": "#DDEEFF",
+      "hsl": {
+        "h": 210,
+        "s": 100,
+        "l": 93.3
+      },
+      "usedAs": [
+        "card-bg"
+      ],
+      "weight": 900,
+      "contrastOnPageBg": 1.18,
+      "isNeutral": false
+    },
+    {
+      "hex": "#AA0000",
+      "hsl": {
+        "h": 0,
+        "s": 100,
+        "l": 33.3
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 500,
+      "contrastOnPageBg": 7.75,
+      "isNeutral": false
+    },
+    {
+      "hex": "#F7F8F9",
+      "hsl": {
+        "h": 210,
+        "s": 14.3,
+        "l": 97.3
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 391,
+      "contrastOnPageBg": 1.06,
+      "isNeutral": false
+    },
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "background",
+        "button-bg"
+      ],
+      "weight": 301,
+      "contrastOnPageBg": 1,
+      "isNeutral": true
+    },
+    {
+      "hex": "#E9FBE9",
+      "hsl": {
+        "h": 120,
+        "s": 69.2,
+        "l": 94.9
+      },
+      "usedAs": [
+        "card-bg"
+      ],
+      "weight": 300,
+      "contrastOnPageBg": 1.08,
+      "isNeutral": false
+    },
+    {
+      "hex": "#707070",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 43.9
+      },
+      "usedAs": [
+        "button-text"
+      ],
+      "weight": 200,
+      "contrastOnPageBg": 4.95,
+      "isNeutral": true
+    },
+    {
+      "hex": "#005A9C",
+      "hsl": {
+        "h": 205,
+        "s": 100,
+        "l": 30.6
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 180,
+      "contrastOnPageBg": 7.14,
+      "isNeutral": false
+    },
+    {
+      "hex": "#FCFAEE",
+      "hsl": {
+        "h": 51,
+        "s": 70,
+        "l": 96.1
+      },
+      "usedAs": [
+        "card-bg"
+      ],
+      "weight": 150,
+      "contrastOnPageBg": 1.05,
+      "isNeutral": false
+    },
+    {
+      "hex": "#282C34",
+      "hsl": {
+        "h": 220,
+        "s": 13,
+        "l": 18
+      },
+      "usedAs": [
+        "card-bg"
+      ],
+      "weight": 150,
+      "contrastOnPageBg": 14,
+      "isNeutral": false
+    },
+    {
+      "hex": "#220066",
+      "hsl": {
+        "h": 260,
+        "s": 100,
+        "l": 20
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 130,
+      "contrastOnPageBg": 16.67,
+      "isNeutral": false
+    },
+    {
+      "hex": "#BBD7E9",
+      "hsl": {
+        "h": 203,
+        "s": 51.1,
+        "l": 82.4
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 120,
+      "contrastOnPageBg": 1.5,
+      "isNeutral": false
+    },
+    {
+      "hex": "#115F11",
+      "hsl": {
+        "h": 120,
+        "s": 69.6,
+        "l": 22
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 100,
+      "contrastOnPageBg": 7.87,
+      "isNeutral": false
+    },
+    {
+      "hex": "#330099",
+      "hsl": {
+        "h": 260,
+        "s": 100,
+        "l": 30
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 75,
+      "contrastOnPageBg": 13.12,
+      "isNeutral": false
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#006100",
+      "hsl": {
+        "h": 120,
+        "s": 100,
+        "l": 19
+      },
+      "usedAs": [
+        "text"
+      ]
+    },
+    {
+      "hex": "#AA0000",
+      "hsl": {
+        "h": 0,
+        "s": 100,
+        "l": 33.3
+      },
+      "usedAs": [
+        "text"
+      ]
+    },
+    {
+      "hex": "#034575",
+      "hsl": {
+        "h": 205,
+        "s": 95,
+        "l": 23.5
+      },
+      "usedAs": [
+        "text"
+      ]
+    },
+    {
+      "hex": "#330099",
+      "hsl": {
+        "h": 260,
+        "s": 100,
+        "l": 30
+      },
+      "usedAs": [
+        "border"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "sans-serif",
+    "monoStack": "Menlo, Consolas, \"DejaVu Sans Mono\", Monaco, monospace",
+    "allStacks": [
+      {
+        "stack": "sans-serif",
+        "count": 1031
+      },
+      {
+        "stack": "Menlo, Consolas, \"DejaVu Sans Mono\", Monaco, monospace",
+        "count": 763
+      },
+      {
+        "stack": "sans-serif, \"Droid Sans Fallback\"",
+        "count": 22
+      },
+      {
+        "stack": "monospace",
+        "count": 1
+      }
+    ],
+    "elements": {
+      "h1": {
+        "fontFamily": "sans-serif",
+        "fontSize": "35.2px",
+        "fontWeight": "700",
+        "lineHeight": "42.24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.2
+      },
+      "h2": {
+        "fontFamily": "sans-serif",
+        "fontSize": "22.4px",
+        "fontWeight": "400",
+        "lineHeight": "26.88px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.2
+      },
+      "h3": {
+        "fontFamily": "sans-serif",
+        "fontSize": "19.2px",
+        "fontWeight": "400",
+        "lineHeight": "23.04px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.2
+      },
+      "h4": {
+        "fontFamily": "sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "700",
+        "lineHeight": "19.2px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.2
+      },
+      "p": {
+        "fontFamily": "sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "a": {
+        "fontFamily": "sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "code": {
+        "fontFamily": "Menlo, Consolas, \"DejaVu Sans Mono\", Monaco, monospace",
+        "fontSize": "14.4px",
+        "fontWeight": "400",
+        "lineHeight": "21.6px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "pre": {
+        "fontFamily": "Menlo, Consolas, \"DejaVu Sans Mono\", Monaco, monospace",
+        "fontSize": "14.4px",
+        "fontWeight": "400",
+        "lineHeight": "21.6px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "li": {
+        "fontFamily": "sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "body": {
+        "fontFamily": "sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      }
+    }
+  },
+  "spacing": {
+    "base": 8,
+    "baseConfidence": 0.63,
+    "steps": [
+      3.2,
+      4.8,
+      8,
+      10,
+      14.4,
+      16,
+      17.28,
+      21.28,
+      24,
+      26.72
+    ],
+    "sampleCount": 11,
+    "sampleWeight": 971,
+    "measured": true,
+    "containerMaxWidth": 800
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 1,
+    "steps": [
+      0
+    ],
+    "sampleCount": 1,
+    "sampleWeight": 3975,
+    "measured": true,
+    "hasPill": true,
+    "allZero": true
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "← Collapse Sidebar",
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "textColor": "#707070",
+        "borderRadius": "0px 31.92px 0px 0px",
+        "padding": "2.4px 7.2px 48px 7.2px",
+        "fontSize": "24px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": "rgb(112, 112, 112) 0px 0px 2px 0px",
+        "transition": "all",
+        "contrast": 4.95,
+        "contrastBasis": "own-background"
+      }
+    ],
+    "cards": [
+      {
+        "backgroundColor": "#E9FBE9",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(82, 224, 82)",
+        "boxShadow": null,
+        "padding": "8px 32px 8px 32px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#DDEEFF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(140, 203, 242)",
+        "boxShadow": null,
+        "padding": "14.4px 14.4px 14.4px 14.4px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#E9FBE9",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(82, 224, 82)",
+        "boxShadow": null,
+        "padding": "8px 32px 8px 32px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#DDEEFF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(140, 203, 242)",
+        "boxShadow": null,
+        "padding": "14.4px 14.4px 14.4px 14.4px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FCFAEE",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(224, 203, 82)",
+        "boxShadow": null,
+        "padding": "8px 8px 8px 8px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#282C34",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "7.2px 7.2px 7.2px 7.2px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#DDEEFF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(140, 203, 242)",
+        "boxShadow": null,
+        "padding": "14.4px 14.4px 14.4px 14.4px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#DDEEFF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(140, 203, 242)",
+        "boxShadow": null,
+        "padding": "14.4px 14.4px 14.4px 14.4px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#DDEEFF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(140, 203, 242)",
+        "boxShadow": null,
+        "padding": "14.4px 14.4px 14.4px 14.4px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#DDEEFF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(140, 203, 242)",
+        "boxShadow": null,
+        "padding": "14.4px 14.4px 14.4px 14.4px",
+        "backdropFilter": null
+      }
+    ]
+  },
+  "signature": {
+    "notes": [
+      "使用 inset 陰影做內凹/立體邊框，這是 DESIGN.md schema 表達不了的",
+      "body 有背景圖層（漸層/圖樣/網格）",
+      "原站有 1 組自訂 CSS 動畫（pop）——可完整複製，務必寫進特徵 CSS",
+      "全站圓角為 0，硬邊是刻意的風格選擇",
+      "存在全圓角（pill）元件"
+    ],
+    "css": {
+      "shadows": [
+        "rgb(0, 0, 0) 0px 0px 2px 0px",
+        "rgb(112, 112, 112) 0px 0px 2px 0px",
+        "rgba(0, 0, 0, 0.1) -1.6px 0px 4px 0px inset"
+      ],
+      "bodyBackgroundImage": "url(\"https://www.w3.org/StyleSheets/TR/2021/logos/REC.svg\")",
+      "interactionStates": [
+        {
+          "selector": ".respec-button-copy-paste:focus",
+          "declarations": {
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial",
+            "border-top-color": "rgb(81, 167, 232)",
+            "border-right-color": "rgb(81, 167, 232)",
+            "border-bottom-color": "rgb(81, 167, 232)",
+            "border-left-color": "rgb(81, 167, 232)",
+            "outline-color": "initial",
+            "outline-style": "initial",
+            "outline-width": "0px",
+            "box-shadow": "rgba(81, 167, 232, 0.5) 0px 0px 5px"
+          }
+        },
+        {
+          "selector": ".respec-button-copy-paste:is(:focus:hover, .selected:focus)",
+          "declarations": {
+            "border-top-color": "rgb(81, 167, 232)",
+            "border-right-color": "rgb(81, 167, 232)",
+            "border-bottom-color": "rgb(81, 167, 232)",
+            "border-left-color": "rgb(81, 167, 232)"
+          }
+        },
+        {
+          "selector": ".respec-button-copy-paste:is(:hover, :active, .zeroclipboard-is-hover, .zeroclipboard-is-active)",
+          "declarations": {
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial",
+            "background-color": "rgb(221, 221, 221)",
+            "background-image": "linear-gradient(rgb(238, 238, 238), rgb(221, 221, 221))",
+            "border-top-color": "rgb(204, 204, 204)",
+            "border-right-color": "rgb(204, 204, 204)",
+            "border-bottom-color": "rgb(204, 204, 204)",
+            "border-left-color": "rgb(204, 204, 204)"
+          }
+        },
+        {
+          "selector": ".respec-button-copy-paste:is(:active, .selected, .zeroclipboard-is-active)",
+          "declarations": {
+            "background-color": "rgb(220, 220, 220)",
+            "background-image": "none",
+            "border-top-color": "rgb(181, 181, 181)",
+            "border-right-color": "rgb(181, 181, 181)",
+            "border-bottom-color": "rgb(181, 181, 181)",
+            "border-left-color": "rgb(181, 181, 181)",
+            "box-shadow": "rgba(0, 0, 0, 0.15) 0px 2px 4px inset"
+          }
+        },
+        {
+          "selector": ".respec-button-copy-paste.selected:hover",
+          "declarations": {
+            "background-color": "rgb(207, 207, 207)"
+          }
+        },
+        {
+          "selector": ".respec-button-copy-paste:is(:disabled, :disabled:hover, .disabled, .disabled:hover)",
+          "declarations": {
+            "color": "rgba(102, 102, 102, 0.5)",
+            "background-color": "rgba(229, 229, 229, 0.5)",
+            "background-image": "none",
+            "border-top-color": "rgba(197, 197, 197, 0.5)",
+            "border-right-color": "rgba(197, 197, 197, 0.5)",
+            "border-bottom-color": "rgba(197, 197, 197, 0.5)",
+            "border-left-color": "rgba(197, 197, 197, 0.5)",
+            "box-shadow": "none"
+          }
+        },
+        {
+          "selector": ".dfn-panel a:not(:hover)",
+          "declarations": {
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial",
+            "border-bottom-width": "medium",
+            "border-bottom-style": "none",
+            "border-bottom-color": "currentcolor"
+          }
+        },
+        {
+          "selector": ".self-link:hover",
+          "declarations": {
+            "opacity": "1",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial",
+            "background-color": "transparent"
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "pop",
+          "css": "@keyframes pop { \n  0% { transform: scale(1, 1); }\n  25% { transform: scale(1.25, 1.25); opacity: 0.75; }\n  100% { transform: scale(1, 1); }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": ".respec-offending-element:target",
+          "animation": "0.25s ease-in-out 0s 1 normal none running pop"
+        },
+        {
+          "selector": "#references :target",
+          "animation": "0.4s ease-in-out 0s 1 normal none running pop"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 1,
+      "frameworkKeyframes": 0,
+      "jsLibs": [],
+      "svgCount": 0,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 0,
+    "colorVars": {}
+  },
+  "warnings": [
+    "間距基數 8px 信心偏低（0.63，樣本 11 個 / 加權 971），尺標可能不規則"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

@@ -1,0 +1,390 @@
+/* ============================================================
+   Layer Ladder — 元件
+   拆解自 webawesome.com（2026-09-19 擷取）
+
+   🔴 這一份的元件寫法只有一條規矩：
+   **變體（variant）與強度（intensity）不靠加長選擇器，靠換層。**
+
+   層序在 tokens/colors.css 第一行宣告完了：
+
+       native → base → utilities → color-palette → color-variant
+              → theme → theme-dimension → theme-overrides
+
+   ⚠ **「工具類能蓋掉元件」不會因為它叫 utilities 就成立**，
+   取決於它在層序的哪個位置。原站把 wa-utilities 放在很前面（第 3 層），
+   真正的最終覆蓋權留給最後的 wa-theme-overrides。
+
+   所以本 bundle 照原站的安排：
+     · ll.utilities      → 保留給「需要被元件蓋掉」的低階工具
+     · ll.theme-overrides → 放真正要贏的工具類（.ll-u-*）與強度切換
+
+   🔴 於是會看到一件在別的 bundle 不可能成立的事：
+   `.ll-u-flat`（0-1-0，一個 class）蓋得掉
+   `.ll-card .ll-card-title`（0-2-0，兩個 class），
+   **因為前者在 theme-overrides、後者在 theme，而 theme-overrides 在後面。**
+   選擇器特異性完全不參與比較。
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   ll.native —— 最底層，瀏覽器預設的修正
+   放在最前面所以誰都蓋得掉它
+   ------------------------------------------------------------ */
+@layer ll.native {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  /* 🔴 這裡用了最強的選擇器之一（#id 也蓋不掉的 !important 除外），
+     但因為在最底層，任何後面的層都贏得過它 ——
+     這在靠特異性的系統裡是做不到的。 */
+  html body :is(h1, h2, h3, h4, h5, h6) {
+    margin-block: 0;
+    font-family: var(--ll-font-family-heading);
+    font-weight: var(--ll-font-weight-heading);
+    line-height: var(--ll-line-height-condensed);
+  }
+}
+
+/* ------------------------------------------------------------
+   ll.base —— 元素預設
+   ------------------------------------------------------------ */
+@layer ll.base {
+  body {
+    font-family: var(--ll-font-family-body);
+    font-size: var(--ll-font-size-m);
+    font-weight: var(--ll-font-weight-body);
+    line-height: var(--ll-line-height-normal);
+    color: var(--ll-color-text-normal);
+    background-color: var(--ll-color-surface-default);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1 { font-size: var(--ll-font-size-3xl); }
+  h2 { font-size: var(--ll-font-size-2xl); }
+  h3 { font-size: var(--ll-font-size-xl); }
+  h4 { font-size: var(--ll-font-size-l); }
+
+  p {
+    margin-block: 0 var(--ll-space-m);
+    max-inline-size: var(--ll-content-measure);
+  }
+
+  a {
+    color: var(--ll-color-text-link);
+    text-decoration: var(--ll-link-decoration-default);
+  }
+
+  a:hover {
+    text-decoration: var(--ll-link-decoration-hover);
+  }
+
+  code, pre, kbd, samp {
+    font-family: var(--ll-font-family-code);
+    font-size: var(--ll-font-size-s);
+  }
+
+  /* 焦點環：整份系統共用一組 token */
+  :focus-visible {
+    outline: var(--ll-focus-ring);
+    outline-offset: var(--ll-focus-ring-offset);
+  }
+
+  ::selection {
+    background-color: var(--ll-color-brand-fill-normal);
+    color: var(--ll-color-brand-on-normal);
+  }
+}
+
+/* ------------------------------------------------------------
+   ll.theme —— 元件本體
+   🔴 每個元件只寫「中性、normal 強度」的樣子，
+   語意與強度的變化全部靠 ll.color-variant 換 token，
+   不在這裡寫 .ll-btn-danger 這種組合。
+   ------------------------------------------------------------ */
+@layer ll.theme {
+
+  /* ---------- 按鈕 ---------- */
+  .ll-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ll-space-xs);
+    block-size: var(--ll-form-control-height-m);
+    padding-inline: var(--ll-form-control-padding-inline);
+    border: var(--ll-form-control-border-width) var(--ll-border-style)
+            var(--ll-color-neutral-border-normal);
+    border-radius: var(--ll-form-control-border-radius);
+    background-color: var(--ll-color-neutral-fill-quiet);
+    color: var(--ll-color-neutral-on-quiet);
+    font-family: inherit;
+    font-size: var(--ll-font-size-m);
+    font-weight: var(--ll-font-weight-action);
+    /* 🔴 1.2 而非 1 —— 原站實測 button 的 lineHeightRatio 是 1.2
+       （draft.json 的 typography.elements.button），與 h2/h3/h4 同值。
+       整份系統的「緊湊行高」就是 1.2，按鈕沒有特例。 */
+    line-height: var(--ll-line-height-condensed);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--ll-transition-normal) var(--ll-transition-easing),
+                border-color var(--ll-transition-normal) var(--ll-transition-easing),
+                color var(--ll-transition-normal) var(--ll-transition-easing);
+  }
+
+  /* 🔴 hover 不為每個變體各寫一組，用相對色彩從當前色推導 */
+  .ll-btn:hover {
+    border-color: var(--ll-color-neutral-border-loud);
+    background-color: color-mix(in oklab,
+      var(--ll-color-neutral-fill-quiet) 85%, var(--ll-color-neutral-on-quiet));
+  }
+
+  .ll-btn:active {
+    transform: translateY(1px);
+  }
+
+  .ll-btn[disabled],
+  .ll-btn[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .ll-btn-s {
+    block-size: var(--ll-form-control-height-s);
+    font-size: var(--ll-font-size-s);
+  }
+
+  .ll-btn-l {
+    block-size: var(--ll-form-control-height-l);
+    font-size: var(--ll-font-size-l);
+    padding-inline: var(--ll-space-m);
+  }
+
+  /* ---------- 卡片 ---------- */
+  .ll-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ll-space-s);
+    padding: var(--ll-space-l);
+    border: var(--ll-border-width-s) var(--ll-border-style) var(--ll-color-surface-border);
+    border-radius: var(--ll-border-radius-l);
+    background-color: var(--ll-color-surface-raised);
+    box-shadow: var(--ll-shadow-m);
+  }
+
+  /* 刻意用 0-2-0 的選擇器，好在 ui-kit 裡示範
+     「後面的層用 0-1-0 也蓋得掉這個」 */
+  .ll-card .ll-card-title {
+    font-size: var(--ll-font-size-l);
+    font-weight: var(--ll-font-weight-heading);
+    color: var(--ll-color-text-loud);
+  }
+
+  /* 🔴 卡片內的次要文字不可直接用 --ll-color-text-quiet。
+     2026-09-19 audit-render 抓到：卡片底是 surface-raised，
+     不是頁面底，text-quiet 疊在上面只有 4.22 —— 未達 AA 4.5，
+     而 _ll-contrast.js 當時只驗了「on 頁面底」。
+
+     ⚠ 這是「同一個文字 token 疊在不同表面上」的通用陷阱：
+     深色系統的卡片通常比頁面**更亮**，於是灰階文字的對比反而變差。
+
+     🔴 修法要用**每個主題各自定義的 token**，不可寫死某一階：
+     第一版直接寫 gray-70，深色對了但淺色變成「淺灰字在白底」（2.21）——
+     那是把一個主題的解法套到另一個主題上。
+     --ll-color-text-quiet-raised 由 ll.theme / ll.theme-overrides
+     各自指派（見 tokens/colors.css）。 */
+  .ll-card {
+    --ll-color-text-quiet: var(--ll-color-text-quiet-raised);
+  }
+
+  .ll-card .ll-card-body {
+    margin: 0;
+    color: var(--ll-color-text-quiet);
+  }
+
+  /* ---------- 徽章 ---------- */
+  .ll-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ll-space-3xs);
+    padding: var(--ll-space-3xs) var(--ll-space-xs);
+    border: var(--ll-border-width-s) var(--ll-border-style)
+            var(--ll-color-neutral-border-normal);
+    border-radius: var(--ll-border-radius-pill);
+    background-color: var(--ll-color-neutral-fill-quiet);
+    color: var(--ll-color-neutral-on-quiet);
+    font-size: var(--ll-font-size-xs);
+    font-weight: var(--ll-font-weight-semibold);
+    line-height: 1.4;
+  }
+
+  /* ---------- 輸入框 ---------- */
+  .ll-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ll-space-2xs);
+  }
+
+  .ll-field-label {
+    font-size: var(--ll-font-size-s);
+    font-weight: var(--ll-font-weight-semibold);
+    color: var(--ll-color-text-normal);
+  }
+
+  .ll-input {
+    block-size: var(--ll-form-control-height-m);
+    padding-inline: var(--ll-form-control-padding-inline);
+    border: var(--ll-form-control-border-width) var(--ll-border-style)
+            var(--ll-color-neutral-border-normal);
+    border-radius: var(--ll-form-control-border-radius);
+    background-color: var(--ll-color-surface-default);
+    color: var(--ll-color-text-normal);
+    font-family: inherit;
+    font-size: var(--ll-font-size-m);
+  }
+
+  .ll-input::placeholder {
+    color: var(--ll-color-text-quiet);
+  }
+
+  .ll-field-hint {
+    font-size: var(--ll-font-size-xs);
+    color: var(--ll-color-text-quiet);
+  }
+
+  /* ---------- 提示條 ---------- */
+  .ll-callout {
+    display: flex;
+    gap: var(--ll-space-s);
+    padding: var(--ll-space-m);
+    border: var(--ll-border-width-s) var(--ll-border-style)
+            var(--ll-color-neutral-border-normal);
+    border-inline-start-width: var(--ll-border-width-l);
+    border-radius: var(--ll-border-radius-m);
+    background-color: var(--ll-color-neutral-fill-quiet);
+    color: var(--ll-color-neutral-on-quiet);
+  }
+
+  /* ---------- 表格 ---------- */
+  .ll-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: var(--ll-font-size-s);
+  }
+
+  .ll-table :is(th, td) {
+    padding: var(--ll-space-xs) var(--ll-space-s);
+    border-block-end: var(--ll-border-width-s) var(--ll-border-style)
+                      var(--ll-color-surface-border);
+    text-align: start;
+  }
+
+  .ll-table th {
+    font-weight: var(--ll-font-weight-semibold);
+    color: var(--ll-color-text-quiet);
+    font-size: var(--ll-font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* ------------------------------------------------------------
+   ll.color-variant —— 語意 × 強度
+   🔴 這一層只做一件事：把「語意 token」接到「通用 token」上。
+   元件本體完全不知道自己是什麼顏色 —— 它只讀 --ll-c-* 這組轉接變數。
+
+   ⚠ 注意這層在層序裡的位置（color-variant 在 theme 之前），
+   所以它設的是**變數**而不是最終樣式 ——
+   變數沒有層的概念，誰後設誰生效，跟層序無關。
+   這是本 bundle 唯一「不靠層序」的地方，必須講清楚免得誤導。
+   ------------------------------------------------------------ */
+@layer ll.color-variant {
+  .ll-brand {
+    --ll-color-neutral-fill-quiet: var(--ll-color-brand-fill-quiet);
+    --ll-color-neutral-fill-normal: var(--ll-color-brand-fill-normal);
+    --ll-color-neutral-fill-loud: var(--ll-color-brand-fill-loud);
+    --ll-color-neutral-border-normal: var(--ll-color-brand-border-normal);
+    --ll-color-neutral-border-loud: var(--ll-color-brand-border-loud);
+    --ll-color-neutral-on-quiet: var(--ll-color-brand-on-quiet);
+    --ll-color-neutral-on-normal: var(--ll-color-brand-on-normal);
+    --ll-color-neutral-on-loud: var(--ll-color-brand-on-loud);
+  }
+
+  .ll-success {
+    --ll-color-neutral-fill-quiet: var(--ll-color-success-fill-quiet);
+    --ll-color-neutral-fill-normal: var(--ll-color-success-fill-normal);
+    --ll-color-neutral-fill-loud: var(--ll-color-success-fill-loud);
+    --ll-color-neutral-border-normal: var(--ll-color-success-border-normal);
+    --ll-color-neutral-on-quiet: var(--ll-color-success-on-quiet);
+    --ll-color-neutral-on-loud: var(--ll-color-success-on-loud);
+  }
+
+  .ll-warning {
+    --ll-color-neutral-fill-quiet: var(--ll-color-warning-fill-quiet);
+    --ll-color-neutral-fill-normal: var(--ll-color-warning-fill-normal);
+    --ll-color-neutral-fill-loud: var(--ll-color-warning-fill-loud);
+    --ll-color-neutral-border-normal: var(--ll-color-warning-border-normal);
+    --ll-color-neutral-on-quiet: var(--ll-color-warning-on-quiet);
+    --ll-color-neutral-on-loud: var(--ll-color-warning-on-loud);
+  }
+
+  .ll-danger {
+    --ll-color-neutral-fill-quiet: var(--ll-color-danger-fill-quiet);
+    --ll-color-neutral-fill-normal: var(--ll-color-danger-fill-normal);
+    --ll-color-neutral-fill-loud: var(--ll-color-danger-fill-loud);
+    --ll-color-neutral-border-normal: var(--ll-color-danger-border-normal);
+    --ll-color-neutral-on-quiet: var(--ll-color-danger-on-quiet);
+    --ll-color-neutral-on-loud: var(--ll-color-danger-on-loud);
+  }
+}
+
+/* ------------------------------------------------------------
+   ll.theme-overrides —— 最後一層，強度切換與工具類
+   🔴 這一層贏過所有前面的層，所以這裡的 0-1-0 選擇器
+   蓋得掉 ll.theme 裡的 0-2-0。那正是本 bundle 要示範的事。
+   ------------------------------------------------------------ */
+@layer ll.theme-overrides {
+  /* ---- 強度：loud（實心）---- */
+  .ll-loud {
+    border-color: transparent;
+    background-color: var(--ll-color-neutral-fill-loud);
+    color: var(--ll-color-neutral-on-loud);
+  }
+
+  .ll-loud:hover {
+    border-color: transparent;
+    background-color: color-mix(in oklab,
+      var(--ll-color-neutral-fill-loud) 85%, var(--ll-color-neutral-on-loud));
+  }
+
+  /* ---- 強度：quiet（純文字，無底無框）---- */
+  .ll-quiet {
+    border-color: transparent;
+    background-color: transparent;
+  }
+
+  .ll-quiet:hover {
+    background-color: var(--ll-color-neutral-fill-quiet);
+  }
+
+  /* ---- 強度：outline（只有框）---- */
+  .ll-outline {
+    background-color: transparent;
+    border-color: var(--ll-color-neutral-border-loud);
+    color: var(--ll-color-neutral-on-quiet);
+  }
+
+  /* ---- 工具類 ----
+     🔴 只有 0-1-0，但因為在最後一層，
+     蓋得掉 .ll-card .ll-card-title（0-2-0）。 */
+  .ll-u-flat { box-shadow: none; }
+  .ll-u-square { border-radius: var(--ll-border-radius-square); }
+  .ll-u-pill { border-radius: var(--ll-border-radius-pill); }
+  .ll-u-quiet-text { color: var(--ll-color-text-quiet); }
+  .ll-u-loud-text { color: var(--ll-color-text-loud); }
+  .ll-u-no-border { border-color: transparent; }
+}

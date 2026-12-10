@@ -1,0 +1,199 @@
+/* ==========================================================
+   GDS Civic — Typography
+
+   ⚠ 內文 19px，比一般網站的 16px 大。
+     這是為了視力較弱的使用者，不是排版偏好。
+     不要為了「塞更多內容」把它縮小。
+
+   行高在 1.11–1.32 之間，比一般內容網站緊——
+   因為 GOV.UK 的段落都很短，緊行高讓一屏能塞進
+   更多可掃描的資訊。
+
+   ── 2026-08-29 重建：字級隨斷點變化，且首頁與內頁不同 ──────
+   probe-responsive 實測 h1 在四個區間各有不同字級，
+   probe-pages 實測內頁 h1 一律 48px（不隨斷點放大到 64px）。
+   兩者都寫成真的 CSS，不是只寫在 README 裡。
+   ========================================================== */
+
+:root {
+  /* ---------- 標題 ----------
+     h1 的預設值是**行動版**的 40px，往上由下方 media query 逐段放大。
+     ⚠ 這個順序是刻意的：先小後大，沒有 media query 支援的環境
+       會拿到可讀的小字，而不是溢出畫面的 64px。 */
+  --text-h1:      2.5rem;     /* 40px @ <641px（probe-responsive 實測） */
+  --text-h1-lh:   1.2;
+  --text-h1-w:    700;
+
+  /* 內頁 h1：固定 48px，不隨斷點放大。
+     probe-pages 實測 /help/* 、/browse、/browse/* 三種內頁的 h1
+     在 1440px 視窗全部是 48px，只有首頁是 64px。 */
+  --text-h1-page:  3rem;      /* 48px */
+
+  --text-h2:      2.25rem;    /* 36px（capture 的 h2 代表樣本） */
+  --text-h2-lh:   1.11;
+  --text-h2-w:    700;
+
+  /* ⚠ 24px 這一級是內頁的主力小標。
+     probe-pages 在四個頁面量到的 h2 全部是 24px（首頁 ×11、
+     /help/* ×11、/browse ×22、/browse/* ×8），
+     36px 那個只是 capture 在首頁抽到的單一代表樣本。
+     → 做內頁時用 --text-h2-section，不要用 --text-h2。 */
+  --text-h2-section:    1.5rem;   /* 24px */
+  --text-h2-section-lh: 1.25;
+
+  --text-h3:      1.1875rem;  /* 19px（capture 實測 h3 = 19px/700） */
+  --text-h3-lh:   1.32;
+  --text-h3-w:    700;
+
+  --text-h4:      1.1875rem;  /* 19px */
+  --text-h4-lh:   1.32;
+  --text-h4-w:    700;
+
+  /* ---------- 內文 ---------- */
+  --text-body:      1.1875rem;  /* 19px —— 不要縮小 */
+  --text-body-lh:   1.32;
+  --text-body-sm:   1rem;       /* 16px */
+  --text-body-sm-lh: 1.25;
+
+  /* ---------- 介面 ---------- */
+  --text-ui:      1.1875rem;
+  --text-ui-lh:   1.05;
+  --text-ui-w:    400;
+
+  /* 內文欄寬。
+     ⚠ 舊版寫 38rem（608px），是估的。
+       probe-pages 在四個頁面實測 measure = 630 / 630 / 630 / 640，
+       跨頁高度一致 —— 這是 GOV.UK 版面最穩定的單一數字。
+       取 630px = 39.375rem。 */
+  --measure:      39.375rem;   /* 630px */
+}
+
+/* ==========================================================
+   h1 的四段式放大 —— probe-responsive 實測的真實斷點
+
+   量法是「視窗寬度前後各差 1px，看有沒有東西真的變」，
+   所以這三個數字不是 CSS 裡宣告的斷點清單，而是**會換版的**斷點：
+
+     <  641px  → 40px
+     >= 641px  → 50px
+     >= 769px  → 55px
+     >= 1281px → 64px
+
+   ⚠ 注意 1281px 這一段：一般設計系統的斷點止於 1024/1280，
+     GOV.UK 多了一段，所以在 1280px 的筆電上看到的 h1 是 55px，
+     不是首頁截圖裡的 64px。只看 1440px 截圖會抄錯這個值。
+   ========================================================== */
+@media (min-width: 641px)  { :root { --text-h1: 3.125rem; } }  /* 50px */
+@media (min-width: 769px)  { :root { --text-h1: 3.4375rem; } } /* 55px */
+@media (min-width: 1281px) { :root { --text-h1: 4rem; } }      /* 64px */
+
+/* ==========================================================
+   排版樣式
+   ========================================================== */
+
+.ds-h1 {
+  font-family: var(--font-sans);
+  font-size: var(--text-h1);
+  line-height: var(--text-h1-lh);
+  font-weight: var(--text-h1-w);
+  color: var(--color-ink);
+  margin: 0 0 var(--space-xl);
+}
+
+/* 內頁標題：48px 固定。
+   ⚠ 首頁用 .ds-h1（會隨斷點長到 64px），內頁用這個。
+     這是 probe-pages 揭露的規則，只看首頁絕對抄不到。 */
+.ds-h1--page {
+  font-size: var(--text-h1-page);
+}
+
+.ds-h2 {
+  font-family: var(--font-sans);
+  font-size: var(--text-h2);
+  line-height: var(--text-h2-lh);
+  font-weight: var(--text-h2-w);
+  color: var(--color-ink);
+  margin: var(--space-3xl) 0 var(--space-lg);
+}
+
+/* 內頁小標：24px。內頁的 h2 幾乎都長這樣。 */
+.ds-h2--section {
+  font-size: var(--text-h2-section);
+  line-height: var(--text-h2-section-lh);
+  margin: var(--space-2xl) 0 var(--space-md);
+}
+
+.ds-h3 {
+  font-family: var(--font-sans);
+  font-size: var(--text-h3);
+  line-height: var(--text-h3-lh);
+  font-weight: var(--text-h3-w);
+  color: var(--color-ink);
+  margin: var(--space-2xl) 0 var(--space-md);
+}
+
+.ds-prose {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  color: var(--color-ink);
+  max-width: var(--measure);
+}
+
+.ds-prose p { margin: 0 0 var(--space-xl); }
+.ds-prose ul, .ds-prose ol { margin: 0 0 var(--space-xl); padding-left: 1.25em; }
+.ds-prose li { margin-bottom: var(--space-sm); }
+
+/* ==========================================================
+   連結：顏色 + 粗體 + 底線三重標示
+
+   ⚠ 三重標示是為了色盲使用者。
+     只用顏色區分連結，色盲使用者看不出來。
+
+   ⚠ 2026-08-29 改正：連結色是 --color-link (#1A65A6)，
+     不是品牌藍 #1D70B8。原站把「品牌面積用色」與「連結文字用色」
+     分成兩個變數，後者深一階是為了對比（6.08 vs 5.17）。
+   ========================================================== */
+.gds-link,
+.ds-prose a {
+  color: var(--color-link);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.1em;
+}
+.gds-link:hover,
+.ds-prose a:hover {
+  color: var(--color-link-hover);
+  text-decoration-thickness: max(3px, 0.1875rem, 0.12em);
+  text-decoration-skip-ink: none;   /* 底線不因下伸部斷開 */
+}
+.gds-link:active,
+.ds-prose a:active { color: var(--color-link-active); }
+
+.gds-link:visited,
+.ds-prose a:visited { color: var(--color-visited); }
+
+/* 焦點：黃底黑字。
+   ⚠ color 用 --color-on-focus（固定黑），不用 --color-ink ——
+     深色模式下 --color-ink 是白色，白字配黃底對比只有 1.4。
+     這是 KNOWN-ISSUES #15 那條「底色不反轉的元件，文字色也不能反轉」。 */
+.gds-link:focus,
+.ds-prose a:focus {
+  outline: 3px solid transparent;
+  color: var(--color-on-focus);
+  background-color: var(--color-focus);
+  box-shadow: 0 -2px var(--color-focus), 0 4px var(--color-on-focus);
+  text-decoration: none;
+}
+
+.ds-muted {
+  color: var(--color-ink-muted);
+  font-size: var(--text-body-sm);
+}
+
+/* 提示文字（表單說明用） */
+.gds-hint {
+  color: var(--color-ink-muted);
+  font-size: var(--text-body);
+  margin: 0 0 var(--space-md);
+}

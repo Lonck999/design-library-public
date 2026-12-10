@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tether Stack — 首頁範例</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; }
+  .hero { padding-block: 64px 32px; }
+  .hero__lede { max-width: 62ch; font-size: 1.1em; }
+  .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .stat { font-size: 2.2em; font-weight: 700; color: var(--ts-action); display: block; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .nav { display: flex; gap: 16px; margin-left: auto; }
+  #nav-help { anchor-name: --nav-help; }
+  #nav-help-pop { position-anchor: --nav-help; }
+</style>
+</head>
+<body class="ts-root">
+
+<div class="ts-page">
+
+  <header class="ts-header">
+    <div class="row" style="width:100%">
+      <strong>Tether Stack</strong>
+      <nav class="nav">
+        <a class="ts-link" href="#features">特徵</a>
+        <a class="ts-link" href="#numbers">實測</a>
+        <button class="ts-anchor" id="nav-help" type="button" popovertarget="nav-help-pop">
+          這是什麼？
+        </button>
+        <div class="ts-popover" id="nav-help-pop" popover>
+          浮層的位置與尺寸都由「它貼著誰」算出來，
+          不是寫死的座標與寬高。
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="ts-main">
+
+    <section class="hero">
+      <h1 class="ts-h1">位置是關係，尺寸也是。</h1>
+      <p class="hero__lede">
+        浮層不算座標，它宣告「貼著哪個元素的哪一邊」，
+        空間不夠時退到下一個宣告好的方案 ——
+        而且它的寬度可以直接寫成「跟錨點一樣」。
+      </p>
+      <p class="row">
+        <button class="ts-button ts-button--accent" type="button">開始用</button>
+        <a class="ts-link" href="./ui-kit.html">看完整 UI Kit →</a>
+      </p>
+    </section>
+
+    <section id="features">
+      <h2 class="ts-h2">三個識別特徵</h2>
+      <div class="grid">
+        <div class="ts-card">
+          <strong>1. 退路是有序階梯</strong>
+          <p>
+            <code>position-try-fallbacks</code> 由上往下試，用第一個放得下的。
+            實測 1440 → 420px 縮窗，<strong>3/5 個浮層真的換了方案</strong>。
+          </p>
+        </div>
+        <div class="ts-card">
+          <strong>2. 尺寸也是關係</strong>
+          <p>
+            <code>anchor-size(width)</code> 讓浮層跟錨點同寬。
+            實測把錨點改成 333px，浮層由 196px 變 333px。
+            <strong>全庫第一次出現這個能力。</strong>
+          </p>
+        </div>
+        <div class="ts-card">
+          <strong>3. z-index 退場</strong>
+          <p>
+            原站全站 <code>z-index</code> 只出現 <strong>1 次</strong>。
+            疊序由 top layer 的開啟順序決定 ——
+            後開的在上面，不用維護層級表。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="numbers">
+      <h2 class="ts-h2">實測數字（可重跑）</h2>
+      <p class="hero__lede">
+        每一個都來自 <code>scripts/_ts-anchor-live2-2026-10-01.mjs</code>
+        與 <code>_ts-sizelink2-2026-10-01.mjs</code>，不是讀原始碼推論的。
+      </p>
+      <div class="grid">
+        <div class="ts-card"><span class="stat">37</span>anchor-name 生產端</div>
+        <div class="ts-card"><span class="stat">22</span>position-anchor 消費端</div>
+        <div class="ts-card"><span class="stat">4</span>@position-try 具名方案</div>
+        <div class="ts-card"><span class="stat">1</span>全站 z-index 次數</div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="ts-h2">最小可用範例</h2>
+      <pre class="ts-code">/* 錨點 */
+.btn   { anchor-name: --btn; }
+
+/* 浮層：位置與尺寸都是關係 */
+.panel {
+  position: absolute;
+  position-anchor: --btn;
+  top:   anchor(bottom);
+  left:  anchor(left);
+  width: anchor-size(width);
+  position-try-fallbacks: flip-block, flip-inline;
+}</pre>
+      <p class="hero__lede">
+        🔴 <code>anchor-name</code> 與 <code>position-anchor</code> 必須成對。
+        只寫一半不會報錯，浮層會安靜地退回一般絕對定位 ——
+        看起來只是「位置怪怪的」。
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="ts-footer">
+    拆解自 <a class="ts-link" href="https://api.example.com/">anchor-positioning.oddbird.net</a>
+    （OddBird，BSD-3-Clause）· 擷取於 2026-10-01
+  </footer>
+
+</div>
+
+</body>
+</html>

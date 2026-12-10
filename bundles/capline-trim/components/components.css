@@ -1,0 +1,371 @@
+/* ══════════════════════════════════════════════════════════════
+   Capline Trim — 元件
+   拆解自 glyphsapp.com，擷取 2026-10-04。
+
+   🔴 每個元件都標明它的垂直留白是哪一層：
+      [lh] 跟行高走（文字節奏）
+      [em] 跟字級走（語意塊內）
+      [rem] 跟版面網格走（元件外框）
+      而**哪一層用在哪裡是有理由的**，不是隨手挑的。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════
+   按鈕
+   實測樣本 5 顆（.Button--primary / --secondary / --inverse / --square）：
+     primary   bg #9AFF00  padding 3.5px 均等  radius 0
+     secondary bg #F66A06  padding 18px 均等   radius 5px
+     透明款    bg 透明     padding 4.62/9.24   radius 5px
+
+   ⚠️ 原站 primary 的 padding 實測是 3.5px 四邊均等 —— 那是 .Button--square
+      （圖示鈕）的值，不是文字按鈕的。G-7 的「不要拿單一樣本做全稱推論」：
+      5 顆樣本裡有 3 顆是 --square 變體。
+      🔴 所以本份的文字按鈕 padding **不照抄 3.5px**，
+         改用 secondary 那顆實測的 18px 當基準，並在 README 標明理由。
+
+   🔴 padding 用 [rem] 不用 [lh]：按鈕的內距是元件尺寸的一部分，
+      要跟版面網格對齊。若用 lh，同一顆按鈕在不同行高的容器裡會變高。
+      ⚠️ 但**垂直**內距用 `calc(rem − 分數 lh)`（原站 .Apps-links 的手法）：
+         因為 trim 之後文字上緣已貼齊，給滿一個 rem 會顯得上鬆下緊。
+   ══════════════════════════════════════════════════════════════ */
+.ct-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5ch;              /* [ch] 圖示與文字的距離跟字寬走 */
+  padding-block: calc(var(--ct-space-05) + 0.25lh);
+  padding-inline: var(--ct-space-1);
+  border: 2px solid transparent;
+  border-radius: var(--ct-radius-sm);
+  font-family: inherit;
+  font-size: var(--ct-text-base);
+  --ct-leading: var(--ct-leading-tight);
+  --ct-axis-weight: 700;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--ct-brand);
+  color: var(--ct-brand-ink);
+  transition: background var(--ct-dur-fast) var(--ct-ease),
+              color var(--ct-dur-fast) var(--ct-ease);
+}
+
+.ct-btn:hover {
+  /* 原站 --button-hover-* 把前後景互換（不是把底色調暗）*/
+  background: var(--ct-brand-ink);
+  color: var(--ct-brand);
+}
+
+.ct-btn--secondary {
+  background: var(--ct-secondary);
+  color: var(--ct-secondary-ink);   /* 🔴 #42242E 不是白色，見 tokens/colors.css */
+}
+
+.ct-btn--secondary:hover {
+  background: var(--ct-ink);
+  color: var(--ct-page);
+}
+
+/* 外框款 */
+.ct-btn--outline {
+  background: transparent;
+  color: var(--ct-ink);
+  border-color: var(--ct-border-strong);
+}
+
+.ct-btn--outline:hover {
+  background: var(--ct-ink);
+  color: var(--ct-page);
+}
+
+/* 方角款（原站 .Button--square，radius 0）*/
+.ct-btn--square {
+  border-radius: var(--ct-radius-none);
+}
+
+/* 🔴 停用態：原站 .Button 沒有 :disabled 規則。
+   本份補上，因為 bundle 使用者一定會需要。
+   ⚠️ **這不是原站實測值**，驗證腳本不對它做主張。
+      用邊框與字重（而非只降透明度）是從 nhs-forced 學到的：
+      forced-colors 下 opacity 仍有效但顏色會被接管，
+      而 GrayText 是系統色盤唯一保證「弱但看得到」的值。 */
+.ct-btn:disabled,
+.ct-btn[aria-disabled="true"] {
+  background: var(--ct-disabled);
+  color: var(--ct-muted);
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .ct-btn:disabled,
+  .ct-btn[aria-disabled="true"] {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   卡片
+   實測樣本：.Testimonial（radius 10px 10px 0 0）、
+             .Highlight-content / .Highlight-media（radius 10px）
+   🔴 boxShadow 全部 none —— 這個站用邊框與底色分層。
+
+   ⚠️ G-7 檢查：capture 報 cards=10，但其中 7 個是 .Testimonials-face
+      （頭像圖），真卡片只有 3 個。衛生檢查腳本
+      （node scripts/_ct-hygiene-2026-10-04.mjs）確認 en-US 下
+      .Testimonial 有 24 個、.Highlight-* 有 66 個 ——
+      樣本不足是 headless 的 zh-Hans 本地化版內容較少，不是抽取器壞掉。
+   ══════════════════════════════════════════════════════════════ */
+.ct-card {
+  display: flex;
+  flex-direction: column;
+  /* [rem] 元件內距跟網格走 */
+  padding: var(--ct-space-15);
+  background: var(--ct-surface);
+  border: 1px solid var(--ct-border);
+  border-radius: var(--ct-radius-md);
+}
+
+/* 原站 .Testimonial--regular：只圓上緣 */
+.ct-card--top-rounded {
+  border-radius: var(--ct-radius-card-top);
+}
+
+.ct-card__title {
+  margin-block: 0;
+  font-family: var(--ct-font-display);
+  font-size: var(--ct-text-lg);
+  --ct-leading: var(--ct-leading-snug);
+  --ct-axis-weight: 700;
+  font-weight: 800;
+  color: var(--ct-heading);
+}
+
+/* 🔴 [em] 標題到副標：原站 .PluginCard h3 用 0.4em。
+   用 em 的理由見 layout.css —— 塊內距離跟字級走。 */
+.ct-card__title + .ct-card__subtitle {
+  margin-block-start: 0.4em;
+}
+
+.ct-card__subtitle {
+  margin-block: 0 var(--ct-gap-em);   /* [em] 原站基底 p 規則 */
+  font-size: var(--ct-text-base);
+  --ct-leading: var(--ct-leading-normal);
+  color: var(--ct-muted);
+}
+
+/* 🔴 [lh] 卡片內的散文用 lh（原站 .Highlight hgroup p 的 0.66lh）*/
+.ct-card__body > * + * {
+  margin-block-start: var(--ct-flow-prose);
+}
+
+.ct-card__footer {
+  /* 把頁腳推到底，距離用 [rem]（它是版面的事）*/
+  margin-block-start: auto;
+  padding-block-start: var(--ct-space-1);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   🔴 度量尺：把四種單位畫出來給人看
+   這個元件是本 bundle 自己加的（原站沒有），
+   目的是讓「cap / ex / ch / lh 分別是什麼」可以被目視驗證。
+   ⚠️ 它是教學元件不是原站元件，README 的「原站沒有」表有列。
+   ══════════════════════════════════════════════════════════════ */
+.ct-ruler {
+  display: grid;
+  gap: var(--ct-space-05);
+  padding: var(--ct-space-1);
+  background: var(--ct-surface-sink);
+  border: 1px solid var(--ct-border);
+  border-radius: var(--ct-radius-sm);
+  font-family: var(--ct-font-mono);
+  font-size: var(--ct-text-sm);
+}
+
+.ct-ruler__row {
+  display: grid;
+  grid-template-columns: 6ch 1fr;
+  align-items: center;
+  gap: 1ch;
+}
+
+/* 每一條的長度就是那個單位本身 —— 所以它是自我證明的：
+   條子多長，那個單位就是多長。 */
+.ct-ruler__bar {
+  block-size: 0.75ex;
+  background: var(--ct-brand);
+  border-radius: 1px;
+}
+
+.ct-ruler__bar--cap { inline-size: 1cap; }
+.ct-ruler__bar--ex  { inline-size: 1ex; }
+.ct-ruler__bar--ch  { inline-size: 1ch; }
+.ct-ruler__bar--lh  { inline-size: 1lh; }
+.ct-ruler__bar--em  { inline-size: 1em; }
+.ct-ruler__bar--rem { inline-size: 1rem; background: var(--ct-secondary); }
+
+/* ══════════════════════════════════════════════════════════════
+   🔴 trim 對照：同一段文字，trim 與不 trim 並排
+   這是本 bundle 唯一「識別度看得見」的地方 ——
+   `text-box-trim` 在單獨一段文字上**看不出來**，
+   只有把兩個版本貼在一起、看底色框的高度差才成立。
+   ⚠️ G-6 同型的坑：識別度在一般瀏覽下看不到時，
+      要主動做一個「看得到」的元件，否則交付後沒人知道它在做什麼。
+   ══════════════════════════════════════════════════════════════ */
+.ct-trim-demo {
+  display: grid;
+  gap: var(--ct-space-1);
+  grid-template-columns: repeat(auto-fit, minmax(min(28ch, 100%), 1fr));
+}
+
+.ct-trim-demo__case {
+  padding: var(--ct-space-05);
+  background: var(--ct-surface);
+  border: 1px dashed var(--ct-border);
+}
+
+.ct-trim-demo__label {
+  display: block;
+  margin-block-end: var(--ct-flow-tight);
+  font-family: var(--ct-font-mono);
+  font-size: var(--ct-text-xs);
+  color: var(--ct-muted);
+}
+
+/* 🔴 底色是看出差別的關鍵：文字盒的高度被塗出來。
+   兩個 case 的 font-size 與 line-height 完全相同，
+   唯一的差別是 text-box-trim ⇒ 高度差就是 half-leading。 */
+.ct-trim-demo__text {
+  display: block;
+  background: color-mix(in oklab, var(--ct-brand) 35%, transparent);
+  font-size: var(--ct-text-xl);
+  --ct-leading: 2;   /* 刻意用大行高，讓 half-leading 明顯 */
+}
+
+.ct-trim-demo__case--off .ct-trim-demo__text {
+  /* 🔴 要蓋掉 * 選擇器上的 trim，必須明寫 normal */
+  text-box-trim: none;
+  text-box-edge: auto;
+}
+
+.ct-trim-demo__case--on .ct-trim-demo__text {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+/* 不支援時明講，不要讓兩個 case 看起來一樣卻沒有說明
+   （G-9「跑過但沒東西」同型：沒有訊號的失敗最糟）*/
+.ct-trim-demo__fallback { display: none; }
+
+@supports not (text-box-trim: trim-both) {
+  .ct-trim-demo__fallback {
+    display: block;
+    padding: var(--ct-space-05);
+    border: 2px solid var(--ct-error);
+    font-size: var(--ct-text-sm);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   表單
+   🔴 原站首頁只有搜尋框，沒有完整表單控制項。
+   ⚠️ 以下全部是**本份依「留白由字型算出」的立場延伸寫的**，
+      不是原站實測值 —— 驗證腳本不對它們做任何主張。
+      （真正要看表單狀態的那個維度是 form-stateful，不是這裡。）
+   ══════════════════════════════════════════════════════════════ */
+.ct-field {
+  display: grid;
+  gap: var(--ct-flow-tight);   /* [lh] 標籤到輸入框，跟文字節奏走 */
+}
+
+.ct-field__label {
+  font-size: var(--ct-text-sm);
+  --ct-axis-weight: 700;
+  font-weight: 700;
+}
+
+.ct-field__input {
+  /* 🔴 垂直內距同按鈕的手法：rem 減掉分數 lh */
+  padding-block: calc(var(--ct-space-05) + 0.25lh);
+  padding-inline: var(--ct-space-05);
+  font-family: inherit;
+  font-size: var(--ct-text-base);
+  --ct-leading: var(--ct-leading-normal);
+  color: var(--ct-ink);
+  background: var(--ct-surface-lift);
+  border: 1px solid var(--ct-border);
+  border-radius: var(--ct-radius-sm);
+  /* 🔴 寬度用 ch：輸入框的寬度該是「預期輸入幾個字」
+     —— 郵遞區號 6ch、電子郵件 28ch，而不是 200px。 */
+  inline-size: 100%;
+  max-inline-size: var(--ct-measure-base);
+}
+
+.ct-field__input:focus-visible {
+  outline: var(--ct-focus-width) solid var(--ct-focus-color);
+  outline-offset: var(--ct-focus-offset);
+}
+
+.ct-field__hint {
+  font-size: var(--ct-text-xs);
+  color: var(--ct-muted);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   導覽
+   原站 .Apps-links a 的那個 calc 值得抄：
+     · padding-block-start: calc(var(--space-1) - .25lh);
+     · padding-block-end: 0.25lh;
+     align-items: baseline;  ← 🔴 不是 center
+   🔴 baseline 對齊 ＋ trim 之後，不同字級的項目**基線會對齊**，
+      而 center 對齊在字級不同時會錯開。
+   ══════════════════════════════════════════════════════════════ */
+.ct-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;      /* 🔴 原站的寫法 */
+  gap: 0 2ch;                 /* [ch] 項目之間跟字寬走 */
+  padding-block-start: calc(var(--ct-space-1) - 0.25lh);
+  padding-block-end: 0.25lh;
+  border-block-start: 1px solid currentColor;
+  list-style: none;
+  margin: 0;
+  padding-inline: 0;
+}
+
+.ct-nav li + li {
+  margin-block-start: 0;      /* 蓋掉 layout.css 的 li + li */
+}
+
+.ct-nav a {
+  --ct-axis-weight: 700;
+  font-weight: 700;
+  text-decoration-line: none;
+}
+
+.ct-nav a:hover,
+.ct-nav a:focus-visible,
+.ct-nav [aria-current="page"] {
+  text-decoration-line: underline;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   標籤
+   ══════════════════════════════════════════════════════════════ */
+.ct-tag {
+  display: inline-flex;
+  align-items: center;
+  /* 🔴 高度用 lh 配 padding 的分數：標籤要跟它所在的那行文字一樣高 */
+  padding-block: 0.125lh;
+  padding-inline: 0.75ch;
+  font-size: var(--ct-text-xs);
+  --ct-leading: var(--ct-leading-tight);
+  --ct-axis-weight: 700;
+  font-weight: 700;
+  border: 1px solid currentColor;
+  border-radius: var(--ct-radius-sm);
+  color: var(--ct-ink);
+}
+
+.ct-tag--brand { color: var(--ct-brand-ink); background: var(--ct-brand); border-color: transparent; }
+.ct-tag--warn  { color: var(--ct-warning); }
+.ct-tag--error { color: var(--ct-error); }

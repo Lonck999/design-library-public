@@ -1,0 +1,186 @@
+/* Gamut Lift — 元件
+   🔴 本檔 0 個顏色字面值、0 個 color-gamut／display-p3：顏色一律 var(--gl-*)。
+      sRGB 螢幕與 P3 螢幕跑的是同一份元件 CSS，差別只在 tokens/gamut.css 那一層把值換掉。 */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--gl-bg);
+  color: var(--gl-text);
+  font: 400 var(--gl-body)/1.5 var(--gl-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+.gl-wrap { max-width: var(--gl-max); margin-inline: auto; padding-inline: var(--gl-gutter); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gl-focus); outline-offset: 2px; }
+.gl-visually-hidden { position: absolute !important; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── 頁首 ─────────────────────────────────────────────── */
+.gl-header { display: flex; align-items: center; gap: var(--gl-s5); block-size: 72px; }
+.gl-logo { font: 600 1.25rem/1 var(--gl-font-body); letter-spacing: -.02em; text-decoration: none; color: var(--gl-text); }
+.gl-nav { display: flex; gap: var(--gl-s5); margin-inline: auto; font-size: var(--gl-small); }
+.gl-nav a { color: var(--gl-text-2); text-decoration: none; transition: color .2s var(--gl-ease); }
+.gl-nav a:hover { color: var(--gl-text); }
+.gl-header__end { display: flex; align-items: center; gap: var(--gl-s4); font-size: var(--gl-small); }
+.gl-header__end > a:not(.gl-btn) { color: var(--gl-text-2); text-decoration: none; }
+.gl-menu { display: none; position: relative; }
+.gl-menu > summary { list-style: none; cursor: pointer; }
+.gl-menu > summary::-webkit-details-marker { display: none; }
+.gl-menu__panel {
+  position: absolute; inset-inline-end: 0; inset-block-start: calc(100% + var(--gl-s2)); z-index: 10;
+  display: grid; gap: var(--gl-s1); min-inline-size: 200px; padding: var(--gl-s2);
+  background: var(--gl-bg); border: 1px solid var(--gl-line); border-radius: var(--gl-r-md); box-shadow: var(--gl-shadow);
+}
+.gl-menu__panel button { justify-content: flex-start; }
+.gl-menu__panel a { padding: var(--gl-s2) var(--gl-s3); border-radius: var(--gl-r-sm); text-decoration: none; color: var(--gl-text-2); }
+.gl-menu__panel a:hover { background: var(--gl-fill-2); color: var(--gl-text); }
+@media (max-width: 760px) {
+  .gl-nav, .gl-header__end > a:not(.gl-btn), .gl-header__end > [data-gl-theme-toggle] { display: none; }
+  .gl-header__end { margin-inline-start: auto; }
+  .gl-menu { display: block; }
+}
+
+/* ── 按鈕 ─────────────────────────────────────────────
+   原站兩種：白底黑字膠囊（--bg-brand）、深色玻璃膠囊（漸層底＋半透明框）。 */
+.gl-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--gl-s2);
+  block-size: 40px; padding-inline: var(--gl-s4); border-radius: var(--gl-r-lg);
+  font: 600 var(--gl-small)/1 var(--gl-font-body); text-decoration: none; cursor: pointer;
+  border: 2px solid transparent;
+  transition: background-color .2s var(--gl-ease), border-color .2s var(--gl-ease), color .2s var(--gl-ease);
+}
+.gl-btn--lg { block-size: 48px; padding-inline: 20px; font-size: var(--gl-body); }
+.gl-btn--brand { background: var(--gl-brand); color: var(--gl-on-brand); box-shadow: var(--gl-shadow); }
+.gl-btn--brand:hover { background: var(--gl-brand-hover); }
+.gl-btn--glass {
+  color: var(--gl-text);
+  border-color: var(--gl-line-soft);
+  background: linear-gradient(104deg in oklab, var(--gl-fill) 5%, var(--gl-fill-2) 100%);
+}
+.gl-btn--glass:hover { border-color: var(--gl-text-3); }
+html:not(.dark) .gl-btn--glass { border-color: var(--gl-line); }   /* 淺色底上 a4 框太淡、像停用（看圖第二意見）*/
+.gl-btn--text { color: var(--gl-text-2); border-color: transparent; background: none; padding-inline: var(--gl-s2); }
+.gl-btn--text:hover { color: var(--gl-text); }
+
+/* ── Hero ─────────────────────────────────────────── */
+.gl-hero { padding-block: var(--gl-s8) var(--gl-s7); }
+.gl-hero h1 {
+  margin: 0; max-inline-size: 9ch;
+  font: 400 var(--gl-h1)/1 var(--gl-font-display); letter-spacing: var(--gl-tracking-display); color: var(--gl-text);
+}
+.gl-lede { max-inline-size: 34ch; margin: var(--gl-s5) 0 var(--gl-s6); font-size: var(--gl-lede); line-height: 1.5; color: var(--gl-text-2); }
+.gl-cta { display: flex; flex-wrap: wrap; gap: var(--gl-s3); align-items: center; }
+
+.gl-rule { border: 0; border-block-start: 1px solid var(--gl-line-soft); margin: 0; }
+
+.gl-logos { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--gl-s5); padding-block: var(--gl-s7); text-align: center; }
+.gl-logos span { font: 600 1.0625rem/1 var(--gl-font-body); letter-spacing: .02em; color: var(--gl-text-3); }
+@media (max-width: 760px) { .gl-logos { grid-template-columns: repeat(3, 1fr); } }
+
+/* ── 區塊標題 ──────────────────────────────────────── */
+.gl-section { padding-block: var(--gl-s8) 0; }
+.gl-section h2 { margin: 0 0 var(--gl-s4); font: 400 var(--gl-h2)/1 var(--gl-font-display); letter-spacing: var(--gl-tracking-display); }
+.gl-section h2 em { font-style: normal; color: var(--gl-warn-ink); }
+.gl-section > .gl-wrap > p { max-inline-size: 52ch; margin: 0 0 var(--gl-s6); color: var(--gl-text-2); font-size: var(--gl-lede); }
+
+/* ── 漸層框（原站：外層 1px padding ＋ linear-gradient(in oklab, slate-a6, slate-a4)，內層蓋底色）
+   🔴 in oklab 要寫出來：地板值是 rgb()（舊式色），預設在 sRGB 內插；升級值是 color(display-p3)，預設在 oklab 內插。
+      不寫 ⇒ 同一條漸層在兩種螢幕上走不同的中間色。寫了 ⇒ 兩個色域走同一個內插空間。 */
+.gl-frame {
+  border: 1px solid transparent; border-radius: var(--gl-r-xl);   /* 原站卡片 24px（draft.json cards 4 張皆 24）*/
+  background: linear-gradient(in oklab, var(--gl-line), var(--gl-line-soft)) border-box;
+}
+/* 原站是外層 padding: 1px；改成透明框＋背景畫到 border-box，平常畫面一樣，
+   forced-colors 下透明框會被換成系統色而變得看得見（第一版 padding 寫法：verify-forced-colors 卡片 0/6）*/
+.gl-frame > .gl-frame__in { border-radius: calc(var(--gl-r-xl) - 1px); background: var(--gl-bg); block-size: 100%; }
+
+/* ── 語言膠囊列 ─────────────────────────────────────── */
+.gl-chips { display: flex; flex-wrap: wrap; gap: var(--gl-s2); margin-block-end: var(--gl-s5); padding: 0; list-style: none; }
+.gl-chip {
+  display: inline-flex; align-items: center; block-size: 36px; padding-inline: var(--gl-s4);
+  border: 1px solid var(--gl-line-soft); border-radius: var(--gl-r-lg);
+  font-size: var(--gl-small); color: var(--gl-text-2); background: none; font-family: inherit; cursor: pointer;
+}
+.gl-chip[aria-pressed="true"] { border-color: var(--gl-line); color: var(--gl-text); background: linear-gradient(var(--gl-fill-2), transparent); }
+
+/* ── 程式碼卡 ───────────────────────────────────────── */
+.gl-code__tabs::after { content: ""; flex: 0 0 var(--gl-s1); }   /* 溢出捲動時 flex 容器的尾端 padding 會被吃掉 */
+.gl-code__tabs { display: flex; gap: var(--gl-s1); padding: var(--gl-s2) var(--gl-s3); border-block-end: 1px solid var(--gl-line-soft); overflow-x: auto; }
+.gl-code__tabs button {
+  border: 1px solid transparent;   /* forced-colors 下的分頁邊界（第一版 border: 0 ⇒ verify-forced-colors 2/12 顆按鈕沒邊界）*/ background: none; padding: var(--gl-s1) var(--gl-s3); border-radius: var(--gl-r-sm);
+  font: 400 var(--gl-small)/1.5 var(--gl-font-body); color: var(--gl-text-3); cursor: pointer; white-space: nowrap;
+}
+.gl-code__tabs button[aria-selected="true"] { color: var(--gl-text); background: var(--gl-fill-2); }
+.gl-code pre { margin: 0; padding: var(--gl-s5); overflow-x: auto; font: 400 var(--gl-code)/1.7 var(--gl-font-mono); color: var(--gl-text); counter-reset: ln; }
+.gl-code pre .ln { display: block; }
+.gl-code pre .ln::before { counter-increment: ln; content: counter(ln); display: inline-block; inline-size: 2.5ch; margin-inline-end: 2ch; text-align: end; color: var(--gl-syn-cm); }
+.s { color: var(--gl-syn-str); } .k { color: var(--gl-syn-kw); } .f { color: var(--gl-syn-fn); } .n { color: var(--gl-syn-num); } .c { color: var(--gl-syn-cm); font-style: italic; }
+
+/* ── 卡片格 ─────────────────────────────────────────── */
+.gl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--gl-s5); }
+/* 同一列的卡片：上半（示意圖）與下半（標題＋說明）各自對齊 —— 卡片吃外層兩條列軌 */
+.gl-card { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+.gl-card, .gl-card > * { min-inline-size: 0; }   /* 格線子項預設 min-width:auto ⇒ 表格的 min-content 把卡片撐到 412px（390 寬，主張 G10）*/
+.gl-card__body { padding: var(--gl-s5); }
+.gl-card h3 { margin: 0 0 var(--gl-s2); font: 500 var(--gl-h3)/1 var(--gl-font-body);   /* 原站 h3 20/20 */ color: var(--gl-text); }
+.gl-card p { margin: 0; color: var(--gl-text-2); font-size: var(--gl-small); }
+.gl-card__more { display: inline-block; margin-block-start: var(--gl-s3); font-size: var(--gl-small); color: var(--gl-text); }
+
+/* ── 徽章（同一個色相三階：底 a3、框 a6、字 a11）── */
+.gl-badge {
+  display: inline-flex; align-items: center; gap: 6px; block-size: 24px; padding-inline: var(--gl-s2);
+  border: 1px solid var(--gl-badge-line); border-radius: var(--gl-r-sm);
+  background: var(--gl-badge-bg); color: var(--gl-badge-ink);
+  font: 500 var(--gl-micro)/1 var(--gl-font-body); white-space: nowrap;
+}
+.gl-badge::before { content: ""; inline-size: 6px; block-size: 6px; border-radius: 50%; background: currentColor; }
+.gl-badge--ok   { --gl-badge-bg: var(--gl-ok-bg);   --gl-badge-line: var(--gl-ok-line);   --gl-badge-ink: var(--gl-ok-ink); }
+.gl-badge--err  { --gl-badge-bg: var(--gl-err-bg);  --gl-badge-line: var(--gl-err-line);  --gl-badge-ink: var(--gl-err-ink); }
+.gl-badge--info { --gl-badge-bg: var(--gl-info-bg); --gl-badge-line: var(--gl-info-line); --gl-badge-ink: var(--gl-info-ink); }
+.gl-badge--note { --gl-badge-bg: var(--gl-note-bg); --gl-badge-line: var(--gl-note-line); --gl-badge-ink: var(--gl-note-ink); }
+.gl-badge--warn { --gl-badge-bg: var(--gl-warn-bg); --gl-badge-line: var(--gl-warn-line); --gl-badge-ink: var(--gl-warn-ink); }
+
+/* ── 事件時間軸 ─────────────────────────────────────── */
+.gl-timeline { list-style: none; margin: 0; padding: var(--gl-s5); display: grid; gap: var(--gl-s3); font: 400 var(--gl-micro)/1.4 var(--gl-font-mono); color: var(--gl-text-2); }
+.gl-timeline li { display: flex; align-items: center; gap: var(--gl-s3); }
+.gl-timeline time { margin-inline-start: auto; color: var(--gl-text-3); }
+
+/* ── 表格 ───────────────────────────────────────────── */
+.gl-table-wrap { overflow-x: auto; }
+.gl-table { inline-size: 100%; border-collapse: collapse; font-size: var(--gl-small); }
+.gl-table th { text-align: start; font-weight: 500; color: var(--gl-text-3); padding: var(--gl-s3) var(--gl-s4); border-block-end: 1px solid var(--gl-line-soft); white-space: nowrap; }
+.gl-table td { padding: var(--gl-s3) var(--gl-s4); border-block-end: 1px solid var(--gl-line-soft); color: var(--gl-text-2); white-space: nowrap; }
+.gl-table td:first-child { color: var(--gl-text); }
+.gl-table tbody tr:hover { background: var(--gl-fill); }
+
+/* ── 指標卡 ─────────────────────────────────────────── */
+.gl-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--gl-s4); }
+.gl-metric { padding: var(--gl-s5); }
+.gl-metric__label { font: 500 var(--gl-micro)/1 var(--gl-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gl-text-3); }
+.gl-metric__value { display: block; margin-block: var(--gl-s3); font: 400 3rem/1 var(--gl-font-display); color: var(--gl-text); }
+.gl-metric__bar { block-size: 6px; border-radius: var(--gl-r-pill); background: var(--gl-fill-2); overflow: hidden; }
+.gl-metric__bar > i { display: block; block-size: 100%; inline-size: var(--v); border-radius: inherit; background: var(--gl-bar); }
+.gl-metric--ok   { --gl-bar: var(--gl-ok-mark); }
+.gl-metric--err  { --gl-bar: var(--gl-err-mark); }
+.gl-metric--info { --gl-bar: var(--gl-info-mark); }
+
+/* ── 色域面板（本份才有：把「現在拿到的是哪一組值」攤開來看）── */
+.gl-gamut { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: var(--gl-s3); margin: 0; padding: 0; list-style: none; }
+.gl-gamut li { display: grid; grid-template-columns: 44px 1fr; gap: var(--gl-s3); align-items: center; padding: var(--gl-s3); border: 1px solid var(--gl-line-soft); border-radius: var(--gl-r-md); }
+.gl-gamut__chip { block-size: 44px; border-radius: var(--gl-r-sm); background: var(--chip); box-shadow: inset 0 0 0 1px var(--gl-line-soft); }
+.gl-gamut code { display: block; font: 400 var(--gl-micro)/1.4 var(--gl-font-mono); color: var(--gl-text-2); overflow-wrap: anywhere; }
+.gl-gamut b { font: 500 var(--gl-small)/1.3 var(--gl-font-mono); color: var(--gl-text); }
+.gl-island { margin-block-start: var(--gl-s5); padding: var(--gl-s5); border: 1px solid var(--gl-line); border-radius: var(--gl-r-lg); background: var(--gl-bg); color: var(--gl-text); }
+.gl-island > p { margin: 0 0 var(--gl-s3); color: var(--gl-text-2); }
+.gl-gamut-state { display: inline-flex; gap: var(--gl-s2); align-items: center; margin-block-end: var(--gl-s4); font-size: var(--gl-small); color: var(--gl-text-2); }
+
+/* ── 引言與頁尾 ─────────────────────────────────────── */
+.gl-quote { max-inline-size: 40ch; margin: var(--gl-s8) auto 0; text-align: center; font: 400 1.5rem/1.4 var(--gl-font-body); color: var(--gl-text); }
+.gl-quote footer { margin-block-start: var(--gl-s4); font-size: var(--gl-small); color: var(--gl-text-3); }
+.gl-footer { margin-block-start: var(--gl-s8); padding-block: var(--gl-s7); border-block-start: 1px solid var(--gl-line-soft); color: var(--gl-text-3); font-size: var(--gl-small); display: flex; flex-wrap: wrap; gap: var(--gl-s4); justify-content: space-between; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}

@@ -1,0 +1,81 @@
+/* ══════════════════════════════════════════════════════════════
+   NHS Forced — 尺標
+   拆解自 nhsuk.github.io/nhsuk-frontend，擷取 2026-09-30
+
+   ⚠ extract 報 `間距基數 4px（信心 0.63，樣本 12）` 並附警告
+     「尺標可能不規則」。查證後確認**警告是對的，但原因不是不規則**：
+     實測階 [4, 6, 8, 14, 15, 16, 24, 36, 40, 48] 裡的
+     6 / 14 / 15 不是間距階，是**按鈕的 padding 與邊框補償**：
+       .nhsuk-button  padding: 0.625rem 1rem  → 10px 16px
+       實測 computed  padding: 14px 16px      → 10 + 邊框 2 + 偽元素補償
+     NHS 自己的間距尺標是 8 的倍數（nhsuk-spacing 0~9：0 4 8 16 24 32 40 48 56 64）。
+   🔴 所以這裡收 **4 的倍數那幾階**，把 6/14/15 排除並註明原因，
+      不假裝它們是尺標的一階（G-7：推論就寫推論，量到的才寫實測）。
+
+   圓角實測只有兩個值：0（3675 次）與 4px（124 次），信心 0.97。
+   → 這是個**幾乎全直角**的系統，圓角只用在按鈕與輸入框。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ---------- 間距（實測階，已排除 padding 雜訊）---------- */
+  --nf-space-3xs: 4px;
+  --nf-space-2xs: 8px;
+  --nf-space-xs:  16px;
+  --nf-space-s:   24px;
+  --nf-space-m:   32px;
+  --nf-space-l:   40px;
+  --nf-space-xl:  48px;
+  --nf-space-2xl: 64px;
+
+  /* ---------- 版心 ----------
+     實測 containerMaxWidth 992px；measure 629px（≈ 66ch @19px）。 */
+  --nf-container: 992px;
+  --nf-measure:   66ch;
+  --nf-gutter:    16px;
+
+  /* ---------- 圓角 ----------
+     🔴 只有這兩個值，不要再造第三個。 */
+  --nf-radius-0: 0px;
+  --nf-radius:   4px;
+
+  /* ---------- 字級（實測 computed）----------
+     h1 26 / h2 22 / h3 22 / p 19 / button 19 / li 16
+     ⚠ h2 與 h3 實測**同為 22px**，那不是抓錯：
+       NHS 靠 margin 與位置區分層級，不是靠字級（見 layout.css）。
+       本 bundle 忠實保留，不硬拉開一階。 */
+  --nf-text-2xs: 14px;
+  --nf-text-xs:  16px;
+  --nf-text-s:   19px;   /* 正文，比多數系統大 —— 這是 NHS 的刻意選擇 */
+  --nf-text-m:   22px;   /* h2 / h3 */
+  --nf-text-l:   26px;   /* h1 */
+  --nf-text-xl:  32px;
+
+  /* ---------- 行高（實測比值）---------- */
+  --nf-lh-tight: 1.23;   /* h1，實測 32/26 */
+  --nf-lh-head:  1.36;   /* h2 h3，實測 30/22 */
+  --nf-lh-body:  1.47;   /* p a，實測 28/19 */
+  --nf-lh-btn:   1.26;   /* button，實測 24/19 */
+  --nf-lh-list:  1.5;    /* li，實測 24/16 */
+
+  /* ---------- 字重 ----------
+     🔴 實測標題只有 600，沒有 700 也沒有 400 的標題。
+     ⚠ 在 forced-colors 下字重**不會**被系統接管（只有顏色會），
+        所以字重是本 bundle 少數「顏色被拿走後仍然可靠」的通道之一。 */
+  --nf-weight-body: 400;
+  --nf-weight-head: 600;
+  --nf-weight-btn:  600;
+
+  /* ---------- 厚度尺標（本 bundle 的主角）----------
+     --nf-lift 4px：一般模式由 box-shadow 畫，forced-colors 由 ::before 的
+                    border 畫。兩種畫法的幾何完全相同（實測 -2/-2/-6/-2）。
+     --nf-edge 2px：按鈕本體的透明邊框寬 —— 它在一般模式下是隱形的，
+                    存在的唯一理由是「高對比模式下有東西可以上色」。 */
+  --nf-lift: 4px;
+  --nf-edge: 2px;
+
+  /* ---------- 焦點環 ----------
+     🔴 outline 不是 box-shadow。box-shadow 在 forced-colors 下會被整個移除，
+        用它畫焦點環＝高對比模式下鍵盤使用者完全看不到焦點（沉默失敗）。 */
+  --nf-focus-width:  4px;
+  --nf-focus-offset: 4px;
+}

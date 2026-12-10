@@ -1,0 +1,22 @@
+/* ══════════════════════════════════════════════════════════════
+   Part Seam — 單一入口
+   拆解自 www.redhat.com（Red Hat Design System），擷取 2026-11-03。
+   風格分類 part-exposed —— 第 1 份（1/2）
+
+   > 元件的內部是封住的。要改它，只有三條縫：
+   > part 開放的部位、宿主上的參數、升級前的佔位。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css      light-dark() 一行兩值，區塊用 data-ps-palette 切
+   2. tokens/fonts.css       Red Hat Display ／ Text（OFL，內嵌原檔）
+   3. tokens/scale.css       間距 8 基數、圓角 0/3/6/16/64
+   4. components/layout.css  light DOM 骨架（帶狀區塊、格線）
+   5. tokens/seam.css        🔴 本份識別度：三條縫（必須最後）
+
+   元件本體：components/components.bundle.js（呼叫 PartSeam.define() 註冊）
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/fonts.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("tokens/seam.css");

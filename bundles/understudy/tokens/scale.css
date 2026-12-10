@@ -1,0 +1,42 @@
+/* ══════════════════════════════════════════════════════════════
+   Understudy — 尺度
+   原站 html { font-size: 62.5% } ⇒ 1rem = 10px，所有變數都寫 .4rem / 1.6rem 這種。
+   🔴 本份**不照抄** 62.5%：那會覆蓋使用者的瀏覽器字級偏好，而且使用者搬 token 時
+      每個 rem 會憑空縮成 0.625 倍。改為：數值換算成 16px 基準的 rem，比例關係不變。
+      （原站 --space1 .4rem＝4px → 本份 .25rem＝4px，像素值相同。）
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  /* 間距：原站 --space1…--space6 ＝ 4/8/12/16/20/24px，4px 一階 */
+  --us-space-1: .25rem;
+  --us-space-2: .5rem;
+  --us-space-3: .75rem;
+  --us-space-4: 1rem;
+  --us-space-5: 1.25rem;
+  --us-space-6: 1.5rem;
+  --us-space-8: 2.5rem;   /* 卡片下距實測 40px（padding 24px 0 40px） */
+
+  /* 圓角：原站 --br-s .3rem / --br-m .6rem / --br-l .9rem ＝ 3/6/9px */
+  --us-radius-s: 3px;
+  --us-radius-m: 6px;
+  --us-radius-l: 9px;
+  --us-radius-pill: 999px; /* 輪播箭頭（實測 pill，#2E2E2E 底） */
+
+  /* 字級與行高：原站逐字（rem 已換成 16px 基準）
+     .ds-title    2.4rem/2.8rem → 3.6rem/4.2rem（≥768）→ 4rem/4.4rem（≥1024）
+     .ds-chapo    1.6rem/2.2rem → 1.8rem/2.4rem
+     卡片標題     實測 18px/21px（h2/h3）、連結貼文 1.5rem/2rem
+     內文 p       實測 15px/21px
+     🔴 行高一律寫**固定長度**（原站也是）—— 這是本份能成立的前提之一：
+        行高固定時，替身的 ascent/descent 只影響字在行盒裡的位置；
+        真正讓版面跳的是**字寬造成的折行數**。見 README「兩條防線」。 */
+  --us-title-size: 1.5rem;     --us-title-lh: 1.75rem;
+  --us-title-size-md: 2.25rem; --us-title-lh-md: 2.625rem;
+  --us-title-size-lg: 2.5rem;  --us-title-lh-lg: 2.75rem;
+  --us-chapo-size: 1rem;       --us-chapo-lh: 1.375rem;
+  --us-chapo-size-md: 1.125rem;--us-chapo-lh-md: 1.5rem;
+  --us-card-title-size: 1.125rem; --us-card-title-lh: 1.3125rem;
+  --us-body-size: .9375rem;    --us-body-lh: 1.3125rem;
+  --us-kicker-size: .875rem;   --us-kicker-lh: 1rem;
+  --us-measure: 65ch;
+  --us-container: 1040px;      /* extract 實測 containerMaxWidth */
+}

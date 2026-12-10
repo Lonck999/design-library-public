@@ -1,0 +1,263 @@
+/* ══════════════════════════════════════════════════════════════
+   plot-cell — 🔴 本份識別度：一個數字直接變成幾何
+   拆解自 chartscss.org（Charts.css v1.1.0，MIT），擷取 2026-10-29。
+
+   原站機制（charts.min.css 逐字，節選）：
+     .charts-css.bar tbody tr td    { width: calc(100% * var(--end, var(--size, 1))) }
+     .charts-css.column tbody tr td { height: calc(100% * var(--end, var(--size, 1))) }
+     .charts-css.pie tbody tr td    { background: conic-gradient(transparent 0 calc(1turn * var(--start)),
+                                        var(--c,transparent) calc(1turn * var(--start, 0)) calc(1turn * var(--end)),
+                                        transparent calc(1turn * var(--end)) 1turn) }
+     .charts-css.area … td::before  { clip-path: polygon(0 calc(100% * (1 - var(--start, var(--end, var(--size))))),
+                                        100% calc(100% * (1 - var(--end, var(--size)))), 100% 100%, 0 100%) }
+     HTML：<td style="--size:0.4">（原站 bar 頁 90 條長條實測 長度 ＝ 軌道 × --size，偏差 0 條）
+
+   三條規則（違反任何一條就不是這個分類）：
+     ① 資料值只出現在 HTML 每一格的行內 style（--value／--start／--end），CSS 檔裡沒有任何資料數字
+     ② 圖是 <table>：每格 td 有可讀的值文字，CSS 關掉、螢幕閱讀器、列印、複製都還拿得到資料
+     ③ 圖的外觀（方向、標籤、格線、顏色）是 class 修飾子，不是另一份資料
+
+   與原站的差異：
+     - 原站要作者先把值正規化成 0～1 寫進 --size；本份讓 HTML 寫**原值** --value，
+       比例由 CSS 算 calc(var(--value) / var(--max))（--max 寫在 table 上）—— 連正規化都不必 JS。
+       行內直接寫 --size 仍然有效（行內優先），與原站相容。
+     - 原站長條本體是 td；本份 td 是**軌道**、長條是 td::before，值文字跟在長條尾端、落在頁面底色上
+       ⇒ 文字對比不受系列色影響（原站示意圖 320 格裡 280 格 td 根本沒字）。
+   ══════════════════════════════════════════════════════════════ */
+
+/* 值可補間：註冊成 <number> 才能 transition（未註冊的自訂屬性只會瞬間跳） */
+@property --size  { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --start { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --end   { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+/* ── 共通：表格骨架 ───────────────────────────────────────────── */
+.pc-chart {
+  --max: 1;
+  display: block;
+  inline-size: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  print-color-adjust: exact;          /* 原站同（長條是背景色，印表機預設會丟掉背景） */
+  -webkit-print-color-adjust: exact;
+}
+.pc-chart caption {
+  display: block;
+  text-align: start;
+  font-weight: 600;
+  margin-block-end: var(--pc-s2, 10px);
+}
+.pc-chart thead { display: none; }   /* 表頭只給 CSS 關掉時與螢幕閱讀器；欄名由 caption 交代 */
+.pc-chart tbody { display: flex; }
+.pc-chart th { font-weight: 400; color: var(--pc-muted, #666666); text-align: start; }
+.pc-chart td {
+  --size: calc(var(--value, 0) / var(--max, 1));
+  font-variant-numeric: tabular-nums;
+  color: var(--pc-ink-strong, #141414);
+  transition: --size var(--pc-tween, 450ms) ease-out, --start var(--pc-tween, 450ms) ease-out, --end var(--pc-tween, 450ms) ease-out;
+}
+
+/* 系列色：照原站 nth-of-type 輪替，每列一色 */
+.pc-chart tbody tr:nth-of-type(6n+1) { --c: var(--pc-series-1, #E35555); }
+.pc-chart tbody tr:nth-of-type(6n+2) { --c: var(--pc-series-2, #CF6911); }
+.pc-chart tbody tr:nth-of-type(6n+3) { --c: var(--pc-series-3, #A78009); }
+.pc-chart tbody tr:nth-of-type(6n+4) { --c: var(--pc-series-4, #33983B); }
+.pc-chart tbody tr:nth-of-type(6n+5) { --c: var(--pc-series-5, #3686E2); }
+.pc-chart tbody tr:nth-of-type(6n+6) { --c: var(--pc-series-6, #A66ADA); }
+.pc-chart--mono tbody tr { --c: var(--pc-series-5, #3686E2); }
+
+/* ── 長條（橫向）：長度 ＝ (軌道 − 數值預留) × --size ──────────── */
+.pc-chart--bar tbody { flex-direction: column; gap: var(--pc-data-gap, 10px); }
+.pc-chart--bar tr {
+  display: grid;
+  grid-template-columns: var(--pc-label-inline, 80px) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--pc-s2, 10px);
+}
+.pc-chart--bar td {
+  display: flex;
+  align-items: center;
+  gap: var(--pc-s1, 4px);
+  min-block-size: var(--pc-bar-thick, 2rem);
+  white-space: nowrap;
+  /* 格線與主軸：裝飾，切 --pc-ticks 等份（只切長條可達的那段，數值預留區不畫） */
+  background-image:
+    repeating-linear-gradient(to right, var(--pc-grid, #D9DCE1) 0 1px, transparent 1px calc((100% - var(--pc-value-room, 4.5rem)) / var(--pc-ticks, 4)));
+  background-size: calc(100% - var(--pc-value-room, 4.5rem) + 1px) 100%;
+  background-repeat: no-repeat;
+  border-inline-start: 2px solid var(--pc-axis, #333333);
+}
+.pc-chart--bar td::before {
+  content: "";
+  flex: none;
+  inline-size: calc((100% - var(--pc-value-room, 4.5rem)) * var(--size));
+  block-size: var(--pc-bar-thick, 2rem);
+  background: var(--c);
+  border-start-end-radius: var(--pc-r-s, 3px);
+  border-end-end-radius: var(--pc-r-s, 3px);
+}
+.pc-chart--reverse tr { grid-template-columns: minmax(0, 1fr) var(--pc-label-inline, 80px); }
+.pc-chart--reverse th { order: 2; text-align: end; }
+.pc-chart--reverse td { flex-direction: row-reverse; border-inline-start: 0; border-inline-end: 2px solid var(--pc-axis, #333333); background-position: right; }
+.pc-chart--reverse td::before { border-radius: var(--pc-r-s, 3px) 0 0 var(--pc-r-s, 3px); }
+
+/* ── 直條：高度 ＝ (軌道 − 數值預留) × --size ──────────────────── */
+.pc-chart--column, .pc-chart--area { container-type: inline-size; }
+.pc-chart--column tbody {
+  flex-direction: row;
+  align-items: stretch;
+  gap: var(--pc-data-gap, 10px);
+  /* 🔴 不用 aspect-ratio：它配上 min-block-size 時，最小高會反推寬度（390 寬時 tbody 被撐到 448px）。
+     改成容器查詢單位：高 ＝ max(最小高, 自身寬 × 9/21) */
+  block-size: max(var(--pc-plot-min, 12rem), calc(100cqi * var(--pc-aspect-k, .4286)));
+  border-block-end: 2px solid var(--pc-axis, #333333);
+  background-image:
+    repeating-linear-gradient(to top, var(--pc-grid, #D9DCE1) 0 1px, transparent 1px calc((100% - var(--pc-value-room-block, 1.75rem)) / var(--pc-ticks, 4)));
+  background-size: 100% calc(100% - var(--pc-value-room-block, 1.75rem) + 1px);
+  background-position: bottom;
+  background-repeat: no-repeat;
+  margin-block-end: var(--pc-label-block, 1.75rem);
+}
+.pc-chart--column tr {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  position: relative;
+  display: flex;
+}
+.pc-chart--column td {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--pc-s1, 4px);
+  white-space: nowrap;
+}
+.pc-chart--column td::after {
+  content: "";
+  flex: none;
+  inline-size: 100%;
+  block-size: calc((100% - var(--pc-value-room-block, 1.75rem)) * var(--size));
+  background: var(--c);
+  border-start-start-radius: var(--pc-r-s, 3px);
+  border-start-end-radius: var(--pc-r-s, 3px);
+}
+.pc-chart--column th {
+  position: absolute;
+  inset-block-start: calc(100% + var(--pc-s1, 4px));
+  inset-inline: 0;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── 面積：每一格是一段梯形，左高 --start、右高 --end ───────────── */
+.pc-chart--area tbody {
+  flex-direction: row;
+  /* 🔴 不用 aspect-ratio：它配上 min-block-size 時，最小高會反推寬度（390 寬時 tbody 被撐到 448px）。
+     改成容器查詢單位：高 ＝ max(最小高, 自身寬 × 9/21) */
+  block-size: max(var(--pc-plot-min, 12rem), calc(100cqi * var(--pc-aspect-k, .4286)));
+  border-block-end: 2px solid var(--pc-axis, #333333);
+  border-inline-start: 2px solid var(--pc-axis, #333333);
+  margin-block-end: var(--pc-label-block, 1.75rem);
+}
+.pc-chart--area tr { flex: 1 1 0; min-inline-size: 0; position: relative; display: flex; }
+.pc-chart--area td {
+  --start: calc(var(--from, var(--value, 0)) / var(--max, 1));
+  --end: calc(var(--value, 0) / var(--max, 1));
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  font-size: .8125rem;
+  isolation: isolate;
+}
+.pc-chart--area td::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--pc-series-5, #3686E2);
+  clip-path: polygon(
+    0 calc(100% - (100% - var(--pc-value-room-block, 1.75rem)) * var(--start)),
+    100% calc(100% - (100% - var(--pc-value-room-block, 1.75rem)) * var(--end)),
+    100% 100%, 0 100%);
+}
+.pc-chart--area th {
+  position: absolute;
+  inset-block-start: calc(100% + var(--pc-s1, 4px));
+  inset-inline-end: 0;
+  text-align: end;              /* 跟值文字同一條右緣（頂點所在的 x）；第一版 translate 50% ⇒ 值與日期錯開半個字寬 */
+  font-size: .8125rem;
+  white-space: nowrap;
+}
+
+/* ── 圓餅：每一片是一段 conic-gradient，角度 ＝ 1turn × --start…--end ──
+   🔴 --start 必須寫在 HTML：CSS 無法把前面兄弟的值加總（sibling-index 只給序號不給值）。
+      這是本份唯一需要「上游先算」的數字，README 誠實的空洞第 1 條。 */
+/* 版面：圓盤與圖例窄時上下、寬時左右 —— 看的是**這張表自己**的寬度（容器查詢），不是視窗
+   🔴 第一版用 padding 留位置＋@media 視窗寬切換：放進 329px 的卡片時圖例只剩 121px、
+      390 視窗下 layout.css 的 @media 還被 plot.css 同權重覆蓋 ⇒ 圖例 78px、中文逐字直排 */
+.pc-chart--pie { container-type: inline-size; }
+.pc-chart--pie tbody {
+  position: relative;
+  flex-direction: column;
+  gap: var(--pc-s1, 4px);
+  padding-block-start: calc(var(--pc-pie-size, 15rem) + var(--pc-s4, 20px));
+}
+@container (min-width: 26rem) {
+  .pc-chart--pie tbody {
+    padding-block-start: 0;
+    padding-inline-start: calc(var(--pc-pie-size, 15rem) + var(--pc-s5, 32px));
+    min-block-size: var(--pc-pie-size, 15rem);
+    justify-content: center;
+  }
+}
+.pc-chart--pie tr {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--pc-s2, 10px);
+}
+.pc-chart--pie tr::before { content: ""; inline-size: 1rem; aspect-ratio: 1; background: var(--c); border-radius: var(--pc-r-s, 3px); }
+.pc-chart--pie td { text-align: end; }
+.pc-chart--pie td::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  inline-size: var(--pc-pie-size, 15rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(
+    transparent 0 calc(1turn * var(--start)),
+    var(--c) 0 calc(1turn * var(--end)),
+    transparent 0);
+}
+
+/* ── 修飾子：外觀，不是資料 ─────────────────────────────────────── */
+.pc-chart--no-grid td, .pc-chart--no-grid tbody { background-image: none; }
+.pc-chart--no-labels th {
+  position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.pc-chart--no-labels.pc-chart--bar tr { grid-template-columns: minmax(0, 1fr); }
+
+/* ── 偏好與媒體 ─────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .pc-chart td { transition: none; }
+}
+/* 強制色彩：背景色會被換成 Canvas ⇒ 長條整條消失（資料遺失）。改用系統色畫實心 */
+@media (forced-colors: active) {
+  .pc-chart--bar td::before,
+  .pc-chart--column td::after,
+  .pc-chart--area td::before { forced-color-adjust: none; background: CanvasText; }
+  .pc-chart--pie td::before { forced-color-adjust: none; }
+  .pc-chart--pie tr::before { forced-color-adjust: none; outline: 1px solid CanvasText; }
+  .pc-chart td { forced-color-adjust: auto; }
+}
+@media print {
+  .pc-chart td { transition: none; }
+}

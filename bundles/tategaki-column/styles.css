@@ -1,0 +1,86 @@
+/* ══════════════════════════════════════════════════════════════
+   Tategaki Column — 基底
+   拆解自 www.iwanami.co.jp（岩波書店），擷取 2026-09-28
+   風格分類 vertical-writing —— 新增的第 24 類，這是第 1 份（1/2）
+
+   主張：**直排不是把橫排轉 90 度，是換一套座標系。**
+         writing-mode 一改，「行」與「段落」的推進方向都換軸，
+         所以版面規則必須用 logical 屬性寫 —— 寫死 top/left 的規則
+         在另一種書寫方向裡不會壞掉，只會安靜地表達錯誤的意思。
+
+   ⚠ 本 bundle 的 @import 不放進 @layer —— 放進去會讓使用者無法
+     用自己的 layer 順序覆寫（那是 cascade-layered 分類的題目）。
+   ══════════════════════════════════════════════════════════════ */
+
+@import url("./tokens/colors.css");
+@import url("./tokens/scale.css");
+@import url("./tokens/fonts.css");
+@import url("./components/layout.css");
+@import url("./components/components.css");
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* 🔴 原站是 `html { font-size: 10px }`（實測），body 再用 1.6em 拉回 16px。
+     本 bundle **不照抄這個做法** —— 那會讓所有 rem 值的意思偏離慣例，
+     使用者把 token 搬進自己的專案時 1rem 會突然變成 10px。
+     ⚠ 這是修正，代價是原站 CSS 裡的 `3rem` 不能直接對應本份的 `3rem`；
+        所以 tokens/scale.css 的字級一律存**換算後的 px**，
+        並在每一項註明原站寫的是幾 rem。 */
+}
+
+/* 🔴 底色畫在 body 不是 html：
+   ① 原站實測就畫在 body（computed backgroundColor = #EFEFEF，html 透明）
+   ② audit-render.mjs 的 effBg 走訪刻意排除 documentElement，
+      畫在 html 上會讓整頁文字被誤判成低對比
+      （KNOWN-ISSUES 2026-09-25 OPEN）
+   實際的 body 規則寫在 components/layout.css，跟版面放一起。 */
+
+/* ══════════════════════════════════════════════════════════════
+   關於陰影：不是零，而是「只有書影有」
+   ══════════════════════════════════════════════════════════════
+   ⚠ 初稿我寫「10 張卡片 box-shadow 全部 none，所以這一份刻意零陰影」——
+     🔴 **那句話是錯的，而且我沒查就寫了。**
+     實際上 `computed.json` 的 10 張卡片裡 **5 張有陰影**，
+     全站 `shadows[]` 四組共 **78 次**。
+
+   逐一回去讀原站 CSS 後，第一方的陰影有明確的語意分群：
+
+   | 選擇器 | 陰影 | 這是什麼 |
+   |---|---|---|
+   | `.booklist .item .image img` | `rgba(0,0,0,.16) 0 3px 6px` | **書影** |
+   | `#newbook … .image img` | 同上 | **書影** |
+   | `#pickup .item .image img` | `rgba(0,0,0,.16) 5px 5px 6px` | **書影**（大尺寸，偏移更大） |
+   | `#ranking … .image img` | `rgba(0,0,0,.16) 2px 2px 4px` | **書影**（小尺寸，偏移更小） |
+   | `#eyecatch .swiper-slide-active a img` | `rgb(170,170,170) 0 0 6px` | 輪播當前張的輝光 |
+   | `#gnavi .genre ul` | `rgb(204,204,204) 0 2px 5px` | 下拉選單浮層 |
+   | `.cms blockquote` | `rgb(170,170,170) 1px 1px 5px` | 引用區塊 |
+   | `.gsc-*`（10 組以上） | 各式 | 🔴 **Google Custom Search，第三方，不算** |
+
+   🔴 **陰影的用途是「書有厚度」不是「卡片浮起來」** ——
+      而且偏移量隨書影尺寸縮放（85px 用 2px、150px 用 5px、180px 用 3px），
+      那是把實體書的投影關係搬上網頁，不是套一個通用的 elevation。
+      → 所以本 bundle 收的是 `.tc-cover` 的三階書影，**不是卡片陰影**。
+      卡片本身確實沒有陰影（那部分原本的觀察是對的），
+      層次來自三階底色與兩階邊框。
+   ⚠ 這是「A 是錯的 ≠ A 的值是錯的」的同型（G-8）：
+     「卡片沒有陰影」為真，「這一份沒有陰影」為假。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════
+   關於這一份「不做」的事
+   ══════════════════════════════════════════════════════════════
+   · 深色主題：原站 theme-modes.json 的 dualTheme 是 false，
+     mechanism 四項（prefersColorScheme / attrs / classes / storageKeys）全空，
+     CSS 裡 0 次 prefers-color-scheme。
+     🔴 這一項與 chriscoyier 那個假陰性不同（KNOWN-ISSUES 2026-09-25 OPEN）：
+        那一站是「有雙主題但沒切換器所以測不到痕跡」，
+        這一站是 CSS 裡連 light-dark() 與 color-scheme 都沒有，
+        是真的單一主題。所以本份照實做單一主題，不自己編一套深色。
+   · 原站的紙紋背景圖（/images/org/bg.jpg）：版權素材不搬，改純色。
+   · 原站的章節 SVG 圖標（icon_special / icon_series / icon_tane）：
+     同上，改用 CSS 邊框畫的菱形，尺寸沿用實測的 46px。
+   · 圓角 15 / 20 / 22 / pill：全部在導覽與搜尋框（橫排 UI），
+     不是本份的主題，只收 0 與 7px。
+   ══════════════════════════════════════════════════════════════ */

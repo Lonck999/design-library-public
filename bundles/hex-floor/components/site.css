@@ -1,0 +1,175 @@
+/* Hex Floor — 元件
+   🔴 本檔 0 個顏色字面值、0 個 color-gamut／oklch：顏色一律 var(--hf-*)。
+      sRGB 螢幕與 P3 螢幕跑的是同一份元件 CSS，差別只在 tokens/gamut.css 那一層把 ② 色階的值換掉。
+   視覺語言照原站：全站一個等寬字族、圓角 0、線只有 1px（實線＝結構、虛線＝連接與外框、點線＝分段）、
+   `*` 當項目符號、`|` 當分隔、作用中＝反白。 */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { html:not(.light) { color-scheme: dark; } }
+body {
+  margin: 0;
+  background: var(--hf-bg);
+  color: var(--hf-text);
+  font: 400 var(--hf-body)/var(--hf-leading) var(--hf-font);
+  -webkit-font-smoothing: antialiased;
+  text-wrap: pretty;
+}
+.hf-wrap { max-inline-size: var(--hf-max); margin-inline: auto; padding-inline: var(--hf-gutter); }
+.hf-main p, .hf-main .hf-stars, .hf-main .hf-quote { max-inline-size: var(--hf-measure); }   /* 文字量測 80ch；格狀元件（客戶牆、分頁、指標、色域面板）吃滿容器，照原站 max-w-7xl */
+a { color: var(--hf-link); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--hf-focus); outline-offset: 2px; }
+strong { color: var(--hf-text-strong); font-weight: 600; }
+.hf-visually-hidden { position: absolute !important; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── 公告條：黃（原站 0 階分級的色相）── */
+.hf-announce { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--hf-s2); padding: var(--hf-s2) var(--hf-gutter); background: var(--hf-announce); color: var(--hf-on-announce); font-size: var(--hf-small); text-align: center; }
+.hf-announce a { color: inherit; font-weight: 600; }
+
+/* ── 頁首 ── */
+.hf-header { display: flex; align-items: center; gap: var(--hf-s3); min-block-size: 64px; border-block-end: 1px solid var(--hf-line-soft); }
+.hf-logo { font-weight: 700; color: var(--hf-text-strong); text-decoration: none; letter-spacing: -.02em; }
+.hf-nav { display: flex; margin-inline-start: var(--hf-s3); font-size: var(--hf-small); }
+.hf-nav a { padding-inline: var(--hf-s2); color: var(--hf-text); text-decoration: none; border-inline-start: 1px solid var(--hf-line-soft); }
+.hf-nav a:first-child { border-inline-start: 0; }
+.hf-nav a:hover { color: var(--hf-text-strong); text-decoration: underline; }
+.hf-header__end { display: flex; align-items: center; gap: var(--hf-s2); margin-inline-start: auto; font-size: var(--hf-small); }
+.hf-header__end > a:not(.hf-btn) { color: var(--hf-text); text-decoration: none; padding-inline: var(--hf-s2); }
+.hf-menu { display: none; }
+.hf-menu > summary { cursor: pointer; padding: var(--hf-s1) 0; }
+.hf-menu__panel { display: grid; padding: var(--hf-s2) 0 var(--hf-s3); border-block-end: 1px dashed var(--hf-line-soft); }
+.hf-menu__panel a { padding: var(--hf-s1) 0; color: var(--hf-text); text-decoration: none; }
+@media (max-width: 760px) {
+  .hf-nav, .hf-header__end > a:not(.hf-btn), .hf-header__end > [data-hf-theme], .hf-header__end > .hf-btn--outline { display: none; }
+  .hf-menu { display: block; }
+}
+
+/* ── 按鈕：直角、2px 框、等寬粗體 —— 原站 .btn／.btn-outline ── */
+.hf-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--hf-s2);
+  block-size: var(--hf-btn-h); padding-inline: var(--hf-s3);
+  border: 2px solid var(--hf-accent); border-radius: 0;
+  background: var(--hf-accent); color: var(--hf-on-accent);
+  font: 600 var(--hf-body)/1 var(--hf-font); white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color .15s var(--hf-ease), color .15s var(--hf-ease);
+}
+.hf-btn:hover { background: var(--hf-bg); color: var(--hf-text-strong); text-decoration: none; }
+.hf-btn--sm { block-size: 32px; padding-inline: var(--hf-s2); font-size: var(--hf-small); }
+.hf-btn--outline { background: transparent; color: var(--hf-text-strong); }
+.hf-btn--outline:hover { background: var(--hf-accent); color: var(--hf-on-accent); }
+.hf-btn--ghost { border-color: var(--hf-line-soft); background: transparent; color: var(--hf-text); }
+.hf-btn--ghost:hover { border-color: var(--hf-line); color: var(--hf-text-strong); }
+
+/* ── 標題：全是 16～20px，層級靠字重、底線與左側橘線 ── */
+.hf-h1 {
+  margin: 0 0 var(--hf-s2) calc(var(--hf-s) * -1); padding-inline-start: var(--hf-s);
+  border-inline-start: 2px solid var(--hf-accent);   /* 原站讀 --color-orange-500（色盤，不升級）；這裡讀 --hf-accent ⇒ 跟按鈕同一個值 */
+  font-size: var(--hf-body); font-weight: 700; color: var(--hf-text-strong);   /* 原站 h1 computed 16px／700：大標不放大，靠橘線與字重 */
+}
+.hf-h2 { margin: var(--hf-s5) 0 var(--hf-s2); font-size: var(--hf-body); font-weight: 700; color: var(--hf-text-strong); text-decoration: underline; text-underline-offset: 4px; }
+.hf-h3 { margin: var(--hf-s4) 0 var(--hf-s1); font-size: var(--hf-body); font-weight: 600; color: var(--hf-text-strong); }
+.hf-main p { margin: 0 0 var(--hf-s3); }
+.hf-muted { color: var(--hf-text-2); }
+
+/* ── 分段：一排點（原站 hr::before content: "....."）── */
+.hf-dots { position: relative; block-size: var(--hf-s3); margin: var(--hf-s5) 0; border: 0; overflow: hidden; color: var(--hf-text-2); }
+.hf-dots::before { content: "........................................................................................................................................................................"; position: absolute; inset-inline: 0; white-space: nowrap; overflow: hidden; line-height: 1; letter-spacing: .25em; }
+
+/* ── `*` 清單：換行對齊星號後面的字 ── */
+.hf-stars { margin: 0 0 var(--hf-s3); padding: 0; list-style: none; }
+.hf-stars li { display: grid; grid-template-columns: 2ch 1fr; margin-block: var(--hf-s1); }
+.hf-stars li::before { content: "*"; color: var(--hf-text-2); }
+
+/* ── 引述：左側 1px 直線，署名以 — 起頭 ── */
+.hf-quote { margin: var(--hf-s4) 0; padding-inline-start: var(--hf-s3); border-inline-start: 1px solid var(--hf-line); }
+.hf-quote p { margin: 0 0 var(--hf-s1); color: var(--hf-text-strong); }
+.hf-quote footer { color: var(--hf-text-2); font-size: var(--hf-small); }
+.hf-quote footer::before { content: "— "; }
+
+/* ── 主題孤島：.light／.dark 掛在任何容器上，裡面的角色就換一組（roles.css 每個主題入口都宣告，孤島才拿得到自己那組）── */
+.hf-island { margin: var(--hf-s4) 0; padding: var(--hf-s3); border: 1px solid var(--hf-line); background: var(--hf-bg); color: var(--hf-text); }
+.hf-island p { margin: 0 0 var(--hf-s2); }
+
+/* ── 客戶牆：1px 格，相鄰格的線疊在一起（原站 margin: -.5px）── */
+.hf-logos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: var(--hf-s4) 0; padding: 0; list-style: none; }
+.hf-logos li { display: flex; align-items: center; justify-content: center; min-block-size: 96px; margin: -.5px; border: 1px solid var(--hf-line-soft); color: var(--hf-text-2); font-weight: 700; letter-spacing: .04em; }
+@media (max-width: 760px) { .hf-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hf-logos li { min-block-size: 72px; font-size: var(--hf-small); } }
+
+/* ── 分頁面板：頂端三等分，作用中＝反白 ── */
+.hf-tabs { margin: var(--hf-s4) 0; border: 1px solid var(--hf-line); }
+.hf-tabs__list { display: grid; grid-template-columns: repeat(3, 1fr); border-block-end: 1px solid var(--hf-line); }
+.hf-tabs__list button {
+  padding: var(--hf-s3) 0; border: 1px solid transparent; border-inline-start-color: var(--hf-line); border-radius: 0;   /* 透明框：forced-colors 下會畫成系統色，每顆分頁才有邊界（verify-forced-colors 第一輪：第一顆 0 框）*/
+  background: transparent; color: var(--hf-text-2); font: 600 var(--hf-body)/1 var(--hf-font); cursor: pointer;
+}
+.hf-tabs__list button:first-child { border-inline-start-color: transparent; }
+.hf-tabs__list button[aria-selected="true"] { background: var(--hf-inverted); color: var(--hf-on-inverted); }
+.hf-tabs__panel { padding: var(--hf-s3); }
+.hf-tabs__panel[hidden] { display: none; }
+
+/* ── 架構圖：框線畫的，不是插圖 —— 實線＝節點、雙線＝主節點、虛線＝匯流排 ── */
+.hf-diagram { display: grid; gap: var(--hf-s2); justify-items: center; margin-block: var(--hf-s3); font-size: var(--hf-small); }
+.hf-node { padding: var(--hf-s1) var(--hf-s2); border: 1px solid var(--hf-line); background: var(--hf-bg); color: var(--hf-text-strong); text-align: center; }
+.hf-node--gate { inline-size: min(100%, 420px); padding-block: var(--hf-s2); font-weight: 700;
+  background-image: radial-gradient(var(--hf-line-soft) 1px, transparent 1.5px); background-size: 6px 6px; }   /* 原站 VTGate 框內的網點 */
+.hf-node--primary { border: 3px double var(--hf-line); }
+.hf-bus { inline-size: 100%; border-block-start: 1px dashed var(--hf-line); position: relative; }
+.hf-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--hf-s2); inline-size: 100%; }
+.hf-row--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.hf-arrow { color: var(--hf-text-2); line-height: 1; }
+@media (max-width: 760px) { .hf-row--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ── 指標儀表板（原站 Performance 區的產品截圖，這裡用 HTML 畫）── */
+.hf-metrics { margin: var(--hf-s4) 0; border: 1px solid var(--hf-line); background: var(--hf-bg-2); font-size: var(--hf-small); }
+.hf-metrics__tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border-block-end: 1px solid var(--hf-line-soft); }
+.hf-metrics__tabs > div { padding: var(--hf-s2); border-inline-start: 1px solid var(--hf-line-soft); }
+.hf-metrics__tabs > div:first-child { border-inline-start: 0; box-shadow: inset 0 -2px 0 var(--hf-link); }
+.hf-metrics__tabs b { display: block; color: var(--hf-text-strong); }
+.hf-legend { display: flex; flex-wrap: wrap; gap: var(--hf-s3); margin: 0; padding: var(--hf-s2); list-style: none; color: var(--hf-text-2); }
+.hf-legend li { display: inline-flex; align-items: center; gap: var(--hf-s1); }
+.hf-legend li::before { content: ""; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--dot); }
+.hf-chart { display: grid; grid-template-columns: repeat(48, minmax(0, 1fr)); align-items: end; gap: 2px; block-size: 160px; margin: 0 var(--hf-s2) var(--hf-s2); padding-block-start: var(--hf-s2);
+  border-block-end: 1px solid var(--hf-line-soft);
+  background-image: linear-gradient(var(--hf-line-soft) 1px, transparent 1px); background-size: 100% 40px; }
+.hf-chart i { display: block; block-size: var(--h); background: var(--dot); }
+.hf-chart i:nth-child(4n) { margin-inline-end: 3px; }   /* 每 4 根一組＝同一個時間點的 p50／p95／p99／p99.9 */
+.hf-chart i[data-alert] { box-shadow: 0 -6px 0 -2px var(--hf-alert); }
+/* 系列色：元件讀 --dot，--dot 讀角色 —— 不在 HTML 寫 style 色值 */
+.hf-s1 { --dot: var(--hf-series-1); } .hf-s2 { --dot: var(--hf-series-2); } .hf-s3 { --dot: var(--hf-series-3); } .hf-s4 { --dot: var(--hf-series-4); }
+
+/* ── 色域面板：示範元件 —— 列出每個分級的階，色塊下印它「現在拿到的值」── */
+/* 窄寬度下奇數個格子：最後一個吃滿一列，不留半格空洞（看圖第二意見：指標 5 格、頁尾 5 欄在 2 欄下孤零零）*/
+@media (max-width: 760px) {
+  .hf-metrics__tabs > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+.hf-gamut { margin: var(--hf-s4) 0; border: 1px dashed var(--hf-line); padding: var(--hf-s3); }
+.hf-gamut__state { margin: 0 0 var(--hf-s3); font-weight: 700; color: var(--hf-text-strong); }
+.hf-gamut h3 { margin: var(--hf-s3) 0 var(--hf-s2); font-size: inherit; color: var(--hf-text-strong); }
+.hf-gamut ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: var(--hf-s2); margin: 0; padding: 0; list-style: none; }
+.hf-gamut li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 2px var(--hf-s2); align-items: center; font-size: var(--hf-small); }
+.hf-gamut__chip { grid-row: span 2; inline-size: 32px; block-size: 32px; border: 1px solid var(--hf-line); background: var(--chip); }   /* 框用 --hf-line：最淺／最深那幾階在同色底上才看得出邊界（看圖第二意見）*/
+.hf-gamut code { color: var(--hf-text-2); font: inherit; font-size: .75rem; overflow-wrap: anywhere; }
+
+/* ── 頁尾：虛線外框，5 欄以虛線分隔；法務列用 | ── */
+.hf-footer { margin-block: var(--hf-s5) var(--hf-s4); border: 1px dashed var(--hf-line); font-size: var(--hf-small); }
+.hf-footer__cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.hf-footer__cols > div { padding: var(--hf-s3); border-inline-start: 1px dashed var(--hf-line); }
+.hf-footer__cols > div:first-child { border-inline-start: 0; }
+.hf-footer h2 { margin: 0 0 var(--hf-s2); font-size: inherit; font-weight: 700; color: var(--hf-text-strong); text-decoration: underline; text-underline-offset: 4px; }
+.hf-footer ul { margin: 0; padding: 0; list-style: none; }
+.hf-footer li { margin-block: var(--hf-s1); }
+.hf-footer a { color: var(--hf-text); text-decoration: none; }
+.hf-footer a:hover { color: var(--hf-text-strong); text-decoration: underline; }
+.hf-footer__legal { display: flex; flex-wrap: wrap; gap: 0 var(--hf-s2); padding: var(--hf-s2) var(--hf-s3); border-block-start: 1px dashed var(--hf-line); color: var(--hf-text-2); }
+.hf-footer__legal a + a::before { content: "| "; color: var(--hf-text-2); }
+@media (max-width: 760px) {
+  .hf-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hf-footer__cols > div { border-inline-start: 0; border-block-start: 1px dashed var(--hf-line); }
+  .hf-footer__cols > div:nth-child(even) { border-inline-start: 1px dashed var(--hf-line); }
+  .hf-footer__cols > div:nth-child(-n+2) { border-block-start: 0; }
+  .hf-footer__cols > div:last-child:nth-child(odd) { grid-column: 1 / -1; border-inline-start: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }

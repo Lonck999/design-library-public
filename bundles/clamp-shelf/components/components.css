@@ -1,0 +1,96 @@
+/* ══════════════════════════════════════════════════════════════
+   Clamp Shelf — 元件
+   🔴 元件只宣告「我是哪種內容角色」（--lines: var(--cs-lines-*)），
+      截斷機制在 truncate.css 寫一次。新增元件不准自己寫 -webkit-line-clamp 數字。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 按鈕：原站 8px 圓角、600 字重、按下縮放（transform 0.15s）── */
+.cs-btn {
+  display: inline-flex; align-items: center; gap: var(--cs-space-8, .5rem);
+  min-block-size: 44px;
+  padding: 9px 14px;
+  border: 1px solid transparent; border-radius: var(--cs-radius, 8px);
+  background: var(--cs-brand-ink, #c83a2a); color: var(--cs-on-brand, #fff);
+  font: inherit; font-size: var(--cs-body-sm-font-size, 1rem); font-weight: 600; letter-spacing: .01em;
+  text-decoration: none; cursor: pointer;
+  transition: transform .15s cubic-bezier(.2, .8, .2, 1), background-color .15s;
+}
+.cs-btn:hover { background: #b03323; }
+.cs-btn:active { transform: scale(.97); }
+.cs-btn--ghost { background: transparent; color: var(--cs-ink, #25221e); border-color: var(--cs-line-2, rgba(37, 34, 30, .18)); }
+.cs-btn--ghost:hover { background: var(--cs-surface, #f9f7f6); }
+@media (prefers-reduced-motion: reduce) { .cs-btn { transition: none; } .cs-btn:active { transform: none; } }
+
+/* ── 卡片外框（原站 draft cards：15px 圓角、1px rgba(37,34,30,.12)、無陰影；hover 才浮）── */
+.cs-card {
+  position: relative;
+  display: flex; flex-direction: column; gap: var(--cs-space-8, .5rem);
+  min-inline-size: 0;            /* 🔴 grid 子項：不寫的話卡片內的 nowrap 標題會撐寬整欄 */
+  padding: var(--cs-space-24, 1.5rem);
+  border: 1px solid var(--cs-line, rgba(37, 34, 30, .12)); border-radius: var(--cs-radius-card, 15px);
+  background: var(--cs-card, #fff);
+  box-shadow: var(--cs-shadow-idle, 0 1px 0 #25221e0a);
+  transition: box-shadow .2s;
+}
+.cs-card:hover { box-shadow: var(--cs-shadow-hover, 0 6px 24px 0 #0000003d); }
+.cs-card--soft { border-color: transparent; background: var(--cs-surface, #f9f7f6); }
+.cs-card--mint { border-color: transparent; background: var(--cs-surface-2, #f4fbf7); }
+.cs-card__link { color: inherit; text-decoration: none; }
+.cs-card__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }  /* 整張可點（原站 ._iconCard ._link::after 同款）*/
+.cs-card__link:focus-visible { outline: none; }
+.cs-card:has(.cs-card__link:focus-visible) { outline: 2px solid var(--cs-focus, #1f60c2); outline-offset: 2px; }
+.cs-card__meta { color: var(--cs-ink-2, #5e6a6c); font-size: var(--cs-body-2xs-font-size, .75rem); letter-spacing: var(--cs-body-2xs-letter-spacing, .025em); }
+
+/* 卡片標題：label 角色（1 行）*/
+.cs-card__title { --lines: var(--cs-lines-label); font-size: var(--cs-body-base-font-size, 1.0625rem); line-height: 1.4; font-weight: 600; }
+/* 卡片內文：每種卡片挑一個角色 */
+.cs-card__body  { color: var(--cs-ink-2, #5e6a6c); font-size: var(--cs-body-sm-font-size, 1rem); line-height: var(--cs-body-sm-line-height, 1.6); letter-spacing: var(--cs-body-sm-letter-spacing, .01em); }
+.cs-card--blurb   .cs-card__body { --lines: var(--cs-lines-blurb); }
+.cs-card--summary .cs-card__body { --lines: var(--cs-lines-summary); }
+.cs-card--feature .cs-card__body { --lines: var(--cs-lines-feature); }
+
+/* ── 圖示卡（原站 ._iconCard：flex 列、92px 高、圖示＋兩行字）──
+   🔴 圖示固定寬、文字欄 flex:1 —— 文字欄是 flex 子項，必須 min-inline-size:0 省略號才會出現 */
+.cs-icard { position: relative; display: flex; align-items: center; gap: var(--cs-space-16, 1rem); min-inline-size: 0; block-size: 92px; padding: var(--cs-space-16, 1rem); border: 1px solid var(--cs-line, rgba(37, 34, 30, .12)); border-radius: var(--cs-radius-card, 15px); background: var(--cs-card, #fff); }
+.cs-icard:hover { box-shadow: var(--cs-shadow-hover, 0 6px 24px 0 #0000003d); }
+.cs-icard__icon { flex: none; inline-size: 48px; block-size: 48px; border-radius: var(--cs-radius-sm, 6px); background: var(--cs-surface, #f9f7f6); display: grid; place-items: center; font-weight: 700; color: var(--cs-ink, #25221e); }
+.cs-icard__body { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; }
+.cs-icard__name { font-weight: 600; }
+.cs-icard__desc { color: var(--cs-ink-2, #5e6a6c); font-size: var(--cs-body-xs-font-size, .875rem); line-height: var(--cs-body-xs-line-height, 1.5); }
+
+/* ── 任務列（todoist 的產品本體：勾選圈＋任務名＋專案標籤＋日期）──
+   🔴 三段搶寬時誰讓步：任務名讓步（ellipsis），日期不讓（flex:none），專案標籤讓到一個上限就停。 */
+.cs-task { display: flex; align-items: center; gap: var(--cs-space-12, .75rem); min-inline-size: 0; padding-block: var(--cs-space-12, .75rem); border-block-end: 1px solid var(--cs-line, rgba(37, 34, 30, .12)); }
+.cs-task__check { flex: none; inline-size: 18px; block-size: 18px; border: 2px solid var(--cs-brand, #e34432); border-radius: 50%; }
+.cs-task__body { flex: 1; min-inline-size: 0; display: flex; align-items: baseline; gap: var(--cs-space-8, .5rem); }
+.cs-task__name { flex: 1; }
+.cs-task__project { flex: 0 1 auto; max-inline-size: 10rem; color: var(--cs-ink-2, #5e6a6c); font-size: var(--cs-body-2xs-font-size, .75rem); }
+.cs-task__date { flex: none; color: var(--cs-brand-ink, #c83a2a); font-size: var(--cs-body-2xs-font-size, .75rem); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ── 檔案／連結列：網址與檔名「斷而不截」──
+   截掉中間的網址等於沒給 —— 讀者拿不到能用的字串。 */
+.cs-ref { display: grid; grid-template-columns: auto 1fr; gap: var(--cs-space-4, .25rem) var(--cs-space-12, .75rem); padding: var(--cs-space-16, 1rem); border-radius: var(--cs-radius-card, 15px); background: var(--cs-surface, #f9f7f6); font-size: var(--cs-body-xs-font-size, .875rem); }
+.cs-ref dt { color: var(--cs-ink-2, #5e6a6c); }
+.cs-ref dd { margin: 0; min-inline-size: 0; }
+.cs-ref code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; }
+
+/* ── 節錄（原站 ._highlightedExcerpt：5 行＋展開）── */
+.cs-excerpt { --lines: var(--cs-lines-excerpt); color: var(--cs-ink, #25221e); }
+
+/* ── 選單（原站 ._guideMenu ._heading span：nowrap ellipsis）── */
+.cs-menu { list-style: none; margin: 0; padding: var(--cs-space-8, .5rem); inline-size: 16rem; max-inline-size: 100%; border: 1px solid var(--cs-line, rgba(37, 34, 30, .12)); border-radius: var(--cs-radius, 8px); background: var(--cs-card, #fff); }
+.cs-menu a { display: flex; align-items: center; gap: var(--cs-space-8, .5rem); min-inline-size: 0; padding: var(--cs-space-8, .5rem) var(--cs-space-12, .75rem); border-radius: var(--cs-radius-sm, 6px); color: var(--cs-ink, #25221e); text-decoration: none; font-size: var(--cs-body-sm-font-size, 1rem); }
+.cs-menu a:hover { background: var(--cs-surface, #f9f7f6); }
+.cs-menu__count { flex: none; margin-inline-start: auto; color: var(--cs-ink-2, #5e6a6c); font-size: var(--cs-body-2xs-font-size, .75rem); font-variant-numeric: tabular-nums; }
+
+/* 探針槽位（verify.mjs 用 .btn／.card／[data-comp=…]）*/
+.btn, [data-comp="button"] { background: var(--cs-brand-ink, #c83a2a); color: #fff; border-radius: 8px; padding: 9px 14px; font-weight: 600; }
+.card, [data-comp="card"] { background: #fff; border: 1px solid rgba(37, 34, 30, .12); border-radius: 15px; padding: 24px; box-shadow: 0 1px 0 #25221e0a; }
+
+/* ── forced-colors（Windows 高對比）──────────────────────────
+   verify-forced-colors 抓到：soft／mint 卡片只靠底色區分（邊框是 transparent）、「展開」按鈕 border:0 ——
+   系統色模式下底色被換成 Canvas，兩者都會消失成一段文字。補實線邊界。 */
+@media (forced-colors: active) {
+  .cs-card--soft, .cs-card--mint, .cs-ref { border: 1px solid CanvasText; }
+  .cs-more { border: 1px solid ButtonText; padding: 2px 8px; border-radius: var(--cs-radius-sm, 6px); }
+}

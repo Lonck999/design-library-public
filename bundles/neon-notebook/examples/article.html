@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Notebook — 文章頁</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="nn-page no-webfonts">
+
+<!-- 閱讀進度條：綁具名軸 --nn-article（見下方 .nn-progress-host） -->
+<div class="nn-progress nn-progress--article" role="presentation"></div>
+
+<nav class="nn-nav nn-head">
+  <a class="nn-link" href="index.html">← 回首頁</a>
+  <button type="button" class="nn-theme-switch" aria-label="切換主題"><span aria-hidden="true">◑</span></button>
+</nav>
+
+<!-- 🔴 .nn-progress-host 宣告 scroll-timeline-name: --nn-article
+     進度條是 fixed，沒有可捲的祖先，匿名 scroll() 找不到東西 —— 必須具名。 -->
+<div class="nn-progress-host">
+<div class="nn-doc">
+
+  <!-- 🔴 .nn-toc-host 宣告 timeline-scope，把 12 個具名軸提升到共同祖先，
+       讓「文章裡的標題」與「側欄的目錄」這對兄弟看得到彼此。 -->
+  <div class="nn-article nn-toc-host">
+
+    <!-- 側欄目錄：每一項的 ::before 游標各自綁一個標題的 view timeline -->
+    <nav class="nn-toc" aria-label="目錄">
+      <a class="nn-toc__item" href="#s1">捲動位置就是時間軸</a>
+      <a class="nn-toc__item" href="#s2">四種時間軸各問什麼問題</a>
+      <a class="nn-toc__item nn-toc__item--sub" href="#s3">匿名軸找的是祖先鏈</a>
+      <a class="nn-toc__item" href="#s4">range 尺標取代 duration</a>
+      <a class="nn-toc__item nn-toc__item--sub" href="#s5">為什麼 easing 要 linear</a>
+      <a class="nn-toc__item" href="#s6">兄弟元素怎麼共用時間軸</a>
+      <a class="nn-toc__item" href="#s7">降級要用 opt-in 不是 opt-out</a>
+      <a class="nn-toc__item nn-toc__item--sub" href="#s8">覆寫漏一個維度的風險</a>
+      <a class="nn-toc__item" href="#s9">支援度與 @supports</a>
+      <a class="nn-toc__item" href="#s10">這套語言適合什麼</a>
+      <a class="nn-toc__item" href="#s11">不適合什麼</a>
+      <a class="nn-toc__item" href="#s12">收尾</a>
+    </nav>
+
+    <header>
+      <h1 class="nn-h1">捲動位置就是時間軸</h1>
+      <small class="nn-small">示範頁 · 拆解自 nerdy.dev</small>
+    </header>
+
+    <div class="nn-prose">
+      <p>這一頁的用途是讓每一個捲動驅動的機制都真的跑起來，而不是描述它們。
+      往下捲的時候請注意右側目錄：游標會跟著你讀到的段落移動，
+      而那是純 CSS 做的，這一頁沒有任何一行 JavaScript 綁定捲動事件。</p>
+    </div>
+
+    <h2 class="nn-h2 nn-anchor" id="s1">捲動位置就是時間軸</h2>
+    <div class="nn-prose nn-reveal">
+      <p>一般的動畫由時間推動：給它一個 duration，它就從頭播到尾，
+      播完就結束，跟使用者在做什麼無關。捲動驅動的動畫把推動它的東西換掉了
+      —— 進度不再來自時鐘，而是來自捲軸的位置。</p>
+      <p>這個差別最直接的後果是：<strong>往回捲，動畫會倒著播</strong>。
+      停住不動，它就停在那一格。動作與手勢是綁在一起的。</p>
+    </div>
+
+    <h2 class="nn-h2 nn-anchor" id="s2">四種時間軸各問什麼問題</h2>
+    <div class="nn-prose nn-reveal nn-reveal--side">
+      <p>四種寫法不是四種效果，是四個不同的問題：</p>
+      <ul>
+        <li><code class="nn-code">scroll()</code>：我的祖先捲到哪了？</li>
+        <li><code class="nn-code">scroll-timeline: --x</code>：某個特定容器捲到哪了？</li>
+        <li><code class="nn-code">view()</code>：我自己在視窗裡的哪個位置？</li>
+        <li><code class="nn-code">view-timeline: --x</code>：某個特定元素在視窗的哪？</li>
+      </ul>
+    </div>
+
+    <h3 class="nn-h3 nn-anchor" id="s3">匿名軸找的是祖先鏈</h3>
+    <div class="nn-prose nn-reveal">
+      <p>這一頁最上面那條進度條是 <code class="nn-code">position: fixed</code>，
+      它沒有可以捲動的祖先。如果寫 <code class="nn-code">scroll()</code>，
+      它會往上找、找不到、然後安靜地什麼都不做 —— 沒有錯誤訊息。</p>
+      <p>所以它綁的是具名軸 <code class="nn-code">--nn-article</code>，
+      由外層的 <code class="nn-code">.nn-progress-host</code> 宣告。</p>
+    </div>
+
+    <h2 class="nn-h2 nn-anchor" id="s4">range 尺標取代 duration</h2>
+    <div class="nn-prose nn-reveal">
+      <p>既然沒有時間，<code class="nn-code">duration</code> 這個 token 就沒有意義了。
+      取而代之的是區間：</p>
+      <pre class="nn-code"><code>--nn-range-enter: entry 0% entry 80%;
+--nn-range-exit:  exit -25%;
+--nn-range-head:  0 200px;</code></pre>
+      <p>只有頁首收合用絕對長度，因為它要在「捲了一小段」就完成，
+      跟頁面總長無關。用百分比的話，長文章要捲很久頁首才收完。</p>
+    </div>
+
+    <h3 class="nn-h3 nn-anchor" id="s5">為什麼 easing 要 linear</h3>
+    <div class="nn-prose nn-reveal">
+      <p>節奏已經由使用者的手指決定了。再疊一層 easing，
+      動作就會跟手指對不上 —— 手停了東西還在動，或手動了東西還沒跟上。</p>
+      <p>但這只適用於捲動驅動的那一層。hover 與 focus 仍然該用有彈性的
+      easing，因為那是瞬間觸發、沒有捲動位置可以綁的動作。</p>
+    </div>
+
+    <h2 class="nn-h2 nn-anchor" id="s6">兄弟元素怎麼共用時間軸</h2>
+    <div class="nn-prose nn-reveal nn-reveal--side">
+      <p>右側目錄的游標要跟著文章標題亮，但目錄在 <code class="nn-code">&lt;nav&gt;</code>、
+      標題在文章裡，兩者是兄弟不是祖孫。CSS 的時間軸預設只往上找祖先，
+      兄弟之間看不到彼此。</p>
+      <p><code class="nn-code">timeline-scope</code> 解決的就是這件事：
+      把軸提升到共同祖先，兩邊就都引用得到。代價是軸要一個一個具名
+      —— 原站直接列了 30 個，本 bundle 給 12 個。</p>
+    </div>
+
+    <h2 class="nn-h2 nn-anchor" id="s7">降級要用 opt-in 不是 opt-out</h2>
+    <div class="nn-prose nn-reveal">
+      <p>常見做法是動畫先寫，再用
+      <code class="nn-code">@media (prefers-reduced-motion: reduce)</code> 覆寫關掉。
+      本份反過來：整段動畫包在 <code class="nn-code">no-preference</code> 裡面。</p>
+      <p>偏好 reduce 的人從頭到尾沒有拿到那些規則，
+      所以不需要任何一條 <code class="nn-code">animation: none !important</code>。</p>
+    </div>
+
+    <h3 class="nn-h3 nn-anchor" id="s8">覆寫漏一個維度的風險</h3>
+    <div class="nn-prose nn-reveal">
+      <p>覆寫的寫法有個不會報錯的漏洞：如果只覆寫了
+      <code class="nn-code">opacity</code>，位移與縮放照樣在跑，
+      而只檢查 opacity 的驗證器會給你全綠。</p>
+      <p>opt-in 的架構在結構上沒有這個漏洞 —— 不是「記得覆寫全部維度」，
+      而是根本沒有東西需要覆寫。</p>
+    </div>
+
+    <h2 class="nn-h2 nn-anchor" id="s9">支援度與 @supports</h2>
+    <div class="nn-prose nn-reveal">
+      <p>這一整組屬性目前都只有 Chromium 有。
+      而 CSS 不支援的屬性是<strong>靜默忽略</strong>，不報錯也不 fallback。</p>
+      <p>所以每一段都要 <code class="nn-code">@supports</code> 守門，
+      而且反面分支要給「靜態的最終樣態」而不是空白。
+      這一頁在 Safari 打開會是一篇完全正常的文章，只是不會動。</p>
+    </div>
+
+    <h2 class="nn-h2 nn-anchor" id="s10">這套語言適合什麼</h2>
+    <div class="nn-prose nn-reveal">
+      <p>適合「動作本身傳達位置資訊」的場合：閱讀進度、目錄追蹤、
+      長列表的節奏感。這些東西用 JS 做要監聽捲動事件、要節流、
+      要處理 resize，而且每一幀都在主執行緒上算。</p>
+    </div>
+
+    <h2 class="nn-h2 nn-anchor" id="s11">不適合什麼</h2>
+    <div class="nn-prose nn-reveal">
+      <p>不適合「必須發生」的動作。因為它可能整組不生效，
+      而使用者不會知道。任何「不動就漏資訊」的東西都不該只靠它。</p>
+    </div>
+
+    <h2 class="nn-h2 nn-anchor" id="s12">收尾</h2>
+    <div class="nn-prose nn-reveal">
+      <p>捲到這裡，右側目錄的游標應該已經走完全程。
+      整個過程沒有任何 JavaScript 參與。</p>
+    </div>
+
+    <hr class="nn-divider nn-tail">
+
+    <footer class="nn-footer">
+      <div class="nn-tags">
+        <span class="nn-tag">scroll-linked</span>
+        <span class="nn-tag">CSS</span>
+        <span class="nn-tag">動作設計</span>
+      </div>
+      <div style="display:flex;gap:1rem;align-items:center">
+        <button type="button" class="nn-like" aria-label="喜歡">
+          <span aria-hidden="true">♥</span><span>128</span>
+        </button>
+        <button type="button" class="nn-icon-btn" aria-label="分享"><span aria-hidden="true">↗</span></button>
+        <button type="button" class="nn-icon-btn" aria-label="RSS"><span aria-hidden="true">◎</span></button>
+        <button type="button" class="nn-icon-btn" aria-label="回到頂端"><span aria-hidden="true">▲</span></button>
+      </div>
+    </footer>
+
+  </div>
+</div>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  /* 主題切換：只示範屬性切換，不涉及任何捲動邏輯。
+     🔴 捲動追蹤目錄與進度條都是純 CSS，這支 script 拿掉它們照樣運作。 */
+  document.querySelector('.nn-theme-switch')?.addEventListener('click', function () {
+    var el = document.documentElement;
+    el.dataset.theme = el.dataset.theme === 'light' ? 'dark' : 'light';
+  });
+</script>
+</body>
+</html>

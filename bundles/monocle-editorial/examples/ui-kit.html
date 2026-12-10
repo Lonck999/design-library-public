@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monocle Editorial — UI Kit</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../components/components.css">
+  <style>
+    /* 範例頁專屬樣式，非設計系統的一部分 */
+    .kit-section { margin-bottom: var(--space-2xl); }
+    .kit-title {
+      font-family: var(--font-sans);
+      font-size: var(--text-small);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-ink-muted);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--color-border-light);
+    }
+    .kit-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+    .kit-swatch {
+      width: 80px;
+      height: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      border: 1px solid var(--color-border-light);
+    }
+    .kit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-lg);
+    }
+    .theme-toggle {
+      position: fixed;
+      top: var(--space-md);
+      right: var(--space-md);
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="me-skip">跳至主要內容</a>
+  
+  <button class="me-btn me-btn--secondary theme-toggle" onclick="MonocleEditorial.theme.toggle()">
+    切換主題
+  </button>
+
+  <main id="main" class="me-container" style="padding-top: var(--space-2xl); padding-bottom: var(--space-2xl);">
+    
+    <header style="margin-bottom: var(--space-2xl);">
+      <h1 class="me-display">Monocle Editorial</h1>
+      <p class="me-body" style="color: var(--color-ink-muted); max-width: 60ch;">
+        全球視野的文人氣質：襯線為主、黃色強調、嚴謹網格、大量留白。
+      </p>
+    </header>
+
+    <!-- 色彩 -->
+    <section class="kit-section">
+      <h2 class="kit-title">色彩 Colors</h2>
+      <div class="kit-row">
+        <div class="kit-swatch" style="background: var(--color-bg); color: var(--color-ink);">
+          <span>bg</span>
+          <span>#FFFFFF</span>
+        </div>
+        <div class="kit-swatch" style="background: var(--color-surface); color: var(--color-ink);">
+          <span>surface</span>
+          <span>#F5F5F5</span>
+        </div>
+        <div class="kit-swatch" style="background: var(--color-surface-dark); color: #fff;">
+          <span>surface-dark</span>
+          <span>#2A2929</span>
+        </div>
+        <!-- ⚠ 文字色用 var(--color-bg) 而非寫死 #fff：
+             ink 在深色模式會變成近白，寫死白字會變成白底白字（2026-09-09 實際踩到）。 -->
+        <div class="kit-swatch" style="background: var(--color-ink); color: var(--color-bg);">
+          <span>ink</span>
+          <span data-token="ink">#000000</span>
+        </div>
+        <div class="kit-swatch" style="background: var(--color-ink-muted); color: var(--color-bg);">
+          <span>ink-muted</span>
+          <span data-token="ink-muted">#6E6E6E</span>
+        </div>
+        <div class="kit-swatch" style="background: var(--color-accent); color: var(--color-accent-text);">
+          <span>accent</span>
+          <span>#FFC500</span>
+        </div>
+        <div class="kit-swatch" style="background: var(--color-focus); color: #000;">
+          <span>focus</span>
+          <span>#64D5FF</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 字級 -->
+    <section class="kit-section">
+      <h2 class="kit-title">字級階層 Typography</h2>
+      <div class="me-stack-lg">
+        <div>
+          <span class="me-small">display — 32px</span>
+          <p class="me-display" style="margin: var(--space-xs) 0 0;">全球化時代的城市競爭力</p>
+        </div>
+        <div>
+          <span class="me-small">headline — 20px</span>
+          <p class="me-headline" style="margin: var(--space-xs) 0 0;">米蘭家具展的五個趨勢</p>
+        </div>
+        <div>
+          <span class="me-small">body — 18px</span>
+          <p class="me-body" style="margin: var(--space-xs) 0 0;">Monocle 是一本關於全球事務、商業、文化與設計的雜誌，總部位於倫敦。</p>
+        </div>
+        <div>
+          <span class="me-small">small — 13px</span>
+          <p class="me-small" style="margin: var(--space-xs) 0 0;">AFFAIRS · 5 MIN READ</p>
+        </div>
+        <div>
+          <span class="me-small">caption — 11px</span>
+          <p class="me-caption" style="margin: var(--space-xs) 0 0;">Photo: Tyler Brûlé / Monocle</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 按鈕 -->
+    <section class="kit-section">
+      <h2 class="kit-title">按鈕 Buttons</h2>
+      <div class="kit-row">
+        <button class="me-btn me-btn--primary">SUBSCRIBE</button>
+        <button class="me-btn me-btn--secondary">LOG IN</button>
+        <button class="me-btn me-btn--ghost">MORE →</button>
+      </div>
+      <div class="kit-row" style="background: var(--color-surface-dark); padding: var(--space-md);">
+        <button class="me-btn me-btn--primary">SUBSCRIBE</button>
+        <button class="me-btn me-btn--secondary" style="color: #fff; border-color: #fff;">LOG IN</button>
+      </div>
+    </section>
+
+    <!-- 標籤 -->
+    <section class="kit-section">
+      <h2 class="kit-title">標籤 Labels &amp; Tags</h2>
+      <div class="kit-row">
+        <span class="me-label">AFFAIRS</span>
+        <span class="me-label">BUSINESS</span>
+        <span class="me-label">CULTURE</span>
+        <span class="me-label">DESIGN</span>
+        <span class="me-label">FASHION</span>
+        <span class="me-label">TRAVEL</span>
+      </div>
+      <div class="kit-row">
+        <span class="me-tag">ON AIR</span>
+        <span class="me-tag">NEW</span>
+        <span class="me-tag">LIVE</span>
+      </div>
+    </section>
+
+    <!-- Avatar & Byline -->
+    <section class="kit-section">
+      <h2 class="kit-title">頭像與署名 Avatar &amp; Byline</h2>
+      <div class="kit-row">
+        <div class="me-avatar me-avatar--sm"></div>
+        <div class="me-avatar"></div>
+        <div class="me-avatar me-avatar--lg"></div>
+      </div>
+      <div class="kit-row" style="margin-top: var(--space-lg);">
+        <div class="me-byline">
+          <div class="me-avatar me-avatar--sm" style="background: var(--color-accent);"></div>
+          <div class="me-byline__text">
+            <span class="me-byline__name">Tyler Brûlé</span>
+            <span class="me-byline__meta">3 min read</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 卡片 -->
+    <section class="kit-section">
+      <h2 class="kit-title">卡片 Cards</h2>
+      <div class="kit-grid" id="cards-container">
+        <!-- JS 動態插入 -->
+      </div>
+    </section>
+
+    <!-- 分隔線 -->
+    <section class="kit-section">
+      <h2 class="kit-title">分隔線 Divider</h2>
+      <hr class="me-divider">
+      <p class="me-small">淺色分隔線</p>
+      <hr class="me-divider me-divider--dark">
+      <p class="me-small">深色分隔線</p>
+    </section>
+
+  </main>
+
+  <script src="../components/components.bundle.js"></script>
+  <script>
+    // 還原主題設定
+    MonocleEditorial.theme.restore();
+
+    // 動態插入卡片
+    var cardsContainer = document.getElementById('cards-container');
+    var cardData = [
+      {
+        image: 'https://api.example.com/seed/monocle1/400/300',
+        label: 'AFFAIRS',
+        title: '全球債務危機：各國政府能否在崩盤前醒悟？',
+        excerpt: '市場力量與 2008、2012 年金融危機的教訓正向政府發出警告。',
+        meta: '3 min read'
+      },
+      {
+        image: 'https://api.example.com/seed/monocle2/400/300',
+        label: 'URBANISM',
+        title: '工作即生活？紐約與米蘭的平衡之道',
+        excerpt: '紐約的拼命文化與米蘭的慢步調形成鮮明對比。',
+        meta: '5 min read'
+      },
+      {
+        image: 'https://api.example.com/seed/monocle3/400/300',
+        label: 'DESIGN',
+        title: '米蘭家具展：永續材料與模組化系統',
+        excerpt: '從回收塑料到智慧照明，2026 年的五大趨勢。',
+        meta: '4 min read'
+      }
+    ];
+
+    cardData.forEach(function(data) {
+      cardsContainer.innerHTML += MonocleEditorial.Card(data);
+    });
+  </script>
+</body>
+</html>

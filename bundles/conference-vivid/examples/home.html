@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#41B983">
+<title>v-conf Taiwan 2026 — Conference Vivid</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .brand { font-weight:700; font-size:var(--text-h3); color:var(--color-ink); text-decoration:none; }
+  .hero { padding: var(--space-xxl) 0 var(--space-3xl); }
+  .hero__grid { display:grid; grid-template-columns:1.1fr .9fr; gap:var(--space-xl); align-items:center; }
+  .hero__actions { display:flex; gap:var(--space-sm); flex-wrap:wrap; margin-top:var(--space-xl); }
+  .hero__art { display:flex; align-items:center; justify-content:center; }
+  @media (max-width:860px){ .hero__grid{ grid-template-columns:1fr; } }
+
+  .meta-row { display:flex; gap:var(--space-xl); flex-wrap:wrap; margin-top:var(--space-lg); }
+  .meta-item__label { font-size:var(--text-xs); color:var(--color-ink-dim); font-weight:700; }
+  .meta-item__value { font-size:var(--text-body); font-weight:700; }
+
+  .grid-4 { display:grid; gap:var(--space-xl); grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); }
+  .grid-3 { display:grid; gap:var(--space-lg); grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); }
+
+  .foot {
+    border-top:1px solid var(--color-border); margin-top:var(--space-3xl);
+    padding:var(--space-xl) 0; display:flex; justify-content:space-between;
+    flex-wrap:wrap; gap:var(--space-lg); font-size:var(--text-sm); color:var(--color-ink-muted);
+  }
+  .foot a { color:var(--color-ink-muted); text-decoration:none; }
+  .foot a:hover { color:var(--color-primary); }
+</style>
+</head>
+<body>
+
+<a class="ds-skip" href="#main">跳至主要內容</a>
+
+<div class="ds-container">
+  <div id="topbar"></div>
+</div>
+
+<main id="main" class="ds-container">
+
+  <section class="hero">
+    <div class="hero__grid">
+      <div class="cv-rise" data-cv-animate>
+        <span class="ds-eyebrow">2026.09.26 · 台北南港</span>
+        <h1 class="ds-h1">為台灣的 <span class="ds-gradient-text">Vue</span> 開發者<br>而生的一天</h1>
+        <p class="ds-prose ds-muted" style="margin:0">
+          12 場議程、2 個工作坊、300 位開發者。
+          從框架核心到生產環境實戰，一次補齊。
+        </p>
+        <div class="meta-row" id="metaRow"></div>
+        <div class="hero__actions" id="heroActions"></div>
+      </div>
+
+      <div class="hero__art cv-float" data-cv-animate>
+        <svg class="cv-draw" width="320" height="200" viewBox="0 0 320 200" fill="none" aria-hidden="true">
+          <path d="M16 168 C 80 168, 92 40, 160 40 S 240 168, 304 168"
+                stroke="#41B983" stroke-width="4" stroke-linecap="round"/>
+          <path d="M160 40 L 208 76 L 160 92 Z"
+                stroke="#873DFF" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="160" cy="40" r="7" stroke="#FF7800" stroke-width="4"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <h2 class="ds-h2">講者陣容</h2>
+    <div class="grid-4 cv-stagger" id="speakers" data-cv-animate></div>
+  </section>
+
+  <section class="ds-section">
+    <h2 class="ds-h2">議程</h2>
+    <div id="schedule"></div>
+  </section>
+
+  <section class="ds-section">
+    <h2 class="ds-h2">票種</h2>
+    <div class="grid-3" id="tickets"></div>
+  </section>
+
+  <section class="ds-section">
+    <h2 class="ds-h2">贊助夥伴</h2>
+    <div id="sponsors"></div>
+  </section>
+
+  <section class="ds-section">
+    <div class="cv-hero-gradient cv-gradient-animate" style="text-align:center" id="ctaBox"></div>
+  </section>
+
+  <footer class="foot">
+    <span>© 2026 v-conf Taiwan</span>
+    <span>
+      <a href="ui-kit.html">UI Kit</a> ·
+      <a href="#">行為準則</a> ·
+      <a href="#">聯絡我們</a>
+    </span>
+  </footer>
+</main>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var C = ConferenceVivid, $ = function (s) { return document.querySelector(s); };
+
+  $('#topbar').innerHTML = C.Topbar({ raw:true,
+    content:'<a href="#" class="brand">v-conf</a><div style="flex:1"></div>' +
+      C.Nav({ items:[
+        { label:'首頁', href:'#', current:true },
+        { label:'講者', href:'#' },
+        { label:'議程', href:'#' },
+        { label:'UI Kit', href:'ui-kit.html' }
+      ]}) +
+      C.Button({ label:'立即報名', variant:'primary', size:'sm' })
+  });
+
+  $('#metaRow').innerHTML = [
+    { l:'日期', v:'2026.09.26 (六)' },
+    { l:'地點', v:'南港展覽館二館' },
+    { l:'名額', v:'300 人' }
+  ].map(function (m) {
+    return '<div class="meta-item"><div class="meta-item__label">' + m.l + '</div>' +
+           '<div class="meta-item__value">' + m.v + '</div></div>';
+  }).join('');
+
+  $('#heroActions').innerHTML =
+    C.Button({ label:'早鳥優惠 NT$1,800', variant:'ticket' }) +
+    C.Button({ label:'看完整議程' });
+
+  $('#speakers').innerHTML = [
+    { name:'Evan You', title:'Vue.js 作者' },
+    { name:'林小明', title:'資深前端工程師 @ Acme' },
+    { name:'陳大文', title:'技術總監 @ Foobar' },
+    { name:'Sarah Chen', title:'DX Engineer @ Vercel' },
+    { name:'王美玲', title:'開源維護者 @ Vite' },
+    { name:'David Lee', title:'Staff Engineer @ Shopify' },
+    { name:'黃志豪', title:'架構師 @ 玉山銀行' },
+    { name:'Anna Wu', title:'設計工程師 @ Figma' }
+  ].map(function (s) { return C.Speaker({ name:s.name, title:s.title, href:'#' }); }).join('');
+
+  $('#schedule').innerHTML = C.Schedule({ items:[
+    { time:'09:30', title:'報到 · 領取名牌與周邊', type:'break' },
+    { time:'10:00', title:'Keynote：Vue 的下一個十年', speaker:'Evan You',
+      tags:[{ label:'Keynote', variant:'primary' }, '中文'], href:'#' },
+    { time:'11:00', title:'從 Options API 搬到 Composition API 的實戰經驗',
+      speaker:'林小明', tags:['進階','中文'], href:'#' },
+    { time:'11:45', title:'大型專案的狀態管理策略：Pinia 實戰',
+      speaker:'陳大文', tags:['進階','中文'], href:'#' },
+    { time:'12:30', title:'午餐 · 交流時間', type:'break' },
+    { time:'13:30', title:'Nuxt 4 全端開發工作坊', speaker:'Sarah Chen',
+      tags:[{ label:'Workshop', variant:'accent' }, 'English'], href:'#' },
+    { time:'15:00', title:'Vite 5 的建置最佳化：從 60s 到 6s',
+      speaker:'王美玲', tags:['進階','中文'], href:'#' },
+    { time:'16:00', title:'閃電講 · Lightning Talks', type:'break' },
+    { time:'17:00', title:'Closing · 抽獎', type:'break' }
+  ]});
+
+  $('#tickets').innerHTML =
+    C.Ticket({ name:'一般票', price:'NT$2,400',
+      features:['全場 12 場議程','午餐與茶點','紀念周邊一份'], href:'#' }) +
+    C.Ticket({ name:'早鳥票', price:'NT$1,800', tag:'限量 100 張', featured:true,
+      features:['全場 12 場議程','午餐與茶點','紀念周邊一份','講者交流晚宴'],
+      cta:'搶購早鳥', href:'#' }) +
+    C.Ticket({ name:'學生票', price:'NT$1,200',
+      features:['全場 12 場議程','午餐與茶點','入場需出示學生證'], href:'#' });
+
+  $('#sponsors').innerHTML = C.Sponsors({ items:[
+    { name:'Vercel' }, { name:'Netlify' }, { name:'GitLab' },
+    { name:'JetBrains' }, { name:'Cloudflare' }, { name:'Sentry' }
+  ]});
+
+  $('#ctaBox').innerHTML =
+    '<h2 class="ds-h2" style="margin-top:0;color:inherit">還在猶豫嗎？</h2>' +
+    '<p style="max-width:30rem;margin:0 auto var(--space-lg);color:rgba(255,255,255,.85)">' +
+    '早鳥票只到 8/31，或售完為止。</p>' +
+    '<div class="ds-row" style="justify-content:center">' +
+    C.Button({ label:'立即報名', variant:'primary' }) +
+    C.Button({ label:'加入通知', variant:'ghost' }) + '</div>';
+
+  C.initMotion();
+})();
+</script>
+</body>
+</html>

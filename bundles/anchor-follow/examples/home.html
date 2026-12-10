@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anchor Follow — 範例首頁</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .nav { position: sticky; top: 0; z-index: 10;
+         display: flex; align-items: center; gap: 12px;
+         padding: 12px 24px;
+         background: color-mix(in oklab, var(--af-base-100) 88%, transparent);
+         backdrop-filter: blur(8px);
+         border-bottom: var(--af-border) solid var(--af-base-300); }
+  .hero { padding: 88px 0 56px; }
+  .hero p { max-width: 62ch;
+            color: color-mix(in oklab, var(--af-base-content) 72%, transparent); }
+  .cards { display: grid; gap: 16px; padding-bottom: 96px;
+           grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .cards h3 { margin-top: 0; font-size: var(--af-text-h3); }
+  .cards p { margin: 0; font-size: var(--af-text-sm);
+             color: color-mix(in oklab, var(--af-base-content) 70%, transparent); }
+  .metric { font-family: var(--af-font-mono); font-size: var(--af-text-xs);
+            margin-top: 12px; padding-top: 12px;
+            border-top: var(--af-border) solid var(--af-base-300);
+            color: color-mix(in oklab, var(--af-base-content) 60%, transparent); }
+  footer { padding: 32px 0 64px; font-size: var(--af-text-sm);
+           border-top: var(--af-border) solid var(--af-base-300);
+           color: color-mix(in oklab, var(--af-base-content) 60%, transparent); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <strong>Anchor&nbsp;Follow</strong>
+
+  <!-- 導覽列的錨定選單：這是 sticky 容器裡的浮層，
+       🔴 popover 進 top layer，所以不會被 sticky 的 z-index 困住 -->
+  <span>
+    <button class="af-btn af-btn-sm af-btn-ghost af-anchor"
+            style="--af-anchor-name: --nav-docs"
+            popovertarget="nav-docs" type="button">文件 ▾</button>
+    <ul popover id="nav-docs" class="af-dropdown af-menu"
+        style="--af-anchor-target: --nav-docs">
+      <li class="af-menu-title">兩軸座標</li>
+      <li><button type="button">position-area 怎麼讀</button></li>
+      <li><button type="button">12 個方向類別</button></li>
+      <li><button type="button">退路階梯</button></li>
+    </ul>
+  </span>
+
+  <span>
+    <button class="af-btn af-btn-sm af-btn-ghost af-anchor"
+            style="--af-anchor-name: --nav-more"
+            popovertarget="nav-more" type="button">更多 ▾</button>
+    <ul popover id="nav-more" class="af-dropdown af-dropdown-end af-menu"
+        style="--af-anchor-target: --nav-more">
+      <li class="af-menu-title">span-inline-start（往左長）</li>
+      <li><button type="button">貼右邊緣的選單</button></li>
+      <li><button type="button">只改了 --af-anchor-h</button></li>
+    </ul>
+  </span>
+
+  <div style="margin-left:auto; display:flex; gap:8px">
+    <button class="af-btn af-btn-sm" id="theme-toggle" type="button">切換深色</button>
+    <a class="af-btn af-btn-sm af-btn-primary" href="ui-kit.html">看完整 UI Kit</a>
+  </div>
+</nav>
+
+<main class="af-container">
+
+  <section class="hero">
+    <h1>浮層不記座標，它記關係</h1>
+    <p>
+      「這個選單貼著那顆按鈕的下緣、向行尾展開」——
+      位置是瀏覽器算出來的結果。把頁面捲動，浮層會跟著按鈕走，
+      <strong>位移完全相等</strong>，而且沒有一行 JavaScript 參與定位。
+    </p>
+    <p>
+      方向則是兩個軸變數的乘積：整份只有<strong>一條</strong>
+      <code>position-area</code> 宣告，12 個方向類別只改
+      <code>--af-anchor-v</code> 與 <code>--af-anchor-h</code>。
+    </p>
+    <div style="display:flex; gap:12px; margin-top:28px; flex-wrap:wrap">
+      <span>
+        <button class="af-btn af-btn-primary af-anchor"
+                style="--af-anchor-name: --hero-try"
+                popovertarget="hero-try" type="button">打開選單後捲動看看 ▾</button>
+        <ul popover id="hero-try" class="af-dropdown af-menu"
+            style="--af-anchor-target: --hero-try">
+          <li class="af-menu-title">它會跟著按鈕走</li>
+          <li><button type="button">實測 (0,-120) vs (0,-120)</button></li>
+          <li><button type="button">JS 定位庫命中 0</button></li>
+          <li><button type="button" class="af-menu-active">錨定真的在算位置</button></li>
+        </ul>
+      </span>
+      <details class="af-dropdown">
+        <summary class="af-btn af-btn-ghost">或試零 JS 的 details 版</summary>
+        <ul class="af-dropdown-content af-menu">
+          <li class="af-menu-title">position: absolute（非錨定）</li>
+          <li><button type="button">不進 top layer</button></li>
+          <li><button type="button">捲動時不跟隨</button></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="cards">
+    <div class="af-surface">
+      <h3>兩軸格子</h3>
+      <p>方向＝垂直軸 × 水平軸。新增方向是給兩個變數值，不是寫一條新的定位規則。</p>
+      <div class="metric">線上 position-area 29 個真值<br>＝兩軸的笛卡兒乘積</div>
+    </div>
+    <div class="af-surface">
+      <h3>錨定真的在跑</h3>
+      <p>捲動後浮層與錨點位移相等，位置由關係算出而非事件補償。</p>
+      <div class="metric">producers 4 / consumers 4<br>orphan 0 · JS 定位庫 0</div>
+    </div>
+    <div class="af-surface">
+      <h3>退路是補上的</h3>
+      <p>原站沒有任何 <code>@position-try</code>。本 bundle 加了 4 個具名退路＋flip-*。</p>
+      <div class="metric">原站 computed fallbacks = 0<br>CSS.supports = true</div>
+    </div>
+    <div class="af-surface">
+      <h3>三種開法並存</h3>
+      <p>popover 進 top layer、details 零 JS、dialog 做模態。定位機制各自不同。</p>
+      <div class="metric">popover 5 / details 1 / dialog 1<br>z-index 只有 999 與 auto</div>
+    </div>
+  </section>
+
+  <footer>
+    拆解自 <a href="https://api.example.com/components/dropdown/">daisyui.com/components/dropdown</a>
+    （daisyUI 5.7.47，2026-10-03 擷取）。
+    風格分類 <code>anchored-overlay</code>，這個分類的第 2 份。
+  </footer>
+
+</main>
+
+<script>
+  /* 🔴 只切主題，不參與定位 */
+  const btn = document.getElementById("theme-toggle");
+  btn.addEventListener("click", () => {
+    const root = document.documentElement;
+    const dark = root.getAttribute("data-theme") === "dark";
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+    btn.textContent = dark ? "切換深色" : "切換淺色";
+  });
+</script>
+</body>
+</html>

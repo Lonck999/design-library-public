@@ -1,0 +1,32 @@
+/* Genko Cell — 尺標（原站 contents.css 逐字＋原稿用紙格的三個量）
+   extract 判間距基數【未測得】（候選 4 整除率 0.49）⇒ 不插補，只收實測出現過的值。 */
+:root {
+  --gc-space-1: .25rem;   /* 4  */
+  --gc-space-2: .5rem;    /* 8  */
+  --gc-space-3: 1rem;     /* 16 */
+  --gc-space-4: 1.25rem;  /* 20 —— p margin-bottom 1.25em */
+  --gc-space-5: 2.5rem;   /* 40 —— .indexIntroductionArea padding 40px 0 */
+  --gc-space-6: 6.875rem; /* 110 —— 各區 margin-bottom 110px */
+  --gc-radius: 0;         /* 全站圓角 0（extract：全 0，硬邊）*/
+
+  /* 字級：原站 h2 212.5%、h2 span 53%、引文 h2 170%、hero 187.5%（相對 16px）*/
+  --gc-text-hero: 1.875rem;   /* .kvTxt 187.5% = 30px */
+  --gc-text-h2:   2.125rem;   /* h2 212.5% = 34px */
+  --gc-text-lead: 1.7rem;     /* 引文 h2 170% = 27.2px */
+  --gc-text-body: 1rem;
+  --gc-text-s:    .8125rem;
+
+  /* ── 原稿用紙格：三個量，全部是 em，所以改字級不必重算 ──
+     原站實測（scripts/_bs-grid-2026-11-01.mjs，本文 p 16px）：
+       字步（同一直行相鄰字的 y 差） 24px ×153 次 = 1em ＋ letter-spacing .5em
+       行步（相鄰直行的 x 差）        33px ×5 / 34 ×1（line-height 2.07 = 33.12px）
+       背景圖 tile                    33 × 24 px
+     ⇒ 字步 = tile 高、行步 ≈ tile 寬 —— 字距與行距是**照格子量出來的**，不是挑好看的。 */
+  --gc-track: .5em;                       /* letter-spacing 逐字 */
+  --gc-cell:  calc(1em + var(--gc-track)); /* 一格的「高」（直排的行進方向）= 1.5em = 24px */
+  /* 🔴 原站 line-height 2.07 ＝ 33.12px，而 tile 寬 33px —— 差 0.12px／行，
+        11 行累積 1.3px，字慢慢滑出格線中央（實測 x 相位 5.5～8.5 散成六組）。
+        本份把行步與格寬綁成**同一個 token**（2.0625em ＝ 33px @16px），差距歸零。 */
+  --gc-lead:  2.0625em;
+  --gc-box:   1.625em;   /* 格框寬 26px（tile 33 中 26 為框、7 為行間白）*/
+}

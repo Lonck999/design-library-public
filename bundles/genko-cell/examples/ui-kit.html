@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genko Cell — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 例頁專用排版（不屬於 bundle）*/
+  .kit-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-block-end: 2rem; }
+  .kit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); gap: 1.5rem; list-style: none; padding: 0; margin: 0 0 2rem; }
+  .kit-pair { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; align-items: flex-start; }
+  .kit-pair figure { margin: 0; text-align: center; }
+  .kit-pair figcaption { font-size: .8125rem; color: var(--gc-muted); margin-block-start: .5rem; font-family: ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<header class="gc-header">
+  <div class="gc-container gc-header__inner">
+    <a class="gc-logo" href="#">原稿舎</a>
+    <nav class="gc-nav" aria-label="メイン">
+      <a href="#">会社案内</a><a href="#">事業紹介</a><a href="#">採用情報</a>
+      <a class="gc-badge" href="#">雑誌・書籍・Web</a>
+    </nav>
+  </div>
+</header>
+
+<main class="gc-container" style="padding-block: 3rem">
+  <h1>UI Kit</h1>
+
+  <section class="gc-section">
+    <h2 class="gc-h2">BUTTON<span>ボタン</span></h2>
+    <div class="kit-row">
+      <a class="gc-btn" href="#">READ MORE</a>
+      <a class="gc-btn gc-btn--black" href="#">原稿舎について</a>
+      <a class="gc-btn gc-btn--corner" href="#">新卒採用</a>
+      <button type="button" class="gc-btn">送信する</button>
+    </div>
+  </section>
+
+  <section class="gc-section">
+    <h2 class="gc-h2">GENKO<span>原稿用紙の格（行距を変えると格も一緒に変わる）</span></h2>
+    <div class="kit-pair">
+      <figure>
+        <div class="gc-stage" style="padding:0">
+          <div class="gc-island" style="--gc-rows: 10">
+            <div class="gc-genko">
+              <p>格に入る字。格に入る字。格に入る字。</p>
+              <p>行がずれていく。行がずれていく。行がずれていく。</p>
+            </div>
+          </div>
+        </div>
+        <figcaption>.gc-genko（行步＝格寬）</figcaption>
+      </figure>
+      <figure>
+        <div class="gc-stage" style="padding:0">
+          <div class="gc-island" style="--gc-rows: 10; --gc-lead: 2.5em">
+            <div class="gc-genko">
+              <p>行間を広げても、格の幅は行步と同じ値なので、字は格の中に残る。</p>
+            </div>
+          </div>
+        </div>
+        <figcaption>--gc-lead: 2.5em（格が一緒に広がる）</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="gc-section">
+    <h2 class="gc-h2">NUMERALS<span>縦中横と全角数字</span></h2>
+    <div class="gc-stage" style="padding:0">
+      <div class="gc-island" style="--gc-rows: 12">
+        <div class="gc-genko">
+          <p>創刊は<span class="gc-tcy">12</span>月、部数は３０００部。</p>
+          <p>第<span class="gc-tcy">3</span>号から月刊になった。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gc-section">
+    <h2 class="gc-h2">BUSINESS<span>事業紹介（カード）</span></h2>
+    <ul class="kit-grid">
+      <li><a class="gc-card" href="#"><div class="gc-card__fig"><span class="gc-card__num">01</span></div><p class="gc-card__title">雑誌<span class="gc-card__en">MAGAZINE</span></p></a></li>
+      <li><a class="gc-card" href="#"><div class="gc-card__fig"><span class="gc-card__num">02</span></div><p class="gc-card__title">書籍<span class="gc-card__en">BOOK</span></p></a></li>
+      <li><a class="gc-card" href="#"><div class="gc-card__fig"><span class="gc-card__num">03</span></div><p class="gc-card__title">デジタル<span class="gc-card__en">DIGITAL MEDIA</span></p></a></li>
+    </ul>
+  </section>
+
+  <section class="gc-section">
+    <h2 class="gc-h2">NEWS RELEASE<span>ニュース・イベント</span></h2>
+    <ul class="gc-tabs">
+      <li><a href="#" aria-current="page">すべて</a></li><li><a href="#">お知らせ</a></li><li><a href="#">プレスリリース</a></li>
+    </ul>
+    <ul class="gc-news">
+      <li><time datetime="2026-10-28">2026/10/28</time><span class="gc-tag">お知らせ</span><a href="#">年末年始の営業について</a></li>
+      <li><time datetime="2026-10-15">2026/10/15</time><span class="gc-tag">プレスリリース</span><a href="#">新雑誌の創刊について</a></li>
+    </ul>
+    <p style="text-align:center"><a class="gc-btn" href="#">READ MORE</a></p>
+  </section>
+</main>
+
+<footer class="gc-footer">
+  <div class="gc-container">
+    <ul class="gc-footer__nav"><li><a href="#">会社概要</a></li><li><a href="#">採用情報</a></li><li><a href="#">プライバシーポリシー</a></li></ul>
+    <small>本ページの文面は bundle の例示です（原站の本文ではありません）。</small>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+/* ══════════════════════════════════════════════════════════════
+   Tucked Label — 色彩
+   值來自 en.wikipedia.org（Vector 2022 ＋ Codex design tokens）淺色下 :root 的 computed 值
+   （scripts/_wh-orig-2026-11-22.mjs → captures/wiki-hidden/_wh-orig.json 的 J 欄），擷取 2026-11-22。
+
+   ⚠ 不要直接讀 captures/wiki-hidden/styles.css 的變數：樣式表裡最後一份 :root 是 night 主題
+     （--color-base #eaecf0、--background-color-base #101418…）—— theme-modes.json 的 vars 就是讀到那一份。
+     原站有 night 主題（html.skin-theme-clientpref-night／-os 加 prefers-color-scheme），但預設是 day，
+     probe-theme 報 dualTheme false；本份只做淺色，night 主題沒做（README「沒做的」）。
+
+   🔴 本份識別度與色彩的關係：圖示按鈕沒有自己的底色 —— 平常透明、只有 1px 透明框佔位；
+      hover／按下才墊一層灰（#EAECF0／#DADDE3）、聚焦是 1px 藍框＋1px 內陰影（＝2px 藍環，不佔版面）。
+      圖示用 mask 畫、填色＝currentColor（#404244），所以 forced-colors 下要自己換成系統色（layout.css 末段）。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --tl-text:          #202122;  /* --color-base：正文 */
+  --tl-text-2:        #54595D;  /* --color-subtle：目錄編號、頁尾 */
+  --tl-icon:          #404244;  /* .cdx-button 的 color（_wh-orig I.*.rest.color）：圖示按鈕的字與圖示 */
+  --tl-icon-small:    #202122;  /* 目錄展開鈕的 12px 圖示（I.toc.rest.icon.bg）*/
+  --tl-link:          #3366CC;  /* --color-progressive（5.37:1 on #FFF）*/
+  --tl-link-hover:    #3056A9;  /* --color-progressive--hover */
+  --tl-link-active:   #233566;  /* --color-progressive--active */
+  --tl-link-visited:  #6A60B0;  /* --color-visited */
+  --tl-focus:         #3366CC;  /* --outline-color-progressive--focus／--border-color-progressive--focus */
+  --tl-page:          #FFFFFF;  /* --background-color-base：內容欄底（.mw-page-container）*/
+  --tl-body:          #F8F9FA;  /* --background-color-neutral-subtle：body 底 */
+  --tl-hover:         #EAECF0;  /* --background-color-interactive-subtle--hover：quiet 按鈕 hover（I.save.hover.bg 實測）*/
+  --tl-active:        #DADDE3;  /* --background-color-interactive-subtle--active：quiet 按鈕按下（I.save.active.bg）*/
+  --tl-border:        #A2A9B1;  /* --border-color-base／--border-color-divider：h2 底線、搜尋框 */
+  --tl-border-subtle: #C8CCD1;  /* --border-color-subtle */
+  --tl-border-muted:  #DADDE3;  /* --border-color-muted：頁首與目錄的分隔 */
+}

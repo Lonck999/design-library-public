@@ -1,0 +1,176 @@
+/* ══════════════════════════════════════════════════════════════
+   Tucked Label — 版面與元件
+   拆解自 en.wikipedia.org/wiki/Typography（Vector 2022 ＋ Codex），擷取 2026-11-22。
+   🔴 本檔沒有任何「把字藏起來」的寫法（clip／離屏／font-size:0／opacity:0）—— 那只在 tokens/hidden.css 那一條規則裡（主張 T11）。
+      這裡的 display:none 只用在「整個控制項在這個寬度不存在」（窄版的搜尋表單、寬版的目錄開關）與收合的子目錄，
+      那是「東西不在」，不是「看不見但念得到」。
+   ══════════════════════════════════════════════════════════════ */
+html { background: var(--tl-body); }
+body.tl-page {
+  margin: 0;
+  background: var(--tl-body);
+  color: var(--tl-text);
+  font: var(--tl-body-size) / var(--tl-body-lh) var(--tl-font), var(--tl-font-zh);
+}
+:lang(zh) { font-family: var(--tl-font-zh); }
+
+/* ── 連結 ── */
+.tl-page a { color: var(--tl-link); text-decoration: none; }
+.tl-page a:visited { color: var(--tl-link-visited); }
+.tl-page a:hover { text-decoration: underline; }
+.tl-page a:active { color: var(--tl-link-active); }
+
+/* ── skip link 還原後的樣子：就是一顆普通連結（原站 _wh-orig E.focus：static／inline、#36C、底線、outline 2px #36C、無底色）
+   ⚠ 它在文件流裡：還原時把頁首往下推 22px（E：next 0→22），不是浮在頁首上 */
+.tl-skip:is(:focus, :active) {
+  color: var(--tl-link);
+  text-decoration: underline;
+  outline: 2px solid var(--tl-focus);
+}
+
+/* ── 按鈕（Codex quiet）── */
+.tl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tl-s2);
+  box-sizing: border-box;
+  min-width: var(--tl-btn);
+  min-height: var(--tl-btn);
+  margin: 0;
+  padding: 0 11px;
+  border: 1px solid transparent;      /* 🔴 透明框不是多餘的：forced-colors 下它被畫成系統色＝按鈕邊界（主張 T10）*/
+  border-radius: var(--tl-radius);
+  background: transparent;
+  color: var(--tl-icon);
+  font: 700 var(--tl-small) / 1.4286 var(--tl-font), var(--tl-font-zh);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .1s, color .1s, border-color .1s, box-shadow .1s;
+}
+.tl-btn--icon-only { padding: 0; }
+.tl-btn--sm { min-width: var(--tl-btn-sm); min-height: var(--tl-btn-sm); }
+.tl-btn:hover { background-color: var(--tl-hover); }
+.tl-btn:active { background-color: var(--tl-active); }
+/* 聚焦（Codex :focus:not(:active)）：1px 藍框＋1px 內陰影＝2px 藍環，不改尺寸；outline 透明 1px 是給 forced-colors 用的 */
+.tl-btn:focus-visible:not(:active) {
+  border-color: var(--tl-focus);
+  box-shadow: inset 0 0 0 1px var(--tl-focus);
+  outline: 1px solid transparent;
+}
+.tl-btn--framed { border-color: var(--tl-border); background: var(--tl-body); border-radius: 0 var(--tl-radius) var(--tl-radius) 0; }
+.tl-btn--framed:hover { background-color: var(--tl-page); }
+
+/* ── 圖示（mask＋currentColor）── */
+.tl-icon {
+  display: block;
+  flex: none;
+  width: var(--tl-icon-size);
+  height: var(--tl-icon-size);
+  min-width: 10px;
+  background-color: currentColor;
+  -webkit-mask: var(--tl-glyph) no-repeat center / var(--tl-icon-size) auto;
+  mask: var(--tl-glyph) no-repeat center / var(--tl-icon-size) auto;
+}
+.tl-btn--sm .tl-icon { width: var(--tl-icon-size-sm); height: var(--tl-icon-size-sm); color: var(--tl-icon-small); -webkit-mask-size: var(--tl-icon-size-sm) auto; mask-size: var(--tl-icon-size-sm) auto; }
+.tl-icon--menu   { --tl-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M1 3h18v2H1zm0 6h18v2H1zm0 6h18v2H1z'/%3E%3C/svg%3E"); }
+.tl-icon--search { --tl-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M8 1a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 8 1zm0 2a5 5 0 1 0 0 10A5 5 0 0 0 8 3z'/%3E%3C/svg%3E"); }
+.tl-icon--save   { --tl-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 1h12v18l-6-5-6 5zm2 2v11.7l4-3.3 4 3.3V3z'/%3E%3C/svg%3E"); }
+.tl-icon--tools  { --tl-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='3' cy='10' r='2'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3Ccircle cx='17' cy='10' r='2'/%3E%3C/svg%3E"); }
+.tl-icon--toc    { --tl-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M1 3h3v2H1zm5 0h13v2H6zM1 9h3v2H1zm5 0h13v2H6zm-5 6h3v2H1zm5 0h13v2H6z'/%3E%3C/svg%3E"); }
+.tl-icon--expand { --tl-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M17.5 4.75 10 12.25 2.5 4.75 1 6.25l9 9 9-9z'/%3E%3C/svg%3E"); }
+
+/* ── 頁首 ── */
+.tl-header {
+  display: flex;
+  align-items: center;
+  gap: var(--tl-s4);
+  box-sizing: border-box;
+  max-width: var(--tl-width);
+  margin: 0 auto;
+  padding: var(--tl-s3) var(--tl-s5);
+  min-height: 3.125rem;
+}
+.tl-brand { color: var(--tl-text) !important; font: 1.25rem / 1 var(--tl-font-serif); text-decoration: none !important; white-space: nowrap; }
+.tl-brand small { display: block; font: .6875rem / 1.4 var(--tl-font), var(--tl-font-zh); color: var(--tl-text-2); letter-spacing: .04em; }
+.tl-search { display: flex; flex: 1 1 auto; max-width: 28rem; margin: 0; }
+.tl-search__input {
+  flex: 1 1 auto; min-width: 0; box-sizing: border-box; min-height: var(--tl-btn);
+  padding: 4px 8px; border: 1px solid var(--tl-border); border-right: 0; border-radius: var(--tl-radius) 0 0 var(--tl-radius);
+  background: var(--tl-page); color: var(--tl-text); font: var(--tl-body-size) / 1.375 var(--tl-font), var(--tl-font-zh);
+}
+.tl-search__input::placeholder { color: #72777D; }
+.tl-search__input:focus { outline: 1px solid transparent; border-color: var(--tl-focus); box-shadow: inset 0 0 0 1px var(--tl-focus); }
+.tl-search-toggle { display: none; }
+.tl-header__end { display: flex; align-items: center; gap: var(--tl-s1); margin-inline-start: auto; }
+
+/* ── 頁面骨架 ── */
+.tl-shell { display: grid; grid-template-columns: var(--tl-toc-w) minmax(0, 1fr); gap: var(--tl-s6); box-sizing: border-box; max-width: var(--tl-width); margin: 0 auto; padding: 0 var(--tl-s5); }
+.tl-content { min-width: 0; background: var(--tl-page); padding: var(--tl-s5) var(--tl-s6) var(--tl-s6); }
+.tl-content:focus { outline: none; }
+
+/* ── 標題列：h1 ＋ 窄版目錄開關 ── */
+.tl-titlebar { display: flex; align-items: center; gap: var(--tl-s2); border-bottom: 1px solid var(--tl-border); }
+.tl-titlebar h1 { flex: 1 1 auto; margin: 0; padding: var(--tl-s1) 0 2px; font: 400 var(--tl-h1) / var(--tl-h1-lh) var(--tl-font-serif); }
+.tl-titlebar .tl-toc-open { display: none; }
+.tl-tools { display: flex; gap: var(--tl-s1); }
+
+/* ── 頁面工具列（原站 .vector-page-toolbar-container）：底線是 box-shadow 0 1px #C8CCD1 ＋ margin-bottom 1px（不佔 border）
+   分頁是純文字連結，底下 2px 的 ::after：平常透明、hover／focus #3056A9、目前那頁＝正文色 ── */
+.tl-pagebar { display: flex; flex-flow: row wrap; justify-content: space-between; align-items: center; margin-bottom: 1px; box-shadow: 0 1px var(--tl-border-subtle); font-size: var(--tl-small); }
+.tl-pagebar__end { display: flex; align-items: center; gap: var(--tl-s3); }
+.tl-tabs ul { display: flex; list-style: none; margin: 0 -8px; padding: 0; }
+.tl-tabs li { margin: 0 8px; }
+.tl-tabs a { position: relative; display: inline-flex; align-items: center; min-height: var(--tl-btn); }
+.tl-tabs a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background-color: transparent; }
+.tl-page .tl-tabs a:is(:hover, :focus) { text-decoration: none; }
+.tl-tabs a:is(:hover, :focus)::after { background-color: var(--tl-link-hover); }
+.tl-tabs .is-selected a { color: var(--tl-text) !important; }
+.tl-tabs .is-selected a::after { background-color: var(--tl-text); }
+
+.tl-prose { max-width: var(--tl-measure); }
+.tl-prose h2 { margin: 1em 0 .25em; padding-bottom: 2px; border-bottom: 1px solid var(--tl-border); font: 400 var(--tl-h2) / var(--tl-h2-lh) var(--tl-font-serif); }
+.tl-prose h3 { margin: .3em 0 0; font: 700 var(--tl-h3) / var(--tl-h3-lh) var(--tl-font), var(--tl-font-zh); }
+.tl-prose p { margin: .5em 0 1em; }
+.tl-prose sup { line-height: 1; font-size: .75em; }
+
+/* ── 目錄（側欄）── 展開鈕吊在每個一級項目左邊（原站 left:-11px、top:1px），收合時轉 -90°、展開 0°（transition 100ms）*/
+.tl-toc { position: sticky; top: 0; align-self: start; padding: var(--tl-s5) 0 var(--tl-s5) var(--tl-s4); font-size: var(--tl-small); line-height: 1.4; }
+.tl-toc__title { margin: 0 0 var(--tl-s2); padding-bottom: var(--tl-s2); border-bottom: 1px solid var(--tl-border-muted); font-weight: 700; font-size: var(--tl-small); }
+.tl-toc ul { list-style: none; margin: 0; padding: 0; }
+.tl-toc li { position: relative; padding: 3px 0; }
+.tl-toc li li { padding-inline-start: var(--tl-s3); }
+.tl-toc__num { color: var(--tl-text-2); margin-inline-end: var(--tl-s2); }
+.tl-toc-toggle { position: absolute; left: -11px; top: 1px; transform: translateX(-50%) rotate(-90deg); transition: transform .1s; }
+.tl-toc-toggle[aria-expanded="true"] { transform: translateX(-50%) rotate(0deg); }
+.tl-toc-toggle[aria-expanded="false"] + ul { display: none; }
+
+/* ── 引用清單：回連前的「跳回引用處：」只給聽的人（看的人從 ^ 就懂）── */
+.tl-refs { font-size: .875rem; line-height: 1.5; padding-inline-start: 2em; }
+.tl-refs li { margin-bottom: .2em; }
+.tl-backlink { position: relative; margin-inline-end: .3em; user-select: none; }
+.tl-backlink sup { font-style: italic; font-weight: 700; }
+
+/* ── 頁尾 ── */
+.tl-footer { max-width: var(--tl-width); margin: 0 auto; padding: var(--tl-s6) var(--tl-s5); color: var(--tl-text-2); font-size: .75rem; }
+.tl-footer ul { display: flex; flex-wrap: wrap; gap: var(--tl-s4); list-style: none; margin: var(--tl-s3) 0 0; padding: 0; }
+
+/* ── 斷點 1120（原站唯一有效斷點）：側欄目錄收進標題列的圖示按鈕、搜尋表單收成圖示按鈕 ── */
+@media (width < 1120px) {
+  .tl-shell { grid-template-columns: minmax(0, 1fr); padding: 0; }
+  .tl-shell > .tl-toc { display: none; }
+  .tl-shell[data-toc-open] > .tl-toc { display: block; position: static; background: var(--tl-page); border-bottom: 1px solid var(--tl-border-muted); padding-inline-start: var(--tl-s6); }
+  .tl-titlebar .tl-toc-open { display: inline-flex; }
+  .tl-search { display: none; }
+  .tl-search-toggle { display: inline-flex; }
+  .tl-content { padding: var(--tl-s4) var(--tl-s5) var(--tl-s6); }
+}
+
+/* ── forced-colors：mask 圖示的填色是 background-color，會被系統蓋成 Canvas ⇒ 圖示消失 —— 改成 ButtonText ── */
+@media (forced-colors: active) {
+  .tl-icon { forced-color-adjust: none; background-color: ButtonText; }
+  .tl-btn:focus-visible:not(:active) { outline-color: Highlight; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-btn, .tl-toc-toggle { transition: none; }
+}

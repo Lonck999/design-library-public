@@ -1,0 +1,228 @@
+/* ==========================================================
+   Pixel Quest — Colors
+
+   ⚠ 底色是 #020617（藍調近黑）不是 #000000。
+     純黑配上明亮的像素插畫會顯得刺眼，
+     藍調讓整體像「夜空」而不是「關機的螢幕」。
+   ========================================================== */
+
+:root {
+  /* ---------- 底與層 ---------- */
+  --color-bg:          #020617;   /* 頁面底：深藍黑 */
+  --color-surface:     #1E293B;   /* 卡片、面板 */
+  --color-surface-hi:  #273449;   /* hover 態、次層面板 */
+
+  /* ---------- 主色（藍）----------
+     ⚠ 2026-08-29 更正：初版寫「#14ADFF 只用在 hover 與發光高點，
+        是狀態色不是主色」—— 這是錯的。
+        新版擷取器抓到 5 顆真按鈕後實測：
+        「Explore All Courses」與「Start Learning for Free」兩顆 CTA 的
+        亮面底色就是 rgb(20,173,255) = #14ADFF，它是**按鈕面色**。
+
+        兩個藍各有位置，不是一個對一個錯：
+          #157DD0  大面積底（hero 天空）—— 背景色統計 weight 1008000，全站第一
+          #14ADFF  CTA 按鈕的亮面 —— 5 顆按鈕中 2 顆實測 */
+  --color-primary:        #157DD0;   /* 大面積底、hero 天空 */
+  --color-primary-bright: #14ADFF;   /* CTA 按鈕亮面（實測）、連結色 */
+  --color-primary-hover:  #2CBAFF;   /* 實測 :hover 的亮面 */
+  --color-primary-active: #0080D4;   /* 實測 :active 的亮面 */
+  --color-primary-deep:   #0065AB;   /* 實測暗面（.after 層），初版誤寫 #0A5B9B */
+  --color-primary-edge:   #00568D;   /* 實測點陣描邊色 */
+
+  /* ⚠ 白字配 #14ADFF 的對比只有 2.19 —— **原站就是這樣做的**
+     （`.mOyDh .btn-content { color: white }`），靠 text-shadow 撐可讀性，
+     但那不到 WCAG AA。本 bundle 改用深墨字（對比 8.90）並在此標明差異：
+     **值照原站，角色不照**（G-15：意見寫成註記，不偷改原站數字）。
+     要完全還原原站外觀就把這行改回 #FFFFFF，並自行承擔對比不足。 */
+  --color-on-primary:     #020617;
+
+  /* ---------- 金色 ----------
+     ⚠ 只用在最高優先的行動（註冊、獲得獎勵）。
+        它在深底上的存在感遠強於藍色，濫用會失去指引效果。
+     實測來源：「Sign up」「Join Club now」兩顆按鈕。 */
+  --color-gold:        #FACC15;   /* 亮面 */
+  --color-gold-hover:  #FDE047;   /* 實測 :hover */
+  --color-gold-active: #EAB308;   /* 實測 :active，同時是文字投影色 */
+  --color-gold-deep:   #CA8A04;   /* 實測暗面（.after 層） */
+  --color-gold-edge:   #A16207;   /* 實測點陣描邊色 */
+  --color-gold-ink:    #FACC15;   /* 金色當**文字**用（深底上對比 12.6）*/
+  --color-on-gold:     #020617;
+
+  /* ---------- 深色按鈕（ghost）----------
+     實測來源：「Read Alan's story」與影片靜音鍵。
+     它不是透明描邊，是**跟頁面同色的亮面 + 石板灰暗面**。 */
+  --color-ghost-face:   #020617;
+  --color-ghost-hover:  #1E293B;
+  --color-ghost-active: #334155;
+  --color-ghost-deep:   #475569;
+  --color-ghost-edge:   #64748B;
+
+  /* ---------- NES.css 按壓體系 ----------
+     原站載入了 NES.css（.nes-icon / .nes-pointer 在 DOM 裡實際使用中）。
+     它的 .nes-btn 用 inset box-shadow 疊出硬邊階梯，
+     是像素風「按壓感」的標準做法。值全部取自原站 stylesheet。 */
+  --nes-edge:        #ADAFBC;              /* rgb(173,175,188) */
+  --nes-edge-focus:  rgba(173, 175, 188, .3);
+  --nes-face:        #FFFFFF;
+  --nes-ink:         #212529;              /* rgb(33,37,41) */
+  --nes-disabled:    #D3D3D3;              /* rgb(211,211,211) */
+  --nes-primary-edge:       #006BB3;       /* rgb(0,107,179) */
+  --nes-primary-edge-focus: rgba(0, 107, 179, .3);
+
+  /* ---------- 連結 ----------
+     實測：文字色統計中 rgb(0,123,255) = #007BFF 有 23 筆（第三名），
+     且 `a` 的字級實測 color 就是它。原站的 --swiper-theme-color 是 #007AFF，
+     同一支藍。⚠ 它跟按鈕的 #14ADFF 不是同一個藍，不要合併。
+     深底上對比 4.80（AA 過，AAA 不過）—— 內文連結建議加底線輔助。
+     ⚠ 淺色模式必須換色：#007BFF 在 #F8FAFC 上只有 3.8，不到 AA。 */
+  --color-link:       #007BFF;
+  --color-link-hover: #14ADFF;
+
+  /* ---------- 文字三階 ---------- */
+  --color-ink:       #FFFFFF;   /* 主要文字，對比 20.17 */
+  --color-ink-muted: #CBD5E1;   /* 說明文字 */
+  --color-ink-dim:   #94A3B8;   /* 時間戳、次要標籤 */
+
+  /* ---------- 邊框 ---------- */
+  --color-border:       #334155;
+  --color-border-hover: #475569;
+
+  /* ---------- 狀態 ---------- */
+  --color-ok:    #4ADE80;
+  --color-warn:  #FACC15;
+  --color-error: #F87171;
+
+  /* ---------- 難度標籤 ----------
+     學習平台特有：三個級別各一色，飽和度刻意壓低 */
+  --color-beginner:     #4ADE80;
+  --color-intermediate: #FACC15;
+  --color-advanced:     #F87171;
+
+  /* sticky topbar 的半透明底。
+     ⚠ 不要在元件裡寫死 rgba(2,5,23,.85)，
+        切到淺色模式時 topbar 會留在深色。 */
+  --color-bg-blur: rgba(2, 5, 23, 0.85);
+}
+
+/* ==========================================================
+   淺色模式：「白天關卡」
+
+   ⚠ 原站沒有淺色模式（實測 probe-theme：單一主題）。
+     這是為了 bundle 完整性補的，不是原站行為。
+
+   像素風的淺色模式很容易做壞。深色版靠「發光」建立層次，
+   白底上沒有東西會發光 —— 所以改換策略：
+
+     深色 → 靠亮度差與光暈分層
+     淺色 → 靠硬邊描邊與落影分層（像貼紙貼在紙上）
+
+   底色用 #F8FAFC（極淡藍灰）而非純白，
+   維持跟深色版同一個藍調家族。
+   ========================================================== */
+
+[data-theme="light"] {
+  --color-bg:          #F8FAFC;
+  --color-surface:     #FFFFFF;
+  --color-surface-hi:  #F1F5F9;
+
+  --color-primary:        #0A5B9B;   /* 壓暗一階，白底上才站得住 */
+  --color-primary-bright: #0A5B9B;
+  --color-primary-hover:  #157DD0;
+  --color-primary-active: #073F6C;
+  --color-primary-deep:   #073F6C;
+  --color-primary-edge:   #052C4C;
+  --color-on-primary:     #FFFFFF;
+
+  /* ⚠ #FACC15 在白底上幾乎看不見，金色整組要壓暗 */
+  --color-gold:        #CA8A04;
+  --color-gold-hover:  #EAB308;
+  --color-gold-active: #92670A;
+  --color-gold-deep:   #92670A;
+  --color-gold-edge:   #6B4A07;
+  /* ⚠ 白字配 #CA8A04 對比只有 2.94。金色不管深淺都是「亮色底」，
+     文字色不能跟著主題反轉（KNOWN-ISSUES #15）。深墨字對比 7.0。 */
+  --color-on-gold:     #1A1204;
+  /* 金色當文字：白底上 #FACC15 只有 1.5，必須壓到 #854D0E（6.85）*/
+  --color-gold-ink:    #854D0E;
+
+  --color-ghost-face:   #FFFFFF;
+  --color-ghost-hover:  #F1F5F9;
+  --color-ghost-active: #E2E8F0;
+  --color-ghost-deep:   #CBD5E1;
+  --color-ghost-edge:   #94A3B8;
+
+  /* 連結：#007BFF 在白底只有 3.8，壓暗到 #0A5B9B（6.0） */
+  --color-link:       #0A5B9B;
+  --color-link-hover: #073F6C;
+
+  /* NES 按壓體系：淺色模式沿用原站值（NES.css 本身就是淺底設計） */
+  --nes-face: #FFFFFF;
+  --nes-ink:  #212529;
+
+  --color-ink:       #0F172A;
+  --color-ink-muted: #475569;
+  --color-ink-dim:   #64748B;
+
+  --color-border:       #CBD5E1;
+  --color-border-hover: #94A3B8;
+
+  /* ⚠ 淺色模式的彩色**文字**必須比底色用的再壓暗一階（KNOWN-ISSUES #16）。
+     實測在 --color-surface-hi (#F1F5F9) 上：
+       #16A34A → 3.01 ✗    #15803D → 4.58 ✓
+       #CA8A04 → 2.68 ✗    #854D0E → 6.25 ✓
+       #DC2626 → 4.41 ✗    #B91C1C → 5.91 ✓ */
+  --color-ok:    #15803D;
+  --color-warn:  #854D0E;
+  --color-error: #B91C1C;
+
+  --color-beginner:     #15803D;
+  --color-intermediate: #854D0E;
+  --color-advanced:     #B91C1C;
+
+  --color-bg-blur: rgba(248, 250, 252, 0.85);
+}
+
+/* 自動跟隨系統偏好。
+   :not([data-theme="dark"]) 讓手動設定仍能覆蓋自動判斷。 */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --color-bg:          #F8FAFC;
+    --color-surface:     #FFFFFF;
+    --color-surface-hi:  #F1F5F9;
+    --color-primary:        #0A5B9B;
+    --color-primary-bright: #0A5B9B;
+    --color-primary-hover:  #157DD0;
+    --color-primary-active: #073F6C;
+    --color-primary-deep:   #073F6C;
+    --color-primary-edge:   #052C4C;
+    --color-on-primary:     #FFFFFF;
+    --color-gold:        #CA8A04;
+    --color-gold-hover:  #EAB308;
+    --color-gold-active: #92670A;
+    --color-gold-deep:   #92670A;
+    --color-gold-edge:   #6B4A07;
+    --color-on-gold:     #1A1204;
+    --color-gold-ink:    #854D0E;
+    --color-ghost-face:   #FFFFFF;
+    --color-ghost-hover:  #F1F5F9;
+    --color-ghost-active: #E2E8F0;
+    --color-ghost-deep:   #CBD5E1;
+    --color-ghost-edge:   #94A3B8;
+    --color-link:       #0A5B9B;
+    --color-link-hover: #073F6C;
+    --nes-face: #FFFFFF;
+    --nes-ink:  #212529;
+    --color-ink:       #0F172A;
+    --color-ink-muted: #475569;
+    --color-ink-dim:   #64748B;
+    --color-border:       #CBD5E1;
+    --color-border-hover: #94A3B8;
+    --color-ok:    #15803D;
+    --color-warn:  #854D0E;
+    --color-error: #B91C1C;
+    --color-beginner:     #15803D;
+    --color-intermediate: #854D0E;
+    --color-advanced:     #B91C1C;
+    --color-bg-blur: rgba(248, 250, 252, 0.85);
+  }
+}

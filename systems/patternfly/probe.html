@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #92C5F9;
+  --color-secondary: #C7C7C7;
+  --color-tertiary: #B6A6E9;
+  --color-neutral: #292929;
+  --color-background: #151515;
+  --color-text: #FFFFFF;
+  --color-ink: #FFFFFF;
+  --color-surface: #1F1F1F;
+  --color-border: #383838;
+  --color-onPrimary: #003366;
+  --color-bgPage: #151515;
+  --color-bgRaised: #292929;
+  --color-bgInverse: #F2F2F2;
+  --color-rowStripe: #292929;
+  --color-rowHover: #383838;
+  --color-rowSelected: #003366;
+  --color-textSubtle: #C7C7C7;
+  --color-textInverse: #151515;
+  --color-textDisabled: #707070;
+  --color-link: #92C5F9;
+  --color-borderStrong: #4D4D4D;
+  --color-borderBold: #707070;
+  --color-brandHover: #B9DAFC;
+  --color-brandClicked: #E0F0FF;
+  --color-brandSubtle: #003366;
+  --color-statusDanger: #F9A8A8;
+  --color-statusSuccess: #AFDC8F;
+  --color-statusInfo: #B6A6E9;
+  --color-statusWarningText: #F8AE54;
+  --color-statusWarningIcon: #F8AE54;
+  --color-statusDangerBg: #5F0000;
+  --color-statusSuccessBg: #183301;
+  --color-statusInfoBg: #1B0D33;
+  --color-statusWarningBg: #4D1F00;
+  --color-numUp: #AFDC8F;
+  --color-numDown: #F9A8A8;
+  --color-focus: #92C5F9;
+  --color-lightBackground: #FFFFFF;
+  --color-lightText: #151515;
+  --color-lightPrimary: #0066CC;
+  --color-lightStatusWarningText: #9E4A06;
+  --color-lightStatusWarningIcon: #DCA614;
+  --rounded-none: 0px;
+  --rounded-tiny: 4px;
+  --rounded-small: 6px;
+  --rounded-float: 10px;
+  --rounded-medium: 16px;
+  --rounded-large: 24px;
+  --rounded-full: 999px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #151515;
+  color: #FFFFFF;
+  font-family: "system-ui", system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: "system-ui", system-ui, sans-serif; font-size: 2.25rem; font-weight: 600; line-height: 1.3; }
+[data-typo="h2"] { font-family: "system-ui", system-ui, sans-serif; font-size: 1.25rem; font-weight: 400; line-height: 1.3; }
+[data-typo="h3"] { font-family: "system-ui", system-ui, sans-serif; font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
+[data-typo="h4"] { font-family: "system-ui", system-ui, sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.3; }
+[data-typo="body-md"] { font-family: "system-ui", system-ui, sans-serif; font-size: 0.875rem; font-weight: 400; line-height: 1.5; }
+[data-typo="body-sm"] { font-family: "system-ui", system-ui, sans-serif; font-size: 0.75rem; font-weight: 400; line-height: 1.5; }
+[data-typo="ui-label"] { font-family: "system-ui", system-ui, sans-serif; font-size: 0.75rem; font-weight: 600; line-height: 1.5; }
+[data-typo="code"] { font-family: "monospace", system-ui, sans-serif; font-size: 0.75rem; font-weight: 400; line-height: 1.5; }
+[data-typo="link"] { font-family: "system-ui", system-ui, sans-serif; font-size: 0.875rem; font-weight: 400; line-height: 1.5; }
+[data-comp="button"] { background-color: #92C5F9; color: #003366; border-radius: 6px; padding: 24px; font-size: 0.75rem; font-family: "system-ui", system-ui, sans-serif; font-weight: 600; }
+[data-comp="button-primary"] { background-color: #92C5F9; color: #003366; border-radius: 6px; padding: 24px; font-size: 0.75rem; font-family: "system-ui", system-ui, sans-serif; font-weight: 600; }
+[data-comp="button-secondary"] { background-color: #1F1F1F; color: #92C5F9; border-radius: 6px; padding: 24px; font-size: 0.75rem; font-family: "system-ui", system-ui, sans-serif; font-weight: 600; }
+[data-comp="table"] { background-color: #1F1F1F; color: #FFFFFF; border-radius: 0px; padding: 16px; font-size: 0.875rem; font-family: "system-ui", system-ui, sans-serif; font-weight: 400; }
+[data-comp="table-header"] { background-color: #1F1F1F; color: #FFFFFF; border-radius: 0px; padding: 16px; }
+[data-comp="table-row-stripe"] { background-color: #292929; color: #FFFFFF; border-radius: 0px; padding: 16px; }
+[data-comp="card"] { background-color: #1F1F1F; color: #FFFFFF; border-radius: 0px; padding: 16px; }
+[data-comp="panel"] { background-color: #1F1F1F; color: #FFFFFF; border-radius: 0px; padding: 16px; }
+[data-comp="input"] { background-color: #1F1F1F; color: #FFFFFF; border-radius: 6px; padding: 16px; }
+[data-comp="tag"] { background-color: #292929; color: #C7C7C7; border-radius: 999px; padding: 8px; }
+[data-comp="dialogue"] { background-color: #1F1F1F; color: #FFFFFF; border-radius: 10px; padding: 4px; }
+[data-comp="link"] { color: #92C5F9; font-size: 0.875rem; font-family: "system-ui", system-ui, sans-serif; font-weight: 400; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+/* ⚠ 選擇器並列驗證探針頁的 class 與本份的 .pl-* class（G-21）。
+   只寫 .pl-* 的話，探針頁用的是 .panel / .btn / .card / .input，
+   特徵會被判定成「有寫但沒生效」。
+   🔴 值為**深色主題**（原站預設），淺色見 tokens/colors.css 的 .pl-theme-light。 */
+
+/* ---- 一、直角是預設：表格與面板一律不加圓角 ---- */
+.panel, .card, .pl-panel, .pl-table {
+  border-radius: 0;
+  background: #1F1F1F;
+  border: 1px solid #383838;
+}
+
+/* ---- 二、分層靠邊框，狀態靠線寬升階（無陰影可用）---- */
+.input, .pl-input {
+  border: 1px solid #707070;
+  border-radius: 6px;
+  padding: 8px 16px;
+  background: #1F1F1F;
+  color: #FFFFFF;
+}
+.input:hover, .pl-input:hover { border-width: 2px; }
+
+/* ---- 三、按鈕：水平內距比垂直高兩階（24px vs 8px）----
+   🔴 實測原站 primary 按鈕帶 radial-gradient 的 ripple，
+      這裡寫在 .btn / .gds-button 上（探針頁用的選擇器），
+      不是只寫 .pl-btn--primary —— 否則會被判定「有寫但沒生效」。 */
+.btn, .gds-button, .pl-btn--primary {
+  padding: 8px 24px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background-color: #92C5F9;
+  color: #003366;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-image: radial-gradient(circle, rgba(0,0,0,0) 1%, rgba(31,31,31,0.15) 2%);
+  background-position: center;
+  background-size: 15000%;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+.btn:active, .gds-button:active, .pl-btn--primary:active {
+  background-size: 100%;
+  transition: background-size 0s;
+}
+.btn:hover, .gds-button:hover, .pl-btn--primary:hover { background-color: #B9DAFC; }
+.btn:focus-visible, .pl-btn:focus-visible {
+  outline: 2px solid #92C5F9;
+  outline-offset: 1px;
+}
+
+/* 次級按鈕是透明底 + 品牌色框（不是灰底）*/
+.pl-btn--secondary {
+  background: transparent;
+  color: #92C5F9;
+  border-color: #92C5F9;
+}
+
+/* ---- 四、浮層是唯一有陰影的地方 ---- */
+.dialogue, .pl-menu {
+  border-radius: 10px;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.5);
+  padding: 4px;
+  background: #1F1F1F;
+  border: 1px solid #383838;
+  transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---- 五、資料表格：邊框合併、數字等寬右對齊 ---- */
+table, .pl-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.875rem;
+}
+thead th, .pl-table__th {
+  text-align: left;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-bottom: 1px solid #4D4D4D;
+  white-space: nowrap;
+}
+tbody td, .pl-table__td {
+  padding: 8px 16px;
+  border-bottom: 1px solid #383838;
+  line-height: 1.4;
+}
+tbody tr:hover { background: #383838; }
+
+/* 🔴 數字欄必須等寬 + 右對齊，否則小數點對不齊 */
+.pl-table__td--num, .pl-table__th--num, .pl-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* ---- 六、標籤用膠囊，是全份唯一的圓角極端 ---- */
+.tag, .pl-label {
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  border: 1px solid transparent;
+  background: #292929;
+  color: #C7C7C7;
+}
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#92C5F9"></i><b>primary</b><code>#92C5F9</code></div>
+<div class="sw"><i style="background:#C7C7C7"></i><b>secondary</b><code>#C7C7C7</code></div>
+<div class="sw"><i style="background:#B6A6E9"></i><b>tertiary</b><code>#B6A6E9</code></div>
+<div class="sw"><i style="background:#292929"></i><b>neutral</b><code>#292929</code></div>
+<div class="sw"><i style="background:#151515"></i><b>background</b><code>#151515</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>text</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>ink</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#1F1F1F"></i><b>surface</b><code>#1F1F1F</code></div>
+<div class="sw"><i style="background:#383838"></i><b>border</b><code>#383838</code></div>
+<div class="sw"><i style="background:#003366"></i><b>onPrimary</b><code>#003366</code></div>
+<div class="sw"><i style="background:#151515"></i><b>bgPage</b><code>#151515</code></div>
+<div class="sw"><i style="background:#292929"></i><b>bgRaised</b><code>#292929</code></div>
+<div class="sw"><i style="background:#F2F2F2"></i><b>bgInverse</b><code>#F2F2F2</code></div>
+<div class="sw"><i style="background:#292929"></i><b>rowStripe</b><code>#292929</code></div>
+<div class="sw"><i style="background:#383838"></i><b>rowHover</b><code>#383838</code></div>
+<div class="sw"><i style="background:#003366"></i><b>rowSelected</b><code>#003366</code></div>
+<div class="sw"><i style="background:#C7C7C7"></i><b>textSubtle</b><code>#C7C7C7</code></div>
+<div class="sw"><i style="background:#151515"></i><b>textInverse</b><code>#151515</code></div>
+<div class="sw"><i style="background:#707070"></i><b>textDisabled</b><code>#707070</code></div>
+<div class="sw"><i style="background:#92C5F9"></i><b>link</b><code>#92C5F9</code></div>
+<div class="sw"><i style="background:#4D4D4D"></i><b>borderStrong</b><code>#4D4D4D</code></div>
+<div class="sw"><i style="background:#707070"></i><b>borderBold</b><code>#707070</code></div>
+<div class="sw"><i style="background:#B9DAFC"></i><b>brandHover</b><code>#B9DAFC</code></div>
+<div class="sw"><i style="background:#E0F0FF"></i><b>brandClicked</b><code>#E0F0FF</code></div>
+<div class="sw"><i style="background:#003366"></i><b>brandSubtle</b><code>#003366</code></div>
+<div class="sw"><i style="background:#F9A8A8"></i><b>statusDanger</b><code>#F9A8A8</code></div>
+<div class="sw"><i style="background:#AFDC8F"></i><b>statusSuccess</b><code>#AFDC8F</code></div>
+<div class="sw"><i style="background:#B6A6E9"></i><b>statusInfo</b><code>#B6A6E9</code></div>
+<div class="sw"><i style="background:#F8AE54"></i><b>statusWarningText</b><code>#F8AE54</code></div>
+<div class="sw"><i style="background:#F8AE54"></i><b>statusWarningIcon</b><code>#F8AE54</code></div>
+<div class="sw"><i style="background:#5F0000"></i><b>statusDangerBg</b><code>#5F0000</code></div>
+<div class="sw"><i style="background:#183301"></i><b>statusSuccessBg</b><code>#183301</code></div>
+<div class="sw"><i style="background:#1B0D33"></i><b>statusInfoBg</b><code>#1B0D33</code></div>
+<div class="sw"><i style="background:#4D1F00"></i><b>statusWarningBg</b><code>#4D1F00</code></div>
+<div class="sw"><i style="background:#AFDC8F"></i><b>numUp</b><code>#AFDC8F</code></div>
+<div class="sw"><i style="background:#F9A8A8"></i><b>numDown</b><code>#F9A8A8</code></div>
+<div class="sw"><i style="background:#92C5F9"></i><b>focus</b><code>#92C5F9</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>lightBackground</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#151515"></i><b>lightText</b><code>#151515</code></div>
+<div class="sw"><i style="background:#0066CC"></i><b>lightPrimary</b><code>#0066CC</code></div>
+<div class="sw"><i style="background:#9E4A06"></i><b>lightStatusWarningText</b><code>#9E4A06</code></div>
+<div class="sw"><i style="background:#DCA614"></i><b>lightStatusWarningIcon</b><code>#DCA614</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h4</span><span data-typo="h4">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body-md</span><span data-typo="body-md">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body-sm</span><span data-typo="body-sm">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">ui-label</span><span data-typo="ui-label">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">code</span><span data-typo="code">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">link</span><span data-typo="link">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button</span><span data-comp="button" class="chip">button</span></div>
+<div class="row"><span class="label">button-primary</span><span data-comp="button-primary" class="chip">button-primary</span></div>
+<div class="row"><span class="label">button-secondary</span><span data-comp="button-secondary" class="chip">button-secondary</span></div>
+<div class="row"><span class="label">table</span><span data-comp="table" class="chip">table</span></div>
+<div class="row"><span class="label">table-header</span><span data-comp="table-header" class="chip">table-header</span></div>
+<div class="row"><span class="label">table-row-stripe</span><span data-comp="table-row-stripe" class="chip">table-row-stripe</span></div>
+<div class="row"><span class="label">card</span><span data-comp="card" class="chip">card</span></div>
+<div class="row"><span class="label">panel</span><span data-comp="panel" class="chip">panel</span></div>
+<div class="row"><span class="label">input</span><span data-comp="input" class="chip">input</span></div>
+<div class="row"><span class="label">tag</span><span data-comp="tag" class="chip">tag</span></div>
+<div class="row"><span class="label">dialogue</span><span data-comp="dialogue" class="chip">dialogue</span></div>
+<div class="row"><span class="label">link</span><span data-comp="link" class="chip">link</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

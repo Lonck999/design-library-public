@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer Ladder — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 這個範例頁自己的版面樣式。
+     刻意宣告成新的一層並放在最後，示範「擴充不必改既有檔案」：
+     只要把新層宣告在層序最後，它就贏得過 bundle 內所有層。 */
+  @layer ll.demo {
+    body {
+      padding: var(--ll-space-xl) var(--ll-space-l);
+      max-inline-size: 1100px;
+      margin-inline: auto;
+    }
+
+    .demo-block + .demo-block {
+      margin-block-start: var(--ll-space-4xl);
+    }
+
+    .demo-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--ll-space-s);
+      padding-block-end: var(--ll-space-s);
+      margin-block-end: var(--ll-space-l);
+      border-block-end: var(--ll-border-width-s) solid var(--ll-color-surface-border);
+    }
+
+    .demo-head h2 {
+      font-size: var(--ll-font-size-l);
+      margin: 0;
+    }
+
+    .demo-note {
+      font-family: var(--ll-font-family-code);
+      font-size: var(--ll-font-size-xs);
+      color: var(--ll-color-text-quiet);
+      max-inline-size: 62ch;
+      line-height: 1.7;
+    }
+
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--ll-space-s);
+      margin-block-end: var(--ll-space-m);
+    }
+
+    .demo-label {
+      font-family: var(--ll-font-family-code);
+      font-size: var(--ll-font-size-2xs);
+      color: var(--ll-color-text-quiet);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-block: var(--ll-space-m) var(--ll-space-2xs);
+    }
+
+    .demo-grid-3 {
+      display: grid;
+      gap: var(--ll-space-m);
+      grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    }
+
+    /* 色階展示 */
+    .demo-ladder {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 2px;
+      margin-block-end: var(--ll-space-xs);
+    }
+
+    .demo-step {
+      aspect-ratio: 1 / 1.4;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-block-end: 4px;
+      font-family: var(--ll-font-family-code);
+      font-size: 9px;
+    }
+
+    .demo-hue-name {
+      font-family: var(--ll-font-family-code);
+      font-size: var(--ll-font-size-xs);
+      color: var(--ll-color-text-quiet);
+      margin-block-end: var(--ll-space-3xs);
+    }
+
+    /* 三軸網格展示 */
+    .demo-axis {
+      display: grid;
+      grid-template-columns: auto repeat(3, 1fr);
+      gap: var(--ll-space-2xs);
+      align-items: center;
+      font-family: var(--ll-font-family-code);
+      font-size: var(--ll-font-size-xs);
+    }
+
+    .demo-axis-cell {
+      padding: var(--ll-space-xs);
+      border-radius: var(--ll-border-radius-s);
+      text-align: center;
+    }
+
+    .demo-axis-head {
+      color: var(--ll-color-text-quiet);
+      text-align: center;
+    }
+
+    .demo-axis-row-head {
+      color: var(--ll-color-text-quiet);
+      padding-inline-end: var(--ll-space-xs);
+      text-align: end;
+    }
+
+    /* 容器查詢示範：兩個寬度不同的容器放同一張卡 */
+    .demo-container-pair {
+      display: grid;
+      gap: var(--ll-space-l);
+      grid-template-columns: 1fr;
+    }
+
+    @container ll-page (width >= 48rem) {
+      .demo-container-pair {
+        grid-template-columns: 1fr 13rem;
+      }
+    }
+
+    .demo-container-box {
+      container-type: inline-size;
+      border: 1px dashed var(--ll-color-neutral-border-normal);
+      padding: var(--ll-space-xs);
+      border-radius: var(--ll-border-radius-m);
+    }
+
+    .demo-caption {
+      font-family: var(--ll-font-family-code);
+      font-size: var(--ll-font-size-2xs);
+      color: var(--ll-color-text-quiet);
+      margin-block-start: var(--ll-space-2xs);
+    }
+
+    .demo-layers {
+      font-family: var(--ll-font-family-code);
+      font-size: var(--ll-font-size-xs);
+      line-height: 1.9;
+      background-color: var(--ll-color-surface-sunken);
+      border-radius: var(--ll-border-radius-m);
+      padding: var(--ll-space-m);
+      overflow-x: auto;
+      margin: 0;
+    }
+
+    .demo-toggle {
+      position: fixed;
+      inset-block-start: var(--ll-space-m);
+      inset-inline-end: var(--ll-space-m);
+      z-index: 10;
+    }
+  }
+</style>
+</head>
+<body class="ll-page">
+
+<button class="ll-btn ll-btn-s demo-toggle" id="theme-toggle" type="button">切換深淺</button>
+
+<header class="demo-block">
+  <h1>Layer Ladder</h1>
+  <p class="demo-note">
+    語意 × 角色 × 強度 的三軸 token 網格，覆蓋權由八層具名層的先後順序決定。<br>
+    拆解自 webawesome.com（2026-09-19 擷取）· 風格分類 cascade-layered（第 2 份）
+  </p>
+</header>
+
+<!-- ============ 層序 ============ -->
+<section class="demo-block">
+  <div class="demo-head">
+    <h2>① 八層層序</h2>
+    <span class="demo-note">一行宣告完，後面的層贏</span>
+  </div>
+  <pre class="demo-layers">@layer ll.native, ll.base, ll.utilities, ll.color-palette,
+       ll.color-variant, ll.theme, ll.theme-dimension, ll.theme-overrides;</pre>
+  <p class="demo-note" style="margin-block-start: var(--ll-space-s)">
+    注意 utilities 在第 3 層（很前面）—— 工具類不是最強的，
+    最終覆蓋權留給 theme-overrides。「叫 utilities 就能蓋掉一切」是錯的直覺。
+  </p>
+</section>
+
+<!-- ============ 層序實證 ============ -->
+<section class="demo-block">
+  <div class="demo-head">
+    <h2>② 層序實證：一個 class 蓋掉兩個 class</h2>
+    <span class="demo-note">特異性完全不參與比較</span>
+  </div>
+  <p class="demo-note">
+    下面兩張卡的標題，樣式來源分別是：<br>
+    左：<code>.ll-card .ll-card-title</code>（0-2-0，在 ll.theme）<br>
+    右：同上 ＋ <code>.ll-u-quiet-text</code>（0-1-0，在 ll.theme-overrides）<br>
+    <strong>右邊贏了</strong>，因為它的層在後面 —— 在靠特異性的系統裡這不可能成立。
+  </p>
+  <div class="demo-grid-3" style="margin-block-start: var(--ll-space-m)">
+    <article class="ll-card">
+      <h3 class="ll-card-title">標題（0-2-0 勝）</h3>
+      <p class="ll-card-body">這個標題用 ll.theme 的 text-loud 顏色。</p>
+    </article>
+    <article class="ll-card">
+      <h3 class="ll-card-title ll-u-quiet-text">標題（0-1-0 勝）</h3>
+      <p class="ll-card-body">加了一個 class，被後面的層蓋掉了。</p>
+    </article>
+    <article class="ll-card ll-u-flat ll-u-square">
+      <h3 class="ll-card-title">無陰影＋方角</h3>
+      <p class="ll-card-body">兩個工具類分別蓋掉 box-shadow 與 border-radius。</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 色階 ============ -->
+<section class="demo-block">
+  <div class="demo-head">
+    <h2>③ 11 階明度階梯</h2>
+    <span class="demo-note">階名即明度（95 最亮 → 05 最暗）</span>
+  </div>
+
+  <div class="demo-hue-name">orange（key 60 → 疊字用 orange-10）</div>
+  <div class="demo-ladder">
+    <div class="demo-step" style="background:var(--ll-orange-95);color:var(--ll-orange-10)">95</div>
+    <div class="demo-step" style="background:var(--ll-orange-90);color:var(--ll-orange-10)">90</div>
+    <div class="demo-step" style="background:var(--ll-orange-80);color:var(--ll-orange-10)">80</div>
+    <div class="demo-step" style="background:var(--ll-orange-70);color:var(--ll-orange-10)">70</div>
+    <div class="demo-step" style="background:var(--ll-orange-60);color:var(--ll-orange-10)">60</div>
+    <div class="demo-step" style="background:var(--ll-orange-50);color:#fff">50</div>
+    <div class="demo-step" style="background:var(--ll-orange-40);color:#fff">40</div>
+    <div class="demo-step" style="background:var(--ll-orange-30);color:#fff">30</div>
+    <div class="demo-step" style="background:var(--ll-orange-20);color:#fff">20</div>
+    <div class="demo-step" style="background:var(--ll-orange-10);color:#fff">10</div>
+    <div class="demo-step" style="background:var(--ll-orange-05);color:#fff">05</div>
+  </div>
+
+  <div class="demo-hue-name">gray（key 40 → 疊字用 white）</div>
+  <div class="demo-ladder">
+    <div class="demo-step" style="background:var(--ll-gray-95);color:var(--ll-gray-10)">95</div>
+    <div class="demo-step" style="background:var(--ll-gray-90);color:var(--ll-gray-10)">90</div>
+    <div class="demo-step" style="background:var(--ll-gray-80);color:var(--ll-gray-10)">80</div>
+    <div class="demo-step" style="background:var(--ll-gray-70);color:var(--ll-gray-10)">70</div>
+    <div class="demo-step" style="background:var(--ll-gray-60);color:var(--ll-gray-05)">60</div>
+    <div class="demo-step" style="background:var(--ll-gray-50);color:#ffffff">50</div>
+    <div class="demo-step" style="background:var(--ll-gray-40);color:#fff">40</div>
+    <div class="demo-step" style="background:var(--ll-gray-30);color:#fff">30</div>
+    <div class="demo-step" style="background:var(--ll-gray-20);color:#fff">20</div>
+    <div class="demo-step" style="background:var(--ll-gray-10);color:#fff">10</div>
+    <div class="demo-step" style="background:var(--ll-gray-05);color:#fff">05</div>
+  </div>
+
+  <div class="demo-hue-name">yellow（key 80 —— 唯一 key ≥ 60 的暖色，疊字是深棕不是白）</div>
+  <div class="demo-ladder">
+    <div class="demo-step" style="background:var(--ll-yellow-95);color:var(--ll-yellow-10)">95</div>
+    <div class="demo-step" style="background:var(--ll-yellow-90);color:var(--ll-yellow-10)">90</div>
+    <div class="demo-step" style="background:var(--ll-yellow-80);color:var(--ll-yellow-10)">80</div>
+    <div class="demo-step" style="background:var(--ll-yellow-70);color:var(--ll-yellow-10)">70</div>
+    <div class="demo-step" style="background:var(--ll-yellow-60);color:var(--ll-yellow-10)">60</div>
+    <div class="demo-step" style="background:var(--ll-yellow-50);color:#fff">50</div>
+    <div class="demo-step" style="background:var(--ll-yellow-40);color:#fff">40</div>
+    <div class="demo-step" style="background:var(--ll-yellow-30);color:#fff">30</div>
+    <div class="demo-step" style="background:var(--ll-yellow-20);color:#fff">20</div>
+    <div class="demo-step" style="background:var(--ll-yellow-10);color:#fff">10</div>
+    <div class="demo-step" style="background:var(--ll-yellow-05);color:#fff">05</div>
+  </div>
+
+  <p class="demo-note" style="margin-block-start: var(--ll-space-s)">
+    每條色階都記著 key（最飽和的是第幾階）。原站用
+    <code>clamp(0, 60 - key, 1)</code> 把它壓成 0 或 1，
+    再用 <code>color-mix()</code> 自動選黑字或白字 —— 純 CSS 的 if。
+  </p>
+</section>
+
+<!-- ============ 三軸 ============ -->
+<section class="demo-block">
+  <div class="demo-head">
+    <h2>④ 語意 × 角色 × 強度</h2>
+    <span class="demo-note">任何一格都拼得出來</span>
+  </div>
+  <div class="demo-axis">
+    <span></span>
+    <span class="demo-axis-head">quiet</span>
+    <span class="demo-axis-head">normal</span>
+    <span class="demo-axis-head">loud</span>
+
+    <span class="demo-axis-row-head">brand</span>
+    <span class="demo-axis-cell" style="background:var(--ll-color-brand-fill-quiet);color:var(--ll-color-brand-on-quiet)">fill-quiet</span>
+    <span class="demo-axis-cell" style="background:var(--ll-color-brand-fill-normal);color:var(--ll-color-brand-on-normal)">fill-normal</span>
+    <span class="demo-axis-cell" style="background:var(--ll-color-brand-fill-loud);color:var(--ll-color-brand-on-loud)">fill-loud</span>
+
+    <span class="demo-axis-row-head">neutral</span>
+    <span class="demo-axis-cell" style="background:var(--ll-color-neutral-fill-quiet);color:var(--ll-color-neutral-on-quiet)">fill-quiet</span>
+    <span class="demo-axis-cell" style="background:var(--ll-color-neutral-fill-normal);color:var(--ll-color-neutral-on-normal)">fill-normal</span>
+    <span class="demo-axis-cell" style="background:var(--ll-color-neutral-fill-loud);color:var(--ll-color-neutral-on-loud)">fill-loud</span>
+
+    <span class="demo-axis-row-head">success</span>
+    <span class="demo-axis-cell" style="background:var(--ll-color-success-fill-quiet);color:var(--ll-color-success-on-quiet)">fill-quiet</span>
+    <span class="demo-axis-cell" style="background:var(--ll-color-success-fill-normal);color:var(--ll-color-success-on-quiet)">fill-normal</span>
+    <span class="demo-axis-cell" style="background:var(--ll-color-success-fill-loud);color:var(--ll-color-success-on-loud)">fill-loud</span>
+
+    <span class="demo-axis-row-head">warning</span>
+    <span class="demo-axis-cell" style="background:var(--ll-color-warning-fill-quiet);color:var(--ll-color-warning-on-quiet)">fill-quiet</span>
+    <span class="demo-axis-cell" style="background:var(--ll-color-warning-fill-normal);color:var(--ll-color-warning-on-quiet)">fill-normal</span>
+    <span class="demo-axis-cell" style="background:var(--ll-color-warning-fill-loud);color:var(--ll-color-warning-on-loud)">fill-loud</span>
+
+    <span class="demo-axis-row-head">danger</span>
+    <span class="demo-axis-cell" style="background:var(--ll-color-danger-fill-quiet);color:var(--ll-color-danger-on-quiet)">fill-quiet</span>
+    <span class="demo-axis-cell" style="background:var(--ll-color-danger-fill-normal);color:var(--ll-color-danger-on-quiet)">fill-normal</span>
+    <span class="demo-axis-cell" style="background:var(--ll-color-danger-fill-loud);color:var(--ll-color-danger-on-loud)">fill-loud</span>
+  </div>
+</section>
+
+<!-- ============ 按鈕 ============ -->
+<section class="demo-block">
+  <div class="demo-head">
+    <h2>⑤ 按鈕：語意與強度各自獨立</h2>
+    <span class="demo-note">不寫 .ll-btn-danger-loud 這種組合 class</span>
+  </div>
+
+  <p class="demo-label">強度（中性語意）</p>
+  <div class="demo-row">
+    <button class="ll-btn" type="button">預設</button>
+    <button class="ll-btn ll-loud" type="button">loud</button>
+    <button class="ll-btn ll-outline" type="button">outline</button>
+    <button class="ll-btn ll-quiet" type="button">quiet</button>
+    <button class="ll-btn" type="button" disabled>disabled</button>
+  </div>
+
+  <p class="demo-label">語意 × loud</p>
+  <div class="demo-row">
+    <button class="ll-btn ll-brand ll-loud" type="button">brand</button>
+    <button class="ll-btn ll-success ll-loud" type="button">success</button>
+    <button class="ll-btn ll-warning ll-loud" type="button">warning</button>
+    <button class="ll-btn ll-danger ll-loud" type="button">danger</button>
+  </div>
+
+  <p class="demo-label">語意 × 預設（quiet 底）</p>
+  <div class="demo-row">
+    <button class="ll-btn ll-brand" type="button">brand</button>
+    <button class="ll-btn ll-success" type="button">success</button>
+    <button class="ll-btn ll-warning" type="button">warning</button>
+    <button class="ll-btn ll-danger" type="button">danger</button>
+  </div>
+
+  <p class="demo-label">尺寸（吃 --ll-space-scale）</p>
+  <div class="demo-row">
+    <button class="ll-btn ll-btn-s ll-brand ll-loud" type="button">small</button>
+    <button class="ll-btn ll-brand ll-loud" type="button">medium</button>
+    <button class="ll-btn ll-btn-l ll-brand ll-loud" type="button">large</button>
+    <button class="ll-btn ll-brand ll-loud ll-u-pill" type="button">pill</button>
+  </div>
+</section>
+
+<!-- ============ 旋鈕 ============ -->
+<section class="demo-block">
+  <div class="demo-head">
+    <h2>⑥ 一個旋鈕縮放整組</h2>
+    <span class="demo-note">三個容器只各改 1~2 個數字</span>
+  </div>
+  <div class="demo-grid-3">
+    <div class="ll-compact">
+      <p class="demo-label">.ll-compact（space-scale: 0.75）</p>
+      <div class="ll-card">
+        <h3 class="ll-card-title">緊湊</h3>
+        <p class="ll-card-body">間距全部縮到 0.75 倍。</p>
+        <div class="ll-cluster">
+          <button class="ll-btn ll-brand ll-loud" type="button">動作</button>
+          <span class="ll-badge">標籤</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="demo-label">預設（scale: 1）</p>
+      <div class="ll-card">
+        <h3 class="ll-card-title">預設</h3>
+        <p class="ll-card-body">未調整，所有 scale 都是 1。</p>
+        <div class="ll-cluster">
+          <button class="ll-btn ll-brand ll-loud" type="button">動作</button>
+          <span class="ll-badge">標籤</span>
+        </div>
+      </div>
+    </div>
+    <div class="ll-comfortable">
+      <p class="demo-label">.ll-comfortable（1.25 ＋ 圓角 1.5）</p>
+      <div class="ll-card">
+        <h3 class="ll-card-title">寬鬆</h3>
+        <p class="ll-card-body">間距與圓角同時放大。</p>
+        <div class="ll-cluster">
+          <button class="ll-btn ll-brand ll-loud" type="button">動作</button>
+          <span class="ll-badge">標籤</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 容器查詢 ============ -->
+<section class="demo-block">
+  <div class="demo-head">
+    <h2>⑦ 容器查詢：同一張卡，兩種寬度</h2>
+    <span class="demo-note">換版取決於容器，不是視窗</span>
+  </div>
+  <p class="demo-note">
+    下面兩張卡的 HTML <strong>完全相同</strong>，只是被放進寬度不同的容器。
+    窄的那張自動變緊湊、標題縮小、split 改成直排 —— 視窗寬度沒有改變。
+  </p>
+  <div class="demo-container-pair" style="margin-block-start: var(--ll-space-m)">
+    <div>
+      <div class="demo-container-box">
+        <article class="ll-card">
+          <div class="ll-split">
+            <h3 class="ll-card-title">寬容器</h3>
+            <span class="ll-badge ll-success">正常</span>
+          </div>
+          <p class="ll-card-body">容器 ≥ 22rem，維持原本的間距與字級。</p>
+          <div class="ll-cluster">
+            <button class="ll-btn ll-brand ll-loud" type="button">主要動作</button>
+            <button class="ll-btn ll-quiet" type="button">次要</button>
+          </div>
+        </article>
+      </div>
+      <p class="demo-caption">容器寬度充足</p>
+    </div>
+    <div>
+      <div class="demo-container-box">
+        <article class="ll-card">
+          <div class="ll-split">
+            <h3 class="ll-card-title">窄容器</h3>
+            <span class="ll-badge ll-success">正常</span>
+          </div>
+          <p class="ll-card-body">容器 &lt; 22rem，自動改版。</p>
+          <div class="ll-cluster">
+            <button class="ll-btn ll-brand ll-loud" type="button">主要動作</button>
+            <button class="ll-btn ll-quiet" type="button">次要</button>
+          </div>
+        </article>
+      </div>
+      <p class="demo-caption">同一份 HTML，容器變窄</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 其他元件 ============ -->
+<section class="demo-block">
+  <div class="demo-head">
+    <h2>⑧ 其他元件</h2>
+    <span class="demo-note">全部只讀 token，不含寫死的顏色</span>
+  </div>
+
+  <p class="demo-label">提示條</p>
+  <div class="ll-stack">
+    <div class="ll-callout ll-brand"><div><strong>brand</strong> — 一般提示。</div></div>
+    <div class="ll-callout ll-success"><div><strong>success</strong> — 操作完成。</div></div>
+    <div class="ll-callout ll-warning"><div><strong>warning</strong> — 需要注意。</div></div>
+    <div class="ll-callout ll-danger"><div><strong>danger</strong> — 有東西壞了。</div></div>
+  </div>
+
+  <p class="demo-label">表單</p>
+  <div class="demo-grid-3">
+    <div class="ll-field">
+      <label class="ll-field-label" for="f1">名稱</label>
+      <input class="ll-input" id="f1" type="text" placeholder="請輸入…">
+      <span class="ll-field-hint">這是提示文字。</span>
+    </div>
+    <div class="ll-field">
+      <label class="ll-field-label" for="f2">電子郵件</label>
+      <input class="ll-input" id="f2" type="email" placeholder="you@example.com">
+      <span class="ll-field-hint">不會寄廣告。</span>
+    </div>
+  </div>
+
+  <p class="demo-label">徽章</p>
+  <div class="demo-row">
+    <span class="ll-badge">中性</span>
+    <span class="ll-badge ll-brand">brand</span>
+    <span class="ll-badge ll-success">success</span>
+    <span class="ll-badge ll-warning">warning</span>
+    <span class="ll-badge ll-danger">danger</span>
+    <span class="ll-badge ll-brand ll-loud">loud</span>
+    <span class="ll-badge ll-u-square">方角</span>
+  </div>
+
+  <p class="demo-label">表格</p>
+  <table class="ll-table">
+    <thead>
+      <tr><th>層</th><th>順序</th><th>放什麼</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>ll.native</td><td>1</td><td>瀏覽器預設修正</td></tr>
+      <tr><td>ll.base</td><td>2</td><td>元素預設樣式</td></tr>
+      <tr><td>ll.utilities</td><td>3</td><td>低階工具（會被元件蓋掉）</td></tr>
+      <tr><td>ll.color-palette</td><td>4</td><td>11 階色梯與 key</td></tr>
+      <tr><td>ll.color-variant</td><td>5</td><td>語意轉接變數</td></tr>
+      <tr><td>ll.theme</td><td>6</td><td>元件本體</td></tr>
+      <tr><td>ll.theme-dimension</td><td>7</td><td>尺度與容器查詢</td></tr>
+      <tr><td>ll.theme-overrides</td><td>8</td><td>強度切換與工具類（最強）</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 動效 ============ -->
+<section class="demo-block">
+  <div class="demo-head">
+    <h2>⑨ 動效是 opt-in</h2>
+    <span class="demo-note">prefers-reduced-motion: no-preference 才播</span>
+  </div>
+  <p class="demo-note">
+    原站用的是 <code>no-preference</code>（使用者沒表態才播），
+    而不是先放動畫再用 <code>reduce</code> 關掉。
+    差別在無法表達偏好的環境下：前者靜止，後者會動。
+  </p>
+  <div class="demo-row" style="margin-block-start: var(--ll-space-m)">
+    <button class="ll-btn ll-brand ll-loud" id="pulse-btn" type="button">點我看脈衝</button>
+    <span class="ll-badge ll-brand" id="pulse-badge">會脈衝的徽章</span>
+  </div>
+</section>
+
+<script>
+  // 深淺切換：只加/移除一個 class，語意軸整組換指派
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    document.body.classList.toggle('ll-light');
+  });
+
+  // 脈衝示範：加上 class 播一次，結束後移除
+  const pulseBtn = document.getElementById('pulse-btn');
+  const pulseBadge = document.getElementById('pulse-badge');
+  pulseBtn.addEventListener('click', () => {
+    pulseBadge.classList.remove('ll-is-pulsing');
+    // 強制 reflow 讓動畫可以重播
+    void pulseBadge.offsetWidth;
+    pulseBadge.classList.add('ll-is-pulsing');
+  });
+  pulseBadge.addEventListener('animationend', () => {
+    pulseBadge.classList.remove('ll-is-pulsing');
+  });
+</script>
+</body>
+</html>

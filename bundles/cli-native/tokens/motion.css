@@ -1,0 +1,103 @@
+/* ==========================================================
+   CLI Native — Motion
+
+   ⚠ 終端機的動效只有三種：閃爍、震動、轉圈。
+     沒有淡入、沒有位移、沒有捲動進場。
+
+     ⚠ 這套系統沒有進場動畫。
+       終端機的內容是「印出來」的，不是「飄進來」的。
+       加 fade-in-on-scroll 會立刻失去終端機感。
+   ========================================================== */
+
+/* ==========================================================
+   1. 游標閃爍 —— step-start 是關鍵
+
+   ⚠ step-start 不是 steps(2)：
+
+     step-start   值在區間「開始」就跳過去 —— 真正的硬切
+     steps(2)     均分兩段，仍有一次中間態
+     ease         漸變 → 變成「呼吸燈」不是游標
+
+   ⚠ 1.45s 這個週期也是刻意的。
+     比常見的 1s 慢一點，接近真實終端機的游標頻率。
+   ========================================================== */
+@keyframes cli-blink {
+  0%, 25%, 100% { opacity: 1; }
+  50%, 75%      { opacity: 0; }
+}
+.cli-caret,
+.cli-blink { animation: cli-blink 1.45s step-start infinite; }
+
+/* ==========================================================
+   2. 錯誤震動 —— 帶 rotateY 的 3D 抖動
+
+   ⚠ 加了 rotateY 才有「實體被撞到」的感覺。
+     純 translateX 看起來像滑動，不像震動。
+   ========================================================== */
+@keyframes cli-shake {
+  0%    { transform: translate(0); }
+  6.5%  { transform: translate(-4px) rotateY(-9deg); }
+  18.5% { transform: translate( 3px) rotateY( 7deg); }
+  31.5% { transform: translate(-1px) rotateY(-5deg); }
+  43.5% { transform: translate( 2px) rotateY( 3deg); }
+  50%   { transform: translate(0); }
+}
+.cli-shake,
+.cli-input.is-invalid {
+  animation: cli-shake .52s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+/* ==========================================================
+   3. 載入轉圈
+
+   ⚠ 用 ASCII 字元轉圈才對味，不要用圓形 spinner。
+      配合 .cli-spinner-ascii 用 steps() 切換字元。
+   ========================================================== */
+@keyframes cli-spin { 100% { transform: rotate(360deg); } }
+.cli-spin { animation: cli-spin 1s linear infinite; }
+
+/* ASCII 轉圈：| / - \ 四格循環，這才是終端機的做法 */
+@keyframes cli-spinner-frames {
+  0%,  24%  { content: '|'; }
+  25%, 49%  { content: '/'; }
+  50%, 74%  { content: '-'; }
+  75%, 100% { content: '\\'; }
+}
+.cli-spinner-ascii::before {
+  content: '|';
+  animation: cli-spinner-frames .4s steps(1) infinite;
+  color: var(--color-cursor);
+}
+
+/* ==========================================================
+   4. 逐字打印 —— 終端機專屬的「進場」
+
+   ⚠ 這是唯一符合終端機語彙的進場方式：
+     文字一個字一個字印出來，不是整段淡入。
+
+     steps() 的格數 = 字數，所以要用 --cli-chars 指定。
+     width 從 0 到 100%，配合 overflow: hidden 做出打字效果。
+   ========================================================== */
+@keyframes cli-type {
+  0%   { width: 0; }
+  100% { width: 100%; }
+}
+.cli-type {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  animation: cli-type calc(var(--cli-chars, 20) * .06s)
+             steps(var(--cli-chars, 20)) 1 forwards;
+}
+
+/* ==========================================================
+   5. 降級
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .cli-caret, .cli-blink { animation: none; opacity: 1; }
+  .cli-shake, .cli-input.is-invalid { animation: none; }
+  .cli-spin { animation: none; }
+  .cli-spinner-ascii::before { animation: none; content: '-'; }
+  .cli-type { animation: none; width: 100%; }
+}

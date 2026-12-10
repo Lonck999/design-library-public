@@ -1,0 +1,44 @@
+/* ══════════════════════════════════════════════════════════════
+   Stroke Ink — 色彩（light-dark 雙主題）
+   拆解自 lucide.dev（VitePress），擷取 2026-11-07。
+   來源：captures/stroke-ink/styles.css 的 :root／.dark 宣告（逐字），
+         theme-modes.json 兩輪實測（light #FFFFFF／#3C3C43、dark #1B1B1F／#DFDFD6）。
+
+   ── 主題切換 ─────────────────────────────────────────────
+   原站用 html.dark（VitePress，localStorage: vitepress-theme-appearance），
+   預設跟 OS。本份：color-scheme 跟 OS，.dark／.light 強制。
+
+   🔴 圖示沒有自己的顏色 token。
+      圖示的顏色就是它所在文字的顏色（stroke: currentColor），
+      所以這份色票裡**沒有 --si-icon-***。要改圖示色就改那段文字的 color。
+   ══════════════════════════════════════════════════════════════ */
+:root { color-scheme: light dark; }
+:root.dark, .dark { color-scheme: dark; }
+:root.light, .light { color-scheme: light; }
+
+:root {
+  --si-bg:        light-dark(#FFFFFF, #1B1B1F);   /* --vp-c-bg */
+  --si-bg-alt:    light-dark(#F6F6F7, #161618);   /* --vp-c-bg-alt：搜尋框、icon-button 底 */
+  --si-bg-soft:   light-dark(#F6F6F7, #202127);   /* --vp-c-bg-soft：卡片 */
+  --si-ink:       light-dark(#3C3C43, #DFDFD6);   /* --vp-c-text-1 */
+  --si-ink-2:     light-dark(#67676C, #98989F);   /* --vp-c-text-2：次要文字、未 hover 的圖示鈕 */
+  --si-ink-3:     light-dark(#929295, #6A6A71);   /* --vp-c-text-3：placeholder（原站值，3.1／3.2 不到 4.5，只給非必讀字）*/
+  --si-divider:   light-dark(#E2E2E3, #2E2E32);   /* --vp-c-divider：卡片邊 */
+  --si-border:    light-dark(#C2C2C4, #3C3F44);   /* --vp-c-border */
+  --si-soft:      light-dark(rgb(142 150 170 / .14), rgb(101 117 133 / .16)); /* --vp-c-default-soft：特色卡的圖示方塊 */
+  --si-alt-bg:    light-dark(#EBEBEF, #32363F);   /* --vp-button-alt-bg：Get Started 鈕 */
+
+  /* 品牌色：原站不分主題，同一組珊瑚紅 */
+  --si-brand:     #F56565;   /* --vp-c-brand／brand-3：原站 View all icons 的底 */
+  --si-brand-1:   #F67373;   /* brand-1：hover 邊、標題第一行 */
+  --si-brand-4:   #DC5A5A;
+  --si-brand-5:   #C45050;
+  /* 🔴 偏離：原站白字疊 #F56565 只有 3.03:1（14px／600 不是大字，AA 要 4.5）。
+        本份的實心按鈕改用原站自己的 brand-5（4.55:1），hover 用 brand-4 前要先確認字放大 —— 見 README「偏離」 */
+  /* 🔴 偏離（同一個理由）：原站 light 主題的連結字、logo、hero 第一行都用 brand-1 #F67373，對白底 **2.76:1** ——
+        連結是文字（要 4.5）、圖示是非文字（要 3）。本份用 accent-ink：light 走 brand-5 #C45050（4.55）、dark 維持 brand-1（6.23）。 */
+  --si-accent-ink: light-dark(#C45050, #F67373);
+  --si-accent-ink-hover: light-dark(#B04747, #FF7070);
+  --si-on-brand-bg: #C45050;
+  --si-on-brand-bg-hover: #B04747;   /* brand-5 再深 10%，白字 5.4:1 */
+}

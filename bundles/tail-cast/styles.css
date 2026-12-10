@@ -1,0 +1,17 @@
+/* ══════════════════════════════════════════════════════════════
+   Tail Cast — 單一入口
+   拆解自 Spectrum CSS Popover（opensource.adobe.com/spectrum-css），擷取 2026-11-09。
+   風格分類 silhouette-shadow —— 第 1 份（新分類）
+
+   > 影子包住的是「盒子＋尖角」這個形狀，不是盒子。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css       原站 light 主題實測色
+   2. tokens/scale.css        Source Sans 3（OFL，原站堆疊自己的退路）、尺標
+   3. components/layout.css   觸發點、選單、例頁舞台
+   4. tokens/silhouette.css   🔴 本份識別度：父層 drop-shadow ＋ SVG 尖角（必須最後）
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("tokens/silhouette.css");

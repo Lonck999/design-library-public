@@ -1,0 +1,132 @@
+/* ══════════════════════════════════════════════════════════════
+   Spring Ladder — 版面與元件外觀（不含動作；動作全在 tokens/motion.css）
+   原站 airbnb.com：搜尋膠囊（分段＋選取塊＋粉紅圓鈕）、搜尋結果頁的地圖價格標記、切換開關、會縮的頁首。
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--sl-bg);
+  color: var(--sl-ink);
+  font: 400 var(--sl-body)/var(--sl-body-lh) var(--sl-font);
+  -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: var(--sl-h1); line-height: var(--sl-h1-lh); font-weight: 600; }
+h2 { font-size: var(--sl-h2); line-height: var(--sl-h2-lh); font-weight: 500; }
+h3 { font-size: var(--sl-h3); line-height: var(--sl-h3-lh); font-weight: 500; }
+
+.sl-container { max-inline-size: var(--sl-container); margin-inline: auto; padding-inline: calc(8 * var(--sl-space)); }
+@media (max-width: 743px) { .sl-container { padding-inline: calc(6 * var(--sl-space)); } }
+
+.sl-skip { position: absolute; inset-inline-start: 16px; inset-block-start: -60px; padding: 0 14px; line-height: 36px; border-radius: var(--sl-r-8); background: var(--sl-hof); color: var(--sl-white); font-weight: 500; }
+.sl-skip:focus { inset-block-start: 16px; }
+
+/* 原站焦點：2px 底色環 ＋ 4px 主字環（interactionStates :has(input:focus-visible)，逐字）*/
+:where(a, button, [role="switch"], [tabindex]):focus-visible { outline: none; box-shadow: 0 0 0 2px var(--sl-bg), 0 0 0 4px var(--sl-focus); }
+
+/* ── 搜尋膠囊 ──────────────────────────────────────────────── */
+.sl-search {
+  position: relative; isolation: isolate;
+  display: grid; grid-template-columns: repeat(var(--sl-segs, 3), minmax(0, 1fr)) auto;
+  align-items: center;
+  inline-size: min(100%, var(--sl-bar-w)); block-size: var(--sl-bar-h);
+  margin-inline: auto;
+  border: 1px solid var(--sl-line); border-radius: var(--sl-r-bar);
+  background: var(--sl-surface);
+  box-shadow: var(--sl-elev-bar);
+}
+.sl-search[data-active] { background: var(--sl-bebe); }
+/* 選取塊：一塊白色膠囊，用 inset 的 left／right 兩條邊定位（不是 translate）——兩條邊可以各走各的曲線 */
+.sl-search__pick {
+  position: absolute; z-index: -1; inset-block: -1px;
+  inset-inline-start: var(--sl-pick-l, 0px); inset-inline-end: var(--sl-pick-r, 100%);
+  border: 1px solid var(--sl-line); border-radius: var(--sl-r-32);
+  background: var(--sl-white); box-shadow: var(--sl-elev-pick);
+  opacity: 0;
+}
+.sl-search[data-active] .sl-search__pick { opacity: 1; }
+.sl-search__seg {
+  position: relative; display: grid; gap: 2px; align-content: center;
+  block-size: 100%; min-inline-size: 0;
+  padding: 0 24px 0 32px; border: 0; border-radius: var(--sl-r-32);
+  background: transparent; color: var(--sl-ink); font: inherit; text-align: start; cursor: pointer;
+}
+.sl-search__seg + .sl-search__seg::before { content: ""; position: absolute; inset-inline-start: 0; inset-block: 25%; border-inline-start: 1px solid var(--sl-line); }
+.sl-search[data-active] .sl-search__seg::before { border-color: transparent; }
+.sl-search__seg b { font-size: 12px; line-height: 16px; font-weight: 500; }
+.sl-search__seg span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--sl-ink-soft); }
+.sl-search__go {
+  display: grid; place-items: center;
+  inline-size: var(--sl-btn); block-size: var(--sl-btn); margin-inline-end: 8px;
+  border: 0; border-radius: 50%;
+  background: var(--sl-action); color: var(--sl-on-action); cursor: pointer;
+}
+.sl-search__go:active { scale: .95; }
+.sl-search__go svg { inline-size: 16px; block-size: 16px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+@media (max-width: 743px) {
+  .sl-search__seg { padding-inline: 16px 8px; }
+  .sl-search__seg b { font-size: 11px; }
+}
+
+/* ── 地圖價格標記（原站 ProminentMarkerPill）：圓點 ＋ 會長出來的價格 ── */
+.sl-marker {
+  display: inline-flex; align-items: center; gap: 6px;
+  block-size: 34px; padding: 0 12px 0 11px;
+  border: 0; border-radius: 40px;
+  background: var(--sl-white); color: var(--sl-ink);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 2px 4px rgb(0 0 0 / .18);   /* --elevation-tertiary（逐字）*/
+  font: 600 14px/1 var(--sl-font); cursor: pointer;
+}
+.sl-marker__dot { flex: none; inline-size: 12px; block-size: 12px; border-radius: 50%; background: var(--sl-rausch); }
+.sl-marker__price {
+  overflow: hidden; white-space: nowrap;
+  inline-size: 0;                        /* 收合：只剩圓點 */
+}
+.sl-marker:hover .sl-marker__price,
+.sl-marker:focus-visible .sl-marker__price,
+.sl-marker[aria-pressed="true"] .sl-marker__price { inline-size: var(--sl-price-w, 5.5ch); }
+.sl-marker[aria-pressed="true"] { background: var(--sl-hof); color: var(--sl-white); }
+
+/* ── 切換開關（原站 [aria-checked="true"] > thumb）── */
+.sl-switch {
+  display: inline-flex; align-items: center; gap: 12px;
+  border: 0; padding: 0; background: none; color: var(--sl-ink); font: inherit; cursor: pointer;
+}
+.sl-switch__track {
+  position: relative; flex: none;
+  inline-size: 48px; block-size: 32px; border-radius: 32px;
+  background: var(--sl-bobo);
+}
+.sl-switch[aria-checked="true"] .sl-switch__track { background: var(--sl-hof); }
+.sl-switch__thumb {
+  position: absolute; inset-block-start: 2px; inset-inline-start: 2px;
+  inline-size: 28px; block-size: 28px; border-radius: 50%;
+  background: var(--sl-white); box-shadow: 0 1px 2px rgb(0 0 0 / .18);
+  translate: 0;
+}
+.sl-switch[aria-checked="true"] .sl-switch__thumb { translate: 16px; }
+.sl-switch:active .sl-switch__thumb { scale: .84; }
+.sl-switch__check { position: absolute; inset: 0; margin: auto; inline-size: 12px; block-size: 12px; fill: none; stroke: var(--sl-hof); stroke-width: 3; opacity: 0; }
+.sl-switch[aria-checked="true"] .sl-switch__check { opacity: 1; }
+[dir="rtl"] .sl-switch[aria-checked="true"] .sl-switch__thumb { translate: -16px; }
+
+/* ── 會縮的頁首（原站 font-size／line-height／gap／padding-block 共用 springs-fast）── */
+.sl-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding-block: 20px; border-block-end: 1px solid var(--sl-bebe);
+  font-size: 16px; line-height: 20px;
+}
+.sl-head[data-compact="true"] { padding-block: 10px; gap: 12px; font-size: 14px; line-height: 18px; }
+/* 字用 hof、只有圖示用 rausch —— rausch 白底 3.52，小於 16px 粗體要的 4.5（audit-render 抓到）*/
+.sl-head__logo { display: inline-flex; align-items: center; gap: 6px; color: var(--sl-ink); font-weight: 700; }
+.sl-head__logo svg { inline-size: 1.6em; block-size: 1.6em; fill: var(--sl-rausch); }
+.sl-head__tabs { display: flex; gap: inherit; }
+.sl-head__tabs a { color: var(--sl-ink-soft); text-decoration: none; }
+.sl-head__tabs a[aria-current="page"] { color: var(--sl-ink); font-weight: 500; text-decoration: underline 2px; text-underline-offset: 10px; }
+
+/* ── 高對比：陰影與底色消失，補 1px 系統色外框 ── */
+@media (forced-colors: active) {
+  .sl-search, .sl-search__pick, .sl-marker, .sl-switch__track, .sl-switch__thumb { border: 1px solid CanvasText; }
+  .sl-switch[aria-checked="true"] .sl-switch__thumb { background: Highlight; }
+  .sl-marker__dot { background: CanvasText; }
+}

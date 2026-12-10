@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pin Yield — UI kit</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<nav class="py-globalnav" aria-label="Global">
+  <a href="#">Store</a><a href="#">Mac</a><a href="#">iPad</a><a href="#">iPhone</a><a href="#">Watch</a><a href="#">Vision</a><a href="#">Support</a>
+</nav>
+<nav class="py-localnav" aria-label="Product">
+  <span class="py-localnav__title">Pin Yield</span>
+  <a class="py-localnav__link" href="#">Overview</a>
+  <a class="py-localnav__link" href="#">Tech Specs</a>
+  <a class="py-btn py-btn--sm py-btn--tertiary" href="#">Book a demo</a>
+  <a class="py-btn py-btn--sm py-btn--action" href="#">Buy</a>
+</nav>
+
+<main>
+  <section class="py-stage" data-comp="stage" aria-labelledby="py-mark">
+    <div class="py-stage__pin">
+      <div class="py-stage__photo" role="img" aria-label="Product photo placeholder"></div>
+      <div class="py-stage__scrim"></div>
+      <div class="py-stage__copy">
+        <div>
+          <h1 class="py-stage__mark" id="py-mark">Pin Yield</h1>
+          <p class="py-stage__tagline">The stage stays pinned only while the frame fits.</p>
+        </div>
+        <ul class="py-stage__ctas">
+          <li><a class="py-btn py-btn--tertiary" href="#">Book a demo</a></li>
+          <li><a class="py-btn" href="#">Buy</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-cover" aria-labelledby="py-cover-h">
+    <div class="py-cover__inner">
+      <h2 class="py-h2" id="py-cover-h">Pinning is paid for in height.</h2>
+      <p class="py-lede"><strong>Tall enough, the stage holds still</strong> under the product bar while this section slides up over it. At or below the floor, the stage lets go: it becomes ordinary content at the floor height, and this section simply follows it.</p>
+
+      <table class="py-table">
+        <caption class="py-note" style="caption-side: bottom; text-align: start; padding-block-start: 8px;">Threshold equals the floor token in every tier — the @media number and <code>--py-floor</code> are written twice and checked against each other.</caption>
+        <colgroup><col style="inline-size: 24%"><col style="inline-size: 16%"><col style="inline-size: 30%"><col style="inline-size: 30%"></colgroup>
+        <thead><tr><th scope="col">Width tier</th><th scope="col"><code>--py-floor</code></th><th scope="col">Lets go when</th><th scope="col">Stage height after letting go</th></tr></thead>
+        <tbody>
+          <tr><td>≥ 1069px</td><td>725px</td><td>height ≤ 725px</td><td>725 − 44 = 681px</td></tr>
+          <tr><td>735 – 1068px</td><td>680px</td><td>height ≤ 680px</td><td>680 − 44 = 636px</td></tr>
+          <tr><td>≤ 734px, landscape</td><td>560px</td><td>height ≤ 560px</td><td>560 − 48 = 512px</td></tr>
+          <tr><td>≤ 734px, portrait</td><td>560px</td><td>never — tightens copy spacing at ≤ 600px</td><td>stays pinned</td></tr>
+        </tbody>
+      </table>
+
+      <div class="py-tiles">
+        <article class="py-tile" data-comp="card">
+          <h3>Floor, not breakpoint</h3>
+          <p>Each width tier names the shortest viewport its composition fits. That number is the height query.</p>
+        </article>
+        <article class="py-tile" data-comp="card">
+          <h3>Tokens switch, components read</h3>
+          <p>Height branches only change <code>--py-pin</code>, <code>--py-stage-h</code>, <code>--py-pin-h</code>, <code>--py-overlap</code>.</p>
+        </article>
+        <article class="py-tile py-tile--lg" data-comp="card">
+          <h3>Shorter frame, longer scrim</h3>
+          <p>A cropped photo puts more of the subject behind the copy, so the white scrim grows from 45% to 75% at 959px tall and below.</p>
+        </article>
+      </div>
+
+      <p class="py-note" style="margin-block-start: 40px;">
+        <a href="#">Learn more about the stage</a> ·
+        <a class="py-btn py-btn--tertiary" href="#" style="margin-inline-start: 8px;">Book a demo</a>
+      </p>
+    </div>
+  </section>
+</main>
+<footer class="py-footer">Pin Yield — design-library bundle. Reference: apple.com/apple-vision-pro, captured 2026-11-25. Photo areas are placeholders.</footer>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

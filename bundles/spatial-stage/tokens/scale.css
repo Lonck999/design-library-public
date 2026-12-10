@@ -1,0 +1,74 @@
+/* Spatial Stage — 尺標 token
+ *
+ * 來源：cssbattle.dev 實測（systems/cssbattle/draft.json）
+ *   spacing.base 8　信心 0.72（樣本 11／加權 371）→ measured: true
+ *   radius.base  8　信心 0.97（樣本 6／加權 855）＋ pill
+ *   containerMaxWidth 1236px
+ *
+ * ⚠ 間距尺標實測是 [3.2, 4, 8, 9.6, 11.2, 12, 16, 24, 32, 48] ——
+ *   3.2 / 9.6 / 11.2 這三個小數是 rem×0.2 的產物（0.2rem=3.2px、
+ *   0.6rem=9.6px、0.7rem=11.2px），不是 8 的倍數。
+ *   🔴 不把它們四捨五入進 8 的階梯，那會改掉原站資料。
+ */
+:root {
+  /* 間距：8 為基數，小數階保留原值 */
+  --ss-space-3xs: 3.2px;
+  --ss-space-2xs: 4px;
+  --ss-space-xs:  8px;
+  --ss-space-sm:  9.6px;
+  --ss-space-md:  11.2px;
+  --ss-space-lg:  16px;
+  --ss-space-xl:  24px;
+  --ss-space-2xl: 32px;
+  --ss-space-3xl: 48px;
+
+  --ss-container: 1236px;
+
+  /* 圓角 */
+  --ss-radius-0:    0;
+  --ss-radius-xs:   4px;
+  --ss-radius-sm:   8px;
+  --ss-radius-md:   10px;
+  --ss-radius-lg:   16px;
+  --ss-radius-pill: 40px;
+
+  /* 🔴 深度尺標 —— 本 bundle 的主張就在這裡
+   * 實測原站 6 個 perspective 值，各自對應一種「觀看距離」：
+   *   400px  BoxModel 盒模型示範（最近，透視最誇張）
+   *   500px  .count 翻牌計數器
+   *   600px  LeaderboardPodium 3D 領獎台
+   *   650px  yw-target-wrap
+   *   800px  versus roomTile / aboutus-avatar（transform 內的 perspective()）
+   *   900px  BoxModel 外層容器
+   * 值越小＝鏡頭越近＝透視越強。這是尺標，不是隨手填的數字。
+   */
+  --ss-depth-near:   400px;
+  --ss-depth-card:   500px;
+  --ss-depth-scene:  600px;
+  --ss-depth-mid:    650px;
+  --ss-depth-tile:   800px;
+  --ss-depth-far:    900px;
+
+  /* 傾角尺標（實測 rotateX/rotateY 具角度值，取其節奏）*/
+  --ss-tilt-xs:   3deg;
+  --ss-tilt-sm:   5deg;
+  --ss-tilt-md:  10deg;
+  --ss-tilt-lg:  12deg;
+  --ss-tilt-xl:  20deg;
+  --ss-tilt-2xl: 25deg;
+  --ss-tilt-45:  45deg;
+  --ss-tilt-90:  90deg;  /* 翻面用 */
+
+  /* 陰影（實測值，含 inset 內凹邊）*/
+  --ss-shadow-inset-1: rgba(255, 255, 255, 0.1) 1px 1px 2px 0 inset;
+  --ss-shadow-inset-0: rgba(255, 255, 255, 0.1) 0 1px 2px 0 inset;
+  --ss-shadow-amb:     rgba(0, 0, 0, 0.2) 0 0 5px 0;
+  --ss-shadow-drop:    rgba(0, 0, 0, 0.2) 0 10px 5px -5px;
+
+  /* 動作（實測 transition 時長）*/
+  --ss-dur-fast: 0.125s;
+  --ss-dur-base: 0.2s;
+  --ss-dur-slow: 0.25s;
+  --ss-dur-tilt: 0.6s;
+  --ss-ease: ease;
+}

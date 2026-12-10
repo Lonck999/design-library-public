@@ -1,0 +1,108 @@
+/* ============================================================
+   Anchor Follow — 主入口
+   浮層位置由「兩軸格子座標 × 錨定關係」算出的設計系統
+
+   拆解自 https://api.example.com/components/dropdown/
+   （daisyUI 5.7.47，2026-10-03 擷取）
+   風格分類：anchored-overlay —— 這個分類的第 2 份（配額 2/2）
+
+   ============================================================
+   🔴 這份拆的是什麼、不是什麼（G-27）
+
+   拆的是：原站「方向＝兩個軸變數的乘積」這個座標系，
+           以及**錨定定位真的在線上算位置**這件事。
+   不是：  「daisyUI 的全部」（它有 60+ 元件，本份只收浮層相關的那組）。
+   也不是：一套完整的 CSS 框架 —— 這裡的 `.af-*` 是為了讀懂做法而重寫的，
+           不是 daisyUI 的子集，class 名字也刻意不同。
+
+   ============================================================
+   🔴 為什麼收這一份（配額 ＋ 實測，不是「好看」）
+
+   `status.mjs --quota` 顯示 anchored-overlay 缺 1（1/2）。
+   20+ 個候選站實測對比（scripts/_cand-anchor-2026-10-03.mjs）：
+
+       daisyui.com/components/dropdown/   anchor 維度合計 42   ← 本份
+       nerdy.dev                                          21   （已抓過，scroll-linked）
+       chrome.dev/carousel-configurator                    8
+       anchor-tool.com                                     6
+       m3 / spectrum / atlassian / polaris /
+       radix / ark / flowbite / shoelace / open-ui     全部 0~2
+
+   🔴 更關鍵的是它補的正是第 1 份（primer）的空洞 ——
+      primer 那份的 README 自己明寫「拆的是出貨 CSS 裡的階梯，
+      不是線上真的這樣飛」，實測 5 頁互動後 producers 仍為 0。
+
+      | | primer（#1）| 本份（#2）|
+      |---|---|---|
+      | 錨定線上在跑 | ❌ 0 producers | ✅ 4 producers / 4 consumers |
+      | 退路 | ✅ 6 個具名 @position-try | ❌ 0（本 bundle 補上）|
+      | 方向表達 | 具名 fallback 清單 | **兩軸變數乘積** |
+      | 浮層尺寸 | 具名尺標 | 寬度工具類 |
+
+      → 兩份合起來才是完整的 anchored-overlay：
+        一份教「退路怎麼排」，一份教「錨定真的會跟著走」。
+
+   ============================================================
+   🔴 核心機制（細節在 components/anchor.css，一定要讀那個檔）
+
+   原站只有**一條**定位宣告：
+
+       position-area: var(--anchor-v, block-end) var(--anchor-h, span-inline-end);
+
+   12 個方向類別只改這兩個變數，一行定位都不再寫。
+   → 新增方向 = 給兩個變數值，**不要再寫 position-area**。
+
+   實測線上 29 個 position-area 真值正好是兩軸的笛卡兒乘積。
+
+   ============================================================
+   🔴 錨定追隨（本份存在的理由，實測數字）
+
+   打開 popover → 捲動 120px → 量浮層與錨點各自的位移：
+
+       #changelog / --changelog   浮層 (0,-32)  錨點 (0,-32)   ✅ 相等
+       #popover-1 / --anchor-1    浮層 (0,-120) 錨點 (0,-120)  ✅ 相等
+
+   位移完全相等 ⇒ 位置由錨定關係算出。JS 定位庫命中數 = 0。
+   （scripts/_da-claims-2026-10-03.mjs）
+
+   ⚠ 同一頁上還抓到一個**反例**：`#navbar-item-5` 的
+     `position-anchor` computed 是 `normal`（沒有錨點），
+     但 `position-area: end center` 照樣宣告著 —— 捲動時位移 (0,0)。
+     🔴 那就是「只寫一半」的實物：整條 position-area 失效而畫面看不出錯。
+
+   ============================================================
+   🔴 三個不照抄原站的地方（刻意偏離，理由在各檔）
+
+   ① **補上退路**：原站 `@position-try` = 0、computed fallbacks = 0。
+      本 bundle 加了 4 個具名退路 ＋ flip-*。
+      理由：不要把原站的缺口當成「這個流派就是這樣」。
+   ② **outline 按鈕不寫死近白文字**：改用 currentColor。
+      原站那顆成立是因為躺在深藍卡片上（實測對比 4.89）。
+   ③ **停用狀態不用半透明文字**：改成不透明混色，維持可讀。
+
+   ============================================================
+   🔴 extract 的那條 contrast warning 是**量法誤報**，已查證
+
+   「1 個按鈕文字對比低於 AA」指的是 contrast 1.07 的 "More details"。
+   實測往上層找有效底色後是 **4.89（通過 AA）**——
+   它是透明底的 outline 按鈕躺在藍色卡片上，
+   而 extract 拿「白色頁面底」去比。
+   詳見 components/components.css 開頭與 KNOWN-ISSUES。
+
+   ============================================================
+   🔴 probe-theme 報的 `dualTheme: false` 也是假陰性
+
+   實測 CDP 切 `data-theme="dark"` 後 **8 個欄位真的變**
+   （base-100/200、base-content、primary、cardBg、color-scheme…）。
+   本站是完整的雙主題。詳見 tokens/colors.css。
+
+   ============================================================
+   載入順序（後面覆蓋前面）
+   ============================================================ */
+
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/fonts.css");
+@import url("components/layout.css");
+@import url("components/components.css");
+@import url("components/anchor.css");

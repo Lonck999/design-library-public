@@ -1,0 +1,42 @@
+/**
+ * Monocle Editorial — Font Definitions
+ * 
+ * 原站用 Plantin（商業字體），bundle 用開源替代 Crimson Pro。
+ * Crimson Pro 是 Google Fonts 的 OFL 授權襯線字體，
+ * 筆畫對比與 x-height 接近 Plantin。
+ */
+
+@font-face {
+  font-family: 'Crimson Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/CrimsonPro-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Crimson Pro';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/CrimsonPro-Italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Crimson Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/CrimsonPro-Bold.woff2') format('woff2');
+}
+
+:root {
+  /* 襯線：標題、內文 */
+  --font-serif: 'Crimson Pro', 'Book Antiqua', Georgia, 'Times New Roman', serif;
+  
+  /* 無襯線：按鈕、標籤、UI */
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  
+  /* 等寬：程式碼（原站沒用，但 bundle 提供） */
+  --font-mono: ui-monospace, 'SF Mono', Monaco, 'Cascadia Code', monospace;
+}

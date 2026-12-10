@@ -1,0 +1,21 @@
+/* ══════════════════════════════════════════════════════════════
+   Flyover Tier — 字型與尺寸
+   原站：內文 Open Sans、標題 Amplitude（J.P. Morgan 授權字型，不可散布）。本份用系統堆疊，見 .no-webfonts。
+   尺寸：--salt-size-base 36px、--salt-spacing-100 12px、--salt-curve-100 6px（按鈕）、
+         --salt-palette-corner 9px（浮層與清單）、--salt-size-fixed-100 1px、focus 2px dotted。
+   ══════════════════════════════════════════════════════════════ */
+.ft-provider {
+  --ft-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", sans-serif;
+  --ft-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ft-text: 16px; --ft-text-lh: 21px;   /* 原站 body／p／li computed 16px／21px */
+  --ft-small: 16px; --ft-small-w: 300;   /* 原站 <small> computed 16px／300（Salt 的 secondary 文字靠字重與色，不靠縮字級）*/
+  --ft-mono-sm: 13px;                    /* ⚠ 例頁階梯圖用，不是原站值 */
+  --ft-h1: 42px; --ft-h2: 24px;          /* 原站 h1 42／55、h2 24／32（字型換系統堆疊）*/
+  --ft-size-base: 36px;
+  --ft-space: 12px; --ft-space-half: 6px; --ft-space-2: 24px;
+  --ft-curve: 6px;
+  --ft-corner: 9px;
+  --ft-line: 1px;
+  --ft-focus-w: 2px;
+  --ft-container: 62rem;
+}

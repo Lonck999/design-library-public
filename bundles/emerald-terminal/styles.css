@@ -1,0 +1,80 @@
+/* ==========================================================
+   Emerald Terminal Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+   <link rel="stylesheet" href="components/components.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → spacing → typography → motion
+     （typography 用到 colors 與 spacing 的變數）
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/typography.css');
+@import url('./tokens/motion.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: var(--text-body-w);
+  line-height: var(--text-body-lh);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--et-base) var(--et-ease),
+              color var(--et-base) var(--et-ease);
+}
+
+html, body { max-width: 100%; overflow-x: hidden; }
+input, button, textarea, select { font-family: inherit; }
+img, svg, video { max-width: 100%; height: auto; }
+
+/* 無障礙：跳至主要內容 */
+/* 🔴 未聚焦時只設 position/left 而**沒有設 color**，
+      會落到瀏覽器預設的連結藍 #0000EE，在多數底色上對比不足。
+      因為它平常在畫面外（left:-9999px），目視截圖與人工瀏覽都看不到，
+      只有 audit-render 逐節點量對比才抓得到。
+      這是 KNOWN-ISSUES `.ce-skip` 那條 WATCH 的復發（2026-08-29 全庫掃補）。
+   通則：任何「平常在畫面外」的元件，未聚焦狀態也要把顏色設好。 */
+.ds-skip { position: absolute; left: -9999px;
+  color: var(--color-ink);
+  background: var(--color-bg);
+}
+.ds-skip:focus {
+  left: var(--space-lg); top: var(--space-lg); z-index: 99;
+  background: var(--color-brand-deep);
+  color: var(--color-on-brand);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-lg);
+  font-size: var(--text-ui);
+}
+
+/* ==========================================================
+   全域 focus
+
+   ⚠ 雙環：內圈用底色把元件切開，外圈才是綠色。
+      單環的話綠色會跟深綠按鈕糊在一起看不出來。
+   ========================================================== */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-brand);
+}
+
+::selection {
+  background: var(--color-brand-dim);
+  color: var(--color-ink);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--color-border-solid);
+  margin: var(--space-xl) 0;
+}

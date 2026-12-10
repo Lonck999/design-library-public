@@ -1,0 +1,107 @@
+/* ========================================
+   TTY Code — 動效系統
+   ========================================
+   
+   原站實測：
+   - blink: 1.45s step-start infinite（游標閃爍）
+   - shake: 0.52s cubic-bezier(0.36, 0.07, 0.19, 0.97) 1（錯誤抖動）
+   - spin: 1s linear infinite（載入旋轉）
+   
+   設計邏輯：
+   - 動效要「機械感」，不要「有機感」
+   - 用 step() 而不是 ease，讓動畫有數位質感
+   - 閃爍用 step-start，不是漸變
+*/
+
+:root {
+  /* 曲線 */
+  --ease-linear: linear;
+  --ease-step: step-start;
+  --ease-shake: cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  
+  /* 時長 */
+  --duration-instant: 0s;
+  --duration-fast: 0.15s;
+  --duration-normal: 0.3s;
+  --duration-blink: 1.45s;
+  --duration-shake: 0.52s;
+}
+
+/* 游標閃爍 */
+@keyframes tc-blink {
+  0%, 25%, 100% { opacity: 1; }
+  50%, 75% { opacity: 0; }
+}
+
+.tc-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.2em;
+  background: var(--color-accent);
+  animation: tc-blink var(--duration-blink) var(--ease-step) infinite;
+  vertical-align: middle;
+}
+
+/* 錯誤抖動 */
+@keyframes tc-shake {
+  0% { transform: translateX(0); }
+  6.5% { transform: translateX(-4px) rotateY(-9deg); }
+  18.5% { transform: translateX(3px) rotateY(7deg); }
+  31.5% { transform: translateX(-1px) rotateY(-5deg); }
+  43.5% { transform: translateX(2px) rotateY(3deg); }
+  50% { transform: translateX(0); }
+}
+
+.tc-shake {
+  animation: tc-shake var(--duration-shake) var(--ease-shake) 1;
+}
+
+/* 載入旋轉 */
+@keyframes tc-spin {
+  100% { transform: rotate(360deg); }
+}
+
+.tc-spin {
+  animation: tc-spin 1s linear infinite;
+}
+
+/* 打字機效果（可選） */
+@keyframes tc-typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.tc-typing {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: tc-typing 2s steps(40, end);
+}
+
+/* 減少動態效果 */
+@media (prefers-reduced-motion: reduce) {
+  .tc-cursor {
+    animation: none;
+    opacity: 1;
+  }
+  
+  .tc-shake {
+    animation: none;
+  }
+  
+  .tc-spin {
+    animation: none;
+  }
+  
+  .tc-typing {
+    animation: none;
+    width: auto;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

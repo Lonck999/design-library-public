@@ -1,0 +1,173 @@
+/* ==========================================================
+   Tonal Lift — Colors
+   拆解自 beercss.com（Beer CSS 5.0.3，capturedAt 2026-09-05）
+
+   ## 這套色彩系統的核心：表面不是一個顏色，是一道階梯
+
+   絕大多數設計系統只有「背景色 + 卡片色」兩層。M3 不是。
+   它把「表面」拆成 **五階色調梯**，階與階之間的差距極小
+   （light 模式 #FFFFFF → #F7F2F7 → #F2ECF1 → #ECE7EB → #E6E1E6，
+   每階只差約 2-3% 明度），用途是：
+
+     🔴 **層級靠「顏色深淺」表達，不是靠陰影。**
+
+   這是它跟 Library 裡其他 28 份資產最根本的差異：
+   neumorphism 用雙向陰影擠出層級、glassmorphism 用模糊透明疊出層級，
+   而 M3 用**同色系的微幅明度差**——元件浮得越高，色調越亮（dark 模式）
+   或越暗（light 模式）。
+
+   ⚠ 方向在深淺模式下是**相反**的，這點最容易寫錯：
+     light：越高層 → 越深（白底上疊灰）
+     dark ：越高層 → 越亮（黑底上疊白）
+   兩者的共同邏輯是「越高層，離背景越遠」。
+
+   ## 配對色（on-*）不是可選的
+
+   每個容器色都有一個對應的 `--on-*` 文字色，成對使用。
+   實測原站所有按鈕都是「container 底 + on-container 字」，
+   沒有任何一顆是自己挑的顏色組合——因為配對是預先算過對比的。
+
+     ✅ background: var(--tl-primary);  color: var(--tl-on-primary);
+     ✗ background: var(--tl-primary);  color: white;   ← 不保證過對比
+
+   實測 --tl-primary #6750A4 配 --tl-on-primary #FFFFFF = 6.44（AA）。
+   深色模式那組 #CFBCFF 配 #381E72 = 7.70（AAA）。
+   ========================================================== */
+
+:root {
+  /* ---------- 主色（primary）----------
+     #6750A4 是 M3 的基準紫，Material You 動態取色未啟用時的預設值。 */
+  --tl-primary:                    #6750A4;
+  --tl-on-primary:                 #FFFFFF;
+  --tl-primary-container:          #E9DDFF;
+  --tl-on-primary-container:       #22005D;
+
+  /* ---------- 次色（secondary）----------
+     去飽和的紫灰。用在不該搶走主色注意力的地方（chip、次要按鈕）。 */
+  --tl-secondary:                  #625B71;
+  --tl-on-secondary:               #FFFFFF;
+  --tl-secondary-container:        #E8DEF8;
+  --tl-on-secondary-container:     #1E192B;
+
+  /* ---------- 第三色（tertiary）----------
+     暖粉色，跟前兩個冷紫形成對比。M3 用它做「點綴與平衡」，
+     ⚠ 不是第三個主色，用途是打破整頁單一色相的沉悶。 */
+  --tl-tertiary:                   #7E5260;
+  --tl-on-tertiary:                #FFFFFF;
+  --tl-tertiary-container:         #FFD9E3;
+  --tl-on-tertiary-container:      #31101D;
+
+  /* ---------- 錯誤（error）----------
+     語意色在 M3 裡跟主色同構——一樣有 container 與 on-* 配對。 */
+  --tl-error:                      #BA1A1A;
+  --tl-on-error:                   #FFFFFF;
+  --tl-error-container:            #FFDAD6;
+  --tl-on-error-container:         #410002;
+
+  /* ---------- 🔴 表面色調梯（五階）----------
+     這是整套系統的識別度所在。實測原站 light 模式數值：
+
+       lowest  #FFFFFF  純白 —— 對話框、選單這種「浮在最上面」的
+       low     #F7F2F7  卡片預設底（article 用這階）
+       base    #F2ECF1  頁面主底
+       high    #ECE7EB  需要跟頁面底分離的區塊
+       highest #E6E1E6  同一頁裡層級最高的區塊
+
+     ⚠ 別把它當成「五個灰階可以隨便挑」。階數對應的是
+       **元件在 z 軸上的高度**，同一層級的元件要用同一階，
+       否則畫面會出現「說不上來哪裡怪」的不一致。 */
+  --tl-surface-container-lowest:   #FFFFFF;
+  --tl-surface-container-low:      #F7F2F7;
+  --tl-surface-container:          #F2ECF1;
+  --tl-surface-container-high:     #ECE7EB;
+  --tl-surface-container-highest:  #E6E1E6;
+
+  /* ---------- 表面與文字 ---------- */
+  --tl-surface:                    #FDF8FD;
+  --tl-on-surface:                 #1C1B1E;
+  --tl-surface-variant:            #E7E0EB;
+  --tl-on-surface-variant:         #49454E;   /* 次要文字，對 surface 8.92 */
+  --tl-surface-dim:                #DDD8DD;
+  --tl-surface-bright:             #FDF8FD;
+  --tl-background:                 #FFFBFF;
+  --tl-on-background:              #1C1B1E;
+
+  /* ---------- 輪廓 ----------
+     ⚠ 兩階不可混用：
+       --tl-outline         用在「需要被看見」的邊界（輸入框、chip 框）
+       --tl-outline-variant 用在「只是分隔」的線（divider、卡片描邊）
+     實測 outline #7A757F 對 surface 對比 4.28（達 UI 元件的 3:1 門檻），
+     outline-variant #CAC4CF 只有 1.63 —— 它**不能**拿來當輸入框的框線。 */
+  --tl-outline:                    #7A757F;
+  --tl-outline-variant:            #CAC4CF;
+
+  /* ---------- 反轉（inverse）----------
+     用於 snackbar／tooltip 這種「刻意跟頁面反差」的元件。 */
+  --tl-inverse-surface:            #313033;
+  --tl-inverse-on-surface:         #F4EFF4;
+  --tl-inverse-primary:            #CFBCFF;
+
+  /* ---------- 狀態層與遮罩 ----------
+     --tl-active 是 M3 的 state layer：hover/focus 時疊在元件上的
+     半透明灰。⚠ 它是疊加層不是底色，一定要用 rgb(… / alpha) 形式，
+     換成不透明色會蓋掉底下的容器色。 */
+  --tl-active:                     rgb(128 128 128 / .192);
+  --tl-overlay:                    rgb(0 0 0 / .5);
+  --tl-shadow:                     #000000;
+}
+
+/* ==========================================================
+   深色模式
+   ==========================================================
+   🔴 這不是把亮色反相，是另一組獨立調校過的值。
+
+   關鍵差異：深色模式的 primary 從 #6750A4 換成 #CFBCFF（更亮更淡）。
+   原因是深底上的飽和深紫會「糊掉」——M3 的規則是
+   **深色模式用低飽和、高明度的色調**，並把 on-primary 換成深色。
+
+   色調梯方向同時反轉：lowest #0F0E11 是最暗的，highest #363438 最亮。
+   ========================================================== */
+body.dark {
+  --tl-primary:                    #CFBCFF;
+  --tl-on-primary:                 #381E72;
+  --tl-primary-container:          #4F378A;
+  --tl-on-primary-container:       #E9DDFF;
+
+  --tl-secondary:                  #CBC2DB;
+  --tl-on-secondary:               #332D41;
+  --tl-secondary-container:        #4A4458;
+  --tl-on-secondary-container:     #E8DEF8;
+
+  --tl-tertiary:                   #EFB8C8;
+  --tl-on-tertiary:                #4A2532;
+  --tl-tertiary-container:         #633B48;
+  --tl-on-tertiary-container:      #FFD9E3;
+
+  --tl-error:                      #FFB4AB;
+  --tl-on-error:                   #690005;
+  --tl-error-container:            #93000A;
+  --tl-on-error-container:         #FFB4AB;
+
+  /* 色調梯：越高層越亮（與 light 模式方向相反） */
+  --tl-surface-container-lowest:   #0F0E11;
+  --tl-surface-container-low:      #1C1B1E;
+  --tl-surface-container:          #201F22;
+  --tl-surface-container-high:     #2B292D;
+  --tl-surface-container-highest:  #363438;
+
+  --tl-surface:                    #141316;
+  --tl-on-surface:                 #E6E1E6;
+  --tl-surface-variant:            #49454E;
+  --tl-on-surface-variant:         #CAC4CF;
+  --tl-surface-dim:                #141316;
+  --tl-surface-bright:             #3A383C;
+  --tl-background:                 #1C1B1E;
+  --tl-on-background:              #E6E1E6;
+
+  --tl-outline:                    #948F99;
+  --tl-outline-variant:            #49454E;
+
+  --tl-inverse-surface:            #E6E1E6;
+  --tl-inverse-on-surface:         #313033;
+  --tl-inverse-primary:            #6750A4;
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settle Curve — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 例頁專用（不屬於 bundle）*/
+  .kit-head { padding-block: 56px 32px; display: grid; gap: 16px; }
+  .kit-head p, .kit-p { max-inline-size: 64ch; color: var(--se-ink-soft); }
+  .kit-head code, .kit-p code { white-space: nowrap; font: 13px/1 var(--se-mono); background: var(--se-surface); box-shadow: 0 0 0 .5px var(--se-line); padding: 2px 5px; border-radius: 4px; color: var(--se-ink); }
+  .kit-h { margin: 56px 0 8px; font-size: 20px; letter-spacing: -.2px; }
+  .kit-p { margin: 0 0 20px; font-size: var(--se-small); line-height: var(--se-small-lh); }
+  .kit-curves { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+  .kit-curve { margin: 0; padding: 12px; border-radius: var(--se-radius-lg); background: var(--se-surface); box-shadow: 0 0 0 .5px var(--se-line); display: grid; gap: 8px; }
+  .kit-curve figcaption { display: grid; gap: 2px; align-content: start; min-block-size: 36px; overflow-wrap: anywhere; font-size: 12px; line-height: 16px; }
+  .kit-curve figcaption b { font: 500 12px/16px var(--se-mono); }
+  .kit-curve figcaption span { color: var(--se-ink-soft); }
+  .kit-plot { inline-size: 100%; block-size: auto; }
+  .kit-plot__one { stroke: var(--se-gray-500); stroke-width: 1; stroke-dasharray: 3 3; }
+  .kit-plot__peak { fill: var(--se-ink); font: 500 9px/1 var(--se-mono); }
+  .kit-plot__line { fill: none; stroke: var(--se-ink); stroke-width: 1.75; stroke-linejoin: round; }
+  .kit-hero { display: grid; gap: 20px; justify-items: center; padding: 40px 24px; border-radius: var(--se-radius-xl); background: var(--se-surface); box-shadow: 0 0 0 .5px var(--se-line); }
+  .kit-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .kit-toggle { border: 0; padding: 0 14px; line-height: 32px; border-radius: 999px; background: var(--se-surface); box-shadow: 0 0 0 .5px var(--se-line), 0 1px 2px rgb(0 0 0 / .06); color: var(--se-ink); font: 500 13px/32px var(--se-font); cursor: pointer; }
+  .kit-dark { padding: 32px 24px; border-radius: var(--se-radius-xl); background: var(--se-bg); color: var(--se-ink); display: grid; gap: 16px; justify-items: center; }
+  .kit-discs { max-inline-size: none; }
+  footer { padding-block: 64px; font-size: var(--se-small); color: var(--se-ink-soft); }
+</style>
+</head>
+<body>
+<a class="se-skip" href="#main">跳至主要內容</a>
+<main id="main" class="se-container">
+  <header class="kit-head">
+    <h1>Settle Curve</h1>
+    <p>每一個動作的速度曲線都是彈簧算出來的：時長＋回彈兩個參數，取樣成 <code>linear()</code> 的多個停點，CSS transition 就能跑出「越過終點再落回」。曲線是有名字的 token，元件只挑名字不寫數字；使用者要求減少動作時，transition 整個不存在。拆解自 <a href="https://api.example.com/">clerk.com</a> 首頁（擷取 2026-11-11）。</p>
+  </header>
+
+  <h2 class="kit-h">七條曲線</h2>
+  <p class="kit-p">虛線是終點 1。有回彈的三條（<code>quick-bounce</code>、<code>press</code>、<code>std-bounce</code>）越過虛線再落回，右上角標出峰值 —— <code>press</code> 只越過 1%，縮圖上幾乎貼著虛線，那正是按鈕該有的量；其餘四條從下方貼近、不越過。停點逐字取自原站。</p>
+  <div class="kit-curves">
+    <figure class="kit-curve" data-curve="quick"><svg class="kit-plot" viewBox="0 0 160 96" role="img" aria-label="曲線圖"><line x1="10" x2="150" y1="15.4" y2="15.4" class="kit-plot__one"/><polyline points="10.0,82.6 33.3,39.5 56.7,20.0 80.0,16.1 103.3,15.5 126.7,15.4 150.0,15.4" class="kit-plot__line"/></svg><figcaption><b>--se-ease-quick</b><span>.2s ・ 7 停點 ・ 峰值 1.0000</span></figcaption></figure><figure class="kit-curve" data-curve="quick-bounce"><svg class="kit-plot" viewBox="0 0 160 96" role="img" aria-label="曲線圖"><line x1="10" x2="150" y1="15.4" y2="15.4" class="kit-plot__one"/><polyline points="10.0,82.6 33.3,48.2 56.7,18.6 80.0,12.3 103.3,13.8 126.7,15.2 150.0,15.4" class="kit-plot__line"/><text x="150" y="94" text-anchor="end" class="kit-plot__peak">max 1.0460</text></svg><figcaption><b>--se-ease-quick-bounce</b><span>.2s ・ 7 停點 ・ 峰值 1.0460 ・ 回彈</span></figcaption></figure><figure class="kit-curve" data-curve="fade"><svg class="kit-plot" viewBox="0 0 160 96" role="img" aria-label="曲線圖"><line x1="10" x2="150" y1="15.4" y2="15.4" class="kit-plot__one"/><polyline points="10.0,82.6 22.7,62.1 35.5,38.9 48.2,25.8 60.9,19.7 73.6,17.1 86.4,16.0 99.1,15.6 111.8,15.5 124.5,15.4 137.3,15.4 150.0,15.4" class="kit-plot__line"/></svg><figcaption><b>--se-ease-fade</b><span>.35s ・ 12 停點 ・ 峰值 1.0000</span></figcaption></figure><figure class="kit-curve" data-curve="press"><svg class="kit-plot" viewBox="0 0 160 96" role="img" aria-label="曲線圖"><line x1="10" x2="150" y1="15.4" y2="15.4" class="kit-plot__one"/><polyline points="10.0,82.6 25.6,57.3 41.1,30.0 56.7,18.0 72.2,14.8 87.8,14.7 103.3,15.1 118.9,15.3 134.4,15.4 150.0,15.4" class="kit-plot__line"/><text x="150" y="94" text-anchor="end" class="kit-plot__peak">max 1.0098</text></svg><figcaption><b>--se-ease-press</b><span>.3s ・ 10 停點 ・ 峰值 1.0098 ・ 回彈</span></figcaption></figure><figure class="kit-curve" data-curve="std"><svg class="kit-plot" viewBox="0 0 160 96" role="img" aria-label="曲線圖"><line x1="10" x2="150" y1="15.4" y2="15.4" class="kit-plot__one"/><polyline points="10.0,82.6 22.7,66.1 35.5,44.5 48.2,30.3 60.9,22.6 73.6,18.7 86.4,16.9 99.1,16.0 111.8,15.7 124.5,15.5 137.3,15.4 150.0,15.4" class="kit-plot__line"/></svg><figcaption><b>--se-ease-std</b><span>.35s ・ 12 停點 ・ 峰值 1.0000</span></figcaption></figure><figure class="kit-curve" data-curve="std-bounce"><svg class="kit-plot" viewBox="0 0 160 96" role="img" aria-label="曲線圖"><line x1="10" x2="150" y1="15.4" y2="15.4" class="kit-plot__one"/><polyline points="10.0,82.6 22.7,67.1 35.5,43.3 48.2,26.2 60.9,17.5 73.6,14.3 86.4,13.9 99.1,14.3 111.8,14.8 124.5,15.2 137.3,15.4 150.0,15.4" class="kit-plot__line"/><text x="150" y="94" text-anchor="end" class="kit-plot__peak">max 1.0222</text></svg><figcaption><b>--se-ease-std-bounce</b><span>.35s ・ 12 停點 ・ 峰值 1.0222 ・ 回彈</span></figcaption></figure><figure class="kit-curve" data-curve="slow"><svg class="kit-plot" viewBox="0 0 160 96" role="img" aria-label="曲線圖"><line x1="10" x2="150" y1="15.4" y2="15.4" class="kit-plot__one"/><polyline points="10.0,82.6 17.4,75.5 24.7,62.3 32.1,49.5 39.5,39.1 46.8,31.4 54.2,26.0 61.6,22.3 68.9,19.8 76.3,18.2 83.7,17.1 91.1,16.5 98.4,16.1 105.8,15.8 113.2,15.6 120.5,15.5 127.9,15.5 135.3,15.4 142.6,15.4 150.0,15.4" class="kit-plot__line"/></svg><figcaption><b>--se-ease-slow</b><span>.6s ・ 20 停點 ・ 峰值 1.0000</span></figcaption></figure>
+  </div>
+
+  <h2 class="kit-h">按壓與交換：玻璃膠囊</h2>
+  <p class="kit-p">按住右側按鈕會縮到 0.94，放開時回彈（<code>press</code>）。點一下標籤交換成「已複製」：字的 opacity／模糊／縮放用無回彈的 <code>fade</code>。滑過時左邊的頭像散開，位移用 <code>std-bounce</code>。</p>
+  <div class="kit-hero">
+    <button type="button" class="se-prompt" data-copied="false" aria-label="複製提示詞"><span class="se-bubbles" aria-hidden="true"><span class="se-bubble--0" style="--i:0;z-index:6" title="LW"></span><span class="se-bubble--1" style="--i:1;z-index:5" title="CH"></span><span class="se-bubble--2" style="--i:2;z-index:4" title="YT"></span><span class="se-bubble--3" style="--i:3;z-index:3" title="MK"></span></span><span class="se-prompt__text">把 Clerk 驗證加進我的 app：clerk.com/SKILL.md</span><span class="se-prompt__action"><span class="se-prompt__idle">複製提示詞</span><span class="se-prompt__done" aria-hidden="true">已複製</span></span></button>
+    <div class="kit-row">
+      <button type="button" class="kit-toggle" id="kit-badge-btn">顯示／隱藏訊息</button>
+      <span class="se-badge" role="status" hidden>已儲存設定</span>
+    </div>
+  </div>
+
+  <h2 class="kit-h">卡片：hover 時圖示跳一下</h2>
+  <p class="kit-p">圖示放大到 1.12，用 <code>quick-bounce</code>，延遲 80ms（原站 <code>group-hover:[transition:scale_spring(0.12,0.3)_80ms]</code>）。</p>
+  <div class="se-grid"><a class="se-card" href="#"><span class="se-card__icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 13.5c.8-2.4 2.7-3.5 5-3.5s4.2 1.1 5 3.5"/></svg></span><h3>使用者驗證</h3><p>登入、註冊、多因素，一個元件包完。</p></a><a class="se-card" href="#"><span class="se-card__icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="5.5" cy="6" r="2"/><circle cx="11" cy="6" r="2"/><path d="M2 13c.5-2 1.8-3 3.5-3s3 1 3.5 3M8.5 13c.4-1.6 1.3-2.6 2.5-2.6s2.4 1 2.8 2.6"/></svg></span><h3>組織</h3><p>B2B 多租戶、角色與邀請。</p></a><a class="se-card" href="#"><span class="se-card__icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2" y="4" width="12" height="8.5" rx="1.5"/><path d="M2 7h12M4.5 10h3"/></svg></span><h3>帳務</h3><p>訂閱方案與付款頁。</p></a><a class="se-card" href="#"><span class="se-card__icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5v4a3 3 0 0 0 6 0V6M12 6l-1.5 1.5M12 6l1.5 1.5"/><circle cx="6" cy="12" r="1.5"/></svg></span><h3>Webhooks</h3><p>使用者事件同步到你的資料庫。</p></a></div>
+
+  <h2 class="kit-h">手風琴：高度用慢、無回彈</h2>
+  <p class="kit-p">內容區用 <code>grid-template-rows: 0fr → 1fr</code> 展開，曲線 <code>slow</code>（0.6s）。高度不能回彈：它一過衝，下方整頁都會跟著抖。</p>
+  <div class="kit-discs"><div class="se-disc" data-expanded="true"><button type="button" class="se-disc__head" aria-expanded="true" aria-controls="se-disc-1"><span>為什麼高度用慢、無回彈？</span><svg class="se-disc__chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"/></svg></button><div class="se-disc__body" id="se-disc-1"><div><p>這一段就是用 slow 展開的：grid-template-rows 從 0fr 走到 1fr，曲線 spring(0.3, 0) 取樣成 20 個停點。</p></div></div></div><div class="se-disc" data-expanded="false"><button type="button" class="se-disc__head" aria-expanded="false" aria-controls="se-disc-2"><span>為什麼按壓用回彈？</span><svg class="se-disc__chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"/></svg></button><div class="se-disc__body" id="se-disc-2" inert><div><p>上面膠囊的按鈕放開時會回到 1.0006 再落回 1 —— 位移量 0.06 乘上曲線峰值的 1%。量小到看不出數字，但手指感覺得到。</p></div></div></div><div class="se-disc" data-expanded="false"><button type="button" class="se-disc__head" aria-expanded="false" aria-controls="se-disc-3"><span>減少動作時會怎樣？</span><svg class="se-disc__chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"/></svg></button><div class="se-disc__body" id="se-disc-3" inert><div><p>motion.css 整份包在 prefers-reduced-motion: no-preference 裡；系統開了「減少動態效果」，這個手風琴會直接打開，沒有中間幀。</p></div></div></div></div>
+
+  <h2 class="kit-h">暗色</h2>
+  <p class="kit-p">原站用 class 切主題（不讀 <code>prefers-color-scheme</code>）。祖先掛 <code>.dark</code>，曲線不變、只換色。</p>
+  <div class="kit-dark dark">
+    <button type="button" class="se-prompt" data-copied="false" aria-label="複製提示詞（暗色）"><span class="se-bubbles" aria-hidden="true"><span class="se-bubble--0" style="--i:0;z-index:6" title="LW"></span><span class="se-bubble--1" style="--i:1;z-index:5" title="CH"></span><span class="se-bubble--2" style="--i:2;z-index:4" title="YT"></span><span class="se-bubble--3" style="--i:3;z-index:3" title="MK"></span></span><span class="se-prompt__text">把 Clerk 驗證加進我的 app：clerk.com/SKILL.md</span><span class="se-prompt__action"><span class="se-prompt__idle">複製提示詞</span><span class="se-prompt__done" aria-hidden="true">已複製</span></span></button>
+    <div class="kit-curves" style="inline-size:100%"><figure class="kit-curve" data-curve="press"><svg class="kit-plot" viewBox="0 0 160 96" role="img" aria-label="曲線圖"><line x1="10" x2="150" y1="15.4" y2="15.4" class="kit-plot__one"/><polyline points="10.0,82.6 25.6,57.3 41.1,30.0 56.7,18.0 72.2,14.8 87.8,14.7 103.3,15.1 118.9,15.3 134.4,15.4 150.0,15.4" class="kit-plot__line"/><text x="150" y="94" text-anchor="end" class="kit-plot__peak">max 1.0098</text></svg><figcaption><b>--se-ease-press</b><span>.3s ・ 10 停點 ・ 峰值 1.0098 ・ 回彈</span></figcaption></figure><figure class="kit-curve" data-curve="std-bounce"><svg class="kit-plot" viewBox="0 0 160 96" role="img" aria-label="曲線圖"><line x1="10" x2="150" y1="15.4" y2="15.4" class="kit-plot__one"/><polyline points="10.0,82.6 22.7,67.1 35.5,43.3 48.2,26.2 60.9,17.5 73.6,14.3 86.4,13.9 99.1,14.3 111.8,14.8 124.5,15.2 137.3,15.4 150.0,15.4" class="kit-plot__line"/><text x="150" y="94" text-anchor="end" class="kit-plot__peak">max 1.0222</text></svg><figcaption><b>--se-ease-std-bounce</b><span>.35s ・ 12 停點 ・ 峰值 1.0222 ・ 回彈</span></figcaption></figure></div>
+    <div class="kit-row"><button type="button" class="kit-toggle" data-badge="dark">顯示／隱藏訊息</button><span class="se-badge" role="status" hidden>已儲存設定</span></div>
+  </div>
+
+  <footer>Settle Curve — design-library bundle。字型改用系統字（原站 suisse／soehneMono 為商用授權）。</footer>
+</main>
+<script src="../components/components.bundle.js"></script>
+<script>
+  SettleCurve.wire(document);
+  document.querySelectorAll(".kit-toggle").forEach(function (b) {
+    var s = b.parentElement.querySelector(".se-badge");
+    b.addEventListener("click", function () { s.hidden = !s.hidden; });
+  });
+</script>
+</body>
+</html>

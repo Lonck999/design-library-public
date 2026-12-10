@@ -1,0 +1,62 @@
+/* ==========================================================
+   Atlas Thirtysix Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+
+   拆解自 retool.com，風格分類：grid-composed
+   擷取於 2026-09-12
+
+   ⚠ import 順序不可調換：
+     colors → scale → components → layout
+     （components 用到 colors 的語意別名與 scale 的階值；
+       layout 用到 scale 的 --at36-col / --at36-items / --at36-gutter）
+
+   🔴 本 bundle 帶 .no-webfonts 標記：
+   原站用 Saans VF 與 Px Grotesk（商業授權字型），不得內嵌散布，
+   已改為等價的系統字體堆疊。audit-fonts.mjs 不得補 web font，
+   也不得改寫字體堆疊。
+   ========================================================== */
+
+@import url('./tokens/colors.css');
+@import url('./tokens/scale.css');
+@import url('./components/components.css');
+@import url('./components/layout.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-padding-block-start: calc(var(--at36-nav-height) + var(--at36-space-l));
+  /* 不設 font-size，尊重使用者的瀏覽器字級設定。
+     ⚠ 整套字級尺標是 rem + clamp，改這裡會讓六階標題整體偏移。 */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background-color: var(--at36-bg);
+  color: var(--at36-ink);
+  font-family: var(--at36-font-sans);
+  font-size: var(--at36-text-body);
+  font-weight: var(--at36-weight-body);
+  line-height: var(--at36-leading-body);
+  letter-spacing: var(--at36-track-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg, video { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3, h4, h5, h6 { margin: 0; }
+p, ul, ol { margin: 0; }
+
+/* 🔴 深淺區塊要能就地反轉，而不是全站切換。
+   原站實測 .dark ×4、.light ×11 —— 頁尾強制深、示範區強制淺。
+   這兩個 class 定義在 tokens/colors.css，這裡只補「換了主題就要換底色」。 */
+.at36-dark, .at36-light,
+[data-scheme="dark"], [data-scheme="light"] {
+  background-color: var(--at36-bg);
+  color: var(--at36-ink);
+}

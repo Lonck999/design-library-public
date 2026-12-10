@@ -1,0 +1,69 @@
+/* ==========================================================
+   Pixel Quest Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+   <link rel="stylesheet" href="components/components.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → typography → spacing → motion
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/typography.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/motion.css');
+
+/* ==========================================================
+   基礎重置
+   ========================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ⚠ 像素圖片一律關閉平滑處理。
+   少了它，插畫在 Retina 螢幕上會變成模糊的色塊。 */
+img, svg, video { max-width: 100%; height: auto; display: block; }
+.pq-pixelated { image-rendering: pixelated; }
+
+a { color: var(--color-link); }
+a:hover { color: var(--color-link-hover); }
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-hover);
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   版面容器
+   ========================================================== */
+
+.pq-container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+.pq-section { padding: var(--space-3xl) 0; }
+.pq-section--tight { padding: var(--space-2xl) 0; }
+
+/* 網格：通用自適應。
+   ⚠ 課程列表請用 .pq-grid--courses ——
+      實測原站的欄數切換點是 **1024px**（2→3 欄），不是 768px。 */
+.pq-grid {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}

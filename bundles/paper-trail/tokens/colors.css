@@ -1,0 +1,37 @@
+/* ══════════════════════════════════════════════════════════════
+   Paper Trail — 色彩
+   拆解自 vic.gov.au（Ripple 設計系統），擷取 2026-10-24。
+   值是原站 --rpl-clr-* 逐字值（captures/vic-gov/styles.css）。
+
+   ── 原站只有淺色 ──────────────────────────────────────────────
+   theme-modes.json：dualTheme:false、prefersColorScheme:false。
+   本份照做，只有一套 —— 而「另一個模式」是紙（見 components/print.css）。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  color-scheme: light;
+  --pt-bg:          #ffffff;  /* neutral-0（頁面） */
+  --pt-bg-alt:      #f5f5f5;  /* neutral-100（區塊底，palette weight 第 2） */
+  --pt-ink:         #1a1a1a;  /* neutral-800 ＝ type-default（對白 17.4） */
+  --pt-ink-2:       #333333;  /* neutral-700 */
+  --pt-ink-3:       #666666;  /* neutral-600（說明文字，對白 5.74） */
+  --pt-line:        #cccccc;  /* neutral-300（卡片框） */
+  --pt-line-soft:   #e6e6e6;  /* neutral-200（浮起按鈕框） */
+  --pt-primary:     #0052c2;  /* clr-primary ＝ clr-link（對白 7.03） */
+  --pt-primary-alt: #003174;  /* clr-primary-alt（頁尾底、hero 底） */
+  --pt-link-visited:#9f46b1;
+  --pt-accent:      #0095ec;
+  --pt-accent-alt:  #e6f5fd;
+  --pt-focus:       #ff9e1b;  /* clr-focus —— 橘色焦點環，原站逐字 */
+  --pt-info:        #005ba5;  --pt-info-bg:    #e6eff6;
+  /* 🔴 success／warning 文字用原站的 -dark 值：原值對自己的淺底不到 AA（python WCAG 公式）
+       success #007d85 / #e6f2f3 = 4.30 → success-dark #00646a
+       warning #b75b00 / #f8efe6 = 4.10 → warning-dark #924900（5.82） */
+  --pt-success:     #00646a;  --pt-success-bg: #e6f2f3;
+  --pt-warning:     #924900;  --pt-warning-bg: #f8efe6;
+  --pt-error:       #aa0028;  --pt-error-bg:   #f7e6ea;
+  /* 原站的品牌漸層（in-page navigation 左邊框、hero 色帶）——六色，逐字 */
+  --pt-gradient-v: linear-gradient(180deg, #0052c2, #825dff 12%, #ef4a81 24%, #e57200 36%, #ffc166 52%, #f9e062 80%);
+  --pt-gradient-h: linear-gradient(90deg,  #0052c2, #825dff 12%, #ef4a81 24%, #e57200 36%, #ffc166 52%, #f9e062 80%);
+  --pt-elevation-1: 0 2px 8px rgba(26, 26, 26, .16);
+  --pt-elevation-2: 0 4px 8px 2px rgba(26, 26, 26, .16);
+}

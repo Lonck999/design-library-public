@@ -1,0 +1,206 @@
+/* ==========================================================
+   Foundry Grid — Components
+
+   元件都建立在同一組原則上：
+     直角（唯一例外是按鈕的 5px）、1px 細邊、無陰影、
+     0.1s 極快過場、純中性色。
+   ========================================================== */
+
+/* ---------- Button ----------
+   完全實測自 captures/grillitype 的 `.button, button` 規則：
+     border: 1px solid rgb(160,160,160)
+     border-radius: 5px
+     color: rgb(140,140,140)
+     padding-left/right: 20px
+     height: 40px
+     margin-top: 15px
+     background: rgb(255,255,255)
+     font-size: 16px
+     transition: transform 0.3s
+     display: flex + align-items:center + justify-content:center
+   hover 實測：border-color #000、color rgb(50,50,50)
+
+   ⚠ 文字色改用 --color-ink-muted-aa（#767676）而非原站的
+     #8C8C8C（對比 3.36 不達標）。這是刻意偏離，見 README。
+   ⚠ 原站 height 是固定 40px。這裡改用 min-height，
+     否則按鈕文字換行時會被裁切。 */
+.fg-btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 var(--space-xl);
+  background: var(--color-btn-bg);
+  color: var(--color-ink-muted-aa);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-btn);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--motion-fast);
+}
+.fg-btn:hover {
+  border-color: var(--color-border-hover);
+  color: var(--color-btn-ink-hover);
+}
+.fg-btn:active { background: var(--color-btn-active-bg); }
+.fg-btn:disabled,
+.fg-btn[aria-disabled="true"] {
+  opacity: .45;
+  cursor: not-allowed;
+}
+/* 區塊型按鈕。實測 .trial-download-column .button:
+   display:block; width:100%; min-height:40px */
+.fg-btn--block { display: flex; width: 100%; }
+
+/* 主要按鈕：原站沒有實心按鈕（全站按鈕都是白底細框）。
+   ⚠ 這是本 bundle 補的 —— 一般產品介面需要一個明確的主要動作。
+     做法維持純中性：黑底白字，不引入任何品牌色。 */
+.fg-btn--primary {
+  background: var(--color-ink);
+  color: var(--color-bg);
+  border-color: var(--color-ink);
+}
+.fg-btn--primary:hover {
+  background: var(--color-btn-ink-hover);
+  border-color: var(--color-btn-ink-hover);
+  color: var(--color-bg);
+}
+
+/* ---------- Card ----------
+   🔴 原站 capture 的卡片樣本是 **0 個**（sampleHealth.cards: 0）。
+      查證結論：Grilli Type 首頁的「卡片」是**圖片 + 底下一行文字**，
+      沒有容器邊框、沒有底色、沒有內距 —— 擷取器的卡片判準
+      （要有背景或邊框）自然一個都抓不到。**是真的沒有，不是抓不到。**
+
+   所以這個 .fg-card 是本 bundle 依原站的視覺結構重建的：
+   圖片在上、細線分隔、中繼資料在下。**不加邊框與底色**，
+   維持原站「卡片不是盒子」的做法。 */
+.fg-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-none);
+  padding: 0;
+}
+.fg-card__media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.fg-card__media img { width: 100%; height: 100%; object-fit: cover; }
+.fg-card__title {
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  font-weight: 400;
+  margin: 0;
+}
+.fg-card__meta {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted-aa);
+}
+/* 帶頂線的變體：實測 .library-overview-notlinks ul li:hover
+   會加一條 1px 下緣線 —— 清單項目用線不用框。 */
+.fg-card--ruled { border-top: var(--border-width) solid var(--color-border); padding-top: var(--space-md); }
+
+/* ---------- Specimen（字體樣張） ----------
+   這是鑄造廠網站的核心元件，其他 bundle 都沒有。
+   實測 .sample-l / .sample-xl / .sample-xxl 的行為：
+     line-height: 1、無 letter-spacing、overflow-y: hidden、
+     用負 margin 修剪字身上下的空白。
+   ⚠ 原站 .sample-l 有 `margin-top:-0.1em; height:3.12em`，
+     .sample-xxl 有 `margin-top:-0.35em; text-indent:-0.02em`。
+     那些負值是為 GT 字體的字身量身調的 ——
+     換字體後**必須重調**，照抄會裁掉字母。
+     所以這裡預設不套負 margin，只提供修飾類別。 */
+.fg-specimen {
+  display: block;
+  font-size: var(--sample-l);
+  line-height: 1;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.fg-specimen--xl  { font-size: var(--sample-xl); }
+.fg-specimen--xxl { font-size: var(--sample-xxl); }
+/* 修剪字身空白。⚠ 數值依你的字體重調，見上方說明 */
+.fg-specimen--trim { margin-top: -0.1em; overflow-y: hidden; }
+
+/* ---------- Field ---------- */
+.fg-field { display: flex; flex-direction: column; gap: var(--space-xs); }
+.fg-label { font-size: var(--text-sm); color: var(--color-ink); }
+.fg-input {
+  min-height: 40px;
+  padding: 0 var(--space-md);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-none);   /* 輸入框是直角，只有按鈕圓角 */
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  transition: var(--motion-fast);
+}
+/* 實測 input:focus { color:#000; outline-width:0 } ——
+   原站同樣移除了焦點框。本 bundle 改成邊框變黑 + focus-visible 外框。 */
+.fg-input:focus { border-color: var(--color-border-hover); outline: none; }
+.fg-input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+.fg-hint { font-size: var(--text-sm); color: var(--color-ink-muted-aa); }
+
+/* ---------- Checkbox ----------
+   實測 .checkbox-label:hover input 會把邊框變 1px solid，
+   :checked 也是靠 1px 邊框 + ::after 的字元。 */
+.fg-check { display: inline-flex; align-items: center; gap: var(--space-sm); cursor: pointer; }
+.fg-check input {
+  appearance: none;
+  width: 16px; height: 16px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-none);
+  background: var(--color-bg);
+  display: inline-grid; place-content: center;
+  cursor: pointer;
+}
+.fg-check input::after { content: ""; font-size: 11px; line-height: 1; color: var(--color-ink); }
+.fg-check input:checked { border-color: var(--color-border-hover); }
+.fg-check input:checked::after { content: "✕"; }
+.fg-check:hover input { border-color: var(--color-border-hover); }
+
+/* ---------- Nav ----------
+   實測 responsive：nav 在 1100px 從 display:block 變 flex。
+   實測 header 是 grid-template-columns: repeat(14, 1fr)。 */
+.fg-nav { display: block; }
+.fg-nav a { margin-right: var(--space-xl); display: inline-block; }
+@media (min-width: 1100px) {
+  .fg-nav { display: flex; gap: var(--space-xl); }
+  .fg-nav a { margin-right: 0; }
+}
+
+/* ---------- Header ---------- */
+.fg-header {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-sm) 0;
+  align-items: baseline;
+}
+
+/* ---------- Rule（細線分隔） ----------
+   本系統唯一的分隔手法：1px 線，不是陰影也不是色塊。 */
+.fg-rule { border: 0; border-top: var(--border-width) solid var(--color-border); margin: var(--space-4xl) 0; }
+
+/* ---------- Tag ---------- */
+.fg-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 var(--space-sm);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-none);
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted-aa);
+}

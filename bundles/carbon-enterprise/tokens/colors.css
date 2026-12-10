@@ -1,0 +1,236 @@
+/* ==========================================================
+   Carbon Enterprise — Colors
+
+   ⚠ 這套系統只有「一個」彩色。
+
+     實測 IBM.com 的 10 色色票裡有 8 色是中性灰階，
+     唯一的彩色是 IBM Blue #0F62FE。
+     加第二個藍（或任何第二品牌色）會立刻稀釋它的力道 ——
+     那是 Carbon 最容易被破壞的一條規則。
+
+   ⚠ 層次不靠陰影，靠「底色疊一階」。
+
+     白 #FFFFFF → 灰 #F4F4F4 → 灰 #E0E0E0
+     每疊一階就是往上浮一層。這是整套系統做深度的唯一手法。
+   ========================================================== */
+
+:root {
+  /* ---------- 品牌唯一色 ----------
+     hover 更亮、active 更暗，這個方向不能反過來：
+     按鈕文字是白色，底色壓暗會讓對比往上走沒問題，
+     但 Carbon 的 hover 定義就是 Blue 60 → #0050E6。 */
+  --color-blue-60:      #0F62FE;   /* 主色。白底對比 5.0:1，AA 通過 */
+  --color-blue-hover:   #0050E6;
+  --color-blue-70:      #0043CE;   /* selected */
+  --color-blue-80:      #002D9C;   /* active */
+
+  /* ---------- 中性階梯（Carbon Gray） ----------
+     這 8 階才是這套系統的主體 */
+  --color-white:        #FFFFFF;
+  --color-gray-10:      #F4F4F4;   /* layer：卡片、輸入框底 */
+  --color-gray-20:      #E0E0E0;   /* border-subtle、layer-accent */
+  --color-gray-30:      #D1D1D1;
+  --color-gray-40:      #C6C6C6;   /* disabled 底 */
+  --color-gray-50:      #8D8D8D;   /* border-strong。⚠ 對比 3.32，不可當內文 */
+  --color-gray-60:      #6F6F6F;
+  --color-gray-70:      #525252;   /* 次要文字。對比 7.81，可讀 */
+  --color-gray-80:      #393939;   /* secondary 按鈕底（淺色主題） */
+  --color-gray-90:      #262626;
+  --color-gray-100:     #161616;   /* 主文字色。對比 18.1 */
+
+  /* ---------- 語意角色 ----------
+     元件一律用這一層，不要直接吃上面的階梯名。
+     深淺主題切換時只需要換這一層。 */
+  --color-bg:           var(--color-white);
+  --color-layer:        var(--color-gray-10);
+  --color-layer-hover:  #E8E8E8;
+  --color-layer-active: var(--color-gray-40);
+  --color-layer-accent: var(--color-gray-20);
+
+  --color-ink:          var(--color-gray-100);
+  --color-ink-muted:    var(--color-gray-70);   /* ⚠ 不要用 gray-50，對比不足 */
+  --color-ink-inverse:  var(--color-white);
+  --color-ink-disabled: var(--color-gray-50);
+
+  --color-border:       var(--color-gray-20);   /* 髮絲線，分隔區塊 */
+  --color-border-strong:var(--color-gray-50);   /* 輸入框底線 */
+  --color-border-tile:  var(--color-gray-40);
+
+  --color-accent:       var(--color-blue-60);
+  --color-accent-hover: var(--color-blue-hover);
+  --color-accent-active:var(--color-blue-80);
+  --color-focus:        var(--color-blue-60);
+
+  /* ⚠ 「當底色的藍」與「當文字的藍」必須是兩組 token（KNOWN-ISSUES #16）。
+     深色模式下 accent 要調亮才讀得到，但同一個亮藍拿去當按鈕底色配白字，
+     對比會掉到 3.35 —— 實測抓到的真實 bug，不是理論風險。
+     所以底色一律走 --color-accent-surface，那組在兩套主題下都維持 Blue 60。 */
+  --color-accent-surface:        var(--color-blue-60);
+  --color-accent-surface-hover:  var(--color-blue-hover);
+  --color-accent-surface-active: var(--color-blue-80);
+
+  /* ⚠ secondary = 深灰，這組值本身是對的（原站 CSS 實測：
+       .cds--masthead / .cds--content-section--g10 等淺色主題區塊裡
+       --cds-button-secondary: #393939、-hover: #474747、-active: #6f6f6f）。
+     但**它不是 ibm.com 首頁上那顆次級按鈕**。首頁實際量到的是
+     tertiary（透明底藍框）。舊版把兩者混為一談，還把 modal 的
+     Cancel 鍵當成證據 —— 更正說明見 README。
+     選用建議：密集的產品 UI 用 secondary，行銷頁用 tertiary。 */
+  --color-btn-secondary:        var(--color-gray-80);
+  --color-btn-secondary-hover:  #474747;
+  --color-btn-secondary-active: var(--color-gray-60);
+  --color-btn-disabled:         var(--color-gray-40);
+
+  /* ---------- 語意狀態色 ----------
+     ⚠ 這些是「功能訊號」不是品牌色，不可拿來做版面配色。
+     Carbon 的規則：暖色只能出現在狀態上。 */
+  --color-success: #24A148;
+  --color-warning: #F1C21B;
+  --color-danger:  #DA1E28;                 /* --cds-button-danger-primary */
+  --color-danger-surface-hover:  #B81921;   /* --cds-button-danger-hover */
+  --color-danger-surface-active: #750E13;   /* --cds-button-danger-active */
+  --color-info:    var(--color-blue-60);
+
+  /* 語意色同樣分底色用與文字用兩組 */
+  --color-danger-ink:  #DA1E28;   /* 白底對比 4.83 */
+  --color-success-ink: #0E6027;
+
+  /* ---------- 程式碼區塊 ----------
+     ⚠ 不要寫成 var(--color-bg)：淺色模式會變成白底白框，
+     凹槽感全部消失（KNOWN-ISSUES #12 踩過） */
+  --code-bg:     var(--color-gray-10);
+  --code-border: var(--color-border);
+}
+
+/* ==========================================================
+   深色主題 —— Carbon Gray 100
+
+   ⚠ 誠實標示（2026-08-29 依 probe-theme 修訂）：
+     ibm.com **沒有主題切換功能**（`theme-modes.json` → `dualTheme: false`，
+     `prefersColorScheme: false`、無 class、無 storageKey），
+     所以「使用者能切成深色」這件事是本 bundle 補的，原站沒有。
+
+     **但深色 token 的「值」不是猜的。** probe-theme 從原站載入的
+     stylesheet 裡實測到 **228 個 `--cds-*` 變數**，其中就是完整的
+     Gray 100 深色色票。下面每一個值都標了它對應的原站變數名；
+     沒有出處的值（舊版的 #4C4C4C、#5E8FFF、#606060）已全部改掉。
+
+   ⚠ 沒存過偏好時不要寫 data-theme，交給 media query
+     （KNOWN-ISSUES #11）。
+   ========================================================== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg:           var(--color-gray-100);  /* --cds-background: #161616 */
+    --color-layer:        var(--color-gray-90);   /* --cds-layer-01: #262626 */
+    --color-layer-hover:  #333333;                /* --cds-layer-hover-01: #333 */
+    --color-layer-active: #525252;                /* --cds-layer-active-01: #525252 */
+    --color-layer-accent: var(--color-gray-80);   /* --cds-layer-accent-01: #393939 */
+
+    --color-ink:          #F4F4F4;   /* --cds-text-primary。⚠ 不是純白，對比 16.45 */
+    --color-ink-muted:    #C6C6C6;   /* --cds-text-secondary。對比 10.59 */
+    --color-ink-inverse:  var(--color-gray-100);
+    --color-ink-disabled: #A8A8A8;   /* --cds-text-helper */
+
+    --color-border:       var(--color-gray-80);   /* --cds-border-subtle-00: #393939 */
+    --color-border-strong:var(--color-gray-50);   /* --cds-border-strong-02: #8d8d8d */
+    --color-border-tile:  #525252;                /* --cds-border-tile-01。舊版 #4C4C4C 無出處 */
+
+    --color-accent:       #78A9FF;   /* --cds-link-primary。文字用，對比 7.68 */
+    --color-accent-hover: #A6C8FF;   /* --cds-link-primary-hover。對比 10.62 */
+    --color-accent-active:#4589FF;   /* --cds-border-interactive / --cds-support-info */
+    --color-focus:        var(--color-white);     /* --cds-focus: #fff */
+
+    /* ⚠ 底色用的藍「不」跟著調亮 —— 調亮會讓白字對比掉到 2.35（#78A9FF）。
+       原站深色的 --cds-button-primary 也維持 #0f62fe，兩邊一致。 */
+    --color-accent-surface:        var(--color-blue-60);   /* --cds-button-primary */
+    --color-accent-surface-hover:  #0050E6;                /* --cds-button-primary-hover */
+    --color-accent-surface-active: var(--color-blue-80);   /* --cds-button-primary-active */
+
+    /* 語意狀態色：⚠ 深色主題要分兩路，不能整組換成 --cds-support-*。
+       這是 KNOWN-ISSUES #16 的第三次復發，這次是渲染稽核當場抓到的：
+       把 --color-danger 換成 --cds-support-error(#FA4D56) 之後，
+       .ce-btn--danger 的白字對比從 4.55 掉到 **3.35**（audit-render 實測）。
+       原站自己就是分開的：--cds-button-danger-primary 在深色主題
+       **仍然是 #da1e28**，只有「當狀態訊號用」的 --cds-support-error 才調亮。
+         底色用（按鈕、輸入框錯誤框線）→ --cds-button-danger-*   維持不變
+         訊號用（狀態文字、通知色條）  → --cds-support-*         調亮 */
+    --color-danger:  #DA1E28;   /* --cds-button-danger-primary（深色主題不變） */
+    --color-danger-surface-hover:  #B81921;   /* --cds-button-danger-hover */
+    --color-danger-surface-active: #750E13;   /* --cds-button-danger-active */
+    --color-success: #42BE65;   /* --cds-support-success（只當訊號色用） */
+    --color-warning: #F1C21B;   /* --cds-support-warning */
+    --color-info:    #4589FF;   /* --cds-support-info */
+
+    --color-danger-ink:  #FF8389;   /* --cds-text-error。#161616 上對比 8.9 */
+    --color-success-ink: #42BE65;   /* --cds-support-success */
+
+    --color-btn-secondary:        #6F6F6F;   /* --cds-button-secondary */
+    --color-btn-secondary-hover:  #5E5E5E;   /* --cds-button-secondary-hover。舊版 #606060 無出處 */
+    --color-btn-secondary-active: #393939;   /* --cds-button-secondary-active */
+    --color-btn-disabled:         var(--color-gray-80);
+
+    --code-bg:     var(--color-gray-90);
+    --code-border: var(--color-gray-80);
+  }
+}
+
+[data-theme="dark"] {
+  --color-bg:           var(--color-gray-100);
+  --color-layer:        var(--color-gray-90);
+  --color-layer-hover:  #333333;
+  --color-layer-active: #525252;
+  --color-layer-accent: var(--color-gray-80);
+
+  --color-ink:          #F4F4F4;
+  --color-ink-muted:    #C6C6C6;
+  --color-ink-inverse:  var(--color-gray-100);
+  --color-ink-disabled: #A8A8A8;
+
+  --color-border:       var(--color-gray-80);
+  --color-border-strong:var(--color-gray-50);
+  --color-border-tile:  #525252;
+
+  --color-accent:       #78A9FF;
+  --color-accent-hover: #A6C8FF;
+  --color-accent-active:#4589FF;
+  --color-focus:        var(--color-white);
+
+  --color-accent-surface:        var(--color-blue-60);
+  --color-accent-surface-hover:  #0050E6;
+  --color-accent-surface-active: var(--color-blue-80);
+
+  --color-danger:  #DA1E28;   /* --cds-button-danger-primary（深色主題不變） */
+  --color-danger-surface-hover:  #B81921;
+  --color-danger-surface-active: #750E13;
+  --color-success: #42BE65;
+  --color-warning: #F1C21B;
+  --color-info:    #4589FF;
+
+  --color-danger-ink:  #FF8389;
+  --color-success-ink: #42BE65;
+
+  --color-btn-secondary:        #6F6F6F;
+  --color-btn-secondary-hover:  #5E5E5E;
+  --color-btn-secondary-active: #393939;
+  --color-btn-disabled:         var(--color-gray-80);
+
+  --code-bg:     var(--color-gray-90);
+  --code-border: var(--color-gray-80);
+}
+
+[data-theme="light"] {
+  --color-bg:           var(--color-white);
+  --color-layer:        var(--color-gray-10);
+  --color-layer-hover:  #E8E8E8;
+  --color-ink:          var(--color-gray-100);
+  --color-ink-muted:    var(--color-gray-70);
+  --color-ink-inverse:  var(--color-white);
+  --color-border:       var(--color-gray-20);
+  --color-accent:       var(--color-blue-60);
+  --color-focus:        var(--color-blue-60);
+  --color-accent-surface:        var(--color-blue-60);
+  --color-accent-surface-hover:  var(--color-blue-hover);
+  --color-accent-surface-active: var(--color-blue-80);
+  --color-danger-ink:  #DA1E28;
+  --color-success-ink: #0E6027;
+}

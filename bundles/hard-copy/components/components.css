@@ -1,0 +1,137 @@
+/* ══════════════════════════════════════════════════════════════
+   Hard Copy — 版面與元件（螢幕）
+   原站 Vector 2022 實測（captures/hard-copy/computed.json）：
+     h1 28.8px／39.6 襯線 400、h2 24px／33 襯線 400、h3 19.2px／30.72 無襯線 700、p 16px／26 無襯線
+     ⇒ 螢幕上「大標襯線、小標與內文無襯線」；紙上反過來（正文襯線、小標無襯線）—— 見 print.css
+   🔴 每個 var() 都帶字面 fallback：token 只在 screen 存在（tokens/colors.css），
+      fallback 也是讓 verify 探針頁（不載 tokens/）拿得到值的唯一途徑（G-184）。
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--hc-bg, #fff);
+  color: var(--hc-ink, #202122);
+  font-family: var(--hc-sans, sans-serif);
+  font-size: var(--hc-size-body, 16px);
+  line-height: var(--hc-lh-body, 1.625);
+}
+.hc-page { max-width: var(--hc-measure, 960px); margin-inline: auto; padding: 0 24px 48px; }
+
+/* ── 標題：大標襯線、底線 border-color-base；小標無襯線粗體 ── */
+.hc-h1, .hc-h2 {
+  font-family: var(--hc-serif, "Linux Libertine", Georgia, Times, serif);
+  font-weight: 400; color: var(--hc-ink-strong, #101418);
+  margin: 0 0 .25em; padding-top: .5em; padding-bottom: .17em;
+  border-bottom: 1px solid var(--hc-line, #a2a9b1);
+}
+.hc-h1 { font-size: 28.8px; line-height: 1.375; }
+.hc-h2 { font-size: 24px;   line-height: 1.375; margin-top: 1em; }
+/* h3 不寫 font-family：照原站，無襯線是從 body **繼承**來的（`html, body { font-family: sans-serif }`）。
+   紙上 body 換襯線，h3 會跟著變 —— 所以 print.css 要把它拉回來（負向控制：螢幕上先寫死的話，那條紙上規則就冗餘、植入抓不到）。 */
+.hc-h3 { font-size: 19.2px; line-height: 1.6; font-weight: 700; margin: .3em 0 .3em; color: var(--hc-ink-strong, #101418); }
+.hc-body p { margin: .5em 0 1em; }
+
+/* ── 頁首工具列（只屬於螢幕）：原站 .vector-page-toolbar-container 用 box-shadow 0 1px 畫底線 ── */
+.hc-toolbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  font-size: var(--hc-size-small, .875rem);
+  box-shadow: 0 1px var(--hc-line-subtle, #c8ccd1); margin-bottom: 1px; padding: 8px 0;
+}
+.hc-toolbar nav { display: flex; gap: 16px; }
+.hc-tab { color: var(--hc-link, #36c); text-decoration: none; padding-bottom: 6px; }
+.hc-tab[aria-current="page"] { color: var(--hc-ink, #202122); box-shadow: inset 0 -2px var(--hc-ink, #202122); }
+
+/* ── Codex 按鈕（安靜型）：原站 .cdx-button 1px 框 2px 圓角，focus 用 inset 雙環 ── */
+.hc-button {
+  font: inherit; font-size: var(--hc-size-small, .875rem); font-weight: 700;
+  min-height: 32px; padding: 4px 11px; border-radius: var(--hc-radius, 2px);
+  color: var(--hc-ink-neutral, #404244); background: var(--hc-bg-subtle, #f8f9fa);   /* Codex --color-neutral（原站 Search 鈕實測 rgb(64,66,68)） */
+  border: 1px solid var(--hc-line, #a2a9b1); cursor: pointer;
+  transition: background-color .1s, color .1s, border-color .1s, box-shadow .1s;
+}
+.hc-button:hover { background: var(--hc-bg, #fff); }
+.hc-button:focus-visible { outline: 1px solid transparent; border-color: var(--hc-link, #36c); box-shadow: inset 0 0 0 1px var(--hc-link, #36c), inset 0 0 0 2px var(--hc-bg, #fff); }
+.hc-button:active { background: var(--hc-bg-neutral, #eaecf0); }
+
+/* ── 連結：內部（hc-wikilink）與外部（hc-ext，右側小箭頭圖示）分兩類 —— 紙上只有外部印網址 ── */
+.hc-wikilink, .hc-ext { color: var(--hc-link, #36c); text-decoration: none; }
+.hc-wikilink:visited, .hc-ext:visited { color: var(--hc-link-visited, #6a60b0); }
+.hc-wikilink:hover, .hc-ext:hover { text-decoration: underline; }
+.hc-ext { padding-right: 1em; background: no-repeat right center / .857em auto
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='%2336c' d='M6 1h5v5L8.86 3.85 4.7 8 4 7.3l4.15-4.16zM2 3h2v1H2v6h6V8h1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1'/%3E%3C/svg%3E"); }
+
+/* ── 註腳上標與回連 ↑ ── */
+.hc-ref { font-size: 80%; line-height: 1; vertical-align: super; white-space: nowrap; }
+.hc-refs { font-size: 90%; padding-left: 1.6em; }
+.hc-backlink { color: var(--hc-link, #36c); text-decoration: none; margin-right: .25em; }
+
+/* ── hatnote（頁首導引）：斜體、縮排 ── */
+.hc-hatnote { font-style: italic; padding-left: 1.6em; margin: 0 0 .5em; color: var(--hc-ink, #202122); }
+
+/* ── 段落編輯連結 [edit] ── */
+.hc-editsection { font-family: var(--hc-sans, sans-serif); font-size: small; font-weight: 400; margin-inline-start: 1em; }
+.hc-editsection a { color: var(--hc-link, #36c); text-decoration: none; }
+.hc-editsection a::before { content: "[" / ""; margin-inline-end: .25em; color: var(--hc-ink-subtle, #54595d); }
+.hc-editsection a::after  { content: "]" / ""; margin-inline-start: .25em; color: var(--hc-ink-subtle, #54595d); }
+
+/* ── wikitable：原站逐字（框 border-color-base、表頭 background-color-neutral、內距 .2em .4em） ── */
+.hc-table {
+  background: var(--hc-bg-subtle, #f8f9fa); color: var(--hc-ink, #202122);
+  margin: 1em 0; border: 1px solid var(--hc-line, #a2a9b1); border-collapse: collapse;
+}
+.hc-table th, .hc-table td { border: 1px solid var(--hc-line, #a2a9b1); padding: .2em .4em; }
+.hc-table th { background: var(--hc-bg-neutral, #eaecf0); text-align: center; }
+.hc-table caption { font-weight: 700; }
+.hc-table-scroll { overflow-x: auto; }
+
+/* ── 圖：thumb 外框 1px border-color-subtle、圖說 ── */
+.hc-figure { float: right; clear: right; margin: .5em 0 1.3em 1.4em; border: 1px solid var(--hc-line-subtle, #c8ccd1); background: var(--hc-bg-subtle, #f8f9fa); padding: 3px; max-width: 240px; }
+.hc-figure svg { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--hc-line-subtle, #c8ccd1); }
+.hc-figure figcaption { font-size: 88%; line-height: 1.4; padding: 6px 3px 3px; }
+
+/* ── 摺疊（navbox 那種 [show]）：螢幕上收起 ── */
+.hc-collapsible__toggle { float: right; font: inherit; font-size: 88%; background: none; border: 0; padding: 0; color: var(--hc-link, #36c); cursor: pointer; }
+.hc-collapsible[data-collapsed] .hc-collapsible__content { display: none; }
+
+/* ── navbox（頁尾的導覽框）：螢幕專屬 ── */
+.hc-navbox { clear: both; border: 1px solid var(--hc-line, #a2a9b1); padding: 3px; font-size: 88%; margin-top: 2em; }
+.hc-navbox__title { background: #ccf; text-align: center; font-weight: 700; padding: .25em 1em; }
+.hc-navbox ul { list-style: none; margin: 0; padding: .25em 1em; display: flex; flex-wrap: wrap; gap: 0 1em; }
+
+/* ── 深色模式下「寫死顏色」的東西：原站逐字的兩種處理 ──
+     ① 模板寫死底色（navbox-title #ccf）→ night 下 `background: inherit !important; color: inherit !important`
+        —— 不替它挑一個深色版，直接放棄那個顏色。
+        ⚠ 初版漏了：night 下白字壓 #ccf 幾乎看不見（Claude 看 preview-article-night.png 抓出）
+     ① 圖（白底線稿）→ night 下保留白底、`filter: brightness(0.8)` 壓亮度，不反相（反相會把照片變負片）
+        ⚠ 初版漏了：圖在近黑頁面上是一塊刺眼的亮白（同上抓出）
+     兩條都包 @media screen：night 本來就不上紙。 */
+@media screen {
+  :root.hc-theme-night .hc-navbox__title { background: inherit !important; color: inherit !important; border-color: var(--hc-line-subtle, #54595d) !important; }
+  :root.hc-theme-night .hc-figure svg { background-color: #fff; filter: brightness(.8); }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root.hc-theme-os .hc-navbox__title { background: inherit !important; color: inherit !important; border-color: var(--hc-line-subtle, #54595d) !important; }
+  :root.hc-theme-os .hc-figure svg { background-color: #fff; filter: brightness(.8); }
+}
+
+/* ── 程式碼塊：原站 pre 底 neutral-subtle、框 border-color-muted ── */
+.hc-pre { background: var(--hc-bg-subtle, #f8f9fa); color: var(--hc-ink-strong, #101418); border: 1px solid var(--hc-line-muted, #dadde3); padding: 1em; white-space: pre-wrap; overflow-wrap: break-word; font-family: var(--hc-mono, monospace, monospace); line-height: 1.3; }
+
+/* ── 頁尾 ── */
+.hc-footer { border-top: 1px solid var(--hc-line, #a2a9b1); margin-top: 2em; padding-top: 1em; font-size: 80%; color: var(--hc-ink-subtle, #54595d); }
+
+/* ── 紙上才出現的東西（.hc-printfooter）在螢幕上藏起來 ——
+     原站 `.printfooter { display: none }` 包在 **@media screen** 裡（不是一般規則再由 print 蓋回來）：
+     紙上根本沒有那條 display:none，所以 print 區塊不需要寫 display:block，也不需要 !important。
+     ⚠ 初稿這段註解寫成「寫在一般規則」—— 沒查就寫，查 captures/hard-copy/styles.css 的外層區塊才改正。 */
+@media screen { .hc-printfooter { display: none; } }
+
+/* ── portal 框（側邊小框）：原站 TemplateStyles `.mw-parser-output .portalbox { display: table }` 逐字形狀 ——
+     特異度 0,2,0，比 .hc-noprint（0,1,0）高。它在這裡是 print.css「.hc-noprint 為什麼要 !important」的證據。 */
+.hc-body .hc-portal { display: table; float: right; clear: right; margin: .5em 0 .5em 1em; max-width: 175px; padding: .1em; list-style: none; border: 1px solid var(--hc-line, #a2a9b1); background: var(--hc-bg-subtle, #f8f9fa); font-size: 85%; font-style: italic; font-weight: 700; }
+.hc-body .hc-portal li { display: table-row; }
+.hc-body .hc-portal li > * { display: table-cell; padding: .2em .3em; vertical-align: middle; }
+
+/* ── 主題切換（螢幕專屬）── */
+.hc-theme-switch { display: inline-flex; gap: 4px; }
+.hc-theme-switch .hc-button[aria-pressed="true"] { background: var(--hc-bg-neutral, #eaecf0); border-color: var(--hc-ink, #202122); }

@@ -1,0 +1,159 @@
+/* ==========================================================
+   Midnight Precision — Motion
+
+   ⚠ 這套系統的招牌手法是 clip-path 揭露，不是 opacity 淡入。
+
+     用 clip-path 時內容像「被擦出來」，用 opacity 則是「浮現」。
+     前者有方向性和節奏感，後者沒有 —— 這個差別決定了整體調性。
+
+   ⚠ 動態幅度比 Geist 更克制：位移只有 4px。
+   ========================================================== */
+
+:root {
+  --mp-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);   /* easeOutQuad，無回彈 */
+  --mp-dur-fast:   .1s;
+  --mp-dur-base:   .16s;
+  --mp-dur-reveal: .6s;
+}
+
+/* ==========================================================
+   1. clip-path 揭露 —— 招牌手法
+
+   內容從左往右被「擦出來」。
+   ========================================================== */
+@keyframes mp-highlight-reveal {
+  0%   { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0); }
+}
+
+.mp-motion-ready .mp-reveal {
+  animation: mp-highlight-reveal var(--mp-dur-reveal) var(--mp-ease) backwards;
+  animation-play-state: paused;
+}
+.mp-motion-ready .is-started .mp-reveal,
+.mp-motion-ready .is-started.mp-reveal { animation-play-state: running; }
+
+/* ==========================================================
+   2. 分段揭露 —— 四階跳動，打字機掃過的節奏
+
+   ⚠ 這組是無限循環的（65% 之後收回去重來），
+     用於「持續吸引注意」的裝飾元素，不是內容。
+   ========================================================== */
+@keyframes mp-reveal-dots {
+  0%        { clip-path: inset(0 100%  0 0); }
+  15%       { clip-path: inset(0 66.6% 0 0); }
+  30%       { clip-path: inset(0 33.3% 0 0); }
+  45%       { clip-path: inset(0); }
+  65%, 100% { clip-path: inset(0 100%  0 0); }
+}
+.mp-reveal-loop { animation: mp-reveal-dots 3.2s steps(1) infinite; }
+
+/* ==========================================================
+   3. 微位移進場 —— 只有 4px
+
+   ⚠ 預設不掛動畫。backwards + paused 會讓元素永久停在
+     opacity: 0，JS 沒載入時內容會整段消失。
+   ========================================================== */
+@keyframes mp-stagger-in {
+  0%   { opacity: 0; transform: translateY(4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.mp-motion-ready .mp-rise,
+.mp-motion-ready .mp-stagger > * {
+  animation: mp-stagger-in .4s var(--mp-ease) backwards;
+  animation-play-state: paused;
+}
+.mp-motion-ready .mp-stagger > *:nth-child(2) { animation-delay: .05s; }
+.mp-motion-ready .mp-stagger > *:nth-child(3) { animation-delay: .10s; }
+.mp-motion-ready .mp-stagger > *:nth-child(4) { animation-delay: .15s; }
+.mp-motion-ready .mp-stagger > *:nth-child(5) { animation-delay: .20s; }
+.mp-motion-ready .mp-stagger > *:nth-child(6) { animation-delay: .25s; }
+.mp-motion-ready .is-started .mp-rise,
+.mp-motion-ready .is-started.mp-rise,
+.mp-motion-ready .is-started .mp-stagger > *,
+.mp-motion-ready .is-started.mp-stagger > * { animation-play-state: running; }
+
+/* ==========================================================
+   4. 光澤掃過（skeleton loading）
+
+   移動 background-position，不用偽元素 —— 少一層 DOM。
+   ========================================================== */
+@keyframes mp-shimmer {
+  0%   { background-position: 150% 0; }
+  100% { background-position: -50% 0; }
+}
+.mp-shimmer {
+  background: linear-gradient(90deg,
+    var(--color-surface) 0%,
+    var(--color-surface-top) 50%,
+    var(--color-surface) 100%);
+  background-size: 200% 100%;
+  border-radius: var(--radius-md);
+  animation: mp-shimmer 1.8s linear infinite;
+}
+
+/* ==========================================================
+   5. 點陣網格 —— steps(1) 的硬切
+
+   ⚠ steps(1) 讓透明度硬切而非漸變。
+     點陣才有「LED 面板」的感覺，不是「呼吸燈」。
+
+   ⚠ 原站是建置時程序化生成 100+ 組 keyframes（每個點一組）。
+     不要真的那樣做 —— 用 nth-child 加不同 duration/delay
+     就能達到類似效果，而且好維護得多。
+
+   負的 animation-delay 是讓大量元素錯開起點的標準做法。
+   ========================================================== */
+@keyframes mp-dot-blink {
+  0%,  35%  { opacity: .25; }
+  35%, 70%  { opacity: 1; }
+  70%, 100% { opacity: .25; }
+}
+.mp-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--mp-grid-cols, 12), 1fr);
+  gap: var(--space-sm);
+  justify-items: center;
+}
+.mp-grid > i {
+  display: block;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: var(--color-ink-3);
+  opacity: .25;
+  animation: mp-dot-blink 2800ms steps(1) infinite;
+}
+.mp-grid > i:nth-child(3n)   { animation-duration: 1600ms; }
+.mp-grid > i:nth-child(5n+2) { animation-delay: -900ms; }
+.mp-grid > i:nth-child(7n+3) { animation-delay: -1700ms; }
+.mp-grid > i:nth-child(4n+1) { animation-duration: 3200ms; }
+
+/* ==========================================================
+   6. 對話框確認回饋 —— 只縮 2%
+
+   幾乎察覺不到，但手上會有「按到了」的感覺。
+   ========================================================== */
+@keyframes mp-dialog-bounce {
+  50% { transform: translate(-50%) scale(.98); }
+}
+.mp-dialog-confirm { animation: mp-dialog-bounce .2s var(--mp-ease); }
+
+/* ==========================================================
+   7. 降級
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .mp-reveal-loop,
+  .mp-shimmer,
+  .mp-grid > i,
+  .mp-dialog-confirm { animation: none; }
+
+  .mp-reveal-loop { clip-path: inset(0); }
+  .mp-grid > i { opacity: .4; }
+
+  .mp-motion-ready .mp-reveal { animation: none; clip-path: inset(0); }
+  .mp-motion-ready .mp-rise,
+  .mp-motion-ready .mp-stagger > * {
+    animation: none; opacity: 1; transform: none;
+  }
+}

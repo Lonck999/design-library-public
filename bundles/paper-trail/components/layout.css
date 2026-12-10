@@ -1,0 +1,66 @@
+/* ══════════════════════════════════════════════════════════════
+   Paper Trail — 基礎元素與版面（螢幕）
+   原站 Ripple：html 62.5%（1rem = 10px）、內文 16px／24px、h1 56px／60px。
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 62.5%; }
+body {
+  margin: 0;
+  background: var(--pt-bg, #fff);
+  color: var(--pt-ink, #1a1a1a);
+  font-family: var(--pt-font, Arial, Helvetica, sans-serif);
+  font-size: var(--pt-size-2, 1.6rem);
+  line-height: var(--pt-lh-2, 2.4rem);
+  letter-spacing: var(--pt-tracking, .0192em);
+}
+h1, h2, h3, h4 { margin: 0; font-weight: 700; color: var(--pt-ink, #1a1a1a); }
+h1 { font-size: var(--pt-size-8, 5.6rem); line-height: var(--pt-lh-8, 6rem); }
+h2 { font-size: var(--pt-size-6, 3.2rem); line-height: var(--pt-lh-6, 4rem); }
+h3 { font-size: var(--pt-size-4, 2.4rem); line-height: var(--pt-lh-4, 3.2rem); }
+h4 { font-size: var(--pt-size-2, 1.6rem); line-height: var(--pt-lh-2, 2.4rem); }
+p  { margin: 0; }
+p + p { margin-top: var(--pt-sp-4, 16px); }
+
+/* 手機 h1 降一階（原站 <768 h1 3.2rem） */
+@media (max-width: 767px) {
+  h1 { font-size: var(--pt-size-6, 3.2rem); line-height: var(--pt-lh-6, 4rem); }
+  h2 { font-size: var(--pt-size-4, 2.4rem); line-height: var(--pt-lh-4, 3.2rem); }
+}
+
+.pt-container { max-width: 1240px; margin-inline: auto; padding-inline: var(--pt-sp-4, 16px); }
+@media (min-width: 768px) { .pt-container { padding-inline: var(--pt-sp-8, 32px); } }
+
+/* 內頁：主欄 ＋ 側欄（原站 /safety-and-emergencies 實測 main 595 ／ aside 328） */
+.pt-layout { display: grid; gap: var(--pt-sp-10, 48px); padding-block: var(--pt-sp-10, 48px); }
+@media (min-width: 992px) { .pt-layout { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); } }
+.pt-main > * + * { margin-top: var(--pt-sp-8, 32px); }
+
+/* 頁首：原站 primary nav 白底、底線 */
+.pt-header { border-bottom: var(--pt-border-1, 1px) solid var(--pt-line, #ccc); background: var(--pt-bg, #fff); }
+.pt-header__inner { display: flex; align-items: center; gap: var(--pt-sp-6, 24px); min-height: 76px; }
+.pt-logo { display: inline-flex; align-items: center; gap: var(--pt-sp-3, 12px); font-weight: 700; color: var(--pt-ink, #1a1a1a); text-decoration: none; }
+.pt-logo__mark { inline-size: 40px; block-size: 40px; border-radius: var(--pt-radius-2, 4px); background: var(--pt-primary, #0052c2); }
+/* 原站 print-only 的實際用法：紙上換一個「印得出來」的 logo（彩色漸層 → 單色） */
+.pt-logo__mark--print { padding: 2px 6px; border: 2pt solid #000; font-weight: 700; letter-spacing: .08em; }
+/* 🔴 第一版是一個空心方框 —— 截圖看起來像「圖片沒載入」（claude 看圖抓出）。
+   原站的 print-only 是一張 *-print-friendly.png（單色版 logo）；本份不用圖片，改成文字標，紙上一定印得出來。 */
+.pt-header__nav { display: flex; gap: var(--pt-sp-5, 20px); margin-inline-start: auto; }
+
+/* hero：原站 header 下方深藍底 ＋ 六色漸層色帶 */
+.pt-hero { background: var(--pt-primary-alt, #003174); color: #fff; padding-block: var(--pt-sp-12, 64px); position: relative; }
+.pt-hero::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; block-size: 8px; background: var(--pt-gradient-h); }
+.pt-hero h1, .pt-hero p { color: #fff; }
+.pt-hero p { margin-top: var(--pt-sp-4, 16px); max-width: 60ch; font-size: var(--pt-size-3, 2rem); line-height: var(--pt-lh-3, 2.8rem); }
+
+.pt-breadcrumbs { display: flex; flex-wrap: wrap; gap: var(--pt-sp-2, 8px); padding: 0; margin: 0 0 var(--pt-sp-4, 16px); list-style: none; font-size: var(--pt-size-1, 1.4rem); }
+.pt-breadcrumbs li + li::before { content: "/"; margin-inline-end: var(--pt-sp-2, 8px); color: rgba(255,255,255,.75); }
+.pt-breadcrumbs a { color: #fff; }
+
+.pt-footer { margin-top: var(--pt-sp-13, 80px); background: var(--pt-primary-alt, #003174); color: #fff; padding-block: var(--pt-sp-10, 48px); }
+.pt-footer a { color: #fff; }
+.pt-footer__cols { display: grid; gap: var(--pt-sp-6, 24px); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.pt-footer ul { list-style: none; padding: 0; margin: var(--pt-sp-3, 12px) 0 0; display: grid; gap: var(--pt-sp-2, 8px); }
+
+.pt-skip { position: absolute; left: -9999px; }
+.pt-skip:focus { left: var(--pt-sp-4, 16px); top: var(--pt-sp-4, 16px); z-index: 10; background: var(--pt-focus, #ff9e1b); color: var(--pt-ink, #1a1a1a); padding: var(--pt-sp-2, 8px) var(--pt-sp-4, 16px); }

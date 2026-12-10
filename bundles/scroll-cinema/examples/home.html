@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll Cinema — 首頁範例</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 範例頁自己的版面補充，不屬於設計系統 */
+  .demo-note {
+    background: var(--sc-bg-raised);
+    border-inline-start: var(--sc-border-thick) solid var(--sc-blue);
+    padding: var(--sc-space-4);
+    margin-block: var(--sc-space-5);
+    font-size: var(--sc-text-sm);
+    border-radius: 0 var(--sc-radius-md) var(--sc-radius-md) 0;
+  }
+  .demo-block {
+    display: grid;
+    place-items: center;
+    min-block-size: 22rem;
+    background: var(--sc-bg-raised);
+    border-radius: var(--sc-radius-md);
+    padding: var(--sc-space-6);
+  }
+  .demo-panel {
+    inline-size: 60vw;
+    block-size: 100vh;
+    display: grid;
+    place-items: center;
+    font-family: var(--sc-font-serif);
+    font-size: var(--sc-text-2xl);
+    border-inline-end: var(--sc-border-thin) solid var(--sc-bg-mute);
+  }
+</style>
+</head>
+<body class="sc-body">
+
+<div class="sc-progress" role="presentation"></div>
+
+<main>
+  <section class="sc-section sc-center">
+    <div class="sc-container">
+      <h1 class="sc-h1">Scroll Cinema</h1>
+      <p class="sc-prose">
+        動態由「捲到哪裡」決定，不由「過了多久」決定。<br>
+        往下捲、往回捲、停在中間 —— 動畫就停在那一格。
+      </p>
+      <p>
+        <a class="sc-btn sc-btn--primary" href="#reveal">往下看</a>
+        <a class="sc-btn sc-btn--special" href="ui-kit.html">看 UI Kit</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="sc-section" id="reveal">
+    <div class="sc-container">
+      <h2 class="sc-h2">進場揭露</h2>
+      <p class="demo-note">
+        機制：匿名 <code>view()</code> 時間軸。每張卡片問「我在視窗的哪個位置」，
+        再把答案換算成透明度與位移。
+        <strong>把捲動軸往回推，動畫會倒著播</strong> —— 這是它和
+        IntersectionObserver 觸發式動畫最大的差別。
+      </p>
+      <div class="sc-grid" id="reveal-grid"></div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-container">
+      <h2 class="sc-h2">堆疊卡片</h2>
+      <p class="demo-note">
+        機制：容器一條具名 view 時間軸，四張卡各自切走 25% 的區間。
+        <strong>沒有為每張卡寫一組 keyframes</strong> ——
+        第幾張卡在什麼時候縮小，由 <code>--sc-index</code> 在 CSS 裡算出來。
+      </p>
+      <div id="stack-host"></div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-container">
+      <h2 class="sc-h2">捲動陰影</h2>
+      <p class="demo-note">
+        機制：具名 scroll 時間軸 + 一個把自訂屬性設成空值的 keyframe。
+        容器<strong>捲得動的時候</strong>邊緣才會出現漸層，捲不動就完全不出現 ——
+        整段偵測邏輯沒有一行 JS。
+      </p>
+      <div id="scroller-host"></div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-container">
+      <h2 class="sc-h2">輪播與標記點</h2>
+      <p class="demo-note">
+        機制：<code>timeline-scope</code>。標記點和輪播軌道是<strong>兄弟元素</strong>，
+        本來看不到彼此的時間軸；把名字提到共同祖先後就接得起來。
+      </p>
+      <div id="carousel-host"></div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-container">
+      <h2 class="sc-h2">橫向區段</h2>
+      <p class="demo-note">
+        機制：view 時間軸 + <code>position: sticky</code> 釘住 + <code>contain</code> 區間。
+        ⚠ 這個效果會吃掉捲動 —— 捲 5 個視窗高度，版面只前進一個區段。
+        用之前先確認那段內容值得這個代價。
+      </p>
+    </div>
+  </section>
+</main>
+
+<div id="hscroll-host"></div>
+
+<section class="sc-section sc-center">
+  <div class="sc-container">
+    <h2 class="sc-h2">到底了</h2>
+    <p class="sc-prose">整頁沒有一個 <code>@media (width)</code>，也沒有一個 webfont。</p>
+  </div>
+</section>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  var SC = window.ScrollCinema;
+
+  var demos = [
+    { title: '進度條', body: '根元素具名 scroll 時間軸；固定定位元素沒有可捲祖先，必須用具名軸。' },
+    { title: '揭露', body: 'entry 區間內把 clip-path 從內縮推到滿版。' },
+    { title: '堆疊', body: 'exit-crossing 切片，每張卡分到自己的一段。' },
+    { title: '捲動陰影', body: '用空值自訂屬性做出「捲得動嗎」的偵測。' },
+    { title: '標記點', body: 'timeline-scope 讓兄弟元素共用一條軸。' },
+    { title: '橫向區段', body: '縱向捲動翻譯成橫向位移，sticky 負責釘住。' },
+    { title: '頁首收合', body: '唯一用絕對像素區間（0 150px）的地方。' },
+    { title: '倒帶', body: '往回捲就倒著播 —— 觸發式動畫做不到這件事。' }
+  ];
+
+  document.getElementById('reveal-grid').innerHTML = demos.map(function (d) {
+    return '<div class="sc-reveal">' + SC.Card({
+      title: d.title,
+      body: d.body,
+      links: [{ text: '看機制', href: 'ui-kit.html', variant: 'primary' }]
+    }) + '</div>';
+  }).join('');
+
+  document.getElementById('stack-host').innerHTML = SC.Stack({
+    items: demos.slice(0, 4).map(function (d, i) {
+      return '<div class="demo-block"><div>' +
+        SC.Heading({ text: (i + 1) + '. ' + d.title, level: 3 }) +
+        SC.Prose(d.body) + '</div></div>';
+    })
+  });
+
+  var lines = '';
+  for (var i = 1; i <= 24; i++) {
+    lines += '<p>第 ' + i + ' 行 —— 捲動到上下邊緣時，漸層陰影會淡入淡出。</p>';
+  }
+  document.getElementById('scroller-host').innerHTML = SC.Scroller({ content: lines });
+
+  document.getElementById('carousel-host').innerHTML = SC.Carousel({
+    id: 'demo-carousel',
+    items: demos.slice(0, 5).map(function (d, i) {
+      return '<div class="demo-block" style="inline-size:22rem" id="demo-carousel-' + (i + 1) + '">' +
+        SC.Heading({ text: d.title, level: 3 }) + '</div>';
+    })
+  });
+
+  document.getElementById('hscroll-host').innerHTML = SC.HScroll({
+    items: ['一', '二', '三', '四'].map(function (t) {
+      return '<div class="demo-panel">' + t + '</div>';
+    })
+  });
+</script>
+</body>
+</html>

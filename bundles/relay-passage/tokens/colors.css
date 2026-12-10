@@ -1,0 +1,186 @@
+/* Relay Passage — 色彩 token
+ *
+ * 來源：una.im 實測（captures/relay-passage/，擷取 2026-09-26）
+ *
+ * 🔴 這個站的配色是**一組具名顏料 + 一層角色對映**，兩層不要混在一起用。
+ *    原站 `@layer base` 裡的 `:root, :root[data-theme=light]` 先宣告 16 個
+ *    顏料名（--khaki / --forest / --deeppink …），再用它們組出角色
+ *    （--page-bg / --card-bg / --link / --copy …）。
+ *    深色主題**只換角色的指向，一個顏料都不改** ——
+ *    所以整站換主題是「重新指派」而不是「換一套色」。
+ *    本檔照抄這個結構：`rp-paint-*` 是顏料，其餘是角色。
+ *
+ * 🔴 雙主題機制是「兩條腿」，而且順序有意義：
+ *      1. @media (prefers-color-scheme: dark) → 跟隨作業系統
+ *      2. :root[data-theme="dark"]            → 使用者在站內覆寫
+ *    原站兩者都寫，且 ② 在 ① 之後（後者特異性較高，能推翻系統偏好）。
+ *    ⚠ probe-theme.mjs 判定 `method: prefers-color-scheme` 且
+ *      `attrs: [data-theme="dark"]` —— 兩條腿都量到了，不是假陰性。
+ *
+ * ---------------------------------------------------------------
+ * 🔴 兩個顏色被改過亮度，其餘全部原樣。理由與算法都可重跑：
+ *      node/python3 scripts/_rp-contrast.py   ← 先量出哪些不達標
+ *      python3      scripts/_rp-solve.py      ← 再解出剛好達標的 L
+ *
+ *   ① --forest #5d755a 當淺色主題的 code-color：
+ *      在 --page-bg #fff6f5 上是 4.75（合格），
+ *      但在 --card-bg #f3e8e5 上只有 4.21 —— 而程式碼多半就在卡片裡。
+ *      解出 L=0.519 → #587055（4.51 / 5.09）。
+ *   ② --teal #8fb6b0 當深色主題的 link：
+ *      在 --page-bg #151c19 上 7.83（合格），
+ *      在 --card-bg #40533e 上 3.76、文章卡 #464f4e 上 3.81 —— 不合格。
+ *      解出 L=0.798 → #9FC7C0（4.50 / 4.57 / 6.55 / 9.38）。
+ *
+ *   🔴 兩者的**色相與彩度完全沒動**（141.94/0.0501、184.79/0.0428）：
+ *      它們在色輪上仍是原站那個綠、那個藍綠，只是在卡片底上站得住。
+ *      這是 G-8 的正確用法 —— 值有立足點，只是在某個角色下不成立，
+ *      所以調整而不是刪除。原值保留在 --rp-*-literal。
+ *
+ *   ⚠ G-130 的附帶教訓在這裡實際生效過一次：
+ *      只列「頁面底」會得出「兩個顏色都合格」的結論。
+ *      這個站的底至少有四種（頁面／卡片／首頁卡片／文章卡），
+ *      少列一個，解出來的值就是錯的，而且會通過自己寫的檢查。
+ * --------------------------------------------------------------- */
+
+:root,
+:root[data-theme="light"] {
+  /* 🔴 淺色角色必須同時掛在 `:root[data-theme=light]` 上，不能只掛 `:root`。
+   *   原因是**特異性**（實測：scripts/_rp-theme-baseline.mjs 第三項）：
+   *     `:root[data-theme="light"]`        → (0,2,0)
+   *     `@media dark { :root { … } }`      → (0,1,0)   ← media 不加特異性
+   *   帶屬性的那條贏，所以使用者在深色系統下切「淺色」才真的變淺色。
+   *   ⚠ 只寫 `color-scheme: light` 是不夠的 —— 那只會換捲軸與表單控制項的
+   *     配色，角色變數仍停在深色，於是畫面幾乎沒變化而且**不報錯**。
+   *   （我第一版就是這樣寫的，靠上面那支腳本的第三項才抓到。） */
+  color-scheme: light;
+
+  /* ⚠ 原站的宣告方式完全相同（`:root, :root[data-theme=light]`），
+   *   所以這不是「我多做的事」，是照抄它的特異性設計。 */
+
+  /* ==========================================================
+     第一層：顏料（16 個，原站 --khaki…--deeppink，原樣照抄）
+     🔴 深色主題不動這一層。
+     ========================================================== */
+  --rp-paint-khaki:        #D2C8AC;
+  --rp-paint-offwhite:     #F8F8F2;
+  --rp-paint-beige:        #DED4CC;
+  --rp-paint-tan:          #C0AB92;
+  --rp-paint-lightrose:    #F3E8E5;
+  --rp-paint-peach:        #ECD2C5;
+  --rp-paint-peach-bg:     #FFF6F5;
+  --rp-paint-lightbrown:   #9F8A6F;
+  --rp-paint-midbrown:     #685844;
+  --rp-paint-gunmetal:     #2F3834;
+  --rp-paint-darkgunmetal: #151C19;
+  --rp-paint-teal:         #8FB6B0;
+  --rp-paint-forest:       #5D755A;
+  --rp-paint-darkforest:   #40533E;
+  --rp-paint-dimgreengray: #464F4E;
+  --rp-paint-deeppink:     #C61F72;
+
+  /* 調整過亮度的兩個（見檔頭）。色相/彩度未動。 */
+  --rp-paint-forest-aa: oklch(0.519 0.0501 141.94);  /* ≈ #587055 */
+  --rp-paint-teal-aa:   oklch(0.798 0.0428 184.79);  /* ≈ #9FC7C0 */
+  /* 原站字面值，想完全照抄原站時用（🔴 會在卡片上不達 AA） */
+  --rp-forest-literal: #5D755A;
+  --rp-teal-literal:   #8FB6B0;
+
+  /* ==========================================================
+     第二層：角色（淺色主題 = 預設）
+     ========================================================== */
+  --rp-page-bg:      var(--rp-paint-peach-bg);
+  --rp-card-bg:      var(--rp-paint-lightrose);
+  --rp-home-card-bg: var(--rp-paint-lightrose);
+  --rp-card-border:  var(--rp-paint-peach);
+  --rp-card-over:    var(--rp-paint-khaki);   /* 卡片 hover 的底 */
+  --rp-header-bg:    var(--rp-paint-khaki);
+  --rp-footer-bg:    var(--rp-paint-lightrose);
+  --rp-nav-hover-bg: var(--rp-paint-peach);
+
+  --rp-copy:    #222222;
+  --rp-subcopy: var(--rp-paint-gunmetal);
+  --rp-link:       var(--rp-paint-deeppink);
+  --rp-link-hover: #4F2733;
+
+  --rp-tag-bg:    var(--rp-paint-beige);
+  --rp-tag-color: var(--rp-paint-midbrown);
+  --rp-code-color:  var(--rp-paint-forest-aa);   /* ← ① 調整過 */
+  --rp-code-border: var(--rp-paint-peach);
+
+  --rp-search-outline: var(--rp-paint-forest);
+  --rp-search-placeholder: var(--rp-link);
+  --rp-results-bg: #D7C6BCEB;      /* 原站 --resultsBg，帶 alpha */
+
+  /* 焦點環：原站用 --search-outline-color 當 focus-visible 的色。
+   * 🔴 在 --page-bg 上實測 4.75，合格，不動。 */
+  --rp-focus: var(--rp-paint-forest);
+}
+
+/* ---------- 深色：第一條腿（跟隨作業系統）----------
+ * 🔴 只換角色的指向，顏料一個都不動 —— 這是原站的做法。 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --rp-page-bg:      var(--rp-paint-darkgunmetal);
+    --rp-card-bg:      var(--rp-paint-darkforest);
+    --rp-home-card-bg: var(--rp-paint-gunmetal);
+    --rp-card-border:  var(--rp-paint-forest);
+    --rp-card-over:    var(--rp-paint-forest);
+    --rp-header-bg:    var(--rp-paint-gunmetal);
+    --rp-footer-bg:    var(--rp-paint-gunmetal);
+    --rp-nav-hover-bg: var(--rp-paint-forest);
+
+    --rp-copy:    var(--rp-paint-offwhite);
+    --rp-subcopy: var(--rp-paint-offwhite);
+    --rp-link:       var(--rp-paint-teal-aa);   /* ← ② 調整過 */
+    --rp-link-hover: #C1D9D5;
+
+    --rp-tag-bg:    var(--rp-paint-darkgunmetal);
+    --rp-tag-color: var(--rp-paint-offwhite);
+    --rp-code-color:  var(--rp-paint-peach);    /* 深色主題下用桃色，實測 5.78~12.04 */
+    --rp-code-border: var(--rp-paint-forest);
+
+    --rp-search-outline: var(--rp-paint-forest);
+    --rp-results-bg: #263034EB;
+    --rp-focus: var(--rp-paint-teal-aa);
+  }
+}
+
+/* ---------- 深色：第二條腿（站內覆寫，可推翻系統偏好）----------
+ * 🔴 必須寫在 @media 之後 —— 選擇器特異性較高才蓋得過去。
+ *   ⚠ 這段與上面那段內容完全相同是刻意的：
+ *     一個是「環境說的」，一個是「使用者說的」，來源不同但結果相同。
+ *     合併成 `:root[data-theme=dark], @media …` 是不可能的
+ *     （at-rule 與選擇器不能寫在同一個選擇器清單裡）。 */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --rp-page-bg:      var(--rp-paint-darkgunmetal);
+  --rp-card-bg:      var(--rp-paint-darkforest);
+  --rp-home-card-bg: var(--rp-paint-gunmetal);
+  --rp-card-border:  var(--rp-paint-forest);
+  --rp-card-over:    var(--rp-paint-forest);
+  --rp-header-bg:    var(--rp-paint-gunmetal);
+  --rp-footer-bg:    var(--rp-paint-gunmetal);
+  --rp-nav-hover-bg: var(--rp-paint-forest);
+
+  --rp-copy:    var(--rp-paint-offwhite);
+  --rp-subcopy: var(--rp-paint-offwhite);
+  --rp-link:       var(--rp-paint-teal-aa);
+  --rp-link-hover: #C1D9D5;
+
+  --rp-tag-bg:    var(--rp-paint-darkgunmetal);
+  --rp-tag-color: var(--rp-paint-offwhite);
+  --rp-code-color:  var(--rp-paint-peach);
+  --rp-code-border: var(--rp-paint-forest);
+
+  --rp-search-outline: var(--rp-paint-forest);
+  --rp-results-bg: #263034EB;
+  --rp-focus: var(--rp-paint-teal-aa);
+}
+
+/* 讓使用者在淺色系統下也能強制淺色 —— 🔴 已併入檔案開頭的
+ * `:root, :root[data-theme="light"]`（見那裡的特異性說明）。
+ * 這裡**不可以**再寫一條只有 `color-scheme` 的 `[data-theme=light]`：
+ * 那樣寫在深色系統下切淺色時只會換捲軸，角色變數停在深色，且不報錯。 */

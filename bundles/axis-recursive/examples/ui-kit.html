@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axis Recursive — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit { display: grid; gap: var(--ar-space-md); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--ar-space-sm); align-items: center; }
+  .swatches { display: flex; flex-wrap: wrap; gap: var(--ar-space-xs); }
+  .sw { width: 4.5rem; height: 3rem; border-radius: var(--ar-radius-sm);
+        border: 1px solid var(--ar-border); display: grid; place-items: end center;
+        font-size: var(--ar-size-xs); --ar-mono: 1; padding-bottom: 2px; }
+</style>
+</head>
+<body>
+
+<nav class="ar-nav">
+  <span class="ar-nav__brand">UI Kit</span>
+  <span class="ar-nav__links">
+    <a href="home.html">Home</a>
+    <a href="#" aria-current="page">Kit</a>
+  </span>
+</nav>
+
+<main class="ar-page kit">
+
+  <h1>UI Kit</h1>
+
+  <h2>按鈕</h2>
+  <p class="ar-caption">唯一真實樣本 <code>.get-rec-button</code>：pill / #0050FF / wght 700 / 250ms。hover 時字重滑到 800。</p>
+  <div class="row">
+    <button class="ar-btn">Get Recursive</button>
+    <button class="ar-btn ar-btn--ghost">Ghost</button>
+    <button class="ar-btn ar-btn--mono">Mono label</button>
+    <button class="ar-btn" disabled>Disabled</button>
+  </div>
+
+  <h2>軸值面板</h2>
+  <div class="ar-axis-panel" data-axis-target=":root">
+    <div class="ar-slider" data-axis="MONO">
+      <label class="ar-slider__label" for="k-mono">Mono</label>
+      <input type="range" id="k-mono" min="0" max="1" step="0.01" value="0"
+             data-axis-var="--ar-mono" aria-label="Mono 軸">
+      <output class="ar-slider__value">0</output>
+    </div>
+    <div class="ar-slider" data-axis="wght">
+      <label class="ar-slider__label" for="k-wght">Weight</label>
+      <input type="range" id="k-wght" min="300" max="1000" step="1" value="400"
+             data-axis-var="--ar-wght" aria-label="Weight 軸">
+      <output class="ar-slider__value">400</output>
+    </div>
+    <div class="ar-slider" data-axis="slnt">
+      <label class="ar-slider__label" for="k-slnt">Slant</label>
+      <input type="range" id="k-slnt" min="-15" max="0" step="1" value="0"
+             data-axis-var="--ar-slnt" aria-label="Slant 軸">
+      <output class="ar-slider__value">0</output>
+    </div>
+  </div>
+
+  <h2>欄位</h2>
+  <div class="row">
+    <div class="ar-field">
+      <label class="ar-field__label" for="k-name">名字</label>
+      <input class="ar-input" id="k-name" type="text" placeholder="Ada Lovelace">
+    </div>
+    <div class="ar-field">
+      <label class="ar-field__label" for="k-code">代號（等寬）</label>
+      <input class="ar-input ar-input--mono" id="k-code" type="text" value="REC-1085">
+    </div>
+  </div>
+
+  <h2>標籤</h2>
+  <div class="row">
+    <span class="ar-tag">MONO</span>
+    <span class="ar-tag">CASL</span>
+    <span class="ar-tag ar-tag--accent">wght</span>
+    <span class="ar-tag">slnt</span>
+    <span class="ar-tag">CRSV</span>
+  </div>
+
+  <h2>卡片</h2>
+  <p class="ar-caption">⚠ 原站 0 個卡片樣本，本元件由既有 border / offwhite / radius token 推導，非量測值。</p>
+  <div class="row">
+    <div class="ar-card" style="max-width:20rem">
+      <h3 class="ar-card__title">Variable by default</h3>
+      <p>階層由軸值表達，不是由字重名表達。</p>
+    </div>
+    <div class="ar-card" style="max-width:20rem">
+      <h3 class="ar-card__title">One file</h3>
+      <p>718&nbsp;KB 涵蓋 Sans、Mono、Casual、Cursive 與 300–1000 全區間。</p>
+    </div>
+  </div>
+
+  <h2>字級尺標</h2>
+  <p class="ar-display" style="font-size:var(--ar-size-title)">Display 830</p>
+  <h2 style="margin-top:0">Title 800</h2>
+  <h3>Heading 700</h3>
+  <h4>Subhead 600</h4>
+  <p>Body 400 —— 這是內文，最大行長 70ch。</p>
+  <p class="ar-nudge">Nudge 425 —— 比內文重一點點，靜態字型沒這一格。</p>
+  <small>Small 450 —— 小字加重才與內文視覺等重。</small>
+  <p class="ar-caption">Caption 500 / CASL 0.4</p>
+  <p class="ar-caps">CAPS 600 + 字距 .025em</p>
+
+  <h2>文字角色</h2>
+  <p>內文中的 <code>inline code</code>、<strong>strong 700</strong>、<em>em slnt −12</em>、
+     <a href="#">連結（hover 滑到 600）</a>。</p>
+
+  <pre><code>:root {
+  --ar-mono: 0;
+  --ar-casl: 0;
+  --ar-wght: 400;
+  --ar-slnt: 0;
+  --ar-crsv: 0.5;
+}</code></pre>
+
+  <blockquote>引言：CASL 1 / slnt −5 / wght 450。</blockquote>
+
+  <h2>色票</h2>
+  <div class="swatches">
+    <div class="sw" style="background:var(--ar-blue-0);color:#fff">blue-0</div>
+    <div class="sw" style="background:var(--ar-blue-1);color:#fff">blue-1</div>
+    <div class="sw" style="background:var(--ar-blue-2)">blue-2</div>
+    <div class="sw" style="background:var(--ar-blue-3)">blue-3</div>
+    <div class="sw" style="background:var(--ar-blue-4)">blue-4</div>
+    <div class="sw" style="background:var(--ar-gray-0);color:#fff">gray-0</div>
+    <div class="sw" style="background:var(--ar-gray-1);color:#fff">gray-1</div>
+    <div class="sw" style="background:var(--ar-gray-2)">gray-2</div>
+    <div class="sw" style="background:var(--ar-gray-3)">gray-3</div>
+    <div class="sw" style="background:var(--ar-offwhite)">offwhite</div>
+  </div>
+
+  <h2>反轉區塊</h2>
+  <p class="ar-caption">⚠ 原站 dualTheme:false —— 這不是深色模式，是反轉區塊。</p>
+  <section class="ar-specimen" data-scheme="invert" style="border-radius:var(--ar-radius-md)">
+    <p class="ar-specimen__word" style="font-size:var(--ar-size-h2)">Inverted</p>
+    <p>反轉區塊裡的文字與 <a href="#">連結</a>。</p>
+    <button class="ar-btn">按鈕</button>
+    <span class="ar-tag">tag</span>
+  </section>
+
+  <hr>
+  <p class="ar-caption">Recursive Sans &amp; Mono v1.085 — SIL Open Font License 1.1</p>
+
+</main>
+
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

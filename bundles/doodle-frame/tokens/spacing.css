@@ -1,0 +1,91 @@
+/* ==========================================================
+   Doodle Frame — Spacing / Radius / Shadow / Motion
+
+   🔴 本檔是這套系統識別度的所在地。
+      色票與字級只是「像手繪」，
+      真正做出手繪感的是下面的 --df-wobble-1 ~ -6。
+   ========================================================== */
+
+:root {
+  /* ---------- 間距 ----------
+     實測基數 5（信心 0.81），尺標 [2,12,15,16,20,40]。
+     原站是 rem 制（1rem = 16px），這裡照抄它實際用到的階。 */
+  --df-space-1:  0.25rem;   /*  4px */
+  --df-space-2:  0.5rem;    /*  8px */
+  --df-space-3:  0.75rem;   /* 12px　card-header padding 縱向 */
+  --df-space-4:  1rem;      /* 16px　.col padding、.paper-btn padding、預設節距 */
+  --df-space-5:  1.25rem;   /* 20px　card-header padding 橫向 */
+  --df-space-6:  1.5rem;    /* 24px */
+  --df-space-8:  2rem;      /* 32px　.paper padding */
+  --df-space-10: 2.5rem;    /* 40px */
+
+  --df-container-max: 960px;   /* 實測 containerMaxWidth */
+
+  /* ---------- 邊框 ----------
+     🔴 2px 是全站唯一的框線寬度。1px 太細撐不住手繪的歪邊
+        （歪邊靠的是形狀不對稱，線太細看起來只是「沒對齊」）。
+        唯一的例外是 .paper 的 1px 淡框 —— 它模擬紙張邊緣不是筆畫。 */
+  --df-border-width: 2px;
+  --df-border: var(--df-border-width) solid var(--df-primary);
+
+  /* ==========================================================
+     ---------- 🔴 歪邊（wobble）----------
+
+     這是整套系統的核心。手繪感不是靠圓角變大，
+     是靠**橢圓圓角的四個角各不相同、而且水平半徑與垂直半徑也不同**。
+
+       border-radius: 255px 15px 225px / 15px 225px 15px 255px;
+                      └── 四個角的水平半徑 ─┘  └── 四個角的垂直半徑 ─┘
+
+     水平 255px 配垂直 15px，會得到一個「被拉扁的大弧」——
+     那正是筆從左上落下、快速帶過去的那一筆。
+     四個角用四組不同的數值，就沒有任何兩個角是一樣的。
+
+     ⚠ 半徑值遠大於元件本身尺寸是**刻意的**，不是筆誤。
+       CSS 會等比縮放超出的半徑，縮放後仍保留四角的比例差異，
+       所以同一組 wobble 套在小按鈕與大卡片上都成立。
+
+     六組交替使用（原站 .child-borders > :nth-child(6n+N)），
+     讓相鄰元件不會歪成同一個樣子 —— 這是「手畫的每一筆都不同」。
+     ========================================================== */
+  --df-wobble-1: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --df-wobble-2: 125px 10px 20px 185px / 25px 205px 205px 25px;
+  --df-wobble-3: 15px 255px 15px 225px / 225px 15px 255px 15px;
+  --df-wobble-4: 15px 25px 155px 25px / 225px 150px 25px 115px;
+  --df-wobble-5: 250px 25px 15px 20px / 15px 80px 105px 115px;
+  --df-wobble-6: 28px 100px 20px 15px / 125px 30px 205px 225px;
+
+  /* 預設歪邊 —— 沒指定變體時用第 1 組 */
+  --df-wobble: var(--df-wobble-1);
+
+  /* 小元件（checkbox / radio）用的迷你歪邊：
+     半徑必須跟元件尺寸同量級，否則縮放後四角差異被抹平變成正圓。 */
+  --df-wobble-sm: 1rem 1rem 1rem 0.7rem / 1rem 0.6rem 0.9rem 1rem;
+
+  /* ---------- 陰影 ----------
+     🔴 這組數字讀起來很怪：15px 28px 25px -18px。
+        大位移 + 大模糊 + 大負擴散 = 「紙的下緣浮起來」
+        —— 陰影幾乎只出現在元件底部偏右，上緣完全沒有。
+        負 spread 把陰影縮回去，所以它不會在四周暈開。
+        改小 blur 或拿掉負 spread，紙感立刻變成一般的 material 卡片。 */
+  --df-shadow:       var(--df-shadow-color) 15px 28px 25px -18px;
+  --df-shadow-lg:    var(--df-shadow-color) 20px 38px 34px -26px;
+  --df-shadow-sm:    var(--df-shadow-color) 10px 19px 17px -13px;
+
+  /* hover：紙被按下去貼近桌面 —— 位移小、模糊小、但更濃 */
+  --df-shadow-press: var(--df-shadow-color-hover) 2px 8px 8px -5px;
+  --df-shadow-focus: var(--df-shadow-color-hover) 2px 8px 4px -6px;
+
+  /* .paper 的環境影：位移接近 0、模糊很大，是「攤在桌上的整張紙」 */
+  --df-shadow-sheet: var(--df-shadow-color) -1px 5px 35px -9px;
+
+  /* ---------- 動態 ----------
+     實測全站只有一個 transition：all 235ms ease-in-out。
+     235 是原站的手寫值，不是 200/250 —— 保留它。 */
+  --df-dur: 235ms;
+  --df-ease: ease-in-out;
+  --df-transition: all var(--df-dur) var(--df-ease);
+
+  /* hover 下沉量。實測 translate3d(0, 2px, 0)。 */
+  --df-press-y: 2px;
+}

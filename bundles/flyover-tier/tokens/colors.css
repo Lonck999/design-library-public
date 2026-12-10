@@ -1,0 +1,46 @@
+/* ══════════════════════════════════════════════════════════════
+   Flyover Tier — 色彩（兩主題）
+   拆解自 saltdesignsystem.com，擷取 2026-11-14。值是真瀏覽器 computed（_salt-orig-2026-11-14.mjs D、
+   _salt-btn-2026-11-14.mjs）；暗色是在原站把 data-mode 改成 dark 後量的（theme-modes.json dualTheme true，
+   機制 [data-mode="dark"]）。本份照原站：主題掛在 provider 的 data-mode，不跟 prefers-color-scheme。
+   ══════════════════════════════════════════════════════════════ */
+.ft-provider, .ft-provider[data-mode="light"] {
+  color-scheme: light;
+  --ft-bg:            #FFFFFF;                 /* --salt-container-primary-background */
+  --ft-bg-2:          #F5F7F8;                 /* --salt-container-secondary-background */
+  --ft-fg:            #000000;                 /* --salt-content-primary-foreground */
+  --ft-fg-2:          #4C5157;                 /* --salt-content-secondary-foreground */
+  --ft-border:        rgb(0 0 0 / .3);         /* --salt-container-primary-borderColor／bold-borderColor */
+  --ft-separator:     rgb(0 0 0 / .4);         /* --salt-separable-primary-borderColor */
+  --ft-neutral:       #72777D;                 /* bordered-neutral 按鈕框（computed）*/
+  --ft-accent:        #1B7F9E;                 /* --salt-actionable-accented-bold-background／selectable-borderColor-selected */
+  --ft-accent-fg:     #12647E;                 /* --salt-actionable-accented-foreground */
+  --ft-on-accent:     #FFFFFF;
+  --ft-hover:         #DBF5F7;                 /* --salt-selectable-background-hover */
+  --ft-selected:      #AFE0ED;                 /* --salt-selectable-background-selected */
+  --ft-focus:         #094A60;                 /* --salt-focused-outlineColor（2px dotted）*/
+  --ft-scrim-bg:      rgb(255 255 255 / .65);  /* --salt-overlayable-background（淺色是白霧，不是黑幕）*/
+  --ft-shadow-popout: 0 6px 10px 0 rgb(0 0 0 / .2);
+  --ft-shadow-modal:  0 12px 40px 0 rgb(0 0 0 / .3);
+  --ft-shadow:        0 2px 4px 0 rgb(0 0 0 / .1);
+  --ft-error:         #E52135;                 /* --salt-status-error-borderColor */
+  --ft-success:       #00875D;                 /* --salt-status-success-foreground-decorative */
+  --ft-info:          #0078CF;                 /* --salt-status-info-foreground-decorative */
+}
+.ft-provider[data-mode="dark"] {
+  color-scheme: dark;
+  --ft-bg:            #101820;
+  --ft-bg-2:          #1A2229;
+  --ft-fg:            #FFFFFF;
+  --ft-fg-2:          #B1B5B9;
+  --ft-border:        rgb(255 255 255 / .3);
+  --ft-separator:     rgb(255 255 255 / .4);
+  --ft-accent-fg:     #4CA1C2;
+  --ft-hover:         #002538;
+  --ft-selected:      #033142;
+  --ft-focus:         #83C0D6;
+  --ft-scrim-bg:      rgb(0 0 0 / .65);
+  --ft-shadow-popout: 0 6px 10px 0 rgb(0 0 0 / .55);
+  --ft-shadow-modal:  0 12px 40px 0 rgb(0 0 0 / .65);
+  --ft-shadow:        0 2px 4px 0 rgb(0 0 0 / .5);
+}

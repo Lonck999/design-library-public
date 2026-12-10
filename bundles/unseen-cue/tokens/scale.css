@@ -1,0 +1,30 @@
+/* ══════════════════════════════════════════════════════════════
+   Unseen Cue — 字型與尺寸
+   原站字型 "GDS Transport" 是英國政府專用授權字（只准 gov.uk 網域用）⇒ 本份不內嵌（.no-webfonts），
+   照原站 fallback 走 arial, sans-serif，中文補 PingFang TC／Microsoft JhengHei。
+   字級取自原站 1280 寬 computed（draft.json typography.elements）：h1 48/50、h2 36/40、h3 24/30、正文 19/25、按鈕與小字 16/20。
+   ≤ 40.0625rem（原站 --govuk-breakpoint-tablet）時 h1 2rem/1.09、h2 1.5rem/1.04、h3 1.125rem/1.11、正文 1rem/1.25（原站同斷點）。
+   間距基數 5px（draft spacing.base 5，信心 .71）；圓角全 0（1178/1178）。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --uc-font: "GDS Transport", arial, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --uc-font-mono: ui-monospace, menlo, "Cascadia Mono", "Segoe UI Mono", consolas, "Liberation Mono", monospace;
+  --uc-h1: 3rem;      --uc-h1-lh: 1.04167;
+  --uc-h2: 2.25rem;   --uc-h2-lh: 1.11111;
+  --uc-h3: 1.5rem;    --uc-h3-lh: 1.25;
+  --uc-body: 1.1875rem; --uc-body-lh: 1.31579;
+  --uc-small: 1rem;   --uc-small-lh: 1.25;
+  --uc-weight-bold: 700;
+  --uc-s1: 5px; --uc-s2: 10px; --uc-s3: 15px; --uc-s4: 20px; --uc-s5: 30px; --uc-s6: 40px; --uc-s7: 50px;
+  --uc-measure: 40em;
+  --uc-width: 1100px;
+  --uc-radius: 0;
+}
+@media (width <= 40.0625rem) {
+  :root {
+    --uc-h1: 2rem;     --uc-h1-lh: 1.09375;
+    --uc-h2: 1.5rem;   --uc-h2-lh: 1.04167;
+    --uc-h3: 1.125rem; --uc-h3-lh: 1.11111;
+    --uc-body: 1rem;   --uc-body-lh: 1.25;
+  }
+}

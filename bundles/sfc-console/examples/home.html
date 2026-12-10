@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIXEL DEV LOG — 首頁</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  /* 頁面專屬版面（非設計系統的一部分） */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: linear-gradient(180deg, var(--color-surface), var(--color-neutral) 60%, var(--color-surface-low));
+    border-bottom: 4px solid var(--color-edge);
+    box-shadow: 0 4px 0 var(--color-drop), inset 0 2px 0 var(--color-edge-light);
+  }
+  .topbar__inner {
+    max-width: var(--container-max); margin: 0 auto;
+    min-height: var(--nav-height); padding: 10px var(--space-lg);
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; cursor: pointer; }
+  .brand__name {
+    font-family: var(--font-ui); font-size: 22px; color: var(--color-primary);
+    text-shadow: 0 2px 0 var(--color-edge);
+    -webkit-font-smoothing: none; font-smooth: never;
+  }
+  .brand__sub {
+    font-family: var(--font-ui); font-size: 11px; color: var(--color-ink-dim);
+    -webkit-font-smoothing: none; display: block; margin-top: 2px;
+  }
+  nav.mainnav { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+
+  .statusbar {
+    max-width: var(--container-max); margin: 0 auto;
+    padding: 6px var(--space-lg) 10px;
+    display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
+    font-family: var(--font-ui); font-size: 11px; color: var(--color-ink-soft);
+    -webkit-font-smoothing: none;
+  }
+
+  .layout { display: grid; grid-template-columns: minmax(0,1fr) 268px; gap: var(--space-2xl); align-items: start; }
+  .side { display: grid; gap: 18px; position: sticky; top: calc(var(--nav-height) + var(--space-2xl)); }
+  .post-list { display: grid; gap: var(--space-lg); }
+
+  .section-title {
+    font-family: var(--font-ui); font-size: 22px; color: var(--color-primary);
+    margin: 0 0 14px; text-shadow: 0 2px 0 var(--color-edge);
+    display: flex; align-items: center; gap: var(--space-sm);
+    -webkit-font-smoothing: none; font-smooth: never;
+  }
+  .section-title::before {
+    content: ""; width: 12px; height: 12px; flex: none;
+    background: var(--color-primary);
+    box-shadow: inset -2px -2px 0 var(--color-primary-low);
+    transform: rotate(45deg);
+  }
+
+  .side-box h4 {
+    font-family: var(--font-ui); font-size: 16px; margin: 0 0 var(--space-md);
+    color: var(--color-primary); -webkit-font-smoothing: none; font-smooth: never;
+  }
+  .filter-list { display: grid; gap: var(--space-sm); }
+  .filter-list .sfc-btn { justify-content: flex-start; width: 100%; }
+  .count { margin-left: auto; color: var(--color-ink-dim); font-size: 11px; }
+
+  .foot {
+    border-top: 4px solid var(--color-edge); margin-top: var(--space-3xl);
+    background: linear-gradient(180deg, var(--color-neutral), var(--color-surface-low));
+    box-shadow: inset 0 2px 0 var(--color-edge-light);
+  }
+  .foot__inner {
+    max-width: var(--container-max); margin: 0 auto;
+    padding: 22px var(--space-lg) 30px;
+    display: flex; gap: 18px; justify-content: space-between; flex-wrap: wrap;
+    font-family: var(--font-ui); font-size: 13px; color: var(--color-ink-soft);
+    -webkit-font-smoothing: none; font-smooth: never;
+  }
+  .foot__inner a { color: var(--color-secondary); text-decoration: none; }
+  .foot__inner a:hover { color: var(--color-primary); }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .side { position: static; }
+  }
+  @media (max-width: 560px) {
+    nav.mainnav { width: 100%; margin-left: 0; }
+    nav.mainnav .sfc-btn { flex: 1 1 0; min-width: 0; }
+  }
+</style>
+</head>
+<body>
+
+<a class="ds-skip sfc-btn" href="#main">跳至主要內容</a>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <button class="brand">
+      <span class="sfc-avatar"></span>
+      <span style="text-align:left">
+        <span class="brand__name">PIXEL DEV LOG</span>
+        <span class="brand__sub">像素開發日誌 ・ 前端手記</span>
+      </span>
+    </button>
+    <nav class="mainnav" id="nav"></nav>
+  </div>
+  <div class="statusbar" aria-hidden="true" id="status"></div>
+</header>
+
+<main id="main" class="ds-container" style="padding-top:var(--space-2xl); padding-bottom:60px;">
+
+  <div id="welcome" style="margin-bottom:var(--space-2xl)"></div>
+
+  <div class="layout">
+    <div>
+      <h2 class="section-title" id="listTitle">最新文章</h2>
+      <div class="post-list" id="postList"></div>
+    </div>
+
+    <aside class="side">
+      <div class="sfc-panel side-box">
+        <h4>標籤篩選</h4>
+        <div class="filter-list" id="filterList"></div>
+      </div>
+      <div class="sfc-panel side-box">
+        <h4>狀態</h4>
+        <div style="display:grid; gap:10px" id="meters"></div>
+      </div>
+      <div class="sfc-panel side-box">
+        <h4>關於作者</h4>
+        <p style="font-size:14px; color:var(--color-ink-soft); margin:0; line-height:1.8">
+          台北前端工程師，寫 Vue 3 和 Nuxt 過日子。喜歡把踩過的坑寫下來，免得下次再踩。
+        </p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <span>© 2026 PIXEL DEV LOG ・ 用 <span style="color:var(--color-danger)">♥♥♥</span> 與太多咖啡寫成</span>
+    <span><a href="#">RSS</a> ・ <a href="#">GitHub</a> ・ <a href="#">聯絡我</a></span>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var S = SFCConsole;
+  var $ = function (s) { return document.querySelector(s); };
+
+  var POSTS = [
+    { title:'從 Options API 搬到 Composition API 的實戰筆記', date:'2026-08-12', tag:'技術',
+      excerpt:'把三年前的 Vue 2 專案整包搬過來，中間走了不少冤枉路。重點不是它有多好，而是什麼時候該搬、什麼時候根本不必搬。' },
+    { title:'Nuxt 3 SSR 水合錯誤，我踩過的五個坑', date:'2026-07-30', tag:'技術',
+      excerpt:'Hydration mismatch 的錯誤訊息幾乎等於沒說。整理五個最常見的成因，還有最陰險的第三方套件問題。' },
+    { title:'CSS 容器查詢：元件終於能自己決定長相', date:'2026-07-18', tag:'技術',
+      excerpt:'媒體查詢問的是「視窗多大」，容器查詢問的是「我被放在多大的地方」。這個差別讓元件庫的斷點設計整個改觀。' },
+    { title:'Git rebase 實戰：把混亂的分支整理成能看的歷史', date:'2026-05-24', tag:'筆記',
+      excerpt:'interactive rebase 的 squash、fixup、reword 各自的時機，以及什麼情況下絕對不要 rebase。' },
+    { title:'讀《重構》第二版的一些筆記', date:'2026-04-15', tag:'筆記',
+      excerpt:'第二版把範例換成 JavaScript，讀起來親切很多。整理幾個在日常 code review 裡真的用得上的手法。' },
+    { title:'在台北當前端的第五年', date:'2026-05-02', tag:'雜記',
+      excerpt:'從切版仔到能決定技術選型，中間最有用的能力其實不是寫程式，是把問題講清楚。' }
+  ];
+  var TAG_VARIANT = { '技術':'primary', '筆記':'success', '雜記':'accent' };
+  var currentTag = '全部';
+
+  /* 導覽 */
+  $('#nav').innerHTML =
+    S.Button({ label:'首頁', current:true }) +
+    S.Button({ label:'文章', attrs:{ 'data-nav':'article' } }) +
+    S.Button({ label:'♪ 音效：OFF', attrs:{ id:'sfxBtn', 'aria-pressed':'false' } }) +
+    S.Button({ label:'☾ 夜間', variant:'gold', attrs:{ id:'themeBtn' } });
+
+  /* 狀態列 */
+  $('#status').innerHTML =
+    '<span>LV.7 前端工程師</span>' +
+    S.Meter({ label:'HP', value:78, text:'78/100' }) +
+    S.Meter({ label:'MP', value:54, text:'54/100', variant:'mp' }) +
+    '<span>經驗值 12,480 ・ 下一級還差 520</span>';
+
+  /* 歡迎對話框 */
+  $('#welcome').innerHTML = S.Dialogue({
+    text: ['歡迎來到像素開發日誌。', '這裡記錄 Vue 3 與 Nuxt 的實戰筆記，偶爾寫點生活雜記。']
+  });
+
+  /* 側欄狀態 */
+  $('#meters').innerHTML =
+    S.Meter({ label:'進度', value:64, text:'64%' }) +
+    S.Meter({ label:'咖啡', value:31, text:'31%', variant:'mp' });
+
+  function renderList() {
+    var rows = POSTS.filter(function (p) { return currentTag === '全部' || p.tag === currentTag; });
+    $('#postList').innerHTML = rows.map(function (p) {
+      return S.Card({
+        title: p.title, tag: p.tag, tagVariant: TAG_VARIANT[p.tag],
+        date: p.date, excerpt: p.excerpt
+      });
+    }).join('');
+    $('#listTitle').textContent = currentTag === '全部'
+      ? '最新文章' : '標籤：' + currentTag + '（' + rows.length + ' 篇）';
+  }
+
+  function renderFilters() {
+    var counts = { '全部': POSTS.length };
+    POSTS.forEach(function (p) { counts[p.tag] = (counts[p.tag] || 0) + 1; });
+    $('#filterList').innerHTML = Object.keys(counts).map(function (t) {
+      return S.Button({
+        label: t, size:'sm', current: t === currentTag,
+        attrs: { 'data-tag': t }
+      }).replace('</button>', '<span class="count">' + counts[t] + '</span></button>');
+    }).join('');
+  }
+
+  $('#filterList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tag]');
+    if (!b) return;
+    currentTag = b.getAttribute('data-tag');
+    renderFilters(); renderList();
+  });
+
+  renderFilters();
+  renderList();
+
+  /* 主題與音效 */
+  S.theme.restore();
+  var tb = $('#themeBtn');
+  function sync() { tb.textContent = S.theme.get() === 'dark' ? '☾ 夜間' : '☀ 白天'; }
+  sync();
+  tb.addEventListener('click', function () { S.theme.toggle(); sync(); });
+
+  var sb = $('#sfxBtn');
+  sb.addEventListener('click', function () {
+    var on = S.sfx.toggle();
+    sb.textContent = on ? '♪ 音效：ON' : '♪ 音效：OFF';
+    sb.setAttribute('aria-pressed', String(on));
+  });
+
+  S.bindInteractions();
+})();
+</script>
+</body>
+</html>

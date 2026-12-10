@@ -1,0 +1,126 @@
+/* ============================================================
+   Tether Stack — 顏色 token
+   拆解自 https://api.example.com/
+   （OddBird，CSS Anchor Positioning Polyfill 示範站，BSD-3-Clause）
+   擷取於 2026-10-01
+
+   ============================================================
+   🔴 原站的色彩只有 5 個「真值」，其餘全部是從它們推導出來的
+
+   實測 :root 自訂屬性（scripts/_ts-tokens-2026-10-01.mjs，可重跑）——
+   只有這幾個是寫死的 lch()：
+
+       --brand-blue   lch(38.953% 23.391 229.55deg)
+       --brand-pink   lch(50.161% 77.603 3.8969deg)
+       --brand-orange lch(70.149% 72.526 55.336deg)
+
+   剩下的灰階是同一個色相拉亮度拉出來的：
+
+       --gray-1  lch(91%    4.391 229.55deg)
+       --gray-2  lch(52.953% 4.391 229.55deg)
+       --gray-3  lch(42.953% 10.391 229.55deg)
+       --gray-4  lch(25.953% 10.391 229.55deg)
+       --gray-5  lch(12.953% 10.391 229.55deg)
+
+   🔴 **色相 229.55deg 在五階灰裡完全不動**，只有 L 與 C 在變 ——
+   所以它們不是「中性灰」，是**帶著品牌藍的冷灰**。
+   這是為什麼深色底 #0F242C 看起來不是純黑而是墨藍。
+
+   ⚠️ 不要把這五階換成 #888 系列的真中性灰：
+     那會讓 --callout 的淡底（#D2E3E9）和頁面底色失去同族關係，
+     整個介面的冷調會散掉。
+
+   ============================================================
+   🔴 深淺主題只覆寫 5 個 token，其餘一個都不動
+
+   原站的 @media (prefers-color-scheme: dark) 規則**只有 1 條**，
+   內容是（實測原文）：
+
+       html {
+         --action:      var(--brand-pink-light);
+         --bg:          var(--gray-5);
+         --border:      var(--gray-2);
+         --callout:     var(--gray-4);
+         --button-text: var(--text);
+         --text:        white;
+       }
+
+   ⚠️ 這跟既有的 anchored-overlay（Primer）是**相反的做法**：
+     Primer 寫兩組完整的值（52 個 dark 選擇器 / 41 個 light），
+     這一份只換「語意層」的 5 個 token，品牌色與灰階完全共用。
+
+     代價換來的東西不同：
+       Primer 每個值都能被獨立覆寫，但 token 數翻倍
+       本份改一個 --gray-* 兩個主題同時跟著變，但無法只改深色
+
+   🔴 選哪一種取決於「你要不要讓兩個主題各自微調」。
+     只想要「一套色在兩種底色下都成立」就用這份的寫法。
+
+   ============================================================
+   實測色值（scripts/_ts-tokens-2026-10-01.json，兩個主題各量一次）
+
+   | token         | light   | dark    |
+   |---------------|---------|---------|
+   | --bg          | #FFFFFF | #0F242C |
+   | --text        | #0F242C | #FFFFFF |
+   | --action      | #A70043 | #FF3487 |
+   | --border      | #536972 | #778084 |
+   | --callout     | #D2E3E9 | #2C4149 |
+
+   頁面對比 **16.04:1 在兩個主題下完全相同** —— 因為它就是
+   同一組 #0F242C / #FFFFFF 互換前景背景。
+   ============================================================ */
+
+:root {
+  /* ---- ① 三個品牌真值（寫死的，其餘都從這裡推） ---- */
+  --ts-brand-blue:   lch(38.953% 23.391 229.55deg);   /* #266478 */
+  --ts-brand-pink:   lch(50.161% 77.603 3.8969deg);   /* #E50073 */
+  --ts-brand-orange: lch(70.149% 72.526 55.336deg);
+
+  /* 亮/暗變體：只動 L 與 C，色相不變 */
+  --ts-brand-pink-light: lch(from var(--ts-brand-pink) calc(l + 8) c h);  /* #FF3487 */
+  --ts-brand-pink-dark:  lch(from var(--ts-brand-pink) calc(l - 8) c h);
+
+  /* ---- ② 五階冷灰（色相鎖在 229.55deg） ---- */
+  --ts-gray-1: lch(91%     4.391 229.55deg);   /* #E0EAEE */
+  --ts-gray-2: lch(52.953% 4.391 229.55deg);   /* #778084 */
+  --ts-gray-3: lch(42.953% 10.391 229.55deg);  /* #536972 */
+  --ts-gray-4: lch(25.953% 10.391 229.55deg);  /* #2C4149 */
+  --ts-gray-5: lch(12.953% 10.391 229.55deg);  /* #0F242C */
+
+  /* ---- ③ 語意層（淺色基準）---- */
+  --ts-bg:          #ffffff;
+  --ts-text:        var(--ts-gray-5);
+  --ts-action:      lch(from var(--ts-brand-pink) calc(l - 8) c h);  /* #A70043，淺底要壓暗才過 AA */
+  --ts-border:      var(--ts-gray-3);
+  --ts-callout:     lch(89% 7 229deg);          /* #D2E3E9 淡底 */
+  --ts-button-text: #ffffff;
+  --ts-button-bg:   var(--ts-gray-3);
+
+  /* ---- ④ 浮層專用（本 bundle 的核心） ----
+     🔴 浮層底色與頁面底色**刻意不同**：浮層要能在任何內容上
+     被認出是「浮在上面的東西」，靠的是它自己的實底 + 邊框，
+     不是陰影（見 components/overlay.css 的說明）。 */
+  --ts-overlay-bg:     var(--ts-brand-blue);
+  --ts-overlay-text:   #ffffff;
+  --ts-overlay-border: var(--ts-gray-2);
+  --ts-anchor-bg:      var(--ts-brand-pink);
+  --ts-anchor-text:    #ffffff;
+  /* 退路命中時的除錯標記色（開發期用，見 examples/) */
+  --ts-fallback-hint:  var(--ts-brand-orange);
+}
+
+/* ============================================================
+   深色：只覆寫 5 個語意 token —— 忠實照抄原站那條唯一的規則
+   🔴 品牌色與五階灰一個都不重新定義。
+   ============================================================ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ts-bg:          var(--ts-gray-5);
+    --ts-text:        #ffffff;
+    --ts-action:      var(--ts-brand-pink-light);   /* 深底改用亮版 */
+    --ts-border:      var(--ts-gray-2);
+    --ts-callout:     var(--ts-gray-4);
+    --ts-button-text: var(--ts-text);
+  }
+}

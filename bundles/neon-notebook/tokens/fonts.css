@@ -1,0 +1,69 @@
+/* ==========================================================================
+   neon-notebook — 字體 token
+   拆解自 nerdy.dev，擷取於 2026-09-17 CST
+   （meta.json 的 capturedAt 是 UTC：2026-09-16T19:03:17Z，差 8 小時）。
+
+   🔴 這份沒有 webfont，而且是「刻意的」不是「漏做的」。
+   原站實測 font-family 只有兩種堆疊：
+     system-ui, sans-serif                        （1021 次）
+     "Dank Mono", "Operator Mono", …, monospace   （36 次）
+   兩種都是「有就用、沒有就往下掉」的堆疊 —— 零個 @font-face、零個字型檔。
+
+   ⚠ 因此本 bundle 附 `.no-webfonts` 標記（見 styles.css 底部說明）。
+   verify-fonts.mjs 的判準是「沒有 .no-webfonts 又沒有內嵌字型 = 壞」，
+   有標記則是健康的（對照 foundry-grid 84KB / 0 個 woff2）。
+   ========================================================================== */
+
+:root {
+  /* --- 字體堆疊（原站原樣）-------------------------------------------- */
+  --nn-font-sans: system-ui, sans-serif;
+
+  /* Dank Mono / Operator Mono 是付費字型，使用者有裝才會用到；
+     沒裝就一路往下掉到 ui-monospace（macOS = SF Mono）。
+     🔴 不要把付費字型從堆疊裡拿掉 —— 那是原站的設計意圖，
+     而且對沒裝的人沒有任何副作用。 */
+  --nn-font-mono:
+    "Dank Mono", "Operator Mono", Inconsolata, "Fira Mono", ui-monospace,
+    "SF Mono", Monaco, "Droid Sans Mono", "Source Code Pro", "Cascadia Code",
+    Menlo, Consolas, "DejaVu Sans Mono", monospace;
+
+  /* --- 字級（原站 Open Props 尺標，實測用到的階）----------------------
+     原站 h1 用 --font-size-5 (2rem)，h2 24px，內文 20px。
+     ⚠ KNOWN-ISSUES 2026-09-10：extract.mjs 在 px 空間找 GCD，
+     對 rem-based 系統會給出低信心的假尺標。本份直接取原站的第一方
+     --font-size-* 定義，不用統計推估。 */
+  --nn-text-0: 0.75rem;   /* 12px 標籤 */
+  --nn-text-1: 1rem;      /* 16px 小字 / body 預設 */
+  --nn-text-2: 1.1rem;    /* 17.6px UI 標籤 */
+  --nn-text-3: 1.25rem;   /* 20px 內文（原站 p 的實測值）*/
+  --nn-text-4: 1.5rem;    /* 24px h2 / 引言 */
+  --nn-text-5: 2rem;      /* 32px h1 */
+  --nn-text-6: 2.5rem;
+  --nn-text-7: 3rem;
+  --nn-text-8: 3.5rem;    /* 56px 首頁大標（實測 h1 = 56px）*/
+
+  /* --- 字重 ----------------------------------------------------------
+     🔴 原站的對比手法在這裡：內文用 200（非常細），標題用 900（極粗）。
+     中間幾乎不用。這是 system-ui 能做出識別度的關鍵之一。 */
+  --nn-weight-thin:   200;
+  --nn-weight-light:  300;
+  --nn-weight-normal: 400;
+  --nn-weight-bold:   700;
+  --nn-weight-black:  900;
+
+  /* --- 行高（原站實測）------------------------------------------------ */
+  --nn-leading-tight: 1.25;  /* h2 實測 24px/30px */
+  --nn-leading-body:  1.5;   /* p / li / code 實測全是 1.5 */
+  --nn-leading-loose: 1.75;
+
+  /* --- 字距 ----------------------------------------------------------
+     ⚠ 原站 p / a / li / small 實測 letter-spacing: 1px，標題則無。
+     細字重 + 正字距是這個站「筆記本」感的來源，不要省略。 */
+  --nn-tracking-body: 1px;
+  --nn-tracking-none: normal;
+
+  /* --- 量測（行寬）---------------------------------------------------- */
+  --nn-measure-1: 20ch;
+  --nn-measure-2: 45ch;
+  --nn-measure-3: 60ch;
+}

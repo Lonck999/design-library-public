@@ -1,0 +1,130 @@
+/* ==========================================================
+   Kelly Block — 排版
+
+   🔴 這套排版的三個規則，缺一個就不像：
+
+   ① 字重永遠是 400。全站沒有粗體。
+      標題的份量來自「大 + 窄 + 緊」，不是來自粗。
+   ② 壓窄到 90%（font-stretch）。這是密度的來源。
+   ③ 字距用 em 不用 px。原站的字距是算出來的：
+        標題 = 字級 × -3%
+        內文 = 字級 × -2%
+      所以寫成 -0.03em / -0.02em，換任何字級都自動成立。
+   ========================================================== */
+
+:root {
+  /* ---------- 字級（基準：< 960px）----------
+     ⚠ 內文從頭到尾 1rem，三段斷點都不變。
+        放大的只有標題 —— 視窗越寬，標題與內文的落差越大
+        （1.875× → 3.5×）。層級是隨螢幕擴張的，這是刻意的。 */
+  --kb-size-h1: 2.375rem;
+  --kb-size-h2: 2.25rem;
+  --kb-size-h3: 1.875rem;
+  --kb-size-body: 1rem;
+  --kb-size-button: 1.5rem;
+  --kb-size-caption: 0.875rem;
+
+  --kb-lh-h1: 0.95;      /* 🔴 小於 1 —— 大標題行與行會咬在一起，這是特徵 */
+  --kb-lh-h2: 1;
+  --kb-lh-h3: 1;
+  --kb-lh-body: 1.35;
+  --kb-lh-tight: 1.1;
+
+  --kb-ls-heading: -0.03em;
+  --kb-ls-body: -0.02em;
+  --kb-ls-caption: -0.01em;
+
+  --kb-weight: 400;      /* 🔴 全站唯一字重 */
+}
+
+/* ---------- ≥960px：主斷點 ---------- */
+@media screen and (min-width: 960px) {
+  :root {
+    --kb-size-h1: 3rem;
+    --kb-size-h2: 2.5rem;
+    --kb-size-h3: 2.125rem;
+  }
+}
+
+/* ---------- ≥1440px ---------- */
+@media screen and (min-width: 1440px) {
+  :root {
+    --kb-size-h1: 3.5rem;
+    --kb-size-h2: 2.75rem;
+    --kb-size-h3: 2.375rem;
+    --kb-size-list: 1.25rem;   /* 只有清單放大，段落不變 */
+  }
+}
+
+/* ---------- 元素預設 ---------- */
+
+h1, h2, h3, h4, h5, h6,
+.kb-h1, .kb-h2, .kb-h3 {
+  font-family: var(--kb-font-display);
+  font-weight: var(--kb-weight);
+  font-stretch: var(--kb-font-stretch);
+  font-optical-sizing: auto;
+  letter-spacing: var(--kb-ls-heading);
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1, .kb-h1 { font-size: var(--kb-size-h1); line-height: var(--kb-lh-h1); }
+h2, .kb-h2 { font-size: var(--kb-size-h2); line-height: var(--kb-lh-h2); }
+
+/* ⚠ h3–h6 共用同一組值。原站沒有第四層以下的層級 ——
+   這不是漏抓，是這個系統只有三層。需要更多層次請自己往下加。 */
+h3, h4, h5, h6, .kb-h3 {
+  font-size: var(--kb-size-h3);
+  line-height: var(--kb-lh-h3);
+}
+
+body {
+  font-family: var(--kb-font-body);
+  font-weight: var(--kb-weight);
+  font-stretch: var(--kb-font-stretch);
+  font-size: var(--kb-size-body);
+  line-height: var(--kb-lh-body);
+  letter-spacing: var(--kb-ls-body);
+  background: var(--kb-page-bg);
+  color: var(--kb-page-ink);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+p, ol, ul, .kb-body {
+  font-size: var(--kb-size-list, var(--kb-size-body));
+  line-height: var(--kb-lh-body);
+  letter-spacing: var(--kb-ls-body);
+}
+p { font-size: var(--kb-size-body); }   /* 段落不吃 1440px 的放大 */
+
+.kb-caption {
+  font-size: var(--kb-size-caption);
+  line-height: var(--kb-lh-tight);
+  letter-spacing: var(--kb-ls-caption);
+  color: var(--kb-text-color-tinted);
+}
+
+/* ---------- 連結 ----------
+   底線用 text-decoration-color 走變數，
+   因為 hover 轉場的四個屬性之一就是它（見 motion.css）。 */
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--kb-text-underline-color);
+  text-underline-offset: 0.15em;
+  transition: var(--kb-transition);
+}
+a:hover { text-decoration-color: currentColor; }
+
+/* ---------- 全大寫的標籤字 ----------
+   原站的導覽連結是 uppercase + 字距收緊。
+   ⚠ 只用在導覽與標籤，不要用在句子上 ——
+      全大寫會讓中文以外的長句閱讀速度掉一半。 */
+.kb-label {
+  font-size: var(--kb-size-caption);
+  line-height: var(--kb-lh-tight);
+  letter-spacing: var(--kb-ls-caption);
+  text-transform: uppercase;
+}

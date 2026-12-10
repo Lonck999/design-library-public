@@ -1,0 +1,26 @@
+/* ══════════════════════════════════════════════════════════════
+   Tint Inline — 字型與尺寸
+   原站全用系統字（--font-family-default／header 都是 system-ui 堆疊）⇒ 本份 .no-webfonts，字型堆疊照抄，中文補 PingFang TC／Microsoft JhengHei。
+   字級取自原站 token：--font-size-md 1.25rem（文章正文，> 850px）、--font-size-base 1rem（≤ 850px）、--font-size-sm .875rem、
+   --font-size-xl clamp(1.7rem, 1.3rem + 1.6vw, 2.25rem)（h2）、--font-size-xxl clamp(2.25rem, 1.15rem + 4.4vw, 3.75rem)（h1）。
+   字重 h1 860／h2 750／h3 700（draft.json）；字距 --tracking-display -.028em／heading -.017em／subhead -.008em／caps .12em。
+   行長 --measure 47rem；正文行高 1.65。圓角 draft radius.steps [0, 4, 8, 12]。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --ti-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --ti-font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  --ti-h1: clamp(2.25rem, 1.15rem + 4.4vw, 3.75rem);  --ti-h1-w: 860; --ti-h1-lh: 1.02;
+  --ti-h2: clamp(1.7rem, 1.3rem + 1.6vw, 2.25rem);    --ti-h2-w: 750; --ti-h2-lh: 1.14;
+  --ti-h3: clamp(1.35rem, 1.19rem + .7vw, 1.6rem);    --ti-h3-w: 700; --ti-h3-lh: 1.25;
+  --ti-prose: 1.25rem; --ti-prose-lh: 1.65;
+  --ti-base: 1rem;
+  --ti-sm: .875rem;
+  --ti-xsm: .7rem;
+  --ti-track-display: -.028em; --ti-track-heading: -.017em; --ti-track-subhead: -.008em; --ti-track-caps: .12em;
+  --ti-measure: 47rem;
+  --ti-radius: 4px; --ti-radius-lg: 8px;
+  --ti-space-1: 4px; --ti-space-2: 8px; --ti-space-3: 16px; --ti-space-4: 24px; --ti-space-5: 32px; --ti-space-6: 48px;
+}
+@media (width <= 850px) {
+  :root { --ti-prose: 1rem; --ti-prose-lh: 1.6; }   /* 原站 .article-content 同一個斷點 */
+}

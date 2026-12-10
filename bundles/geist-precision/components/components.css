@@ -1,0 +1,341 @@
+/* ==========================================================
+   Geist Precision — Components CSS
+
+   核心手法：用 box-shadow 的 spread 做描邊，不用 border。
+   hover 時只換描邊亮度，不改變尺寸，所以不會抖動。
+   ========================================================== */
+
+/* ==========================================================
+   Button
+   兩種配色靠黑白反轉區分主次，都無邊框
+   ========================================================== */
+.gp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  font-weight: var(--text-ui-w);
+  line-height: var(--text-ui-lh);
+  letter-spacing: -0.01em;
+
+  height: 40px;
+  padding: 0 var(--space-md);
+  border: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--motion-all);
+
+  /* 預設：次要（黑底白字 + 描邊） */
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--ring);
+}
+
+.gp-btn:hover { box-shadow: var(--ring-strong); }
+.gp-btn:focus-visible { box-shadow: var(--ring-focus); outline: none; }
+.gp-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* 主要：白底黑字，hover 只降亮度不換色相 */
+.gp-btn--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: none;
+}
+.gp-btn--primary:hover {
+  background: var(--color-ink-muted);
+  box-shadow: none;
+}
+
+/* 幽靈：無底無框，只有文字 */
+.gp-btn--ghost {
+  background: transparent;
+  color: var(--color-ink-muted);
+  box-shadow: none;
+}
+.gp-btn--ghost:hover { color: var(--color-ink); background: var(--color-surface); }
+
+/* 緊湊尺寸用 6px 圓角，不用 pill */
+.gp-btn--sm {
+  height: 32px;
+  padding: 0 var(--space-sm);
+  font-size: var(--text-body);
+  border-radius: var(--radius-sm);
+}
+
+.gp-btn--block { width: 100%; }
+
+/* ⚠ 按鈕 hover 不做位移或縮放 —— 那會失去工程感 */
+
+/* ==========================================================
+   Tag
+   ========================================================== */
+.gp-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 var(--space-sm);
+  font-size: var(--text-body-sm);
+  font-weight: 500;
+  line-height: 1;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+  box-shadow: var(--ring);
+}
+.gp-tag--solid  { background: var(--color-primary); color: var(--color-on-primary); box-shadow: none; }
+.gp-tag--success { color: var(--color-success); }
+.gp-tag--warning { color: var(--color-warning); }
+
+/* ==========================================================
+   Avatar
+   ========================================================== */
+.gp-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px; height: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: var(--ring);
+  color: var(--color-ink-muted);
+  font-size: var(--text-body-sm);
+  font-weight: 500;
+  overflow: hidden;
+  object-fit: cover;
+}
+.gp-avatar--lg { width: 48px; height: 48px; font-size: var(--text-body); }
+
+/* ==========================================================
+   Card
+   6px 圓角 + 1px 描邊，沒有陰影
+   ========================================================== */
+.gp-card {
+  display: block;
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--ring);
+  padding: var(--space-xl);
+  transition: var(--motion-all);
+  text-decoration: none;
+  color: inherit;
+}
+.gp-card--interactive { cursor: pointer; }
+.gp-card--interactive:hover { box-shadow: var(--ring-strong); }
+
+.gp-card__title {
+  font-size: var(--text-h3);
+  font-weight: var(--text-h3-w);
+  letter-spacing: var(--text-h3-ls);
+  line-height: var(--text-h3-lh);
+  color: var(--color-ink);
+  margin: 0 0 var(--space-sm);
+}
+.gp-card__meta {
+  display: flex; gap: var(--space-sm); align-items: center; flex-wrap: wrap;
+  font-size: var(--text-body-sm);
+  /* ⚠ 2026-08-29：原本是 --color-ink-subtle。那個值（#8F8F8F = 原站
+     --ds-gray-700）本身沒錯，但它在**白底上對比只有 3.23**，
+     而 meta 是 12px 小字，AA 要 4.5 —— audit-render 在淺色模式抓到 6 筆。
+     深色主題下 #8F8F8F 對黑底是 6.19，所以問題只出在淺色。
+     改用 --color-ink-muted（淺色 #4D4D4D → 8.45、深色 #A0A0A0 → 8.03），
+     兩套主題都過 AAA。
+     ⚠ --color-ink-subtle 保留不刪：它是原站真實存在的一階，
+     只是**只能用在大字或裝飾**（G-8：值對不代表用對地方）。 */
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-md);
+}
+.gp-card__excerpt {
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+
+/* 圖片 hover 縮放 —— 全站唯一的 transform，且只作用在圖片 */
+.gp-card__media { overflow: hidden; border-radius: var(--radius-sm); margin-bottom: var(--space-lg); }
+.gp-card__media img {
+  display: block; width: 100%;
+  transition: transform .3s var(--easing);
+}
+.gp-card--interactive:hover .gp-card__media img { transform: scale(1.1); }
+
+/* ==========================================================
+   Breadcrumb
+   ========================================================== */
+.gp-breadcrumb {
+  display: flex; align-items: center; gap: var(--space-sm);
+  font-size: var(--text-body);
+  color: var(--color-ink-muted);   /* 不用 ink-subtle：白底對比 3.23，14px 不到 AA */
+}
+.gp-breadcrumb a {
+  color: var(--color-ink-muted);
+  text-decoration: none;
+  transition: var(--motion-color);
+}
+.gp-breadcrumb a:hover { color: var(--color-ink); }
+/* ⚠ 分隔符不要用 --color-border-strong 當文字色：深色主題下 #454545
+   對比只有 2.19（audit-render 實測）。描邊色與文字色是兩回事。 */
+.gp-breadcrumb__sep { color: var(--color-ink-muted); }
+
+/* ==========================================================
+   Input
+   focus 時才出現整站唯一的藍
+   ========================================================== */
+.gp-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--space-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-lg);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--ring);
+  transition: var(--motion-all);
+}
+.gp-input::placeholder { color: var(--color-ink-subtle); }
+.gp-input:hover { box-shadow: var(--ring-strong); }
+.gp-input:focus { box-shadow: var(--ring-focus); outline: none; }
+
+/* ==========================================================
+   CodeBlock
+   ========================================================== */
+.gp-code {
+  border-radius: var(--radius-sm);
+  box-shadow: var(--ring);
+  overflow: hidden;
+  margin: var(--space-2xl) 0;
+}
+.gp-code__bar {
+  display: flex; align-items: center; gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--code-chrome-bg);
+  border-bottom: 1px solid var(--code-chrome-border);
+  color: var(--code-chrome-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-body-sm);
+}
+.gp-code pre {
+  margin: 0;
+  padding: var(--space-lg);
+  background: var(--color-code-bg);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  line-height: var(--text-code-lh);
+  color: var(--color-code-text);
+}
+/* ⚠ 2026-08-29（KNOWN-ISSUES #15）：語法高亮這六色是 GitHub Dark 調色盤，
+   **只在深色底上成立**。舊版把 .gp-code pre 的底色綁在 --color-code-bg
+   （淺色主題會變成 #FAFAFA），於是淺色模式下變成亮底配亮色語法字 ——
+   audit-render 量到 `'edge'` 對比 **1.47**、`GET` 1.87、`URL` 1.86。
+
+   修法照 #15 的通則：**底色不隨主題反轉的元件，文字色也不能反轉。**
+   程式碼區塊是「貼在介面上的實體物」（像終端機視窗），
+   所以它在兩套主題下都維持深色底，語法色因此永遠成立。
+   ⚠ 這也避免了「自己發明一組淺色語法配色」——那會是沒有出處的值（G-15）。 */
+.gp-code .k { color: #FF7B72; }
+.gp-code .f { color: #D2A8FF; }
+.gp-code .s { color: #A5D6FF; }
+.gp-code .n { color: #79C0FF; }
+.gp-code .c { color: #8B949E; }   /* 寫死：不能吃會隨主題反轉的 ink token */
+.gp-code .t { color: #FFA657; }
+
+/* ==========================================================
+   Divider
+   ========================================================== */
+.gp-divider {
+  height: 1px;
+  background: var(--color-border);
+  border: none;
+  margin: var(--space-3xl) 0;
+}
+
+/* ==========================================================
+   導覽浮層 —— probe-interactive 實測（2026-08-29）
+
+   `captures/vercel/interactive.json` 抓到 2 個 `looksReal: true` 的元件，
+   而且 KNOWN-ISSUES #14 的人工複驗清單裡 **vercel 這兩筆是通過的**
+   （11 筆只有 4 筆可用，其中 2 筆是 vercel）。所以這一段是實測值，
+   不是「用既有 token 自己組的建議」。
+
+   ⚠ 但複驗時已釐清：被自動判定標成「Modal」的那個其實是**遮罩**
+     （`pointer-events-none fixed inset-x-0`），不是對話框。
+     這裡照它的真實身分命名為 .gp-scrim。
+
+   兩者的 z-index 差 1（74 / 75），順序不能顛倒：
+   遮罩必須在面板下面。
+   ========================================================== */
+
+/* 遮罩：觸發器「Products」(aria-expanded) 展開時出現
+   實測 1440×836 @(0,64)、position fixed、z-index 74、
+   background oklab(0.984799 …/ 0.5) = 半透明的 --ds-background-100。
+   ⚠ 原站是 pointer-events: none —— 它只負責壓暗，不攔截點擊。 */
+.gp-scrim {
+  position: fixed;
+  inset-inline: 0;
+  top: var(--nav-height);      /* 實測 y=64，正好接在導覽列下方 */
+  bottom: 0;
+  z-index: 74;                 /* 實測值 */
+  background: var(--overlay-scrim);
+  pointer-events: none;        /* 實測值。不要改成 auto */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--motion-fade), visibility 0s linear .3s;
+}
+.gp-scrim[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--motion-fade), visibility 0s;
+}
+
+/* 導覽下拉面板：觸發器「Resources」(aria-expanded)
+   實測 1440×213 @(0,64)、fixed、z-index 75、background #FAFAFA、
+   radius 0px、shadow rgba(0,0,0,0.1) 0 1px 0 0。
+   ⚠ 三個容易做錯的地方，全都是實測值：
+     1. **radius 0** —— 滿版面板不跟著元件的 6px 走
+     2. 陰影是 **0 1px 0 0 無模糊**的一條下緣線，不是浮起陰影
+     3. 底色是 --color-surface（#FAFAFA / 深色 #0A0A0A），不是頁面底 */
+.gp-navpanel {
+  position: fixed;
+  inset-inline: 0;
+  top: var(--nav-height);
+  z-index: 75;                 /* 實測值，必須高於 .gp-scrim */
+  background: var(--color-surface);
+  border-radius: var(--radius-none);
+  box-shadow: 0 1px 0 0 var(--overlay-hairline);
+  padding: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--motion-fade), visibility 0s linear .3s;
+}
+.gp-navpanel[data-open] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--motion-fade), visibility 0s;
+}
+.gp-navpanel__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-block: var(--space-2xl);
+  padding-inline: var(--space-2xl);
+}
+
+/* ==========================================================
+   響應式
+
+   ⚠ h1 的換版點用 401px，不是 768px（probe-responsive 實測：
+     390px 時 h1 = 48px、768px 與 1440px 都是 64px）。
+     舊版寫在 max-768px 裡，等於 401–768px 之間整段都縮得太小。
+   ========================================================== */
+@media (max-width: 400px) {
+  :root { --text-h1: 3rem; --text-h2: 2rem; }   /* 實測 48px */
+}
+@media (max-width: 768px) {
+  .ds-container { padding: 0 var(--space-lg); }
+}

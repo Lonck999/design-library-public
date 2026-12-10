@@ -1,0 +1,230 @@
+{
+  "slug": "zenn",
+  "verifiedAt": "2026-10-26T19:50:20.338Z",
+  "source": "Zenn｜エンジニアのための情報共有コミュニティ",
+  "baseline": {
+    "frozen": false,
+    "capturedAt": "2026-10-26T19:15:14.346Z",
+    "ageDays": 0,
+    "updateCount": 0
+  },
+  "scores": {
+    "色彩基準": "1/2",
+    "原站主色覆蓋": "5/5",
+    "排版": "4/4",
+    "圓角": "通過",
+    "特徵CSS": "2/2"
+  },
+  "issues": [
+    "色彩「頁面文字色」ΔE=11.8（完全不同）：原 #000000 → 重現 #2E2E2E"
+  ],
+  "detail": {
+    "colorChecks": [
+      {
+        "item": "頁面底色",
+        "original": "#FFFFFF",
+        "reproduced": "#FFFFFF",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "item": "頁面文字色",
+        "original": "#000000",
+        "reproduced": "#2E2E2E",
+        "deltaE": 11.8,
+        "grade": "完全不同",
+        "ok": false
+      }
+    ],
+    "originalColorCoverage": [
+      {
+        "originalColor": "#ECF5FF",
+        "nearestToken": "section",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#FFFFFF",
+        "nearestToken": "background",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#E0EFFF",
+        "nearestToken": "section",
+        "deltaE": 3.09,
+        "grade": "可接受",
+        "ok": true
+      },
+      {
+        "originalColor": "#3EA8FF",
+        "nearestToken": "secondary",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#8F9FAA",
+        "nearestToken": "decor",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "typography": [
+      {
+        "item": "h2",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "16.8px",
+          "fontWeight": "700",
+          "lineHeight": 1.5
+        },
+        "reproduced": {
+          "fontSize": "16.8px",
+          "fontWeight": "700",
+          "lineHeight": 1.5
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h3",
+        "matchedAgainst": "h3",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "13.5px",
+          "fontWeight": "700",
+          "lineHeight": 1.5
+        },
+        "reproduced": {
+          "fontSize": "13.5px",
+          "fontWeight": "700",
+          "lineHeight": 1.5
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "p",
+        "matchedAgainst": "p",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "14.4px",
+          "fontWeight": "400",
+          "lineHeight": 1.7
+        },
+        "reproduced": {
+          "fontSize": "14.4px",
+          "fontWeight": "400",
+          "lineHeight": 1.7
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "body",
+        "matchedAgainst": "body",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.8
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.8
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      }
+    ],
+    "radius": {
+      "originalDominant": [
+        "0px",
+        "pill/full",
+        "14px",
+        "25%"
+      ],
+      "reproduced": [
+        "9999px",
+        "5px",
+        "0px",
+        "1584px"
+      ],
+      "originalAllZero": false,
+      "reproducedAllZero": false,
+      "svgShapedCount": 0,
+      "ok": true,
+      "note": null
+    },
+    "components": [
+      {
+        "item": "button-primary",
+        "reproducedBg": "#0868CE",
+        "nearestOriginalBg": "#3EA8FF",
+        "deltaE": 22.15,
+        "grade": "完全不同",
+        "ok": false,
+        "radius": "9999px"
+      },
+      {
+        "item": "button",
+        "reproducedBg": "#FFFFFF",
+        "nearestOriginalBg": "#FFFFFF",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "1584px"
+      }
+    ],
+    "signatureCSS": [
+      {
+        "feature": "box-shadow",
+        "present": true,
+        "applied": true,
+        "ok": true
+      },
+      {
+        "feature": "元件邊框",
+        "present": true,
+        "applied": true,
+        "ok": true
+      }
+    ]
+  },
+  "files": {
+    "probe": "probe.html",
+    "probeScreenshot": "probe.png",
+    "originalScreenshot": "../../captures/zenn/viewport.png"
+  }
+}

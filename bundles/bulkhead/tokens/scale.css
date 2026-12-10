@@ -1,0 +1,43 @@
+/* ══════════════════════════════════════════════════════════════
+   Bulkhead — 尺標
+   原站的尺標是「一個本文字級乘倍數」，不是 px 階梯：
+     --body-text-size: clamp(1rem, calc(.3vw + 1em), 20px)
+     小 ×.75 / 大 ×1.15 / 最大 ×1.5 / h1 ×2（≥60rem 時 ×3）
+   ⇒ extract 推的 spacing base 4（信心 0.87、樣本 8）不採用：
+      原站間距全是 rem（--flow-space 1rem、--minimum-gutter 1.5rem），4 是 16 的因數而已。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --bh-body:      clamp(1rem, calc(.3vw + 1em), 20px);
+  --bh-smaller:   calc(var(--bh-body) * .75);
+  --bh-larger:    calc(var(--bh-body) * 1.15);
+  --bh-largest:   calc(var(--bh-body) * 1.5);
+  --bh-display:   calc(var(--bh-body) * 2);
+
+  --bh-lh:         1.6;
+  --bh-lh-loose:   2;
+  --bh-lh-compact: 1.25;
+
+  --bh-flow:      1rem;
+  --bh-flow-half: calc(var(--bh-flow) / 2);
+  --bh-gutter:    1.5rem;
+  --bh-measure:   35rem;   /* 原站 --narrow-break：單欄寬與 body max-width 同一個數 */
+  --bh-wide:      60rem;   /* 原站 --wide-break：側欄出現的斷點 */
+  --bh-sidebar:   200px;
+
+  --bh-round:     .3em;
+  --bh-breathe:   .12em;   /* em／上標連結後的呼吸距 */
+
+  /* 焦點環：原站 outline .15rem ＋ offset .2rem ＋ box-shadow spread .3rem
+     ⇒ 外緣距元素 max(.35rem, .3rem) = .35rem。🔴 這個數決定 --bh-ring-room（tokens/bulkhead.css）*/
+  --bh-ring-w:      .15rem;
+  --bh-ring-offset: .2rem;
+  --bh-ring-halo:   .3rem;
+
+  --bh-dur:        0s;     /* 原站預設 0，只有 no-preference 才給 .21s */
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root { --bh-dur: .21s; interpolate-size: allow-keywords; }
+}
+@media (width >= 60rem) {
+  :root { --bh-display: calc(var(--bh-body) * 3); }
+}

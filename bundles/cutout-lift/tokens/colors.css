@@ -1,0 +1,32 @@
+/* ══════════════════════════════════════════════════════════════
+   Cutout Lift — 色彩
+   拆解自 dropbox.com 首頁（zh_TW），擷取 2026-11-10。
+   每個值都來自 capture 的 `:root` 變數（draft.json originalCssVariables.colorVars，738 個裡的色彩組）。
+
+   單一淺色主題：theme-modes `dualTheme: false`（無 prefers-color-scheme、無主題 class）。
+   原站有深色 plank（#1E1919 底），那是「區塊反白」，不是暗色主題 ⇒ 收成 .cl-plank--inverse。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --cl-ink:         #1E1919;   /* --color__core__primary＝--color__standard__text */
+  --cl-paper:       #F7F5F2;   /* --color__core__secondary＝--color__faint__background（頁面底）*/
+  --cl-white:       #FFFFFF;   /* --color__standard__background（plank 底）*/
+  --cl-elevated:    #FBFAF9;   /* --color__elevated__background */
+  --cl-faint-ink:   rgb(82 74 62 / .82);   /* --color__faint__text #524a3ed1 */
+  --cl-border:      rgb(166 158 146 / .6); /* --color__standard__border #a69e9299 */
+  --cl-border-faint: rgb(166 145 113 / .2);/* --color__faint__border #a6917133 */
+
+  --cl-accent:        #0061FE;  /* --color__core__accent（對 #F7F5F2 4.66）*/
+  --cl-accent-hover:  #0057E5;  /* --color__button__primary__hover */
+  --cl-accent-active: #0050D0;  /* --color__button__primary__active */
+  --cl-focus:         #428BFF;  /* --color__utility__focusring（非文字，3px 環）*/
+
+  --cl-success: #2D7A02;
+  --cl-warning: #9B6400;
+  --cl-alert:   #9B0032;
+  --cl-wash-1:  rgb(166 145 113 / .14);   /* --color__opacity--1 */
+  --cl-wash-2:  rgb(166 145 113 / .24);   /* --color__opacity--2 */
+
+  /* 影子色：原站兩組 drop-shadow 都是純黑透明度 —— 媒體 .1、分享 UI 合成圖 .3 */
+  --cl-cast-color-soft:  rgb(0 0 0 / .1);
+  --cl-cast-color-firm:  rgb(0 0 0 / .3);
+}

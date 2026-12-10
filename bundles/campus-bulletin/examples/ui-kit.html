@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Bulletin — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit-label {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    margin: 0 0 var(--space-sm);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .kit-row { display: flex; gap: var(--gutter); align-items: flex-start; flex-wrap: wrap; margin-bottom: var(--space-xl); }
+  .kit-sw { font-family: var(--font-sans); font-size: var(--text-sm); }
+  .kit-sw i { display: block; width: 110px; height: 56px; margin-bottom: var(--space-xs); }
+  .kit-swatches { display: flex; flex-wrap: wrap; gap: var(--gutter); }
+  .kit-note {
+    background: var(--color-yellow); color: var(--color-ink);
+    padding: 0.75rem var(--gutter) 0.3rem var(--gutter);
+    margin-bottom: var(--space-xl);
+    font-family: var(--font-sans); font-size: var(--text-sm);
+  }
+</style>
+</head>
+<body>
+<a class="cb-skip" href="#main">跳至主要內容</a>
+
+<div class="cb-page">
+  <main id="main">
+    <h1>Campus Bulletin</h1>
+    <p>公佈欄式的資訊版面。顏色負責分類，不負責美化；層級靠大寫與字距，不靠加粗。</p>
+    <p class="kit-label">來源：Yale School of Art（擷取 2026-09-10）・單一淺色主題・零陰影・零圓角</p>
+
+    <hr>
+
+    <h2>Colors</h2>
+    <p class="kit-label">三個 100% 飽和平塗色是分類標記，不是配色組合 —— 不要讓它們同時出現在一個元件上。</p>
+    <div class="kit-swatches" id="swMain"></div>
+
+    <hr>
+
+    <h2>Typography</h2>
+    <div class="kit-note">
+      🔴 h3（24px）比 h1／h2（18px）大。這是原站規則，五個頁面實測一致。
+      h1／h2／h4 是「欄位標籤」——襯線、全大寫、0.15em 寬字距；
+      h3 是「條目標題」——無襯線 24px。字重全部 400，整站沒有粗體。
+    </div>
+    <h1>h1 — 欄位標籤 18px 襯線</h1>
+    <h2>h2 — 欄位標籤 18px 襯線</h2>
+    <h3>h3 — 條目標題 24px 無襯線</h3>
+    <h4>h4 — 欄位標籤 18px 襯線</h4>
+    <p>內文 18px，Yale New 襯線，行高 1.333，行寬上限 626px。這行文字示範的就是原站五個頁面實測到的 measure —— 五頁完全相同，代表它是版面規則而不是巧合。</p>
+
+    <hr>
+
+    <h2>Buttons</h2>
+    <p class="kit-label">灰色平塗方塊，沒有邊框、沒有圓角、沒有陰影。它靠 #FFF 與 #F0F0F0 的微小明度差被辨識，這個克制是刻意的。</p>
+    <div class="kit-row" id="btnRow"></div>
+
+    <hr>
+
+    <h2>Tags</h2>
+    <p class="kit-label">黃＝公告、紅＝緊急、藍＝連結。三者互斥。</p>
+    <div class="kit-row" id="tagRow"></div>
+
+    <hr>
+
+    <h2>Cards</h2>
+    <p class="kit-label">padding 上 0.75rem、下 0.3rem —— 不對稱是原站實測值，緊下緣正是條目感的來源。</p>
+    <div class="kit-row" id="cardRow"></div>
+
+    <hr>
+
+    <h2>Bulletin List</h2>
+    <div id="listBox"></div>
+
+    <hr>
+
+    <h2>Marquee</h2>
+    <p class="kit-label">原站招牌。translate(-50%) 搭配複製一份內容形成無縫循環；prefers-reduced-motion 下會停住並改為可捲動。</p>
+    <div id="marqueeBox"></div>
+
+    <hr>
+
+    <h2>Form</h2>
+    <p class="kit-label">輸入框是少數會用框線的地方。焦點用 currentColor，所以在任何底色上都跟著文字色走。</p>
+    <div id="formBox" style="max-width:320px"></div>
+
+    <hr>
+
+    <h2>Table</h2>
+    <table>
+      <thead><tr><th>Item</th><th>Value</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>根字級</td><td>18px → 21 → 24 → 27</td><td>原站 CSS 三個放大斷點</td></tr>
+        <tr><td>gutter</td><td>0.833rem（14.994px）</td><td>--spacing-gutter，實測 15 次</td></tr>
+        <tr><td>標題字距</td><td>0.15em</td><td>--tracking-heading</td></tr>
+        <tr><td>圓角</td><td>0</td><td>603 / 604 個元素</td></tr>
+        <tr><td>陰影</td><td>0 筆</td><td>capture shadows: []</td></tr>
+      </tbody>
+    </table>
+
+    <hr>
+
+    <h2>Figure</h2>
+    <div id="figBox" style="max-width:420px"></div>
+
+    <p class="kit-label" style="margin-top:var(--space-3xl)">
+      ⚠ 這套系統沒有深色模式，也沒有 Modal／Dropdown／Accordion ——
+      probe-theme 實測 dualTheme: false，probe-interactive 實測 0 個互動元件。
+      那不是資料缺漏，是原站的主張：所有內容都攤在頁面上。
+    </p>
+  </main>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  var CB = window.CampusBulletin;
+
+  var swatches = [
+    ['--color-bg', '#FFFFFF', '頁面底'],
+    ['--color-ink', '#000000', '內文 21:1'],
+    ['--color-surface', '#F0F0F0', '區塊底'],
+    ['--color-surface-strong', '#D9D9D9', '巢狀底'],
+    ['--color-ink-muted', '#676767', '次要 5.66'],
+    ['--color-blue', '#0051E8', '連結 6.28'],
+    ['--color-red', '#FF1B18', '緊急底 5.42*'],
+    ['--color-yellow', '#FEF212', '公告底 17.92*']
+  ];
+  document.getElementById('swMain').innerHTML = swatches.map(function (s) {
+    return '<div class="kit-sw"><i style="background:' + s[1] + '"></i>' +
+      s[0].replace('--color-', '') + '<br>' + s[1] + '<br>' + s[2] + '</div>';
+  }).join('');
+
+  document.getElementById('btnRow').innerHTML =
+    CB.Button({ text: '一般按鈕' }) +
+    CB.Button({ text: '主要動作', variant: 'primary' }) +
+    CB.Button({ text: '停用', disabled: true });
+
+  document.getElementById('tagRow').innerHTML =
+    CB.Tag({ text: 'default' }) +
+    CB.Tag({ text: 'notice', kind: 'notice' }) +
+    CB.Tag({ text: 'urgent', kind: 'urgent' }) +
+    CB.Tag({ text: 'link', kind: 'link' });
+
+  document.getElementById('cardRow').innerHTML =
+    CB.Card({ title: '一般卡片', meta: '2026-09-10', body: '灰底、方角、無陰影。' }) +
+    CB.Card({ kind: 'notice', title: '公告', meta: '黃底黑字 17.92', body: '學期行事曆已更新。' }) +
+    CB.Card({ kind: 'urgent', title: '緊急', meta: '紅底黑字 5.42', body: '今日場館提前閉館。' });
+
+  document.getElementById('listBox').innerHTML = CB.BulletinList({
+    items: [
+      { title: 'Open Studios 開放工作室', meta: 'Sculpture Building・11/14', href: '#' },
+      { title: 'Visiting Artist Lecture', meta: 'Green Hall・11/19', href: '#' },
+      { title: 'MFA Thesis Exhibition 第一輪', meta: '32 Edgewood・12/02', href: '#' }
+    ]
+  });
+
+  document.getElementById('marqueeBox').innerHTML = CB.Marquee({
+    items: ['天氣 — 局部晴 27°', '交通 — Chapel St 施工改道', '今日 — 圖書館開放至 22:00', '公告 — 選課系統維護 01:00–03:00']
+  });
+
+  document.getElementById('formBox').innerHTML =
+    CB.Field({ label: 'Search', placeholder: '輸入關鍵字' }) +
+    '<div style="height:var(--space-lg)"></div>' +
+    CB.Button({ text: '送出', variant: 'primary' });
+
+  document.getElementById('figBox').innerHTML = CB.Figure({
+    src: 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="240">' +
+      '<rect width="420" height="240" fill="#F0F0F0"/>' +
+      '<rect x="0" y="0" width="140" height="240" fill="#FEF212"/>' +
+      '<rect x="140" y="0" width="140" height="240" fill="#FF1B18"/>' +
+      '<rect x="280" y="0" width="140" height="240" fill="#0051E8"/></svg>'),
+    alt: '三個分類色平塗色塊：黃、紅、藍',
+    caption: '分類色不是配色 —— 黃公告、紅緊急、藍連結，各自獨立使用。'
+  });
+</script>
+</body>
+</html>

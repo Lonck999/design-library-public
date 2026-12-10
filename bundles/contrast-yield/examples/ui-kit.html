@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contrast Yield — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="cy-skiplink" href="#main">跳至主要內容</a>
+
+<div class="cy-band">
+  <div class="cy-container">
+    <strong>Contrast Yield</strong> — 顏色是借來的，不是自己的
+  </div>
+</div>
+
+<div class="cy-container">
+  <header class="cy-header">
+    <span class="cy-header__brand">Contrast Yield</span>
+    <nav class="cy-nav" aria-label="主要">
+      <a href="./ui-kit.html" aria-current="page">UI Kit</a>
+      <a href="./article.html">文章頁</a>
+      <a href="./dashboard.html">表單／狀態</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="cy-section">
+      <h1 class="cy-hero__title">當你的顏色被拿走時，意思還在嗎？</h1>
+      <p class="cy-prose">
+        <code>forced-colors: active</code> 一開，這一頁的每一個顏色都會被作業系統的色盤接管 ——
+        不是變暗、不是加濾鏡，是整組換掉，而且不會有任何錯誤訊息。
+        下面每一個元件都有一個<strong>不靠顏色</strong>的第二通道：形狀、粗細、位置、或文字。
+      </p>
+      <p class="cy-prose">
+        要親眼看到差別：macOS「輔助使用 → 顯示器 → 增加對比」、
+        Windows「設定 → 協助工具 → 對比佈景主題」，
+        或在 DevTools 的 Rendering 面板模擬 <code>forced-colors</code>。
+      </p>
+    </section>
+
+    <!-- ══════════════ 偏好狀態 ══════════════ -->
+    <section class="cy-section">
+      <h2>此刻生效的偏好</h2>
+      <p class="cy-prose">
+        這個面板讀的是瀏覽器實際回答的值。
+        <strong>「不支援」與「沒有偏好」是兩件事</strong> ——
+        前者代表我們寫的規則根本不會生效，但畫面看起來跟後者一模一樣，
+        所以這裡把它們分開標示。
+      </p>
+      <div id="prefs"></div>
+    </section>
+
+    <!-- ══════════════ 色票 ══════════════ -->
+    <section class="cy-section">
+      <h2>色票</h2>
+      <p class="cy-prose">
+        每一格的色碼由 <code>scripts/_cy-contrast.mjs</code> 實算對比，
+        註解裡沒有任何估出來的數字。
+      </p>
+      <div class="cy-swatches">
+        <div class="cy-swatch"><div class="cy-swatch__chip" style="background:#FCFCFC"></div><div class="cy-swatch__label">page #FCFCFC</div></div>
+        <div class="cy-swatch"><div class="cy-swatch__chip" style="background:#1B1B1B"></div><div class="cy-swatch__label">ink #1B1B1B</div></div>
+        <div class="cy-swatch"><div class="cy-swatch__chip" style="background:#005EA2"></div><div class="cy-swatch__label">accent #005EA2</div></div>
+        <div class="cy-swatch"><div class="cy-swatch__chip" style="background:#0050D8"></div><div class="cy-swatch__label">accent-strong #0050D8</div></div>
+        <div class="cy-swatch"><div class="cy-swatch__chip" style="background:#54278F"></div><div class="cy-swatch__label">visited #54278F</div></div>
+        <div class="cy-swatch"><div class="cy-swatch__chip" style="background:#00A91C"></div><div class="cy-swatch__label">success #00A91C</div></div>
+        <div class="cy-swatch"><div class="cy-swatch__chip" style="background:#FFBE2E"></div><div class="cy-swatch__label">warning #FFBE2E</div></div>
+        <div class="cy-swatch"><div class="cy-swatch__chip" style="background:#D83933"></div><div class="cy-swatch__label">error #D83933</div></div>
+        <div class="cy-swatch"><div class="cy-swatch__chip" style="background:#565C65"></div><div class="cy-swatch__label">muted #565C65</div></div>
+        <div class="cy-swatch"><div class="cy-swatch__chip" style="background:#2491FF"></div><div class="cy-swatch__label">focus #2491FF</div></div>
+      </div>
+      <p class="cy-hint" style="margin-top:12px">
+        ⚠ 這些色票的 <code>style</code> 屬性是<strong>示範用的例外</strong> ——
+        它們是在展示顏色本身，所以必須不隨系統色變化，否則色票就沒有意義了。
+        元件本身沒有任何行內顏色（<code>assertNoInlineColor()</code> 會檢查，
+        本頁刻意排除這個區塊）。
+      </p>
+    </section>
+
+    <!-- ══════════════ 按鈕 ══════════════ -->
+    <section class="cy-section">
+      <h2>按鈕</h2>
+      <p class="cy-prose">
+        原站用 <code>inset box-shadow</code> 而不是 <code>border</code> 畫外框 ——
+        因為 border 會撐大盒子，實心與外框變體排在一起會差 4px。
+        但 <strong>inset shadow 在 forced-colors 下會被整個移除</strong>，
+        所以這裡兩種都給：一般模式用陰影保尺寸，高對比模式改用 border
+        並同步扣掉 padding。
+      </p>
+      <p>
+        <button class="cy-btn">主要動作</button>
+        <button class="cy-btn cy-btn--outline">次要動作</button>
+        <button class="cy-btn" disabled>停用</button>
+      </p>
+      <p class="cy-hint">
+        停用態用 <code>GrayText</code>：原站的系統色關鍵字裡 <code>graytext</code>
+        用了 48 次（最多），因為停用原本靠「顏色比較淡」表達，
+        而淡是相對的 —— 色盤一換就完全沒了。
+      </p>
+    </section>
+
+    <!-- ══════════════ Alert ══════════════ -->
+    <section class="cy-section">
+      <h2>Alert —— 四個角色，四種形狀</h2>
+      <p class="cy-prose">
+        這是整份 bundle 的核心示範。四個 alert 在一般模式下靠顏色區分，
+        在 forced-colors 下顏色全部塌成 <code>CanvasText</code> ——
+        <strong>那是故意的</strong>。系統高對比色盤只有兩三個顏色，
+        硬要區分只會得到「看起來一樣但不是同一個色」的假區分。
+        語意改由<strong>圖示的字形</strong>與<strong>左側旗標的粗細</strong>承擔。
+      </p>
+
+      <div class="cy-stack">
+        <div class="cy-alert cy-alert--info">
+          <div class="cy-alert__body">
+            <div class="cy-alert__title">參考資訊</div>
+            <p>圖示是斜體的 <code>i</code>。顏色沒了之後，字形還在。</p>
+          </div>
+        </div>
+        <div class="cy-alert cy-alert--success">
+          <div class="cy-alert__body">
+            <div class="cy-alert__title">已完成</div>
+            <p>圖示是 <code>✓</code>。這個形狀不需要綠色才看得懂。</p>
+          </div>
+        </div>
+        <div class="cy-alert cy-alert--warning">
+          <div class="cy-alert__body">
+            <div class="cy-alert__title">請注意</div>
+            <p>圖示是 <code>!</code>。黃色在高對比色盤裡幾乎必然消失。</p>
+          </div>
+        </div>
+        <div class="cy-alert cy-alert--error">
+          <div class="cy-alert__body">
+            <div class="cy-alert__title">發生錯誤</div>
+            <p>圖示是 <code>✕</code>，而且左側旗標比其他厚一階、內文加粗 ——
+               三個通道同時表達「這個比較嚴重」。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ Tag ══════════════ -->
+    <section class="cy-section">
+      <h2>標籤 —— 顏色沒了就換線型</h2>
+      <p class="cy-prose">
+        標籤是最常見的「純靠顏色表達分類」元件：
+        六個顏色的標籤在 forced-colors 下會變成六個一模一樣的框。
+        這裡在該模式下改用<strong>邊框線型</strong>區分
+        （實線 / 雙線 / 虛線 / 點線）。
+      </p>
+      <p>
+        <span class="cy-tag cy-tag--info">Info</span>
+        <span class="cy-tag cy-tag--success">Success</span>
+        <span class="cy-tag cy-tag--warning">Warning</span>
+        <span class="cy-tag cy-tag--error">Error</span>
+      </p>
+    </section>
+
+    <!-- ══════════════ 卡片 ══════════════ -->
+    <section class="cy-section">
+      <h2>卡片</h2>
+      <p class="cy-prose">
+        原站 6 個卡片樣本 <code>boxShadow</code> 全部是 <code>none</code> ——
+        層次來自邊框與底色，不是投影。
+        <strong>這一份不補陰影</strong>：政府設計系統的層次語言是邊框，
+        而且投影在 forced-colors 下本來就會被移除。
+      </p>
+      <div class="cy-grid cy-grid--3">
+        <article class="cy-card">
+          <h3 class="cy-card__title">形狀</h3>
+          <div class="cy-card__meta">第二通道 ①</div>
+          <div class="cy-card__body"><p>圖示、符號、邊框線型。系統色盤拿不走形狀。</p></div>
+          <div class="cy-card__foot"><a href="#main">回到頂端</a></div>
+        </article>
+        <article class="cy-card">
+          <h3 class="cy-card__title">粗細</h3>
+          <div class="cy-card__meta">第二通道 ②</div>
+          <div class="cy-card__body"><p>border-width 與 font-weight 在高對比下仍然有差異。</p></div>
+          <div class="cy-card__foot"><a href="#main">回到頂端</a></div>
+        </article>
+        <article class="cy-card">
+          <h3 class="cy-card__title">位置</h3>
+          <div class="cy-card__meta">第二通道 ③</div>
+          <div class="cy-card__body"><p>左側旗標、縮排、排列順序 —— 版面本身就是訊息。</p></div>
+          <div class="cy-card__foot"><a href="#main">回到頂端</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════════ 表格 ══════════════ -->
+    <section class="cy-section">
+      <h2>表格 —— 斑馬紋的後備</h2>
+      <p class="cy-prose">
+        斑馬紋是底色，在 forced-colors 下會全部塌成同一個 Canvas。
+        所以每一列都有一條下邊框當後備，表頭的邊框再厚一階。
+      </p>
+      <table class="cy-table">
+        <caption class="cy-hint" style="text-align:start">偏好查詢的支援度（實測本機 Chrome 153）</caption>
+        <thead><tr><th>查詢</th><th>原站用量</th><th>本 bundle</th></tr></thead>
+        <tbody>
+          <tr><td><code>forced-colors: active</code></td><td>103 處</td><td>照原站做法</td></tr>
+          <tr><td><code>prefers-reduced-motion</code></td><td>5 處</td><td>照原站做法</td></tr>
+          <tr><td><code>prefers-contrast</code></td><td><strong>0 處</strong></td><td>本份擴充（推導）</td></tr>
+          <tr><td><code>prefers-reduced-data</code></td><td><strong>0 處</strong></td><td>漸進增強</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<footer class="cy-footer">
+  <div class="cy-container">
+    <p class="cy-hint">
+      拆解自 <a href="https://api.example.com/">designsystem.digital.gov</a>（USWDS），
+      擷取 2026-09-29。風格分類 <code>preference-adaptive</code>。
+    </p>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  ContrastYield.renderPrefs('#prefs');
+  ContrastYield.upgradeAlerts();
+  // 色票區塊刻意帶行內顏色（它在展示顏色本身），所以排除後再自檢。
+  (function () {
+    var clone = document.querySelector('main').cloneNode(true);
+    var sw = clone.querySelector('.cy-swatches');
+    if (sw) sw.remove();
+    clone.querySelectorAll('caption[style]').forEach(function (n) { n.removeAttribute('style'); });
+    clone.querySelectorAll('[style]').forEach(function (n) {
+      // 只留非顏色的行內樣式（margin 之類）
+      var s = n.getAttribute('style') || '';
+      if (!/(^|;)\s*(color|background)/i.test(s)) n.removeAttribute('style');
+    });
+    ContrastYield.assertNoInlineColor(clone);
+  })();
+</script>
+</body>
+</html>

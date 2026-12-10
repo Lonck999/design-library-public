@@ -1,0 +1,180 @@
+/* ==========================================================
+   Brutalist Raw — Typography
+
+   字級階層極陡：h1 105px → 內文 21px，差 5 倍。
+   靠純粹的尺寸落差建立層級，不靠顏色或框線。
+
+   ⚠ 內文 21px 遠大於一般網站的 16px。
+     這個風格認為易讀性高於「塞更多內容」。
+
+   ⚠ 間距用 em 相對單位，不用固定 px。
+     間距跟著字級走，不跟著設計系統走 ——
+     這本身就是「忠於構造」的體現。
+
+   ── 2026-08-29 重建：h1 隨斷點變、h2 有兩級 ────────────────
+   probe-responsive 實測 h1 在 480px 換版（63px → 105px），
+   已寫成真的 media query。
+
+   probe-pages 實測兩個頁面的 h2 是 **32px**，
+   而 capture 在首頁抽到的代表樣本是 47.25px ——
+   兩個都是真的，原站用了兩級 h2（Tachyons 的 .f1 / .f2）。
+   ========================================================== */
+
+:root {
+  /* ---------- 標題 ----------
+     ⚠ h1 預設是**行動版**的 63px，480px 以上才長到 105px。
+       這個順序是刻意的：沒有 media query 支援的環境會拿到可讀的小字，
+       而不是溢出畫面的 105px。
+
+     ⚠⚠ 單位換算陷阱：原站有 `html { font-size: 21px }`，
+       所以它的 `3rem` = 63px、`5rem` = 105px。
+       **這份 bundle 不改 root font-size**（改了會影響嵌入它的專案），
+       所以這裡一律用 16px 基準換算：
+         63px  = 3.9375rem
+         105px = 6.5625rem
+       照抄原站的 3rem / 5rem 會得到 48px / 80px，全部偏小。 */
+  --text-h1:    3.9375rem;   /* 63px @ <480px（實測） */
+  --text-h1-lh: 1;
+
+  /* h2 有兩級，原站兩級都在用：
+       47.25px = Tachyons .f1 (3rem)   ← capture 在首頁抽到的代表樣本
+       32px    = Tachyons .f2 (2.25rem) ← probe-pages 在兩頁量到的實際主力 */
+  --text-h2:    2.953rem;    /* 47.25px，大標 */
+  --text-h2-lh: 1;
+  --text-h2-sub:    2rem;    /* 32px，一般章節標題 */
+  --text-h2-sub-lh: 1;
+
+  --text-h3:    1.64rem;     /* 26.25px */
+  --text-h3-lh: 1.5;
+  --text-h4:    1.3125rem;   /* 21px */
+  --text-h4-lh: 1.5;
+  --text-h4-ls: -0.05em;
+
+  /* ---------- 內文 ---------- */
+  --text-body:    1.3125rem;   /* 21px */
+  --text-body-lh: 1.5;
+  --text-body-sm: 1rem;        /* 16px */
+
+  --weight-heading: 700;
+  --weight-body:    400;
+
+  /* 欄寬。
+     ⚠ 舊版寫 714px（capture 的 containerMaxWidth）。
+       probe-pages 在兩個頁面實測主容器與行寬都是 **672px**
+       （= 32rem × 21px 基準，Tachyons 的 .mw6），
+       714px 是含左右內距的外框寬度。
+       實際限制文字的那個數字是 672px。 */
+  --measure: 672px;
+  --container-max-outer: 714px;   /* 含內距的外框，保留給需要的人 */
+}
+
+/* ==========================================================
+   h1 的單一斷點 —— probe-responsive 實測
+
+   原站 CSS 宣告了三個斷點（min-480px 850 條、max-960px 424 條、
+   min-960px 424 條，多數來自 Tachyons 的 -ns/-m/-l 變體），
+   但**實際會換版的只有 480px 一個**，而且只改 h1 字級。
+
+   這是 brutalist 的一致性：版面本來就是單欄，沒什麼好重排的。
+   ========================================================== */
+@media (min-width: 480px) {
+  :root { --text-h1: 6.5625rem; }   /* 105px（16px 基準；原站寫 5rem 是因為它的 root 是 21px） */
+}
+
+/* ==========================================================
+   排版樣式
+   ========================================================== */
+
+.ds-h1 {
+  font-family: var(--font-sans);
+  font-size: var(--text-h1);
+  line-height: var(--text-h1-lh);
+  font-weight: var(--weight-heading);
+  color: var(--color-ink-strong);
+  margin: 0 0 0.5em;
+}
+
+.ds-h2 {
+  font-family: var(--font-sans);
+  font-size: var(--text-h2);
+  line-height: var(--text-h2-lh);
+  font-weight: var(--weight-heading);
+  color: var(--color-ink-strong);
+  margin: 1.5em 0 0.5em;
+}
+
+/* 一般章節標題：32px。probe-pages 在兩個頁面量到的 h2 都是這一級。 */
+.ds-h2--sub {
+  font-size: var(--text-h2-sub);
+  line-height: var(--text-h2-sub-lh);
+}
+
+.ds-h3 {
+  font-family: var(--font-sans);
+  font-size: var(--text-h3);
+  line-height: var(--text-h3-lh);
+  font-weight: var(--weight-heading);
+  color: var(--color-ink-strong);
+  margin: 1.5em 0 0.5em;
+}
+
+.ds-h4 {
+  font-family: var(--font-sans);
+  font-size: var(--text-h4);
+  line-height: var(--text-h4-lh);
+  letter-spacing: var(--text-h4-ls);
+  font-weight: var(--weight-heading);
+  color: var(--color-ink-strong);
+  margin: 1.5em 0 0.5em;
+}
+
+.ds-prose {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  color: var(--color-ink);
+  max-width: var(--measure);
+}
+
+.ds-prose p { margin: 0 0 1em; }
+.ds-prose ul, .ds-prose ol { margin: 0 0 1em; padding-left: 1.5em; }
+.ds-prose li { margin-bottom: 0.5em; }
+
+/* 引文用襯線體 */
+.ds-prose blockquote,
+.br-quote {
+  font-family: var(--font-serif);
+  font-size: 1.2em;
+  line-height: 1.4;
+  margin: 1.5em 0;
+  padding-left: 1em;
+  border-left: 4px solid var(--color-border);
+  color: var(--color-ink);
+}
+
+/* ==========================================================
+   連結：底線是不可協商的
+
+   ⚠ 這是整個風格最核心的一條規則。
+     拿掉連結底線 = 欺騙使用者。
+   ========================================================== */
+a,
+.br-link {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+a:hover,
+.br-link:hover { color: var(--color-link-hover); }
+
+/* 已造訪連結。原站有實測值（a:visited），兩套主題各一個。 */
+a:visited,
+.br-link:visited { color: var(--color-link-visited); }
+
+/* 焦點用虛線框 —— 瀏覽器的原始語彙 */
+a:focus,
+.br-link:focus {
+  outline: 1px dotted currentColor;
+  outline-offset: 2px;
+}
+
+.ds-muted { color: var(--color-ink-muted); font-size: var(--text-body-sm); }

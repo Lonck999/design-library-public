@@ -1,0 +1,18 @@
+/* ══════════════════════════════════════════════════════════════
+   Pixel Glove — 字型
+   原站 NES.css 全站一支 Press Start 2P（標題、內文、按鈕都是）—— 照做。
+   Press Start 2P：SIL OFL 1.1（The Press Start 2P Project Authors），latin 子集，檔案與 pixel-quest 同一份（原封不動）；
+   授權全文 assets/fonts/OFL-Press-Start-2P.txt。⚠ "Press Start 2P" 是 Reserved Font Name；子集檔算不算 Modified Version 沒查（沿用前幾份慣例）。
+   ⚠ 這支字在 16px 以下的小寫很難讀（pixel-quest 的教訓）；本份內文 16px、行高 1.5 照原站，
+     小字（token 表、註）也不低於 12px，而且只放大寫數字與短字。
+   ══════════════════════════════════════════════════════════════ */
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("../assets/fonts/press-start-2p-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --pg-font: "Press Start 2P", ui-monospace, monospace;
+}

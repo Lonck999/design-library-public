@@ -1,0 +1,24 @@
+/* ══════════════════════════════════════════════════════════════
+   Void Mark — 單一入口
+   拆解自 theme-dawn-demo.myshopify.com（Shopify Dawn 官方示範店），擷取 2026-12-06（淺色；theme-modes.json dualTheme false，
+   深色區塊來自原站的 color scheme：inverse／accent-1／accent-2）。
+   風格分類 strike-voided —— 第 1 份（新分類 1/2）。capture slug dawn-strike。
+
+   > 一條刪除線只說一件事：這個值／這個選項現在不成立。
+   > 全 bundle 一條規則宣告 line-through；兩種作廢（被取代的舊價、售完的規格）只差一個透明度 token；
+   > 意思一律另寫成看不見的文字，線只是給眼睛的。
+
+   ── 載入順序與層 ──────────────────────────────────────────────
+   1. tokens/fonts.css    Assistant（OFL，內嵌可變字型）           @layer tokens
+   2. tokens/schemes.css  Dawn 五個 color scheme（逐字三元組）       @layer tokens
+   3. components/site.css 頁首、商品卡、價格、規格 pill、按鈕、表    @layer components
+   4. tokens/void.css     ★ 作廢記號 —— 不進任何 layer
+      未分層的規則永遠贏過分層的規則，跟權重無關：
+      `.vm-pill-input:checked + .vm-pill { color: … }`（0,3,0）蓋不掉 `.vm-void`（0,1,0）的作廢色。
+      不靠「把選擇器寫得更長」或 !important 去贏。
+   ══════════════════════════════════════════════════════════════ */
+@layer tokens, components;
+@import url("tokens/fonts.css") layer(tokens);
+@import url("tokens/schemes.css") layer(tokens);
+@import url("components/site.css") layer(components);
+@import url("tokens/void.css");

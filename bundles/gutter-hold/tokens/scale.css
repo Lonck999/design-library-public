@@ -1,0 +1,101 @@
+/* ══════════════════════════════════════════════════════════════
+   Gutter Hold — 尺標 / 圓角 / 動態 / 字體
+   拆解自 ant.design，擷取 2026-10-16。
+   風格分類 scroll-boundary —— 第 2 份（2/2）
+
+   全部來自 `systems/gutter-hold/draft.json` 的實測，不是我挑的數字。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 間距：基數 4px（🔴 信心 0.69，extract 自己標了「偏低」）──────
+     實測尺標 [2, 4, 6, 7, 8, 12, 16, 20, 24, 32]，樣本 11 / 加權 428。
+     ⚠️ 2、6、7 不是 4 的倍數 —— **照抄，不四捨五入成漂亮的尺標**。
+        其中 7 是按鈕的水平 padding（實測 `0px 7px`），
+        15 也出現在大按鈕上（`0px 15px`）——
+        那是 Ant Design 的 `padding-inline: 15px` ＋ 1px border
+        加起來剛好 16 的設計，不是隨便的數字。
+     🔴 `spacing.base` 的信心 0.69 已寫進 README 的「誠實的空洞」，
+        不假裝它是乾淨的 4px 尺標。 */
+  --gh-space-05: 2px;
+  --gh-space-1: 4px;
+  --gh-space-15: 6px;
+  --gh-space-175: 7px;
+  --gh-space-2: 8px;
+  --gh-space-3: 12px;
+  --gh-space-375: 15px;
+  --gh-space-4: 16px;
+  --gh-space-5: 20px;
+  --gh-space-6: 24px;
+  --gh-space-8: 32px;
+
+  /* 原站 container max-width 實測 1320px（draft.spacing.containerMaxWidth） */
+  --gh-container: 1320px;
+
+  /* ── 圓角：基數 4px（信心 0.97，樣本 5 / 加權 993）────────────── */
+  --gh-radius-0: 0;
+  --gh-radius-sm: 4px;
+  --gh-radius: 6px;
+  --gh-radius-md: 8px;
+  --gh-radius-lg: 12px;
+  --gh-radius-pill: 100px;   /* 實測 pill 元件用 100px，不是 9999px */
+
+  /* ── 字體 ─────────────────────────────────────────────────────
+     🔴 原站的主字族是 **系統字體堆疊**（90 處），不是 web font ——
+        `-apple-system, system-ui, "Segoe UI", Roboto, …`。
+        它另有 `AlibabaSans`（89 處）與 `Avenir`（6 處）在**標題**上，
+        但那兩個都是「堆疊裡的第一順位」而後面照樣接系統字體。
+     ⚠️ AlibabaSans 不內嵌：它不是自由授權字型
+        （阿里巴巴普惠體的授權條款限制商業再散布），
+        而本 bundle 會被當成元件庫散布 ⇒ 不碰。
+        ⇒ 有 `.no-webfonts` 標記，字型 0 個 woff2 是**刻意的**。
+        🔴 原站在找不到 AlibabaSans 時本來就會落到系統字體，
+           所以這不是「少了什麼」，是走原站的 fallback 路徑。 */
+  --gh-font: -apple-system, system-ui, "Segoe UI", Roboto,
+             "Helvetica Neue", Arial, "Noto Sans", sans-serif,
+             "Apple Color Emoji", "Segoe UI Emoji";
+  --gh-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* 實測字級與行高（draft.typography.elements） */
+  --gh-text-xs: 12px;    --gh-lh-xs: 20px;
+  --gh-text-sm: 14px;    --gh-lh-sm: 22px;    /* 按鈕／正文小字 */
+  --gh-text-base: 16px;  --gh-lh-base: 24px;  /* body */
+  --gh-text-lg: 20px;    --gh-lh-lg: 28px;
+  --gh-text-h1: 38px;    --gh-lh-h1: 46px;    /* 實測 h1 38/46，比 1.21 */
+
+  --gh-weight-regular: 400;
+  --gh-weight-medium: 500;
+  --gh-weight-semibold: 600;
+  --gh-weight-black: 900;      /* 實測 h1 font-weight: 900 */
+
+  /* ── 動態：原站實測的 transition ───────────────────────────────
+     draft.signature.css.transitions：`all .2s cubic-bezier(.645,.045,.355,1)`
+     是 Ant Design 的標準曲線（實測出現在每顆按鈕上）。 */
+  --gh-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --gh-ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --gh-dur-fast: 0.1s;
+  --gh-dur: 0.2s;
+  --gh-dur-slow: 0.3s;
+
+  /* ── RWD 斷點（實測 probe-responsive）──────────────────────────
+     原站宣告 min-width 576 / 768 / 992 / 1200 / 1600 / 1920（各 129 條規則），
+     但 `effectiveBreakpoints` 只有 **767~768** 真的換版
+     （一行欄數 4 → 6）。
+     ⚠️ 列在這裡只為了讓 examples 的版面跟原站一致 ——
+        本 bundle 的識別度與斷點無關。 */
+  --gh-bp-sm: 576px;
+  --gh-bp-md: 768px;
+  --gh-bp-lg: 992px;
+  --gh-bp-xl: 1200px;
+}
+
+/* 🔴 動態一律讓位給使用者偏好。
+   原站有 25 組 keyframes（antZoomIn、antSlideUpIn…），
+   本 bundle **一組都不借** —— 它們是彈層進出動畫，屬於別的維度，
+   搬進來只會稀釋識別度（G-88 / G-90）。 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --gh-dur-fast: 0.01ms;
+    --gh-dur: 0.01ms;
+    --gh-dur-slow: 0.01ms;
+  }
+}

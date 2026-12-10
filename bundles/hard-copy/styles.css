@@ -1,0 +1,18 @@
+/* ══════════════════════════════════════════════════════════════
+   Hard Copy — 單一入口
+   拆解自 en.wikipedia.org（MediaWiki Vector 2022 ＋ Codex token），擷取 2026-10-25。
+   風格分類 print-adaptive —— 第 2 份（2/2）
+
+   > 螢幕版是一個網站；紙上版是一份文件。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css          Codex 色彩 token（🔴 整組包在 @media screen —— 深色模式不上紙）
+   2. tokens/scale.css           字型堆疊（不包）、字級與間距（包 screen）
+   3. components/components.css  螢幕版的元件
+   4. components/print.css       🔴 本份識別度：紙上換一套排版
+   ══════════════════════════════════════════════════════════════ */
+
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/components.css");
+@import url("components/print.css");

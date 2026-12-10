@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tonal Lift — 應用範例</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  /* 範例頁版面，不屬於設計系統本身 */
+  body { background-color: var(--tl-surface-container); }
+  .app { display: flex; min-block-size: 100vh; }
+
+  /* 側欄：色調升一階，用來跟主內容區分離（不用陰影） */
+  .side {
+    inline-size: 16rem;
+    flex-shrink: 0;
+    background-color: var(--tl-surface-container-low);
+    padding: 1.5rem 1rem;
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .brand { font-size: var(--tl-text-h6); padding-inline-start: .5rem; }
+  .main { flex: 1; padding: 2rem; min-inline-size: 0; }
+  .head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 1rem; flex-wrap: wrap; margin-block-end: 1.5rem;
+  }
+  .stat {
+    display: flex; flex-direction: column; gap: .25rem;
+  }
+  .stat__num { font-size: var(--tl-text-h4); }
+  .stat__label { font-size: var(--tl-text-small); color: var(--tl-on-surface-variant); }
+  .fab-fixed { position: fixed; inset: auto 2rem 2rem auto; }
+
+  @media (max-width: 48rem) {
+    .app { flex-direction: column; }
+    .side { inline-size: auto; }
+    .main { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 側欄：surface-container-low（比頁面底 surface-container 亮一階） -->
+  <aside class="side">
+    <div class="brand">Tonal Lift</div>
+    <nav id="nav"></nav>
+    <div style="margin-block-start:auto" id="side-cta"></div>
+  </aside>
+
+  <main class="main">
+    <div class="head">
+      <div>
+        <h1 style="font-size:var(--tl-text-h4);margin:0">專案總覽</h1>
+        <p class="tl-muted" style="margin:.25rem 0 0">
+          這一頁示範同一套色調梯如何撐出「側欄 / 頁面 / 卡片」三個層級。
+        </p>
+      </div>
+      <div class="tl-row" id="head-actions"></div>
+    </div>
+
+    <div id="tabs" style="margin-block-end:1.5rem"></div>
+
+    <!-- 統計卡片 -->
+    <div class="tl-grid" style="margin-block-end:1.5rem" id="stats"></div>
+
+    <!-- 內容卡片 -->
+    <div class="tl-grid" id="content"></div>
+
+    <div style="margin-block-start:1.5rem" id="bar"></div>
+  </main>
+</div>
+
+<div class="fab-fixed" id="fab"></div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  var T = TonalLift;
+
+  document.getElementById('nav').innerHTML = T.List({ items: [
+    { text: '總覽', active: true },
+    { text: '任務', supporting: '8' },
+    { text: '成員', supporting: '4' },
+    { text: '設定' }
+  ]});
+
+  document.getElementById('side-cta').innerHTML =
+    T.Button({ label: '切換深／淺色', variant: 'tonal' });
+  document.getElementById('side-cta')
+    .querySelector('button').addEventListener('click', function () { T.toggleTheme(); });
+
+  document.getElementById('head-actions').innerHTML =
+    T.Button({ label: '匯出', variant: 'outlined' }) +
+    T.Button({ label: '新增專案', variant: 'filled' });
+
+  document.getElementById('tabs').innerHTML =
+    T.Tabs({ items: ['進行中', '已完成', '封存'], active: 0 });
+
+  function stat(num, label) {
+    return '<div class="tl-card"><div class="stat">' +
+      '<span class="stat__num">' + num + '</span>' +
+      '<span class="stat__label">' + label + '</span></div></div>';
+  }
+  document.getElementById('stats').innerHTML =
+    stat('24', '本週完成') + stat('6', '待審核') +
+    stat('92%', '準時率') + stat('4', '成員');
+
+  document.getElementById('content').innerHTML =
+    T.Card({ title: '設計系統改版', interactive: true,
+             body: '把色調梯導入既有元件，預計影響 32 個畫面。',
+             actions: [{ text: '查看' }, { text: '指派', variant: 'text' }] }) +
+    T.Card({ title: '無障礙稽核', interactive: true,
+             body: '所有配對色已驗證對比，outline-variant 不可作為輸入框框線。',
+             actions: [{ text: '查看' }] }) +
+    T.Card({ title: '深色模式', variant: 'outlined',
+             body: '深色不是把亮色反相 —— primary 換成低飽和高明度版本。' });
+
+  document.getElementById('bar').innerHTML =
+    T.Snackbar({ text: '3 個項目已同步', action: '檢視' });
+
+  document.getElementById('fab').innerHTML = T.Fab({ label: '＋' });
+
+  T.mount();
+</script>
+</body>
+</html>

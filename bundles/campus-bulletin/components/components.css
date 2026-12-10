@@ -1,0 +1,306 @@
+/* ==========================================================
+   Campus Bulletin — Components
+
+   來源：Yale School of Art（captures/yale-art/）
+
+   ── 🔴 處理 preflight WARN：「按鈕樣本只有 2 個（<5）」 ────
+
+   capture 只抽到 2 個按鈕，而且**兩個都來自通知橫幅**
+   （cls = `notification-item …` 與 `bg-gray-light hover:text-blue …`）。
+   依 G-7，這種樣本不可直接當設計系統的證據 —— 先查原站 CSS。
+
+   查證結果（captures/yale-art/styles.css）：
+
+     .calendar-control-button { background-color: var(--color-gray-light);
+                                padding: var(--spacing-caption) …;
+                                transition: background-color .3s, color .3s; }
+
+   **日曆控制鈕與通知鈕的樣式完全一致**：#F0F0F0 平塗、
+   0 圓角、無邊框、無陰影、hover 換色。
+   兩個獨立部位得到同一組值 → 這是全站按鈕語彙，不是通知列特例。
+
+   ⚠ 而且 page.html 裡**沒有任何帶連字號的自訂標籤**
+     （grep `<[a-z]+-[a-z-]+` 只有 next-route-announcer），
+     所以不是 Web Components 藏在 shadow DOM 的情況。
+     `thirdPartyExcluded` 也是空陣列 —— 沒有第三方污染。
+
+   **結論：樣本數少是因為這個站真的很少按鈕**（它是資訊型網站，
+   互動集中在連結），不是抓不到。WARN 已查證，可往下做。
+
+   ── 🔴 處理 preflight WARN：「互動元件 0 個」 ──────────
+
+   probe-interactive 回報 `found: []`，note 寫「全頁掃描找不到任何
+   互動觸發器（無 aria 標記／無下拉手風琴類 class）」。
+
+   **這是有效結果不是失敗**（G-9）。原站的互動只有三種：
+   連結、日曆的上一月／下一月、輪播的左右鍵 —— 全部不是
+   「點開後出現新 UI」的類型，所以 probe 找不到觸發器是正確的。
+
+   本 bundle 因此**不提供 Modal / Dropdown / Accordion**。
+   硬編出來會是我發明的東西，不是 Yale 的。
+   ========================================================== */
+
+/* ==========================================================
+   Button —— 灰色平塗方塊
+
+   🔴 這個風格的按鈕**沒有邊框、沒有圓角、沒有陰影**。
+      它就是一塊 #F0F0F0 的方形色塊。
+
+   ⚠ 直覺會想加個 1px 黑框讓它「看起來像按鈕」——
+     不要。原站 colors.borders 是空陣列，加框就走味了。
+     它靠與白底的明度差（#FFF vs #F0F0F0）被辨識，
+     這個差很小，是刻意的克制。
+   ========================================================== */
+.cb-btn, [data-comp="button"] {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: var(--line-height);
+  font-weight: 400;
+  padding: var(--space-sm) var(--gutter);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 0;
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-none);
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--motion-colors);
+}
+.cb-btn:hover, [data-comp="button"]:hover {
+  color: var(--color-blue);
+}
+.cb-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* 主要動作：黑底白字。
+   原站沒有「主要按鈕」的概念（資訊站不推銷），
+   這是本 bundle 為了元件完整性補的，用的是原站既有的反白配色
+   （--color-invert-bg / --color-invert-ink，對比 21）。 */
+.cb-btn--primary, [data-comp="button-primary"] {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  font-weight: 400;
+  padding: var(--space-sm) var(--gutter);
+  background: var(--color-invert-bg);
+  color: var(--color-invert-ink);
+  border: 0;
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-none);
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--motion-colors);
+}
+.cb-btn--primary:hover { background: var(--color-blue); }
+
+/* ==========================================================
+   Card —— 灰色區塊，不是「卡片」
+
+   capture 實測 10 張卡片，值高度一致：
+     backgroundColor #F0F0F0 / borderRadius 0px /
+     border null / boxShadow null /
+     padding 13.5px 14.994px 5.4px 14.994px
+
+   🔴 注意那個 padding：**上 13.5 下 5.4，不對稱**。
+      0.75rem 上、0.3rem 下。這讓卡片下緣比上緣緊，
+      多張並排時視覺節奏偏向「條目列表」而非「浮起的卡」。
+      這是公佈欄感的來源之一，照抄。
+   ========================================================== */
+.cb-card, [data-comp="card"] {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 0;
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-none);
+  padding: 0.75rem var(--gutter) 0.3rem var(--gutter);
+}
+
+/* 較深的巢狀區塊 */
+.cb-card--strong { background: var(--color-surface-strong); }
+
+/* 分類色卡：黃＝公告、紅＝緊急。
+   🔴 兩者都配黑字（黃底 17.92、紅底 5.42），
+      紅底白字只有 3.87 未達 AA —— 見 colors.css。 */
+.cb-card--notice { background: var(--color-yellow); color: var(--color-ink); }
+.cb-card--urgent { background: var(--color-red);    color: var(--color-ink); }
+
+/* ==========================================================
+   Panel —— 版面層級的大區塊
+   ========================================================== */
+.cb-panel, [data-comp="panel"] {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 0;
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-none);
+  padding: var(--space-xl) var(--gutter);
+}
+
+/* ==========================================================
+   Input —— 這是少數用框線的地方
+   ========================================================== */
+.cb-input, [data-comp="input"] {
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: var(--line-height);
+  padding: var(--space-sm) var(--gutter);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-none);
+  transition: var(--motion-colors);
+}
+/* 原站 .search-form input:focus-visible 實測 outline-offset: 2px */
+.cb-input:focus-visible, [data-comp="input"]:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ==========================================================
+   Figure —— 圖片與圖說
+   ========================================================== */
+.cb-figure, [data-comp="figure"] {
+  margin: 0 0 var(--space-leading);
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-none);
+}
+.cb-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: var(--space-caption);   /* 原站 --spacing-caption 也用作圖說字級 */
+  line-height: var(--line-height);
+  color: var(--color-ink-muted);
+  padding-top: var(--space-sm);
+}
+
+/* ==========================================================
+   Dialogue —— ⚠ 原站沒有
+
+   probe-interactive 實測 0 個互動元件，原站沒有任何 modal。
+   這裡提供最小實作只為了元件表完整，
+   樣式沿用 panel 的語彙（灰底、方角、無陰影）。
+
+   🔴 **用它之前先想想需不需要** —— 這套系統的主張是
+      「所有內容都在頁面上」，跳出視窗是相反的方向。
+   ========================================================== */
+.cb-dialogue, [data-comp="dialogue"] {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-none);
+  padding: var(--space-xl) var(--gutter);
+  max-width: var(--measure);
+}
+
+/* ==========================================================
+   Tag —— 分類標記
+
+   顏色即分類，這是這套系統的核心邏輯。
+   ========================================================== */
+.cb-tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  line-height: var(--line-height);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-heading);
+  padding: 0 var(--space-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-radius: var(--radius-none);
+}
+.cb-tag--notice { background: var(--color-yellow); }
+.cb-tag--urgent { background: var(--color-red); }
+.cb-tag--link   { background: var(--color-blue); color: var(--color-invert-ink); }
+
+/* ==========================================================
+   🔴 Marquee —— 這套系統的招牌元件
+
+   原站 @keyframes marquee 實測：
+     0%   { transform: translate(0) }
+     100% { transform: translate(-50%) }
+
+   `-50%` 而不是 `-100%`：內容要**複製一份接在後面**，
+   捲到一半時剛好接回原點，形成無縫循環。
+   這是跑馬燈的標準做法，但很多人寫成 -100% 會出現空白斷點。
+
+   用途：首頁頂端的即時公告列（Yale 用它顯示天氣、交通、活動）。
+
+   ⚠ 可及性：跑馬燈的文字會移動，對閱讀障礙與動暈症使用者不友善。
+     本實作在 prefers-reduced-motion 下**完全停住**
+     （--motion-marquee-duration: 0s），文字仍完整可讀。
+     ⚠ 停住後只看得到前半段 —— 所以複製的那份要加 aria-hidden，
+       且**重要資訊不要只放在跑馬燈裡**。
+   ========================================================== */
+@keyframes cb-marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.cb-marquee {
+  overflow: hidden;
+  background: var(--color-surface);
+  padding: var(--space-sm) 0;
+}
+.cb-marquee__track {
+  display: inline-flex;
+  gap: var(--space-3xl);
+  white-space: nowrap;
+  will-change: transform;
+  animation: cb-marquee var(--motion-marquee-duration) linear infinite;
+}
+.cb-marquee__item {
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-heading);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cb-marquee__track {
+    animation: none;
+    transform: none;
+    /* 停住時改成可捲動，讓使用者自己看完後半段 */
+    overflow-x: auto;
+  }
+}
+
+/* ==========================================================
+   Bulletin list —— 條目列表
+
+   probe-pages 實測首頁 h3 有 9 個、內頁最多 14 個 ——
+   這個站的主要內容形態就是「一則一則的條目」。
+   ========================================================== */
+.cb-list { list-style: none; margin: 0; padding: 0; }
+.cb-list > li {
+  padding: 0.75rem var(--gutter) 0.3rem var(--gutter);
+  background: var(--color-surface);
+  margin-bottom: var(--space-xs);
+}
+.cb-list__meta {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+/* 🔴 分類色卡裡的 meta 不能用灰字。
+      audit-render 實測：#676767 放在 #FF1B18 紅底上對比只有 1.46
+      （白底上是 5.66，完全達標 —— 所以問題不在這個灰，
+      在「把為白底算的顏色搬到彩色底」這個動作）。
+
+   ⚠ 這是 G-7 的近親：token 本身沒錯，用錯地方了，
+     而且**內部一致性驗不出來** —— colors.css 說 5.66 ✓，
+     元件組合起來才變 1.46。只有 audit-render 逐節點量才抓得到。
+
+   修法：分類色卡與強調底上的次要文字一律回到 currentColor（黑），
+   靠字級與大寫區分主次，不靠降低對比。 */
+.cb-card--notice .cb-list__meta,
+.cb-card--urgent .cb-list__meta,
+.cb-card--strong .cb-list__meta,
+.cb-list > li.cb-card--notice .cb-list__meta,
+.cb-list > li.cb-card--urgent .cb-list__meta {
+  color: currentColor;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-heading);
+}

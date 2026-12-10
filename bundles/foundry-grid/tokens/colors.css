@@ -1,0 +1,125 @@
+/* ==========================================================
+   Foundry Grid — Colors
+   字體鑄造廠的配色：**純中性，一個彩色都沒有**。
+
+   ⚠ 這不是「還沒挑顏色」，是這類站的核心決定。
+     Grilli Type 賣的是字體本身，任何品牌色都會干擾
+     使用者對字形的判斷 —— 頁面上唯一該有顏色的東西是
+     使用者自己上傳的樣張。
+
+   ── 來源 ──────────────────────────────────────────────────
+   全部來自 captures/grillitype/computed.json 的 palette，
+   每個值後面標了它在原站的角色與 weight（出現權重）。
+   ⚠ 原站 cssVariables 是**空的**（varCount: 0）——
+     它不用 CSS 變數，色值直接寫在規則裡。
+     所以這裡的變數名是本 bundle 自訂的，不是原站的名字。
+   ========================================================== */
+
+:root {
+  /* ---------- 頁面底層 ---------- */
+  --color-bg:      #FFFFFF;   /* bodyBackground 實測，effectiveBackground.from = body */
+  --color-surface: #F9F9F9;   /* backgrounds 第 1 名（weight 49280），大面積區塊底 */
+
+  /* ⚠ 這兩個只差 2.4% 亮度。這就是本系統唯一的層次手法 ——
+     沒有陰影（shadows 實測是**空陣列**），沒有粗邊框。
+     區塊之間靠這一點點灰度差與大量留白分開。 */
+
+  /* ---------- 文字 ---------- */
+  --color-ink:        #000000;   /* 純黑。texts 第 2 名，白底對比 21 */
+  --color-ink-muted:  #8C8C8C;   /* texts 第 1 名（weight 710），連結與按鈕的靜止色 */
+
+  /* 🔴 --color-ink-muted 在白底上對比只有 3.36，**未達 WCAG AA 4.5:1**。
+     這是原站的真實數字，不是本 bundle 調出來的（見 README 已知限制）。
+     原站靠 hover 變純黑來補足，但 hover 對鍵盤與觸控使用者不成立。
+
+     → 本 bundle 的做法：保留 #8C8C8C 當「原站實測值」，
+       但另外提供 --color-ink-muted-aa 給需要達標的情境，
+       且元件預設用達標的那個。**不偷改原站數字，也不交付不合格的元件。** */
+  --color-ink-muted-aa: #767676;  /* 白底(#FFFFFF)對比 4.54，本 bundle 補的（原站沒有這個值）
+                                     ⚠ 在 --color-surface(#F9F9F9) 上是 4.31，**未達 4.5**。
+                                       灰底區塊裡的次要文字請改用 --color-ink-muted-on-surface。*/
+  --color-ink-muted-on-surface: #717171;  /* #F9F9F9 底上對比 4.64。本 bundle 補的 */
+
+  /* ---------- 描邊 ---------- */
+  --color-border:        #A0A0A0;   /* borders 實測。按鈕靜止邊框 */
+  --color-border-strong: #323232;   /* borders 實測。第二個也是唯一的另一個邊框色 */
+  --color-border-hover:  #000000;   /* .button:hover 實測 border-color: rgb(0,0,0) */
+
+  /* ---------- 互動 ---------- */
+  --color-link:       #767676;   /* 原站實測是 #8C8C8C，但白底對比僅 3.36 未達 AA。
+                                    依本檔上方的契約「元件預設用達標的那個」，
+                                    改用 --color-ink-muted-aa 的同值 #767676（對比 4.54）。
+                                    原站數字保留在 --color-ink-muted 供對照。
+                                    ⚠ 2026-08-29 audit-render 抓到：按鈕已遵守此契約，
+                                      唯獨連結漏改，淺色模式 8 個導覽連結不達標。 */
+  --color-link-hover: #000000;   /* a:hover 實測 color: rgb(0,0,0) */
+  --color-btn-bg:     #FFFFFF;   /* .button 實測 background: rgb(255,255,255) */
+  --color-btn-ink-hover: #323232; /* .button:hover 實測 color: rgb(50,50,50) */
+  --color-btn-active-bg: #F9F9F9; /* .button-active 實測 background: rgb(249,249,249) */
+
+  /* ---------- 焦點 ----------
+     ⚠ 原站實測 `.button:focus { outline: none }` —— 它**移除了焦點框且沒有補回任何東西**。
+       這對鍵盤使用者是可及性缺陷。本 bundle **不照抄這個行為**：
+       改用 2px 純黑外框，維持純中性配色的同時讓焦點看得見。
+       這是刻意偏離原站，理由寫在 README。 */
+  --color-focus: #000000;
+}
+
+/* ==========================================================
+   深色模式 —— ⚠ 原站沒有，這是補的
+
+   probe-theme 實測 dualTheme: false，
+   mechanism 四項全空（prefersColorScheme: false、attrs []、
+   classes []、storageKeys []）。原站只有淺色一套。
+
+   補的原則：**純中性的反轉**，不引入任何色相。
+   底色不用純黑而用 #0A0A0A，避免 OLED 上與邊框產生
+   過硬的邊緣；文字用 #EDEDED 而非純白，降低眩光。
+   ========================================================== */
+[data-theme="dark"] {
+  --color-bg:      #0A0A0A;
+  --color-surface: #141414;
+
+  --color-ink:        #EDEDED;
+  --color-ink-muted:  #8C8C8C;   /* 深底(#0A0A0A)對比 5.89，深色模式下反而達標 */
+  --color-ink-muted-aa: #A3A3A3; /* 深底對比 7.85 */
+  --color-ink-muted-on-surface: #A3A3A3;  /* #141414 上 7.30 */
+
+  --color-border:        #3D3D3D;
+  --color-border-strong: #D6D6D6;
+  --color-border-hover:  #EDEDED;
+
+  --color-link:       #8C8C8C;
+  --color-link-hover: #EDEDED;
+  --color-btn-bg:     #0A0A0A;
+  --color-btn-ink-hover: #D6D6D6;
+  --color-btn-active-bg: #141414;
+
+  --color-focus: #EDEDED;
+}
+
+/* 自動跟隨系統偏好。
+   :not([data-theme="light"]) 讓手動設定仍能覆蓋自動判斷。 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg:      #0A0A0A;
+    --color-surface: #141414;
+
+    --color-ink:        #EDEDED;
+    --color-ink-muted:  #8C8C8C;
+    --color-ink-muted-aa: #A3A3A3;
+    --color-ink-muted-on-surface: #A3A3A3;
+
+    --color-border:        #3D3D3D;
+    --color-border-strong: #D6D6D6;
+    --color-border-hover:  #EDEDED;
+
+    --color-link:       #8C8C8C;
+    --color-link-hover: #EDEDED;
+    --color-btn-bg:     #0A0A0A;
+    --color-btn-ink-hover: #D6D6D6;
+    --color-btn-active-bg: #141414;
+
+    --color-focus: #EDEDED;
+  }
+}

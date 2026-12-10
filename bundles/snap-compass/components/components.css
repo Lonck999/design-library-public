@@ -1,0 +1,397 @@
+/* ══════════════════════════════════════════════════════════════
+   Snap Compass — 元件
+   拆解自 chrome.dev/carousel，擷取 2026-10-05
+
+   🔴 本檔的每一個控件都**沒有對應的 HTML 元素**。
+      下面不會出現任何 .prev / .next / .dot / .is-active。
+      如果你在這裡看到那種 class，那就是這份 bundle 壞了。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════
+   1. 捲動容器本體
+   ══════════════════════════════════════════════════════════════ */
+
+.sc-reel {
+  /* 🔴 anchor-name 掛在容器上 —— 圓點帶要靠它定位（機制②）。
+     實測原站：anchor-name: --carousel */
+  anchor-name: --sc-reel;
+
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(var(--sc-card-inline), 90cqi);
+  gap: var(--sc-space-m);
+
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: var(--sc-space-s);
+  scroll-padding: var(--sc-space-s);
+  list-style: none;
+  margin: 0;
+
+  /* 🔴 mandatory 而不是 proximity：
+     本份的整個主張建立在「一定有某一張是 snapped」之上。
+     用 proximity 的話，卡片可能停在兩張之間 ⇒
+     `scroll-state(snapped)` 全部為假 ⇒ 所有 caption 同時縮起來，
+     看起來像壞掉而不像設計。 */
+  scroll-snap-type: x mandatory;
+
+  /* 捲軸交給 UA，但顏色給它（深色模式下預設的白軌很突兀） */
+  scrollbar-width: thin;
+  scrollbar-color: var(--sc-ctrl-border) transparent;
+}
+
+/* 🔴 前後各塞一個半屏的空白，讓第一／最後一張也能被 center 對齊。
+   實測原站：&::before, &::after { inline-size: 50cqi }
+   ⚠️ 少了這兩個，第一張永遠無法 snapped ⇒
+      它的 caption 永遠是收起來的，而且沒有任何錯誤訊息。 */
+.sc-reel::before,
+.sc-reel::after {
+  content: "";
+  display: block;
+  inline-size: 50cqi;
+}
+
+.sc-reel-wrap {
+  container-type: inline-size;   /* 讓 cqi 有意義 */
+  position: relative;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   2. 🔴 機制①：方向鍵 —— 由瀏覽器依溢出生成，disabled 由 UA 算
+
+   這四顆按鈕不在 HTML 裡。容器沒有溢出時它們不存在；
+   有溢出時 UA 生成它們，並自己決定哪一顆是 disabled。
+   ══════════════════════════════════════════════════════════════ */
+
+.sc-reel::scroll-button(*) {
+  /* 共同外觀 */
+  inline-size: var(--sc-ctrl-size);
+  block-size: var(--sc-ctrl-size);
+  border: 1px solid var(--sc-ctrl-border);
+  border-radius: var(--sc-radius-round);
+  background: var(--sc-ctrl-bg-idle);
+  color: var(--sc-ctrl-ink);
+  font-size: var(--sc-text-m);
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform var(--sc-duration) var(--sc-ease),
+              background-color var(--sc-duration) var(--sc-ease),
+              opacity var(--sc-duration) var(--sc-ease);
+}
+
+/* 🔴 content 的雙值寫法：`圖示 / 無障礙名稱`
+   前半是畫面上的字符，後半是螢幕閱讀器讀到的名字。
+   ⚠️ 後半不可省 —— ▸ 本身是沒有意義的符號。
+      原站寫 "arrow_forward" / "Scroll Right"，本份用 Unicode 箭頭
+      取代圖示字型（理由見 .no-webfonts），但名稱照樣給。 */
+.sc-reel::scroll-button(left)  { content: var(--sc-icon-prev) / "上一張"; }
+.sc-reel::scroll-button(right) { content: var(--sc-icon-next) / "下一張"; }
+.sc-reel::scroll-button(up)    { content: var(--sc-icon-up)   / "往上"; }
+.sc-reel::scroll-button(down)  { content: var(--sc-icon-down) / "往下"; }
+
+/* 位置用 position-area 相對容器擺放（機制②的一部分）。
+   實測原站用 --_inner / --_outer 兩組 position-area 在
+   「鍵在容器內」與「鍵在容器外」之間切換。本份只保留內嵌那一種，
+   因為外嵌那種需要容器外有保留空間，匯入別人的版面時常常沒有。 */
+.sc-reel::scroll-button(left)  { position-area: center span-inline-end; }
+.sc-reel::scroll-button(right) { position-area: center span-inline-start; }
+.sc-reel::scroll-button(up)    { position-area: center span-block-end; }
+.sc-reel::scroll-button(down)  { position-area: center span-block-start; }
+
+/* 🔴🔴 整份 bundle 最重要的三行 🔴🔴
+
+   這個 :disabled **不是作者設的**。
+   UA 從 scrollWidth / scrollLeft / clientWidth 算出
+   「還能不能往這個方向捲」，然後自己套用。
+
+   ⇒ 它不可能跟真實狀態不一致。
+     JS 版本的 disabled 是 scrollLeft 的副本，
+     而副本會在「視窗縮放」「字型載入後重排」「項目增減」時過期 ——
+     過期不會報錯，只會留下一顆按了沒反應的按鈕。
+
+   實測（_uc-end-2026-10-05.mjs，兩個方向都量到端點）：
+     起點   left=not-allowed/.25   right=pointer/1
+     到底   left=pointer/1         right=not-allowed/.25 */
+.sc-reel::scroll-button(*):disabled {
+  opacity: var(--sc-ctrl-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.sc-reel::scroll-button(*):not(:disabled):is(:hover, :focus-visible) {
+  background-color: var(--sc-ctrl-bg);
+  border-color: var(--sc-surface-4);
+  transform: scale(1.1);
+}
+.sc-reel::scroll-button(*):not(:active):focus-visible {
+  outline: 2px solid var(--sc-accent);
+  outline-offset: 2px;
+}
+/* 按下去往那個方向位移一點（實測原站 translate 5px + scale .95） */
+.sc-reel::scroll-button(left):not(:disabled):active  { transform: translateX(-5px) scale(.95); }
+.sc-reel::scroll-button(right):not(:disabled):active { transform: translateX(5px) scale(.95); }
+.sc-reel::scroll-button(up):not(:disabled):active    { transform: translateY(-5px) scale(.95); }
+.sc-reel::scroll-button(down):not(:disabled):active  { transform: translateY(5px) scale(.95); }
+
+/* ══════════════════════════════════════════════════════════════
+   3. 🔴 機制③：圓點帶 —— 每一項一個標記，作用中由 :target-current 判定
+
+   ⚠️ 本份不寫「現在是第幾個」。
+      `:target-current` 是 UA 對「哪一個標記對應到當前捲動位置」的答案。
+   ══════════════════════════════════════════════════════════════ */
+
+.sc-reel--dots { scroll-marker-group: after; }
+
+.sc-reel--dots::scroll-marker-group {
+  /* 🔴 用 anchor 定位到容器下緣，而不是用 margin 猜距離。
+     實測原站：position-anchor: --carousel; top: anchor(bottom) */
+  position: absolute;
+  position-anchor: --sc-reel;
+  position-area: block-end center;
+
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--sc-space-s);
+  gap: var(--sc-dot-gap);
+  place-content: safe center;
+
+  /* 🔴 44px 的高度是觸控命中區，不是裝飾 ——
+     圓點本身只有 14px，可點區域由這個高度撐出來。
+     ⚠️ 拿掉這行，點擊目標就縮成 14px（WCAG 2.5.5 不過）。 */
+  block-size: var(--sc-ctrl-size);
+  box-sizing: border-box;
+  padding: var(--sc-dot-track-pad-block) var(--sc-dot-track-pad-inline);
+  margin-block: var(--sc-space-s);
+
+  /* 項目很多時圓點帶自己變成可捲的 —— 而那個「可捲」又是 UA 管的 */
+  inline-size: 100%;
+  max-inline-size: min(90cqi, var(--sc-dot-track-max));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--sc-dot-track-pad-inline);
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  border-radius: var(--sc-radius-round);
+
+  /* 兩端淡出，暗示「還有更多」（實測原站同樣做法） */
+  mask: linear-gradient(to right, transparent 0, black 10px,
+                        black calc(100% - 10px), transparent 100%);
+}
+
+.sc-reel--dots::scroll-marker {
+  /* 🔴 content 的無障礙名稱從 data-label 來 ——
+     實測原站 content: "" / attr(data-label)，
+     讀出的是真實投影片名（Cyber Jumper / Jam Strut …）。
+     ⚠️ 前半是空字串（圓點是純視覺），後半才是給螢幕閱讀器的名字。
+        少了 attr(data-label)，五個圓點會變成五個沒有名字的連結。 */
+  content: "" / attr(data-label);
+
+  inline-size: var(--sc-dot-size);
+  aspect-ratio: 1;
+  border: 1px solid var(--sc-ctrl-border);
+  border-radius: var(--sc-radius-round);
+  background: var(--sc-ctrl-bg-idle);
+  scroll-snap-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--sc-duration) var(--sc-ease-spring),
+              outline-offset .25s var(--sc-ease);
+}
+
+/* 🔴 這就是「現在在第幾張」的全部實作。
+   沒有 JS，沒有 .is-active，沒有 IntersectionObserver。 */
+.sc-reel--dots::scroll-marker:target-current {
+  background: var(--sc-ctrl-active);
+  border-color: var(--sc-ctrl-active);
+}
+
+.sc-reel--dots::scroll-marker:not(:active):hover { transform: scale(1.25); }
+.sc-reel--dots::scroll-marker:not(:active):focus {
+  outline: 2px solid var(--sc-accent);
+  outline-offset: 2px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   4. 🔴 機制④（本份的主角）：每一張卡片自己知道有沒有被 snap 住
+
+   container-type: scroll-state 開在**每一個項目**上，
+   於是「我是不是當前那一張」由各自回答。
+   ══════════════════════════════════════════════════════════════ */
+
+.sc-slide {
+  container-type: scroll-state;
+  scroll-snap-align: center;
+  /* 🔴 always：不准一次掠過兩張。
+     少了它，快速滑動會跳過中間的卡片 ——
+     而被跳過的那些從來沒有 snapped 過，caption 永遠沒展開。 */
+  scroll-snap-stop: always;
+}
+
+.sc-card {
+  display: grid;
+  align-content: end;
+  block-size: var(--sc-card-block);
+  background: var(--sc-surface-2);
+  border-radius: var(--sc-radius-3);
+  box-shadow: 0 3px 5px -2px rgb(3 4 7 / .13),
+              0 7px 14px -5px rgb(3 4 7 / .15);
+  overflow: clip;
+}
+
+.sc-card > figure {
+  display: grid;
+  place-items: end stretch;
+  margin: 0;
+  block-size: 100%;
+}
+.sc-card > figure > * { grid-area: 1 / 1; }
+
+.sc-card img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.sc-card figcaption {
+  display: grid;
+  justify-items: start;
+  gap: var(--sc-space-2xs);
+  max-inline-size: 100%;
+  padding-inline: var(--sc-space-m);
+  padding-block: var(--sc-space-2xl) var(--sc-space-s);
+  background: linear-gradient(to top, rgb(0 0 0), 75%, rgb(0 0 0 / 0));
+  color: #fff;
+  transition: transform var(--sc-duration) var(--sc-ease),
+              opacity var(--sc-duration) var(--sc-ease);
+}
+.sc-card figcaption .sc-h3 { color: #fff; }
+.sc-card figcaption p { color: var(--sc-surface-3); margin: 0; }
+
+/* 🔴🔴 本份的核心四行 🔴🔴
+
+   讀法：「**當我不是被吸附住的那一張時**，把說明文字收下去。」
+
+   注意這裡沒有任何「第幾張」的概念 ——
+   五張卡片各自回答自己的狀態，答案隨捲動連續變化。
+
+   ⚠️ 用 `not scroll-state(snapped: inline)` 而不是正向查詢：
+      預設狀態（還沒 snap、或瀏覽器不支援）是**收起來**還是**展開**？
+      🔴 必須是展開 —— 不支援 scroll-state 的瀏覽器
+      要看到完整的說明文字，而不是永遠藏起來的文字。
+      寫成 `scroll-state(snapped: inline) { transform: none }` 的話，
+      不支援時查詢不成立 ⇒ 文字永久藏住（靜默的無障礙災難）。 */
+@media (prefers-reduced-motion: no-preference) {
+  @container not scroll-state(snapped: inline) {
+    .sc-card figcaption { transform: translateY(100%); }
+  }
+  .sc-reel { scroll-behavior: smooth; }
+}
+
+/* 鍵盤焦點進到卡片裡時也要展開 —— 否則用 Tab 瀏覽的人讀不到說明 */
+.sc-card figcaption:focus-within { transform: translateY(0); }
+
+/* ══════════════════════════════════════════════════════════════
+   5. 🔴 降級：不支援時要拿到「一個可用的捲動容器」而不是壞版面
+
+   這一段是本份與「規格示範頁」型來源的分界線（G-143）。
+   ══════════════════════════════════════════════════════════════ */
+
+/* 不支援 ::scroll-marker 時，給一組真的導覽連結當替代。
+   實測原站同樣做法：@supports not selector(::scroll-marker) 時
+   把一個本來 display:none 的區塊顯示出來。 */
+.sc-fallback-nav { display: none; }
+
+@supports not selector(::scroll-marker) {
+  .sc-fallback-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sc-space-2xs);
+    justify-content: center;
+    margin-block: var(--sc-space-s);
+    padding: var(--sc-space-2xs);
+  }
+  .sc-fallback-nav a {
+    padding: var(--sc-space-3xs) var(--sc-space-2xs);
+    border: 1px solid var(--sc-ctrl-border);
+    border-radius: var(--sc-radius-1);
+    font-size: var(--sc-text-2xs);
+    text-decoration: none;
+  }
+  /* 🔴 不支援 scroll-state 時 caption 一律展開（見上面那段的理由） */
+  .sc-card figcaption { transform: none; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   6. forced-colors：偽元素的顏色會被系統色取代
+   🔴 最關鍵的是作用中的圓點 —— 用系統 Highlight，
+      否則高對比模式下「現在在第幾張」完全看不出來。
+   ══════════════════════════════════════════════════════════════ */
+@media (forced-colors: active) {
+  .sc-reel::scroll-button(*) {
+    border-color: CanvasText;
+    color: CanvasText;
+    background: Canvas;
+  }
+  /* disabled 在 forced-colors 下不能只靠 opacity 表達
+     （系統會把顏色拉回高對比，.25 的透明度可能被忽略） */
+  .sc-reel::scroll-button(*):disabled {
+    color: GrayText;
+    border-color: GrayText;
+    opacity: 1;
+  }
+  .sc-reel--dots::scroll-marker { border-color: CanvasText; background: Canvas; }
+  .sc-reel--dots::scroll-marker:target-current {
+    background: Highlight;
+    border-color: Highlight;
+  }
+  .sc-card figcaption { transform: none; }  /* 動畫在高對比下一律不做 */
+}
+
+/* ---------- 其他基本元件（讓範例頁長得像真的頁面）---------- */
+.sc-badge {
+  display: inline-block;
+  padding: 1px var(--sc-space-3xs);
+  border: 1px solid var(--sc-ctrl-border);
+  border-radius: var(--sc-radius-1);
+  font-size: var(--sc-text-2xs);
+  color: var(--sc-ink-2);
+}
+
+.sc-btn {
+  display: inline-grid;
+  place-items: center;
+  min-block-size: var(--sc-ctrl-size);
+  padding-inline: var(--sc-space-s);
+  border: 1px solid transparent;
+  border-radius: var(--sc-radius-round);
+  background: var(--sc-accent);
+  color: var(--sc-accent-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--sc-duration) var(--sc-ease);
+}
+.sc-btn:hover { transform: scale(1.05); }
+.sc-btn--ghost {
+  background: transparent;
+  border-color: var(--sc-ctrl-border);
+  color: var(--sc-ink-1);
+}
+
+.sc-panel {
+  background: var(--sc-surface-2);
+  border: 1px solid var(--sc-surface-3);
+  border-radius: var(--sc-radius-3);
+  padding: var(--sc-space-m);
+}
+
+.sc-note {
+  border-inline-start: 3px solid var(--sc-accent);
+  padding: var(--sc-space-2xs) var(--sc-space-s);
+  background: var(--sc-surface-1);
+  border-radius: 0 var(--sc-radius-2) var(--sc-radius-2) 0;
+}

@@ -1,0 +1,231 @@
+/* ============================================================
+   Typeset Flow — 字型層
+   🔴 這是本 bundle 的核心檔案。其他 token 都可以換，這個不行。
+
+   來源：gwern.net 實測載入的三套字型
+   授權：三套皆 SIL Open Font License 1.1
+         （授權原文在 assets/fonts/ 各子目錄的 OFL.txt）
+
+   🔴 2026-10-05 修：上面那行原本寫成 `assets/fonts/<星號>/OFL.txt`，
+      而那個 glob 的結尾剛好是 CSS 的註解結束符號 ⇒
+      **整個檔頭註解在那裡就被關掉了**，後面 5,713 字的說明文字
+      全部變成「瀏覽器要試著解析的 CSS」。
+      ⚠️ 實測 7 個 @font-face 與 15 個 --tf-* 全部還在
+         （解析器的錯誤回復會跳過整段散文），所以**畫面上看不出來** ——
+         但那是運氣，不是設計：散文裡只要出現一個 `{` 或 `;`
+         就可能吃掉後面真正的規則。
+      ⇒ 註解裡不要寫結尾是星號加斜線的路徑樣式。
+      偵測：node scripts/verify-no-nested-css-comments.mjs
+
+   原站實測（captures/gwern-net/computed.json → typography.elements）：
+
+   | 元素 | 字體 | 字級 | 行高比 |
+   |---|---|---|---|
+   | body / p / li / a / blockquote | Source Serif 4 | 20px | 1.6 |
+   | h1 | Source Serif 4 | 30px | 1.13（letter-spacing -1px）|
+   | button / UI | Source Sans 3 | 20px | 1.0 |
+   | code | IBM Plex Mono | 18px | 1.6 |
+
+   ============================================================
+   🔴🔴 最重要的一段：為什麼不用 Google Fonts
+
+   本 bundle 的整個前提是 OpenType 特性（舊體數字、小型大寫、
+   等寬數字）。第一版我從 fonts.googleapis.com 抓了 41 個 subset 檔，
+   看起來完全正常 —— 檔案有、大小正常、載得進來、verify-fonts 會過。
+
+   然後實測 GSUB 表（scripts/verify-otf-features.py）：
+
+   | 特性 | Google subset | Adobe 上游原版 |
+   |---|---|---|
+   | onum（舊體數字） | **✗ 沒有** | ✓ |
+   | smcp（小型大寫）  | **✗ 沒有** | ✓ |
+   | c2sc             | **✗ 沒有** | ✓ |
+   | tnum（等寬數字）  | ✓（Serif）  | ✓ |
+   | lnum             | **✗ 沒有** | ✓ |
+
+   🔴 **Google Fonts 的 subset 把 onum 與 smcp 整個拿掉了。**
+
+   這個失效方式是最惡劣的那種：
+     - CSS 照寫 `font-variant-numeric: oldstyle-nums`
+     - 瀏覽器**不報錯**（那是合法宣告）
+     - 字型**沒有那個 feature**，所以什麼都不會發生
+     - 畫面看起來就只是「數字長得很普通」
+     - verify.mjs / verify-fonts.mjs **全部會過**（字型檔存在、沒 404）
+
+   換句話說：**這份 bundle 的識別度會整個消失，而三道驗證關卡
+   沒有一道抓得到。** 這正是 G-7 說的「驗內部一致性 ≠ 驗來源正確」。
+
+   ✅ 改法：直接抓 Adobe / IBM 上游原版，自己 subset，
+   並在 pyftsubset 明確傳 --layout-features 保留那些 feature，
+   subset 完**再驗一次**（subset 本身也會靜默砍掉 feature）。
+
+   ```bash
+   bash scripts/_subset-typeset-fonts.sh              # 重做字型
+   ~/.hermes/hermes-agent/venv/bin/python \
+        scripts/verify-otf-features.py                # 🔴 驗 GSUB 表
+   ```
+
+   ============================================================
+   subset 後的實測結果（上面那支腳本的輸出）
+
+   | 家族 | 可變軸 | onum | lnum | tnum | smcp | c2sc |
+   |---|---|---|---|---|---|---|
+   | Source Serif 4 | wght 200-900 + **opsz 8-60** | ✓ | ✓ | ✓ | ✓ | ✓ |
+   | Source Sans 3  | wght 200-900 | ✓ | ✗ | ✗ | ✓ | ✓ |
+   | IBM Plex Mono  | 無（靜態） | ✓ | ✓ | ✗ | ✗ | ✗ |
+
+   ⚠️ 三個 ✗ 都查過來源，**都不是我 subset 弄掉的**：
+
+   1. Plex Mono 沒有 tnum / smcp / kern / liga ——
+      **上游原版就沒有**（實測 /tmp 解壓後的原檔）。
+      等寬字型每個字本來就同寬，tnum 沒有意義。
+
+   2. Source Sans 3 沒有 lnum / tnum ——
+      上游 GSUB 表確實沒有這兩個（它只有 pnum）。
+
+   3. Source Serif 4 的 ss01 / ss02 被我 subset 掉了 ——
+      查過內容（scripts/_inspect-ss.py）：
+      **ss01 的 26 條規則全是西里爾字母的保加利亞在地字形
+      （И→И.bgr、ж→ж.bgr…），ss02 是塞爾維亞的 б→б.srb。**
+      本 bundle 是拉丁範圍，切掉正確。
+      ⚠️ 原站 CSS 裡的 `font-feature-settings: "ss01"` 是給
+      **code 元素**用的（IBM Plex Mono 的 ss01 = 帶斜槓的零），
+      那個在本 bundle 裡保留著 ✓。
+
+   🔴 所以本 bundle 的正文字型 Source Serif 4 ——
+   也就是扛起整個識別度的那一套 —— **六個特性全部都在**。
+
+   ============================================================
+   檔案大小
+
+   7 個檔 / 704KB。⚠️ 不要拿它跟 foundry-grid（84KB，0 個字型檔）
+   或 marginalia（8MB，211 個 CJK subset）比 —— 體積差異來自語系與
+   可變軸，不是健康指標（2026-08-31 已釐清）。
+
+   這裡刻意**不切成多個 unicode-range subset**，因為可變字型
+   （單檔涵蓋 wght 200-900 + opsz 8-60）拆檔會讓軸值插值跨檔失效。
+   ============================================================ */
+
+/* ---- Source Serif 4（正文，可變：wght + opsz）---- */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 200 900;
+  font-stretch: normal;
+  /* 🔴 opsz 軸必須宣告，否則 font-optical-sizing: auto 不會生效 */
+  font-optical-sizing: auto;
+  font-display: swap;
+  src: url('../assets/fonts/SourceSerif4/SourceSerif4Var-Roman.woff2') format('woff2-variations'),
+       url('../assets/fonts/SourceSerif4/SourceSerif4Var-Roman.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 200 900;
+  font-stretch: normal;
+  font-optical-sizing: auto;
+  font-display: swap;
+  src: url('../assets/fonts/SourceSerif4/SourceSerif4Var-Italic.woff2') format('woff2-variations'),
+       url('../assets/fonts/SourceSerif4/SourceSerif4Var-Italic.woff2') format('woff2');
+}
+
+/* ---- Source Sans 3（UI / 按鈕，可變：wght）---- */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('../assets/fonts/SourceSans3/SourceSans3Var-Upright.woff2') format('woff2-variations'),
+       url('../assets/fonts/SourceSans3/SourceSans3Var-Upright.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('../assets/fonts/SourceSans3/SourceSans3Var-Italic.woff2') format('woff2-variations'),
+       url('../assets/fonts/SourceSans3/SourceSans3Var-Italic.woff2') format('woff2');
+}
+
+/* ---- IBM Plex Mono（碼區，靜態三檔）---- */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/IBMPlexMono/IBMPlexMono-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/IBMPlexMono/IBMPlexMono-SemiBold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/IBMPlexMono/IBMPlexMono-Italic.woff2') format('woff2');
+}
+
+:root {
+  /* ---- 字體堆疊（fallback 全部選襯線，避免降級後版面跳動）---- */
+  --tf-font-serif: 'Source Serif 4', 'Source Serif Pro', Baskerville,
+                   'Libre Baskerville', 'Times New Roman', Times, serif;
+  --tf-font-sans:  'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue',
+                   Helvetica, Arial, sans-serif;
+  --tf-font-mono:  'IBM Plex Mono', 'SF Mono', 'Liberation Mono',
+                   Consolas, monospace;
+
+  /* ============================================================
+     🔴 OpenType 旋鈕 —— 本 bundle 真正的 token
+
+     其他 bundle 的 token 是顏色、間距、圓角。
+     這一份的 token 是**字型的排版行為**。
+
+     用法：改這裡的值，全站的數字型態/大寫型態會整批換掉，
+     不必碰任何選擇器。
+     ============================================================ */
+
+  /* 正文數字型態 —— oldstyle-nums 讓數字融進小寫字母的節奏。
+     這是本 bundle 最容易被看出來的一個特徵。 */
+  --tf-numerals-body:    oldstyle-nums proportional-nums;
+  /* 表格 / 數據數字 —— tabular 讓每欄對齊，lining 讓字高一致 */
+  --tf-numerals-tabular: lining-nums tabular-nums;
+  /* 連結 / 上下標 / 標題內的數字（原站用 lining） */
+  --tf-numerals-lining:  lining-nums;
+
+  /* 大寫型態 —— 小型大寫用在導覽、圖說、開頭首行 */
+  --tf-caps-small:       small-caps;
+  --tf-caps-normal:      normal;
+
+  /* 連字：正文開標準連字（fi/fl），碼區一定要關 */
+  --tf-ligatures-text:   common-ligatures contextual;
+  --tf-ligatures-code:   none;
+
+  /* ============================================================
+     正文流的排版旋鈕（layout.css 會用到）
+     ============================================================ */
+
+  /* 🔴 段落縮排：原站 1.75em。
+     搭配 .tf-hanging 的 calc(-1 * var()) 可做懸掛縮排。 */
+  --tf-text-indent:      1.75em;
+
+  /* 🔴 連字符斷字：原站把它做成變數（--text-hyphenation），
+     所以「要不要斷字」是一個全站旋鈕而不是散落的宣告。
+     值：auto（斷）/ manual（只在 &shy; 斷）/ none（不斷） */
+  --tf-hyphenation:      auto;
+
+  /* 行長（measure）—— 原站實測 895px @ 20px ≈ 70ch */
+  --tf-measure:          70ch;
+
+  /* 側註欄寬與間距（原站 --float-side-margin 的角色） */
+  --tf-side-width:       16rem;
+  --tf-side-gap:         2rem;
+}

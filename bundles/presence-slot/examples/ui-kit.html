@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presence Slot — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 示範頁自己的輔助樣式（不屬於 bundle） */
+  .demo-note { font-size: var(--ps-step--1); margin: 0 0 12px; }
+  .demo-section { margin-block: 40px; }
+  .demo-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+  .demo-box { outline: 1px dashed #888; padding: 8px; min-width: 14rem; }
+  .demo-side { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 767px) { .demo-side { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="ps-skip" href="#main">跳到主要內容</a>
+
+<header class="ps-header ps-wrap">
+  <strong>Presence&nbsp;Slot</strong>
+  <nav aria-label="主選單">
+    <a href="home.html">演講</a>
+    <a href="ui-kit.html" aria-current="page">UI Kit</a>
+  </nav>
+</header>
+
+<main id="main" class="ps-main ps-wrap">
+  <h1>UI Kit</h1>
+  <p class="demo-note">
+    本份的識別度在「<b>空的時候不留痕跡</b>」：留白、外框、底色、圖示都掛在
+    <code>:not(:empty)</code> 上。虛線框是示範頁畫的，讓你看見「零佔位」的位置。
+  </p>
+
+  <!-- ══ ① 標籤槽 ══ -->
+  <section class="demo-section">
+    <h2 id="tags">① 標籤槽 <code>span:not(:empty)</code></h2>
+    <p class="demo-note">三個槽都在 DOM 裡；中間那個是空的，寬度 0、沒有底色。</p>
+    <div class="demo-box" id="tags-demo">
+      <p class="ps-tags"><span>talk</span><span></span><span>workshop</span></p>
+    </div>
+  </section>
+
+  <!-- ══ ② 訊息區 ══ -->
+  <section class="demo-section">
+    <h2 id="regions">② 訊息區 <code>[role=status|alert]:not(:empty)</code></h2>
+    <p class="demo-note">平時盒高 0；按鈕把字寫進「本來就在」的 region，外框才長出來。</p>
+    <div class="demo-row">
+      <button type="button" class="ps-btn" id="btn-ok">成功訊息</button>
+      <button type="button" class="ps-btn" id="btn-err">錯誤訊息</button>
+      <button type="button" class="ps-btn ps-btn--ghost" id="btn-clr">清空</button>
+    </div>
+    <div class="demo-box" style="margin-top:12px">
+      <div role="status" id="r-status"></div>
+      <div role="alert" id="r-alert"></div>
+    </div>
+  </section>
+
+  <!-- ══ ③ 空段落 ══ -->
+  <section class="demo-section">
+    <h2 id="emptyp">③ 空段落 <code>p:empty</code></h2>
+    <div class="demo-box" id="p-demo">
+      <p>上一段。</p>
+      <p></p>
+      <p>下一段 —— 中間那個空 &lt;p&gt; 不會多出一行。</p>
+    </div>
+  </section>
+
+  <!-- ══ ④ 父層看子層（非原站）══ -->
+  <section class="demo-section">
+    <h2 id="has">④ 分隔符跟著兩側內容 <code>:has(&gt; x:empty)</code></h2>
+    <p class="demo-note">⚠️ <b>本條不是原站拆下來的</b>，是為了示範「父層看子層」這一軸而補的最小實作。</p>
+    <div class="demo-side">
+      <div class="demo-box"><p class="ps-meta" id="meta-full"><span>2026-10-20</span><span class="ps-meta__sep" aria-hidden="true">·</span><span class="ps-meta__extra">12 分鐘</span></p></div>
+      <div class="demo-box"><p class="ps-meta" id="meta-empty"><span>2026-10-20</span><span class="ps-meta__sep" aria-hidden="true">·</span><span class="ps-meta__extra"></span></p></div>
+    </div>
+  </section>
+
+  <!-- ══ ⑤ 最大的坑 ══ -->
+  <section class="demo-section">
+    <h2 id="whitespace">⑤ 🔴 只有空白字元 ≠ :empty</h2>
+    <p class="demo-note">
+      右邊那個槽裡只有一個換行加兩個空格 —— 肉眼是空的，但 <code>:empty</code> 不成立，
+      於是長出一個空 pill。<code>PresenceSlot.auditWhitespaceSlots()</code> 抓的就是這個。
+    </p>
+    <div class="demo-side">
+      <div class="demo-box"><p class="ps-tags" id="ws-good"><span>talk</span><span></span></p></div>
+      <div class="demo-box"><p class="ps-tags" id="ws-bad"><span>talk</span><span>
+  </span></p></div>
+    </div>
+    <pre class="demo-box" id="ws-report" style="margin-top:12px">（載入後列出稽核結果）</pre>
+  </section>
+
+  <!-- ══ 其他元件 ══ -->
+  <section class="demo-section">
+    <h2 id="misc">其他元件</h2>
+    <div class="demo-row">
+      <button type="button" class="ps-btn">主要按鈕</button>
+      <button type="button" class="ps-btn ps-btn--ghost">次要按鈕</button>
+    </div>
+    <aside role="note" class="ps-note" style="margin-top:16px">註記（aside[role=note]）。</aside>
+    <aside role="note" class="ps-note ps-note--update">更新註記。</aside>
+  </section>
+</main>
+
+<footer class="ps-footer ps-wrap">拆解自 sarasoueidan.com（擷取 2026-10-20）。</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  (function () {
+    var st = document.getElementById("r-status"), al = document.getElementById("r-alert");
+    document.getElementById("btn-ok").onclick = function () { PresenceSlot.clear(al); PresenceSlot.announce(st, "已儲存。"); };
+    document.getElementById("btn-err").onclick = function () { PresenceSlot.clear(st); PresenceSlot.announce(al, "儲存失敗，請再試一次。"); };
+    document.getElementById("btn-clr").onclick = function () { PresenceSlot.clear(st); PresenceSlot.clear(al); };
+    var bad = PresenceSlot.auditWhitespaceSlots(document.getElementById("ws-bad").parentNode);
+    document.getElementById("ws-report").textContent =
+      "auditWhitespaceSlots(右邊)：" + bad.length + " 個只有空白的槽\n" +
+      bad.map(function (el) { return "  <" + el.tagName.toLowerCase() + "> 內容=" + JSON.stringify(el.textContent); }).join("\n");
+  })();
+</script>
+</body>
+</html>

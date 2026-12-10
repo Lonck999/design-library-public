@@ -1,0 +1,167 @@
+/* ══════════════════════════════════════════════════════════════
+   Body Double — 元件
+   原站元件逐字的部分標「原站」，本份補的標「補」。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 按鈕（原站 .button：pill、1px 框、3.5rem 高、letter-spacing .025em、hover 白 10%）── */
+.bd-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--bd-space-2, .5rem);
+  height: 3.5rem;
+  padding: 0 var(--bd-space-6, 1.5rem);
+  border: 1px solid var(--bd-ink, #f2f6fa);
+  border-radius: var(--bd-radius-pill, 9999px);
+  background: transparent;
+  color: var(--bd-on-primary, #ffffff);
+  font: 500 1rem/1.5rem var(--bd-font-sans, "Body Double Sans", "Body Double Sans Fallback", Arial, sans-serif);
+  letter-spacing: .025em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .5s var(--bd-ease, cubic-bezier(.4, 0, .2, 1)), filter .5s var(--bd-ease, cubic-bezier(.4, 0, .2, 1));
+}
+.bd-btn:hover { background-color: rgba(255, 255, 255, .1); }
+/* 原站 .button-primary：漸層底、無框（補：框改透明而非 none —— forced-colors 下底圖被拿掉時，
+   透明框會被換成 CanvasText，按鈕才有邊界） */
+.bd-btn--primary {
+  border-color: transparent;
+  background-image: var(--bd-primary, linear-gradient(83.21deg, #3245ff 0%, #ad29ea 100%));
+}
+.bd-btn--primary:hover { filter: brightness(.75); }   /* 原站 hover：brightness(.75) */
+/* 原站 .primary（首頁用 2 次，比 .button-primary 多）：白底 pill、字是漸層（bg-clip-text）、hover 底 #f2f6fa
+   🔴 漸層字一定要配 forced-colors 退路：bg-clip-text ＋ transparent 在高對比模式下底圖被拿掉 ⇒ 字消失 */
+.bd-btn--light {
+  height: auto;
+  padding: calc(var(--bd-space-2, .5rem) - 1px) calc(var(--bd-space-4, 1rem) - 1px);
+  border-color: transparent;
+  background: #ffffff;
+}
+.bd-btn--light:hover { background: var(--bd-ink, #f2f6fa); }
+.bd-btn--light > span {
+  background-image: var(--bd-primary, linear-gradient(83.21deg, #3245ff 0%, #ad29ea 100%));
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+@media (forced-colors: active) {
+  .bd-btn--light > span { background-image: none; color: ButtonText; }
+}
+.bd-btn--small { height: auto; padding: calc(var(--bd-space-2, .5rem) - 1px) calc(var(--bd-space-4, 1rem) - 1px); font-size: .875rem; line-height: 1.25rem; }
+.bd-btn:disabled { cursor: not-allowed; opacity: .5; }   /* 補：原站無 disabled 規則 */
+@media (prefers-reduced-motion: reduce) { .bd-btn { transition: none; } }
+
+/* ── 卡片（原站 .bg-astro-dark-800 ＋ border-astro-dark-100/20 ＋ rounded-2xl）── */
+.bd-card {
+  display: grid; gap: var(--bd-space-3, .75rem); align-content: start;
+  padding: var(--bd-space-6, 1.5rem);
+  background: var(--bd-bg-raised, #0c0f19);
+  border: 1px solid var(--bd-line, rgba(133, 139, 152, .2));
+  border-radius: var(--bd-radius-l, 16px);
+}
+.bd-card__title {
+  font: 700 var(--bd-h3-size, 1.25rem)/var(--bd-h3-lh, 1.25) var(--bd-font-display, "Body Double Sans", "Body Double Display Fallback", Verdana, sans-serif);
+  font-stretch: var(--bd-display-stretch, 125%);
+  margin: 0;
+}
+.bd-card__desc { color: var(--bd-ink-2, #bfc1c9); font-weight: 400; }
+
+/* ── 徽章（原站「Astro 7.4 Available now!」pill 公告條）── */
+.bd-badge {
+  display: inline-flex; align-items: center; gap: var(--bd-space-2, .5rem);
+  padding: calc(var(--bd-space-1, .25rem) - 1px) calc(var(--bd-space-3, .75rem) - 1px);
+  border: 1px solid var(--bd-line, rgba(133, 139, 152, .2));
+  border-radius: var(--bd-radius-pill, 9999px);
+  background: var(--bd-bg-raised, #0c0f19);
+  font: 400 .875rem/1.25rem var(--bd-font-sans, "Body Double Sans", "Body Double Sans Fallback", Arial, sans-serif);
+  color: var(--bd-ink-2, #bfc1c9);
+}
+.bd-badge b { color: var(--bd-ink, #f2f6fa); font-weight: 600; }
+
+/* ── 指令列（原站首頁 `npm create astro@latest` 那塊）── */
+.bd-cmd {
+  display: inline-flex; align-items: center; gap: var(--bd-space-3, .75rem);
+  padding: var(--bd-space-3, .75rem) var(--bd-space-4, 1rem);
+  background: var(--bd-bg-sunk, #17191e);
+  border: 1px solid var(--bd-line, rgba(133, 139, 152, .2));
+  border-radius: var(--bd-radius-m, 12px);
+  font-family: var(--bd-font-mono, "Body Double Mono", "Body Double Mono Fallback", "Courier New", monospace);
+  font-size: var(--bd-code-size, .875rem);
+  line-height: var(--bd-code-lh, 1.5);
+  color: var(--bd-ink, #f2f6fa);
+}
+.bd-cmd::before { content: "$"; color: var(--bd-ink-3, #858b98); }
+/* 原站 [data-copy-button]：hover 放大 1.1、按下回 1（.hover:scale-110 .active:scale-100，首頁 2 個） */
+.bd-cmd__copy {
+  display: inline-grid; place-items: center;
+  width: 1.75rem; height: 1.75rem; padding: 0;
+  border: 1px solid transparent; border-radius: var(--bd-radius-s, 8px);
+  background: transparent; color: var(--bd-ink-2, #bfc1c9);
+  cursor: pointer;
+  transition: transform .15s var(--bd-ease, cubic-bezier(.4, 0, .2, 1)), color .15s var(--bd-ease, cubic-bezier(.4, 0, .2, 1));
+}
+.bd-cmd__copy:hover { transform: scale(1.1); color: var(--bd-ink, #f2f6fa); }
+.bd-cmd__copy:active { transform: scale(1); }
+@media (prefers-reduced-motion: reduce) { .bd-cmd__copy { transition: none; } .bd-cmd__copy:hover { transform: none; } }
+
+/* 原站 .shadow-lg：下拉面板的 6 層陰影（#18181b 由淡到濃，模擬真實投影的衰減）*/
+.bd-menu {
+  display: grid; gap: 2px; min-width: 11rem; margin: 0; padding: var(--bd-space-1, .25rem);
+  list-style: none;
+  background: #0d0f14;
+  border: 1px solid rgba(133, 139, 152, .1);
+  border-radius: var(--bd-radius-m, 12px);
+  box-shadow: 0 25px 7px #18181b03, 0 16px 6px #18181b0a, 0 9px 5px #18181b26, 0 4px 4px #18181b42, 0 1px 2px #18181b4a, 0 0 0 #18181b4d;
+}
+.bd-menu a { display: block; padding: var(--bd-space-2, .5rem) var(--bd-space-3, .75rem); border-radius: var(--bd-radius-s, 8px); color: var(--bd-ink-2, #bfc1c9); text-decoration: none; }
+.bd-menu a:hover { background: rgba(133, 139, 152, .1); color: var(--bd-ink, #f2f6fa); }
+
+/* 原站 .skip-link：平常 translateY(-200%) 藏在畫面外，focus 時滑下來 */
+.bd-skip {
+  position: absolute; left: calc(50% - 100px); top: var(--bd-space-2, .5rem); z-index: 10;
+  padding: calc(var(--bd-space-2, .5rem) - 1px) calc(var(--bd-space-4, 1rem) - 1px);
+  border: 1px solid var(--bd-line, rgba(133, 139, 152, .2)); border-radius: var(--bd-radius-pill, 9999px);
+  background: var(--bd-bg-raised, #0c0f19); color: #ffffff; font-weight: 600; text-decoration: none;
+  transform: translateY(-200%);
+}
+.bd-skip:focus { transform: translateY(0); }
+.bd-code {
+  margin: 0;
+  padding: var(--bd-space-4, 1rem);
+  background: var(--bd-bg-sunk, #17191e);
+  border: 1px solid var(--bd-line, rgba(133, 139, 152, .2));
+  border-radius: var(--bd-radius-m, 12px);
+  overflow-x: auto;
+  white-space: pre;
+  color: var(--bd-ink, #f2f6fa);
+}
+
+/* ═══ 教學元件（補：原站沒有） ══════════════════════════════════
+   本份的識別度在一般瀏覽下**看不見** —— 字型一旦載入，替身就退場（同 understudy／capline-trim 的理由）。
+   三欄並排：real ＝ 正式字型／fb ＝ 只剩替身／raw ＝ 沒有替身、直接掉到系統字。
+   第四欄 data-omitted 列出「這組替身省掉了哪幾項」—— 本份跟 understudy 的差別就在那一欄。 */
+.bd-swap {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--bd-space-4, 1rem);
+  align-items: start;
+}
+.bd-swap__col { border-top: 2px solid var(--bd-line-strong, #545864); padding-top: var(--bd-space-2, .5rem); }
+.bd-swap__label {
+  display: block;
+  font: 600 .75rem/1rem var(--bd-font-sans, "Body Double Sans", "Body Double Sans Fallback", Arial, sans-serif);
+  color: var(--bd-ink-3, #858b98);
+  letter-spacing: .04em; text-transform: uppercase;
+  margin-bottom: var(--bd-space-2, .5rem);
+}
+.bd-swap__text { background: var(--bd-bg-raised, #0c0f19); margin: 0; }
+.bd-swap--display .bd-swap__text { font-weight: 700; font-stretch: 125%; font-size: 1.75rem; line-height: 1.25; }
+.bd-swap--display .bd-swap__text[data-face="real"] { font-family: "Body Double Sans", sans-serif; }
+.bd-swap--display .bd-swap__text[data-face="fb"]   { font-family: "Body Double Display Fallback", sans-serif; }
+.bd-swap--display .bd-swap__text[data-face="raw"]  { font-family: Verdana, sans-serif; }
+.bd-swap--sans .bd-swap__text { font-weight: 400; font-size: 1rem; line-height: 1.5rem; }
+.bd-swap--sans .bd-swap__text[data-face="real"] { font-family: "Body Double Sans", sans-serif; }
+.bd-swap--sans .bd-swap__text[data-face="fb"]   { font-family: "Body Double Sans Fallback", sans-serif; }
+.bd-swap--sans .bd-swap__text[data-face="raw"]  { font-family: Arial, sans-serif; }
+.bd-swap--mono .bd-swap__text { font-weight: 400; font-size: .875rem; line-height: normal; white-space: normal; }
+.bd-swap--mono .bd-swap__text[data-face="real"] { font-family: "Body Double Mono", monospace; }
+.bd-swap--mono .bd-swap__text[data-face="fb"]   { font-family: "Body Double Mono Fallback", monospace; }
+.bd-swap--mono .bd-swap__text[data-face="raw"]  { font-family: "Courier New", monospace; }
+.bd-swap__omitted { margin-top: var(--bd-space-2, .5rem); font-size: .8125rem; line-height: 1.25rem; color: var(--bd-ink-3, #858b98); }
+.bd-swap__omitted code { color: var(--bd-ink-2, #bfc1c9); }

@@ -1,0 +1,96 @@
+/* ============================================================
+   Typeset Flow — 色彩 token
+   拆解自 gwern.net（2026-09-20 擷取）
+   風格分類：typeset-flow
+
+   🔴 這一層在本 bundle 裡是**最不重要的一層**，而這正是重點。
+
+   其他 19 類資產的識別度多半來自顏色（霓虹、玻璃、撞色、色調階）。
+   這一類的識別度**完全不在顏色上** —— 原站量到的非中性色只有
+   一個 #BF1722（skip-to-content 的無障礙紅），其餘 200 個變數
+   幾乎全是灰階。把顏色抽掉，這套系統的識別度一點都不會掉；
+   把 OpenType 特性抽掉，它就變成一個普通的襯線部落格。
+
+   所以這裡只給一組「紙張灰階」，不做語意色角色擴充。
+
+   ============================================================
+   🔴 主題來源：淺色，不是擷取器報的深色
+
+   `theme-modes.json` 報 `dualTheme: false` + `mode: dark`（#161616）。
+   **那是誤判**，實查經過：
+
+     原站用 JS 注入三組完整的 inline `:root{}`，不是 @media
+     (prefers-color-scheme)，所以探測器的機制偵測全部落空：
+       prefersColorScheme: false / attrs: [] / classes: [] / storageKeys: []
+
+     實際抽出來（scripts/_gwern-light.py 可重跑）：
+       :root 區塊 #1  bg #fff     → 205 個變數（完整）
+       :root 區塊 #2  bg #000     → 205 個變數（完整，純黑模式）
+       :root 區塊 #3  bg #161616  → **只有 8 個變數**（深色覆蓋層）
+
+   擷取當下 Chrome 帶的是 dark，所以 draft.json 整份色票是深色的。
+   但那一組只有 8 個變數，**它是覆蓋層不是完整主題**。
+   本 bundle 以 205 個變數那一組（淺色）為基準 ——
+   一個講印刷排版的系統，基準必須是紙張。
+
+   ⚠️ verify.mjs 會報「主題方向與原站 capture 相反」。
+   那是**已知且刻意**的，理由如上；不是 bundle 做錯了。
+
+   ============================================================
+   對比校正（G-3：原站不合格的不照抄）
+
+   原站淺色主題的三個連結態，實算 WCAG 2.x 對比（on #FFFFFF）：
+
+   | 角色 | 原站 | 對比 | 本 bundle | 對比 |
+   |---|---|---|---|---|
+   | link          | #333333 | 12.63 | 原樣保留 | 12.63 |
+   | link:visited  | #666666 | 5.74  | 原樣保留 | 5.74  |
+   | link:hover    | #888888 | 3.54 ✗| #595959 | **7.00** |
+   | body text     | #000000 | 21.00 | 原樣保留 | 21.00 |
+
+   只有 hover 態不合格。⚠️ 但要說清楚：**原站那個 3.54 在原站是合理的** ——
+   hover 只在滑鼠停留時出現，且它靠「底線變化」而非顏色傳達狀態。
+   本 bundle 仍然校正，因為 bundle 會被用在未必有底線的場景。
+   原始值以 --tf-link-hover-raw 留存。
+
+   🔴 draft.json 報「2 個按鈕文字對比低於 4.5:1」—— 那兩個是深色主題下的
+   量測值（#F1F1F1 文字在 #F1F1F1 背景上，是擷取器把 toggle 開關的兩態
+   混在一起讀），不適用本 bundle 的淺色基準，故不沿用。
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* ---- 紙張灰階（原站淺色主題實測值）---- */
+  --tf-paper:            #FFFFFF;  /* --GW-body-background-color */
+  --tf-ink:              #000000;  /* --GW-body-text-color       */
+  --tf-paper-tinted:     #F8F8F8;  /* 引文 / TOC 底，原站 level-one */
+  --tf-paper-tinted-2:   #E6E6E6;  /* 引文第二層，原站 level-two   */
+  --tf-rule:             #CCCCCC;  /* 分隔線 / 引文邊框            */
+  --tf-rule-faint:       #BBBBBB;  /* 摘要區邊框，原站 abstract    */
+
+  /* ---- 連結三態（唯一有語意的顏色）---- */
+  --tf-link:             #333333;
+  --tf-link-visited:     #666666;
+  --tf-link-hover:       #595959;  /* 校正：原站 #888 對比 3.54 → 7.00 */
+  --tf-link-hover-raw:   #888888;  /* 原始值留存 */
+
+  /* ---- 選取 ---- */
+  --tf-selection-bg:     #333333;
+  --tf-selection-ink:    #FFFFFF;
+
+  /* ---- 唯一的非中性色：無障礙跳轉連結 ----
+     原站 205 個變數裡唯一一個真正的彩色。
+     #BF1722 on #FFFFFF = 6.25，本來就合格，原樣保留。
+     （由 scripts/_typeset-contrast.py 實算，不是估的。） */
+  --tf-alert:            #BF1722;
+  --tf-on-alert:         #FFFFFF;
+
+  /* ---- 側註 / 邊欄（本 bundle 的版面主角）---- */
+  --tf-sidenote-ink:     #333333;
+  --tf-sidenote-rule:    #CCCCCC;
+
+  /* ---- 等寬碼區 ---- */
+  --tf-code-bg:          #F8F8F8;
+  --tf-code-ink:         #1F1C1B;  /* 原站 syntax-highlight-color-normal */
+}

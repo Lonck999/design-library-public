@@ -1,0 +1,160 @@
+/* ══════════════════════════════════════════════════════════════
+   Turn Signal — 元件
+   紅線（scripts/_ts-claims-2026-11-24.mjs 逐條量）：
+   1. 起點終點只寫邏輯屬性；整份沒有 left／right／margin-left 類／text-align: left|right
+      唯一例外是對稱置中（inset-inline: 0 ＋ margin-inline: auto），它本來就不分方向
+   2. 方向分支只用 :dir(rtl)，整個 bundle 沒有 [dir] 選擇器
+      —— :dir() 依「元素自己的方向」判斷，RTL 頁裡 dir="ltr" 的孤島自然不中；
+         原站 Tailwind 的 rtl: 變體是 :where(:dir(rtl), [dir=rtl], [dir=rtl] *)，
+         後兩支的 [dir=rtl] * 會選中孤島裡的子孫 ⇒ 孤島裡的箭頭被翻（_ts-claims T6 實證）
+   3. 每條 :dir(rtl) 規則只改「該元件自己的 token」，不放其他宣告
+      （同原站手寫那條 .edge-fade:dir(rtl) { --edge-fade-angle: 270deg }）
+   4. 邏輯屬性碰不到的三件事吃元件 token：
+      漸層／遮罩角度（--ts-fade-angle 90deg↔270deg）、圖示翻面（--ts-arrow-x ±1）、
+      clip-path 多邊形的 X（--ts-chev-f ±1，x' = 50% + (x − 50%) × f，一個公式產出兩個方向的鏡像）
+   ══════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+.ts-page { margin: 0; background: var(--ts-page); color: var(--ts-body-ink); font: 400 var(--ts-fs-body)/var(--ts-lh-body) var(--ts-font); }
+.ts-page :where(h1, h2, h3, p, ul, ol, figure, blockquote) { margin: 0; }
+.ts-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ts-container { max-inline-size: var(--ts-container); margin-inline: auto; padding-inline: var(--ts-gutter); }
+.ts-page :where(a, button):focus-visible { outline: 2px solid var(--ts-focus); outline-offset: 2px; }
+
+/* ── 方向圖示：只有「指向終點」的箭頭／chevron 翻；漢堡、地球、關閉、播放不翻 ── */
+.ts-arrow { --ts-arrow-x: 1; inline-size: 14px; block-size: 14px; flex: none; fill: currentColor; scale: var(--ts-arrow-x) 1; }
+.ts-arrow:dir(rtl) { --ts-arrow-x: -1; }
+.ts-icon { inline-size: 20px; block-size: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+
+/* ── 按鈕（.lozenge-button：8px 圓角、8px 12px、14/20 600） ── */
+.ts-btn { display: inline-flex; align-items: center; gap: 4px; padding-block: 8px; padding-inline: 12px; border: 1px solid transparent; border-radius: var(--ts-radius); font: 600 var(--ts-fs-sm)/var(--ts-lh-sm) var(--ts-font); text-decoration: none; white-space: nowrap; cursor: pointer; transition: color .15s cubic-bezier(.4, 0, .2, 1), background-color .15s cubic-bezier(.4, 0, .2, 1), border-color .15s cubic-bezier(.4, 0, .2, 1); }
+.ts-btn--primary { background: var(--ts-forest); border-color: var(--ts-forest); color: var(--ts-mint); }
+.ts-btn--primary:hover { background: #00493E; border-color: #00493E; }
+.ts-btn--tertiary { background: var(--ts-surface); border-color: var(--ts-line-strong); color: var(--ts-ink); }
+.ts-btn--tertiary:hover { border-color: var(--ts-ink-2); }
+
+/* ── Header：起點 logo → 導覽 → 終點動作群；全部靠 flex 順序＋margin-inline-start: auto，沒有一條方向分支 ── */
+.ts-header { position: sticky; inset-block-start: 0; z-index: 50; block-size: var(--ts-header-h); background: var(--ts-nav-bg); color: var(--ts-on-dark); border-block-end: 1px solid rgba(255, 255, 255, .08); }
+.ts-header__inner { display: flex; align-items: center; gap: 16px; block-size: 100%; max-inline-size: 1376px; margin-inline: auto; padding-inline: var(--ts-gutter); }
+.ts-brand { color: var(--ts-mint); font: 700 26px/1 var(--ts-font); letter-spacing: -.02em; text-decoration: none; }
+.ts-brand:lang(ar) { letter-spacing: 0; }
+.ts-nav { display: flex; align-items: stretch; block-size: 100%; margin-inline-start: 24px; }
+.ts-nav__link { display: inline-flex; align-items: center; justify-content: center; min-inline-size: 90px; padding-inline: 12px; color: inherit; font: 600 var(--ts-fs-sm)/var(--ts-lh-sm) var(--ts-font); text-decoration: none; border-block-end: 2px solid transparent; }
+.ts-nav__link[aria-current="page"] { border-block-end-color: var(--ts-mint); }
+.ts-header__actions { display: flex; align-items: center; gap: 16px; margin-inline-start: auto; }
+.ts-locale { display: inline-flex; align-items: center; gap: 4px; block-size: 40px; padding-inline: 12px; border-radius: var(--ts-radius); color: inherit; font: 600 var(--ts-fs-sm)/var(--ts-lh-sm) var(--ts-font); text-decoration: none; }
+.ts-locale:hover { background: rgba(255, 255, 255, .08); }
+
+/* ── Hero：深色、置中，字標＋輪播詞；「往下滑」提示是垂直動畫，不分方向 ── */
+.ts-hero { position: relative; display: grid; place-items: center; min-block-size: 560px; padding-block: 48px 110px; padding-inline: 24px; background: radial-gradient(120% 80% at 50% 110%, #0B3A2F 0%, var(--ts-night) 60%); color: var(--ts-on-dark); text-align: center; overflow: hidden; }
+.ts-hero__stack { display: grid; justify-items: center; gap: 22px; }
+.ts-hero__kicker { font: 600 var(--ts-fs-body)/var(--ts-lh-body) var(--ts-font); color: rgba(255, 255, 255, .8); }
+.ts-hero__mark { color: var(--ts-mint); font: 800 clamp(64px, 11vw, 140px)/1 var(--ts-font); letter-spacing: -.03em; }
+.ts-hero__mark:lang(ar) { letter-spacing: 0; }
+.ts-hero__line { font: 600 28px/36px var(--ts-font); }
+.ts-hero__word { color: var(--ts-mint); }
+.ts-hero__actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.ts-cue { position: absolute; inset-block-end: 28px; inset-inline: 0; margin-inline: auto; inline-size: max-content; font: 400 var(--ts-fs-xs)/var(--ts-lh-xs) var(--ts-font); color: rgba(255, 255, 255, .7); animation: ts-cue-bob 1.8s ease-in-out infinite; }
+@keyframes ts-cue-bob { 50% { translate: 0 6px; } }
+
+/* ── 區段標題 ── */
+.ts-section { padding-block: 96px; }
+.ts-h2 { font: 700 var(--ts-fs-h2)/var(--ts-lh-h2) var(--ts-font); color: var(--ts-ink); margin-block-end: 36px; }
+
+/* ── 服務卡（白底、1px #E8EBEA、16px、28px 32px）—— CTA 箭頭是全頁唯一會翻的圖示 ── */
+.ts-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; padding: 0; list-style: none; }
+.ts-card { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-block-size: 154px; padding-block: 28px; padding-inline: 32px; background: var(--ts-surface); border: 1px solid var(--ts-line); border-radius: var(--ts-radius-card); color: inherit; text-decoration: none; text-align: start; transition: box-shadow .15s cubic-bezier(.4, 0, .2, 1), border-color .15s cubic-bezier(.4, 0, .2, 1); }
+.ts-card:hover { border-color: rgba(35, 36, 36, .3); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, .1), 0 2px 4px -2px rgba(0, 0, 0, .1); }
+.ts-card__title { font: 600 var(--ts-fs-h3)/var(--ts-lh-h3) var(--ts-font); color: var(--ts-ink); }
+.ts-card__desc { margin-block-start: 6px; font: 300 var(--ts-fs-sm)/var(--ts-lh-sm) var(--ts-font); color: var(--ts-ink-2); }
+.ts-card__cta { display: inline-flex; align-items: center; gap: 6px; font: 600 var(--ts-fs-sm)/var(--ts-lh-sm) var(--ts-font); color: var(--ts-teal); }
+
+/* ── 箭頭面板（/rides/ 的 chevron 區塊）
+   原站：sm:[clip-path:polygon(0 0,90% 0,100% 50%,90% 100%,0 100%)] ＋ sm:rtl:[clip-path:polygon(100% 0,14% 0,0 50%,14% 100%,100% 100%)]
+         內距卻是物理 sm:pr-[88px] sm:pl-11 ⇒ RTL 時尖端那側只剩 44px、起點那側反而 88px；兩個多邊形也不是鏡像（10% 對 14%）
+   本份：一個多邊形公式 × --ts-chev-f；內距 padding-inline: 44px 88px（起點 44、尖端那側 88，兩個方向一樣） ── */
+.ts-chevron { --ts-chev-f: 1; --ts-chev-tip: 10%; position: relative; display: grid; align-content: center; gap: 12px; max-inline-size: 46%; min-block-size: 320px; padding-block: 40px; padding-inline: 44px 88px; background: var(--ts-night); color: var(--ts-on-dark);
+  clip-path: polygon(
+    calc(50% - 50% * var(--ts-chev-f)) 0,
+    calc(50% + (50% - var(--ts-chev-tip)) * var(--ts-chev-f)) 0,
+    calc(50% + 50% * var(--ts-chev-f)) 50%,
+    calc(50% + (50% - var(--ts-chev-tip)) * var(--ts-chev-f)) 100%,
+    calc(50% - 50% * var(--ts-chev-f)) 100%); }
+.ts-chevron:dir(rtl) { --ts-chev-f: -1; }
+.ts-chevron__title { font: 700 var(--ts-fs-h2)/var(--ts-lh-h2) var(--ts-font); }
+.ts-chevron__sub { font: 300 var(--ts-fs-body)/var(--ts-lh-body) var(--ts-font); color: rgba(255, 255, 255, .8); }
+.ts-split { --ts-split-angle: 90deg; display: flex; align-items: stretch; min-block-size: 320px; border-radius: var(--ts-radius-card); overflow: hidden; background: linear-gradient(var(--ts-split-angle), #0B4136, #1B8A6E); }
+.ts-split:dir(rtl) { --ts-split-angle: 270deg; }   /* 起點（面板那側）深、終點亮 —— 漸層沒有 inline-start 關鍵字，只能換角度 */
+.ts-split__art { flex: 1; display: grid; place-items: center; color: rgba(255, 255, 255, .55); font: 600 var(--ts-fs-sm)/var(--ts-lh-sm) var(--ts-font); }
+@media (max-width: 640px) { .ts-split { flex-direction: column; } .ts-chevron { --ts-chev-tip: 0%; max-inline-size: none; padding-inline: 24px; } }
+
+/* ── 橫向軌道＋邊緣淡出（原站 .edge-fade 原封：角度 token 90deg，:dir(rtl) 改 270deg；
+   data-fade-start／end 決定哪一端要淡；起點／終點由角度決定，不由 left／right 決定） ── */
+.ts-rail { position: relative; min-inline-size: 0; }   /* 放進 grid／flex 時不讓軌道內容撐開父層（min-width: auto 的預設） */
+.ts-rail__track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: inline mandatory; scroll-padding-inline: 0; padding-block: 4px 12px; padding-inline: 0; margin: 0; list-style: none; scrollbar-width: none; }
+.ts-rail__track::-webkit-scrollbar { display: none; }
+.ts-rail__item { flex: 0 0 220px; scroll-snap-align: start; }
+.ts-fade { --ts-fade-angle: 90deg; --ts-fade-start: 0px; --ts-fade-end: 0px; }
+.ts-fade:dir(rtl) { --ts-fade-angle: 270deg; }
+.ts-fade[data-fade-start] { --ts-fade-start: 40px; }
+.ts-fade[data-fade-end] { --ts-fade-end: 40px; }
+.ts-fade:is([data-fade-start], [data-fade-end]) { -webkit-mask-image: linear-gradient(var(--ts-fade-angle), transparent, #000 var(--ts-fade-start), #000 calc(100% - var(--ts-fade-end)), transparent); mask-image: linear-gradient(var(--ts-fade-angle), transparent, #000 var(--ts-fade-start), #000 calc(100% - var(--ts-fade-end)), transparent); }
+.ts-rail__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-block-end: 20px; }
+.ts-rail__head .ts-h2 { margin-block-end: 0; }
+.ts-rail__ctrl { display: flex; gap: 8px; }
+.ts-rail__btn { display: inline-grid; place-items: center; inline-size: 40px; block-size: 40px; padding: 0; border: 1px solid var(--ts-line-strong); border-radius: 999px; background: var(--ts-surface); color: var(--ts-ink); cursor: pointer; }
+.ts-rail__btn:disabled { opacity: .4; cursor: default; }
+.ts-rail__btn--prev .ts-arrow { rotate: 180deg; }   /* 「上一個」＝ 終點箭頭轉半圈；方向仍由 --ts-arrow-x 決定 */
+.ts-stat { display: grid; gap: 4px; block-size: 100%; padding: 20px; border: 1px solid var(--ts-line); border-radius: var(--ts-radius-card); background: var(--ts-surface); }
+.ts-stat__num { font: 700 32px/40px var(--ts-font); color: var(--ts-ink); }
+.ts-stat__label { font: 300 var(--ts-fs-sm)/var(--ts-lh-sm) var(--ts-font); color: var(--ts-ink-2); }
+
+/* ── LTR 孤島：RTL 頁裡的英文引言卡（dir="ltr" lang="en"）
+   卡裡的「Read more →」箭頭必須指向「英文的終點」＝右邊 —— :dir(rtl) 不中它，所以不翻 ── */
+.ts-quote { display: grid; gap: 16px; padding-block: 28px; padding-inline: 32px; border: 1px solid var(--ts-line); border-inline-start: 4px solid var(--ts-mint); border-radius: var(--ts-radius-card); background: var(--ts-surface); text-align: start; }
+.ts-quote__text { font: 600 var(--ts-fs-h3)/var(--ts-lh-h3) var(--ts-font); color: var(--ts-ink); }
+.ts-quote__src { font: 300 var(--ts-fs-sm)/var(--ts-lh-sm) var(--ts-font); color: var(--ts-ink-2); }
+.ts-quote__link { display: inline-flex; align-items: center; gap: 6px; inline-size: max-content; color: var(--ts-teal); font: 600 var(--ts-fs-sm)/var(--ts-lh-sm) var(--ts-font); text-decoration: none; }
+.ts-quote__link:hover { text-decoration: underline; }
+
+/* ── Footer（#002923、品牌連結 mint、欄標 14/600、連結 14/300） ── */
+.ts-footer { background: var(--ts-footer); color: var(--ts-on-dark); padding-block: 48px; }
+.ts-footer__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.ts-footer__brand { color: var(--ts-mint); font: 700 22px/1 var(--ts-font); text-decoration: none; }
+.ts-footer__tag { margin-block-start: 10px; font: 300 var(--ts-fs-sm)/var(--ts-lh-sm) var(--ts-font); }
+.ts-footer h2 { font: 600 var(--ts-fs-sm)/var(--ts-lh-sm) var(--ts-font); margin-block-end: 12px; }
+.ts-footer ul { display: grid; gap: 8px; padding: 0; list-style: none; }
+.ts-footer ul a { color: var(--ts-on-dark); font: 300 var(--ts-fs-sm)/var(--ts-lh-sm) var(--ts-font); text-decoration: none; }
+.ts-footer ul a:hover { color: var(--ts-on-dark); text-decoration: underline; }
+.ts-footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-block-start: 40px; padding-block-start: 20px; border-block-start: 1px solid rgba(255, 255, 255, .12); font: 300 var(--ts-fs-xs)/var(--ts-lh-xs) var(--ts-font); color: rgba(255, 255, 255, .7); }
+@media (max-width: 900px) { .ts-footer__grid { grid-template-columns: 1fr 1fr; } .ts-nav { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-cue { animation: none; }
+  .ts-btn, .ts-card { transition: none; }
+}
+
+/* ── 數字（原站 grid-cols-3；字串照原站邏輯順序寫：「+50 مليون」「24/7」「%99」，見 README 的 bidi 實測） ── */
+.ts-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+/* ── 軌道裡的服務 chip ── */
+.ts-chip { display: flex; align-items: center; justify-content: space-between; gap: 8px; block-size: 56px; padding-inline: 20px 16px; border: 1px solid var(--ts-line); border-radius: var(--ts-radius-card); background: var(--ts-surface); color: var(--ts-ink); font: 600 var(--ts-fs-body)/var(--ts-lh-body) var(--ts-font); text-decoration: none; }
+.ts-chip:hover { border-color: rgba(35, 36, 36, .3); }
+.ts-chip .ts-arrow { color: var(--ts-teal); }
+@media (max-width: 640px) { .ts-header .ts-btn--tertiary { display: none; } .ts-header__actions { gap: 8px; } .ts-h2 { font-size: 28px; line-height: 36px; } }
+
+.ts-footer__links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.ts-footer__links a { color: inherit; text-decoration: none; }
+.ts-footer__links a:hover { text-decoration: underline; }
+
+/* ── 下載推廣卡（原站「كل شيء يحدث في التطبيق」）
+   原站：bg-[linear-gradient(120deg, careem綠 0%, nearly-black 72%)] ＋ 光暈 radial-gradient(90% 130% at 88% 10%, …)，
+         兩個都是物理角度／物理座標、沒有 rtl: 變體 ⇒ ar 頁亮角在左上（終點）、光暈在右（起點）；en 頁同一組值不會翻。
+   本份：以 ar 頁的樣子為準，把「亮角在終點、光暈在起點」寫成一個 ±1：
+         角度 = 180deg + 60deg × f（ltr 240deg／rtl 120deg）、光暈 X = 50% − 38% × f（ltr 12%／rtl 88%） ── */
+.ts-promo { --ts-promo-f: 1; position: relative; isolation: isolate; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding-block: 56px; padding-inline: 64px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 24px; overflow: hidden; color: var(--ts-on-dark);
+  background: radial-gradient(90% 130% at calc(50% - 38% * var(--ts-promo-f)) 10%, rgba(0, 231, 132, .13), transparent 55%), linear-gradient(calc(180deg + 60deg * var(--ts-promo-f)), var(--ts-mint) 0%, var(--ts-night) 72%); }
+.ts-promo:dir(rtl) { --ts-promo-f: -1; }
+.ts-promo__copy { display: grid; gap: 14px; max-inline-size: 520px; }
+.ts-promo__title { font: 700 var(--ts-fs-h2)/var(--ts-lh-h2) var(--ts-font); }
+.ts-promo__text { font: 400 18px/28px var(--ts-font); color: rgba(255, 255, 255, .8); }
+@media (max-width: 640px) { .ts-promo { padding-block: 40px; padding-inline: 24px; } }

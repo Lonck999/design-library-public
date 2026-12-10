@@ -1,0 +1,556 @@
+/* ============================================================
+   Typeset Flow — 元件與正文流
+   🔴 這是 OpenType 旋鈕真正被套用的地方。
+
+   閱讀順序建議：先看 tokens/fonts.css 的旋鈕定義，再看這裡怎麼用。
+   ============================================================ */
+
+/* ---- 重設 ---- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--tf-paper);
+  color: var(--tf-ink);
+  font-family: var(--tf-font-serif);
+  font-size: var(--tf-size-body);
+  line-height: var(--tf-leading-body);
+
+  /* 🔴 全站預設：舊體數字 + 標準連字。
+     這兩行是整份 bundle 最有識別度的地方 ——
+     數字會融進小寫字母的節奏，看起來像鉛字排的書而不是網頁。 */
+  font-variant-numeric: var(--tf-numerals-body);
+  font-variant-ligatures: var(--tf-ligatures-text);
+
+  /* 🔴 opsz 軸自動跟著字級走：大字收緊字腔、小字放寬。
+     這是可變字型的光學尺寸，不是字級縮放。 */
+  font-optical-sizing: auto;
+
+  /* 字偶間距（原站 Source Serif 4 的 kern 特性已驗證存在） */
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--tf-selection-bg);
+  color: var(--tf-selection-ink);
+}
+
+/* ============================================================
+   正文流
+
+   🔴 段落之間**不加 margin**，改用首行縮排 ——
+   這是印刷排版與網頁排版最根本的分歧。
+
+   網頁習慣：段落之間空一行（margin-bottom）
+   書籍習慣：段落之間不空，靠首行縮排區分
+
+   兩者不能並用（會變成「又空行又縮排」，是排版的典型錯誤）。
+   原站的做法：p:not(.first-graf) 才縮排 —— 每個區塊的
+   **第一段不縮排**，因為它前面已經有標題或空白在分隔了。
+   ============================================================ */
+
+.tf-prose p {
+  margin: 0;
+  text-indent: var(--tf-text-indent);
+  hyphens: var(--tf-hyphenation);
+  -webkit-hyphens: var(--tf-hyphenation);
+  text-wrap: pretty;  /* 避免最後一行只有一個字 */
+}
+
+/* 🔴 區塊的第一段不縮排（原站 .first-graf 的邏輯，
+   這裡用 :first-child 與相鄰選擇器自動達成，不必加 class） */
+.tf-prose > p:first-child,
+.tf-prose h1 + p,
+.tf-prose h2 + p,
+.tf-prose h3 + p,
+.tf-prose h4 + p,
+.tf-prose blockquote + p,
+.tf-prose figure + p,
+.tf-prose pre + p,
+.tf-prose hr + p {
+  text-indent: 0;
+}
+
+/* 置中／靠右的段落不縮排（縮排會破壞對齊） */
+.tf-prose p.tf-center,
+.tf-prose p.tf-right { text-indent: 0; }
+.tf-prose p.tf-center { text-align: center; }
+.tf-prose p.tf-right  { text-align: right; }
+
+/* ---- 改用空行分段（給不想要縮排的場景）---- */
+.tf-prose--spaced p {
+  text-indent: 0;
+  margin-bottom: var(--tf-lead-para);
+}
+
+/* ============================================================
+   🔴 懸掛縮排（hanging indent）
+   第一行凸出、其餘行縮進 —— 用在參考書目、詩、對話。
+
+   原站做法：text-indent: calc(-1 * var(--text-indent)) 配
+   padding-left 同值。負縮排只影響第一行，padding 影響全部，
+   兩者相減就是懸掛。
+   ============================================================ */
+
+/* 🔴 同 .tf-dropcap 的特異性陷阱：`.tf-prose p` 是 0-1-1，
+   單寫 `.tf-hanging`（0-1-0）在 .tf-prose 裡會輸，懸掛縮排會變成正縮排。
+   所以補一條 .tf-prose p.tf-hanging（0-1-2）。 */
+.tf-hanging,
+.tf-prose p.tf-hanging {
+  text-indent: calc(-1 * var(--tf-text-indent));
+  padding-left: var(--tf-text-indent);
+}
+
+.tf-hanging p,
+.tf-prose .tf-hanging p { text-indent: calc(-1 * var(--tf-text-indent)); }
+
+/* 參考書目：懸掛 + 舊體數字（年份融進文字） */
+.tf-bibliography {
+  font-size: var(--tf-size-small);
+  line-height: 1.5;
+}
+
+.tf-bibliography li {
+  text-indent: calc(-1 * var(--tf-text-indent));
+  padding-left: var(--tf-text-indent);
+  margin-bottom: var(--tf-lead-para);
+  list-style: none;
+  font-variant-numeric: var(--tf-numerals-body);
+}
+
+/* ============================================================
+   標題
+
+   小型大寫用在章節標題 —— 原站 section.level1 > .heading 的做法。
+   ⚠️ 小型大寫**不是** text-transform: uppercase 再縮小，
+   那會用縮放的大寫字，筆畫粗細會變細、跟正文不搭。
+   font-variant-caps: small-caps 用的是字型內建的小型大寫字符。
+   ============================================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--tf-font-serif);
+  font-weight: var(--tf-weight-semibold);
+  line-height: var(--tf-leading-head);
+  margin: var(--tf-lead-sect) 0 var(--tf-lead-tight);
+  text-wrap: balance;
+  /* 標題裡的數字用等高（章節編號、年份），不用舊體 */
+  font-variant-numeric: var(--tf-numerals-lining);
+  font-optical-sizing: auto;
+}
+
+h1 {
+  font-size: var(--tf-size-h1);
+  letter-spacing: var(--tf-tracking-h1);
+  font-weight: var(--tf-weight-bold);
+  margin-top: 0;
+}
+
+h2 {
+  font-size: var(--tf-size-h2);
+  letter-spacing: var(--tf-tracking-h2);
+  /* 🔴 章節標題用小型大寫 —— 原站的做法 */
+  font-variant-caps: var(--tf-caps-small);
+  border-bottom: var(--tf-rule-width) solid var(--tf-rule);
+  padding-bottom: var(--tf-space-3xs);
+}
+
+h3 { font-size: var(--tf-size-h3); }
+h4 { font-size: var(--tf-size-h4); }
+
+h5, h6 {
+  font-size: var(--tf-size-body);
+  font-variant-caps: var(--tf-caps-small);
+  letter-spacing: 0.03em;
+}
+
+/* ---- 小型大寫工具類 ---- */
+.tf-smallcaps {
+  font-variant-caps: var(--tf-caps-small);
+  letter-spacing: 0.02em;
+}
+
+/* 🔴 開頭段落的第一行用小型大寫（原站 p.intro-graf::first-line）——
+   這是書籍章節開頭的傳統做法，接在首字下沉之後。 */
+.tf-intro::first-line {
+  font-variant-caps: var(--tf-caps-small);
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   🔴 首字下沉（drop cap）
+
+   用 ::first-letter + float，不是額外的 span。
+   ⚠️ 關鍵在 initial-letter：它讓瀏覽器**自己算**要下沉幾行，
+   不必手動調 font-size 和 line-height 去湊。
+   庫裡 0 個 bundle 用過它，原站 captures 有 4 處。
+   ============================================================ */
+
+.tf-dropcap::first-letter {
+  /* 現代做法：下沉 3 行，1 行在基線上方 */
+  initial-letter: 3 3;
+  -webkit-initial-letter: 3 3;
+  font-weight: var(--tf-weight-bold);
+  margin-right: 0.08em;
+  color: var(--tf-ink);
+}
+
+/* ⚠️ initial-letter 在 Firefox 還沒支援（2026-09 實況）。
+   @supports 退回 float 做法，讓不支援的瀏覽器也有下沉效果。
+   判準用 not() 反向偵測，避免兩套同時生效互相打架。 */
+@supports not (initial-letter: 3) {
+  .tf-dropcap::first-letter {
+    float: left;
+    font-size: 3.4em;
+    line-height: 0.85;
+    padding: 0.05em 0.08em 0 0;
+  }
+}
+
+/* 首字下沉的段落不縮排（兩個都做會很難看）
+   🔴 選擇器必須是 .tf-prose p.tf-dropcap（0-1-2），不能只寫 .tf-dropcap（0-1-0）——
+   上面的 `.tf-prose p` 是 0-1-1，會贏過 0-1-0，於是下沉字前面還是會空一格。
+   2026-09-20 由 scripts/_tf-layout-check.mjs 量到（dropcap 的 text-indent
+   實際是 35px 而不是 0）。⚠️ 這個 bug 在截圖上很難看出來 ——
+   首字下沉本來就會讓第一行位移，多出來的 35px 看起來像是設計的一部分。 */
+.tf-dropcap,
+.tf-prose p.tf-dropcap { text-indent: 0; }
+
+/* ============================================================
+   數字型態工具類 —— 本 bundle 的主要 API
+   ============================================================ */
+
+.tf-nums-oldstyle { font-variant-numeric: oldstyle-nums proportional-nums; }
+.tf-nums-lining   { font-variant-numeric: lining-nums proportional-nums; }
+.tf-nums-tabular  { font-variant-numeric: var(--tf-numerals-tabular); }
+.tf-nums-slashed  { font-variant-numeric: slashed-zero; }
+.tf-nums-frac     { font-variant-numeric: diagonal-fractions; }
+
+/* ---- 上下標用真正的字符，不是縮小的數字 ---- */
+sup, sub {
+  font-variant-position: super;
+  font-size: 100%;   /* 交給字型處理，不自己縮 */
+  line-height: 0;
+  /* 原站 sub, sup 用 lining-nums */
+  font-variant-numeric: var(--tf-numerals-lining);
+}
+
+sub { font-variant-position: sub; }
+
+/* ⚠️ 字型沒有 sups/subs 時退回瀏覽器合成 */
+@supports not (font-variant-position: super) {
+  sup { vertical-align: super; font-size: 0.7em; }
+  sub { vertical-align: sub;   font-size: 0.7em; }
+}
+
+/* ============================================================
+   連結
+
+   🔴 連結裡的數字用 lining（原站 .markdownBody a 的做法）——
+   因為連結常是標題、年份、編號，舊體數字在裡面會顯得鬆散。
+   ============================================================ */
+
+a {
+  color: var(--tf-link);
+  text-decoration: underline;
+  /* 底線避開字母的下伸部（p / g / y），這是印刷品質的細節 */
+  text-decoration-skip-ink: auto;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.14em;
+  font-variant-numeric: var(--tf-numerals-lining);
+}
+
+a:visited { color: var(--tf-link-visited); }
+
+a:hover {
+  color: var(--tf-link-hover);
+  text-decoration-thickness: 0.12em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--tf-link);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   引文
+   ============================================================ */
+
+blockquote {
+  margin: var(--tf-lead-block) 0;
+  padding: var(--tf-space-2xs) var(--tf-space-xs);
+  background: var(--tf-paper-tinted);
+  border-left: 3px solid var(--tf-rule);
+}
+
+blockquote p { text-indent: 0; }
+blockquote > p + p { text-indent: var(--tf-text-indent); }
+
+/* 巢狀引文加深一階（原站 level-one / level-two 的做法） */
+blockquote blockquote {
+  background: var(--tf-paper-tinted-2);
+  border-left-color: var(--tf-rule-faint);
+}
+
+/* ---- 摘要區（原站 .abstract）---- */
+.tf-abstract {
+  margin: var(--tf-lead-block) 0;
+  padding: var(--tf-space-xs);
+  border: var(--tf-rule-width) solid var(--tf-rule-faint);
+  font-size: var(--tf-size-small);
+  line-height: 1.5;
+}
+
+.tf-abstract p { text-indent: 0; }
+.tf-abstract > p + p { margin-top: var(--tf-lead-para); }
+
+/* ============================================================
+   表格 —— 等寬數字的主場
+   ============================================================ */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--tf-lead-block) 0;
+  font-size: var(--tf-size-small);
+  /* 🔴 表格數字一律等寬等高，否則欄位對不齊 */
+  font-variant-numeric: var(--tf-numerals-tabular);
+}
+
+th, td {
+  padding: var(--tf-space-3xs) var(--tf-space-2xs);
+  border-bottom: var(--tf-rule-width) solid var(--tf-rule);
+  text-align: left;
+}
+
+th {
+  font-family: var(--tf-font-sans);
+  font-weight: var(--tf-weight-semibold);
+  font-variant-caps: var(--tf-caps-small);
+  letter-spacing: 0.03em;
+  border-bottom-width: 2px;
+  border-bottom-color: var(--tf-ink);
+}
+
+/* 數字欄靠右對齊（配合等寬數字，小數點才會對齊） */
+.tf-num-col { text-align: right; }
+
+caption {
+  caption-side: bottom;
+  font-family: var(--tf-font-sans);
+  font-size: var(--tf-size-tiny);
+  color: var(--tf-sidenote-ink);
+  padding-top: var(--tf-space-3xs);
+  text-align: left;
+}
+
+/* ============================================================
+   碼區 —— 連字必須關掉
+   ============================================================ */
+
+code, pre, kbd, samp {
+  font-family: var(--tf-font-mono);
+  font-size: var(--tf-size-code);
+  /* 🔴 碼區關連字：== 和 != 被連成一個字符會看不出實際字元 */
+  font-variant-ligatures: var(--tf-ligatures-code);
+  /* 🔴 ss01 = IBM Plex Mono 的帶斜槓零（原站 code 就是用這個）——
+     區分 0 和 O 在碼區是必要的，已驗證這個 feature 在字型裡 */
+  font-feature-settings: 'ss01';
+  font-variant-numeric: normal;
+}
+
+code {
+  background: var(--tf-code-bg);
+  color: var(--tf-code-ink);
+  padding: 0.1em 0.3em;
+}
+
+pre {
+  background: var(--tf-code-bg);
+  color: var(--tf-code-ink);
+  padding: var(--tf-space-2xs) var(--tf-space-xs);
+  overflow-x: auto;
+  line-height: 1.5;
+  margin: var(--tf-lead-block) 0;
+  border-left: 3px solid var(--tf-rule);
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* ============================================================
+   清單
+   ============================================================ */
+
+ul, ol {
+  padding-left: 1.6em;
+  margin: var(--tf-lead-para) 0;
+}
+
+li { margin-bottom: 0.25em; }
+
+/* 清單裡的段落不縮排 */
+li > p { text-indent: 0; }
+
+/* 有序清單的編號用等寬（1. / 10. 的文字起點才對齊） */
+ol { font-variant-numeric: var(--tf-numerals-tabular); }
+ol > li > * { font-variant-numeric: var(--tf-numerals-body); }
+
+/* ---- 定義清單 ---- */
+dt {
+  font-variant-caps: var(--tf-caps-small);
+  font-weight: var(--tf-weight-semibold);
+  letter-spacing: 0.02em;
+  margin-top: var(--tf-lead-para);
+}
+
+dd {
+  margin-left: var(--tf-text-indent);
+  text-indent: 0;
+}
+
+/* ============================================================
+   腳註
+   ============================================================ */
+
+.tf-footnote-ref {
+  font-variant-numeric: var(--tf-numerals-lining);
+  font-variant-position: super;
+  text-decoration: none;
+  padding-inline: 0.1em;
+}
+
+.tf-footnotes {
+  margin-top: var(--tf-lead-sect);
+  padding-top: var(--tf-space-xs);
+  border-top: var(--tf-rule-width) solid var(--tf-rule);
+  font-size: var(--tf-size-small);
+}
+
+.tf-footnotes ol { font-variant-numeric: var(--tf-numerals-tabular); }
+
+/* ============================================================
+   詩 / 引用區塊 —— 懸掛縮排處理長行折返
+   原站 .poem .stanza p 就是用負 text-indent。
+   ============================================================ */
+
+.tf-verse {
+  margin: var(--tf-lead-block) 0 var(--tf-lead-block) var(--tf-text-indent);
+  font-style: italic;
+}
+
+.tf-verse p {
+  text-indent: calc(-1 * var(--tf-text-indent));
+  padding-left: var(--tf-text-indent);
+  margin: 0;
+  hyphens: none;   /* 詩不斷字 */
+}
+
+/* ============================================================
+   按鈕 / UI —— 用無襯線，與正文分開
+   原站實測：button 是 Source Sans 3 / 20px / lh 1.0
+   ============================================================ */
+
+.tf-btn {
+  display: inline-block;
+  font-family: var(--tf-font-sans);
+  font-size: var(--tf-size-small);
+  font-weight: var(--tf-weight-semibold);
+  line-height: 1;
+  padding: 0.55em 1em;
+  border: var(--tf-rule-width) solid var(--tf-ink);
+  border-radius: var(--tf-radius);
+  background: var(--tf-paper);
+  color: var(--tf-ink);
+  cursor: pointer;
+  text-decoration: none;
+  font-variant-numeric: var(--tf-numerals-lining);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.tf-btn:hover {
+  background: var(--tf-ink);
+  color: var(--tf-paper);
+}
+
+.tf-btn:focus-visible {
+  outline: 2px solid var(--tf-link);
+  outline-offset: 2px;
+}
+
+.tf-btn--primary {
+  background: var(--tf-ink);
+  color: var(--tf-paper);
+}
+
+.tf-btn--primary:hover {
+  background: var(--tf-paper);
+  color: var(--tf-ink);
+}
+
+/* 原站唯一的彩色元件：跳至主內容（無障礙）
+   🔴 完整定義（含 transition: top 的滑入位移）在 motion.css，
+   那是原站量到的特徵之一。這裡不重複定義，避免兩邊打架。 */
+
+/* ---- 輸入 ---- */
+.tf-input {
+  font-family: var(--tf-font-serif);
+  font-size: var(--tf-size-small);
+  padding: 0.45em 0.6em;
+  border: var(--tf-rule-width) solid var(--tf-rule);
+  border-radius: var(--tf-radius);
+  background: var(--tf-paper);
+  color: var(--tf-ink);
+  font-variant-numeric: var(--tf-numerals-lining);
+}
+
+.tf-input:focus-visible {
+  outline: 2px solid var(--tf-link);
+  outline-offset: 1px;
+  border-color: var(--tf-ink);
+}
+
+/* ---- 分隔 ---- */
+hr {
+  border: none;
+  border-top: var(--tf-rule-width) solid var(--tf-rule);
+  margin: var(--tf-lead-sect) 0;
+}
+
+/* 裝飾性分隔（三個星號，書籍常見） */
+.tf-asterism {
+  border: none;
+  text-align: center;
+  margin: var(--tf-lead-sect) 0;
+}
+
+.tf-asterism::before {
+  content: '⁂';
+  font-size: 1.3em;
+  color: var(--tf-sidenote-ink);
+}
+
+/* ---- metadata 列（頁尾資訊）---- */
+.tf-meta {
+  font-family: var(--tf-font-sans);
+  font-size: var(--tf-size-tiny);
+  color: var(--tf-sidenote-ink);
+  font-variant-numeric: var(--tf-numerals-tabular);
+  font-variant-caps: var(--tf-caps-small);
+  letter-spacing: 0.03em;
+}
+
+/* ---- 減少動態 ----
+   🔴 這裡**不用萬用選擇器**。原本寫 `* { transition-duration: 0.01ms !important }`，
+   那會連 .tf-skip-link 的 top 位移一起關掉 —— 而那個位移是無障礙功能
+   （鍵盤 focus 時把跳轉連結從畫面外帶進來），關掉會讓鍵盤使用者永遠看不到它。
+   精細的處理在 motion.css，只關動畫不關位置。 */
+@media (prefers-reduced-motion: reduce) {
+  .tf-btn,
+  .tf-input,
+  a {
+    transition-duration: 0.01ms;
+  }
+}

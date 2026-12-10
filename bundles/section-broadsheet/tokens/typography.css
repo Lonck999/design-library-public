@@ -1,0 +1,150 @@
+/* ==========================================================
+   Section Broadsheet — Typography
+
+   ── 來源 ──────────────────────────────────────────────────
+   captures/aeon/computed.json 的 typography.elements，實測值：
+
+     h1      72px / 72px  weight 600  serif   ← ratio 剛好 1.0
+     h2      20px / 28px  weight 400  sans    ← ratio 1.4
+     p       16px / 24px  weight 400  sans    ← ratio 1.5
+     a       16px / 22.4px weight 400 sans    ← ratio 1.4
+     button  16px / 24px  weight 400  sans    letter-spacing 0.4px
+     small   12px / 16.8px weight 400 sans    ← ratio 1.4
+
+   🔴 三種字體分工嚴格，不可混用：
+      serif ×29  → 只給標題
+      sans  ×66  → 內文、導覽、主要按鈕
+      mono  ×62  → 只給後設資訊（分類、字數、日期、MORE 鈕）
+   ========================================================== */
+
+:root {
+  /* ---------- 展示標題 ----------
+     🔴 行高 1.0 是本系統最容易被做錯的一項。
+        散文標題常常兩三行，1.0 讓多行標題緊成一個「字塊」，
+        與 1.5 的內文形成強烈疏密對比 —— 這是雜誌封面手法。
+        改成 1.2 就不是這個站了。 */
+  --text-h1:    4.5rem;   /* 72px，≥960px 時 */
+  --text-h1-lh: 1;        /* 實測 72px/72px = 1.0 */
+  --text-h1-sm: 2.625rem; /* 42px，<960px 時（responsive.json 實測）*/
+
+  --text-h2:    1.25rem;  /* 20px */
+  --text-h2-lh: 1.4;      /* 28/20 */
+
+  /* h3 原站未直接實測到（首頁沒有 h3）。
+     ⚠ 這是本 bundle 依 h1 的襯線特性與 h2 的級距內插的，**不是實測值**。 */
+  --text-h3:    1.5rem;   /* 24px（推算，非實測）*/
+  --text-h3-lh: 1.2;
+
+  --text-body:    1rem;   /* 16px */
+  --text-body-lh: 1.5;    /* 24/16 —— 內文用最鬆的行高 */
+
+  --text-link-lh: 1.4;    /* 22.4/16 —— 連結行高比內文緊 */
+
+  --text-sm:    0.75rem;  /* 12px */
+  --text-sm-lh: 1.4;      /* 16.8/12 */
+
+  /* ---------- 後設資訊（等寬）----------
+     實測「MORE」鈕：12px、letter-spacing 1.2px、mono。
+     那 1.2px 字距（= 字級的 10%）是「這是資料不是內文」的訊號。 */
+  --text-meta:    0.75rem;
+  --text-meta-ls: 1.2px;
+
+  /* 主要按鈕實測字距 0.4px（sans、16px）*/
+  --text-btn-ls: 0.4px;
+
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-semi:    600;   /* h1 實測 */
+  --weight-bold:    700;
+}
+
+/* ---------- 標題 ----------
+   ⚠ h1 用固定值 + 單一斷點，**不用 clamp()**。
+     原站實測就是 42 → 72 的階梯式跳變（960px），
+     不是連續縮放。用 clamp 會平滑掉那個跳點。 */
+h1, .sb-h1 {
+  font-family: var(--font-serif);
+  font-size: var(--text-h1-sm);
+  line-height: var(--text-h1-lh);
+  font-weight: var(--weight-semi);
+  margin: 0 0 var(--space-xl);
+  /* 大字級的襯線體需要負字距才不會顯得鬆散 */
+  letter-spacing: -0.01em;
+}
+@media (min-width: 960px) {
+  h1, .sb-h1 { font-size: var(--text-h1); }
+}
+
+h2, .sb-h2 {
+  font-family: var(--font-sans);
+  font-size: var(--text-h2);
+  line-height: var(--text-h2-lh);
+  font-weight: var(--weight-regular);
+  margin: 0 0 var(--space-md);
+}
+
+/* h3 回到襯線 —— 文章內的小節標題屬於「標題族」。 */
+h3, .sb-h3 {
+  font-family: var(--font-serif);
+  font-size: var(--text-h3);
+  line-height: var(--text-h3-lh);
+  font-weight: var(--weight-semi);
+  margin: var(--space-xl) 0 var(--space-md);
+}
+
+h4, .sb-h4 {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  font-weight: var(--weight-semi);
+  margin: var(--space-lg) 0 var(--space-sm);
+}
+
+p {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  margin: 0 0 var(--space-lg);
+}
+
+small, .sb-small {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm-lh);
+}
+
+/* ---------- 後設資訊 ----------
+   🔴 這個 class 是本系統的識別特徵，用在所有「不是內文」的短文字。 */
+.sb-meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: var(--text-sm-lh);
+  letter-spacing: var(--text-meta-ls);
+  color: var(--color-ink-muted);
+}
+
+/* 分類標籤：等寬 + 分類色。 */
+.sb-meta--section {
+  color: var(--color-section-text);
+  font-weight: var(--weight-medium);
+}
+
+/* ---------- 長文內文 ----------
+   實測內頁 measure 640px。 */
+.sb-prose {
+  max-width: var(--measure);
+}
+.sb-prose p { margin-bottom: var(--space-xl); }
+
+/* 內文連結靠底線區分 —— 原站 a 的靜止色是純黑，
+   沒有底線的話在內文中完全看不出來。
+   ⚠ 這是本 bundle 補的，原站內文連結行為未實測到。 */
+.sb-prose a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.sb-prose a:hover {
+  color: var(--color-link-hover);
+  text-decoration-color: var(--color-section-text);
+}

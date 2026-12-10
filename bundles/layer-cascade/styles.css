@@ -1,0 +1,83 @@
+/* ============================================================
+   Layer Cascade
+   具名層決定覆蓋權的設計系統 ——
+   誰蓋掉誰由「在第幾層」決定，不由「選擇器寫得多精確」決定。
+
+   拆解自 https://api.example.com/（2026-09-18 擷取）
+   風格分類：cascade-layered（Library 第 1 份）
+
+   ============================================================
+   🔴 這份 bundle 跟其他 41 份最大的差別
+
+   其他 bundle 的覆蓋關係長這樣（特異性寫在括號裡）：
+
+       .btn                        → 特異性 0-1-0
+       .btn.btn-primary            → 0-2-0 贏
+       .btn.btn-primary:hover      → 0-3-0 再贏
+       .sidebar .btn.btn-primary   → 0-4-0 又贏
+       … 想蓋掉上面那條 → 只能寫更長，或 !important
+
+   這份長這樣：
+
+       @layer lc.reset, lc.tokens, lc.base, lc.layout,
+              lc.components, lc.variants, lc.states, lc.utilities;
+
+       後面的層贏。**選擇器特異性完全不參與比較。**
+
+   所以 reset 可以大方用 `*`，工具類可以只寫 `.lc-u-flat`（0-1-0），
+   照樣蓋得掉 `.lc-card .lc-card-title`（0-2-0）——
+   因為 utilities 在最後一層。
+
+   ============================================================
+   🔴 匯入順序有意義，但意義跟其他 bundle 不同
+
+   其他 bundle：後匯入的蓋掉先匯入的（靠順序）。
+   這一份：**層序在第一行就宣告完了**（tokens/colors.css 開頭），
+   所以之後的檔案不管誰先誰後，都會落進自己宣告的層裡。
+
+   ⚠ 這代表一件實務上很重要的事：
+   **這份 CSS 可以任意順序合併、壓縮、拆檔，覆蓋關係都不會變。**
+   而靠特異性的寫法，換個打包順序就可能壞掉。
+
+   ⚠ 但有一個例外要注意：層序宣告那一行**必須最先執行**。
+   所以 tokens/colors.css 一定要第一個匯入 —— 它的第一行是
+   那句 `@layer lc.reset, lc.tokens, …;`。若先匯入別的檔案，
+   層會按「首次出現順序」自動建立，順序就錯了。
+
+   ============================================================
+   第二個識別特徵：顏色只定義兩個值，其餘全部推導
+
+   每個語意角色只有「基色 + 其上的文字色」：
+
+       --lc-primary          oklch(45% 0.24 277.023)
+       --lc-primary-content  oklch(93% 0.034 272.788)
+
+   邊框、陰影、hover、active、disabled 全部用 color-mix() 算出來。
+   所以 `.lc-btn-primary` 整條規則只有兩行（見 components.css 的 lc.variants）。
+
+   ============================================================
+   第三個識別特徵：--depth 與 --noise 是「數字旋鈕」
+
+   它們不是顏色，是無單位數字（0 或 1），被乘進陰影 alpha
+   與邊框加深的百分比。`[data-depth="flat"]` 只改一個數字，
+   整組立體效果一起消失，不必碰任何顏色值。
+
+   🔴 這是 DESIGN.md 的 schema 表達不了的東西 ——
+   schema 只能記「陰影是什麼值」，記不了「陰影由一個旋鈕算出來」。
+   所以看 DESIGN.md 會覺得這份系統的陰影很單薄，
+   要看這裡才知道它是怎麼生出來的。
+
+   ⚠ 本檔刻意不在註解裡寫任何 CSS 宣告（G-15：說明段落裡的裸宣告
+   會被 verify 當成真的樣式），也不寫巢狀註解
+   （CSS 的註解不能嵌套，內層的結束符會提前關掉外層，
+   後面整段變成無效 CSS —— 2026-09-18 本檔初版就踩了這個，
+   已用 scripts/_lc-css-lint.js 擋下）。
+   ============================================================ */
+
+/* colors.css 必須第一個 —— 它的第一行宣告層序 */
+@import url('tokens/colors.css');
+@import url('tokens/fonts.css');
+@import url('tokens/scale.css');
+@import url('components/layout.css');
+@import url('components/components.css');
+@import url('components/motion.css');

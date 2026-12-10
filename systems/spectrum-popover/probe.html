@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #3B63FB;
+  --color-secondary: #E9E9E9;
+  --color-neutral: #505050;
+  --color-background: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surfaceAlt: #F8F8F8;
+  --color-text: #292929;
+  --color-ink: #292929;
+  --color-heading: #131313;
+  --color-muted: #505050;
+  --color-border: #C6C6C6;
+  --color-focus: #4B75FF;
+  --color-action: #292929;
+  --color-onAction: #F8F8F8;
+  --rounded-none: 0px;
+  --rounded-control: 8px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #FFFFFF;
+  color: #292929;
+  font-family: ""Source Sans 3", "Source Sans Pro", -apple-system, system-ui, sans-serif", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 18.2px;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: ""Source Sans 3", "Source Sans Pro", -apple-system, system-ui, sans-serif", system-ui, sans-serif; font-size: 18px; font-weight: 700; line-height: 23.4px; }
+[data-typo="body"] { font-family: ""Source Sans 3", "Source Sans Pro", -apple-system, system-ui, sans-serif", system-ui, sans-serif; font-size: 14px; font-weight: 400; line-height: 18.2px; }
+[data-typo="button"] { font-family: ""Source Sans 3", "Source Sans Pro", -apple-system, system-ui, sans-serif", system-ui, sans-serif; font-size: 14px; font-weight: 400; }
+[data-comp="button"] { background-color: #E9E9E9; color: #292929; border-radius: 8px; padding: 0px 11px; }
+[data-comp="card"] { background-color: #FFFFFF; color: #292929; border-radius: 8px; padding: 4px 0px; }
+[data-comp="dialogue"] { background-color: #FFFFFF; color: #292929; border-radius: 8px; padding: 4px 0px; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+:root { --tc-shadow-x: 0px; --tc-shadow-y: 1px; --tc-shadow-blur: 4px; --tc-shadow-color: rgb(0 0 0 / .12); --tc-tip-w: 16px; --tc-tip-h: 8px; --tc-pop-border-w: 1px; }
+/* 🔴 識別度：影子在父層 filter；尖角吃浮層的 token */
+.tc-pop { --tc-pop-filter: drop-shadow(var(--tc-shadow-x) var(--tc-shadow-y) var(--tc-shadow-blur) var(--tc-shadow-color)); filter: var(--tc-pop-filter); background-color: var(--tc-pop-bg, #FFFFFF); border: 1px solid var(--tc-pop-border, #C6C6C6); border-radius: 8px; padding: 4px 0; }
+.tc-pop * { --tc-pop-filter: none; }
+.tc-pop__tip-shape { fill: var(--tc-pop-bg, #FFFFFF); stroke: var(--tc-pop-border, #C6C6C6); stroke-width: var(--tc-pop-border-w); stroke-linecap: square; stroke-linejoin: miter; }
+/* 槽位對應：card／dialogue 都是浮層 */
+.card, [data-comp="card"], .dialogue, [data-comp="dialogue"] { background-color: #FFFFFF; color: #292929; border: 1px solid #C6C6C6; border-radius: 8px; padding: 4px 0; filter: drop-shadow(0px 1px 4px rgb(0 0 0 / .12)); box-shadow: none; }
+/* 按鈕：原站 ActionButton —— gray-100 底、gray-800 字、8px、32 高 */
+.btn, [data-comp="button"] { background-color: #E9E9E9; color: #292929; border: 1px solid transparent; border-radius: 8px; padding: 0 11px; min-height: 32px; font: 400 14px/1 "Source Sans 3", "Source Sans Pro", system-ui, sans-serif; transition: border-color .13s ease-in-out, background-color .13s ease-in-out; }
+.btn:hover, [data-comp="button"]:hover { background-color: #E1E1E1; color: #131313; }
+.btn:focus-visible, [data-comp="button"]:focus-visible { outline: 2px solid #4B75FF; outline-offset: 2px; }
+.link, [data-comp="link"] { color: #3B63FB; text-decoration: underline; text-underline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .btn, [data-comp] { transition: none; } }
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#3B63FB"></i><b>primary</b><code>#3B63FB</code></div>
+<div class="sw"><i style="background:#E9E9E9"></i><b>secondary</b><code>#E9E9E9</code></div>
+<div class="sw"><i style="background:#505050"></i><b>neutral</b><code>#505050</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>background</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>surface</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#F8F8F8"></i><b>surfaceAlt</b><code>#F8F8F8</code></div>
+<div class="sw"><i style="background:#292929"></i><b>text</b><code>#292929</code></div>
+<div class="sw"><i style="background:#292929"></i><b>ink</b><code>#292929</code></div>
+<div class="sw"><i style="background:#131313"></i><b>heading</b><code>#131313</code></div>
+<div class="sw"><i style="background:#505050"></i><b>muted</b><code>#505050</code></div>
+<div class="sw"><i style="background:#C6C6C6"></i><b>border</b><code>#C6C6C6</code></div>
+<div class="sw"><i style="background:#4B75FF"></i><b>focus</b><code>#4B75FF</code></div>
+<div class="sw"><i style="background:#292929"></i><b>action</b><code>#292929</code></div>
+<div class="sw"><i style="background:#F8F8F8"></i><b>onAction</b><code>#F8F8F8</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">button</span><span data-typo="button">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button</span><span data-comp="button" class="chip">button</span></div>
+<div class="row"><span class="label">card</span><span data-comp="card" class="chip">card</span></div>
+<div class="row"><span class="label">dialogue</span><span data-comp="dialogue" class="chip">dialogue</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

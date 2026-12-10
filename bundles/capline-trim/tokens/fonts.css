@@ -1,0 +1,197 @@
+/* ══════════════════════════════════════════════════════════════
+   Capline Trim — 字型度量 token
+   拆解自 glyphsapp.com（Glyphs，字體編輯軟體的官方站）
+   擷取 2026-10-04。風格分類 metric-derived-spacing —— 新分類第 1 份（1/2）
+
+   ── 這一份在講什麼 ────────────────────────────────────────────
+   一行文字在排版引擎裡的高度不等於字母的高度。
+   `line-height: 1.5` 配 `font-size: 40px` 會給你 60px 的行盒，
+   但字母只佔其中約 28px —— 多出來的 32px 被**平均分到上下兩邊**，
+   那叫 half-leading，而它是**看不見的**。
+
+   於是每次你寫 `margin-bottom: 24px` 想讓標題和正文差 24px，
+   實際的視覺間距是 24px **加上兩個 half-leading** ——
+   而 half-leading 會隨 line-height 和字型變，所以你調的那個數字
+   只在當下那個字級、那個行高、那支字型下是對的。
+
+   🔴 Glyphs 的做法：先把 half-leading 砍掉，再用字型自己的度量當單位。
+
+     *, ::before, ::after { text-box: trim-both cap alphabetic; }
+
+   實測（node scripts/_ct-claims-2026-10-04.mjs，6/6 成立）：
+   font-size 40 / line-height 2 的一段文字，
+   `text-box: normal` → 盒高 80px；`trim-both cap alphabetic` → 27.797px。
+   🔴 **差 52.203px，幾何真的變了** —— 不是「宣告了但沒作用」。
+
+   ── 四種單位，相對的不是同一個東西 ──────────────────────────
+   | 單位  | 等於什麼              | 誰決定它          |
+   |-------|-----------------------|-------------------|
+   | `rem` | 根元素字級            | 作者（通常 16px） |
+   | `em`  | 自己的字級            | 作者              |
+   | `cap` | **大寫字母的高度**    | 🔴 **字型**       |
+   | `ex`  | **小寫 x 的高度**     | 🔴 **字型**       |
+   | `ch`  | **「0」的寬度**       | 🔴 **字型**       |
+   | `lh`  | 自己的行高            | 作者（但含字型度量）|
+
+   實測本站 body（font-size 20px）：
+     1cap = 13.891px   1ex = 9.5px   1ch = 11.969px   1lh = 25px   1rem = 20px
+
+   🔴 最能說明差別的一個實測：切 locale 到 zh-Hans 時
+   （原站 `html[lang="zh-hans"] { --line-height-scale: 1.15 }`）
+
+     1cap 13.891 → 13.891   ← **沒變**，它問的是字型
+     1lh    25   → 28.75    ← 變了，它問的是作者設的行高
+
+   所以 `0.5cap` 寫的是「半個大寫字高」，換字型它會自己跟著對；
+   `0.5rem` 寫的是「8px」，換字型它還是 8px。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 字體堆疊 ──────────────────────────────────────────────
+     🔴 刻意不內嵌 web font（見 .no-webfonts）。
+     原站用 ABC Arizona Serif（ABC Dinamo 商用零售）＋ Accia，
+     保留在堆疊首位讓有授權的環境用得到，沒有的落到系統 serif。
+
+     ⚠️ 而這正是本份要證明的事：**換字型版面照樣對齊**，
+        因為每一條外距都是從實際命中的字型算出來的。 */
+  --ct-font-display: "ABC Arizona Serif", "Accia", "Iowan Old Style",
+                     "Palatino Linotype", Palatino, Georgia, serif;
+  --ct-font-body:    "ABC Arizona Serif", "Accia", "Iowan Old Style",
+                     "Palatino Linotype", Palatino, Georgia, serif;
+  /* IBM Plex Mono 是 OFL-1.1（可內嵌），但本份整組不載，理由同上 */
+  --ct-font-mono:    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* ── 可變字型軸（原站 Arizona / Accia 都是 VF）────────────
+     原站把三個軸拉成自訂屬性，於 * 選擇器一次套用：
+       font-variation-settings: "SRFF" var(--font-serif),
+                                "wght" var(--font-weight),
+                                "slnt" var(--font-italic);
+     ⚠️ 不載字型時這些軸不會有效果（系統字型沒有這些軸），
+        保留是為了「有授權的環境放原字型進來就會動」。
+        🔴 驗證腳本不對這幾個軸做任何主張（它們在本 bundle 的環境下量不到）。 */
+  --ct-axis-serif: 0;     /* SRFF：0 = sans 端，100 = serif 端（原站用 0/80/100）*/
+  --ct-axis-weight: 400;  /* wght：原站範圍 20–150（VF 自己的刻度，非 100–900）*/
+  --ct-axis-slant: 0;     /* slnt：原站斜體用 -14 */
+
+  /* ── 行高 ───────────────────────────────────────────────────
+     🔴 原站的行高不是一個數字，是「數字 × 語系係數」：
+        · line-height: calc(var(--line-height) * var(--line-height-scale, 1));
+     而 --line-height-scale 只在 html[lang="zh-hans"] 下被設成 1.15
+     —— 中日韓字型的字身框比拉丁字高，同一個行高會太擠。
+
+     ⚠️ 這是一個「作者知道自己改不了字型度量，所以補一個係數」的例子。
+        把它留著很重要：它說明 lh 單位的值是**作者 × 字型**的乘積，
+        不是純粹的字型度量（cap / ex / ch 才是純字型）。 */
+  --ct-leading-tight: 1;      /* 大標：trim 之後不需要額外行距 */
+  --ct-leading-snug: 1.15;    /* 標題 */
+  --ct-leading-normal: 1.25;  /* 卡片內文 */
+  --ct-leading-relaxed: 1.43; /* 長文 */
+  --ct-leading-scale: 1;      /* 語系係數；zh-Hans 覆寫成 1.15 */
+
+  /* ── 字級 ───────────────────────────────────────────────────
+     原站 root font-size = 20px（不是 16px），所以 1rem = 20px。
+     ⚠️ 本 bundle **不照抄** `html { font-size: 20px }` ——
+        那會讓使用者搬 token 時所有 rem 值憑空放大 1.25 倍，
+        而且會覆蓋使用者在瀏覽器裡設的字級偏好。
+        改為：階梯直接寫 rem 的「相對關係」，由使用者的根字級決定絕對大小。
+        🔴 這是刻意的偏離，不是抓錯 —— 原站實測值列在對照欄。 */
+  --ct-text-xs:   0.7rem;   /* 原站 14px（@20px root = 0.7rem）*/
+  --ct-text-sm:   0.8rem;   /* 原站 16px */
+  --ct-text-base: 1rem;     /* 原站 20px */
+  --ct-text-lg:   1.2rem;   /* 原站 24px */
+  --ct-text-xl:   1.5rem;   /* 原站 30px */
+  /* 大標用 clamp，原站 .PluginCard h3 的寫法 */
+  --ct-text-2xl:  clamp(1.75rem, 1.44rem + 1.47vw, 2.5rem);
+  --ct-text-3xl:  clamp(2.5rem, 1.8rem + 3.5vw, 4rem);
+
+  /* ── 🔴 垂直外距：兩層，差別就是本份的核心 ────────────────
+     實測（主張④，20 個段落全部命中、兩層都在用）：
+
+       lh 層（13 個，倍數 0.66 / 1.00）
+         → 散文節奏。`.Highlight hgroup p { margin-block-end: 0.66lh }`
+           `.Article-main p { margin-block-end: 1lh }`
+         🔴 隨 line-height 變 → 語系係數一改，段距跟著改
+
+       em 層（7 個，倍數 0.5）
+         → 基底規則 `p { margin-block: 0 0.5em }`
+         🔴 只隨字級變 → 語系係數改了它不動
+
+     ⚠️ 兩層的 px 值在本站**剛好可能相同**（rem 20px、元素字級也 20px，
+        0.5em 與 0.5rem 都解成 10px），所以不能用數字反推是哪一層 ——
+        我第一版就是這樣誤判成 `--space-0-5`，要去 CSS 找真正的宣告才分得出。
+        **數字對上不等於來源對上。** */
+  --ct-flow-tight: 0.33lh;
+  --ct-flow-snug: 0.5lh;
+  --ct-flow-prose: 0.66lh;   /* 原站 .Highlight hgroup p */
+  --ct-flow-base: 1lh;       /* 原站 .Article-main p —— 用了 23 次，最常見的一階 */
+  --ct-flow-loose: 1.33lh;
+  --ct-flow-section: 1.75lh;
+  /* em 層：只跟字級走，不跟行高走 */
+  --ct-gap-em: 0.5em;        /* 原站基底 p 規則 */
+
+  /* ── 🔴 cap 補償：把 trim 之後多出來的視覺落差補回去 ───────
+     原站唯一一處用到 cap 單位的地方（.Footer 的巨型標題）：
+
+       · margin-block-end: calc(0.5cap + 0.0333em - 0.5lh);
+
+     實測 font-size 479.92 / line-height 479.92 / 1cap 333.531
+     ⇒ calc = **−57.213px**（負值）
+
+     🔴 它是把外距**往回收**，不是往外推。
+     為什麼：trim-both 砍掉 half-leading 之後，大字的視覺重心會比
+     盒子底緣高一截（因為 descender 的空間被收掉了），
+     於是作者用 `0.5cap − 0.5lh` 算出那一截有多高，再把它扣掉。
+     ⚠️ 這個補償量**只能算不能挑** —— 它取決於字型的 cap/行高比，
+        換字型就是另一個數字，而寫死的 px 一定錯。 */
+  --ct-cap-correction: calc(0.5cap + 0.0333em - 0.5lh);
+
+  /* ── 行寬（ch：「0」字元的寬度）──────────────────────────
+     原站 .Code 等用 18ch / 24ch。
+     🔴 用 ch 而不是 rem 的理由：可讀行寬的規則是「每行 45–75 個字」，
+        那是**字數**的約束，而 ch 正好是字寬的單位。
+        寫 `max-inline-size: 40rem` 時，換一支較寬的字型就變成每行更少字。 */
+  --ct-measure-narrow: 18ch;
+  --ct-measure-base: 34ch;
+  --ct-measure-prose: 66ch;
+
+  /* ── 元件內部留白（這一層是 rem，刻意的）──────────────────
+     ⚠️ 原站 --space-0-25 ~ --space-5 用 rem，不是字型相對單位。
+        這不是不一致 —— 元件的內距要跟**版面網格**對齊，
+        而版面網格是作者定的；只有**文字之間**的留白該跟字型走。
+        🔴 本份照搬這個分界，不把它「統一」成 lh ——
+           那會讓按鈕的 padding 隨行高跳動。 */
+  --ct-space-025: 0.25rem;
+  --ct-space-05: 0.5rem;
+  --ct-space-1: 1rem;
+  --ct-space-15: 1.5rem;
+  --ct-space-2: 2rem;
+  --ct-space-225: 2.25rem;
+  --ct-space-25: 2.5rem;
+  --ct-space-3: 3rem;
+  --ct-space-4: 4rem;
+  --ct-space-5: 5rem;
+
+  /* ── 底線：也用字型相對單位 ────────────────────────────────
+     原站 --underline-thickness 0.025/0.04/0.05em、
+          --underline-offset 0.1/0.15em，並有 --underline-offset-scale
+          在 zh-Hans 下設成 2（中文的底線要離得更遠）。
+     🔴 `text-decoration-thickness` 用 em 而非 px：粗細要隨字級縮放，
+        否則小字的底線會顯得太粗。原站還套了 max(…, 1px) 保底。 */
+  --ct-underline-thickness: 0.05em;
+  --ct-underline-offset: 0.15em;
+  --ct-underline-offset-scale: 1;  /* zh-Hans 覆寫成 2 */
+}
+
+/* 🔴 語系覆寫：原站真的有這一段（html[lang="zh-hans"]），
+   實測切 locale 後 1lh 25 → 28.75、1cap 不變。
+   ⚠️ 原站選擇器用小寫 zh-hans；屬性選擇器預設大小寫敏感，
+      但 HTML 的 lang 屬性在 CSS 裡會被當成語言標籤比對 ——
+      這裡同時寫 :lang() 以涵蓋 lang="zh-Hans" 的實際大小寫。 */
+:root:lang(zh-Hans),
+:root:lang(zh-Hant),
+:root:lang(ja),
+:root:lang(ko),
+html[lang="zh-hans"] {
+  --ct-leading-scale: 1.15;
+  --ct-underline-offset-scale: 2;
+}

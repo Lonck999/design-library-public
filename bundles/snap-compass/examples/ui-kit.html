@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snap Compass — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .row { display: flex; flex-wrap: wrap; gap: var(--sc-space-2xs);
+         align-items: center; margin-block: var(--sc-space-2xs) var(--sc-space-m); }
+  .spec { display: grid; gap: var(--sc-space-2xs); margin-block-end: var(--sc-space-xl); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+              gap: var(--sc-space-2xs); }
+  .sw { border: 1px solid var(--sc-surface-3); border-radius: var(--sc-radius-2);
+        overflow: clip; font-size: var(--sc-text-2xs); }
+  .sw i { display: block; block-size: 52px; }
+  .sw span { display: block; padding: var(--sc-space-3xs) var(--sc-space-2xs);
+             font-family: var(--sc-font-mono); }
+  .sc-support { list-style: none; padding: 0; display: grid; gap: var(--sc-space-3xs);
+                font-size: var(--sc-text-2xs); color: var(--sc-ink-2); }
+  table { border-collapse: collapse; font-size: var(--sc-text-2xs); inline-size: 100%; }
+  th, td { text-align: start; padding: var(--sc-space-3xs) var(--sc-space-2xs);
+           border-block-end: 1px solid var(--sc-surface-3); vertical-align: top; }
+  th { color: var(--sc-ink-2); font-weight: 600; }
+  code { font-family: var(--sc-font-mono); font-size: .95em; }
+  .mini { aspect-ratio: 16/9; display: grid; place-items: center;
+          background: linear-gradient(135deg, #663399, #1A63FF); color: #fff; font-weight: 900; }
+</style>
+</head>
+<body>
+<a class="sc-skip" href="#main">跳至主要內容</a>
+
+<div class="sc-container">
+<main id="main">
+
+  <h1 class="sc-h1">Snap Compass — UI Kit</h1>
+  <p class="sc-lede">
+    <code>ua-generated-ui</code> 第 2 份（2/2）。
+    拆解自 chrome.dev/carousel，擷取 2026-10-05。
+  </p>
+
+  <!-- ════════════════════════════════════════════ -->
+  <h2 class="sc-h2">① 捲動容器（控件由 UA 生成）</h2>
+  <p class="sc-prose">
+    下面這個容器的 HTML 裡<strong>沒有任何按鈕或圓點</strong>。
+    把它捲到端點，看箭頭自己變灰。
+  </p>
+  <div id="reel-slot"></div>
+
+  <h3 class="sc-h3" style="margin-block-start:var(--sc-space-xl)">
+    項目只有 1 個時會怎樣
+  </h3>
+  <p class="sc-prose">
+    🔴 <strong>不會有控件，而那是對的</strong> ——
+    沒有溢出就不該有「下一張」。這不是 bug，不要去補。
+  </p>
+  <div id="reel-single"></div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <h2 class="sc-h2">② 六個機制與對應的一般做法</h2>
+  <table>
+    <thead><tr><th>要追蹤的事實</th><th>一般做法</th><th>本份做法</th></tr></thead>
+    <tbody>
+      <tr><td>能不能往左／右捲</td><td><code>scroll</code> 事件算 <code>scrollLeft</code></td>
+          <td><code>::scroll-button(*):disabled</code></td></tr>
+      <tr><td>控件要不要存在</td><td>算溢出再決定渲染</td>
+          <td>UA 依溢出自行生成 <code>::scroll-button()</code></td></tr>
+      <tr><td>現在是第幾張</td><td><code>currentIndex</code> ＋ <code>.is-active</code></td>
+          <td><code>::scroll-marker:target-current</code></td></tr>
+      <tr><td>我這張是不是當前的</td><td><code>IntersectionObserver</code></td>
+          <td><code>@container scroll-state(snapped: inline)</code></td></tr>
+      <tr><td>圓點帶擺在哪</td><td>量容器位置再定位</td>
+          <td><code>position-anchor</code> ＋ <code>position-area</code></td></tr>
+      <tr><td>現在讀到哪一節</td><td><code>IntersectionObserver</code></td>
+          <td><code>scroll-target-group</code> ＋ <code>:target-current</code></td></tr>
+      <tr><td>使用者要淺色還深色</td><td><code>matchMedia</code> ＋ <code>localStorage</code></td>
+          <td><code>color-scheme</code> ＋ <code>light-dark()</code></td></tr>
+    </tbody>
+  </table>
+
+  <!-- ════════════════════════════════════════════ -->
+  <h2 class="sc-h2">③ 目錄（:target-current）</h2>
+  <p class="sc-prose">捲動本頁時，側欄不存在，所以這裡用一個獨立的目錄示範。</p>
+  <div id="toc-slot"></div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <h2 class="sc-h2">④ 色彩</h2>
+  <p class="sc-prose">
+    🔴 這一層<strong>幾乎不是原站的設計決策</strong> ——
+    602 個自訂屬性有 555 個（92%）是 Open Props 預設。
+    收錄是為了還原度，不是因為它是識別度。
+  </p>
+  <div class="swatches">
+    <div class="sw"><i style="background:var(--sc-surface-0)"></i><span>surface-0</span></div>
+    <div class="sw"><i style="background:var(--sc-surface-2)"></i><span>surface-2</span></div>
+    <div class="sw"><i style="background:var(--sc-surface-3)"></i><span>surface-3</span></div>
+    <div class="sw"><i style="background:var(--sc-accent)"></i><span>accent</span></div>
+    <div class="sw"><i style="background:var(--sc-ctrl-border)"></i><span>ctrl-border</span></div>
+    <div class="sw"><i style="background:var(--sc-ink-1)"></i><span>ink-1</span></div>
+  </div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <h2 class="sc-h2">⑤ 控件尺寸（無障礙需求，不是美感）</h2>
+  <div class="sc-note">
+    <p class="sc-prose" style="margin-block-end:0">
+      方向鍵 <strong>44×44</strong>（WCAG 2.5.5 Target Size）。
+      圓點視覺上只有 14×14，但它的可點區域由
+      <code>::scroll-marker-group</code> 的 44px 高度撐出來 ——
+      🔴 把那個高度拿掉，點擊目標就縮成 14px。
+    </p>
+  </div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <h2 class="sc-h2">⑥ 一般元件</h2>
+  <div class="row" id="btn-slot"></div>
+  <div class="row" id="badge-slot"></div>
+  <div class="spec" id="panel-slot"></div>
+  <div class="spec" id="card-slot" style="max-inline-size:360px"></div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <h2 class="sc-h2">⑦ 這台瀏覽器支援什麼</h2>
+  <div class="sc-panel"><div id="support-slot"></div></div>
+
+  <p class="sc-small" style="margin-block:var(--sc-space-xl)">
+    🔴 <code>components.bundle.js</code> 載入時會自我稽核：
+    若檔案裡出現監聽 scroll、讀 scrollLeft/scrollWidth/clientWidth、
+    IntersectionObserver、currentIndex 或 .is-active，
+    它會直接 throw 而不是警告。
+    負向控制見 <code>scripts/verify-snap-compass-assert.mjs</code>（12/12）。
+  </p>
+
+</main>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  var SC = window.SnapCompass;
+  var items = [
+    { title: '賽博跳者', body: '被吸附住時說明才升起來', label: '賽博跳者' },
+    { title: '果醬支架', body: '每張卡片各自是一個容器', label: '果醬支架' },
+    { title: '機械之愛', body: '沒有人在算第幾張', label: '機械之愛' },
+    { title: '耐心等待', body: '圓點名字來自 data-label', label: '耐心等待' },
+    { title: '新的開始很美', body: '捲到這右鍵自己失效', label: '新的開始很美' }
+  ];
+  document.getElementById('reel-slot').innerHTML =
+    SC.Reel({ items: items, dots: true, id: 'kit-reel', label: '示範圖輯' });
+
+  document.getElementById('reel-single').innerHTML =
+    SC.Reel({ items: [{ title: '只有這一張', body: '沒有溢出 ⇒ 沒有控件', label: '唯一' }],
+              dots: true, id: 'kit-single', label: '單張示範' });
+
+  document.getElementById('toc-slot').innerHTML =
+    SC.Toc({ items: [
+      { href: '#main', text: '捲動容器' },
+      { href: '#main', text: '六個機制' },
+      { href: '#main', text: '色彩' },
+      { href: '#main', text: '控件尺寸' }
+    ], label: '示範目錄' });
+
+  document.getElementById('btn-slot').innerHTML =
+    SC.Button({ text: '主要按鈕' }) + SC.Button({ text: '次要按鈕', ghost: true }) +
+    SC.Button({ text: '連結樣式', href: '#main' });
+
+  document.getElementById('badge-slot').innerHTML =
+    SC.Badge('0 個 scroll 監聽') + SC.Badge('0 個 Observer') + SC.Badge('44px 命中區');
+
+  document.getElementById('panel-slot').innerHTML =
+    SC.Panel({ title: '面板', body: SC.Prose('<p>一般內容容器，用來放說明。</p>') }) +
+    SC.Note({ body: '<p class="sc-prose" style="margin:0">提示框：用來標出容易抄壞的地方。</p>' });
+
+  document.getElementById('card-slot').innerHTML =
+    SC.Card({ title: '單張卡片', body: '脫離輪播時卡片本身也能單獨用。' });
+
+  document.getElementById('support-slot').innerHTML = SC.SupportPanel();
+</script>
+</body>
+</html>

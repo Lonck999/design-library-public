@@ -1,0 +1,587 @@
+{
+  "slug": "bunshun",
+  "source": {
+    "url": "https://api.example.com/",
+    "title": "株式会社 文藝春秋",
+    "capturedAt": "2026-10-31T19:08:02.336Z",
+    "style": "vertical-writing",
+    "note": "東亞直排第2份：本文直排（.indexIntroductionArea div / .kvTxt p 為 writing-mode: vertical-rl，-ms tb-rl 三段後備），規則在第一方 contents.css（經 skin.css→skincommon.css 兩層 @import，fetch 版看不到 → 09-28 誤判 0）。_vw-live 21 個直排元素、_vw-source-2026-11-01.mjs 列出規則來源"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-10-31T19:11:38.294Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "light",
+    "pageBackground": "#FFFFFF",
+    "pageBackgroundFrom": "body",
+    "pageBackgroundImage": "none",
+    "pageInk": "#000000",
+    "bodyContrast": 21
+  },
+  "palette": [
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "card-bg",
+        "button-bg",
+        "background",
+        "text",
+        "button-text"
+      ],
+      "weight": 2465,
+      "contrastOnPageBg": 1,
+      "isNeutral": true
+    },
+    {
+      "hex": "#000000",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+      },
+      "usedAs": [
+        "button-text",
+        "background",
+        "text",
+        "button-bg",
+        "card-bg"
+      ],
+      "weight": 1148,
+      "contrastOnPageBg": 21,
+      "isNeutral": true
+    },
+    {
+      "hex": "#111111",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 6.7
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 1051,
+      "contrastOnPageBg": 18.88,
+      "isNeutral": true
+    },
+    {
+      "hex": "#333333",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 20
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 100,
+      "contrastOnPageBg": 12.63,
+      "isNeutral": true
+    },
+    {
+      "hex": "#CCCCCC",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 80
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 100,
+      "contrastOnPageBg": 1.61,
+      "isNeutral": true
+    },
+    {
+      "hex": "#BDBDBD",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 74.1
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 50,
+      "contrastOnPageBg": 1.88,
+      "isNeutral": true
+    },
+    {
+      "hex": "#A5A5A5",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 64.7
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 30,
+      "contrastOnPageBg": 2.46,
+      "isNeutral": true
+    },
+    {
+      "hex": "#D7D7D7",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 84.3
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 25,
+      "contrastOnPageBg": 1.44,
+      "isNeutral": true
+    },
+    {
+      "hex": "#222222",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 13.3
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 10,
+      "contrastOnPageBg": 15.91,
+      "isNeutral": true
+    }
+  ],
+  "accentCandidates": [],
+  "typography": {
+    "primaryStack": "-apple-system, \"system-ui\", \"Helvetica Neue\", \"Segoe UI\", \"Hiragino Kaku Gothic ProN\", \"ヒラギノ角ゴ ProN W3\", Arial, メイリオ, Meiryo, sans-serif",
+    "monoStack": null,
+    "allStacks": [
+      {
+        "stack": "-apple-system, \"system-ui\", \"Helvetica Neue\", \"Segoe UI\", \"Hiragino Kaku Gothic ProN\", \"ヒラギノ角ゴ ProN W3\", Arial, メイリオ, Meiryo, sans-serif",
+        "count": 60
+      },
+      {
+        "stack": "Georgia, 游明朝, \"Yu Mincho\", YuMincho, \"Hiragino Mincho ProN\", HGS明朝E, メイリオ, Meiryo, serif",
+        "count": 12
+      },
+      {
+        "stack": "游ゴシック, \"Yu Gothic\", Meiryo, Verdana, \"ヒラギノ角ゴ Pro W3\", \"Hiragino Kaku Gothic Pro\", Osaka, \"ＭＳ Ｐゴシック\", \"sans-serif\"",
+        "count": 5
+      }
+    ],
+    "elements": {
+      "h2": {
+        "fontFamily": "Georgia, 游明朝, \"Yu Mincho\", YuMincho, \"Hiragino Mincho ProN\", HGS明朝E, メイリオ, Meiryo, serif",
+        "fontSize": "27.2px",
+        "fontWeight": "400",
+        "lineHeight": "40.8px",
+        "letterSpacing": "5.44px",
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "p": {
+        "fontFamily": "-apple-system, \"system-ui\", \"Helvetica Neue\", \"Segoe UI\", \"Hiragino Kaku Gothic ProN\", \"ヒラギノ角ゴ ProN W3\", Arial, メイリオ, Meiryo, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "33.12px",
+        "letterSpacing": "8px",
+        "textTransform": null,
+        "lineHeightRatio": 2.07
+      },
+      "a": {
+        "fontFamily": "Georgia, 游明朝, \"Yu Mincho\", YuMincho, \"Hiragino Mincho ProN\", HGS明朝E, メイリオ, Meiryo, serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "25.6px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.6
+      },
+      "li": {
+        "fontFamily": "-apple-system, \"system-ui\", \"Helvetica Neue\", \"Segoe UI\", \"Hiragino Kaku Gothic ProN\", \"ヒラギノ角ゴ ProN W3\", Arial, メイリオ, Meiryo, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "25.6px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.6
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"system-ui\", \"Helvetica Neue\", \"Segoe UI\", \"Hiragino Kaku Gothic ProN\", \"ヒラギノ角ゴ ProN W3\", Arial, メイリオ, Meiryo, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "25.6px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.6
+      }
+    }
+  },
+  "spacing": {
+    "base": null,
+    "baseConfidence": null,
+    "steps": [
+      3.9985,
+      6,
+      8,
+      10.4996,
+      16,
+      18.75,
+      20,
+      34.0781,
+      40,
+      64
+    ],
+    "sampleCount": 11,
+    "sampleWeight": 112,
+    "measured": false,
+    "reason": "最佳候選 4 的整除率僅 0.49（< 0.5），這批數值不構成等差尺標 —— 可能是 clamp(rem) 之類的流體尺標",
+    "containerMaxWidth": 1420
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 1,
+    "steps": [
+      0
+    ],
+    "sampleCount": 1,
+    "sampleWeight": 266,
+    "measured": true,
+    "hasPill": false,
+    "allZero": true
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "文藝春秋について",
+        "backgroundColor": "#000000",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "0px",
+        "padding": "20px 80px 20px 64px",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(215, 215, 215)",
+        "boxShadow": null,
+        "transition": "0.25s ease-out",
+        "contrast": 21,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "2027年度　新卒採用",
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "textColor": "#000000",
+        "borderRadius": "0px",
+        "padding": "20px 80px 20px 64px",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(215, 215, 215)",
+        "boxShadow": null,
+        "transition": "0.25s ease-out",
+        "contrast": 21,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "2027年度　新卒採用",
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "textColor": "#000000",
+        "borderRadius": "0px",
+        "padding": "20px 80px 20px 64px",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(215, 215, 215)",
+        "boxShadow": null,
+        "transition": "0.25s ease-out",
+        "contrast": 21,
+        "contrastBasis": "own-background"
+      }
+    ],
+    "cards": [
+      {
+        "backgroundColor": "#000000",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(215, 215, 215)",
+        "boxShadow": null,
+        "padding": "20px 80px 20px 64px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(215, 215, 215)",
+        "boxShadow": null,
+        "padding": "20px 80px 20px 64px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(215, 215, 215)",
+        "boxShadow": null,
+        "padding": "20px 80px 20px 64px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(215, 215, 215)",
+        "boxShadow": null,
+        "padding": "20px 80px 20px 64px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "34.0781px 0px 34.0781px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "34.0781px 0px 34.0781px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "34.0781px 0px 34.0781px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "34.0781px 0px 34.0781px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "34.0781px 0px 34.0781px 0px",
+        "backdropFilter": null
+      }
+    ]
+  },
+  "signature": {
+    "notes": [
+      "hover/active 有位移或縮放（實體按壓感）",
+      "原站有 1 組自訂 CSS 動畫（lightcase-spin）——可完整複製，務必寫進特徵 CSS",
+      "全站圓角為 0，硬邊是刻意的風格選擇",
+      "明顯的字距調整：h2 5.44px, p 8px"
+    ],
+    "css": {
+      "transitions": [
+        "all | 0.25s | ease-in-out",
+        "opacity | 0.25s | ease-in-out",
+        "all | 0.25s | ease-out",
+        "background | 0.25s | ease-in-out"
+      ],
+      "interactionStates": [
+        {
+          "selector": "a.TreeMenu_Node:active, a.TreeMenu_NodeSelected:active",
+          "declarations": {
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial",
+            "color": "rgb(0, 51, 102)"
+          }
+        },
+        {
+          "selector": "a.TreeMenu_Node:hover, a.TreeMenu_NodeSelected:hover",
+          "declarations": {
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial",
+            "color": "rgb(255, 0, 0)"
+          }
+        },
+        {
+          "selector": ".submitArea input[type=\"submit\"]:hover",
+          "declarations": {
+            "background-image": "initial",
+            "background-position-x": "initial",
+            "background-position-y": "initial",
+            "background-size": "initial",
+            "background-repeat": "initial",
+            "background-attachment": "initial",
+            "background-origin": "initial",
+            "background-clip": "initial",
+            "background-color": "rgb(221, 221, 221)"
+          }
+        },
+        {
+          "selector": ".submitArea input[disabled$=\"disabled\"]:hover",
+          "declarations": {
+            "background-image": "initial",
+            "background-position-x": "initial",
+            "background-position-y": "initial",
+            "background-size": "initial",
+            "background-repeat": "initial",
+            "background-attachment": "initial",
+            "background-origin": "initial",
+            "background-clip": "initial",
+            "background-color": "rgb(238, 238, 238)"
+          }
+        },
+        {
+          "selector": ".divSettings .submitArea input.submitBtn.notice:hover",
+          "declarations": {
+            "background-image": "initial",
+            "background-position-x": "initial",
+            "background-position-y": "initial",
+            "background-size": "initial",
+            "background-repeat": "initial",
+            "background-attachment": "initial",
+            "background-origin": "initial",
+            "background-clip": "initial",
+            "background-color": "rgb(217, 52, 0)"
+          }
+        },
+        {
+          "selector": ".divSettings .submitArea input.submitBtn.notice[disabled$=\"disabled\"]:hover",
+          "declarations": {
+            "background-image": "initial",
+            "background-position-x": "initial",
+            "background-position-y": "initial",
+            "background-size": "initial",
+            "background-repeat": "initial",
+            "background-attachment": "initial",
+            "background-origin": "initial",
+            "background-clip": "initial",
+            "background-color": "rgb(238, 238, 238)"
+          }
+        },
+        {
+          "selector": ".ulList_horizon a:hover",
+          "declarations": {
+            "background-color": "rgb(240, 240, 240)"
+          }
+        },
+        {
+          "selector": "#lightcase-nav a[class*=\"lightcase-icon-\"], #lightcase-nav a[class*=\"lightcase-icon-\"]:focus",
+          "declarations": {
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial",
+            "color": "rgba(255, 255, 255, 0.6)",
+            "-webkit-tap-highlight-color": "transparent"
+          }
+        },
+        {
+          "selector": "#lightcase-nav a[class*=\"lightcase-icon-\"]:hover",
+          "declarations": {
+            "color": "white",
+            "text-shadow": "white 0px 0px 15px"
+          }
+        },
+        {
+          "selector": ".lightcase-isMobileDevice #lightcase-nav a[class*=\"lightcase-icon-\"]:hover",
+          "declarations": {
+            "color": "rgb(170, 170, 170)",
+            "text-shadow": "none"
+          }
+        },
+        {
+          "selector": "#lightcase-nav a[class*=\"lightcase-icon-\"].lightcase-icon-close:hover::after",
+          "declarations": {
+            "transform": "rotate(45deg)"
+          }
+        },
+        {
+          "selector": "#lightcase-nav a[class*=\"lightcase-icon-\"].lightcase-icon-close:hover::before",
+          "declarations": {
+            "transform": "rotate(135deg)"
+          }
+        },
+        {
+          "selector": "#lightcase-nav a[class*=\"lightcase-icon-\"].lightcase-icon-prev:hover::after, #lightcase-nav a[class*=\"lightcas",
+          "declarations": {
+            "opacity": "0.8"
+          }
+        },
+        {
+          "selector": "#lightcase-nav a[class*=\"lightcase-icon-\"]:hover, #lightcase-case:hover ~ #lightcase-nav a[class*=\"lightcase-i",
+          "declarations": {
+            "opacity": "1"
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "lightcase-spin",
+          "css": "@keyframes lightcase-spin { \n  0% { transform: rotate(0deg); }\n  100% { transform: rotate(359deg); }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": "#lightcase-loading",
+          "animation": "0.5s linear 0s infinite normal none running lightcase-spin"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 1,
+      "frameworkKeyframes": 0,
+      "jsLibs": [],
+      "svgCount": 0,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 0,
+    "colorVars": {}
+  },
+  "warnings": [
+    "找不到彩色 accent，這是純中性色設計",
+    "🔴 間距基數【未測得】：最佳候選 4 的整除率僅 0.49（< 0.5），這批數值不構成等差尺標 —— 可能是 clamp(rem) 之類的流體尺標。樣本 11 個（加權 112）。寫 DESIGN.md 時 spacing.base 留空，不要填推測值"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

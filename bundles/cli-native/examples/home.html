@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>cli-native — 首頁</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .hero { padding: var(--space-lg) 0; }
+  .hero__title {
+    font-size: 1.25rem; font-weight: 700; color: var(--color-ink-bright);
+    margin: 0 0 var(--space-xs); letter-spacing: var(--tracking);
+  }
+  .grid { display: grid; gap: var(--space-xs); }
+  .foot {
+    border-top: 1px solid var(--color-border);
+    margin-top: var(--space-lg);
+    padding: var(--space-sm) 0;
+    /* 🔴 版權字是資訊（誰的站、哪一年），不是裝飾 -> 用 -dim。
+       原本 -dimmer 對比 2.14/2.87，不合格。 */
+    color: var(--color-ink-dim);
+    font-size: var(--text-sm);
+    display: flex; gap: var(--space-md); flex-wrap: wrap;
+  }
+  .foot a { color: var(--color-ink-dim); text-decoration: none; }
+  .foot a:hover { color: var(--color-cursor); }
+</style>
+</head>
+<body>
+
+<a class="ds-skip" href="#main">跳至主要內容</a>
+
+<div id="tabsBox"></div>
+
+<div class="ds-container ds-container--narrow" style="padding-top:var(--space-md); padding-bottom:var(--space-xl)">
+
+  <div id="crumbBox" style="margin-bottom:var(--space-md)"></div>
+
+  <main id="main">
+
+    <section class="hero">
+      <h1 class="hero__title">terminal.shop<span class="cli-caret"></span></h1>
+      <p class="cli-comment ds-dim" style="margin:0 0 var(--space-sm)">order whole bean coffee without leaving your shell</p>
+      <div id="heroCmd"></div>
+    </section>
+
+    <hr class="cli-rule">
+
+    <section>
+      <h2 class="ds-h2">catalog</h2>
+      <div class="grid" id="catalog"></div>
+    </section>
+
+    <section style="margin-top:var(--space-lg)">
+      <h2 class="ds-h2">how it works</h2>
+      <div class="cli-panel" id="steps"></div>
+    </section>
+
+    <section style="margin-top:var(--space-lg)">
+      <h2 class="ds-h2">no ssh?</h2>
+      <p class="ds-prose ds-dim" style="margin-bottom:var(--space-sm)">
+        install the cli instead. same catalog, same checkout.
+      </p>
+      <div id="altCmd"></div>
+      <div style="height:var(--space-sm)"></div>
+      <div id="altOut"></div>
+    </section>
+
+    <section style="margin-top:var(--space-lg)">
+      <h2 class="ds-h2">config</h2>
+      <div id="codeBox"></div>
+    </section>
+
+    <section style="margin-top:var(--space-lg)">
+      <h2 class="ds-h2">stay updated</h2>
+      <div style="max-width:24rem" id="subForm"></div>
+      <div class="ds-row" style="margin-top:var(--space-xs)" id="subBtn"></div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 terminal.shop</span>
+    <a href="ui-kit.html">ui-kit</a>
+    <a href="#">docs</a>
+    <a href="#">github</a>
+  </footer>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var C = CLINative, $ = function (s) { return document.querySelector(s); };
+
+  $('#tabsBox').innerHTML = C.Tabs({ items:[
+    { label:'home', current:true },
+    { label:'ui-kit', href:'ui-kit.html' },
+    { label:'docs', href:'#' },
+    { label:'cart [0]', href:'#' }
+  ]});
+
+  $('#crumbBox').innerHTML = C.Breadcrumb({
+    items:[{ label:'~', href:'#' }, { label:'shop' }]
+  });
+
+  $('#heroCmd').innerHTML = C.Command({ text:'ssh terminal.shop' });
+
+  $('#catalog').innerHTML = [
+    { n:'ethiopia yirgacheffe', t:'in stock', v:'ok',  d:'floral, citrus, tea-like body' },
+    { n:'colombia huila',       t:'in stock', v:'ok',  d:'caramel, red apple, medium body' },
+    { n:'kenya nyeri',          t:'low',      v:'warn',d:'blackcurrant, bright acidity' },
+    { n:'sumatra mandheling',   t:'sold out', v:'error', d:'earthy, cedar, full body' }
+  ].map(function (p) {
+    return C.Panel({ title:p.n, tag:p.t, tagVariant:p.v, href:'#', body:p.d });
+  }).join('');
+
+  $('#steps').innerHTML = C.Lines({
+    start:1, raw:true,
+    lines:[
+      '<span class="ds-bright">ssh terminal.shop</span> <span class="ds-dim">— connect, no account needed</span>',
+      '<span class="ds-bright">browse</span> <span class="ds-dim">— arrow keys to navigate the catalog</span>',
+      '<span class="ds-bright">order</span> <span class="ds-dim">— pay with a one-time link</span>',
+      '<span class="ds-bright">ship</span> <span class="ds-dim">— roasted weekly, 48h dispatch</span>'
+    ]
+  });
+
+  $('#altCmd').innerHTML = C.Command({ text:'npm install -g @terminal/cli && terminal' });
+  $('#altOut').innerHTML = C.Output({
+    variant:'ok',
+    text:'Connected to terminal.shop\n4 products available\nUse ↑ ↓ to browse, enter to select'
+  });
+
+  $('#codeBox').innerHTML = C.CodeBlock({
+    filename:'~/.ssh/config', raw:true,
+    code:
+      '<span class="c"># skip the host prompt every time</span>\n' +
+      '<span class="k">Host</span> terminal.shop\n' +
+      '  <span class="k">HostName</span> <span class="s">terminal.shop</span>\n' +
+      '  <span class="k">Port</span> <span class="n">22</span>\n' +
+      '  <span class="k">User</span> <span class="s">guest</span>\n' +
+      '  <span class="k">StrictHostKeyChecking</span> <span class="s">no</span>'
+  });
+
+  $('#subForm').innerHTML = C.Field({ label:'email', type:'email', placeholder:'you@example.com' });
+  $('#subBtn').innerHTML =
+    C.Button({ label:'subscribe', variant:'primary' }) +
+    C.Button({ label:'view source', variant:'ghost' });
+
+  C.bindInteractions();
+})();
+</script>
+</body>
+</html>

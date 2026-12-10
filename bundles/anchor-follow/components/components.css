@@ -1,0 +1,322 @@
+/* ============================================================
+   Anchor Follow — 元件（按鈕、選單、徽章）
+   拆解自 https://api.example.com/components/dropdown/（2026-10-03 擷取）
+
+   ============================================================
+   🔴 按鈕的陰影是「inset 高光 + 兩層投影」三層疊加
+
+   實測 computed（6 顆按鈕，draft.signature.css.shadows）：
+
+       oklch(1 0 0 / 0.06)   0  0.5px 0 0.5px inset   ← 頂部內高光
+       oklab(0.98 0 0 / 0.3) 0  3px   2px -2px        ← 近距投影
+       oklab(0.98 0 0 / 0.3) 0  4px   3px -2px        ← 遠距投影
+
+   🔴 第一層是 `inset` ——「立體邊框」不是 border 畫的，是內陰影。
+      extract 自己在 signature.notes 標出來：
+      「使用 inset 陰影做內凹/立體邊框，這是 DESIGN.md schema 表達不了的」。
+      → 拿掉第一層，按鈕會從「有厚度」變成「平貼」，而不會報任何錯。
+
+   ⚠ 投影用的是 oklab 而且 alpha 0.3 —— 在**淺色底**上幾乎看不見，
+     它的作用是讓按鈕邊緣有一點重量。深色主題下原站同樣位置用
+     `oklab(0.14 … / 0.3)`（深色投影）。
+
+   ============================================================
+   🔴 按鈕字重 600，字級 14px（小尺寸 12px）—— 都是實測值
+
+   6/6 顆按鈕 font-weight 都是 600、font-size 14px、
+   padding `0 16px`（小尺寸 `0 12px`）、border `1px solid`。
+
+   ⚠ padding 的上下是 **0** —— 高度靠 `min-height` 不靠 padding。
+     照「padding: 8px 16px」做會得到不一樣的高度，而且文字不會垂直居中。
+
+   ============================================================
+   🔴 處理掉 draft 的那條 warning（G-3）—— 它是量法誤報，不是缺陷
+
+   `extract` 報：「1 個按鈕文字對比低於 WCAG AA 4.5:1」，
+   draft 裡那顆是 contrast **1.07** 的 "More details"：
+
+       cls           = btn btn-block group btn-outline mt-6 shadow-none
+       color         = oklch(0.97807 0.029 256.847)   ← 近白
+       backgroundColor = rgba(0, 0, 0, 0)             ← 🔴 透明（outline 按鈕）
+       contrastBasis = page-background                ← 於是拿白色頁面底去比
+
+   實測（scripts/_af-contrast-2026-10-03.mjs，CDP 往上層找有效底色）：
+
+       祖先鏈   a.btn.btn-block      rgba(0,0,0,0)  alpha 0  data-theme="dark"
+                div.card-body        rgba(0,0,0,0)  alpha 0
+                div.card.not-prose   oklch(0.546 0.245 262.881)  alpha 1  ← 藍色卡片
+
+       對白色頁面底      1.07   ← extract 算的
+       🔴 對真實有效底色 4.89   ← 真的對比，**通過 AA**
+
+   → 那顆按鈕躺在一張藍色卡片上，而且它自己帶 `data-theme="dark"`。
+     近白的文字配藍底是對的，**原站沒有做錯**。
+
+   ⚠ 這與 KNOWN-ISSUES 2026-09-25 那條（`audit-render` 的 `effBg`
+     走不到 `html`）是同一個根因的另一個出口：
+     **底色透明時往上層找有效背景這一步，extract 沒有做。**
+     已補一條 KNOWN-ISSUES。
+
+   🔴 所以本 bundle **不因為這條 warning 改任何設計** ——
+      改了反而是拿錯的量測結果去改對的設計。
+      （G-8 的教訓：「A 是錯的」不一定等於「A 的值是錯的」。）
+
+   ⚠ 但有一件事要照做：outline 按鈕的文字色**不可寫死成近白**。
+     它之所以成立是因為那張卡片是深藍的；放在淺色底上就會不合格。
+     → 下面 `.af-btn-outline` 的文字色用 `currentColor` 承襲脈絡，
+       並要求使用端自己負責底色（註解寫在那裡）。
+   ============================================================ */
+
+/* ── 按鈕 ────────────────────────────────────────────────── */
+.af-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--af-space-s);
+
+  min-height: 2.5rem;              /* 高度靠 min-height */
+  padding: 0 var(--af-space-l);    /* 🔴 上下 0，實測值 */
+  font-family: inherit;
+  font-size: var(--af-text-sm);
+  font-weight: var(--af-weight-button);   /* 600 */
+  line-height: 1;
+
+  color: var(--af-base-content);
+  background-color: var(--af-base-100);
+  border: var(--af-border) solid var(--af-base-300);
+  border-radius: var(--af-radius-field);
+  cursor: pointer;
+
+  /* 🔴 三層疊加，第一層 inset 是「厚度」的來源 */
+  box-shadow:
+    0 0.5px 0 0.5px oklch(1 0 0 / 0.06) inset,
+    0 3px 2px -2px oklab(0.98 0 0 / 0.3),
+    0 4px 3px -2px oklab(0.98 0 0 / 0.3);
+
+  /* 實測轉場清單（原站）*/
+  transition-property: color, background-color, border-color, box-shadow, transform;
+  transition-duration: var(--af-dur);
+  transition-timing-function: var(--af-ease-out);
+}
+
+[data-theme="dark"] .af-btn {
+  /* 深色底上投影要改深色，否則投影變成「發光」 */
+  box-shadow:
+    0 0.5px 0 0.5px oklch(1 0 0 / 0.06) inset,
+    0 3px 2px -2px oklab(0.14 0.00136 -0.00481 / 0.3),
+    0 4px 3px -2px oklab(0.14 0.00136 -0.00481 / 0.3);
+}
+
+.af-btn:hover { background-color: var(--af-base-200); }
+
+/* 🔴 按下時位移 1px，但只動 translate 不動 box-shadow ——
+   原站轉場清單裡有 transform，實測 0.15s。 */
+.af-btn:active { translate: 0 1px; }
+
+.af-btn-sm {
+  min-height: 2rem;
+  padding-inline: var(--af-space-m);
+  font-size: var(--af-text-xs);
+}
+
+.af-btn-primary {
+  /* 🔴 `color` 必須明寫且優先於 `a { color }` ——
+     範例頁有 `<a class="af-btn af-btn-primary">`，
+     不寫的話它會拿到連結色（深色下是淺紫）壓在 primary 底上。
+     audit-render 抓過這個形狀的對比不足。 */
+  color: var(--af-primary-content);
+  background-color: var(--af-primary);
+  border-color: var(--af-primary);
+}
+a.af-btn-primary { color: var(--af-primary-content); }
+.af-btn-primary:hover { background-color: oklch(from var(--af-primary) calc(l - 0.05) c h); }
+
+/* 🔴 ghost 按鈕：邊框是 **透明但存在的 1px**，不是 border: none。
+   實測原站 `border: 1px solid rgba(0,0,0,0)`。
+   → 這樣它在 hover／forced-colors 下可以直接換顏色而不會改變尺寸。
+     寫 border: none 的話，hover 加邊框會讓按鈕長大 1px 而抖動。 */
+.af-btn-ghost {
+  background-color: transparent;
+  border-color: rgba(0, 0, 0, 0);
+  box-shadow: none;
+}
+.af-btn-ghost:hover {
+  background-color: var(--af-base-300);
+  border-color: rgba(0, 0, 0, 0);
+}
+
+/* 🔴 outline 按鈕：文字與邊框同色，底色透明 ——
+   所以它的可讀性**完全取決於放在什麼底色上**，由使用端負責。
+   實測原站那顆放在深藍卡片上（對比 4.89 ✓），
+   但這份 CSS 不寫死那個近白色，改用 currentColor 承襲脈絡：
+     在深色容器裡繼承淺色文字、在淺色容器裡繼承深色文字。
+   ⚠ 不要為了「跟原站一樣」把 color 寫死成 oklch(0.978 …) ——
+     那會在淺色底上變成 1.07 的真缺陷（而原站並沒有這個問題）。 */
+.af-btn-outline {
+  color: currentColor;
+  background-color: transparent;
+  border-color: currentColor;
+  box-shadow: none;
+}
+.af-btn-outline:hover {
+  background-color: color-mix(in oklab, currentColor 12%, transparent);
+}
+
+/* 停用狀態
+   ⚠ 原站的 disabled 文字色是半透明（alpha 0.5）。本 bundle 改成
+     不透明混色，理由寫在 README「刻意偏離原站」那節 ——
+     與上面那條 contrast warning 無關（那條已查證是誤報）。 */
+.af-btn:disabled,
+.af-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  background-color: var(--af-base-300);
+  border-color: var(--af-base-300);
+  /* 不透明的混色：維持 AA 對比，同時看得出是停用的 */
+  color: color-mix(in oklab, var(--af-base-content) 62%, var(--af-base-300));
+  box-shadow: none;
+}
+
+/* 🔴 forced-colors：透明邊框在高對比模式下會被 UA 塗成底色，
+   按鈕會整個消失。這裡明確要求一個系統色邊界。
+   （KNOWN-ISSUES 2026-09-30 那條：這類 bug 三關全綠。）*/
+@media (forced-colors: active) {
+  .af-btn,
+  .af-btn-ghost {
+    border: 1px solid ButtonBorder;
+    forced-color-adjust: none;
+    color: ButtonText;
+    background-color: ButtonFace;
+  }
+  .af-btn:disabled,
+  .af-btn[aria-disabled="true"] { color: GrayText; border-color: GrayText; }
+}
+
+/* ── 選單（浮層內容）──────────────────────────────────────
+   實測原站 .menu：
+       display: flex; flex-flow: column wrap; width: fit-content;
+       padding: 0.5rem; font-size: 0.875rem;
+   item：
+       padding-block: 0.375rem; padding-inline: 0.75rem;
+       border-radius: var(--radius-field); gap: 0.5rem;
+       display: grid;  grid-auto-flow: column;
+       grid-auto-columns: minmax(auto, max-content) auto max-content;
+
+   🔴 item 用 **grid 三欄**（圖示／文字／尾端徽章），不是 flex。
+      三欄的尺寸函式是刻意的：
+        minmax(auto, max-content)  圖示：有多大給多大，但不撐開
+        auto                       文字：吃掉剩下的
+        max-content                尾端：永不被壓縮
+      → 換成 flex + justify-content: space-between 在「尾端有長徽章」
+        時會把文字擠掉，這個差異只在有徽章的那一列看得出來。 */
+.af-menu {
+  display: flex;
+  flex-flow: column wrap;
+  width: fit-content;
+  min-width: var(--af-overlay-w-md);
+  margin: 0;
+  padding: var(--af-space-s);
+  list-style: none;
+  font-size: var(--af-text-sm);
+}
+
+.af-menu li > :where(a, button, span, summary) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(auto, max-content) auto max-content;
+  align-items: center;
+  align-content: flex-start;
+  gap: var(--af-space-s);
+  padding-block: var(--af-space-xs);
+  padding-inline: var(--af-space-m);
+  border-radius: var(--af-radius-field);
+  text-align: start;
+  text-decoration: none;
+  color: inherit;
+  background: none;
+  border: 0;
+  width: 100%;
+  cursor: pointer;
+  user-select: none;
+  font: inherit;
+  transition-property: color, background-color, box-shadow;
+  transition-duration: var(--af-dur);
+  transition-timing-function: var(--af-ease-out);
+}
+
+.af-menu li > :where(a, button, span, summary):hover {
+  background-color: var(--af-base-300);
+}
+
+/* 作用中的項目：原站用兩個變數（--menu-active-fg / -bg）指向 neutral，
+   不是指向 primary —— 選單裡的「當前項」是中性強調，不是主色強調。 */
+.af-menu li > .af-menu-active {
+  color: var(--af-neutral-content);
+  background-color: var(--af-neutral);
+}
+
+.af-menu-title {
+  padding-block: var(--af-space-s);
+  padding-inline: var(--af-space-m);
+  font-size: var(--af-text-xs);
+  opacity: 0.6;
+}
+
+/* 分隔線（components.bundle.js 的 `divider` 項會產出這個）
+   🔴 用 border-top 不用 hr 的預設外觀：hr 在不同 UA 下長得不一樣。 */
+.af-menu-divider {
+  margin: var(--af-space-2xs) 0;
+  border: 0;
+  border-top: var(--af-border) solid var(--af-base-300);
+}
+
+/* menu item 的圖示欄（grid 三欄的第一欄）
+   ⚠ 沒有圖示時 bundle 仍輸出空 <span> —— 三欄塌成兩欄會讓
+     「有徽章」與「沒徽章」的列對不齊。 */
+.af-menu-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+}
+
+/* 子選單的縱向引導線：寬度讀 var(--af-border)（主題的一部分）*/
+.af-menu :where(li ul) {
+  position: relative;
+  margin-inline-start: var(--af-space-l);
+  padding-inline-start: var(--af-space-s);
+  list-style: none;
+  white-space: nowrap;
+}
+.af-menu :where(li ul)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: var(--af-space-m);
+  bottom: var(--af-space-m);
+  width: var(--af-border);
+  background-color: var(--af-base-content);
+  opacity: 0.1;
+}
+
+/* ── 徽章（用 radius-selector 這個角色）───────────────────
+   🔴 `color` 必須明寫 —— audit-render 抓到過：
+      範例頁把 `.af-badge` 放在 `.af-menu-active` 裡當快捷鍵標示，
+      於是它繼承了 `--af-neutral-content`（淺色 #E4E4E7），
+      而自己的底色是 base-300（#EEEEEE）⇒ 對比 **1.09**，等於看不見。
+   實測改成 base-content 後是 **15.27** ✓
+   ⚠ 這類「元件在某個容器裡才出錯」的對比問題，單看元件自己永遠看不出來。
+      → 凡是有自己底色的元件，文字色就要自己寫，不要靠繼承。 */
+.af-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--af-space-2xs);
+  padding: 0 var(--af-space-s);
+  min-height: 1.25rem;
+  font-size: var(--af-text-xs);
+  font-family: var(--af-font-mono);
+  border-radius: var(--af-radius-selector);
+  color: var(--af-base-content);
+  background-color: var(--af-base-300);
+  border: var(--af-border) solid var(--af-base-300);
+}
+.af-badge-pill { border-radius: var(--af-radius-pill); }

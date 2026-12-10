@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDS Civic — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit-section { margin: var(--space-2xl) 0; }
+  .kit-label {
+    font-size: var(--text-body-sm); color: var(--color-ink-muted);
+    font-weight: 700; margin: 0 0 var(--space-sm);
+  }
+  .kit-row { display: flex; gap: var(--space-md); align-items: center; flex-wrap: wrap; margin-bottom: var(--space-md); }
+  .kit-grid { display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); }
+  .kit-sw { font-size: var(--text-body-sm); }
+  .kit-sw i { display: block; width: 90px; height: 56px; border: 1px solid var(--color-border); margin-bottom: 4px; }
+  .kit-swatches { display: flex; flex-wrap: wrap; gap: var(--space-md); }
+  .kit-type { display: flex; align-items: baseline; gap: var(--space-lg); margin-bottom: var(--space-md); }
+  .kit-type .kit-label { width: 100px; flex: none; margin: 0; }
+</style>
+</head>
+<body>
+<!-- ⚠ 切換鈕放左下角。右上角是最容易衝突的位置 ——
+     topbar 的 CTA、購物車、使用者選單都習慣擺在那裡，
+     fixed 元素放右上遲早會疊上去（pixel-quest 就撞到 Sign Up）。 -->
+<button id="themeBtn" class="gds-btn gds-btn--secondary" style="position:fixed;bottom:16px;left:16px;z-index:999;font-size:12px;padding:6px 12px;min-height:auto">切換主題</button>
+
+
+<a class="ds-skip" href="#main">跳至主要內容</a>
+
+<div style="border-top:10px solid var(--color-header-bg); background:var(--color-header-bg); color:var(--color-header-ink); padding:var(--space-sm) 0">
+  <div class="ds-container" style="font-weight:700; font-size:var(--text-h3)">GDS Civic</div>
+</div>
+
+<main id="main" class="ds-container" style="padding-top:var(--space-xl); padding-bottom:var(--space-4xl)">
+
+  <h1 class="ds-h1">GDS Civic UI Kit</h1>
+  <p class="ds-prose">資訊優先的設計語言：硬邊、高對比、可及性凌駕美感。</p>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Colors</h2>
+    <p class="kit-label">主色與行動色</p>
+    <div class="kit-swatches" id="swMain"></div>
+    <p class="kit-label" style="margin-top:var(--space-lg)">焦點色 —— 整套系統最重要的顏色</p>
+    <div class="kit-swatches" id="swFocus"></div>
+    <p class="kit-label" style="margin-top:var(--space-lg)">中性色</p>
+    <div class="kit-swatches" id="swNeutral"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Typography</h2>
+    <div class="kit-type"><span class="kit-label">h1 / 64</span><span style="font-size:2.5rem;font-weight:700">政府服務標題</span></div>
+    <div class="kit-type"><span class="kit-label">h2 / 36</span><span style="font-size:1.75rem;font-weight:700">章節標題</span></div>
+    <div class="kit-type"><span class="kit-label">h3 / 24</span><span class="ds-h3" style="margin:0">小節標題</span></div>
+    <div class="kit-type" style="align-items:flex-start">
+      <span class="kit-label">body / 19</span>
+      <p class="ds-prose" style="margin:0">
+        內文 19px，比一般網站的 16px 大。這是為了視力較弱的使用者，不是排版偏好。
+        連結像<a href="#">這樣</a>同時用顏色、粗體、底線三重標示——色盲使用者也能辨識。
+      </p>
+    </div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Button</h2>
+    <p class="kit-label">主要按鈕是綠色的，不是藍色。藍色帶你去別處，綠色讓事情發生。</p>
+    <div class="kit-row" id="btnRow"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Tag</h2>
+    <div class="kit-row" id="tagRow"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Avatar</h2>
+    <div class="kit-row" id="avatarRow"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Form Field</h2>
+    <p class="kit-label">label + hint + input 三件組。placeholder 不能取代 label。</p>
+    <div style="max-width:420px" id="fieldBox"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Card</h2>
+    <div class="kit-grid" id="cardGrid"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Breadcrumb</h2>
+    <div id="crumbBox"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Banner</h2>
+    <div id="bannerBox"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Inset Text</h2>
+    <div id="insetBox"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="ds-h2">Details</h2>
+    <div id="detailsBox"></div>
+  </section>
+
+</main>
+
+<footer class="gds-footer">
+  <div class="ds-container">
+    <p style="margin:0">GDS Civic Design System · 拆解自 GOV.UK</p>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var G = GDSCivic, $ = function (s) { return document.querySelector(s); };
+
+  function sw(el, list) {
+    $(el).innerHTML = list.map(function (c) {
+      return '<span class="kit-sw"><i style="background:var(' + c[0] + ')"></i>' + c[1] + '</span>';
+    }).join('');
+  }
+  sw('#swMain', [['--color-primary','brand 藍 #1D70B8'],['--color-link','link 藍 #1A65A6'],['--color-link-hover','hover #0F385C'],['--color-action-surface','action 綠 #0F7A52'],['--color-visited','visited #54319F']]);
+  sw('#swFocus', [['--color-focus','focus 黃 #FFDD00'],['--color-on-focus','focus text #0B0C0C']]);
+  sw('#swNeutral', [['--color-ink','ink'],['--color-ink-muted','ink-muted'],['--color-border','border'],['--color-surface','surface']]);
+
+  $('#btnRow').innerHTML =
+    G.Button({ label:'Continue' }) +
+    G.Button({ label:'Cancel', variant:'secondary' }) +
+    G.Button({ label:'Delete account', variant:'warning' }) +
+    G.Button({ label:'Yes this page is useful', variant:'outline' }) +
+    G.Button({ label:'Disabled', disabled:true });
+
+  $('#tagRow').innerHTML =
+    G.Tag({ label:'Active' }) + G.Tag({ label:'Completed', variant:'green' }) +
+    G.Tag({ label:'Urgent', variant:'red' }) + G.Tag({ label:'Draft', variant:'grey' });
+
+  $('#avatarRow').innerHTML = G.Avatar({ name:'Lonck' }) + G.Avatar({ name:'地瓜球', size:'lg' });
+
+  $('#fieldBox').innerHTML = G.Field({
+    label:'National Insurance number',
+    hint:'例如 QQ 12 34 56 C，可在薪資單上找到',
+    name:'nino'
+  });
+
+  $('#cardGrid').innerHTML =
+    G.Card({ title:'申請護照', href:'#', tag:'Service', date:'更新於 2026-08-12',
+      body:'線上申請、續期或更換英國護照。' }) +
+    G.Card({ title:'繳納所得稅', href:'#', tag:'Completed', tagVariant:'green', date:'2026-07-30',
+      body:'查看應繳金額、繳費期限與付款方式。' }) +
+    G.Card({ title:'車輛稅務', href:'#', tag:'Urgent', tagVariant:'red', date:'2026-07-18',
+      body:'繳納車輛消費稅或申報停用。', bar:true });
+
+  $('#crumbBox').innerHTML = G.Breadcrumb({
+    items:[{ label:'首頁', href:'#' }, { label:'服務', href:'#' }, { label:'申請護照' }]
+  });
+
+  $('#bannerBox').innerHTML =
+    G.Banner({ title:'Important', body:'系統將於 8 月 25 日凌晨 2 點至 4 點進行維護，期間無法使用線上服務。' }) +
+    G.Banner({ title:'Success', variant:'success', body:'您的申請已送出，參考編號 HDJ2123F。' });
+
+  $('#insetBox').innerHTML = G.InsetText({
+    text:'如果您在 2026 年 4 月 6 日之前提出申請，適用舊制費率。'
+  });
+
+  $('#detailsBox').innerHTML = G.Details({
+    summary:'如果沒有國民保險號碼怎麼辦？',
+    body:'您仍然可以申請，但處理時間會較長。請在表單中選擇「我沒有國民保險號碼」。'
+  });
+  if (GDSCivic.theme) { GDSCivic.theme.restore();
+    var _tb = document.getElementById('themeBtn');
+    if (_tb) _tb.addEventListener('click', function () { GDSCivic.theme.toggle(); });
+  }
+
+})();
+</script>
+</body>
+</html>

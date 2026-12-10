@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umbra Ladder — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  body { padding: 32px 0 64px; }
+  section { margin-bottom: 48px; }
+  .sec-head { border-bottom: 1px solid var(--ul-outline-variant); padding-bottom: 8px; margin-bottom: 24px; }
+  .note { color: var(--ul-on-surface-variant); max-width: 62ch; }
+  .cluster { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .swatch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .swatch { border-radius: var(--ul-corner-md); padding: 16px; border: 1px solid var(--ul-outline-variant); }
+  .swatch code { background: rgba(0,0,0,.06); }
+</style>
+</head>
+<body>
+<div class="ul-container">
+
+  <header style="margin-bottom:48px">
+    <div class="ul-label-md" style="color:var(--ul-primary);text-transform:uppercase">material-tonal</div>
+    <h1>Umbra Ladder</h1>
+    <p class="note ul-body-lg">
+      拆解自 <a href="https://api.example.com">material.angular.dev</a>（Angular Material M3）。
+      這套系統的識別度在<strong>六階三層合成陰影</strong>與<strong>七階形狀尺標的方向性變體</strong>——
+      層級升高不是影子變濃，而是影子變大變散。
+    </p>
+  </header>
+
+  <!-- ============ 招牌：六階陰影梯 ============ -->
+  <section>
+    <h2 class="sec-head">六階陰影梯（本系統的核心）</h2>
+    <p class="note">
+      每一階都由三道 box-shadow 疊成：umbra <code>.20</code>、penumbra <code>.14</code>、
+      ambient <code>.12</code>。<strong>三個不透明度在六階裡完全不變</strong>，
+      改變的只有位移與模糊半徑。
+    </p>
+    <p class="note">
+      ⚠ level0 是「三道 0 值的陰影」而不是 <code>none</code>——
+      因為 <code>none</code> 無法做過渡動畫。
+    </p>
+    <div class="ul-elev-scale" style="background:var(--ul-surface-container-low);border-radius:var(--ul-corner-lg)">
+      <div class="ul-elev-scale__item ul-level-0 ul-surface-0"><span class="ul-label-md">level0</span></div>
+      <div class="ul-elev-scale__item ul-level-1 ul-surface-0"><span class="ul-label-md">level1</span></div>
+      <div class="ul-elev-scale__item ul-level-2 ul-surface-0"><span class="ul-label-md">level2</span></div>
+      <div class="ul-elev-scale__item ul-level-3 ul-surface-0"><span class="ul-label-md">level3</span></div>
+      <div class="ul-elev-scale__item ul-level-4 ul-surface-0"><span class="ul-label-md">level4</span></div>
+      <div class="ul-elev-scale__item ul-level-5 ul-surface-0"><span class="ul-label-md">level5</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 表面色調梯 ============ -->
+  <section>
+    <h2 class="sec-head">七階表面色調梯</h2>
+    <p class="note">
+      階距只有 1–3% 明度。⚠ 注意<strong>方向</strong>：淺色模式的 lowest 是純白
+      <code>#FFFFFF</code>，比頁面底色 <code>#FAF9FD</code> <em>更亮</em>——
+      與 Library 裡另一份 M3（tonal-lift，深色預設）方向相反。
+    </p>
+    <div class="swatch-grid">
+      <div class="swatch ul-surface-0"><div class="ul-label-lg">lowest</div><code>#FFFFFF</code></div>
+      <div class="swatch" style="background:var(--ul-surface)"><div class="ul-label-lg">surface</div><code>#FAF9FD</code></div>
+      <div class="swatch ul-surface-1"><div class="ul-label-lg">low</div><code>#F4F3F6</code></div>
+      <div class="swatch ul-surface-2"><div class="ul-label-lg">container</div><code>#EFEDF0</code></div>
+      <div class="swatch ul-surface-3"><div class="ul-label-lg">high</div><code>#E9E7EB</code></div>
+      <div class="swatch ul-surface-4"><div class="ul-label-lg">highest</div><code>#E3E2E6</code></div>
+      <div class="swatch ul-surface-dim"><div class="ul-label-lg">dim</div><code>#DBD9DD</code></div>
+    </div>
+  </section>
+
+  <!-- ============ 按鈕 ============ -->
+  <section>
+    <h2 class="sec-head">按鈕：五種變體，同一個形狀</h2>
+    <p class="note">
+      實測五種變體全部 <code>border-radius: 9999px</code>、<code>padding: 0 24px</code>、
+      <code>font: 500 14px</code>。<strong>差別只在底色與陰影。</strong>
+    </p>
+    <div class="cluster">
+      <button class="ul-btn ul-btn--filled">Filled</button>
+      <button class="ul-btn ul-btn--tonal">Tonal</button>
+      <button class="ul-btn ul-btn--elevated">Elevated</button>
+      <button class="ul-btn ul-btn--outlined">Outlined</button>
+      <button class="ul-btn ul-btn--text">Text</button>
+    </div>
+    <h3 style="margin-top:24px">FAB — 唯一不是膠囊的</h3>
+    <p class="note">實測 FAB 用 large(16px)、mini FAB 用 medium(12px)，帶 level3 陰影。
+      ⚠ 別做成圓形，那是 Material 2 的做法。</p>
+    <div class="cluster">
+      <button class="ul-fab" aria-label="add">+</button>
+      <button class="ul-fab ul-fab--mini" aria-label="edit">✎</button>
+    </div>
+  </section>
+
+  <!-- ============ 卡片 ============ -->
+  <section>
+    <h2 class="sec-head">卡片：outlined 與 elevated</h2>
+    <p class="note">
+      原站首頁實測是 <strong>outlined</strong> 型（level0 + 1px 邊框）。
+      elevated 型才是「色調升階 + 陰影升階」同時作用——把游標移上去看變化。
+    </p>
+    <div class="ul-grid">
+      <div class="ul-card">
+        <div class="ul-card__kicker ul-label-md">outlined</div>
+        <h3 class="ul-card__title ul-title-lg">靠邊框分界</h3>
+        <p class="ul-card__dek ul-body-md">level0＋1px outline-variant。原站首頁八張卡片都是這型。</p>
+        <div class="ul-card__actions"><button class="ul-btn ul-btn--text">動作</button></div>
+      </div>
+      <div class="ul-card ul-card--elevated">
+        <div class="ul-card__kicker ul-label-md">elevated</div>
+        <h3 class="ul-card__title ul-title-lg">靠色調＋陰影分界</h3>
+        <p class="ul-card__dek ul-body-md">底色升到 container-low、陰影用 level1。hover 時兩者一起升一階。</p>
+        <div class="ul-card__actions"><button class="ul-btn ul-btn--tonal">動作</button></div>
+      </div>
+      <div class="ul-card ul-card--elevated">
+        <div class="ul-card__kicker ul-label-md">只做陰影</div>
+        <h3 class="ul-card__title ul-title-lg">最常見的誤用</h3>
+        <p class="ul-card__dek ul-body-md">只升陰影不升色調，會退回成「加了陰影的白卡片」——M3 的陰影很淡，撐開層級的是色調差。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 方向性圓角 ============ -->
+  <section>
+    <h2 class="sec-head">方向性圓角（全庫首見）</h2>
+    <p class="note">
+      M3 定義了「只圓某幾個角」的完整速記值。
+      ⚠ 它們是完整的 <code>border-radius</code> 值（如 <code>16px 0 0 16px</code>），
+      不是單一數字。
+    </p>
+    <h3>Segmented：start / end</h3>
+    <div class="ul-segmented" role="group">
+      <button class="ul-btn ul-btn--outlined">左</button>
+      <button class="ul-btn ul-btn--outlined">中</button>
+      <button class="ul-btn ul-btn--outlined">右</button>
+    </div>
+    <h3 style="margin-top:24px">Bottom sheet：xl-top</h3>
+    <div class="ul-sheet" style="max-width:420px">
+      <h4 class="ul-title-md">上圓下平</h4>
+      <p class="ul-body-md" style="margin:0">
+        <code>28px 28px 0 0</code>——貼齊視窗底緣時只圓上面兩角。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 表單與其他 ============ -->
+  <section>
+    <h2 class="sec-head">輸入框、標籤、提示</h2>
+    <p class="note">
+      M3 filled 型輸入框用 <code>4px 4px 0 0</code>（只圓上兩角）＋一條底線，
+      這是 xs-top 變體的實際用途。
+    </p>
+    <div style="max-width:420px">
+      <div class="ul-field">
+        <label class="ul-field__label ul-label-md" for="k1">電子郵件</label>
+        <input class="ul-input" id="k1" type="email" placeholder="you@example.com">
+        <div class="ul-field__hint ul-body-sm">我們不會寄廣告給你。</div>
+      </div>
+    </div>
+    <div class="cluster" style="margin-top:16px">
+      <span class="ul-tag">標籤</span>
+      <span class="ul-tag">另一個</span>
+      <span class="ul-tooltip">這是 tooltip（inverse-surface）</span>
+    </div>
+  </section>
+
+  <!-- ============ 字級 ============ -->
+  <section>
+    <h2 class="sec-head">字級：五族十五階</h2>
+    <p class="note">
+      display / headline / body 一律字重 400，label 一律 500，
+      <strong>title 在自己內部分裂</strong>：large 是 400，medium 與 small 是 500。
+    </p>
+    <div class="ul-display-sm">Display Small · 400</div>
+    <div class="ul-headline-md">Headline Medium · 400</div>
+    <div class="ul-title-lg">Title Large · 400</div>
+    <div class="ul-title-md">Title Medium · 500 ← 同族不同字重</div>
+    <div class="ul-body-lg">Body Large · 400 — 內文的預設字級，行高比值 1.5。</div>
+    <div class="ul-label-lg">LABEL LARGE · 500 · tracking .096px</div>
+  </section>
+
+  <!-- ============ 面板 ============ -->
+  <section>
+    <h2 class="sec-head">最高層：對話框</h2>
+    <p class="note">extra-large 圓角(28px) + level5 + container-high。
+      ⚠ level4/5 是留給浮層的，一般頁面內容用不到。</p>
+    <div class="ul-panel" style="max-width:460px">
+      <h3 class="ul-title-lg">要刪除嗎？</h3>
+      <p class="ul-body-md">這個動作無法復原。</p>
+      <div class="ul-card__actions">
+        <button class="ul-btn ul-btn--text">取消</button>
+        <button class="ul-btn ul-btn--filled">刪除</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+/* ══════════════════════════════════════════════════════════════
+   Amend Line — 文件基底 token（逐字取自 W3C TR 2021 base.css，_wa-orig 實測 computed）
+   原站沒有 web font：body sans-serif（瀏覽器預設）、code Menlo 堆疊 ⇒ 本 bundle 零載入（.no-webfonts）
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --al-text: #000000;                  /* --text */
+  --al-bg: #FFFFFF;                    /* --bg（body）*/
+  --al-page: #EEEEEE;                  /* webrtc.css html { background: #eeeeee }（screen）*/
+  --al-heading: #005A9C;               /* --heading-text */
+  --al-link: #034575;                  /* --a-normal-text */
+  --al-link-underline: #707070;        /* --a-normal-underline */
+  --al-link-hover-bg: rgba(191, 191, 191, .25);   /* --a-hover-bg: rgba(75%, 75%, 75%, .25) */
+  --al-dfn-underline: #9999CC;         /* a.internalDFN border-bottom 1px solid #99c */
+  --al-toc-bg: #F7F8F9;                /* --tocsidebar-bg */
+  --al-toc-shadow: rgba(0, 0, 0, .1);  /* --tocsidebar-shadow */
+  --al-toc-muted: #707070;             /* --tocnav-normal-text */
+
+  --al-amend-border: #330099;          /* --amendment-border */
+  --al-amend-bg: #F5F0FF;              /* --amendment-bg */
+  --al-amend-heading: #220066;         /* --amendmentheading-text */
+  --al-note-border: #52E052;  --al-note-bg: #E9FBE9;  --al-note-heading: #115F11;   /* hsl(120,70%,22%) */
+  --al-issue-border: #E05252; --al-issue-bg: #FBE9E9; --al-issue-heading: #831616;
+  --al-example-border: #E0CB52; --al-example-bg: #FCFAEE; --al-example-heading: #574B0F;
+
+  --al-sans: sans-serif;
+  --al-mono: Menlo, Consolas, "DejaVu Sans Mono", Monaco, monospace;
+  --al-fs-h1: 2.2em;    /* 35.2px */
+  --al-fs-h2: 1.4em;    /* 22.4px */
+  --al-fs-h3: 1.2em;    /* 19.2px */
+  --al-measure: 50em;   /* body max-width 800px */
+  --al-box-rule: .5em;  /* 提示框左粗框 8px */
+}

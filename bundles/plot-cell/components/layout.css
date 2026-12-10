@@ -1,0 +1,86 @@
+/* ══════════════════════════════════════════════════════════════
+   plot-cell — 版面（原站 VuePress 預設主題的文件骨架）
+   原站量到：header 58px fixed、側欄 288px、正文欄 700px、h2 下方 1px 線、
+   程式碼區 #282C34 圓角 6px 加 10px 10px 20px 灰陰影。
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--pc-bg, #FFFFFF);
+  color: var(--pc-ink, #333333);
+  font-family: var(--pc-font);
+  font-size: 16px;
+  line-height: 1.7;
+}
+h1, h2, h3 { font-family: var(--pc-font-display); font-weight: 600; line-height: 1.25; color: var(--pc-ink, #333333); }
+h1 { font-size: 2.2rem; margin: 0 0 var(--pc-s3, 16px); }
+h2 { font-size: 1.65rem; margin: var(--pc-s6, 40px) 0 var(--pc-s3, 16px); padding-block-end: .3rem; border-block-end: 1px solid var(--pc-rule, #EAECEF); }
+h3 { font-size: 1.35rem; margin: var(--pc-s5, 32px) 0 var(--pc-s2, 10px); }
+p { margin: 0 0 var(--pc-s3, 16px); }
+a { color: var(--pc-accent-text, #D61F4A); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--pc-accent-text, #D61F4A); outline-offset: 2px; }
+code { font-family: var(--pc-font-mono); font-size: .85em; background: rgba(27, 31, 35, .05); padding: .25rem .5rem; border-radius: var(--pc-r-s, 3px); }
+
+.pc-header {
+  position: sticky; top: 0; z-index: 2;
+  block-size: var(--pc-header, 58px);
+  display: flex; align-items: center; justify-content: space-between;
+  padding-inline: 1.5rem;
+  background: var(--pc-bg, #FFFFFF);
+  border-block-end: 1px solid var(--pc-rule, #EAECEF);
+}
+.pc-brand { display: flex; align-items: center; gap: .5rem; font-family: var(--pc-font-display); font-weight: 700; font-size: 1.3rem; color: var(--pc-ink, #333333); }
+.pc-brand__mark { display: inline-grid; grid-auto-flow: column; align-items: end; gap: 2px; block-size: 1.4rem; }
+.pc-brand__mark i { inline-size: 5px; block-size: calc(100% * var(--value) / 4); background: var(--c); border-radius: 1px; }
+.pc-nav { display: flex; gap: 1.5rem; }
+.pc-nav a { color: var(--pc-ink, #333333); font-weight: 500; padding-block: .3rem; border-block-end: 2px solid transparent; }
+.pc-nav a:hover { text-decoration: none; border-block-end-color: var(--pc-accent, #FF5577); }
+.pc-nav a[aria-current="page"] { border-block-end-color: var(--pc-accent, #FF5577); }
+
+.pc-shell { display: grid; grid-template-columns: var(--pc-sidebar, 288px) minmax(0, 1fr); }
+.pc-sidebar {
+  position: sticky; top: var(--pc-header, 58px);
+  align-self: start;
+  max-block-size: calc(100vh - var(--pc-header, 58px));
+  overflow-y: auto;
+  padding: 1.5rem 0;
+  border-inline-end: 1px solid var(--pc-rule, #EAECEF);
+}
+.pc-sidebar h4 { margin: var(--pc-s3, 16px) 0 var(--pc-s1, 4px); padding-inline: 1.5rem; font-size: 1.1em; font-weight: 700; color: var(--pc-ink, #333333); }
+.pc-sidebar ul { list-style: none; margin: 0; padding: 0; }
+.pc-sidebar a {
+  display: block; padding: .35rem 1rem .35rem 1.25rem;
+  border-inline-start: .25rem solid transparent;
+  color: var(--pc-ink, #333333); font-weight: 400;
+}
+.pc-sidebar a[aria-current="page"] { color: var(--pc-accent-text, #D61F4A); font-weight: 600; border-inline-start-color: var(--pc-accent, #FF5577); }
+
+.pc-main { padding: var(--pc-s5, 32px) 2.5rem 4rem; }
+.pc-prose { max-inline-size: var(--pc-measure, 700px); margin-inline: auto; }
+
+.pc-code {
+  position: relative;
+  margin: .85rem 0;
+  background: var(--pc-code-bg, #282C34);
+  border-radius: var(--pc-r-m, 6px);
+  box-shadow: var(--pc-code-shadow, 10px 10px 20px 0 #808080);
+}
+.pc-code pre { margin: 0; padding: 1.25rem 1.5rem; overflow: auto; font-family: var(--pc-font-mono); font-size: .85em; line-height: 1.4; color: var(--pc-code-ink, #FFFFFF); }
+.pc-code .tag { color: var(--pc-code-tag, #E2777A); }
+.pc-code::before { content: attr(data-lang); position: absolute; inset-block-start: .6em; inset-inline-end: 1em; font-size: .75rem; color: rgba(255, 255, 255, .55); }
+
+.pc-figure { margin: var(--pc-s4, 20px) 0 var(--pc-s5, 32px); }
+.pc-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--pc-s2, 10px) var(--pc-s4, 20px); padding: 2rem 0 0; margin-block-start: 3rem; border-block-start: 1px solid var(--pc-rule, #EAECEF); color: var(--pc-muted, #666666); font-size: .9rem; }
+.pc-footer > * { white-space: nowrap; }
+/* 中間說明窄時獨佔一行放最後（第一版三項一起折行，390 寬讀成「← Every chart… Column / Usage <table>. →」） */
+.pc-footer > span { white-space: normal; }
+@media (max-width: 719px) { .pc-footer > span { order: 3; flex-basis: 100%; text-align: center; } }
+
+@media (max-width: 719px) {
+  .pc-shell { grid-template-columns: minmax(0, 1fr); }
+  .pc-sidebar { display: none; }
+  .pc-nav { display: none; }
+  .pc-main { padding-inline: 1.25rem; }
+}

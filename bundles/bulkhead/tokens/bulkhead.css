@@ -1,0 +1,117 @@
+/* ══════════════════════════════════════════════════════════════
+   Bulkhead — 隔艙：每一塊自己宣告「什麼不會漏出去」
+   ★ 本份識別度。render-contained 第 2 份（2/2）。
+
+   第 1 份 paint-budget 問的是「這塊**要不要算**」（content-visibility 跳過）。
+   本份問的是「這塊算的時候，**影響範圍到哪裡為止**」（contain 的四種隔離）：
+
+     layout     版面變動不往外傳；同時成為 position:fixed／absolute 子孫的包含塊
+     paint      畫不出盒子外（等同 overflow:clip，但不建立捲動容器）
+     style      counter／quotes 不往外漏
+     inline-size 盒子的寬度不看內容（內容再寬也撐不開父層的 auto 欄）
+
+   原站把它們組成四種「艙」，各有理由（逐條實測見 README）：
+
+     艙          原站用在                         宣告
+     ────────── ─────────────────────────────── ──────────────────────────
+     room        header / main / article /        contain: content
+                 older-newer / sidebar / pre       （= layout paint style）
+     widget      <share-button>                   contain: layout style
+                                                   🔴 刻意不含 paint：hover 放大 1.7 倍要能畫出盒子
+     strip       <wpt-filmstrip>                  contain: inline-size layout paint
+                                                   🔴 寬內容（幾十格影格）不准撐開 grid 的 auto 欄
+     deferred    第 2 篇以後的 article、腳註        content-visibility: auto
+                                                   ＋ contain-intrinsic-size: auto 10px auto 500px
+
+   ⚠️ 載入順序：本檔必須最後載入，**艙的「開」與「關」都只寫在這裡**
+      （paint-budget 實測過：關閉規則寫在別檔、被後載入的開啟規則蓋掉，三層不報錯）。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* 🔴 隔艙的代價一：paint 會裁掉焦點環。
+     原站 article 用 contain: content，而文字連結的焦點環（outline .15rem + offset .2rem、
+     halo .3rem）外緣離字 .35rem —— 首頁實測 15 個連結裡 2 個的環越過 article 邊緣被裁
+     （_bh-orig ﹝D.focusRing﹞）。原站沒處理；本份用 overflow-clip-margin 把裁切線往外推
+     剛好一個焦點環的距離（Chrome 對 contain: paint 生效，_bh-spec 夾具 a/b/c 實測）。 */
+  /* 外緣＝max(outline 外緣 .35rem, 光暈＋本份補的 1px glare 線 .3rem+1px)，不是三者相加
+     （outline 與 box-shadow 都從同一個邊框盒往外量）。16px 根字級下 5.6 / 5.8px ⇒ 取 .375rem＝6px。
+     🔴 只能寫字面長度：Chrome 156 的 overflow-clip-margin **不吃任何數學函式** ——
+        calc(var(..)+var(..)) 解析通過但 computed 變 0px、max(5px,6px) 直接被丟掉，
+        兩者都不報錯（_tmp 夾具 a〜e 實測：5px→5px、.35rem→5.59px、calc/max→0px）。
+        第一版寫 max(calc(...)) ⇒ 焦點環照樣被裁、畫面零訊號，是 _bh-claims ⑤⑨ 抓到的。 */
+  --bh-ring-room: .375rem;
+
+  /* deferred 艙的佔位值（原站逐字：10px 500px，前面加 auto 讓瀏覽器記住算過的真高） */
+  --bh-defer-size: auto 10px auto 500px;
+}
+
+/* ── room ─────────────────────────────────────────────────── */
+.bh-room,
+.bh-page > header,
+.bh-page > main,
+.bh-page > main > article,
+.bh-older-newer,
+.bh-sidebar__inner {
+  contain: content;
+  overflow-clip-margin: var(--bh-ring-room);
+}
+
+/* ── widget ───────────────────────────────────────────────── */
+.bh-widget,
+.bh-share {
+  contain: layout style;   /* 🔴 不可加 paint —— 放大的圖示會被切成半個（負向控制 widgetpaint）*/
+}
+
+/* ── strip ────────────────────────────────────────────────── */
+.bh-strip {
+  contain: inline-size layout paint;
+  /* inline-size containment 下盒子沒有內在寬度 ⇒ 必須給它一個外在寬度，否則塌成 0 */
+  inline-size: 100%;
+  overflow-x: auto;                /* 裁掉的部分要能捲到（原站沒寫，寬影格整排看不到右半）*/
+  overflow-clip-margin: 0;         /* 捲動容器不吃 clip-margin，寫 0 明示 */
+}
+
+/* ── code：room ＋ inline-size ───────────────────────────────
+   🔴 偏離原站：原站 pre 是 contain: content（room）。本份 390 寬實測 pre 的 min-content 420px
+      把 grid 的 auto 欄撐開、整頁出現橫捲（_bh-claims ⑭ 第一版紅）—— 跟影格條同一個病，
+      所以補 inline-size，讓它「自己捲、不推別人」。
+   ⚠️ 原站同一組規則在 390（mobile 模式）**沒有**溢出，加 inline-size 也不變（_tmp 實測）；
+      而 captures/infrequently/responsive.json 記 390 溢出 31% —— 兩次量測對不上、原因未查。 */
+.bh-code {
+  contain: inline-size layout paint style;
+  overflow-clip-margin: 0;   /* 本身是捲動容器，clip-margin 不適用 */
+}
+
+/* ── deferred ─────────────────────────────────────────────── */
+.bh-page > main > article + article,
+.bh-footnotes,
+.bh-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: var(--bh-defer-size);
+}
+
+/* ── 隔艙的代價二：fixed 被艙接走 ────────────────────────────
+   contain: layout 讓艙成為 position: fixed 子孫的包含塊（_bh-orig D2 實測：
+   article 內的 fixed 探針貼 article 左上；拿掉 article 的 contain 會貼到 main，
+   兩層都拿掉才貼視窗）。
+   🔴 所以艙裡**不准**用 position: fixed 做浮層 —— 一律走 top layer（popover／dialog），
+      top layer 不受祖先 containment 影響（_bh-spec 夾具：fixed 貼宿主、popover 貼視窗）。 */
+.bh-pop {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+}
+
+/* ── 關：只在列印時拆艙 ───────────────────────────────────
+   paint containment 在列印分頁時會讓一篇文章整塊被當成不可分割的繪製單位，
+   deferred 艙在列印時沒有「視窗」可言 ⇒ 列印一律拆掉（原站 @media print 未處理，本份補）。 */
+@media print {
+  .bh-room, .bh-page > header, .bh-page > main, .bh-page > main > article,
+  .bh-older-newer, .bh-sidebar__inner, .bh-code, .bh-strip {
+    contain: none;
+  }
+  .bh-page > main > article + article, .bh-footnotes, .bh-deferred {
+    content-visibility: visible;
+    contain-intrinsic-size: none;
+  }
+}

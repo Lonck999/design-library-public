@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticker Halo — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .kit { max-width: 74rem; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+  .kit h1 { font: 800 var(--sh-h2)/1 var(--sh-font-display); letter-spacing: -.025em; margin: 1rem 0 .5rem; }
+  .kit h2.sec { font: 700 1.5rem/1.2 var(--sh-font); margin: 2.5rem 0 .5rem; }
+  .kit > p, .kit .note { max-width: 48rem; margin: .25rem 0 .75rem; }
+  .kit code { font: .85em var(--sh-font-mono); }
+  .row { display: flex; flex-wrap: wrap; gap: 2.25rem 3rem; align-items: center; padding: 1.75rem 1.25rem; border-radius: var(--sh-radius-card); background: var(--sh-page-2); }
+  .row figure { margin: 0; display: grid; gap: .6rem; justify-items: start; }
+  .row figcaption { font: .8rem/1.3 var(--sh-font-mono); opacity: .9; }
+  .deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.5rem; }
+  .cream { background: var(--sh-cream); color: var(--sh-ink-dark); }
+  .cream figcaption { color: var(--sh-ink-dark); }
+</style>
+</head>
+<body class="sh-page">
+<main class="kit">
+  <h1>Sticker Halo</h1>
+  <p>粗描邊不是用來「描」字，是用來長出一圈跟字同形的光暈：底層字的描邊色＝填色，上面再疊一層 0 描邊的同一串字當墨色 —— 只剩外圈。拆解自 charm.land（Charm），2026-11-15。</p>
+
+  <h2 class="sec">三種畫法對照（同一串字、同一個字級）</h2>
+  <p class="note">左：本份（兩層）。中：<code>data-halo="naive"</code> 把同樣寬的描邊直接畫在墨色字上 —— 描邊置中於字形邊緣，內側一半吃進字裡，字變細、字洞被填。右：<code>data-halo="off"</code> 沒有光暈。</p>
+  <div class="row" id="trio">
+    <!-- C:Trio -->
+    <figure id="trio-halo"><p class="sh-puffy" data-text="Bubble Tea">Bubble Tea</p><figcaption>兩層：外描邊</figcaption></figure>
+    <figure id="trio-naive"><div aria-hidden="true"><p class="sh-puffy" data-text="Bubble Tea" data-halo="naive">Bubble Tea</p></div><figcaption>naive：描邊吃進字</figcaption></figure>
+    <figure id="trio-off"><div aria-hidden="true"><p class="sh-puffy" data-text="Bubble Tea" data-halo="off">Bubble Tea</p></div><figcaption>off：沒有光暈</figcaption></figure>
+    <!-- /C:Trio -->
+  </div>
+
+  <h2 class="sec">光暈＝卡片底色 ⇒ 標題壓到圖上時，挖出一塊卡片色的剪影</h2>
+  <p class="note">在純卡片底上光暈看不見（同色）；標題一碰到上方的圖，光暈就把圖挖開。右邊那張是反事實（光暈關掉），字的下半直接壓在條紋上。</p>
+  <div class="deck" id="cards">
+    <!-- C:Cards -->
+    <a class="sh-card" href="#"><div class="sh-card__art" aria-hidden="true"></div><div class="sh-card__info"><h3 class="sh-puffy" data-text="Lip Gloss">Lip Gloss</h3><ul class="sh-badges"><li><span>Glossiness</span><span>Very</span></li></ul><p>Your terminal style and layout toolkit.</p></div></a>
+    <a class="sh-card" href="#"><div class="sh-card__art" aria-hidden="true"></div><div class="sh-card__info"><h3 class="sh-puffy" data-text="Harmonica">Harmonica</h3><ul class="sh-badges"><li><span>Smooth</span><span>Very</span></li></ul><p>A physics-based animation toolkit.</p></div></a>
+    <a class="sh-card" href="#"><div class="sh-card__art" aria-hidden="true"></div><div class="sh-card__info"><h3 class="sh-puffy" data-text="Lip Gloss" data-halo="off">Lip Gloss</h3><ul class="sh-badges"><li><span>Halo</span><span>Off</span></li></ul><p>反事實：光暈關掉。</p></div></a>
+    <!-- /C:Cards -->
+  </div>
+
+  <h2 class="sec">大一號（data-puff）與墨色</h2>
+  <p class="note">大標題光暈相對細一點（0.1833em vs 0.21em，照原站兩組值）。墨色只開放三種，對奶油光暈都 ≥ 4.5:1。</p>
+  <div class="row" id="inks">
+    <!-- C:Inks -->
+    <figure id="ink-violet"><p class="sh-puffy sh-puffy--puff" data-text="gum">gum</p><figcaption>puff · violet（預設）</figcaption></figure>
+    <figure id="ink-deep"><p class="sh-puffy sh-puffy--puff" data-text="Skate" data-ink="deep">Skate</p><figcaption>puff · deep（墨色＝面板色 ⇒ 挖空）</figcaption></figure>
+    <figure id="ink-night"><p class="sh-puffy sh-puffy--puff" data-text="Glow" data-ink="night">Glow</p><figcaption>puff · night</figcaption></figure>
+    <!-- /C:Inks -->
+  </div>
+
+  <h2 class="sec">按鈕</h2>
+  <div class="row" id="btns">
+    <!-- C:Buttons -->
+    <button type="button" class="sh-btn">Buckle Up</button>
+    <a class="sh-btn" href="#">Get Crush</a>
+    <!-- /C:Buttons -->
+  </div>
+</main>
+</body>
+</html>

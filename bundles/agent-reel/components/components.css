@@ -1,0 +1,859 @@
+/* ══════════════════════════════════════════════════════════════
+   Agent Reel — 元件
+   拆解自 utilitybend.com，擷取 2026-10-02
+   風格分類 ua-generated-ui —— 新分類第 1 份（1/2）
+
+   主張：**控件不是寫出來的，是溢出的東西長出來的。**
+
+   🔴 這一檔是識別度所在。六個區塊、六個機制，
+      每一個都在做同一件事：**把一個事實的唯一真相交還給瀏覽器。**
+
+   ⚠ 選擇器一律雙寫（`.ar-x, [data-comp="x"]`）—— G-2：
+     探針頁用 data-comp，不雙寫 verify.mjs 會報「寫了但沒生效」。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════
+   ① 捲動控件由溢出生成
+   ══════════════════════════════════════════════════════════════
+   一般做法：HTML 放兩顆 <button>，JS 監聽 scroll 算 scrollLeft，
+   到頭了就加 disabled。
+   🔴 問題是「能不能往左捲」這個事實被**複製了一份**到 JS 狀態裡，
+      兩邊靠程式碼保持同步，而同步失敗沒有錯誤訊息 ——
+      只會有一顆看起來能按、按了沒反應的按鈕。
+
+   本份做法：按鈕不在 HTML 裡。
+   實測（_ub-live-2026-10-02.mjs）：
+     .bluesky-feed        scrollWidth 3616 / clientWidth 1312  → 8 個偽元素
+     .photo-reel-carousel scrollWidth 3729 / clientWidth 1312
+   ══════════════════════════════════════════════════════════════ */
+
+.ar-reel, [data-comp="reel"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(78%, 22rem);
+  gap: var(--ar-space-m);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--ar-space-s);
+  padding-block-end: var(--ar-space-2xs);
+  /* 控件要貼在容器的角上，所以容器自己當錨點 */
+  anchor-name: --ar-reel;
+  position: relative;
+  /* 留出控件的高度 —— 它們被 translate 推到容器上方 */
+  margin-block-start: calc(var(--ar-control-size) + var(--ar-space-m));
+}
+
+.ar-reel > *, [data-comp="reel"] > * {
+  scroll-snap-align: start;
+  /* ⚠ scroll-snap-stop: always 是刻意的：少了它，快速滑動會連續飛過
+     好幾張。原站實測有這一行。 */
+  scroll-snap-stop: always;
+}
+
+/* 捲軸本身也上色（原站有，細節但有感） */
+.ar-reel, [data-comp="reel"] {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ar-gray-400) transparent;
+}
+
+@supports (scroll-marker-group: after) {
+  .ar-reel, [data-comp="reel"] {
+    /* 🔴 content 的第二段是給輔助技術的替代文字。
+       偽元素沒有 DOM 節點，掛不上 aria-label ——
+       `content: "" / "slide next"` 的斜線後面就是它的無障礙名稱。
+       ⚠ 少了這一段，螢幕閱讀器會念出一顆沒有名字的按鈕。 */
+    &::scroll-button(inline-start) { content: "" / "slide previous"; }
+    &::scroll-button(inline-end)   { content: "" / "slide next"; }
+
+    &::scroll-button(inline-start),
+    &::scroll-button(inline-end) {
+      position: absolute;
+      position-anchor: --ar-reel;
+      z-index: 2;
+      inline-size: var(--ar-control-size);
+      aspect-ratio: 1;
+      border: 1px solid var(--ar-control-border);
+      border-radius: 50%;
+      background-color: var(--ar-control-bg);
+      background-repeat: no-repeat;
+      background-position: 50%;
+      background-size: var(--ar-control-icon);
+      box-shadow: var(--ar-shadow-subtle);
+      cursor: pointer;
+      /* 🔴 位置由錨定關係算出來，不是寫死的座標。
+         容器變寬變窄、換斷點都不用改這裡。 */
+      top: anchor(end);
+      inset-inline: auto anchor(end);
+      transition: background-color var(--ar-dur) var(--ar-ease),
+                  border-color var(--ar-dur) var(--ar-ease),
+                  box-shadow var(--ar-dur-fast) var(--ar-ease),
+                  opacity var(--ar-dur) var(--ar-ease);
+    }
+
+    /* 推到容器上方：end 按鈕貼右上，start 按鈕再往左一格 */
+    &::scroll-button(inline-end) {
+      translate: calc(-1 * var(--ar-control-gap))
+                 calc(-100% - var(--ar-space-m));
+    }
+    &::scroll-button(inline-start) {
+      translate: calc(-1 * var(--ar-control-gap) - var(--ar-control-step))
+                 calc(-100% - var(--ar-space-m));
+    }
+
+    /* 箭頭用 inline SVG（data URI）—— 不需要字型圖示也不需要外部請求 */
+    &::scroll-button(inline-start) {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 18l-6-6 6-6'/%3E%3C/svg%3E");
+    }
+    &::scroll-button(inline-end) {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E");
+    }
+
+    &::scroll-button(inline-start):not(:disabled):hover,
+    &::scroll-button(inline-end):not(:disabled):hover {
+      background-color: var(--ar-surface-2);
+      border-color: var(--ar-accent-muted);
+      box-shadow: var(--ar-shadow-medium);
+    }
+
+    /* ══ 🔴 整份 bundle 最重要的四行 ══
+       這個 :disabled **不是作者寫的狀態**。
+       UA 從 scrollWidth 與 scrollLeft 直接算出來 ——
+       作者沒有、也無法、也不需要去設定它。
+       所以它永遠不可能跟真實的捲動位置不一致。 */
+    &::scroll-button(inline-start):disabled,
+    &::scroll-button(inline-end):disabled {
+      opacity: .35;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    &::scroll-button(inline-start):focus-visible,
+    &::scroll-button(inline-end):focus-visible {
+      outline: 2px solid var(--ar-focus);
+      outline-offset: var(--ar-focus-offset);
+    }
+  }
+
+  /* 深色下換一支淺色的箭頭（原站的做法：換 stroke 不換結構） */
+  @media (prefers-color-scheme: dark) {
+    .ar-reel, [data-comp="reel"] {
+      &::scroll-button(inline-start) {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8e4df' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 18l-6-6 6-6'/%3E%3C/svg%3E");
+      }
+      &::scroll-button(inline-end) {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8e4df' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E");
+      }
+    }
+  }
+
+  /* ⚠ ::scroll-marker（圓點指示器）是**本份補寫的，原站沒有**。
+     原站 CSS 0 處、實測渲染 0 個 —— 它只用了 ::scroll-button 那一半。
+     補上的理由：那是同一個機制的另一半（標記也由溢出生成、
+     `:target-current` 標出現在在第幾張），放在一起這個維度才完整。
+     🔴 但驗證腳本不對它做任何主張，因為沒有原站的數字可以對。 */
+  .ar-reel--dots, [data-comp="reel-dots"] {
+    scroll-marker-group: after;
+
+    & > *::scroll-marker {
+      content: "";
+      inline-size: var(--ar-space-2xs);
+      aspect-ratio: 1;
+      border: 1px solid var(--ar-control-border);
+      border-radius: 50%;
+      background: transparent;
+      transition: background-color var(--ar-dur) var(--ar-ease);
+    }
+    /* 🔴 :target-current 是「現在停在這一張」—— UA 判定的，不是 JS 設的 */
+    & > *::scroll-marker:target-current {
+      background: var(--ar-accent);
+      border-color: var(--ar-accent);
+    }
+    &::scroll-marker-group {
+      display: flex;
+      gap: var(--ar-space-2xs);
+      justify-content: center;
+      padding-block: var(--ar-space-xs);
+    }
+  }
+}
+
+/* ⚠ 不支援 ::scroll-button 時的退路：
+   拿到的是一個**可以用手指／捲軸／鍵盤捲動的容器**，
+   不是壞掉的版面。這就是為什麼上面整段包在 @supports 裡。
+   🔴 不要在這裡補一組 JS 按鈕 —— 那會把本份在反對的東西加回來。 */
+@supports not (scroll-marker-group: after) {
+  .ar-reel, [data-comp="reel"] {
+    margin-block-start: 0;   /* 沒有控件，不用留空間 */
+  }
+  .ar-reel-fallback-hint, [data-comp="reel-hint"] {
+    display: block;
+    font-size: var(--ar-text-2xs);
+    color: var(--ar-ink-light);
+  }
+}
+.ar-reel-fallback-hint, [data-comp="reel-hint"] { display: none; }
+
+/* ══════════════════════════════════════════════════════════════
+   ② 作用中膠囊的位置由錨定關係算出
+   ══════════════════════════════════════════════════════════════
+   一般做法：JS 量作用中項目的 offsetLeft / offsetWidth，
+   設到膠囊的 transform 與 width 上。
+   🔴 那份量測在字型載入前、視窗縮放時、項目增減時都會過期。
+
+   本份做法：誰是作用中，誰就掛 anchor-name，膠囊貼著錨點。
+   膠囊**不知道**有幾個項目、不知道它們多寬。
+   ══════════════════════════════════════════════════════════════ */
+
+.ar-nav, [data-comp="nav"] {
+  display: flex;
+  align-items: center;
+  gap: var(--ar-space-2xs);
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ar-nav-link, [data-comp="nav-link"] {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--ar-space-2xs) var(--ar-space-s);
+  border-radius: var(--ar-radius-pill);
+  /* 🔴 用 --ar-nav-ink 不是 --ar-accent-strong —— 後者在 dark 更暗（2.59） */
+  color: var(--ar-nav-ink);
+  font-family: var(--ar-font-sans);
+  font-size: var(--ar-text-xs);
+  font-weight: var(--ar-weight-medium);
+  text-decoration: none;
+  position: relative;
+  z-index: 1;
+  transition: color var(--ar-dur-fast) var(--ar-ease);
+}
+
+.ar-nav-link:hover, .ar-nav-link:focus-visible,
+[data-comp="nav-link"]:hover, [data-comp="nav-link"]:focus-visible {
+  color: var(--ar-nav-ink-hover);
+}
+
+@supports (anchor-name: --a) {
+  /* ⚠ `:not(:has(.ar-nav-link:hover))` 是原站的寫法：
+     滑到別的項目時，作用中那個要**讓出**錨點，膠囊才跟著滑鼠走。
+     少了它，hover 與 active 會同時宣告 anchor-name ——
+     🔴 兩個元素掛同一個 anchor-name 時，後面那個贏，
+        於是膠囊的位置變成 DOM 順序決定的，看起來像隨機跳。 */
+  .ar-nav:not(:has(.ar-nav-link:hover)) .ar-nav-link.is-current,
+  .ar-nav .ar-nav-link:is(:hover, :focus-visible),
+  [data-comp="nav"]:not(:has([data-comp="nav-link"]:hover)) [data-comp="nav-link"].is-current,
+  [data-comp="nav"] [data-comp="nav-link"]:is(:hover, :focus-visible) {
+    anchor-name: --ar-pill;
+    background-color: transparent;
+  }
+
+  .ar-nav::before, [data-comp="nav"]::before {
+    content: "";
+    position: absolute;
+    position-anchor: --ar-pill;
+    /* 🔴 四個邊各自貼到錨點的對應邊 —— 位置與尺寸同時解決 */
+    inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+    background: var(--ar-highlight);
+    border-radius: var(--ar-radius-pill);
+    transition: var(--ar-dur-fast);
+  }
+}
+
+/* 退路：沒有錨定定位時，作用中項目自己上底色（看起來不一樣，但能用） */
+@supports not (anchor-name: --a) {
+  .ar-nav-link.is-current, [data-comp="nav-link"].is-current {
+    background: var(--ar-highlight-strong);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ③ 現在讀到哪一節由瀏覽器判定
+   ══════════════════════════════════════════════════════════════
+   一般做法：IntersectionObserver 監看每個 <h2>，
+   進入視窗就把對應的目錄項加上 .active。
+   🔴 問題是「進入視窗」要自己定義（rootMargin 多少？threshold 多少？
+      兩個標題同時在畫面上算哪一個？）—— 那些參數沒有正確答案，
+      而且每次改版面都要重調。
+
+   本份做法：scroll-target-group 讓瀏覽器自己判定，
+   結果用 :target-current 讀。
+   ══════════════════════════════════════════════════════════════ */
+
+.ar-toc, [data-comp="toc"] {
+  font-family: var(--ar-font-sans);
+  font-size: var(--ar-text-xs);
+}
+
+.ar-toc ol, [data-comp="toc"] ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  padding-inline-start: var(--ar-space-xs);
+  max-block-size: 18rem;
+  overflow-y: auto;
+}
+
+.ar-toc a, [data-comp="toc"] a {
+  display: block;
+  padding-block: var(--ar-space-3xs);
+  padding-inline-start: var(--ar-space-2xs);
+  border-inline-start: var(--ar-accent-weight) solid transparent;
+  color: var(--ar-ink-light);
+  text-decoration: none;
+  transition: color var(--ar-dur-fast) var(--ar-ease);
+}
+.ar-toc a:hover, [data-comp="toc"] a:hover { color: var(--ar-link-hover); }
+
+@supports (scroll-target-group: auto) {
+  /* ⚠ 原站用 1ms 動畫把 scroll-target-group 延到首次繪製之後才開 ——
+     避免首屏還沒定位好就判定「現在讀到哪一節」。
+     🔴 這不是 hack 的裝飾，是刻意的時序控制。 */
+  @keyframes ar-init-target-group {
+    0%  { scroll-target-group: none; }
+    to  { scroll-target-group: auto; }
+  }
+  .ar-toc ol, [data-comp="toc"] ol {
+    animation: 1ms .1s both ar-init-target-group;
+  }
+}
+
+/* 🔴 :target-current 是 UA 判定的「現在讀到這一節」 */
+.ar-toc a:target-current, [data-comp="toc"] a:target-current {
+  anchor-name: --ar-toc-active;
+  /* 🔴 文字用 link token 不是 --ar-accent（後者 light 下只有 3.40）。
+     ⚠ 下面那條高亮條仍用 --ar-accent —— 那是**形狀不是文字**，
+       對比門檻不同（非文字圖形是 3:1，而它實算 light 3.40 / dark 5.64 都過）。 */
+  color: var(--ar-link);
+  font-weight: var(--ar-weight-medium);
+  /* 邊框讓位給錨定的高亮條（下面那個偽元素） */
+  border-inline-start-color: transparent;
+}
+
+.ar-toc .ar-toc-scroll, [data-comp="toc"] .ar-toc-scroll {
+  position: relative;
+  overflow: clip;
+}
+
+@supports (anchor-name: --a) {
+  /* 高亮條貼著作用中那一項 —— 同 ② 的機制，換一個軸 */
+  .ar-toc .ar-toc-scroll::before,
+  [data-comp="toc"] .ar-toc-scroll::before {
+    content: "";
+    position: absolute;
+    position-anchor: --ar-toc-active;
+    inline-size: var(--ar-accent-weight);
+    border-radius: var(--ar-radius-pill);
+    background: var(--ar-accent);
+    inset-block-start: anchor(top);
+    inset-block-end: anchor(bottom);
+    inset-inline-start: anchor(left);
+    transition: inset-block-start var(--ar-dur-fast) var(--ar-ease),
+                inset-block-end   var(--ar-dur-fast) var(--ar-ease);
+  }
+}
+
+/* 退路：沒有 :target-current 時用 .is-current（要自己標，但不會壞） */
+.ar-toc a.is-current, [data-comp="toc"] a.is-current {
+  color: var(--ar-link);                       /* 同上：文字用 link token */
+  border-inline-start-color: var(--ar-accent); /* 這條是形狀，用 accent 沒問題 */
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ④ 展開後的高度由瀏覽器量
+   ══════════════════════════════════════════════════════════════
+   一般做法：JS 量 scrollHeight，設成 max-height，動畫結束改回 auto。
+   🔴 問題是那個數字在內容變化（圖片載入、字型換、視窗縮放）後就錯了，
+      而且 max-height 的動畫在內容比預期短時會有一段空白延遲。
+
+   本份做法：interpolate-size: allow-keywords 讓 `auto` 可以內插。
+   ⚠ 配 transition 的 allow-discrete，content-visibility
+     才會一起離散過渡；少了它，內容會在動畫開始的瞬間整塊出現。
+   ══════════════════════════════════════════════════════════════ */
+
+.ar-disclosure, [data-comp="disclosure"] {
+  border: 1px solid var(--ar-surface-border);
+  border-radius: var(--ar-shape-card);
+  background: var(--ar-surface-1);
+  padding-inline: var(--ar-space-s);
+  overflow: clip;   /* 讓 border-radius 裁住 details-content */
+}
+
+.ar-disclosure > summary, [data-comp="disclosure"] > summary {
+  padding-block: var(--ar-space-xs);
+  font-family: var(--ar-font-sans);
+  font-weight: var(--ar-weight-semibold);
+  font-size: var(--ar-text-s);
+  color: var(--ar-ink);
+  cursor: pointer;
+}
+.ar-disclosure > summary:focus-visible,
+[data-comp="disclosure"] > summary:focus-visible {
+  outline: 2px solid var(--ar-focus);
+  outline-offset: var(--ar-focus-offset);
+}
+
+@supports selector(::details-content) {
+  .ar-disclosure, [data-comp="disclosure"] {
+    /* 🔴 這一行讓 `block-size: auto` 變成可內插的值。
+       少了它，下面的 transition 完全沒效果（而且不會報錯）。 */
+    interpolate-size: allow-keywords;
+  }
+
+  .ar-disclosure::details-content,
+  [data-comp="disclosure"]::details-content {
+    block-size: 0;
+    overflow: clip;
+    padding-block-end: 0;
+    transition:
+      block-size var(--ar-dur-slow) var(--ar-ease),
+      padding-block var(--ar-dur-slow) var(--ar-ease),
+      /* ⚠ allow-discrete 必須放在 content-visibility 那一項的最後 */
+      content-visibility var(--ar-dur-slow) var(--ar-ease) allow-discrete;
+  }
+
+  .ar-disclosure[open]::details-content,
+  [data-comp="disclosure"][open]::details-content {
+    block-size: auto;
+    padding-block-end: var(--ar-space-s);
+  }
+
+  /* @starting-style 給「剛被開啟那一瞬間」的起始值 ——
+     沒有它，第一次展開不會有動畫（之後才有），而那個不一致很難 debug */
+  @starting-style {
+    .ar-disclosure[open]::details-content,
+    [data-comp="disclosure"][open]::details-content { block-size: 0; }
+  }
+}
+
+/* 退路：沒有 ::details-content 時就是原生的瞬間展開 —— 可用，只是沒動畫 */
+@supports not selector(::details-content) {
+  .ar-disclosure[open], [data-comp="disclosure"][open] {
+    padding-block-end: var(--ar-space-s);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ⑤ 捲動位置與黏住狀態由容器查詢回答
+   ══════════════════════════════════════════════════════════════
+   一般做法：scroll 事件裡比 getBoundingClientRect().top 跟 0，
+   或者用一個 sentinel 元素配 IntersectionObserver。
+   🔴 前者每一幀都跑 JS，後者要多放一個空元素在 DOM 裡。
+
+   本份做法：問容器自己。
+   ══════════════════════════════════════════════════════════════ */
+
+.ar-sticky, [data-comp="sticky"] {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 11;
+  background: var(--ar-header-bg);
+  border-block-end: 1px solid var(--ar-surface-border);
+  transition: box-shadow var(--ar-dur-slow) var(--ar-ease),
+              border-block-end-color var(--ar-dur-slow) var(--ar-ease);
+}
+
+@supports (container-type: scroll-state) {
+  .ar-sticky, [data-comp="sticky"] { container-type: scroll-state; }
+
+  /* 🔴 「我現在黏住了嗎」—— 瀏覽器回答，不是 JS 算 */
+  @container scroll-state(stuck: top) {
+    .ar-sticky-inner, [data-comp="sticky-inner"] {
+      box-shadow: var(--ar-shadow-stuck);
+    }
+  }
+
+  /* reel 的邊緣遮罩：只在「那一邊真的還能捲」時出現 */
+  .ar-reel, [data-comp="reel"] { container-type: scroll-state; }
+  @container scroll-state(scrollable: left) {
+    .ar-fade-start { opacity: 1; }
+  }
+  @container scroll-state(scrollable: right) {
+    .ar-fade-end { opacity: 1; }
+  }
+
+  /* toc 的上下緣遮罩同理 */
+  .ar-toc ol, [data-comp="toc"] ol { container-type: scroll-state; }
+  @container scroll-state(scrollable: top) {
+    .ar-toc-fade-top { opacity: 1; }
+  }
+  @container scroll-state(scrollable: bottom) {
+    .ar-toc-fade-bottom { opacity: 1; }
+  }
+}
+
+.ar-fade-start, .ar-fade-end,
+.ar-toc-fade-top, .ar-toc-fade-bottom {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity var(--ar-dur-slow) var(--ar-ease);
+}
+.ar-fade-start, .ar-fade-end {
+  inset-block: 0;
+  inline-size: var(--ar-fade);
+}
+.ar-fade-start {
+  inset-inline-start: 0;
+  background: linear-gradient(to right, var(--ar-control-fade), transparent);
+}
+.ar-fade-end {
+  inset-inline-end: 0;
+  background: linear-gradient(to left, var(--ar-control-fade), transparent);
+}
+.ar-toc-fade-top, .ar-toc-fade-bottom {
+  inset-inline: 0;
+  block-size: var(--ar-fade);
+}
+.ar-toc-fade-top {
+  inset-block-start: 0;
+  background: linear-gradient(to bottom, var(--ar-page), transparent);
+}
+.ar-toc-fade-bottom {
+  inset-block-end: 0;
+  background: linear-gradient(to top, var(--ar-page), transparent);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ⑥ 淺／深由 UA 解析 —— 見 tokens/colors.css
+   ══════════════════════════════════════════════════════════════
+   這個機制沒有自己的元件，它住在每一個 token 裡。
+   `color-scheme: light dark` ＋ `light-dark()`，
+   `prefers-color-scheme` 用 0 次。
+
+   🔴 原生控件（捲軸、焦點環、表單預設樣式）也跟著 color-scheme 走 ——
+      這是 `.dark` class 那套做法拿不到的東西：
+      class 只能改你寫到的元素，color-scheme 改的是 UA 自己畫的部分。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════
+   一般元件（按鈕／卡片／面板等）
+   ══════════════════════════════════════════════════════════════ */
+
+/* ---------- 按鈕 ----------
+   🔴 漸層的三個參數都是 @property 宣告過的自訂屬性。
+      過渡的是**屬性本身**，不是 background-image（後者不可內插）。
+      這是原站的做法，實測 transition 裡確實列著 --_btn-stop-1 等。 */
+@property --ar-btn-s1 { syntax: "<color>"; inherits: false; initial-value: #39233F; }
+@property --ar-btn-s2 { syntax: "<color>"; inherits: false; initial-value: #713674; }
+@property --ar-btn-a  { syntax: "<angle>"; inherits: false; initial-value: 180deg; }
+
+.ar-btn, [data-comp="button"],
+.ar-btn-primary, [data-comp="button-primary"],
+.ar-btn-outline, [data-comp="button-outline"] {
+  --ar-btn-s1: var(--ar-btn-stop-1);
+  --ar-btn-s2: var(--ar-btn-stop-2);
+  --ar-btn-a: 180deg;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ar-space-xs);
+  padding: var(--ar-space-xs) var(--ar-space-s);
+  /* 🔴 三圓一方 —— 不是 pill。四角都圓就不是這個站了。 */
+  border-radius: var(--ar-shape-btn);
+  border: 1px solid var(--ar-btn-border);
+  background: linear-gradient(var(--ar-btn-a), var(--ar-btn-s1), var(--ar-btn-s2));
+  color: var(--ar-btn-ink);
+  font-family: var(--ar-font-sans);
+  font-size: var(--ar-text-xs);
+  font-weight: var(--ar-weight-semibold);
+  letter-spacing: .01em;
+  line-height: 1.33;
+  text-decoration: none;
+  cursor: pointer;
+  isolation: isolate;
+  position: relative;
+  transition: --ar-btn-s1 var(--ar-dur-slow) var(--ar-ease),
+              --ar-btn-s2 var(--ar-dur-slow) var(--ar-ease),
+              --ar-btn-a  var(--ar-dur) var(--ar-ease),
+              border-color var(--ar-dur) var(--ar-ease),
+              color var(--ar-dur-fast) var(--ar-ease);
+}
+
+.ar-btn:hover, [data-comp="button"]:hover,
+.ar-btn-primary:hover, [data-comp="button-primary"]:hover {
+  --ar-btn-s1: var(--ar-btn-hover-stop-1);
+  --ar-btn-s2: var(--ar-btn-hover-stop-2);
+  --ar-btn-a: 160deg;          /* 角度也動 —— 漸層會像轉了一下 */
+  border-color: var(--ar-accent-muted);
+}
+
+.ar-btn-primary, [data-comp="button-primary"] {
+  --ar-btn-s1: var(--ar-accent-strong);
+  --ar-btn-s2: var(--ar-accent-darkest);
+  /* 🔴 on-accent 不是 ink-inverse —— 底在兩種模式下都是深色（實算 2.00 → 6.64） */
+  color: var(--ar-on-accent);
+  border-color: var(--ar-accent-strong);
+}
+
+.ar-btn-outline, [data-comp="button-outline"] {
+  --ar-btn-s1: transparent;
+  --ar-btn-s2: transparent;
+  background: var(--ar-surface-0);
+  /* 🔴 用 link token 不是 --ar-accent（後者 light 只有 3.40） */
+  color: var(--ar-link);
+  border-color: var(--ar-accent-muted);
+}
+
+/* ⚠ :disabled 是**本份補寫的** —— 原站只有 ::scroll-button:disabled 有規則，
+   一般按鈕沒有。延伸過來的理由是一致性，但標明不是實測值。 */
+.ar-btn:disabled, [data-comp="button"]:disabled,
+.ar-btn-primary:disabled, [data-comp="button-primary"]:disabled {
+  --ar-btn-s1: var(--ar-disabled);
+  --ar-btn-s2: var(--ar-disabled);
+  color: var(--ar-ink-light);
+  border-color: var(--ar-disabled);
+  cursor: default;
+  opacity: .6;
+}
+
+/* 🔴 焦點環用 outline 不用 box-shadow。
+   ⚠ 這是**偏離原站的刻意選擇**，不是實測值：
+     原站用雙層 box-shadow（#161420 2px ＋ accent 4px），
+     而 box-shadow 在 forced-colors: active 下會被整個移除
+     → 鍵盤使用者完全看不到焦點，而且一般模式下看不出來（沉默失敗）。
+     這個坑 contrast-yield 與 nhs-forced 兩份都踩過並寫進 AGENT-LESSONS，
+     所以這裡用 outline ＋ offset 做出同樣的雙層視覺。 */
+.ar-btn:focus-visible, [data-comp="button"]:focus-visible,
+.ar-btn-primary:focus-visible, [data-comp="button-primary"]:focus-visible,
+.ar-btn-outline:focus-visible, [data-comp="button-outline"]:focus-visible,
+.ar-link:focus-visible, [data-comp="link"]:focus-visible {
+  outline: 2px solid var(--ar-focus);
+  outline-offset: var(--ar-focus-offset);
+}
+
+/* ---------- 卡片 / 面板 / 圖框 ----------
+   🔴 缺角的位置是形狀語言的一部分：卡片缺**左下**、鏡像卡缺**左上**。
+      ⚠ border-radius 四值順序是 TL TR BR BL —— 我第一版寫成「缺右下」是錯的。
+      成對出現時看起來像一組（原站的 .article-preview 就是這樣排的）。 */
+.ar-card, [data-comp="card"] {
+  background: var(--ar-surface-card);
+  color: var(--ar-ink);
+  border: 1px solid var(--ar-gray-200);
+  border-radius: var(--ar-shape-card);
+  padding: var(--ar-space-m);
+  box-shadow: var(--ar-shadow-subtle);
+  corner-shape: var(--ar-corner, round);
+  transition: border-color var(--ar-dur) var(--ar-ease),
+              box-shadow var(--ar-dur) var(--ar-ease);
+}
+.ar-card:hover, [data-comp="card"]:hover {
+  border-color: var(--ar-accent-muted);
+  box-shadow: var(--ar-shadow-medium);
+}
+.ar-card--mirror { border-radius: var(--ar-shape-mirror); }
+
+.ar-panel, [data-comp="panel"] {
+  background: var(--ar-surface-2);
+  color: var(--ar-ink);
+  border: 1px solid var(--ar-surface-border);
+  border-radius: var(--ar-shape-surface);
+  padding: var(--ar-space-m);
+  corner-shape: var(--ar-corner, round);
+}
+
+.ar-figure, [data-comp="figure"] {
+  background: var(--ar-surface-0);
+  color: var(--ar-ink-light);
+  border-radius: var(--ar-shape-card);
+  padding: var(--ar-space-2xs);
+  margin: 0;
+  overflow: clip;
+}
+.ar-figure img, [data-comp="figure"] img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: calc(var(--ar-radius-2xl) - var(--ar-space-2xs));
+}
+
+/* ---------- 警示 ----------
+   ⚠ 本份補寫：原站 CSS 有 --p-color-alert-* 那一組（所以顏色不是我編的），
+     但首頁沒有渲染警示元件，「用在哪」是本份的安排。 */
+.ar-alert, [data-comp="alert"] {
+  background: var(--ar-surface-1);
+  color: var(--ar-ink);
+  border: 1px solid var(--ar-surface-border);
+  border-inline-start: var(--ar-accent-weight) solid var(--ar-support);
+  border-radius: var(--ar-radius-md);
+  padding: var(--ar-space-s);
+}
+.ar-alert--warning { border-inline-start-color: var(--ar-warning); }
+.ar-alert--error   { border-inline-start-color: var(--ar-error); }
+
+/* ---------- 標章 ---------- */
+.ar-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--ar-space-3xs) var(--ar-space-xs);
+  border-radius: var(--ar-shape-badge);
+  border: 1px solid var(--ar-gray-300);
+  background: var(--ar-surface-2);
+  color: var(--ar-ink-light);
+  font-family: var(--ar-font-sans);
+  font-size: var(--ar-text-2xs);
+  font-weight: var(--ar-weight-medium);
+}
+.ar-badge.is-active {
+  background: var(--ar-accent-strong);
+  border-color: var(--ar-accent-strong);
+  color: var(--ar-on-accent);     /* 🔴 同上：底在兩種模式下都深 */
+}
+
+/* ---------- 表單 ----------
+   ⚠ **本份補寫**：原站首頁沒有表單控制項（只有一個搜尋框）。
+     這組 :focus-visible / :user-invalid 樣式是依本份
+     「狀態由瀏覽器判定」的立場延伸寫的，**不是實測值**。
+     🔴 驗證腳本不對它做任何主張。
+     （真正要拆表單狀態的那個維度是 form-stateful，不是這裡。） */
+.ar-field, [data-comp="input"] {
+  display: block;
+  inline-size: 100%;
+  padding: var(--ar-space-xs);
+  border: 1px solid var(--ar-surface-border);
+  border-radius: var(--ar-radius-md);
+  background: var(--ar-surface-0);
+  color: var(--ar-ink);
+  font-family: var(--ar-font-sans);
+  font-size: var(--ar-text-s);
+  /* color-scheme 已經讓原生控件跟著主題走，這裡只補 accent-color */
+  accent-color: var(--ar-accent);
+  transition: border-color var(--ar-dur) var(--ar-ease);
+}
+.ar-field:focus-visible, [data-comp="input"]:focus-visible {
+  outline: 2px solid var(--ar-focus);
+  outline-offset: var(--ar-focus-offset);
+  border-color: var(--ar-accent-muted);
+}
+.ar-field:user-invalid, [data-comp="input"]:user-invalid {
+  border-color: var(--ar-error);
+}
+
+/* ---------- 連結 ---------- */
+.ar-link, [data-comp="link"] {
+  color: var(--ar-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  transition: color var(--ar-dur-fast) var(--ar-ease);
+}
+.ar-link:hover, [data-comp="link"]:hover { color: var(--ar-link-hover); }
+.ar-link:visited, [data-comp="link"]:visited { color: var(--ar-link-visited); }
+
+/* ---------- 對話框 ---------- */
+.ar-dialogue, [data-comp="dialogue"] {
+  background: var(--ar-surface-1);
+  color: var(--ar-ink);
+  border: 1px solid var(--ar-surface-border);
+  border-radius: var(--ar-shape-surface);
+  padding: var(--ar-space-m);
+  box-shadow: var(--ar-shadow-elevated);
+  corner-shape: var(--ar-corner, round);
+}
+dialog.ar-dialogue::backdrop { background: #000000CC; }
+
+/* ---------- 跳至主要內容 ---------- */
+.ar-skip {
+  position: absolute;
+  inset-block-start: var(--ar-space-2xs);
+  inset-inline-start: var(--ar-space-2xs);
+  z-index: 50;
+  padding: var(--ar-space-2xs) var(--ar-space-s);
+  border-radius: var(--ar-shape-btn);
+  /* 🔴 未聚焦狀態的顏色要明寫 —— G-6 的「對比 1」坑踩過兩次 */
+  background: var(--ar-accent-strong);
+  color: var(--ar-on-accent);     /* 🔴 不是 ink-inverse：light 下只有 2.00 */
+  font-family: var(--ar-font-sans);
+  font-size: var(--ar-text-xs);
+  font-weight: var(--ar-weight-semibold);
+  text-decoration: none;
+  translate: 0 -200%;
+  transition: translate var(--ar-dur) var(--ar-ease);
+}
+.ar-skip:focus-visible {
+  translate: 0 0;
+  outline: 2px solid var(--ar-focus);
+  outline-offset: var(--ar-focus-offset);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   減少動態
+   ══════════════════════════════════════════════════════════════
+   ⚠ 原站有 prefers-reduced-motion 區塊，但只蓋 view-transition
+     與 atmosphere 動畫。本份擴及六個機制的全部 transition ——
+     **那是立場延伸，不是實測值。**
+
+   🔴 但 snap 與捲動行為要留著：
+      它們不是動畫，是捲動的機制。拿掉會讓 ① 的控件按了沒有定位效果。
+   ══════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .ar-reel, [data-comp="reel"],
+  .ar-nav::before, [data-comp="nav"]::before,
+  .ar-toc .ar-toc-scroll::before,
+  .ar-btn, [data-comp="button"],
+  .ar-card, [data-comp="card"],
+  .ar-sticky, [data-comp="sticky"],
+  .ar-fade-start, .ar-fade-end,
+  .ar-toc-fade-top, .ar-toc-fade-bottom {
+    transition-duration: .01ms !important;
+  }
+  .ar-disclosure::details-content,
+  [data-comp="disclosure"]::details-content {
+    transition-duration: .01ms !important;
+  }
+  @supports (scroll-marker-group: after) {
+    .ar-reel, [data-comp="reel"] {
+      &::scroll-button(inline-start),
+      &::scroll-button(inline-end) {
+        transition-duration: .01ms !important;
+      }
+    }
+  }
+  .ar-toc ol, [data-comp="toc"] ol { animation-duration: .01ms !important; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   強制色彩模式
+   ══════════════════════════════════════════════════════════════
+   ⚠ 本份補寫（原站沒有 forced-colors 區塊）。
+   🔴 理由不是「順手加無障礙」，是本份有一個**特有的風險**：
+      ① 的控件是偽元素，而它的箭頭是 background-image（SVG data URI）。
+      forced-colors 下背景圖不受系統色控制 ——
+      深色系統色底下會出現一個深灰箭頭，看不見。
+      所以這裡把箭頭換成系統色可控的畫法並明確指定系統色。
+   ══════════════════════════════════════════════════════════════ */
+@media (forced-colors: active) {
+  @supports (scroll-marker-group: after) {
+    .ar-reel, [data-comp="reel"] {
+      &::scroll-button(inline-start),
+      &::scroll-button(inline-end) {
+        border-color: ButtonBorder;
+        background-color: ButtonFace;
+        background-image: none;
+        forced-color-adjust: none;
+        color: ButtonText;
+      }
+      &::scroll-button(inline-start):disabled,
+      &::scroll-button(inline-end):disabled {
+        border-color: GrayText;
+        opacity: 1;              /* opacity 不足以表達 disabled，改用系統灰 */
+      }
+    }
+  }
+  .ar-nav::before, [data-comp="nav"]::before { background: Highlight; }
+  .ar-toc .ar-toc-scroll::before { background: Highlight; }
+  .ar-card, [data-comp="card"],
+  .ar-panel, [data-comp="panel"] {
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+  .ar-btn:focus-visible, [data-comp="button"]:focus-visible,
+  .ar-link:focus-visible, [data-comp="link"]:focus-visible,
+  .ar-field:focus-visible, [data-comp="input"]:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: var(--ar-focus-offset);
+  }
+}

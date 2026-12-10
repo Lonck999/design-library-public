@@ -1,0 +1,120 @@
+/* ══════════════════════════════════════════════════════════════
+   Radix Input — 色彩 token
+   拆解自 www.radix-ui.com（Radix UI 官方站），擷取 2026-10-08。
+   風格分類 input-capability —— 新分類第 1 份（1/2）
+
+   ⚠️ 顏色**不是**這一份的識別度所在（識別度在「介面怎麼知道你用什麼在操作它」）。
+      但色彩層仍須忠實還原，否則 verify.mjs 的色差比對會對不上。
+
+   ── 一個與本份主張直接相關的色彩決定 ─────────────────────────
+   🔴 原站的 (pointer: coarse) 回饋色用的是 **alpha 色**（--gray-a4 / --accent-a4）
+      而不是實色。理由不是美觀，是機制：
+
+        outline: .75em solid var(--accent-a4);
+        outline-offset: -0.6em;
+
+      那個 outline 畫在元件**自己的邊界內側**，所以它會疊在元件底色上面。
+      用實色會把底下的文字蓋掉；用 alpha 才能「透出下層」形成光暈。
+      ⇒ 所以本 bundle 的 `--ri-a*` 系列必須是 alpha，不可換成解析後的實色。
+
+   ⚠️ G-16／G-59 的教訓：alpha 在工具鏈裡最容易被丟掉（色彩解析丟 alpha ＝
+      把好的報成壞的）。這裡刻意把 alpha 值寫在 token 名字裡（a3/a4/a6），
+      讓它在 grep 時就看得出來。
+
+   ── 實測來源 ──────────────────────────────────────────────────
+   captures/radix-input/computed.json（936 個 CSS 變數）
+   頁面底色 #111113 / 文字 #EEEEEE，實測對比 16.26
+   accent 候選 #2F62FF（原站 solid 按鈕底色，實測 contrastOnPageBg 3.87）
+
+   🔴 關於 #2F62FF 的 3.87：它只用在**大面積底色配白字**，
+      不是當小字的前景色。按鈕上的白字對它的對比是另一個數字（見下），
+      而 3.87 是「這個藍對頁面底色」的對比 —— 兩者不可混用（G-69）。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: dark light;
+
+  /* ── 中性階（原站 --gray-* 的對應，實色）────────────────────── */
+  --ri-gray-1:  #111113;   /* 頁面底 —— 實測 pageBackground */
+  --ri-gray-2:  #18191b;
+  --ri-gray-3:  #212225;
+  --ri-gray-4:  #272a2d;
+  --ri-gray-6:  #35373a;
+  --ri-gray-8:  #4f5255;
+  --ri-gray-11: #b0b4ba;
+  --ri-gray-12: #eeeeee;   /* 正文 —— 實測 pageInk，對比 16.26 */
+
+  /* ── 🔴 alpha 階：(pointer: coarse) 的按壓光暈專用 ──────────────
+        不可換成實色，理由見檔頭。a4 是原站用在 :active 的那一階。 */
+  --ri-gray-a3: rgb(255 255 255 / 0.06);
+  --ri-gray-a4: rgb(255 255 255 / 0.09);
+  --ri-gray-a6: rgb(255 255 255 / 0.15);
+
+  --ri-accent-9:  #2F62FF;  /* solid 按鈕底色（實測） */
+  --ri-accent-10: #3E63DD;  /* 第二候選，hover 時的加深 */
+  --ri-accent-11: #9EB1FF;  /* accent 文字色 —— 實測對比 9.15，可承載小字 */
+  --ri-accent-a3: rgb(47 98 255 / 0.18);
+  --ri-accent-a4: rgb(47 98 255 / 0.26);
+  --ri-accent-a6: rgb(47 98 255 / 0.38);
+
+  --ri-danger-11: #FF9592;  /* 實測色票，用於錯誤文字 */
+
+  /* ── 語意層（元件只引用這一層）───────────────────────────────── */
+  --ri-page-bg:        var(--ri-gray-1);
+  --ri-surface-bg:     var(--ri-gray-2);
+  --ri-surface-bg-alt: var(--ri-gray-3);
+  --ri-border:         var(--ri-gray-6);
+  --ri-border-strong:  var(--ri-gray-8);
+  --ri-text:           var(--ri-gray-12);
+  --ri-text-muted:     var(--ri-gray-11);
+  --ri-link:           var(--ri-accent-11);
+
+  --ri-solid-bg:       var(--ri-accent-9);
+  --ri-solid-bg-hover: var(--ri-accent-10);
+  --ri-solid-text:     #ffffff;
+
+  /* 🔴 按壓回饋色 —— 名字裡保留 press 而不是 active，
+        因為它只在粗指標下存在（細指標用 hover 的底色變化代替）。 */
+  --ri-press-halo:        var(--ri-gray-a4);
+  --ri-press-halo-accent: var(--ri-accent-a4);
+
+  --ri-focus-ring: var(--ri-accent-11);
+}
+
+/* ── 淺色（原站有雙主題，probe-theme 實測 dualTheme: true，819 個變數兩套）──
+      🔴 用 light-dark() 不另開 @media：本 bundle 的焦點在輸入能力，
+      色彩層不該再增加一層分支讓人分不清哪個條件在管什麼。 */
+@media (prefers-color-scheme: light) {
+  :root {
+    --ri-gray-1:  #ffffff;
+    --ri-gray-2:  #f9f9fb;
+    --ri-gray-3:  #f0f0f3;
+    --ri-gray-4:  #e8e8ec;
+    --ri-gray-6:  #dddde3;
+    --ri-gray-8:  #c7c7d0;
+    --ri-gray-11: #60646c;
+    --ri-gray-12: #1c2024;
+
+    --ri-gray-a3: rgb(0 0 0 / 0.05);
+    --ri-gray-a4: rgb(0 0 0 / 0.08);
+    --ri-gray-a6: rgb(0 0 0 / 0.14);
+
+    /* 🔴 淺色主題的 accent 文字色：原本寫 #3451b2（Radix 同一階的淺色值），
+          但 audit-render 實測 `.ri-badge--accent` 的對比只有 3.95 < 4.5。
+
+          根因是**疊色**：badge 的底是 `--ri-accent-a6`
+          （rgb(47 98 255 / 0.38)）疊在白底上，合成後是 rgb(176 195 255)
+          —— 那是一個相當亮的淡藍，不是白色。
+          ⚠️ 若只算「#3451b2 對白底」會得到 8.4（看起來很安全），
+             而真正承載文字的底色是那個淡藍。
+             🔴 G-69 同形：「對比夠高」不等於「對的那個顏色算過」。
+
+          實算（python，兩個方向都算）：
+            #3451b2 對 badge 底 rgb(176 195 255) = 4.08  ✗
+            #2c42a0 對 badge 底                  = 5.05  ✓
+            #2c42a0 對頁面白底                   = 8.77  ✓
+          ⚠️ G-40：3.95 與 4.5 只差一點，但不合格就是不合格，不調門檻。 */
+    --ri-accent-11: #2c42a0;
+    --ri-danger-11: #c62a2f;
+  }
+}

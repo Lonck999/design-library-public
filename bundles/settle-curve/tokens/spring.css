@@ -1,0 +1,68 @@
+/* ══════════════════════════════════════════════════════════════
+   Settle Curve — 彈簧曲線 token（本份識別度）
+   拆解自 clerk.com 首頁，擷取 2026-11-11。風格分類 spring-eased 第 1 份。
+
+   > 曲線不是挑出來的，是彈簧算出來的。
+
+   🔴 每一條 linear() 都是**逐字從原站抄來的停點**，不是我算的：
+      出處欄 [css] ＝ captures/clerk/styles.css 的 Tailwind 任意值工具類
+                    （選擇器裡留著原始參數，例 .motion-safe:[transition:opacity_spring(0.08,0)]）
+             [inline] ＝ captures/clerk/page.html 元素的 style 屬性（首頁真的在動的是這一批）
+   🔴 「spring(…)」欄：[css] 是原站寫在選擇器裡的參數；[inline] 原站沒寫參數，
+      是 scripts/_spring-fit-2026-11-11.py 用彈簧解析解格點反推的最接近值（誤差欄為最大偏差）。
+      反推的那幾條**參數是推的、停點是抄的**。
+
+   模型（驗過 11/11 條 [css]，最大誤差 0.0021）：
+     ω0 = 2π ÷ (1.2 × visualDuration)，ζ = 1 − bounce，質量 1
+     x(t) = 1 − e^(−ζω0t)[cos(ωd t) + (ζω0/ωd) sin(ωd t)]   （ζ=1 時退化成臨界阻尼）
+   ⚠ transition 的時長（--se-dur-*）比 visualDuration 長：多出來的那段是「收尾到靜止」，
+     原站時長一律落在 0.05s 的整數倍（0.2／0.25／0.35／0.4／0.6）—— 收尾判準未查出。
+
+   名稱 ｜ 時長 ｜ 回彈 ｜ 峰值   ｜ spring(…)              ｜ 出處
+   quick        .2s   無    1.0000   (0.08, 0)               [css]    出現／淡入的 scale＋opacity
+   quick-bounce .2s   有    1.0460   (0.12, 0.3)             [css]    group-hover 時圖示跳一下
+   fade         .35s  無    1.0000   ≈(0.150, 0.00) 誤差.0002 [inline] Copy prompt 的字 opacity/filter/scale
+   press        .3s   有    1.0098   ≈(0.145, 0.19) 誤差.0032 [inline] 按鈕按壓（--prompt-press）
+   std          .35s  無    1.0000   (175ms)                 [css]    寬度／位移
+   std-bounce   .35s  有    1.0222   ≈(0.195, 0.23) 誤差.0033 [inline] 頭像泡泡疊的 transform
+   slow         .6s   無    1.0000   (0.3, 0)                [css]    手風琴 grid-template-rows
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --se-dur-quick: .2s;
+  --se-ease-quick: linear(0 0%, 0.6409 16.6667%, 0.9317 33.3333%, 0.9892 50%, 0.9984 66.6667%, 0.9998 83.3333%, 1 100%);
+
+  --se-dur-quick-bounce: .2s;
+  --se-ease-quick-bounce: linear(0 0%, 0.5115 16.6667%, 0.9515 33.3333%, 1.046 50%, 1.0232 66.6667%, 1.0025 83.3333%, 1 100%);
+
+  --se-dur-fade: .35s;
+  --se-ease-fade: linear(0, 0.3049, 0.6506, 0.8453, 0.936, 0.9746, 0.9902, 0.9963, 0.9986, 0.9995, 1, 1);
+
+  --se-dur-press: .3s;
+  --se-ease-press: linear(0, 0.3763, 0.782, 0.9614, 1.0079, 1.0098, 1.0045, 1.0012, 1.0001, 1);
+
+  --se-dur-std: .35s;
+  --se-ease-std: linear(0, .2466, .5674, .7783, .8933, .9507, .9778, .9902, .9958, .9982, .9992, 1);
+
+  --se-dur-std-bounce: .35s;
+  --se-ease-std-bounce: linear(0 0%, 0.2312 9.09091%, 0.5856 18.1818%, 0.8388 27.2727%, 0.9684 36.3636%, 1.0154 45.4545%, 1.0222 54.5455%, 1.0156 63.6364%, 1.0079 72.7273%, 1.0028 81.8182%, 1.0004 90.9091%, 1 100%);
+
+  --se-dur-slow: .6s;
+  --se-ease-slow: linear(0 0%, 0.1061 5.26316%, 0.3018 10.5263%, 0.4922 15.7895%, 0.6466 21.0526%, 0.7613 26.3158%, 0.8422 31.5789%, 0.8975 36.8421%, 0.9342 42.1053%, 0.9582 47.3684%, 0.9737 52.6316%, 0.9836 57.8947%, 0.9898 63.1579%, 0.9937 68.4211%, 0.9961 73.6842%, 0.9976 78.9474%, 0.9985 84.2105%, 0.9991 89.4737%, 1 94.7368%, 1 100%);
+
+  /* 原站 Tailwind 的 --default-transition-timing-function；只當 linear() 不支援時的退路（見檔尾）*/
+  --se-ease-fallback: cubic-bezier(.4, 0, .2, 1);
+}
+
+/* 🔴 本份加的（原站沒寫）：不支援 linear() 的瀏覽器（Chrome < 113、Safari < 17.2）
+   整條 transition 宣告會被丟掉 ⇒ 連過渡都沒有。改成退回原站的預設 cubic-bezier。 */
+@supports not (transition-timing-function: linear(0, 1)) {
+  :root {
+    --se-ease-quick: var(--se-ease-fallback);
+    --se-ease-quick-bounce: var(--se-ease-fallback);
+    --se-ease-fade: var(--se-ease-fallback);
+    --se-ease-press: var(--se-ease-fallback);
+    --se-ease-std: var(--se-ease-fallback);
+    --se-ease-std-bounce: var(--se-ease-fallback);
+    --se-ease-slow: var(--se-ease-fallback);
+  }
+}

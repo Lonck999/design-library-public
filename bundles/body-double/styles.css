@@ -1,0 +1,21 @@
+/* ══════════════════════════════════════════════════════════════
+   Body Double — 單一入口
+   拆解自 astro.build（Astro 官網首頁），擷取 2026-10-23。
+   風格分類 metric-matched-fallback —— 第 2 份（2/2）
+
+   > 替身只改「跟正式字型不一樣」的那幾項。
+   > 等寬對等寬，字寬本來就一樣 —— size-adjust 寫了也是 100%。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/fonts.css          🔴 本份識別度全在這裡：正式字型 ＋ 4 個替身 ＋ 3 條堆疊
+   2. tokens/colors.css         單一深色主題（原站沒有淺色）
+   3. tokens/scale.css          間距、圓角、字級（行高一律寫明）
+   4. components/layout.css     基礎元素與版面
+   5. components/components.css 按鈕、卡片、程式碼、徽章、三欄對照（教學元件）
+   ══════════════════════════════════════════════════════════════ */
+
+@import url("tokens/fonts.css");
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("components/components.css");

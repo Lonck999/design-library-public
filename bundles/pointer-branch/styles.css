@@ -1,0 +1,36 @@
+/* ══════════════════════════════════════════════════════════════
+   Pointer Branch — 單一入口
+   拆解自 base-ui.com（Base UI 官方文件站），擷取 2026-10-09。
+   風格分類 input-capability —— 第 2 份（2/2）
+
+   > 每一條依賴 hover 的樣式，都必須有一條「不能 hover 時」的對應寫法。
+   > 不是少給效果，是換一條路徑。
+
+   ── 載入順序（有意義，不可調換）────────────────────────────────
+   1. tokens/colors.css   色彩（互動層必須成對兩階 c1/c2）
+   2. tokens/scale.css    尺標 / 圓角 / 動態 / 字體
+   3. components/layout.css    基礎元素與版面（不碰能力）
+   4. components/components.css 元件基線（不碰能力）
+   5. 🔴 tokens/input.css  **能力分支 —— 必須最後載入**
+
+   🔴 input.css 放在最後，與第 1 份（radix-input）相反，這是刻意的：
+
+      radix-input 的 input.css 定義 token，元件讀 token
+        ⇒ 必須**先**載入（元件要用到那些值）
+
+      本份的 input.css 寫的是**元件選擇器的分支規則**
+      （`.pb-btn:hover`、`.pb-item` 的 grid-template-columns…）
+        ⇒ 必須**後**載入，否則同特異性之下
+          components.css 的基線會蓋掉分支
+
+   ⚠️ 這個順序錯了會**完全靜默** —— 分支規則還在 CSSOM 裡、
+      驗證器看得到它們，只是永遠不生效（G-121 的形狀）。
+      🔴 本 bundle 的驗證腳本因此有一條「量 computed 值」的斷言，
+         不只是「規則存在」。
+   ══════════════════════════════════════════════════════════════ */
+
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("components/components.css");
+@import url("tokens/input.css");

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- ⚠ 刻意不寫 data-theme：讓 CSS 的 prefers-color-scheme 決定初始主題。 -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oat Punk — 首頁範例</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  /* ⚠ 同 .ds-section：只設上下，不要用簡寫把 container 的左右內距歸零 */
+  .hero { padding-top: var(--space-4xl); padding-bottom: var(--space-3xl); }
+  .hero-grid { display: grid; gap: var(--space-xl); align-items: start; }
+  @media (min-width: 880px) { .hero-grid { grid-template-columns: 1.4fr .6fr; } }
+  .hero .ds-display { max-width: 11em; }
+  .stat { border: var(--line-base) solid var(--color-line);
+    box-shadow: var(--shadow-hard); background: var(--color-surface);
+    padding: var(--space-lg); }
+  .stat b { display: block; font-family: var(--font-display); font-weight: 400;
+    font-size: 40px; line-height: 1; margin-bottom: var(--space-xs); }
+  .stats { display: grid; gap: var(--space-lg);
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .strip { background: var(--color-ink); color: var(--color-bg);
+    padding: var(--space-md) 0; overflow: hidden; }
+  .strip span { font-family: var(--font-display); font-size: 20px;
+    text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
+</style>
+</head>
+<body>
+<a class="ds-skip" href="#main">跳至主要內容</a>
+<div id="topbar"></div>
+
+<main id="main">
+  <section class="hero ds-container">
+    <div class="hero-grid">
+      <div>
+        <p class="ds-caps">OAT DRINK · SINCE 1994</p>
+        <p class="ds-display op-slide">IT'S LIKE MILK BUT MADE FOR HUMANS</p>
+        <p class="ds-lead">我們也不知道為什麼你會讀到這裡。既然來了，
+          這是一罐用燕麥做的飲料，就這樣。</p>
+        <div class="ds-row" style="margin-top:var(--space-lg)" id="cta"></div>
+      </div>
+      <div id="hero-panel"></div>
+    </div>
+  </section>
+
+  <div class="strip"><div class="ds-container">
+    <span>零圓角 · 硬邊落影 · 字重 400 · 方格紙 7% · 黑白為骨架 ·</span>
+  </div></div>
+
+  <section class="ds-section ds-container">
+    <h2>這套系統的四條規則</h2>
+    <div class="ds-cards" style="margin-top:var(--space-lg)" id="rules"></div>
+  </section>
+
+  <section class="ds-section ds-container">
+    <h2>數字</h2>
+    <div class="stats" style="margin-top:var(--space-lg)" id="stats"></div>
+  </section>
+
+  <section class="ds-section ds-container ds-container--text">
+    <h2>文案語氣</h2>
+    <p class="ds-copy">Oatly 的文案是它品牌的一半，這套系統的語氣規則比視覺還嚴格：
+      <strong>自嘲、不推銷</strong>。不寫「最好的燕麥奶」，
+      寫「我們也不知道為什麼你會讀到這裡」。</p>
+    <p class="ds-copy">句子可以不完整。破折號、括號、突然轉折都可以。
+      標籤用全大寫 —— 像商品標示而非導覽。</p>
+    <p class="ds-copy"><strong>分寸拿捏：可以很吵、不能很假。</strong>
+      所有玩笑都建立在「產品資訊講得清楚」之上。</p>
+  </section>
+
+  <section class="ds-section ds-container ds-container--text">
+    <h2>訂閱</h2>
+    <div class="ds-stack" style="margin-top:var(--space-md)" id="form"></div>
+  </section>
+</main>
+
+<div id="footer"></div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var O = OatPunk, $ = function (s) { return document.querySelector(s); };
+
+  $('#topbar').innerHTML = O.Topbar({
+    brand: 'OAT PUNK',
+    links: [{ text: 'Products', href: '#' }, { text: 'Sustainability', href: '#' },
+            { text: 'About', href: '#' }],
+    action: { text: 'BUY NOW', href: '#' }
+  });
+  document.body.insertAdjacentHTML('beforeend',
+    O.ThemeToggle({ className: 'op-theme-toggle--fixed' }));
+
+  $('#cta').innerHTML =
+    O.Button({ label: 'FIND IN STORE', variant: 'primary', href: '#' }) +
+    O.Button({ label: 'READ THE LABEL', href: '#' });
+
+  $('#hero-panel').innerHTML = O.Panel({
+    raw: true,
+    content: '<p class="ds-caps" style="margin-top:0">INGREDIENTS</p>' +
+      '<p class="ds-copy" style="margin:0">燕麥（水、燕麥 10%）、菜籽油、' +
+      '磷酸鈣、碳酸鈣、碘化鉀。就這些。沒有你唸不出來的東西。</p>'
+  });
+
+  $('#rules').innerHTML = [
+    { title: '零圓角', body: '沒有 2px、沒有 4px。硬邊是骨架，一有圓角就軟掉。', tag: 'RULE 01' },
+    { title: '硬邊落影', body: '2px 2px 0 0，沒有 blur 沒有透明度。像貼紙疊在紙上。', tag: 'RULE 02', tagVariant: 'peach' },
+    { title: '字重 400', body: 'Archivo Black 本身就很粗。加 700 會變成模糊的假粗體。', tag: 'RULE 03' },
+    { title: '方格紙 7%', body: '線要淡到幾乎看不見。一旦加深就變成試算表。', tag: 'RULE 04', tagVariant: 'peach' }
+  ].map(function (c) { return O.Card(c); }).join('');
+
+  $('#stats').innerHTML = [
+    ['73%', '比牛奶少的碳排放'],
+    ['10%', '燕麥含量'],
+    ['1994', '第一罐誕生'],
+    ['0', '你唸不出來的成分']
+  ].map(function (s) {
+    return '<div class="stat"><b>' + s[0] + '</b>' +
+           '<span class="ds-caps">' + s[1] + '</span></div>';
+  }).join('');
+
+  $('#form').innerHTML =
+    O.Field({ label: 'YOUR EMAIL', type: 'email', placeholder: 'hello@example.com' }) +
+    O.Button({ label: 'SIGN ME UP', variant: 'primary' });
+
+  $('#footer').innerHTML = O.Footer({
+    text: 'OAT PUNK — 拆解自 oatly.com（2026-08-22）'
+  });
+})();
+</script>
+</body>
+</html>

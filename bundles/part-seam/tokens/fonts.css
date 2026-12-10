@@ -1,0 +1,33 @@
+/* ══════════════════════════════════════════════════════════════
+   Part Seam — 字型
+   原站自架（/modules/contrib/red_hat_shared_libs/dist/fonts/），本份逐檔內嵌 latin 子集：
+     red-hat-display-var.woff2  Red Hat Display（wght 300–900）  30,672 bytes
+     red-hat-text-var.woff2     Red Hat Text   （wght 300–700）  30,096 bytes
+   name table：Copyright 2024 The Red Hat Project Authors（github.com/RedHatOfficial/RedHatFont）
+             授權 URL https://api.example.com
+   授權全文 assets/fonts/OFL-RedHat.txt（取自該 repo 的 LICENSE）：SIL OFL 1.1，
+   🔴 **Reserved Font Name「Red Hat」** ⇒ 只能散布未修改的檔案；改字形／子集化後
+      就不可再叫 Red Hat。本份**原封不動**（就是原站送出的那兩個檔），未再子集化、未改名。
+   原站 family 名有兩種寫法（RedHatDisplay 與 "Red Hat Display"），stack 兩個都列，照抄。
+   ══════════════════════════════════════════════════════════════ */
+@font-face {
+  font-family: "Red Hat Display";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: fallback;   /* 原站逐字 */
+  src: url("../assets/fonts/red-hat-display-var.woff2") format("woff2");
+  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Red Hat Text";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: fallback;
+  src: url("../assets/fonts/red-hat-text-var.woff2") format("woff2");
+  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --ps-font-display: RedHatDisplay, "Red Hat Display", Helvetica, Arial, sans-serif;
+  --ps-font-text: RedHatText, "Red Hat Text", Helvetica, Arial, sans-serif;
+}

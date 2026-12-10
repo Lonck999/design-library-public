@@ -1,0 +1,75 @@
+/* ══════════════════════════════════════════════════════════════
+   Genko Cell — 基礎元素與橫排版面（原站 contents.css 逐字）
+   原站的頁面主體是**橫排**的企業站；直排只出現在一個區塊。這份照實：
+   橫排是地，直排是島（components/genko.css）。
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+  margin: 0;
+  background: var(--gc-paper);
+  color: var(--gc-ink);
+  font-family: var(--gc-font-sans);   /* 原站 body 逐字 */
+  font-size: 1rem;
+  line-height: 1.6;                   /* 原站 html,body 逐字 */
+}
+p { margin: 0 0 1.25em; line-height: 1.6; }   /* 原站逐字 */
+a { color: var(--gc-ink); text-decoration: underline; }
+a:hover { text-decoration: none; }
+input, select, textarea { font-family: var(--gc-font-form); font-weight: 500; font-size: 1rem; }
+
+/* 標題：明朝、細（400）、212.5%，下緣一條 46×4 的黑槓（原站 h2::before 逐字）。
+   英文大標＋日文小標的組合（RECRUIT／採用情報）：原站 h2 span { display:block; font-size: 53% } */
+h1, h2 { font-family: var(--gc-font-serif); font-weight: 400; }
+h1 { font-size: 2.5rem; margin: 0 0 .75em; }
+.gc-h2 {
+  position: relative;
+  margin: 0 0 1.5em;
+  font-size: var(--gc-text-h2);
+  line-height: 1.3;
+  letter-spacing: .08em;
+}
+.gc-h2::before {
+  content: ""; position: absolute; inset-block-end: -5px; inset-inline-start: 0;
+  inline-size: 46px; block-size: 4px; background: var(--gc-ink);
+}
+.gc-h2.gc-center { text-align: center; }
+.gc-h2.gc-center::before { inset-inline: 0; margin-inline: auto; }
+.gc-h2 > span { display: block; padding-block-start: .2em; font-size: 53%; font-family: var(--gc-font-sans); letter-spacing: .1em; }
+
+.gc-container { max-inline-size: 1000px; margin-inline: auto; padding-inline: var(--gc-space-3); }
+.gc-section { margin-block-end: var(--gc-space-6); }
+
+/* 頁首：原站固定 header 疊在照片上；本份沒有照片，改成白底一條細線 */
+.gc-header { border-block-end: 1px solid var(--gc-line); }
+.gc-header__inner { display: flex; align-items: stretch; justify-content: space-between; min-block-size: 64px; }
+.gc-logo { display: flex; align-items: center; font-family: var(--gc-font-serif); font-size: 1.5rem; letter-spacing: .15em; text-decoration: none; color: var(--gc-ink); }
+.gc-nav { display: flex; gap: var(--gc-space-4); align-items: center; font-size: .875rem; }
+.gc-nav a { text-decoration: none; }
+.gc-nav a:hover { text-decoration: underline; }
+/* 原站右端那塊純黑實心方塊（雑誌・書籍・Web）——全頁唯一的高對比錨點 */
+.gc-badge { display: flex; align-items: center; padding-inline: var(--gc-space-4); background: var(--gc-ink); color: var(--gc-paper); font-size: .8125rem; text-decoration: none; }
+
+.gc-footer { background: var(--gc-night); color: var(--gc-on-night); padding-block: var(--gc-space-5); font-size: .875rem; }
+.gc-footer a { color: inherit; text-decoration: none; }
+.gc-footer a:hover { text-decoration: underline; }
+.gc-footer__nav { display: flex; flex-wrap: wrap; gap: var(--gc-space-3) var(--gc-space-5); list-style: none; padding: 0; margin: 0 0 var(--gc-space-4); }
+.gc-footer small { display: block; color: #bdbdbd; }  /* palette #BDBDBD；#111 上 10.33 */
+
+/* 焦點：原站沒有自訂 :focus-visible（瀏覽器預設）。加法：2px 黑框＋2px 白隔，黑底白底都看得到。
+   用 outline 不用 box-shadow —— forced-colors 下 box-shadow 會被拿掉。 */
+:focus-visible { outline: 2px solid var(--gc-ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--gc-paper); }
+.gc-footer :focus-visible, .gc-badge:focus-visible { outline-color: var(--gc-paper); box-shadow: 0 0 0 2px var(--gc-ink); }
+
+/* 原站 min-width: 1040px（html, body, #header 逐字）＝ 沒有手機版，窄螢幕整頁橫向捲。
+   🔴 本份不照抄這條：直排島在窄寬時改成**整塊可橫向捲動**，頁面其他部分照常回流。
+      見 components/genko.css 之後的 .gc-stage 窄寬規則。 */
+@media (max-width: 47.99rem) {
+  .gc-header__inner { flex-wrap: wrap; }
+  .gc-nav { flex-wrap: wrap; padding-block: var(--gc-space-2); }
+  .gc-stage { overflow-x: auto; text-align: end; }   /* 直排從右起讀 ⇒ 窄寬時靠右、往左捲 */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

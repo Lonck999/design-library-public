@@ -1,0 +1,25 @@
+/* Focus Step — 字級、間距、區塊尺寸 */
+:root {
+  --fs-font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --fs-font-body: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --fs-h1: clamp(2.75rem, 3.9vw, 3.5rem);   /* 原站 1440 寬 56px、手機約 44px */
+  --fs-h2: 2.5rem;
+  --fs-h3: 1.25rem;                          /* journal 卡片標題 20/22 */
+  --fs-body: 1rem;                           /* 16/25.6 */
+  --fs-lede: 1.125rem;                       /* hero 說明 18/31.5 */
+  --fs-caps: .6875rem;                       /* 公告列、頁尾小標 11px 大寫 */
+  --fs-ls-caps: .14em;                       /* --at-ls-caps */
+  --fs-gutter: clamp(16px, 4vw, 56px);       /* --at-gutter */
+  --fs-col-gap: clamp(12px, 2vw, 32px);      /* --at-col-gap */
+  --fs-max: 1480px;                          /* --container-max-width */
+  --fs-header-h: 68px;                       /* --at-header-h */
+  --fs-radius: 2px;                          /* --at-radius */
+  --fs-ease: cubic-bezier(.2, .7, .2, 1);    /* --at-ease */
+  --fs-dur: .45s;
+  /* 框的尺寸（焦點以外的另一半：框由版面決定）*/
+  --fs-hero-h: calc(100svh - 72px);          /* .nova-hero--screen：100svh − 72px（_fs-orig 1440×900 量到 828）*/
+  --fs-band-h: 70vh;                         /* .nova-hero--gradient min-height（900 高 → 630）*/
+  --fs-carousel-h: 620px;                    /* 原站輪播 inline height；≤768px 改 300px（見 layout.css）*/
+  --fs-ar-product: 4 / 5;                    /* --product-image-ratio */
+  --fs-ar-story: 16 / 9;                     /* journal 卡片（_fs-orig 量到 1.778）*/
+}

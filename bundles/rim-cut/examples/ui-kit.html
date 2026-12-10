@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rim Cut — UI kit（mask-ringed）</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../components/components.bundle.js" defer></script>
+</head>
+<body>
+<div class="rc-wrap">
+  <header class="rc-head">
+    <a class="rc-logo" href="#"><span class="rc-logo__mark" aria-hidden="true"></span>Rim Cut</a>
+    <nav class="rc-nav" aria-label="Primary">
+      <a href="#palette">Palette</a><a href="#cards">Cards</a><a href="#tiles">Stories</a><a href="#widths">Widths</a><a href="#tokens">Tokens</a>
+    </nav>
+    <a class="rc-btn" href="#">Download</a>
+  </header>
+
+  <main>
+    <section class="rc-hero">
+      <a class="rc-pill rc-rim rc-rim--fall rc-rim--soft" href="#"><span class="rc-pill__dot" aria-hidden="true"></span>Introducing ring tokens</a>
+      <h1 class="rc-h1">Every edge is a cut-out ring</h1>
+      <p class="rc-lede">No border here. A gradient fills a pseudo-element, its padding is the ring width, and two mask layers cancel out the middle.</p>
+      <div class="rc-cta"><a class="rc-btn" href="#">Download for Mac</a><a class="rc-btn rc-btn--ghost rc-rim rc-rim--edge" href="#tokens">Read the tokens</a></div>
+    </section>
+
+    <section id="palette" aria-label="Command palette">
+      <div class="rc-surface rc-rim rc-rim--edge">
+        <div class="rc-surface__search"><span aria-hidden="true">⌕</span><span>Search for apps and commands…</span></div>
+        <ul class="rc-surface__list" role="listbox" tabindex="0" aria-label="Commands" aria-activedescendant="cmd-1">
+          <li class="rc-cmd rc-rim rc-rim--fall rc-rim--faint rc-rim--selected" role="option" id="cmd-1" aria-selected="true"><span class="rc-cmd__icon" aria-hidden="true"></span>Sync linear tasks<span class="rc-cmd__meta">Command</span></li>
+          <li class="rc-cmd rc-rim rc-rim--fall rc-rim--faint rc-rim--selected" role="option" id="cmd-2" aria-selected="false"><span class="rc-cmd__icon" aria-hidden="true"></span>Clipboard History<span class="rc-cmd__meta">Command</span></li>
+          <li class="rc-cmd rc-rim rc-rim--fall rc-rim--faint rc-rim--selected" role="option" id="cmd-3" aria-selected="false"><span class="rc-cmd__icon" aria-hidden="true"></span>Window Management<span class="rc-cmd__meta">Extension</span></li>
+          <li class="rc-cmd rc-rim rc-rim--fall rc-rim--faint rc-rim--selected" role="option" id="cmd-4" aria-selected="false"><span class="rc-cmd__icon" aria-hidden="true"></span>Search Emoji &amp; Symbols<span class="rc-cmd__meta">Command</span></li>
+        </ul>
+        <div class="rc-surface__foot"><span>Open Command <span class="rc-kbd">↵</span></span><span>Actions <span class="rc-kbd">⌘</span> <span class="rc-kbd">K</span></span></div>
+      </div>
+    </section>
+
+    <section class="rc-section" aria-labelledby="seg-h">
+      <h2 class="rc-h2" id="seg-h">One mask, many states</h2>
+      <p class="rc-sub">The selected tab gets the falling ring at .2 opacity. JavaScript only writes <code class="rc-mono">aria-selected</code>; the ring reads it.</p>
+      <div class="rc-seg" role="tablist" aria-label="Plan">
+        <button class="rc-rim rc-rim--fall rc-rim--soft rc-rim--selected" role="tab" id="t-a" aria-controls="p-a" aria-selected="true">Free</button>
+        <button class="rc-rim rc-rim--fall rc-rim--soft rc-rim--selected" role="tab" id="t-b" aria-controls="p-b" aria-selected="false" tabindex="-1">Pro</button>
+        <button class="rc-rim rc-rim--fall rc-rim--soft rc-rim--selected" role="tab" id="t-c" aria-controls="p-c" aria-selected="false" tabindex="-1">Team</button>
+      </div>
+      <div class="rc-seg-panel" role="tabpanel" id="p-a" aria-labelledby="t-a">Free — clipboard history, window management, snippets.</div>
+      <div class="rc-seg-panel" role="tabpanel" id="p-b" aria-labelledby="t-b" hidden>Pro — AI commands, cloud sync, unlimited history.</div>
+      <div class="rc-seg-panel" role="tabpanel" id="p-c" aria-labelledby="t-c" hidden>Team — shared snippets and quicklinks.</div>
+    </section>
+
+    <section class="rc-section" id="cards" aria-labelledby="cards-h">
+      <h2 class="rc-h2" id="cards-h">Cards keep their ring</h2>
+      <p class="rc-sub">Diagonal paint, always on. The ring inherits each card's radius — 30px wide, 20px narrow — which border-image cannot do.</p>
+      <div class="rc-cards">
+        <article class="rc-card rc-rim rc-rim--diag rc-card--wide"><div class="rc-card__icon" aria-hidden="true"></div><h3>Radius follows the host</h3><p><code class="rc-mono">border-radius: inherit</code> on the ring. Change the card radius token and the ring follows without a second number.</p></article>
+        <article class="rc-card rc-rim rc-rim--diag"><div class="rc-card__icon" aria-hidden="true"></div><h3>Paint is a token</h3><p>Four gradients copied from the source, chosen by modifier class.</p></article>
+        <article class="rc-card rc-rim rc-rim--diag"><div class="rc-card__icon" aria-hidden="true"></div><h3>Clicks go through</h3><p>The ring layer has <code class="rc-mono">pointer-events: none</code>.</p></article>
+        <article class="rc-card rc-rim rc-rim--diag"><div class="rc-card__icon" aria-hidden="true"></div><h3>Forced colors</h3><p>The ring is switched off and the host draws a system-colour outline instead.</p></article>
+        <article class="rc-card rc-rim rc-rim--diag"><div class="rc-card__icon" aria-hidden="true"></div><h3>No layout cost</h3><p>The ring is absolutely positioned; padding belongs to the pseudo-element, not the host.</p></article>
+      </div>
+    </section>
+
+    <section class="rc-section" id="tiles" aria-labelledby="tiles-h">
+      <h2 class="rc-h2" id="tiles-h">Stories reveal a ring on hover</h2>
+      <p class="rc-sub">At rest a 1px solid line. On hover or keyboard focus the line goes transparent and the sheen ring fades in over it — a border cannot transition to a gradient, a separate layer can.</p>
+      <div class="rc-tiles">
+        <a class="rc-tile rc-rim rc-rim--sheen rc-rim--reveal" href="#"><span class="rc-tile__face" aria-hidden="true"></span>Replaced three apps<span class="rc-tile__who">Product designer</span></a>
+        <a class="rc-tile rc-rim rc-rim--sheen rc-rim--reveal" href="#"><span class="rc-tile__face" aria-hidden="true"></span>My launcher for everything<span class="rc-tile__who">Staff engineer</span></a>
+        <a class="rc-tile rc-rim rc-rim--sheen rc-rim--reveal" href="#"><span class="rc-tile__face" aria-hidden="true"></span>Snippets saved my week<span class="rc-tile__who">Support lead</span></a>
+        <a class="rc-tile rc-rim rc-rim--sheen rc-rim--reveal" href="#"><span class="rc-tile__face" aria-hidden="true"></span>Window layouts on a key<span class="rc-tile__who">Data scientist</span></a>
+      </div>
+    </section>
+
+    <section class="rc-section" id="widths" aria-labelledby="widths-h">
+      <h2 class="rc-h2" id="widths-h">Same mask, four widths</h2>
+      <p class="rc-sub">Only <code class="rc-mono">--rc-rim-w</code> changes. The last one also swaps the paint for an accent gradient.</p>
+      <div class="rc-widths">
+        <div class="rc-width rc-width--1 rc-rim rc-rim--edge">1px</div>
+        <div class="rc-width rc-width--2 rc-rim rc-rim--edge">2px</div>
+        <div class="rc-width rc-width--4 rc-rim rc-rim--diag">4px</div>
+        <div class="rc-width rc-width--8 rc-width--accent rc-rim">8px · accent</div>
+      </div>
+    </section>
+
+    <section class="rc-section" aria-labelledby="fade-h">
+      <h2 class="rc-h2" id="fade-h">Two fades, intersected</h2>
+      <p class="rc-sub">The other compositing operator: a horizontal and a vertical fade combined with <code class="rc-mono">intersect</code>, so the right and bottom edges dissolve together.</p>
+      <div class="rc-visual rc-fade" aria-hidden="true">
+        <div class="rc-chat">
+          <div class="rc-bubble rc-bubble--me">Summarise today's pull requests</div>
+          <div class="rc-bubble">Four merged, two waiting for review. The mask refactor touches nine rules and collapses them into one.</div>
+          <div class="rc-bubble rc-bubble--me">Which ones still hard-code their gradient?</div>
+          <div class="rc-bubble">None after this change — every ring reads <code class="rc-mono">--rc-rim-paint</code>.</div>
+          <div class="rc-bubble rc-bubble--me">Ship it.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rc-section" id="tokens" aria-labelledby="tok-h">
+      <h2 class="rc-h2" id="tok-h">Ring tokens</h2>
+      <div class="rc-scroll">
+        <table class="rc-table">
+          <thead><tr><th scope="col">Token</th><th scope="col">Default</th><th scope="col">Set by</th></tr></thead>
+          <tbody>
+            <tr><td><code>--rc-rim-w</code></td><td><code>1px</code></td><td>Host (width demo), tile reads it for its solid border</td></tr>
+            <tr><td><code>--rc-rim-paint</code></td><td><code>var(--rc-rim-edge)</code></td><td><code>.rc-rim--edge / --diag / --sheen / --fall</code></td></tr>
+            <tr><td><code>--rc-rim-on</code></td><td><code>1</code></td><td><code>.rc-rim--faint</code> (.09), <code>.rc-rim--soft</code> (.2)</td></tr>
+            <tr><td><code>--rc-rim-alpha</code></td><td>unset → <code>--rc-rim-on</code></td><td><code>.rc-rim--reveal</code> (0 until hover/focus), <code>.rc-rim--selected</code> (0 until aria-selected)</td></tr>
+            <tr><td><code>--rc-host-bw</code></td><td>unset → <code>0px</code></td><td>Hosts with their own solid border (tile)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rc-foot">Rim Cut · decomposed from <a href="https://api.example.com/">raycast.com</a> · Inter (OFL)</footer>
+</div>
+</body>
+</html>

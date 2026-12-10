@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #C83A2A;
+  --color-secondary: #0F66AE;
+  --color-tertiary: #E34432;
+  --color-neutral: #5E6A6C;
+  --color-background: #FEFDFC;
+  --color-text: #25221E;
+  --color-ink: #25221E;
+  --color-muted: #5E6A6C;
+  --color-surface: #F9F7F6;
+  --color-surfaceAlt: #F4FBF7;
+  --color-border: #E5E3E1;
+  --color-onPrimary: #FFFFFF;
+  --color-focus: #1F60C2;
+  --rounded-s: 6px;
+  --rounded-m: 8px;
+  --rounded-l: 15px;
+  --rounded-full: 9999px;
+  --space-base: 4px;
+  --space-s4: 4px;
+  --space-s8: 8px;
+  --space-s12: 12px;
+  --space-s16: 16px;
+  --space-s24: 24px;
+  --space-s32: 32px;
+  --space-s48: 48px;
+  --space-s64: 64px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #FEFDFC;
+  color: #25221E;
+  font-family: ""Helvetica Neue", Helvetica, Arial, sans-serif", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 31.5px;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: ""Helvetica Neue", Helvetica, Arial, sans-serif", system-ui, sans-serif; font-size: 55px; font-weight: 600; line-height: 63.25px; }
+[data-typo="h2"] { font-family: ""Helvetica Neue", Helvetica, Arial, sans-serif", system-ui, sans-serif; font-size: 32px; font-weight: 600; line-height: 40px; }
+[data-typo="h3"] { font-family: ""Helvetica Neue", Helvetica, Arial, sans-serif", system-ui, sans-serif; font-size: 18px; font-weight: 600; line-height: 25.2px; }
+[data-typo="p"] { font-family: ""Helvetica Neue", Helvetica, Arial, sans-serif", system-ui, sans-serif; font-size: 18px; font-weight: 400; line-height: 31.5px; }
+[data-typo="body"] { font-family: ""Helvetica Neue", Helvetica, Arial, sans-serif", system-ui, sans-serif; font-size: 18px; font-weight: 400; line-height: 31.5px; }
+[data-comp="button-primary"] { background-color: #C83A2A; color: #FFFFFF; border-radius: 8px; padding: 9px 14px; }
+[data-comp="card"] { background-color: #FFFFFF; color: #25221E; border-radius: 15px; padding: 24px; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+/* 行數已經是 token 的兩條 */
+._highlightedExcerpt_3jp5z_116 { --lines: 5; -webkit-line-clamp: var(--lines);
+  block-size: calc(var(--lines) * var(--font-size) * var(--line-height)); display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+._FeatureCard_1nppj_1 { --line-clamp-count: 4; }
+._FeatureCard_1nppj_1 h3, ._FeatureCard_1nppj_1 p { -webkit-line-clamp: var(--line-clamp-count); -webkit-box-orient: vertical; display: -webkit-box; overflow: hidden; }
+._FeatureCard_1nppj_1 h3 { --line-clamp-count: 1; }
+
+/* 其餘寫死的 7 條（節選） */
+.blog-card-paragraph { text-wrap: balance; -webkit-line-clamp: 2; … }
+._card_w937s_1 ._text_w937s_43 ._description_w937s_74 { -webkit-line-clamp: 3; … }
+.setup-description { text-overflow: ellipsis; -webkit-line-clamp: 3; … }
+
+/* 單行：用 inline-size: 100px ＋ flex: 1 1 0 繞過 flex 子項的 min-width:auto */
+._adjacent_171l3_65 ._title_171l3_23 { white-space: nowrap; text-overflow: ellipsis; flex: 1 1 0%; inline-size: 100px; overflow: hidden; }
+
+
+:root { --cs-lines-label: 1; --cs-lines-blurb: 2; --cs-lines-summary: 3; --cs-lines-feature: 4; --cs-lines-excerpt: 5; }
+.cs-ellipsis { min-inline-size: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cs-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines, 2); line-clamp: var(--lines, 2); overflow: hidden; }
+.cs-clamp--reserve { min-block-size: calc(var(--lines, 2) * 1lh); }
+.cs-clamp[data-expanded="true"] { -webkit-line-clamp: unset; line-clamp: none; }
+.cs-breakable { overflow-wrap: anywhere; }
+.cs-card--blurb .cs-card__body { --lines: var(--cs-lines-blurb); }
+.cs-task__body { flex: 1; min-inline-size: 0; }
+.cs-task__date { flex: none; }
+@media print { .cs-clamp { -webkit-line-clamp: unset; line-clamp: none; display: block; } .cs-ellipsis { white-space: normal; overflow: visible; } }
+
+/* 探針槽位 */
+.cs-btn, .btn, [data-comp="button"] { background: #c83a2a; color: #fff; border-radius: 8px; padding: 9px 14px; font-weight: 600; }
+.cs-btn:active { transform: scale(.97); }
+.cs-card, .card, [data-comp="card"] { background: #fff; border: 1px solid rgba(37, 34, 30, .12); border-radius: 15px; padding: 24px; box-shadow: 0 1px 0 #25221e0a; }
+.cs-card:hover { box-shadow: 0 6px 24px 0 #0000003d; }
+:focus-visible { outline: 2px solid #1f60c2; outline-offset: 2px; }
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#C83A2A"></i><b>primary</b><code>#C83A2A</code></div>
+<div class="sw"><i style="background:#0F66AE"></i><b>secondary</b><code>#0F66AE</code></div>
+<div class="sw"><i style="background:#E34432"></i><b>tertiary</b><code>#E34432</code></div>
+<div class="sw"><i style="background:#5E6A6C"></i><b>neutral</b><code>#5E6A6C</code></div>
+<div class="sw"><i style="background:#FEFDFC"></i><b>background</b><code>#FEFDFC</code></div>
+<div class="sw"><i style="background:#25221E"></i><b>text</b><code>#25221E</code></div>
+<div class="sw"><i style="background:#25221E"></i><b>ink</b><code>#25221E</code></div>
+<div class="sw"><i style="background:#5E6A6C"></i><b>muted</b><code>#5E6A6C</code></div>
+<div class="sw"><i style="background:#F9F7F6"></i><b>surface</b><code>#F9F7F6</code></div>
+<div class="sw"><i style="background:#F4FBF7"></i><b>surfaceAlt</b><code>#F4FBF7</code></div>
+<div class="sw"><i style="background:#E5E3E1"></i><b>border</b><code>#E5E3E1</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>onPrimary</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#1F60C2"></i><b>focus</b><code>#1F60C2</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">p</span><span data-typo="p">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button-primary</span><span data-comp="button-primary" class="chip">button-primary</span></div>
+<div class="row"><span class="label">card</span><span data-comp="card" class="chip">card</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transit Sequence — 內頁</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<div class="ts-content">
+
+  <!-- 🔴 同一組頁首，同樣的 class。
+       差別只有一個：<html> 沒有 .ts-home，
+       所以站名從 50% 寬變成固定 200px。
+       那段寬度差就是轉場要跨過去的距離 —— 沒有寫任何動畫。 -->
+  <header class="ts-header">
+    <div class="ts-title">
+      <a class="ts-site-title" href="./home.html">Transit&nbsp;Sequence</a>
+      <div class="ts-split ts-copy-split">
+        <button type="button" class="ts-button ts-split__main">訂閱</button>
+        <button type="button" class="ts-button ts-split__toggle"
+                popovertarget="ts-sub-menu" aria-haspopup="menu"
+                aria-label="更多訂閱方式">▾</button>
+        <div popover id="ts-sub-menu" role="menu" class="ts-split__menu">
+          <button class="ts-split__item" role="menuitem" type="button">用 RSS 訂閱</button>
+          <button class="ts-split__item" role="menuitem" type="button">用 Email 訂閱</button>
+          <button class="ts-split__item" role="menuitem" type="button">複製網址</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+</div>
+
+<!-- 滿版色帶：用 margin-inline: calc(50% - 50vw) 破出容器，
+     但 padding-inline 把文字拉回來。兩行是一組。 -->
+<div class="ts-band">
+  <p class="ts-meta">2026-09-25 · 檢視轉場</p>
+  <h1>位移是推導出來的</h1>
+</div>
+
+<div class="ts-content">
+  <article class="ts-article">
+
+    <p>
+      如果你是從首頁點過來的，剛才那 0.45 秒裡發生的事是這樣的：
+      瀏覽器在離開前對整頁拍了一張快照，到達新頁面後再拍一張，
+      然後比對兩張快照上<strong>同名的元素</strong>在哪裡，
+      自己算出中間的位移並補上動畫。
+    </p>
+
+    <p>
+      CSS 裡沒有任何一行寫「站名要從左上縮到 200px」。
+      寫的只有 <code>view-transition-name: ts-site-title</code> ——
+      一個身分標籤。位置的差異是版面本來就有的，
+      轉場只是把它<em>顯示出來</em>。
+    </p>
+
+    <h2>為什麼要把預設動畫關掉</h2>
+
+    <p>
+      預設行為是舊快照淡出、新快照淡入。
+      對站名來說那是錯的 —— 它並沒有被換掉，它只是變小了。
+      所以 <code>::view-transition-old()</code> 與
+      <code>::view-transition-new()</code> 都寫了
+      <code>animation: none !important</code>：
+      兩張快照都維持不透明，各自被拉伸到群組的當前尺寸。
+    </p>
+
+    <p>
+      於是看到的不是交叉淡化，是<strong>一個東西在變形</strong>。
+      這就是「同一批東西換了位置」與「兩張圖互換」的全部差別。
+    </p>
+
+    <blockquote class="ts-quote">
+      <p>
+        判準：形狀會變的用「變形」（關掉淡化），
+        只有位置變的用「位移」（保留淡化）。
+      </p>
+      <cite>components/transitions.css</cite>
+    </blockquote>
+
+    <h2>訂閱鈕為什麼沒關掉淡化</h2>
+
+    <p>
+      因為它在兩頁上長得一模一樣，只有位置略有不同。
+      形變對它沒有意義，單純位移＋淡化反而更乾淨。
+      同一份系統裡兩種處理並存，是因為它們回答的是不同的問題。
+    </p>
+
+    <h2>格線那一層</h2>
+
+    <p>
+      首頁的卡片不可能一張一張命名 —— 名字必須唯一，
+      而卡片數量是動態的。<code>view-transition-class</code>
+      解的就是這件事：給整群一個分類，
+      用 <code>::view-transition-group(.ts-grid-cell)</code> 一次設定。
+    </p>
+
+    <p>
+      ⚠ 注意選擇器裡的那個點。<code>(.ts-grid-cell)</code> 是 class，
+      <code>(ts-site-title)</code> 是 name。
+      長得幾乎一樣但不通用，寫錯就靜默失效。
+    </p>
+
+    <h2>如果你的瀏覽器不支援</h2>
+
+    <p>
+      那你剛才看到的就是一般的換頁，沒有任何異常。
+      跨文件轉場在 MDN 上仍標記為
+      <strong>Limited availability</strong>（不是 Baseline），
+      而同文件的 <code>startViewTransition()</code>
+      是 <strong>Baseline 2025</strong>。
+      兩者支援度不同，不能一起講。
+    </p>
+
+    <p>
+      降級本身就是可用的狀態，所以這份系統不附 polyfill，也不該附。
+    </p>
+
+    <p><a href="./home.html">← 回首頁，看它縮回去</a></p>
+
+  </article>
+</div>
+
+<div class="ts-content">
+  <footer class="ts-footer">
+    <p class="ts-legal">
+      Transit Sequence｜拆解自 chriscoyier.net，擷取 2026-09-25。
+      這是設計語言的重建，不是原站的副本。
+    </p>
+  </footer>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>TransitSequence.enhance();</script>
+</body>
+</html>

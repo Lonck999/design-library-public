@@ -1,0 +1,137 @@
+/* ══════════════════════════════════════════════════════════════
+   Pointer Branch — 色彩
+   拆解自 base-ui.com（Base UI 官方文件站），擷取 2026-10-09。
+   風格分類 input-capability —— 第 2 份（2/2）
+
+   ── 為什麼色彩在這一份「不是識別度」────────────────────────────
+   本份的主題是「介面依輸入裝置能力分支」，而**能力分支不改變顏色角色**，
+   只改變哪一層互動狀態被接上（hover 還是 active）。
+   所以色彩只需要忠實還原，但有一件事**必須做對**：
+
+   🔴 **互動層要有「成對的兩階」** —— c1（輕）與 c2（重）。
+      原站的 .SearchTrigger 在 (hover:hover) 下用 c1 當 hover、c2 當 active；
+      而 .MobileNavClearSearch 在 not (hover:hover) 下**直接用 c2 當 active**。
+      ⇒ 如果只有一階，不能 hover 的裝置就拿不到「比 hover 更重」的回饋，
+        使用者按下去完全沒有反應。**這是本份的色彩必須分兩階的唯一理由。**
+
+   ── 實測值（captures/pointer-branch/）────────────────────────
+   深色：底 #000000 / 文字 #E6E6E6（對比 16.83）
+   淺色：底 #FFFFFF / 文字 #2E2E2E（probe-theme.mjs 量到 dualTheme=true）
+   原站互動階（逐一從 styles.css 讀出的字面值，不是推算）：
+     --gray-c1  淺 #f3f3f3 / 深 #212121
+     --gray-c2  淺 #f0f0f0 / 深 #292929
+     --gray-c3  淺 #e0e0e0 / 深 #525252
+     --gray-s2  淺 #f9f9f9 / 深 #1a1a1a
+     --gray-t2  淺 #2e2e2e / 深 #e6e6e6
+     --gray-p1  淺 #8c8c8c / 深 #999
+
+   ⚠️ capture 抓到的是 **dark** 那一套（底 #000000）——
+      不是我挑的、也不是原站預設，是 headless Chrome 的系統偏好決定的。
+      本 bundle 兩套都給。
+
+   🔴 原站的 `--color-neutral-*` 兩套主題**完全相同**（probe 報 changedVars=[]），
+      因為它用的是 `@media (prefers-color-scheme: dark)` 在**元件層**換值，
+      而不是換 token。本份改成換 token（讓元件只讀一個名字），
+      這是刻意的偏離，理由寫在 README。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── 底與墨（實測字面值）────────────────────────────────── */
+  --pb-bg:          #ffffff;
+  --pb-bg-subtle:   #f9f9f9;   /* 原站 --gray-s2 淺 */
+  --pb-bg-raised:   #fcfcfc;   /* 原站 --color-trigger-hover 淺 */
+  --pb-ink:         #2e2e2e;   /* 原站 --gray-t2 淺（實測 body ink） */
+  /* 🔴 muted 用原站的 **--gray-t1**（#767676），不是 --gray-p1（#8c8c8c）。
+        ⚠️ 我第一版用了 #8c8c8c，`audit-render` 在淺色模式抓到
+           **87 個低對比節點**（白底 3.36、#f9f9f9 底 3.19，都不到 AA 4.5）。
+
+        🔴 根因是**token 角色放錯，不是顏色不夠深**（G-148）：
+           原站的 `--gray-p1` (#8c8c8c) 從來不是正文色 —— 逐一追它的用途：
+             text-decoration-color（底線色）／`::placeholder`／
+             `.SearchInputIcon`（圖示）／`.MethodParamSep`（分隔符號）
+           全部是**裝飾與佔位**，那些用途 WCAG 本來就不要求 4.5:1。
+
+           原站真正的「次要文字色」是 `--gray-t1`：
+             淺 **#767676**（白底 4.54 ✓）／深 **#b3b3b3**（黑底 10.02 ✓）
+           使用它的是 `.QuickNavList` / `.MobileNavHeading` / `.MobileNavVersion`
+           這些**真的在閱讀的文字**。
+
+        ✅ 本份進一步取 **#6b6b6b**（白底 5.33、#f9f9f9 底 5.06）——
+           因為本份的 muted 也用在 `.pb-cap` 的 `<dt>`，
+           而那塊的底是 `--pb-bg-subtle` (#f9f9f9)，
+           用 #767676 的話只有 4.31 **仍然不到 AA**。
+           🔴 **要算在真正會出現的底色上，不是算在頁面底色上**（G-174）。*/
+  --pb-ink-muted:   #6b6b6b;
+
+  /* ── 🔴 互動層：成對的兩階（本份的色彩重點）────────────────
+        c1 ＝輕（給 hover：游標只是經過，還沒決定）
+        c2 ＝重（給 active：手指/滑鼠真的按下去了）
+        c3 ＝最重（給圖示鈕的 hover，面積小所以需要更明顯）
+
+        🔴 順序不可顛倒也不可只留一階：
+           能 hover 的裝置走 c1 → c2（兩段式回饋）
+           不能 hover 的裝置**跳過 c1 直接用 c2** —— 因為它沒有「經過」這件事
+        ⚠️ 只有一階時，觸控裝置的按壓回饋會跟桌機的 hover 一樣輕，
+           在手指遮住元件的情況下幾乎看不見。*/
+  --pb-c1: #f3f3f3;
+  --pb-c2: #f0f0f0;
+  --pb-c3: #e0e0e0;
+
+  /* ── 焦點與連結 ──────────────────────────────────────── */
+  --pb-focus:       #2e2e2e;   /* 原站焦點環用 currentcolor / --gray-t2 */
+  --pb-link:        #0a66c2;
+  --pb-border:      #e0e0e0;
+
+  /* ── accent（原站 accent 候選實測，深色模式下量到的）──────
+        ⚠️ 這四個是 draft.json 的 accentCandidates，usedAs 全是 "text"
+           —— 它們是語法高亮與連結色，**不是按鈕底色**。
+           本份只拿 blue 當連結色，其餘不入 token（G-41：
+           token 的名字會騙人，用途決定值）。*/
+  --pb-accent:      #0a66c2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pb-bg:          #000000;
+    --pb-bg-subtle:   #1a1a1a;   /* 原站 --gray-s2 深 */
+    --pb-bg-raised:   #171717;   /* 原站 --color-trigger-hover 深 */
+    --pb-ink:         #e6e6e6;   /* 原站 --gray-t2 深 */
+    /* 🔴 深色側同樣改用 --gray-t1（#b3b3b3，黑底 10.02）而非 --gray-p1。
+          ⚠️ 深色側原本的 #999999 其實已經過 AA（黑底 7.37、#1a1a1a 底 6.11），
+             audit-render 的 dark 輪也是 lowContrast: none ——
+             🔴 但仍然要改：**兩個主題的 token 必須是同一個角色**，
+                否則「muted 是什麼」在淺色是裝飾色、在深色是文字色，
+                下一個人加元件時無從判斷該不該用它（G-41）。 */
+    --pb-ink-muted:   #b3b3b3;
+
+    --pb-c1: #212121;
+    --pb-c2: #292929;
+    --pb-c3: #525252;
+
+    --pb-focus:       #e6e6e6;
+    --pb-link:        #5a93ff;   /* 實測 #5A93FF，深底對比 7.05 */
+    --pb-border:      #525252;
+    --pb-accent:      #5a93ff;
+  }
+}
+
+/* 手動覆蓋（兩個方向都要給，否則切換鈕只有一半會動）
+   🔴 必須同時設 color-scheme —— 否則表單控制項與捲軸仍跟著系統
+      （BACKLOG D3 的坑一實測過：純 light-dark() 手動切換 2/4 失敗） */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --pb-bg: #ffffff; --pb-bg-subtle: #f9f9f9; --pb-bg-raised: #fcfcfc;
+  --pb-ink: #2e2e2e; --pb-ink-muted: #6b6b6b;
+  --pb-c1: #f3f3f3; --pb-c2: #f0f0f0; --pb-c3: #e0e0e0;
+  --pb-focus: #2e2e2e; --pb-link: #0a66c2; --pb-border: #e0e0e0; --pb-accent: #0a66c2;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --pb-bg: #000000; --pb-bg-subtle: #1a1a1a; --pb-bg-raised: #171717;
+  --pb-ink: #e6e6e6; --pb-ink-muted: #b3b3b3;
+  --pb-c1: #212121; --pb-c2: #292929; --pb-c3: #525252;
+  --pb-focus: #e6e6e6; --pb-link: #5a93ff; --pb-border: #525252; --pb-accent: #5a93ff;
+}

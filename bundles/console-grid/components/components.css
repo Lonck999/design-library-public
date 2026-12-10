@@ -1,0 +1,338 @@
+/* ==========================================================
+   Console Grid — 元件
+   拆解自 cloudscape.design，擷取日期：2026-09-08
+
+   ⚠ 原站 class 帶 build hash（awsui_button_vjswe_mkip9_70），
+     每次建置都會變。這裡全部重寫成語意名 ——
+     不要拿原站 class 來對照，對不上不代表錯。
+   ========================================================== */
+
+/* ==========================================================
+   表格（本份的主角）
+   ========================================================== */
+
+.cg-table-container {
+  background: var(--cg-bg-raised);
+  border-radius: var(--cg-radius-container);
+  box-shadow: var(--cg-shadow-container);
+  overflow: hidden;
+}
+
+.cg-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cg-space-static-s);
+  padding-block: var(--cg-space-scaled-s);
+  padding-inline: var(--cg-space-scaled-l);
+  border-block-end: var(--cg-border-divider-width) solid var(--cg-border-subtle);
+}
+
+.cg-table-header h2 { margin: 0; }
+
+.cg-table-header-count {
+  color: var(--cg-text-subtle);
+  font-weight: var(--cg-fw-normal);
+  font-size: var(--cg-fs-body);
+}
+
+.cg-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--cg-fs-body);
+  line-height: var(--cg-lh-body);
+}
+
+/* 🔴 儲存格 padding 減掉邊框寬 —— 本份第三個核心特徵。
+   原站 14 處寫成這個形狀。
+
+   為什麼：表格分隔線是 1px。若 padding 直接寫 20px，
+   有邊框那一側的視覺內縮變成 21px，沒邊框的是 20px，
+   一整欄下來會歪 1px，而且只在有分隔線的地方歪。
+   減掉之後，視覺內縮永遠等於 token 值。
+
+   ⚠ 在 1440px、20px padding 下肉眼幾乎看不出來。
+     但 compact 時 scaled-l → 16px，1px 佔 6.25%，
+     欄位一多就會出現看得見的抖動。
+     密度越高這個補償越重要 —— 這正是資料密集介面才需要它的原因。 */
+.cg-table th,
+.cg-table td {
+  padding-block: var(--cg-space-scaled-xxs);
+  padding-inline: calc(var(--cg-space-scaled-l) - var(--cg-border-divider-width) * 1);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.cg-table thead th {
+  color: var(--cg-text-col-head);
+  font-weight: var(--cg-fw-bold);
+  white-space: nowrap;
+  border-block-end: var(--cg-border-divider-width) solid var(--cg-border);
+}
+
+.cg-table tbody td {
+  border-block-end: var(--cg-border-divider-width) solid var(--cg-border-subtle);
+}
+
+.cg-table tbody tr:last-child td { border-block-end: none; }
+
+/* ⚠ hover 沒有 transition，見 density.css 的說明。
+   200 列同時做動畫會掉幀，而且掃描時只會製造殘影。 */
+.cg-table tbody tr:hover { background: var(--cg-row-hover); }
+
+.cg-table tbody tr[aria-selected="true"],
+.cg-table tbody tr.cg-row-selected { background: var(--cg-row-selected); }
+
+/* 強調欄：用底色而不是粗體。
+   一整欄粗體會讓整個表格看起來都在喊。 */
+.cg-table .cg-cell-shaded { background: var(--cg-bg-shaded); }
+
+/* 可排序的欄位標題 */
+.cg-th-sortable {
+  cursor: pointer;
+  user-select: none;
+}
+.cg-th-sortable:hover { color: var(--cg-text); }
+
+/* 排序箭頭與欄名的距離用 static —— 擠了會黏在一起 */
+.cg-sort-icon {
+  display: inline-block;
+  margin-inline-start: var(--cg-space-static-xxs);
+  color: var(--cg-text-subtle);
+}
+
+/* sticky：頂端列往下打陰影，側邊欄往內容那一側打 */
+.cg-table thead.cg-sticky th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--cg-bg-raised);
+  box-shadow: var(--cg-shadow-sticky);
+}
+.cg-sticky-col-first {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--cg-bg-raised);
+  box-shadow: var(--cg-shadow-sticky-col-first);
+}
+.cg-sticky-col-last {
+  position: sticky;
+  inset-inline-end: 0;
+  background: var(--cg-bg-raised);
+  box-shadow: var(--cg-shadow-sticky-col-last);
+}
+
+/* 按鈕
+   實測：20px 膠囊、2px 邊框（不是 1px）、字重 700
+   ⚠ 選擇器不加元素限定（不要寫 button[data-comp="button"]）——
+     verify.mjs 的探針頁用 <span data-comp="button"> 渲染元件，
+     加了元素限定就永遠比對不到，會被報成「有寫但沒生效」。
+   ========================================================== */
+
+.cg-btn,
+[data-comp="button"],
+[data-comp="button-primary"],
+[data-comp="button-secondary"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cg-space-static-xxs);   /* 圖示與文字的距離：static */
+  border-radius: var(--cg-radius-pill);
+  border: var(--cg-border-item-width) solid var(--cg-primary);
+  background: var(--cg-bg-raised);
+  color: var(--cg-primary);
+  font-family: var(--cg-font);
+  font-size: var(--cg-fs-body);
+  line-height: var(--cg-lh-body);
+  font-weight: var(--cg-fw-bold);
+  padding-block: var(--cg-space-scaled-xxs);
+  padding-inline: var(--cg-space-static-l);
+  cursor: pointer;
+  transition: background var(--cg-motion-fast) var(--cg-motion-ease),
+              border-color var(--cg-motion-fast) var(--cg-motion-ease),
+              color var(--cg-motion-fast) var(--cg-motion-ease);
+}
+
+.cg-btn:hover,
+[data-comp="button"]:hover,
+[data-comp="button-secondary"]:hover {
+  background: var(--cg-primary-subtle);
+  border-color: var(--cg-primary-hover);
+  color: var(--cg-primary-hover);
+}
+
+.cg-btn--primary {
+  background: var(--cg-primary);
+  border-color: var(--cg-primary);
+  color: var(--cg-text-inverse);
+}
+.cg-btn--primary:hover {
+  background: var(--cg-primary-hover);
+  border-color: var(--cg-primary-hover);
+  color: var(--cg-text-inverse);
+}
+
+.cg-btn--link {
+  border-color: transparent;
+  background: transparent;
+}
+.cg-btn--link:hover { background: var(--cg-neutral-100); border-color: transparent; }
+
+.cg-btn:disabled,
+.cg-btn[aria-disabled="true"] {
+  color: var(--cg-text-disabled);
+  border-color: var(--cg-neutral-400);
+  background: var(--cg-bg-raised);
+  cursor: not-allowed;
+}
+
+/* ---------- 焦點環 ----------
+   🔴 用 box-shadow 不用 outline。
+      sticky 欄有 overflow 裁切，outline 會被切掉一半。 */
+.cg-btn:focus-visible,
+.cg-input:focus-visible,
+.cg-th-sortable:focus-visible,
+.cg-table td:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--cg-border-item-width) var(--cg-focus);
+}
+
+/* ==========================================================
+   輸入框 / 篩選
+   ========================================================== */
+
+.cg-input {
+  font-family: var(--cg-font);
+  font-size: var(--cg-fs-body);
+  line-height: var(--cg-lh-body);
+  color: var(--cg-text);
+  background: var(--cg-bg-input);
+  border: var(--cg-border-divider-width) solid var(--cg-border-strong);
+  border-radius: var(--cg-radius-item);
+  padding-block: var(--cg-space-scaled-xxs);
+  padding-inline: var(--cg-space-static-s);
+  min-block-size: 32px;
+}
+.cg-input::placeholder { color: var(--cg-neutral-550); }
+
+.cg-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--cg-space-static-xs);
+  flex-wrap: wrap;
+  padding-block: var(--cg-space-scaled-s);
+  padding-inline: var(--cg-space-scaled-l);
+  border-block-end: var(--cg-border-divider-width) solid var(--cg-border-subtle);
+}
+.cg-toolbar-spacer { margin-inline-start: auto; }
+
+/* ==========================================================
+   狀態指示 / 徽章
+   4px 圓角 —— 全套最小的圓角，表示「這是一個標記不是一個面」
+   ========================================================== */
+
+.cg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cg-space-static-xxs);
+  border-radius: var(--cg-radius-badge);
+  padding-block: var(--cg-space-static-xxxs);
+  padding-inline: var(--cg-space-static-xs);
+  font-size: var(--cg-fs-small);
+  line-height: var(--cg-lh-small);
+  font-weight: var(--cg-fw-bold);
+  white-space: nowrap;
+}
+
+.cg-badge--success { color: var(--cg-status-success); background: var(--cg-status-success-bg); }
+.cg-badge--danger  { color: var(--cg-status-danger);  background: var(--cg-status-danger-bg); }
+.cg-badge--warning { color: var(--cg-status-warning); background: var(--cg-status-warning-bg); }
+.cg-badge--info    { color: var(--cg-status-info);    background: var(--cg-status-info-bg); }
+.cg-badge--neutral { color: var(--cg-status-inactive); background: var(--cg-neutral-200); }
+
+/* 狀態文字（不帶底色，用在表格欄位裡）
+   ⚠ 前面加圓點，因為只靠顏色分辨狀態對色盲使用者無效。 */
+.cg-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cg-space-static-xxs);
+}
+.cg-status::before {
+  content: "";
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: var(--cg-radius-full);
+  background: currentColor;
+  flex: none;
+}
+.cg-status--success  { color: var(--cg-status-success); }
+.cg-status--danger   { color: var(--cg-status-danger); }
+.cg-status--warning  { color: var(--cg-status-warning); }
+.cg-status--inactive { color: var(--cg-status-inactive); }
+
+/* ==========================================================
+   容器 / 卡片 / 面板
+   16px 圓角 + 兩層陰影（1px 描邊 + 8px 擴散）
+   ⚠ 這組值取自 token 定義，不是量測到的實例
+     —— Table demo 頁沒有卡片元件（見 DESIGN.md 已知限制 2）。
+   ========================================================== */
+
+.cg-container,
+.card,
+.panel,
+[data-comp="card"],
+[data-comp="panel"] {
+  background: var(--cg-bg-raised);
+  border-radius: var(--cg-radius-container);
+  box-shadow: var(--cg-shadow-container);
+  padding: var(--cg-space-scaled-l);
+}
+
+.cg-panel {
+  background: var(--cg-bg-raised);
+  border-radius: var(--cg-radius-container);
+  box-shadow: var(--cg-shadow-container);
+  padding: var(--cg-space-scaled-l);
+}
+
+.cg-kv {
+  display: grid;
+  gap: var(--cg-space-scaled-xxxs);
+}
+.cg-kv dt {
+  color: var(--cg-text-subtle);
+  font-size: var(--cg-fs-body);
+}
+.cg-kv dd { margin: 0; color: var(--cg-text); }
+
+/* ==========================================================
+   分頁
+   ========================================================== */
+
+.cg-pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--cg-space-static-xxs);
+  padding-block: var(--cg-space-scaled-xs);
+  padding-inline: var(--cg-space-scaled-l);
+}
+.cg-page-btn {
+  min-inline-size: 28px;
+  min-block-size: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  border-radius: var(--cg-radius-item);
+  color: var(--cg-text);
+  font-family: var(--cg-font);
+  font-size: var(--cg-fs-body);
+  cursor: pointer;
+  transition: background var(--cg-motion-fast) var(--cg-motion-ease);
+}
+.cg-page-btn:hover { background: var(--cg-neutral-200); }
+.cg-page-btn[aria-current="page"] {
+  background: var(--cg-primary);
+  color: var(--cg-text-inverse);
+  font-weight: var(--cg-fw-bold);
+}

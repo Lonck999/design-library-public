@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="ink"><style>
+:root {
+  --color-primary: #1D70B8;
+  --color-secondary: #1A65A6;
+  --color-tertiary: #0F7A52;
+  --color-neutral: #FFFFFF;
+  --color-ink: #0B0C0C;
+  --color-surface: #F4F8FB;
+  --color-surfaceAlt: #D2E2F1;
+  --color-border: #CECECE;
+  --color-focus: #FFDD00;
+  --rounded-none: 0px;
+  --space-xs: 5px;
+  --space-sm: 10px;
+  --space-md: 15px;
+  --space-lg: 20px;
+  --space-xl: 30px;
+  --space-xxl: 60px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #FFFFFF;
+  color: #0B0C0C;
+  font-family: "GDS Transport", system-ui, sans-serif;
+  font-size: 1.1875rem;
+  line-height: 1.32;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: "GDS Transport", system-ui, sans-serif; font-size: 4rem; font-weight: 700; line-height: 1.2; }
+[data-typo="h2"] { font-family: "GDS Transport", system-ui, sans-serif; font-size: 2.25rem; font-weight: 700; line-height: 1.11; }
+[data-typo="h3"] { font-family: "GDS Transport", system-ui, sans-serif; font-size: 1.1875rem; font-weight: 700; line-height: 1.32; }
+[data-typo="h1-page"] { font-family: "GDS Transport", system-ui, sans-serif; font-size: 3rem; font-weight: 700; line-height: 1.2; }
+[data-typo="h2-section"] { font-family: "GDS Transport", system-ui, sans-serif; font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
+[data-typo="body-md"] { font-family: "GDS Transport", system-ui, sans-serif; font-size: 1.1875rem; font-weight: 400; line-height: 1.32; }
+[data-typo="body-sm"] { font-family: "GDS Transport", system-ui, sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.25; }
+[data-comp="button-primary"] { background-color: #0F7A52; color: #FFFFFF; border-radius: 0px; padding: 8px; }
+[data-comp="button-primary-hover"] { background-color: #0B5C3E; color: #FFFFFF; }
+[data-comp="button-secondary"] { background-color: #F3F3F3; color: #0B0C0C; border-radius: 0px; padding: 8px; }
+[data-comp="button-focus"] { background-color: #FFDD00; color: #0B0C0C; border-radius: 0px; }
+[data-comp="card"] { background-color: #FFFFFF; color: #0B0C0C; border-radius: 0px; padding: 20px; }
+[data-comp="link"] { color: #1D70B8; font-size: 1.1875rem; font-family: "GDS Transport", system-ui, sans-serif; font-weight: 400; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+/* 鍵盤焦點：黃底黑字 + 底部黑線，任何背景上都看得見 */
+.gds-link:focus,
+.gds-button:focus {
+  outline: 3px solid transparent;   /* 高對比模式下的保險 */
+  color: #0B0C0C;
+  background-color: #FFDD00;
+  box-shadow: 0 -2px #FFDD00, 0 4px #0B0C0C;
+  text-decoration: none;
+}
+
+
+.gds-button, [data-comp="button-primary"] {
+  background: #0F7A52;
+  color: #fff;
+  border: 2px solid transparent;
+  border-radius: 0;
+  padding: 8px 10px 7px;
+  font-size: 19px;
+  font-weight: 700;
+  box-shadow: 0 2px 0 #083D29;    /* 底部實心陰影 = 按鍵厚度，實測 2px */
+}
+.gds-button:hover, [data-comp="button-primary"]:hover { background: #0B5C3E; }
+.gds-button:active, [data-comp="button-primary"]:active {
+  top: 2px;                        /* 按下去真的沉下去，與陰影同值 */
+  box-shadow: none;
+}
+
+/* 外框式按鈕：原站頁尾 feedback 那組的真實樣式。
+   ⚠ 這一顆才是 3px —— 不要把它的值套到主要按鈕上。 */
+.gds-button--outline {
+  background: transparent;
+  color: #0B0C0C;
+  border: 1px solid #0B0C0C;
+  box-shadow: 0 3px 0 #0B0C0C;
+  padding: 8px 10px 7px;
+  font-size: 16px;
+}
+
+/* 次要按鈕 */
+.gds-button--secondary {
+  background: #F3F3F3;
+  color: #0B0C0C;
+  box-shadow: 0 2px 0 #858686;
+}
+.gds-button--secondary:hover { background: #CECECE; }
+
+[data-comp="card"] {
+  border: 1px solid #CECECE;       /* 只用邊框做層次，不用陰影 */
+  border-radius: 0;
+  box-shadow: none;
+}
+
+
+.gds-link:hover {
+  text-decoration-thickness: max(3px, 0.1875rem, 0.12em);
+  text-decoration-skip-ink: none;   /* 底線不因字母下伸部而斷開 */
+}
+
+
+/* 首頁 h1：隨斷點四段放大，最大 64px */
+:root { --text-h1: 2.5rem; }                                    /* 40px */
+@media (min-width: 641px)  { :root { --text-h1: 3.125rem; } }   /* 50px */
+@media (min-width: 769px)  { :root { --text-h1: 3.4375rem; } }  /* 55px */
+@media (min-width: 1281px) { :root { --text-h1: 4rem; } }       /* 64px */
+
+.gds-h1 { font-size: var(--text-h1); font-weight: 700; line-height: 1.2; }
+
+/* 內頁 h1：固定 48px，不隨斷點放大 */
+.gds-h1--page { font-size: 3rem; }
+
+/* 內頁小標：24px（內頁 h2 的主力字級，四頁共 52 個） */
+.gds-h2--section { font-size: 1.5rem; line-height: 1.25; font-weight: 700; }
+
+/* 行寬：跨頁一致的 630px。控制閱讀寬度靠這個，不是靠容器 */
+.gds-prose { max-width: 39.375rem; }
+
+
+/* 觸發器與面板用 aria-controls 綁定，不是靠 z-index 疊上去 */
+[aria-controls="super-navigation-menu"][aria-expanded="true"] { /* 展開態 */ }
+
+#super-navigation-menu {
+  position: static;          /* ⚠ 不是 absolute，會把下方內容往下推 */
+  background: #F4F8FB;       /* = --govuk-template-background-colour，極淡藍灰 */
+  padding: 50px 0 0;
+  box-shadow: none;          /* 沒有陰影：它不是浮起來的東西 */
+  border-radius: 0;
+}
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#1D70B8"></i><b>primary</b><code>#1D70B8</code></div>
+<div class="sw"><i style="background:#1A65A6"></i><b>secondary</b><code>#1A65A6</code></div>
+<div class="sw"><i style="background:#0F7A52"></i><b>tertiary</b><code>#0F7A52</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>neutral</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#0B0C0C"></i><b>ink</b><code>#0B0C0C</code></div>
+<div class="sw"><i style="background:#F4F8FB"></i><b>surface</b><code>#F4F8FB</code></div>
+<div class="sw"><i style="background:#D2E2F1"></i><b>surfaceAlt</b><code>#D2E2F1</code></div>
+<div class="sw"><i style="background:#CECECE"></i><b>border</b><code>#CECECE</code></div>
+<div class="sw"><i style="background:#FFDD00"></i><b>focus</b><code>#FFDD00</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h1-page</span><span data-typo="h1-page">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2-section</span><span data-typo="h2-section">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body-md</span><span data-typo="body-md">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body-sm</span><span data-typo="body-sm">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button-primary</span><span data-comp="button-primary" class="chip">button-primary</span></div>
+<div class="row"><span class="label">button-primary-hover</span><span data-comp="button-primary-hover" class="chip">button-primary-hover</span></div>
+<div class="row"><span class="label">button-secondary</span><span data-comp="button-secondary" class="chip">button-secondary</span></div>
+<div class="row"><span class="label">button-focus</span><span data-comp="button-focus" class="chip">button-focus</span></div>
+<div class="row"><span class="label">card</span><span data-comp="card" class="chip">card</span></div>
+<div class="row"><span class="label">link</span><span data-comp="link" class="chip">link</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

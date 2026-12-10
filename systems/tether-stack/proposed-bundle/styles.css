@@ -1,0 +1,106 @@
+/* ============================================================
+   Tether Stack — 主入口
+   浮層的「位置」與「尺寸」都由錨定關係算出的設計系統
+
+   拆解自 https://api.example.com/
+   （OddBird / CSS Anchor Positioning Polyfill 示範站，BSD-3-Clause）
+   擷取於 2026-10-01
+   風格分類：anchored-overlay —— 這個分類的第 2 份（補滿 2/2）
+
+   ============================================================
+   🔴 這一份與第 1 份（anchored-overlay，拆 primer.style）的關係
+
+   第 1 份的實測結論是「**Primer 線上不跑錨定**」：
+       anchor-name producers     = 0（5 個元件頁全部）
+       position-anchor consumers = 0（5 個元件頁全部）
+   它拆的是 Primer 出貨 CSS 裡「寫好但被屬性開關擋住」的階梯。
+
+   這一份是原生錨定**真的在跑**的那一邊。實測
+   （scripts/_ts-anchor-live2-2026-10-01.mjs，可重跑）：
+
+       anchor-name producers        = 37
+       position-anchor consumers    = 22
+       position-try-fallbacks 使用者 = 5
+       @position-try at-rules       = 4
+       規則層 anchor()               = 32 條
+       規則層 anchor-size()          = 3 條
+       全站 z-index                  = 1 次
+
+   → 兩份合起來才完整：一份是「規範怎麼寫」，
+     一份是「瀏覽器實際怎麼算」。
+
+   ============================================================
+   🔴 這一份補的是全庫原本沒有的能力：尺寸也能宣告成關係
+
+   實測全庫 55 個 bundle 的 grep 結果：
+       anchor-scope        只有 anchored-overlay 有
+       position-area       anchored-overlay + transit-sequence
+       anchor-size(        **全庫 0**
+       position-visibility **全庫 0**
+
+   既有那份把浮層尺寸做成**具名尺標**（xsmall/small/medium…）——
+   「浮層多大」由它是哪一類浮層決定。
+   這一份相反，浮層尺寸由它貼著誰決定：
+
+       width:  anchor-size(width)               跟錨點同寬
+       width:  anchor-size(--named width)       跟具名錨同寬
+       margin: anchor-size(height)              用錨點的高當外距
+
+   實測連動（scripts/_ts-sizelink2-2026-10-01.mjs）：
+       把 #my-anchor-size 的 width 改成 333px
+       → 浮層 width 由 196px 變成 333px ✅
+
+   🔴 兩種做法互斥，不要混用。同一個元件同時吃具名尺標與
+     anchor-size()，會出現「宣告了 medium 卻被錨點拉寬」
+     這種沒有訊號、查很久的行為。
+
+   ============================================================
+   🔴 三個識別特徵（都有實測數字，不是推論）
+
+   ① 退路是有序階梯，而且真的會換
+      1440px → 420px 縮窗後量每個浮層落在哪一側：
+          #my-target-fallback            align-left → align-right ✅
+          #my-target-fallback-2          align-left → align-right ✅
+          #my-target-try-tactics-combined left-of   → align-right ✅
+          #my-target-try-tactics         （空間仍足，不動）
+          #my-target-try-tactics-2       （空間仍足，不動）
+      **3/5 真的換了方案** —— 沒換的兩個是因為還有空間，
+      這是正確行為，不是失效。
+
+   ② 尺寸連動（見上，全庫首次）
+
+   ③ z-index 退場
+      全站 z-index 只 1 次。浮層疊序靠 top layer 的**開啟順序**，
+      後開的在上面 —— 不再需要維護一張全庫層級表。
+      對照：既有 bundle 用了 z-index 64 處。
+
+   ============================================================
+   🔴 兩個會咬人的坑（本次實際踩到的）
+
+   坑一：anchor-name **可以重複**，而且撞名不報錯。
+     原站有兩個元素都叫 --my-anchor（410.4px 與 196px），
+     `anchor-size(--my-anchor width)` 解析到的是後者。
+     我第一次測時改了前者的寬度，浮層完全不動，
+     連測 5 個寬度都是 196px —— 看起來像「anchor-size 沒生效」。
+     ✅ 正解是 `anchor-scope`：不必全域唯一，只要在子樹內唯一。
+
+   坑二：`position-anchor` 的 **computed 初始值是 `normal`**，不是 `none`。
+     我第一版的量測腳本只排除 'none'，於是「有錨定的元素」
+     報成 1964 個（整個 DOM）。判準必須是 `!== 'normal'`。
+
+   兩個坑的共同形狀：**只寫一半／判斷錯一個值，都不會報錯，
+   只是位置或大小「怪怪的」。** 詳見 components/overlay.css。
+
+   ============================================================
+   零 web font，但原因不是「原站沒用」——
+   原站有 24 個 @font-face 全來自 Adobe Typekit（不可轉散布）。
+   見同層的 `.no-webfonts`。
+   ============================================================ */
+
+@import url("./tokens/colors.css");
+@import url("./tokens/scale.css");
+@import url("./tokens/fonts.css");
+@import url("./components/layout.css");
+@import url("./components/components.css");
+@import url("./components/overlay.css");
+@import url("./components/top-layer.css");

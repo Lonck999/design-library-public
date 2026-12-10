@@ -1,0 +1,10 @@
+零載入 bundle：原站（nhsuk-frontend）用 "Frutiger W01"，那是 Monotype 的
+商用授權字型，NHS 是付費被授權方（授權合約公開在 UK Contracts Finder）。
+Monotype 的 web font 授權明文不允許把字型檔放上公開 CDN 或讓未授權第三方取用 ——
+本 repo 有版控且會推上 GitHub，內嵌等於再散布。
+
+audit-fonts.mjs 不得補 web font，也不得改寫字體堆疊。
+🔴 尤其不得把 "Frutiger W01" 從堆疊裡拿掉換成別的 web font ——
+   那會讓「有授權的環境」也用不到原站字體，等於改掉原站資料（G-14 同型）。
+正確做法是保留完整堆疊 `"Frutiger W01", arial, helvetica, sans-serif`，
+讓有授權的人用 Frutiger、沒有的落到 Arial（那正是 NHS 自己的 fallback 順序）。

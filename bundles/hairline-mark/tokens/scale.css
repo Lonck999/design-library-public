@@ -1,0 +1,24 @@
+/* ══════════════════════════════════════════════════════════════
+   Hairline Mark — 字級與間距
+   原站 style-guide「Type scale reference」＋「Spacing constants」。
+   單一斷點 680px（原站明文「A single breakpoint at 680px」）。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --hm-text: 1.125rem;      /* body：Source Serif 4 400，lh 1.6（computed 28.8/18）*/
+  --hm-text-lh: 1.6;
+  --hm-tagline: 1.25rem;    /* 標語：serif 400 italic */
+  --hm-title: 1.35rem;      /* 專案名：serif 400 italic，紅 */
+  --hm-nav: 1rem;           /* sans 400 lowercase .06em */
+  --hm-label: .75rem;       /* sans 500 uppercase .12em */
+  --hm-tag: .7rem;
+  --hm-code: .875rem;
+
+  --hm-measure: 38em;       /* 段落最大寬 */
+  --hm-page-max: 920px;
+  --hm-gutter: 3rem;
+  --hm-gap-entry: 1.25rem;  /* 專案條目上下 */
+  --hm-mark-col: 2.5rem;    /* 條目左側星號欄 */
+}
+@media (max-width: 680px) {
+  :root { --hm-gutter: 1.5rem; --hm-tagline: 1.125rem; }
+}

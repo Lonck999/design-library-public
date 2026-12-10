@@ -1,0 +1,53 @@
+/* ══════════════════════════════════════════════════════════════
+   Settle Curve — 色彩
+   原站 clerk.com 是**純中性色**（draft.json accentCandidates: []）：
+   灰階 gray-50…950（Tailwind 主題，色相 233–240、飽和 7% 左右的冷灰）。
+   值逐字取自 captures/clerk/styles.css 的 --color-gray-*。
+
+   雙主題：原站以 class 切（theme-modes.json：method「加上 .dark」，不讀 prefers-color-scheme）。
+   本份保留同一個機制：祖先掛 .dark（或 [data-theme="dark"]）。
+   ⚠ --color-purple-500 #6C47FF 在 CSS 裡有 19 處，但首頁 computed **0 處**（只在別頁的品牌插圖）⇒ 不收成 accent。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --se-gray-50:  #F7F7F8;   /* 頁面底（draft theme.pageBackground）*/
+  --se-gray-100: #EEEEF0;
+  --se-gray-200: #D9D9DE;   /* 0.5px 描邊 */
+  --se-gray-300: #B7B8C2;
+  --se-gray-400: #9394A1;   /* ⚠ 在 gray-50 上 2.81，只用於裝飾線，不放字 */
+  --se-gray-500: #747686;   /* ⚠ 在 gray-50 上 4.19 < 4.5：原站拿它當次要字，本份只給 ≥18px 的字 */
+  --se-gray-600: #5E5F6E;   /* 次要字（5.88）*/
+  --se-gray-700: #42434D;   /* 玻璃膠囊字、skip link 底 */
+  --se-gray-800: #2F3037;   /* 深色區塊描邊、玻璃膠囊上的動作鈕底 */
+  --se-gray-900: #212126;
+  --se-gray-950: #131316;   /* 主字（17.32）、深色區塊底 */
+  --se-white: #FFFFFF;
+
+  /* 角色 */
+  --se-bg: var(--se-gray-50);
+  --se-surface: var(--se-white);
+  --se-ink: var(--se-gray-950);
+  --se-ink-soft: var(--se-gray-600);
+  --se-line: var(--se-gray-200);
+  --se-action-bg: var(--se-gray-800);
+  --se-action-ink: var(--se-white);
+  --se-glass-fill: color-mix(in oklab, var(--se-gray-50) 85%, transparent);
+  --se-glass-ink: var(--se-gray-700);
+  --se-focus: var(--se-gray-950);   /* 原站 :focus-visible { outline: 2px solid var(--focus-outline) } ＝ gray-950／暗色 white */
+  /* 原站 --glass-shadow-light（逐字）*/
+  --se-glass-shadow: 0 8px 16px rgb(0 0 0 / .06), 0 2px 4px -1px rgb(0 0 0 / .08), 0 1px 1px -.5px rgb(0 0 0 / .16);
+}
+
+.dark, [data-theme="dark"] {
+  --se-bg: var(--se-gray-950);
+  --se-surface: var(--se-gray-900);
+  --se-ink: var(--se-white);
+  --se-ink-soft: var(--se-gray-300);
+  --se-line: var(--se-gray-800);
+  --se-action-bg: var(--se-white);
+  --se-action-ink: var(--se-gray-950);
+  --se-glass-fill: color-mix(in oklab, var(--se-gray-800) 85%, transparent);   /* gray-900 在 gray-950 上看不出膠囊邊（預覽圖）*/
+  --se-glass-ink: var(--se-gray-200);
+  --se-focus: var(--se-white);
+  --se-glass-shadow: 0 8px 16px rgb(0 0 0 / .3), 0 0 0 .5px rgb(255 255 255 / .16), inset 0 .5px 0 rgb(255 255 255 / .1);
+  color-scheme: dark;
+}

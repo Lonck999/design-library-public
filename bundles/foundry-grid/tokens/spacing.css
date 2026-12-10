@@ -1,0 +1,139 @@
+/* ==========================================================
+   Foundry Grid — Spacing, Grid, Radius, Motion
+
+   🔴 **14 欄網格** —— 本系統的骨架，也是它與其他 swiss-minimal
+      最大的差異（多數系統用 12 欄）。
+
+   實測自 captures/grillitype/styles.css：
+     repeat(14, 1fr) 出現 **65 次**
+     repeat(12, 1fr) 出現 10 次
+   → 14 欄是主網格，12 欄是少數區塊的例外。
+
+   實際使用到的 grid-column 跨度（實測樣本）：
+     1 / 8  + 8 / 15     ← 對半分（7 欄 + 7 欄）
+     1 / 3  + 3 / 15     ← 側標 2 欄 + 內容 12 欄
+     1 / 3  + 3 / 12 + 12 / 15
+     1 / 3  + 3 / 6 + 6 / 15
+
+   ⚠ 為什麼是 14 而不是 12？14 能被 2 和 7 整除，
+     所以「對半分」是乾淨的 7+7；同時 2 欄的側標籤欄
+     只佔 1/7，比 12 欄制的 1/6 更細 ——
+     這正是字體樣本頁需要的：**窄側欄放中繼資料，
+     寬主欄放字體樣張**。
+
+     ⚠ 上面這段是**推論**（設計意圖無法從 CSS 證明），
+       實測部分只有「14 欄、65 次、以及那些跨度」。
+   ========================================================== */
+
+:root {
+  /* ---------- 間距 ----------
+     實測基數 5px（extract.mjs 判定信心 0.7）。
+     captures/grillitype 的間距分佈（出現次數）：
+       20×51　18×21　50×8　15×6　12×4　9×4　25×1　30×1　40×1
+     → 20px 是絕對主力，其次 18px。 */
+  --space-xs:  9px;    /* 實測 ×4 */
+  --space-sm:  12px;   /* 實測 ×4 */
+  --space-md:  15px;   /* 實測 ×6。也是按鈕的 margin-top */
+  --space-lg:  18px;   /* 實測 ×21 */
+  --space-xl:  20px;   /* 實測 ×51 —— 最常用的一階 */
+  --space-2xl: 25px;
+  --space-3xl: 30px;
+  --space-4xl: 50px;   /* 實測 ×8 */
+
+  /* ---------- 網格 ----------
+     ⚠ 主容器不是固定 px 寬，而是**視窗的 83%**。
+       probe-pages 在五個頁面實測 mainW=1195 / vw=1440 → ratio 83，
+       五頁完全一致（/、/typefaces、/free-trial-fonts、
+       /commissions、/blog）。
+       responsive 實測：390px→94%、768px→96%、1440px→83%。 */
+  --grid-cols: 14;
+  --container-ratio: 83%;
+  --container-max: 1195px;   /* 1440px 視窗下的實測值 */
+
+  /* ---------- 圓角 ----------
+     實測 radii 分佈：0px ×233、5px ×1。
+     ⚠ 那唯一的 5px 是**按鈕**（實測 .button border-radius: 5px）。
+       全站其他 233 個元素都是直角。
+       所以 5px 不是「通用小圓角」，是專屬於按鈕的一個例外。
+       卡片、圖片、輸入框請用 0。 */
+  --radius-none: 0px;    /* 預設。233/234 的元素用這個 */
+  --radius-btn:  5px;    /* 唯一的例外，只給按鈕 */
+
+  /* ---------- 邊框 ---------- */
+  --border-width: 1px;   /* 實測。全站只有 1px 一種寬度 */
+
+  /* ---------- 陰影 ----------
+     ⚠ 實測 shadows 是**空陣列** —— 原站一個 box-shadow 都沒有。
+       層次完全靠 #FFFFFF / #F9F9F9 的 2.4% 亮度差與留白。
+       **不要為了「有層次」加陰影**，那會立刻讓它不像鑄造廠的站。 */
+
+  /* ---------- 動效 ----------
+     實測 transition 只有兩種：
+       all 0.1s ease-out          ×76  ← 主力
+       transform 0.3s ease        ×1   ← 按鈕專用
+     ⚠ 0.1s 非常快，快到幾乎察覺不到。這是刻意的：
+       字體樣張要能立即回應，慢動畫會妨礙比較字形。 */
+  --motion-fast: all 0.1s ease-out;
+  --motion-btn:  transform 0.3s ease;
+}
+
+/* ==========================================================
+   版面
+   ========================================================== */
+
+/* 主容器：83% 寬置中。
+   ⚠ 用 min() 讓它在超寬螢幕上停在 1195px，
+     否則 4K 螢幕上 83% 會寬到無法閱讀。
+     原站沒有這個上限（它就是一路 83%），這是本 bundle 補的。 */
+.fg-container {
+  width: var(--container-ratio);
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+/* 14 欄網格 */
+.fg-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), 1fr);
+  gap: var(--space-xl);
+}
+
+/* 實測的四種跨度，做成可直接用的類別 */
+.fg-col-half-l  { grid-column: 1 / 8;  }   /* 7 欄 */
+.fg-col-half-r  { grid-column: 8 / 15; }   /* 7 欄 */
+.fg-col-side    { grid-column: 1 / 3;  }   /* 2 欄側標 */
+.fg-col-main    { grid-column: 3 / 15; }   /* 12 欄主欄 */
+.fg-col-mid     { grid-column: 3 / 12; }   /* 9 欄 */
+.fg-col-end     { grid-column: 12 / 15;}   /* 3 欄 */
+.fg-col-full    { grid-column: 1 / 15; }
+
+/* ---------- 斷點 ----------
+   probe-responsive 實測 effectiveBreakpoints：
+     599 / 600 —— 一行欄數 1 → 2 (ul)
+     1100      —— 容器佔比 96% → 83%、nav display block → flex
+   CSS 宣告的 media query：min 1100(196條)、min 600(166條)、
+   max 599(47條)、min 1800(4條)。
+   ⚠ min-width: 1800 只有 4 條規則，影響極小，本 bundle 未實作。 */
+
+/* <1100px：容器放寬、網格塌成單欄或雙欄 */
+@media (max-width: 1099px) {
+  .fg-container { width: 96%; }
+  .fg-col-half-l, .fg-col-half-r,
+  .fg-col-mid, .fg-col-end { grid-column: 1 / 15; }
+  .fg-col-side { grid-column: 1 / 4; }
+  .fg-col-main { grid-column: 4 / 15; }
+}
+
+/* <600px：全部單欄。實測 390px 時 mainRatio = 94 */
+@media (max-width: 599px) {
+  .fg-container { width: 94%; }
+  .fg-grid > * { grid-column: 1 / 15 !important; }
+  .fg-grid { gap: var(--space-md); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

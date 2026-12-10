@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yakumono Trim — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="ym-header">
+  <div class="ym-container ym-header__inner">
+    <a class="ym-logo" href="/">Yakumono<span>Trim</span></a>
+  </div>
+</header>
+<main class="ym-main ym-container" id="main">
+  <div class="ym-article">
+    <h1>UI Kit</h1>
+
+    <h2>ボタン</h2>
+    <p class="ym-row">
+      <button type="button" class="ym-btn">検索</button>
+      <a class="ym-btn ym-btn--outline" href="#">詳しく見る</a>
+      <button type="button" class="ym-btn" disabled>送信できません</button>
+    </p>
+
+    <h2>行首の括弧（左：space-all／右：trim-start）</h2>
+    <div class="ym-compare" lang="ja">
+      <figure><figcaption>space-all</figcaption><p class="ym-prose ym-raw">「行政手続」の「デジタル化」について。<br>（注）対象は全国です。</p></figure>
+      <figure><figcaption>trim-start</figcaption><p class="ym-prose">「行政手続」の「デジタル化」について。<br>（注）対象は全国です。</p></figure>
+    </div>
+
+    <h2>漢字と英数字（text-autospace）</h2>
+    <div class="ym-compare" lang="ja">
+      <figure><figcaption>no-autospace</figcaption><p class="ym-prose ym-raw">デジタル庁API連携とe-Tax対応。</p></figure>
+      <figure><figcaption>normal</figcaption><p class="ym-prose">デジタル庁API連携とe-Tax対応。</p></figure>
+    </div>
+
+    <h2>繁体字中国語（zh-Hant）</h2>
+    <div class="ym-compare" lang="zh-Hant">
+      <figure><figcaption>space-all</figcaption><p class="ym-prose ym-raw">「線上展期」、「臨櫃申請」，二擇一。</p></figure>
+      <figure><figcaption>trim-start</figcaption><p class="ym-prose">「線上展期」、「臨櫃申請」，二擇一。</p></figure>
+    </div>
+
+    <h2>カード</h2>
+    <ul class="ym-grid">
+      <li><a class="ym-card" href="#"><h3 class="ym-card__title">「窓口予約」の使い方</h3><p class="ym-card__body">（所要時間：約5分）来庁日時を選んで予約します。</p></a></li>
+      <li><a class="ym-card" href="#"><h3 class="ym-card__title">よくある質問</h3><p class="ym-card__body">「暗証番号」を忘れた場合の手続きです。</p></a></li>
+    </ul>
+
+    <h2>お知らせ</h2>
+    <aside class="ym-note">【重要】年末年始は窓口を休止します。</aside>
+
+    <h2>入力欄（trimとautospaceは効かせない）</h2>
+    <p><input class="ym-input" type="text" value="「API」キー" aria-label="例"> <code>「code」ABC</code></p>
+  </div>
+</main>
+
+<footer class="ym-footer">
+  <div class="ym-container">本ページの文面はbundleの例示です（原站の本文ではありません）。</div>
+</footer>
+</body>
+</html>

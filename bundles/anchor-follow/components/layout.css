@@ -1,0 +1,112 @@
+/* ============================================================
+   Anchor Follow — 版面與基礎
+   拆解自 https://api.example.com/components/dropdown/（2026-10-03 擷取）
+
+   ============================================================
+   🔴 容器上限 1120px，斷點只有兩個真的在換版
+
+   實測（probe-responsive）：CSS 裡有 4 個 min-width 媒體查詢
+   （640 / 768 / 1024 / 1280，各 145 / 167 / 286 / 136 條規則），
+   但**實際改變版面的只有兩個**：
+
+       768px   h1 字級 18px → 36px
+       1024px  容器佔比 100% → 69%
+
+   🔴 「有幾個媒體查詢」與「有幾個斷點」是兩件事。
+      640 與 1280 那兩組規則存在，但在這一頁上沒造成可量到的換版。
+      → 本 bundle 只實作那兩個真的在換版的，不照抄四個。
+
+   ⚠ 容器上限 1120px 是 extract 量到的 containerMaxWidth。
+     1024px 斷點的「69%」＝ 1120 / 1620（量測時的視窗寬），
+     不是一個設計上的百分比 —— 它就是 max-width 撞到上限的結果。
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  /* 🔴 color-scheme 在 tokens/colors.css 裡跟著 data-theme 走，這裡不重複設 */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--af-base-200);
+  color: var(--af-base-content);
+  font-family: var(--af-font-sans);
+  font-size: var(--af-text-base);
+  font-weight: var(--af-weight-body);   /* 🔴 明寫 400，不靠預設 */
+  line-height: var(--af-lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── 標題：Outfit，行高緊 ────────────────────────────────── */
+h1, h2, h3, .af-display {
+  font-family: var(--af-font-display);
+  margin: 0 0 var(--af-space-m);
+}
+h1 {
+  /* 🔴 768px 以下 18px、以上 36px（實測的唯一字級換版）*/
+  font-size: 1.125rem;
+  line-height: var(--af-lh-display);
+  font-weight: var(--af-weight-display);
+}
+h2 {
+  font-size: var(--af-text-h2);
+  line-height: var(--af-lh-heading);
+  font-weight: var(--af-weight-heading);
+}
+h3 {
+  font-size: var(--af-text-h3);
+  line-height: var(--af-lh-heading);
+  font-weight: var(--af-weight-heading);
+}
+
+@media (min-width: 768px) {
+  h1 { font-size: var(--af-text-h1); }
+}
+
+code, pre, kbd, samp { font-family: var(--af-font-mono); }
+
+a { color: var(--af-link); }
+
+/* ── 容器 ────────────────────────────────────────────────── */
+.af-container {
+  width: 100%;
+  max-width: 1120px;       /* 實測 containerMaxWidth */
+  margin-inline: auto;
+  padding-inline: var(--af-space-l);
+}
+
+/* ── 表面（卡片）────────────────────────────────────────────
+   🔴 表面與頁面底色都是 base-200，靠邊界線分層（見 colors.css）。
+      所以 border 不是裝飾，拿掉就看不出層次。 */
+.af-surface {
+  background-color: var(--af-base-100);
+  border: var(--af-border) solid var(--af-base-300);
+  border-radius: var(--af-radius-box);
+  padding: var(--af-space-l);
+}
+
+/* ── 焦點環：一條規則管全部 ──────────────────────────────
+   🔴 原站把觸發器的預設 outline 清掉了
+      （`.dropdown > :not(:has(~ [class*="dropdown-content"])):focus`
+        → outline-style: none），因為那顆按鈕按下去會開浮層，
+      焦點環留在原地很怪。
+   ⚠ 但清掉之後**必須有替代訊號**，否則鍵盤使用者完全看不到焦點在哪
+     —— 這正是 KNOWN-ISSUES 2026-09-30 那條（焦點環消失，三關全綠）。
+     本 bundle 的做法：只清 :focus，保留 :focus-visible。 */
+:where(button, a, summary, [tabindex]):focus:not(:focus-visible) {
+  outline: none;
+}
+:where(button, a, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--af-primary);
+  outline-offset: 2px;
+}
+
+/* 🔴 forced-colors 模式下 outline 要改用系統色，
+   否則 var(--af-primary) 會被 UA 覆寫成跟底色一樣的顏色。 */
+@media (forced-colors: active) {
+  :where(button, a, summary, [tabindex]):focus-visible {
+    outline: 2px solid CanvasText;
+  }
+}

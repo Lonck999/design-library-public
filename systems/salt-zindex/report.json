@@ -1,0 +1,219 @@
+{
+  "slug": "salt-zindex",
+  "verifiedAt": "2026-11-13T19:45:56.827Z",
+  "source": "salt | Menu",
+  "baseline": {
+    "frozen": false,
+    "capturedAt": "2026-11-13T19:10:19.360Z",
+    "ageDays": 0,
+    "updateCount": 0
+  },
+  "scores": {
+    "色彩基準": "2/2",
+    "原站主色覆蓋": "3/3",
+    "排版": "4/4",
+    "圓角": "通過",
+    "特徵CSS": "3/3"
+  },
+  "issues": [],
+  "detail": {
+    "colorChecks": [
+      {
+        "item": "頁面底色",
+        "original": "#FFFFFF",
+        "reproduced": "#FFFFFF",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "item": "頁面文字色",
+        "original": "#000000",
+        "reproduced": "#000000",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "originalColorCoverage": [
+      {
+        "originalColor": "#FFFFFF",
+        "nearestToken": "background",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#F5F7F8",
+        "nearestToken": "secondary",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#DBF5F7",
+        "nearestToken": "hover",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "typography": [
+      {
+        "item": "h1",
+        "matchedAgainst": "h1",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "42px",
+          "fontWeight": "500",
+          "lineHeight": 1.31
+        },
+        "reproduced": {
+          "fontSize": "42px",
+          "fontWeight": "600",
+          "lineHeight": 1.2
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": -0.11,
+        "weightMatch": false,
+        "ok": true
+      },
+      {
+        "item": "body",
+        "matchedAgainst": "body",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.31
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.31
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "small",
+        "matchedAgainst": "small",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "300",
+          "lineHeight": 1.31
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "300",
+          "lineHeight": 1.31
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "button",
+        "matchedAgainst": "button",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.31
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "500",
+          "lineHeight": 1.31
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": false,
+        "ok": true
+      }
+    ],
+    "radius": {
+      "originalDominant": [
+        "0px",
+        "6px",
+        "3px",
+        "9px"
+      ],
+      "reproduced": [
+        "6px",
+        "9px",
+        "0px"
+      ],
+      "originalAllZero": false,
+      "reproducedAllZero": false,
+      "svgShapedCount": 0,
+      "ok": true,
+      "note": null
+    },
+    "components": [
+      {
+        "item": "button",
+        "reproducedBg": "#1B7F9E",
+        "nearestOriginalBg": "#F5F7F8",
+        "deltaE": 40.03,
+        "grade": "完全不同",
+        "ok": false,
+        "radius": "6px"
+      },
+      {
+        "item": "button-primary",
+        "reproducedBg": "#000000",
+        "nearestOriginalBg": "#F5F7F8",
+        "deltaE": 96.47,
+        "grade": "完全不同",
+        "ok": false,
+        "radius": "0px"
+      }
+    ],
+    "signatureCSS": [
+      {
+        "feature": "box-shadow",
+        "present": true,
+        "applied": true,
+        "ok": true
+      },
+      {
+        "feature": "hover/focus 狀態",
+        "present": true,
+        "applied": null,
+        "ok": true
+      },
+      {
+        "feature": "元件邊框",
+        "present": true,
+        "applied": true,
+        "ok": true
+      }
+    ]
+  },
+  "files": {
+    "probe": "probe.html",
+    "probeScreenshot": "probe.png",
+    "originalScreenshot": "../../captures/salt-zindex/viewport.png"
+  }
+}

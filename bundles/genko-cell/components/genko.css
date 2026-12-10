@@ -1,0 +1,168 @@
+/* ══════════════════════════════════════════════════════════════
+   Genko Cell — 本份識別度：直排的字落在原稿用紙的格子裡
+   拆解自 www.bunshun.co.jp（文藝春秋）首頁 .indexIntroductionArea，擷取 2026-11-01。
+
+   > 字距與行距不是挑好看的，是**照格子量出來的**：
+   > 一個字往下走一格（1em ＋ 字距）、一行往左走一格（行距），格子就畫在同一個 em 上。
+
+   原站逐字（captures/bunshun/styles.css，經 skin.css → skincommon.css → contents.css 兩層 @import）：
+     .indexIntroductionArea      { padding: 40px 0; background: url(bg_introduction.png) repeat center; text-align: center; }
+     .indexIntroductionArea div  { display: inline-block; text-align: left; writing-mode: vertical-rl; }
+     .indexIntroductionArea div p{ height: 33em; padding: 4em 1em 0; line-height: 2.07; letter-spacing: .5em; }
+     .indexIntroductionArea div h2 span            { display: block; white-space: nowrap; text-indent: 1em; }
+     .indexIntroductionArea div h2 span:first-child { text-indent: 0; }
+
+   原站實測（scripts/_bs-grid-2026-11-01.mjs，本文 16px）：
+     字步 24px ×153 次  = tile 高 24     ⇒ 字距是為格子調的
+     行步 33px ×5 次    ≈ tile 寬 33     ⇒ 行距也是
+     字 y 相位 16.6 ×164/166            ⇒ 每個字都落在同一格位
+     字 x 相位 5.5～8.5 散成六組         ⇒ 行步 33.12 ≠ 33，一行差 0.12px，慢慢滑出格線中央
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 1. 直排島：橫排頁面裡嵌一塊直排（orthogonal flow）────────────
+   🔴 display: inline-block ＋ 父層 text-align: center ＝ 這塊直排**依內容寬度**置中。
+      直排區塊的「寬」是行數 × 行距（block 軸），不是父層的寬 ——
+      block 元素的話它會撐滿父層（原站實測 island 724px、父層 1440px，左右各 358px 等距）。
+   🔴 inline-size（直排時是「高」＝一行能排幾格）必須給定，否則瀏覽器拿 viewport 高當行長
+      （CSS Writing Modes §7.3 orthogonal flow 的 fallback），行長跟著視窗變、格子對不齊。 */
+.gc-stage {
+  text-align: center;            /* 原站 .indexIntroductionArea 逐字 */
+  padding-block: var(--gc-space-5);
+}
+.gc-island {
+  display: inline-block;         /* 原站逐字 —— 不可以是 block */
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  text-align: start;             /* 原站寫 left —— 直排時 left 是 line-left = 上；start 兩種方向都對 */
+  line-break: strict;            /* 加法：原站沒寫；格子裡「。」掉到行首會特別刺眼（一格空著）*/
+  /* 🔴 行長（直排的「高」）定在島上，引文與本文共用：
+        不定的話引文的 inline-size 是 orthogonal flow 的 fallback（≈ 視窗高），
+        比本文多拖 380～420px（Claude 看預覽圖抓到；原站兩者底緣切齊 —— 引文 588 ／本文 528＋padding 64）。
+        用本文字級算，所以 em 要先定成本文字級。 */
+  font-size: var(--gc-text-body);
+  inline-size: calc(var(--gc-rows, 22) * var(--gc-cell));
+}
+
+/* ── 2. 原稿用紙：格子畫在本文自己身上，用同一個 em ─────────────────
+   🔴 原站把格線圖鋪在「父層」（background: center center），字在「子層」——
+      兩者只靠「剛好都置中」對齊，相位由視窗寬決定，而且 33px 的 tile 對不上 33.12px 的行距。
+      本份改成：格子畫在 .gc-genko 自己的 content-box、尺寸是 em ⇒ 字級怎麼改格子都跟著。
+
+   一格 = 行距（--gc-lead）× 字步（--gc-cell）。
+   照原站 tile 逐像素（33×24：框寬 26、直線 2px #F6F6F6、上緣橫線 1px #F8F8F8 只在框內、框外 7px 白）。
+   ⚠ 第一版直線 1px、橫線用直線同色 #F6F6F6 —— 比原站重，看起來像「小學作文簿」（Claude 對照原站圖指出）；
+     原站橫線比直線淡一階，所以第一眼只看得到直條。
+   三層 background（先寫的在上面）：
+     ① 格框左右兩條直線（框寬 --gc-box，置中在一行裡，線寬 2px）
+     ② 行間白：把每一行左右的空隙塗回紙色，蓋掉③在行間的那段（原稿用紙的橫線只在格框裡）
+     ③ 格框上緣橫線（--gc-rule-mid，1px）
+   🔴 ② 用的是**不透明紙色** ⇒ .gc-genko 背後必須是 --gc-paper（有底圖就會被蓋掉一條條白）。 */
+.gc-genko {
+  --_l: var(--gc-lead);
+  --_c: var(--gc-cell);
+  --_g: calc((var(--_l) - var(--gc-box)) / 2);   /* 行間白的一半 */
+  --_w: 2px;                                     /* 直線寬（原站 tile 實測 2px）*/
+  font-size: var(--gc-text-body);
+  line-height: var(--_l);
+  letter-spacing: var(--gc-track);
+  font-family: var(--gc-font-sans);              /* 原站本文段落用角ゴ，不是明朝（實測 computed）*/
+  /* 🔴 原稿用紙的規矩：標點也佔一整格。Chrome 預設 text-spacing-trim: normal 會把相鄰的全形標點
+        （「、」」「。」」）擠掉半格 ⇒ 之後的字全部偏 .5em 出格。_gc-claims ③ 在 column.html 抓到
+        （「、」も「。」」 之後 y 相位 0 → 8）。原站本文剛好沒有相鄰標點，所以看不出來。
+        ⚠ 這正好是 yakumono-trim 的反面：那份要擠（橫排長文），這份不能擠（格子）。 */
+  text-spacing-trim: space-all;
+  inline-size: calc(var(--gc-rows, 22) * var(--_c));   /* 一行 22 格 = 33em ＝ 原站 height: 33em */
+  /* 🔴 直排的 block 起點在右邊 ⇒ 格子從右上角起鋪 */
+  background-color: var(--gc-paper);
+  background-image:
+    linear-gradient(to right,
+      transparent var(--_g),
+      var(--gc-rule) var(--_g) calc(var(--_g) + var(--_w)),
+      transparent calc(var(--_g) + var(--_w)) calc(var(--_l) - var(--_g) - var(--_w)),
+      var(--gc-rule) calc(var(--_l) - var(--_g) - var(--_w)) calc(var(--_l) - var(--_g)),
+      transparent calc(var(--_l) - var(--_g))),
+    linear-gradient(to right,
+      var(--gc-paper) var(--_g),
+      transparent var(--_g) calc(var(--_l) - var(--_g)),
+      var(--gc-paper) calc(var(--_l) - var(--_g))),
+    linear-gradient(to bottom, var(--gc-rule-mid) 1px, transparent 1px);
+  background-size: var(--_l) var(--_c);
+  background-origin: content-box;
+  background-clip: content-box;
+  /* 字身 1em 在一格 1.5em 的上 1em；格框往上提 (1.5em − 1em)/2 讓字置中在框裡 */
+  background-position: right 0 top calc((var(--gc-track) / -2));
+  margin: 0;
+  padding: 0;
+}
+
+/* 🔴 段落之間空一整行、段內縮排一整格 —— **只能是格的整數倍**。
+   原站的 p 是 padding: 4em 1em 0：4em ＝ 2.67 格、1em ＝ 0.48 行 ⇒ 每個段落都把後面的字推離格線。
+   （原站剛好每段都從新的一行開始、而且背景跟著父層置中，所以 4em 那段被吸收掉 —— 換一段文字就不成立。）*/
+/* 🔴 line-height 必須明寫 inherit：layout.css 有全域 p { line-height: 1.6 }（原站逐字），
+      不寫的話 p 的行步是 25.6px 而格子是 33px —— 每行往右偏 7.4px，三行後字就壓在格線上。
+      _gc-claims ② 第一次跑抓到的（x 相位 3 → 28.59 → 21.19 → 13.78，每行差 7.41 ＝ 33 − 25.6）。
+      原站的 .indexIntroductionArea div p 自己再設一次 line-height 2.07，所以沒踩到。 */
+.gc-genko p { margin: 0; line-height: inherit; letter-spacing: inherit; }
+.gc-genko p + p { margin-block-start: var(--gc-lead); }      /* 空一行（block 軸＝往左）*/
+.gc-genko .gc-indent,
+.gc-genko p.gc-indent { text-indent: var(--gc-cell); }       /* 段首空一格 —— 是一格，不是 1em */
+
+/* ── 3. 引文的「懸掛」：續行對齊到「 之後那個字 ─────────────────────
+   原站用四個 <span display:block> 手動斷行，第 2～4 行 text-indent: 1em。
+   🔴 實測那 1em 少了一個字距：首行「私」y=72.63、續行首字 y=67.19 —— 差 5.44px（＝letter-spacing .2em）。
+      縮排要等於**一個字步**（1em ＋ 字距），不是 1em。
+   本份改成懸掛縮排：整段往下一格、首行往上拉回一格 ⇒ 不必手動斷行，換行到哪都對齊。 */
+.gc-quote {
+  --_t: .2em;                                     /* 原站引文 letter-spacing .2em 逐字 */
+  font-family: var(--gc-font-serif);
+  font-size: var(--gc-text-lead);
+  font-weight: 400;
+  line-height: 1.5;                               /* 原站逐字 */
+  letter-spacing: var(--_t);
+  padding-inline-start: calc(1em + var(--_t));
+  text-indent: calc(-1 * (1em + var(--_t)));
+  margin: 0;
+  margin-block-end: 1.35em;                       /* 原站 padding-left: 1.35em —— 直排時 left 是 block-end */
+}
+
+/* ── 4. 會把字推出格子的東西 ────────────────────────────────────────
+   ① 半形英數：text-orientation: mixed 下側躺，一個「1」只佔 0.6em ⇒ 後面全部錯位。
+      原站的解法是**全部打全形**（「１００周年」）。本份兩條路都給：
+        - 兩位數以內 → .gc-tcy（縦中横合成成一個字，剛好一格）
+        - 其餘 → 打全形（.gc-tcy 合成 3 位以上會擠扁）
+   ② 「――」：原站寫成 <span style="letter-spacing: normal">――</span>（page.html 逐字）——
+      **刻意拿掉字距**，讓兩條 dash 接成一條長線（有字距的話中間會斷開一個 .5em 的白）。
+      代價是兩個 dash 只佔 2em、不是 2 格（3em）⇒ 實測原站字步 16px ×2（_bs-grid SHOWODD），
+      之後的字往上偏 1em。原站剛好 dash 後面只剩「。」然後換段，所以沒被看見。
+      ⚠ 本檔初稿把這寫成「Chrome 對 U+2015 連用不加字距」—— 那是我沒讀 HTML 就編的原因，已更正。
+      本份：一樣拿掉字距（線要接著），但外框撐成兩格、線置中 ⇒ 線是連續的，後面的字回到格位。 */
+.gc-tcy {
+  text-combine-upright: all;
+  letter-spacing: 0;               /* 合成那一團不吃字距，字距由下面的 margin 補 —— 否則合成後寬度不定 */
+  margin-inline-end: var(--gc-track);   /* 直排時 inline-end ＝ 下方 */
+}
+.gc-dash {
+  display: inline-block;
+  inline-size: calc(2 * var(--gc-cell));   /* 兩格 */
+  letter-spacing: 0;                       /* 同原站：線要接起來 */
+  text-align: center;                      /* ⚠ 不可加 text-align-last: justify —— 兩個 dash 之間沒有斷點，justify 退回 start、置中失效（實測）*/
+  text-indent: 0;                          /* 🔴 inline-block 會繼承段落的 text-indent（.gc-indent 一格）—— 不歸零就整條往下推一格（_gc-claims ⑫ 抓到：上 24／下 −8）*/
+  vertical-align: top;
+}
+
+/* forced-colors：格線是裝飾（對比 1.08，本來就幾乎看不見）—— 系統接管時消失是正確的，
+   字仍在同樣的位置，因為對齊靠的是字距與行距，不是格線（_gc-claims ⑧b 驗）。
+   ⚠ 格線消失**是 Chrome 自己做的**：forced-colors: active 下漸層 background-image 的 computed 直接是 none
+     （實測對照：關閉時 linear-gradient(...)、開啟時 none）。下面那條 background-image: none 在 Chrome 是**冗餘**的，
+     留著只是把意圖寫明（其他引擎未驗）。負向控制植入「forced 下改回漸層」不會轉紅 —— 原因就是這個，不是斷言壞了。
+   🔴 .gc-tcy 必須 forced-color-adjust: none：
+      Chrome 156（headless 實測）在 forced-colors 下遇到「直排 ＋ text-combine-upright 合成 ≥2 字
+      ＋ 拉丁字型（Georgia／Arial／system-ui）」時**渲染器整個卡死** —— 連 Runtime.evaluate('1+1') 都不回。
+      最小重現 scripts/_gc-fc-hang-2026-11-01.sh（1 字不卡、Hiragino 不卡、forced-color-adjust:none 不卡）。
+      ⚠ 這也讓**既有的 tategaki-column 兩頁**在 forced-colors 下卡死（KNOWN-ISSUES 2026-11-01）。
+      拿掉自動調色後顏色要自己指回系統色，否則深色高對比主題下會是黑字黑底。
+      ⚠ 只驗過 headless macOS；Windows 實機高對比未驗（本機沒有）。 */
+@media (forced-colors: active) {
+  .gc-genko { background-image: none; }
+  .gc-tcy { forced-color-adjust: none; color: CanvasText; background-color: Canvas; }
+}

@@ -1,0 +1,78 @@
+/* ══════════════════════════════════════════════════════════════
+   Genko Cell — 元件（原站 contents.css 逐字；探針槽位用雙選擇器）
+   ══════════════════════════════════════════════════════════════ */
+
+/* 按鈕：原站 .linkBtn a —— 白底、1px #D7D7D7 框、黑字 600、padding 1em 5em 1em 4em、圓角 0；
+   hover 整塊翻成黑底白字（transition .25s）。右側箭頭原站用圖檔（ico_arrow.png），本份用邊框畫。 */
+.gc-btn,
+[data-comp="button"] {
+  display: inline-block; position: relative;
+  padding: 1em 5em 1em 4em;
+  border: 1px solid var(--gc-line);
+  border-radius: 0;
+  background-color: var(--gc-paper);
+  color: var(--gc-ink);
+  font: inherit; font-weight: 600; font-size: 1rem; line-height: 1.6;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .25s ease-out, color .25s ease-out, border-color .25s ease-out;
+}
+.gc-btn::before {
+  content: ""; position: absolute; inset-block: 0; inset-inline-end: 3.5em; margin-block: auto;
+  inline-size: 7px; block-size: 7px;
+  border-block-start: 2px solid currentColor; border-inline-end: 2px solid currentColor;
+  rotate: 45deg;
+}
+.gc-btn:hover, [data-comp="button"]:hover { border-color: var(--gc-ink); background-color: var(--gc-ink); color: var(--gc-paper); }
+
+/* 黑按鈕：原站 .btnBlack —— 黑底白字，hover 降透明 .5 */
+.gc-btn--black { background-color: var(--gc-ink); border-color: var(--gc-ink); color: var(--gc-paper); }
+.gc-btn--black:hover { opacity: .75; }  /* 原站 .5 ⇒ 白字變 #808080 底上對比 3.9，改 .75 保 4.5 以上 */
+
+/* 切角按鈕：原站 .btnTriangle —— 右下角 40×40 黑色直角三角形（linear-gradient 逐字），箭頭放三角形裡 */
+.gc-btn--corner { padding-block: 1.25em; }
+.gc-btn--corner::after {
+  content: ""; position: absolute; inset-inline-end: 0; inset-block-end: 0;
+  inline-size: 40px; block-size: 40px;
+  background: linear-gradient(to right bottom, transparent 50%, var(--gc-ink) 50.5%);
+}
+.gc-btn--corner::before { inset-block: auto 8px; inset-inline-end: 8px; margin: 0; z-index: 1; border-color: var(--gc-paper); }
+.gc-btn--corner:hover::after { background: linear-gradient(to right bottom, transparent 50%, var(--gc-paper) 50.5%); }
+.gc-btn--corner:hover::before { border-color: var(--gc-ink); }
+
+/* 卡片：原站事業紹介五欄 —— 無框、無陰影、圓角 0；圖上壓襯線白色大編號 */
+.gc-card,
+.card,
+[data-comp="card"] {
+  display: block; position: relative;
+  background-color: var(--gc-paper);
+  color: var(--gc-ink);
+  border-radius: 0;
+  padding: 0;
+  text-decoration: none;
+}
+.gc-card__fig { position: relative; aspect-ratio: 4 / 5; background: #f9f9f9; }  /* .newsImage 底色 #F9F9F9 逐字 */
+.gc-card__num { position: absolute; inset-block-start: .25em; inset-inline-start: .35em; font-family: var(--gc-font-serif); font-size: 3rem; line-height: 1; color: var(--gc-ink); }
+.gc-card__title { margin: var(--gc-space-3) 0 0; font-size: 1rem; font-weight: 600; }
+.gc-card__en { display: block; font-family: var(--gc-font-serif); font-size: .75rem; letter-spacing: .12em; color: var(--gc-muted); }
+.gc-card:hover .gc-card__title { text-decoration: underline; }
+
+/* 新聞列：原站 .newsList li { display:flex; padding: 1em 0 } ＋ 黑底白字直角分類標籤 */
+.gc-news { list-style: none; margin: 0 0 var(--gc-space-5); padding: 0; line-height: 1.2; }
+.gc-news li { display: flex; flex-wrap: wrap; gap: .5em 1em; align-items: flex-start; padding-block: 1em; border-block-end: 1px solid var(--gc-line); }
+.gc-news time { color: var(--gc-muted); font-size: .875rem; min-inline-size: 6.5em; }
+.gc-tag { display: inline-block; min-inline-size: 6em; padding: .25em .5em; background: var(--gc-ink); color: var(--gc-paper); font-size: .75rem; text-align: center; }
+
+/* 分頁標籤：選中＝黑字＋黑底線，其餘灰字（Claude 看原站圖描述；原站 class 未逐條核）*/
+.gc-tabs { display: flex; gap: var(--gc-space-4); list-style: none; padding: 0; margin: 0 0 var(--gc-space-3); border-block-end: 1px solid var(--gc-line); }
+.gc-tabs a { display: block; padding-block: .5em; color: var(--gc-muted); text-decoration: none; border-block-end: 2px solid transparent; margin-block-end: -1px; }
+.gc-tabs a[aria-current="page"] { color: var(--gc-ink); border-block-end-color: var(--gc-ink); }
+
+@media (forced-colors: active) {
+  .gc-btn, [data-comp="button"] { border-color: ButtonText; }
+  .gc-btn--corner::after { background: linear-gradient(to right bottom, transparent 50%, ButtonText 50.5%); forced-color-adjust: none; }
+  .gc-tag { border: 1px solid CanvasText; }
+  .gc-tabs a[aria-current="page"] { border-block-end-color: Highlight; }
+  /* 圖區的 #F9F9F9 底在此模式下被拿掉 ⇒ 卡片只剩文字、看不出圖在哪。補一條框（verify-forced-colors 抓到）*/
+  .gc-card__fig { border: 1px solid CanvasText; }
+}

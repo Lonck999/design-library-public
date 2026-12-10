@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Mono — UI Kit</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .ui-kit {
+      padding: var(--tm-space-8) 0;
+    }
+    .section {
+      margin-bottom: var(--tm-space-12);
+    }
+    .section-title {
+      font-size: var(--tm-text-sm);
+      color: var(--tm-text-dim);
+      margin-bottom: var(--tm-space-4);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--tm-space-4);
+      align-items: center;
+    }
+    .demo-box {
+      padding: var(--tm-space-4);
+      background: var(--tm-bg-alt);
+      border-radius: var(--tm-radius-md);
+    }
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: var(--tm-space-4);
+    }
+    .color-swatch {
+      aspect-ratio: 1;
+      border-radius: var(--tm-radius-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--tm-space-2);
+    }
+    .color-swatch span {
+      font-size: var(--tm-text-xs);
+      font-family: var(--tm-font-mono);
+    }
+    .type-scale {
+      display: flex;
+      flex-direction: column;
+      gap: var(--tm-space-4);
+    }
+    .type-sample {
+      display: flex;
+      align-items: baseline;
+      gap: var(--tm-space-4);
+    }
+    .type-label {
+      width: 80px;
+      flex-shrink: 0;
+      font-size: var(--tm-text-xs);
+      color: var(--tm-text-dim);
+    }
+    .animation-demos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--tm-space-8);
+    }
+    .animation-demo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--tm-space-2);
+    }
+    .animation-label {
+      font-size: var(--tm-text-xs);
+      color: var(--tm-text-dim);
+    }
+    .caret-demo {
+      display: inline-block;
+      width: 3px;
+      height: 32px;
+      background: var(--tm-accent);
+    }
+    .loader-demo {
+      width: 200px;
+      height: 2px;
+      background: var(--tm-bg-alt);
+      overflow: hidden;
+      border-radius: 1px;
+    }
+    .loader-demo .bar {
+      height: 100%;
+      background: var(--tm-accent);
+      animation: tm-loader 2s ease infinite;
+    }
+    .shake-demo {
+      padding: var(--tm-space-2) var(--tm-space-4);
+      background: var(--tm-error);
+      color: var(--tm-bg);
+      border-radius: var(--tm-radius-sm);
+      animation: tm-shake 0.1s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body style="background-color: #323437;">
+  <div class="tm-container ui-kit">
+    <h1 class="tm-h1" style="margin-bottom: var(--tm-space-8);">Typing Mono — UI Kit</h1>
+
+    <!-- Colors -->
+    <section class="section">
+      <h2 class="section-title">Colors</h2>
+      <div class="color-grid">
+        <div class="color-swatch" style="background: var(--tm-bg);">
+          <span style="color: var(--tm-text);">--tm-bg</span>
+          <span style="color: var(--tm-text);">#323437</span>
+        </div>
+        <div class="color-swatch" style="background: var(--tm-bg-alt);">
+          <span style="color: var(--tm-text);">--tm-bg-alt</span>
+          <span style="color: var(--tm-text);">#2C2E31</span>
+        </div>
+        <div class="color-swatch" style="background: var(--tm-text);">
+          <span style="color: var(--tm-bg);">--tm-text</span>
+          <span style="color: var(--tm-bg);">#D1D0C5</span>
+        </div>
+        <div class="color-swatch" style="background: var(--tm-text-dim);">
+          <span style="color: var(--tm-bg);">--tm-text-dim</span>
+          <span style="color: var(--tm-bg);">#9A9CA1</span>
+        </div>
+        <div class="color-swatch" style="background: var(--tm-accent);">
+          <span style="color: var(--tm-bg);">--tm-accent</span>
+          <span style="color: var(--tm-bg);">#E2B714</span>
+        </div>
+        <div class="color-swatch" style="background: var(--tm-error);">
+          <span style="color: var(--tm-bg);">--tm-error</span>
+          <span style="color: var(--tm-bg);">#EF7A85</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="section">
+      <h2 class="section-title">Typography</h2>
+      <div class="type-scale">
+        <div class="type-sample">
+          <span class="type-label">2xl / 32px</span>
+          <span style="font-size: var(--tm-text-2xl); font-family: var(--tm-font-display);">Typing Mono</span>
+        </div>
+        <div class="type-sample">
+          <span class="type-label">xl / 24px</span>
+          <span style="font-size: var(--tm-text-xl);">Settings</span>
+        </div>
+        <div class="type-sample">
+          <span class="type-label">lg / 20px</span>
+          <span style="font-size: var(--tm-text-lg);">Test complete!</span>
+        </div>
+        <div class="type-sample">
+          <span class="type-label">base / 16px</span>
+          <span style="font-size: var(--tm-text-base);">The quick brown fox jumps over the lazy dog.</span>
+        </div>
+        <div class="type-sample">
+          <span class="type-label">sm / 14px</span>
+          <span style="font-size: var(--tm-text-sm);">Press any key to start</span>
+        </div>
+        <div class="type-sample">
+          <span class="type-label">xs / 12px</span>
+          <span style="font-size: var(--tm-text-xs);">tab + enter — restart test</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buttons -->
+    <section class="section">
+      <h2 class="section-title">Buttons</h2>
+      <div class="demo-row">
+        <button class="tm-btn" data-comp="button">Default</button>
+        <button class="tm-btn tm-btn--active" data-comp="button">Active</button>
+        <button class="tm-btn" data-comp="button">⏱ time</button>
+        <button class="tm-btn" data-comp="button">A words</button>
+        <button class="tm-btn" data-comp="button">❝ quote</button>
+      </div>
+    </section>
+
+    <!-- Tags -->
+    <section class="section">
+      <h2 class="section-title">Tags</h2>
+      <div class="demo-row">
+        <span class="tm-tag">english</span>
+        <span class="tm-tag">30s</span>
+        <span class="tm-tag tm-tag--active">⭐ 27.9k</span>
+        <span class="tm-tag">AI</span>
+      </div>
+    </section>
+
+    <!-- Input -->
+    <section class="section">
+      <h2 class="section-title">Input</h2>
+      <div style="max-width: 400px;">
+        <input type="text" class="tm-input" data-comp="input" placeholder="Search settings...">
+      </div>
+    </section>
+
+    <!-- Panel -->
+    <section class="section">
+      <h2 class="section-title">Panel</h2>
+      <div class="tm-panel" data-comp="panel" style="max-width: 400px;">
+        <h3 style="margin-bottom: var(--tm-space-2);">Test Results</h3>
+        <p class="tm-text-dim">You typed 85 WPM with 98% accuracy.</p>
+      </div>
+    </section>
+
+    <!-- Animations -->
+    <section class="section">
+      <h2 class="section-title">Animations</h2>
+      <div class="animation-demos">
+        <div class="animation-demo">
+          <div class="caret-demo tm-caret"></div>
+          <span class="animation-label">Caret (smooth)</span>
+        </div>
+        <div class="animation-demo">
+          <div class="caret-demo" style="animation: tm-caret-hard 1s ease infinite;"></div>
+          <span class="animation-label">Caret (hard)</span>
+        </div>
+        <div class="animation-demo">
+          <div class="loader-demo">
+            <div class="bar"></div>
+          </div>
+          <span class="animation-label">Loader</span>
+        </div>
+        <div class="animation-demo">
+          <div class="shake-demo">Error!</div>
+          <span class="animation-label">Shake</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typing Demo -->
+    <section class="section">
+      <h2 class="section-title">Typing Area</h2>
+      <div class="tm-panel" style="max-width: 800px;">
+        <div class="tm-typing-area">
+          <span class="typed">the quick </span><span class="typed error">brow</span><span>n fox jumps over the lazy dog</span>
+          <span class="tm-caret"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../components/components.bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+/* ══════════════════════════════════════════════════════════════
+   Radix Input — 元件層
+   拆解自 www.radix-ui.com，擷取 2026-10-08。
+   風格分類 input-capability —— 新分類第 1 份（1/2）
+
+   🔴 元件**不自己寫 @media (hover:) / (pointer:)**。
+      它們只讀 tokens/input.css 定好的 token。
+      理由：原站 58 個能力查詢區塊散在各元件裡，每加一個元件就要再想一次；
+      收斂成 token 之後，新元件自動繼承同一套判斷。
+      ⇒ 使用者加自己的元件時，只要掛上 .ri-hit 就有正確的行為。
+
+   ⚠️ 例外只有兩處，都註明了為什麼：
+      ① .ri-label 的光暈尺寸（原站 label 用 .75em/-0.6em，與按鈕不同）
+      ② .ri-tooltip 的存在與否（純 hover 元件在觸控裝置上要有替代路徑）
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 按鈕 ───────────────────────────────────────────────────── */
+.ri-btn {
+  /* 幾何來自能力層 */
+  min-height: var(--ri-hit-min);
+  padding-block: var(--ri-hit-pad-block);
+  padding-inline: calc(var(--ri-hit-pad-inline) * 1.5);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ri-space-2);
+
+  font: inherit;
+  font-size: var(--ri-text-2);
+  font-weight: 600;
+  line-height: 1;
+  border-radius: var(--ri-radius-3);
+  /* 🔴 border: 0 不是 1px solid transparent ——
+        透明 border 照樣佔 2px 版面，命中區會比 --ri-hit-min 多 2px。
+        變體的邊框一律用 box-shadow 的 inset 環（不佔版面）。 */
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+
+  outline-color: transparent;
+  outline-style: solid;
+  outline-width: 0;
+  transition: outline-color var(--ri-transition) ease-out,
+              background-color var(--ri-transition) ease-out,
+              box-shadow var(--ri-transition) ease-out,
+              translate var(--ri-transition) ease-out;
+}
+
+.ri-btn--solid {
+  background: var(--ri-solid-bg);
+  color: var(--ri-solid-text);
+}
+.ri-btn--soft {
+  background: var(--ri-gray-a6);
+  color: var(--ri-text);
+}
+.ri-btn--outline {
+  background: transparent;
+  color: var(--ri-text);
+  /* 🔴 inset 環不佔版面 ⇒ outline 變體與 solid 變體的命中區完全同高。
+        用 border 的話 outline 變體會高 2px，而那會讓主張 2 的
+        「按鈕實高」證據取決於剛好量到哪一顆（G-7 不要拿單一樣本做全稱推論）。 */
+  box-shadow: var(--ri-ring-inset);
+}
+
+/* 🔴 hover 回饋：用 token 而不是 @media。
+      能 hover 的裝置上 --ri-hover-lift 是 1px、--ri-hover-tint 有顏色；
+      不能 hover 的裝置上兩者都是「無效果」—— 整段規則自動失效。
+      ⚠️ 這就是為什麼 :hover 可以直接寫在這裡不包 @media：
+         值本身已經帶了裝置能力的資訊。 */
+.ri-btn:hover {
+  translate: 0 calc(-1 * var(--ri-hover-lift));
+  box-shadow: var(--ri-shadow-2);
+}
+.ri-btn--solid:hover  { background: var(--ri-solid-bg-hover); }
+.ri-btn--soft:hover   { background: var(--ri-gray-a6); }
+.ri-btn--outline:hover {
+  background: var(--ri-hover-tint);
+  box-shadow: var(--ri-ring-inset-subtle), var(--ri-shadow-2);
+}
+
+/* 🔴 按壓光暈：粗指標下 --ri-press-halo-width 是 .5em，細指標下是 0。
+      畫在元件內側，不佔版面，不造成 layout shift。 */
+.ri-btn:active {
+  outline-width: var(--ri-press-halo-width);
+  outline-offset: var(--ri-press-halo-offset);
+  outline-color: var(--ri-press-halo-accent);
+  translate: 0 0;        /* 按下時取消 hover 的上浮 */
+}
+
+.ri-btn:disabled,
+.ri-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+  translate: 0 0;
+  box-shadow: none;
+}
+@media (forced-colors: active) {
+  /* opacity 在強制色彩下不可靠，用系統的 GrayText 當訊號。
+     🔴 這裡**必須用真 border** —— 強制色彩模式會把 box-shadow 整個丟掉，
+        所以 inset 環在這個模式下不存在。加 2px 版面是可接受的代價：
+        強制色彩的使用者需要的是「看得見」，不是「幾何精確」。
+     ⚠️ 只在這個 @media 內加，不影響一般模式的命中區幾何。 */
+  .ri-btn:disabled,
+  .ri-btn[aria-disabled="true"] {
+    color: GrayText;
+    border: 1px solid GrayText;
+    opacity: 1;
+  }
+  .ri-btn--outline { border: 1px solid ButtonBorder; }
+  .ri-card, .ri-input, .ri-select, .ri-textarea { border: 1px solid CanvasText; }
+}
+
+/* ── 卡片 ───────────────────────────────────────────────────── */
+/* 🔴 用 inset 陰影當邊框，不用 border（原站的做法，實測 border: 0px none）。
+      對本 bundle 特別重要：border 會讓命中區比 --ri-hit-min 多 2px，
+      而主張 2 量的是 getBoundingClientRect —— 那 2px 會混進幾何證據。 */
+/* 🔴 G-2：選擇器必須**雙寫** —— bundle 的 class ＋ 探針頁的 data-comp 屬性。
+      verify.mjs 的探針頁一律用 `<span class="card chip" data-comp="card">`
+      渲染元件，所以只寫 `.ri-card` 的話 verify 會報
+      「特徵 CSS 有寫但在探針頁沒生效」（G-44 同形）。
+   ⚠️ 屬性選擇器**不可加元素限定**（`span[data-comp="card"]` ✗）——
+      探針頁用 span，真實 bundle 用 div/a，寫死標籤必然有一邊不中。 */
+.ri-card,
+[data-comp="card"],
+[data-comp="panel"],
+[data-comp="figure"],
+[data-comp="dialogue"] {
+  background: var(--ri-surface-bg);
+  border: 0;
+  box-shadow: var(--ri-ring-inset);
+  border-radius: var(--ri-radius-5);
+  padding: var(--ri-space-5);
+}
+
+/* 可點的卡片：整塊是命中區（手指按在哪都算） */
+.ri-card--link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  outline-color: transparent;
+  outline-style: solid;
+  outline-width: 0;
+  transition: outline-color var(--ri-transition) ease-out,
+              background-color var(--ri-transition) ease-out,
+              translate var(--ri-transition) ease-out,
+              box-shadow var(--ri-transition) ease-out;
+}
+.ri-card--link:hover {
+  translate: 0 calc(-2 * var(--ri-hover-lift));
+  box-shadow: var(--ri-shadow-3);
+}
+.ri-card--link:active {
+  outline-width: var(--ri-press-halo-width);
+  outline-offset: calc(-1 * var(--ri-press-halo-width));  /* 往內，貼著圓角 */
+  outline-color: var(--ri-press-halo);
+  translate: 0 0;
+}
+
+.ri-card__title { margin: 0 0 var(--ri-space-2); font-size: var(--ri-text-5); }
+.ri-card__body  { margin: 0; color: var(--ri-text-muted); font-size: var(--ri-text-2); }
+
+/* ── 表單 ───────────────────────────────────────────────────── */
+.ri-field { display: grid; gap: var(--ri-space-2); }
+
+/* 🔴 例外①：label 的光暈尺寸與按鈕不同。
+      原站實測 `.rt-Text:where(label):where(:active)` 用
+      `outline: .75em solid var(--gray-a4); outline-offset: -0.6em;`
+      —— 比按鈕大（.75em vs .5em）且往內縮得更多（-0.6em vs 0）。
+      理由：label 是一行文字沒有自己的底色，光暈要夠大才看得見，
+      但也要縮進來才不會蓋到旁邊的欄位。 */
+.ri-label {
+  font-size: var(--ri-text-2);
+  font-weight: 500;
+  color: var(--ri-text);
+  cursor: pointer;
+  outline-color: transparent;
+  outline-style: solid;
+  outline-width: 0;
+  border-radius: var(--ri-radius-2);
+  transition: outline-color var(--ri-transition) ease-out;
+}
+@media (pointer: coarse) {
+  .ri-label { -webkit-tap-highlight-color: transparent; }
+  .ri-label:active {
+    outline-width: 0.75em;
+    outline-offset: -0.6em;
+    outline-color: var(--ri-press-halo);
+  }
+}
+
+.ri-input,
+.ri-select,
+.ri-textarea {
+  min-height: var(--ri-hit-min);
+  padding-block: var(--ri-hit-pad-block);
+  padding-inline: var(--ri-hit-pad-inline);
+  font: inherit;
+  font-size: var(--ri-text-2);
+  color: var(--ri-text);
+  background: var(--ri-page-bg);
+  border: 0;
+  /* 同上：inset 環讓欄位高度等於 --ri-hit-min，不多不少 */
+  box-shadow: var(--ri-ring-inset);
+  border-radius: var(--ri-radius-3);
+  width: 100%;
+}
+.ri-textarea { min-height: 6rem; resize: vertical; }
+
+/* 原生控件的著色交給 accent-color —— 不自己重畫 checkbox */
+.ri-check {
+  accent-color: var(--ri-solid-bg);
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  /* 🔴 粗指標下把原生控件撐大：它是原生的，所以沒有內距可以加，
+        只能放大本體。1.5em 在 16px 字級下約 24px，加上 label 的
+        命中區合計超過 44px。 */
+}
+@media (pointer: coarse) {
+  .ri-check { inline-size: 1.5em; block-size: 1.5em; }
+}
+
+.ri-check-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ri-space-3);
+  min-height: var(--ri-hit-min);
+}
+
+.ri-hint  { font-size: var(--ri-text-1); color: var(--ri-text-muted); }
+.ri-error { font-size: var(--ri-text-1); color: var(--ri-danger-11); }
+
+/* ── Tooltip ────────────────────────────────────────────────── */
+/* 🔴 例外②：Tooltip 是純 hover 元件，在不能 hover 的裝置上它永遠不會出現。
+      原站的做法是 (hover: none) { display: none } 把觸發器藏起來。
+      本份照做，但**多一步**：同時顯示一個 .ri-tooltip-fallback，
+      把同樣的資訊用常駐文字給出來。
+      ⚠️ 只藏不補等於「那個資訊在觸控裝置上消失了」—— 那不是回應能力差異，
+         是直接刪功能。 */
+.ri-tooltip-wrap { position: relative; display: inline-flex; }
+
+.ri-tooltip-trigger {
+  display: var(--ri-hover-only-display);
+  border: 0;
+  background: transparent;
+  color: var(--ri-text-muted);
+  cursor: help;
+  font: inherit;
+  padding: 0 0.25em;
+}
+
+.ri-tooltip {
+  position: absolute;
+  inset-block-end: calc(100% + var(--ri-space-2));
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  background: var(--ri-gray-4);
+  color: var(--ri-text);
+  border: 0;
+  box-shadow: var(--ri-ring-inset), var(--ri-shadow-2);
+  border-radius: var(--ri-radius-3);
+  padding: var(--ri-space-2) var(--ri-space-3);
+  font-size: var(--ri-text-1);
+  width: max-content;
+  max-width: 18rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ri-transition) ease-out;
+}
+.ri-tooltip-trigger:hover + .ri-tooltip,
+.ri-tooltip-trigger:focus-visible + .ri-tooltip { opacity: 1; }
+
+/* 不能 hover 時的替代路徑：常駐文字 */
+.ri-tooltip-fallback { display: none; }
+@media (hover: none) {
+  .ri-tooltip-fallback {
+    display: block;
+    font-size: var(--ri-text-1);
+    color: var(--ri-text-muted);
+    margin-top: var(--ri-space-1);
+  }
+}
+
+/* ── 分頁籤 ─────────────────────────────────────────────────── */
+.ri-tabs { display: flex; gap: var(--ri-space-1); border-bottom: 1px solid var(--ri-border); }
+.ri-tab {
+  min-height: var(--ri-hit-min);
+  padding-inline: var(--ri-hit-pad-inline);
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--ri-text-muted);
+  font: inherit;
+  font-size: var(--ri-text-2);
+  cursor: pointer;
+  outline-color: transparent;
+  outline-style: solid;
+  outline-width: 0;
+  transition: color var(--ri-transition) ease-out,
+              border-color var(--ri-transition) ease-out,
+              outline-color var(--ri-transition) ease-out;
+}
+.ri-tab:hover { color: var(--ri-text); background: var(--ri-hover-tint); }
+.ri-tab:active {
+  outline-width: var(--ri-press-halo-width);
+  outline-offset: calc(-1 * var(--ri-press-halo-width));
+  outline-color: var(--ri-press-halo);
+}
+.ri-tab[aria-selected="true"] {
+  color: var(--ri-text);
+  border-bottom-color: var(--ri-solid-bg);
+}
+
+/* ── 標籤 / 徽章 ───────────────────────────────────────────── */
+.ri-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ri-space-1);
+  padding: 0.2em 0.6em;
+  border-radius: var(--ri-radius-pill);
+  background: var(--ri-gray-a6);
+  color: var(--ri-text);
+  font-size: var(--ri-text-1);
+  font-weight: 600;
+}
+.ri-badge--accent { background: var(--ri-accent-a6); color: var(--ri-accent-11); }
+
+/* ── 能力顯示器（教學元件，原站沒有）─────────────────────────
+   🔴 為什麼要加它（G-6 同型的坑）：
+      本 bundle 的識別度在一般瀏覽下**完全看不見** ——
+      桌機看到一套、觸控看到另一套，而截圖只能拍其中一套。
+      所以必須做一個「把當下偵測到的能力直接寫在畫面上」的元件，
+      否則交付時沒有任何東西可以看。
+   ⚠️ 它用純 CSS 做（content + 能力查詢），不靠 JS —— 因為本份的主張
+      就是「這件事 CSS 自己知道」，用 JS 顯示會削弱那個主張。 */
+.ri-capability {
+  display: grid;
+  gap: var(--ri-space-2);
+  font-family: var(--ri-font-mono);
+  font-size: var(--ri-text-2);
+  background: var(--ri-surface-bg-alt);
+  border: 0;
+  box-shadow: var(--ri-ring-inset);
+  border-radius: var(--ri-radius-4);
+  padding: var(--ri-space-4);
+}
+.ri-capability__row { display: flex; justify-content: space-between; gap: var(--ri-space-4); }
+.ri-capability__key { color: var(--ri-text-muted); }
+.ri-capability__val { font-weight: 700; }
+
+/* 每一列的值由能力查詢填進去 —— 預設寫「否」，命中才改寫 */
+.ri-cap-hover  .ri-capability__val::after { content: "none（不能 hover）"; }
+.ri-cap-point  .ri-capability__val::after { content: "coarse（粗指標）"; }
+.ri-cap-any    .ri-capability__val::after { content: "單一輸入裝置"; }
+.ri-cap-hit    .ri-capability__val::after { content: "44px"; }
+
+@media (hover: hover) {
+  .ri-cap-hover .ri-capability__val::after { content: "hover（可以 hover）"; }
+}
+@media (pointer: fine) {
+  .ri-cap-point .ri-capability__val::after { content: "fine（細指標）"; }
+  .ri-cap-hit   .ri-capability__val::after { content: "28px"; }
+}
+@media (pointer: none) {
+  .ri-cap-point .ri-capability__val::after { content: "none（無指標裝置）"; }
+  .ri-cap-hit   .ri-capability__val::after { content: "44px（焦點導覽）"; }
+}
+@media (any-pointer: coarse) and (pointer: fine) {
+  .ri-cap-any .ri-capability__val::after { content: "混合（滑鼠＋觸控）"; }
+  .ri-cap-hit .ri-capability__val::after { content: "40px（折衷）"; }
+}

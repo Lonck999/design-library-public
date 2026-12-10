@@ -1,0 +1,711 @@
+{
+  "slug": "animista",
+  "source": {
+    "url": "https://api.example.com/",
+    "title": "Animista - On-Demand CSS Animations Library",
+    "capturedAt": "2026-09-23T19:16:26.203Z",
+    "style": "spatial-depth",
+    "note": "深度用在站自己的外殼：main-nav-wrapper perspective 300px、intro perspective 500px；另有 preserve-3d 3、rotateX/Y 具角度 780（選站前實測＋外殼鑑別測試，G-14）"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-09-23T19:19:33.080Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "light",
+    "pageBackground": "#FFFFFF",
+    "pageBackgroundFrom": "div.intro-wrapper",
+    "pageBackgroundImage": "none",
+    "pageInk": "#3E3E3E",
+    "bodyContrast": 10.7
+  },
+  "palette": [
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "button-text",
+        "background",
+        "text",
+        "button-bg"
+      ],
+      "weight": 2078,
+      "contrastOnPageBg": 1,
+      "isNeutral": true
+    },
+    {
+      "hex": "#3E3E3E",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 24.3
+      },
+      "usedAs": [
+        "button-bg",
+        "background",
+        "text"
+      ],
+      "weight": 1211,
+      "contrastOnPageBg": 10.7,
+      "isNeutral": true
+    },
+    {
+      "hex": "#FF6060",
+      "hsl": {
+        "h": 0,
+        "s": 100,
+        "l": 68.8
+      },
+      "usedAs": [
+        "button-bg",
+        "background"
+      ],
+      "weight": 925,
+      "contrastOnPageBg": 2.96,
+      "isNeutral": false
+    },
+    {
+      "hex": "#DFDFDF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 87.5
+      },
+      "usedAs": [
+        "background",
+        "border"
+      ],
+      "weight": 783,
+      "contrastOnPageBg": 1.33,
+      "isNeutral": true
+    },
+    {
+      "hex": "#7E7E7E",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 49.4
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 70,
+      "contrastOnPageBg": 4.06,
+      "isNeutral": true
+    },
+    {
+      "hex": "#EBEBEB",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 92.2
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 50,
+      "contrastOnPageBg": 1.19,
+      "isNeutral": true
+    },
+    {
+      "hex": "#585858",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 34.5
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 20,
+      "contrastOnPageBg": 7.11,
+      "isNeutral": true
+    },
+    {
+      "hex": "#A4A4A4",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 64.3
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 10,
+      "contrastOnPageBg": 2.49,
+      "isNeutral": true
+    },
+    {
+      "hex": "#CACACA",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 79.2
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 10,
+      "contrastOnPageBg": 1.64,
+      "isNeutral": true
+    },
+    {
+      "hex": "#E6E6E6",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 90.2
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 5,
+      "contrastOnPageBg": 1.25,
+      "isNeutral": true
+    },
+    {
+      "hex": "#2DCCB8",
+      "hsl": {
+        "h": 172,
+        "s": 63.9,
+        "l": 48.8
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 5,
+      "contrastOnPageBg": 2.01,
+      "isNeutral": false
+    },
+    {
+      "hex": "#E4E4E4",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 89.4
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 5,
+      "contrastOnPageBg": 1.27,
+      "isNeutral": true
+    },
+    {
+      "hex": "#4B4B4B",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 29.4
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 3,
+      "contrastOnPageBg": 8.72,
+      "isNeutral": true
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#FF6060",
+      "hsl": {
+        "h": 0,
+        "s": 100,
+        "l": 68.8
+      },
+      "usedAs": [
+        "button-bg",
+        "background"
+      ]
+    },
+    {
+      "hex": "#2DCCB8",
+      "hsl": {
+        "h": 172,
+        "s": 63.9,
+        "l": 48.8
+      },
+      "usedAs": [
+        "border"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "TeXGyreAdventorRegular",
+    "monoStack": null,
+    "allStacks": [
+      {
+        "stack": "TeXGyreAdventorRegular",
+        "count": 29
+      },
+      {
+        "stack": "TeXGyreAdventorBold",
+        "count": 28
+      },
+      {
+        "stack": "HelveticaNeue-Light, HelveticaNeue, Helvetica, Roboto-Thin, Arial, sans-serif-light",
+        "count": 11
+      },
+      {
+        "stack": "a",
+        "count": 1
+      },
+      {
+        "stack": "TeXGyreAdventorBold, sans-serif",
+        "count": 1
+      },
+      {
+        "stack": "TeXGyreAdventorRegular, sans-serif",
+        "count": 1
+      }
+    ],
+    "elements": {
+      "h4": {
+        "fontFamily": "TeXGyreAdventorRegular",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "lineHeight": "14.4px",
+        "letterSpacing": "1.44px",
+        "textTransform": "uppercase",
+        "lineHeightRatio": 1.2
+      },
+      "p": {
+        "fontFamily": "TeXGyreAdventorRegular",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "lineHeight": "14.4px",
+        "letterSpacing": "1px",
+        "textTransform": "uppercase",
+        "lineHeightRatio": 1.2
+      },
+      "a": {
+        "fontFamily": "TeXGyreAdventorRegular",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "28px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 2
+      },
+      "li": {
+        "fontFamily": "HelveticaNeue-Light, HelveticaNeue, Helvetica, Roboto-Thin, Arial, sans-serif-light",
+        "fontSize": "14px",
+        "fontWeight": "100",
+        "lineHeight": "21px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "body": {
+        "fontFamily": "HelveticaNeue-Light, HelveticaNeue, Helvetica, Roboto-Thin, Arial, sans-serif-light",
+        "fontSize": "14px",
+        "fontWeight": "100",
+        "lineHeight": "21px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      }
+    }
+  },
+  "spacing": {
+    "base": null,
+    "baseConfidence": null,
+    "steps": [
+      2,
+      3,
+      5,
+      10,
+      10.5,
+      14,
+      20,
+      42,
+      48,
+      50
+    ],
+    "sampleCount": 12,
+    "sampleWeight": 75,
+    "measured": false,
+    "reason": "最佳候選 5 的整除率僅 0.45（< 0.5），這批數值不構成等差尺標 —— 可能是 clamp(rem) 之類的流體尺標",
+    "containerMaxWidth": 1400
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 0.82,
+    "steps": [
+      0,
+      2,
+      3,
+      32
+    ],
+    "sampleCount": 4,
+    "sampleWeight": 227,
+    "measured": true,
+    "hasPill": true,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "basic",
+        "backgroundColor": "#FF6060",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "2px",
+        "padding": "0px 12px 0px 12px",
+        "fontSize": "12px",
+        "fontWeight": "100",
+        "letterSpacing": "1px",
+        "textTransform": "uppercase",
+        "border": null,
+        "boxShadow": null,
+        "transition": "background 0.12s ease-out",
+        "contrast": 2.96,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "scale-up",
+        "backgroundColor": "#FF6060",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "pill/full",
+        "padding": "0px 0px 0px 0px",
+        "fontSize": "14px",
+        "fontWeight": "100",
+        "letterSpacing": null,
+        "textTransform": "uppercase",
+        "border": null,
+        "boxShadow": null,
+        "transition": "0.12s ease-out",
+        "contrast": 2.96,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "scale-down",
+        "backgroundColor": "#3E3E3E",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "pill/full",
+        "padding": "0px 0px 0px 0px",
+        "fontSize": "14px",
+        "fontWeight": "100",
+        "letterSpacing": null,
+        "textTransform": "uppercase",
+        "border": null,
+        "boxShadow": null,
+        "transition": "0.2s",
+        "contrast": 10.7,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "scale-up-center",
+        "backgroundColor": "#FF6060",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "2px",
+        "padding": "0px 10px 0px 10px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "0.12s ease-out",
+        "contrast": 2.96,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Replay",
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "textColor": null,
+        "borderRadius": "pill/full",
+        "padding": "0px 0px 0px 0px",
+        "fontSize": "14px",
+        "fontWeight": "100",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "transform 0.15s, -webkit-transform 0.15s",
+        "contrast": 1,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Copy Class",
+        "backgroundColor": "#3E3E3E",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "2px",
+        "padding": "0px 15px 0px 15px",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "letterSpacing": "1.2px",
+        "textTransform": "uppercase",
+        "border": null,
+        "boxShadow": null,
+        "transition": "background 0.15s",
+        "contrast": 10.7,
+        "contrastBasis": "own-background"
+      }
+    ],
+    "cards": []
+  },
+  "signature": {
+    "notes": [
+      "使用 inset 陰影做內凹/立體邊框，這是 DESIGN.md schema 表達不了的",
+      "hover/active 有位移或縮放（實體按壓感）",
+      "原站有 30 組自訂 CSS 動畫（scale-in-center-alt, heart-it, heartbeat, slide-out-left-alt, slide-out-right-alt, slide-in-left-alt, slide-in-right-alt, animlogo, simple-fade-in, simple-fade-out, scale-up-bl, scale-up-br, scale-up-bottom, scale-up-center, scale-up-hor-center, scale-up-hor-left, scale-up-hor-right, scale-up-left, scale-up-right, scale-up-tl, scale-up-tr, scale-up-top, scale-up-ver-bottom, scale-up-ver-center, scale-up-ver-top, scale-down-bl, scale-down-br, scale-down-bottom, scale-down-center, scale-down-hor-center）——可完整複製，務必寫進特徵 CSS",
+      "存在全圓角（pill）元件",
+      "明顯的字距調整：h4 1.44px"
+    ],
+    "css": {
+      "shadows": [
+        "rgba(0, 0, 0, 0) 0px 0px 0px 0px inset",
+        "rgba(0, 0, 0, 0.1) 0px 1px 5px 0px",
+        "rgba(0, 0, 0, 0.09) 0px 1px 4px 0px",
+        "rgba(0, 0, 0, 0.15) 0px 4px 8px 0px"
+      ],
+      "transitions": [
+        "all | 0.1s | ease",
+        "opacity | 0.2s | ease",
+        "all | 0.2s | ease",
+        "all | 0.16s | ease"
+      ],
+      "interactionStates": [
+        {
+          "selector": ".cc-link:hover",
+          "declarations": {
+            "opacity": "1"
+          }
+        },
+        {
+          "selector": ".cc-link:active, .cc-link:visited",
+          "declarations": {
+            "color": "initial"
+          }
+        },
+        {
+          "selector": ".cc-btn:hover",
+          "declarations": {
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".cc-highlight .cc-btn:first-child:focus, .cc-highlight .cc-btn:first-child:hover",
+          "declarations": {
+            "background-color": "transparent",
+            "text-decoration-line": "underline",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": "a, a:active, a:focus, a:hover, a:visited",
+          "declarations": {
+            "outline-color": "initial",
+            "outline-style": "initial",
+            "outline-width": "0px"
+          }
+        },
+        {
+          "selector": ".content-wrapper .content-title, a.link-back, a.link-back:active, a.link-back:visited",
+          "declarations": {
+            "text-transform": "uppercase"
+          }
+        },
+        {
+          "selector": "a.link-back, a.link-back:active, a.link-back:visited",
+          "declarations": {
+            "color": "rgb(255, 96, 96)",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": "a.link-back::after, a.link-back:active::after, a.link-back:visited::after",
+          "declarations": {
+            "background-color": "rgb(255, 96, 96)",
+            "opacity": "0",
+            "transform": "scaleX(0)",
+            "transform-origin": "0px 50%"
+          }
+        },
+        {
+          "selector": ".social-wrapper .social-icon.icon-linkedin, .social-wrapper .social-icon:active.icon-linkedin",
+          "declarations": {
+            "background-image": "url(\"images/linkedin-white.svg\")"
+          }
+        },
+        {
+          "selector": "#anim-menu .middle #anim-groups-wrapper #anim-groups-list li a.active .name, #anim-menu .middle #anim-groups-w",
+          "declarations": {
+            "opacity": "1"
+          }
+        },
+        {
+          "selector": "a.btn-large, a.btn-large:active",
+          "declarations": {
+            "text-transform": "uppercase",
+            "color": "rgb(255, 255, 255)",
+            "background-image": "initial",
+            "background-position-x": "initial",
+            "background-position-y": "initial",
+            "background-size": "initial",
+            "background-repeat": "initial",
+            "background-attachment": "initial",
+            "background-origin": "initial",
+            "background-clip": "initial",
+            "background-color": "rgb(255, 96, 96)",
+            "border-top-left-radius": "2px",
+            "border-top-right-radius": "2px",
+            "border-bottom-right-radius": "2px",
+            "border-bottom-left-radius": "2px",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": "a.btn-large::after, a.btn-large:active::after",
+          "declarations": {
+            "border-top-left-radius": "50%",
+            "border-top-right-radius": "50%",
+            "border-bottom-right-radius": "50%",
+            "border-bottom-left-radius": "50%",
+            "background-color": "rgb(255, 255, 255)",
+            "opacity": "0",
+            "transform": "scale(0.2) translateY(0%)"
+          }
+        },
+        {
+          "selector": "a.btn-large.btn-large-icon::before, a.btn-large:active.btn-large-icon::before",
+          "declarations": {
+            "background-size": "contain",
+            "opacity": "1"
+          }
+        },
+        {
+          "selector": ".btn-small:active",
+          "declarations": {
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial",
+            "background-color": "rgb(255, 96, 96)"
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "scale-in-center-alt",
+          "css": "@keyframes scale-in-center-alt { \n  0% { transform: scale(0); opacity: 0.2; }\n  100% { transform: scale(1); opacity: 0; }\n}"
+        },
+        {
+          "name": "heart-it",
+          "css": "@keyframes heart-it { \n  0% { stroke-opacity: 0; }\n  100% { stroke-opacity: 1; fill: rgb(62, 62, 62); }\n}"
+        },
+        {
+          "name": "heartbeat",
+          "css": "@keyframes heartbeat { \n  0% { transform: scale(1); transform-origin: center center; animation-timing-function: ease-out; }\n  10% { transform: scale(0.91); animation-timing-function: ease-in; }\n  17% { transform: scale(0.98); animation-timing-function: ease-out; }\n  33% { transform: scale(0.87); animation-timing-function: ease-in; }\n  40% { transform: scale(1); animation-timing-function: ease-out; }\n}"
+        },
+        {
+          "name": "slide-out-left-alt",
+          "css": "@keyframes slide-out-left-alt { \n  0% { transform: translateX(0px); opacity: 1; }\n  100% { transform: translateX(-120%); opacity: 1; }\n}"
+        },
+        {
+          "name": "slide-out-right-alt",
+          "css": "@keyframes slide-out-right-alt { \n  0% { transform: translateX(0px); opacity: 1; }\n  100% { transform: translateX(120%); opacity: 1; }\n}"
+        },
+        {
+          "name": "slide-in-left-alt",
+          "css": "@keyframes slide-in-left-alt { \n  0% { transform: translateX(120%); opacity: 1; }\n  100% { transform: translateX(0px); opacity: 1; }\n}"
+        },
+        {
+          "name": "slide-in-right-alt",
+          "css": "@keyframes slide-in-right-alt { \n  0% { transform: translateX(-120%); opacity: 1; }\n  100% { transform: translateX(0px); opacity: 1; }\n}"
+        },
+        {
+          "name": "animlogo",
+          "css": "@keyframes animlogo { \n  15% { fill: transparent; }\n  55% { stroke-dashoffset: 0; }\n  100% { fill: rgb(62, 62, 62); stroke-dashoffset: 0; }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": ".intro-wrapper .logo path",
+          "animation": "4s ease-out 0s 1 normal both running animlogo"
+        },
+        {
+          "selector": ".intro-wrapper a#try-me:active::after",
+          "animation": "0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0s 1 normal both running scale-in-center-alt"
+        },
+        {
+          "selector": ".how-to-wrapper .how-to-text .icon-img.icon-heart",
+          "animation": "1s ease 0s infinite normal both running heart-it"
+        },
+        {
+          "selector": "#anim-menu .top #anim-cat .favs-buttons li.favs-title::after",
+          "animation": "1.5s ease-in-out 0s infinite normal both running heartbeat"
+        },
+        {
+          "selector": ".showing-options .anim-options-wrapper",
+          "animation": "0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.15s 1 normal both running slide-in-right-alt"
+        },
+        {
+          "selector": ".hiding-options .anim-options-wrapper",
+          "animation": "0.5s cubic-bezier(0.55, 0.055, 0.675, 0.19) 0s 1 normal both running slide-out-left-alt"
+        },
+        {
+          "selector": ".showing-code #code-wrapper",
+          "animation": "0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.15s 1 normal both running slide-in-left-alt"
+        },
+        {
+          "selector": ".hiding-code #code-wrapper",
+          "animation": "0.5s cubic-bezier(0.55, 0.055, 0.675, 0.19) 0s 1 normal both running slide-out-right-alt"
+        },
+        {
+          "selector": ".mobile-wrapper .logo path",
+          "animation": "3.9s ease-out 0s 1 normal both running animlogo"
+        },
+        {
+          "selector": ".appear .h-fader",
+          "animation": "1.5s ease 0s 1 normal both running simple-fade-in"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 30,
+      "frameworkKeyframes": 0,
+      "jsLibs": [],
+      "svgCount": 5,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 0,
+    "colorVars": {}
+  },
+  "warnings": [
+    "沒抓到卡片樣本",
+    "🔴 間距基數【未測得】：最佳候選 5 的整除率僅 0.45（< 0.5），這批數值不構成等差尺標 —— 可能是 clamp(rem) 之類的流體尺標。樣本 12 個（加權 75）。寫 DESIGN.md 時 spacing.base 留空，不要填推測值",
+    "4 個按鈕文字對比低於 WCAG AA 4.5:1"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

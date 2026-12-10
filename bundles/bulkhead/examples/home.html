@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulkhead — Home</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="bh-page">
+  <a class="bh-skip" href="#content">Skip to content</a>
+
+  <aside class="bh-sidebar">
+    <div class="bh-sidebar__inner">
+      <nav class="bh-nav" aria-label="Site">
+        <ul>
+          <li><a href="#">Home</a></li><li><a href="#">Series</a></li><li><a href="#">Archive</a></li><li><a href="#">About</a></li><li><a href="#">Feed</a></li>
+        </ul>
+      </nav>
+      <section>
+        <h4 style="margin:0;font-size:var(--bh-smaller)">Series</h4>
+        <ul style="list-style:none;padding:0;margin:0;font-size:var(--bh-smaller)">
+          <li><a href="#">Bulkheads</a></li><li><a href="#">Field notes</a></li><li><a href="#">Budgets</a></li>
+        </ul>
+      </section>
+    </div>
+  </aside>
+
+  <header>
+    <h1 class="bh-title"><a href="#">Bulkhead Notes</a></h1>
+    <div class="bh-description">Every block declares what it won't leak.</div>
+  </header>
+
+  <main id="content">
+    <article>
+      <header>
+        <span class="bh-share" role="group" aria-label="Share">
+          <button type="button" aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4 4h-3v7h-2V7H8l4-4zM5 12h2v7h10v-7h2v9H5v-9z"/></svg></button>
+          <button type="button" aria-label="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1 1.4 1.4 1-1a2 2 0 1 1 2.83 2.83l-3 3a2 2 0 0 1-2.83 0L10 14zm4-4a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1-1.4-1.4-1 1a2 2 0 1 1-2.83-2.83l3-3a2 2 0 0 1 2.83 0L14 10z"/></svg></button>
+        </span>
+        <h2><a class="bh-permalink" href="#">Compartments, Not Optimisations</a></h2>
+        <p class="bh-meta">November 2, 2026 · 6 min</p>
+      </header>
+      <p>Ships stay afloat because a breach in one compartment stays in that compartment. A page can work the same way: each block says, out loud, that its layout, its paint and its counters end at its own border. <a href="#">The browser takes it at its word</a>.</p>
+      <nav class="bh-toc" aria-label="Contents">
+        <h4>Contents</h4>
+        <ul><li><a href="#">Rooms</a></li><li><a href="#">Widgets that grow</a></li><li><a href="#">Strips that never push</a></li><li><a href="#">Deferred rooms</a></li></ul>
+      </nav>
+      <p>Containment has a price, and it is paid at the edges. A focus ring that pokes past a contained article is <a href="#">clipped like anything else</a>, so the clip line is pushed out by exactly one ring's width.</p>
+      <blockquote class="bh-quote"><p>A room may not lend its size, its paint, or its numbering to anyone outside.</p></blockquote>
+      <pre class="bh-code"><code><span class="line"><span class="c">/* four kinds of bulkhead */</span></span><span class="line">.room   { <span class="k">contain</span>: content; }</span><span class="line">.widget { <span class="k">contain</span>: layout style; }</span><span class="line">.strip  { <span class="k">contain</span>: inline-size layout paint; }</span><span class="line">.later  { <span class="k">content-visibility</span>: auto; }</span></code></pre>
+      <p>A filmstrip of a page load is wider than any column it lands in. Without inline-size containment, an <code>auto</code> track grows to fit it and the whole layout shifts sideways.</p>
+      <div class="bh-strip" role="region" tabindex="0" aria-label="Page load filmstrip"><div class="bh-filmstrip">
+        <figure><div></div><figcaption>0.0s</figcaption></figure><figure><div></div><figcaption>0.5s</figcaption></figure><figure><div></div><figcaption>1.0s</figcaption></figure><figure><div></div><figcaption>1.5s</figcaption></figure><figure><div></div><figcaption>2.0s</figcaption></figure><figure><div></div><figcaption>2.5s</figcaption></figure><figure><div></div><figcaption>3.0s</figcaption></figure><figure><div></div><figcaption>3.5s</figcaption></figure><figure><div></div><figcaption>4.0s</figcaption></figure><figure><div></div><figcaption>4.5s</figcaption></figure><figure><div></div><figcaption>5.0s</figcaption></figure><figure><div></div><figcaption>5.5s</figcaption></figure>
+      </div></div>
+      <p class="bh-footnotes-sep">notes</p>
+      <section class="bh-footnotes"><ol><li>The original uses <code>contain: content</code> on header, main and every article.</li><li>The share widget leaves out <code>paint</code> so its 1.7× hover can draw past the host.</li></ol></section>
+    </article>
+
+    <article>
+      <header><h2><a class="bh-permalink" href="#">The Cost of a Room</a></h2><p class="bh-meta">October 14, 2026 · 9 min</p></header>
+      <p>Second and later articles are deferred rooms: the browser skips their rendering until they come near the viewport, and a 500px placeholder keeps the scrollbar honest.</p>
+      <p>Position fixed inside a room is caught by the room. Overlays belong in the top layer instead, where no ancestor can hold them.</p>
+    </article>
+
+    <article>
+      <header><h2><a class="bh-permalink" href="#">Reflow Stays Home</a></h2><p class="bh-meta">September 3, 2026 · 4 min</p></header>
+      <p>A room's layout is its own business. Whatever reflows inside it, the rooms around it never have to be measured again.</p>
+    </article>
+
+    <div class="bh-older-newer"><p class="prev"><a href="#">← Older</a></p><p class="next"><a href="#">Newer →</a></p></div>
+  </main>
+
+  <footer>Bulkhead · a design study of infrequently.org</footer>
+</div>
+</body>
+</html>

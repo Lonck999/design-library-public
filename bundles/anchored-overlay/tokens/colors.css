@@ -1,0 +1,150 @@
+/* ============================================================
+   Anchored Overlay — 顏色 token
+   拆解自 https://api.example.com/（GitHub Primer，2026-09-22 擷取）
+
+   ============================================================
+   🔴 深淺主題的分工不同，不是「同一組色調暗一點」
+
+   每一階浮層陰影都是「1px 實邊界線 + 模糊投影」的疊加：
+
+       淺色底：邊界線半透明（#d1d9e040），撐場的是投影
+       深色底：邊界線改實色（#3d444d），因為深色底上投影幾乎看不見
+
+   換主題時換掉的是**哪一半在工作**，不只是色值。
+   → 所以下面 dark 區塊的 --ao-shadow-* 不是把淺色版調暗而已，
+     第一個 0 0 0 1px 的 alpha 被拿掉了。
+
+   ============================================================
+   🔴 主題切換走屬性，不走 color-mix / light-dark
+
+   原站實測：[data-color-mode="dark"] 52 個選擇器、
+   [data-color-mode="light"] 41 個、[data-color-mode="auto"] 10 個。
+   prefers-color-scheme 只出現在 auto 那條路上（4 dark / 2 light）。
+
+   ⚠ 這跟 cascade-layered 那兩份（light-dark() 單源推導）是**相反**的選擇：
+     Primer 選擇「兩組完整的值」而不是「一組值 + 推導規則」，
+     代價是 token 數翻倍，換來的是每個值都可以被獨立覆寫。
+   ============================================================ */
+
+:root,
+[data-color-mode="light"] {
+  /* ---- 頁面底層 ---- */
+  --ao-bg:              #ffffff;
+  --ao-bg-muted:        #f6f8fa;
+  --ao-fg:              #1f2328;
+  --ao-fg-muted:        #59636e;
+  --ao-fg-on-emphasis:  #ffffff;
+  --ao-border:          #d1d9e0;
+  --ao-border-muted:    rgba(209, 217, 224, .7);
+  --ao-accent:          #0969da;
+  /* 🔴 「文字用的 accent」與「填色用的 accent」是兩個 token，不可共用。
+     淺色下 Primer 兩者剛好都是 #0969da，很容易誤以為是同一個 ——
+     深色下才會分岔（見 dark 區塊），那時共用會直接造成對比不足。
+       --fgColor-accent        = 連結文字色
+       --bgColor-accent-emphasis = 按鈕/徽章的填色
+     實測白字 on #0969da = 5.19 ✓ */
+  --ao-accent-emphasis: #0969da;
+
+  /* ---- 浮層專用 ---- */
+  --ao-overlay-bg:      #ffffff;
+  --ao-overlay-border:  rgba(209, 217, 224, .5);
+  --ao-backdrop-bg:     rgba(200, 209, 218, .4);
+  --ao-tooltip-bg:      #25292e;
+  --ao-tooltip-fg:      #ffffff;
+
+  /* ---- 控制項 ---- */
+  --ao-control-bg:      #f6f8fa;
+  --ao-control-bg-hover:#eef1f4;
+  --ao-emphasis-bg:     #25292e;
+
+  /* ---- 四階浮層陰影（與尺寸尺標同構）----
+     每階 = 1px 邊界線 + 一組模糊投影。
+     small 給 tooltip / 小選單，xlarge 給全螢幕對話框。 */
+  --ao-shadow-small:
+    0 0 0 1px rgba(209, 217, 224, .25),
+    0 6px 12px -3px rgba(37, 41, 46, .04),
+    0 6px 18px 0 rgba(37, 41, 46, .12);
+  --ao-shadow-medium:
+    0 0 0 1px rgba(209, 217, 224, 0),
+    0 8px 16px -4px rgba(37, 41, 46, .08),
+    0 4px 32px -4px rgba(37, 41, 46, .08),
+    0 24px 48px -12px rgba(37, 41, 46, .08);
+  --ao-shadow-large:
+    0 0 0 1px rgba(209, 217, 224, 0),
+    0 40px 80px 0 rgba(37, 41, 46, .24);
+  --ao-shadow-xlarge:
+    0 0 0 1px rgba(209, 217, 224, 0),
+    0 56px 112px 0 rgba(37, 41, 46, .32);
+  --ao-shadow-inset: inset 0 1px 0 0 rgba(31, 35, 40, .04);
+}
+
+[data-color-mode="dark"] {
+  --ao-bg:              #0d1117;
+  --ao-bg-muted:        #151b23;
+  --ao-fg:              #f0f6fc;
+  --ao-fg-muted:        #9198a1;
+  --ao-fg-on-emphasis:  #ffffff;
+  --ao-border:          #3d444d;
+  --ao-border-muted:    rgba(61, 68, 77, .7);
+  --ao-accent:          #4493f8;
+  /* 🔴 這裡就是兩個 token 分岔的地方 —— 也是踩到坑的地方。
+     第一版共用 --ao-accent 當按鈕填色，白字 on #4493f8 只有 3.1，
+     audit-render 在深色模式抓到（淺色模式完全正常，所以很難發現）。
+     Primer 自己沒有這個問題：它的按鈕填色是另一個 token。
+       --fgColor-accent          #4493f8  ← 文字（在深色底上要夠亮）
+       --bgColor-accent-emphasis #1f6feb  ← 填色（要讓白字站得住）
+     實測：白字 on #4493f8 = 3.10 ✗ ／ 白字 on #1f6feb = 4.63 ✓ */
+  --ao-accent-emphasis: #1f6feb;
+
+  --ao-overlay-bg:      #010409;
+  --ao-overlay-border:  #3d444d;
+  --ao-backdrop-bg:     rgba(33, 40, 48, .4);
+  --ao-tooltip-bg:      #3d444d;
+  --ao-tooltip-fg:      #ffffff;
+
+  --ao-control-bg:      #212830;
+  --ao-control-bg-hover:#2a313b;
+  --ao-emphasis-bg:     #3d444d;
+
+  /* 🔴 第一條的 alpha 不見了 —— 深色下由實色邊線撐層級 */
+  --ao-shadow-small:
+    0 0 0 1px #3d444d,
+    0 6px 12px -3px rgba(1, 4, 9, .4),
+    0 6px 18px 0 rgba(1, 4, 9, .4);
+  --ao-shadow-medium:
+    0 0 0 1px #3d444d,
+    0 8px 16px -4px rgba(1, 4, 9, .4),
+    0 4px 32px -4px rgba(1, 4, 9, .4),
+    0 24px 48px -12px rgba(1, 4, 9, .4);
+  --ao-shadow-large:
+    0 0 0 1px #3d444d,
+    0 24px 48px 0 #010409;
+  --ao-shadow-xlarge:
+    0 0 0 1px #3d444d,
+    0 32px 64px 0 #010409;
+  --ao-shadow-inset: inset 0 1px 0 0 rgba(1, 4, 9, .24);
+}
+
+/* auto：跟隨系統，但仍走同一組屬性語意 */
+@media (prefers-color-scheme: dark) {
+  [data-color-mode="auto"] {
+    --ao-bg:             #0d1117;
+    --ao-bg-muted:       #151b23;
+    --ao-fg:             #f0f6fc;
+    --ao-fg-muted:       #9198a1;
+    --ao-border:         #3d444d;
+    --ao-border-muted:   rgba(61, 68, 77, .7);
+    --ao-accent:         #4493f8;
+    --ao-overlay-bg:     #010409;
+    --ao-overlay-border: #3d444d;
+    --ao-backdrop-bg:    rgba(33, 40, 48, .4);
+    --ao-tooltip-bg:     #3d444d;
+    --ao-control-bg:     #212830;
+    --ao-control-bg-hover:#2a313b;
+    --ao-emphasis-bg:    #3d444d;
+    --ao-shadow-small:
+      0 0 0 1px #3d444d,
+      0 6px 12px -3px rgba(1, 4, 9, .4),
+      0 6px 18px 0 rgba(1, 4, 9, .4);
+  }
+}

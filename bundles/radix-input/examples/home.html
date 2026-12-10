@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radix Input — 首頁示範</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 只給這一頁的骨架 */
+  .site-header {
+    border-block-end: 1px solid var(--ri-border);
+    background: var(--ri-surface-bg);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .site-header__inner {
+    max-width: var(--ri-container); margin-inline: auto;
+    padding: var(--ri-space-3) var(--ri-space-4);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--ri-space-4); flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 800; font-size: var(--ri-text-5);
+    text-decoration: none; color: var(--ri-text);
+    letter-spacing: var(--ri-tracking-7);
+  }
+  .nav { display: flex; gap: var(--ri-space-1); flex-wrap: wrap; }
+  .hero { padding-block: var(--ri-space-9) var(--ri-space-7); }
+  .hero p { font-size: var(--ri-text-5); color: var(--ri-text-muted); max-width: 46ch; }
+  .section { margin-block: var(--ri-space-9); }
+  .section > h2 { margin-bottom: var(--ri-space-5); }
+  .site-footer {
+    border-block-start: 1px solid var(--ri-border);
+    padding-block: var(--ri-space-6);
+    color: var(--ri-text-muted); font-size: var(--ri-text-2);
+  }
+  .skip {
+    position: absolute; left: -9999px;
+  }
+  .skip:focus-visible {
+    left: var(--ri-space-4); top: var(--ri-space-2);
+    background: var(--ri-solid-bg); color: var(--ri-solid-text);
+    padding: var(--ri-space-2) var(--ri-space-3); border-radius: var(--ri-radius-3);
+    z-index: 20;
+  }
+  .timeline {
+    display: flex; gap: var(--ri-space-3);
+    padding-block: var(--ri-space-2);
+  }
+  .timeline__item {
+    flex: 0 0 11rem;
+    background: var(--ri-surface-bg); border: 1px solid var(--ri-border);
+    border-radius: var(--ri-radius-4); padding: var(--ri-space-4);
+    font-size: var(--ri-text-2);
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="#">Radix Input</a>
+    <nav class="nav" aria-label="主要導覽">
+      <a class="ri-tab" href="#cap" aria-selected="true">能力</a>
+      <a class="ri-tab" href="#hit">命中區</a>
+      <a class="ri-tab" href="#gesture">手勢</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="ri-shell">
+
+  <section class="hero">
+    <h1>介面知道你用什麼在操作它</h1>
+    <p>
+      不是用視窗寬度猜，也不是問你偏好什麼 ——
+      <code>@media (hover:)</code> 與 <code>(pointer:)</code>
+      問的是你手上**真的有什麼**。
+    </p>
+    <div class="ri-row" style="margin-top: var(--ri-space-5)">
+      <!-- 🔴 主張 1 的量測對象：hover 位移由能力決定 -->
+      <button class="ri-btn ri-btn--solid" data-ri-claim="hover-target">
+        滑過我（或按我）
+      </button>
+      <button class="ri-btn ri-btn--outline">次要動作</button>
+      <span class="ri-badge ri-badge--accent">input-capability</span>
+    </div>
+    <p class="ri-mixed-note ri-hint" style="margin-top: var(--ri-space-3)">
+      ⓘ 偵測到混合輸入裝置（滑鼠為主，但也有觸控螢幕）—— 命中區已折衷放大。
+    </p>
+  </section>
+
+  <hr class="ri-divider">
+
+  <!-- ══════════ 能力顯示器 ══════════ -->
+  <section class="section" id="cap">
+    <h2>你現在的裝置</h2>
+    <p>
+      下面四個值由 CSS 自己填 —— 沒有任何 JavaScript。
+      換成觸控裝置打開同一頁，四個值都會變。
+    </p>
+    <div class="ri-capability">
+      <div class="ri-capability__row ri-cap-hover">
+        <span class="ri-capability__key">@media (hover:)</span>
+        <span class="ri-capability__val"></span>
+      </div>
+      <div class="ri-capability__row ri-cap-point">
+        <span class="ri-capability__key">@media (pointer:)</span>
+        <span class="ri-capability__val"></span>
+      </div>
+      <div class="ri-capability__row ri-cap-any">
+        <span class="ri-capability__key">any-pointer 判定</span>
+        <span class="ri-capability__val"></span>
+      </div>
+      <div class="ri-capability__row ri-cap-hit">
+        <span class="ri-capability__key">--ri-hit-min</span>
+        <span class="ri-capability__val"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 命中區 ══════════ -->
+  <section class="section" id="hit">
+    <h2>命中區的大小不是設計品味，是輸入方式的函數</h2>
+    <p>
+      手指的接觸面約 9mm，滑鼠指標是 1px。
+      同一顆按鈕在兩種裝置上**不該是同一個尺寸** ——
+      而這跟視窗多寬完全無關。
+    </p>
+    <div class="ri-grid">
+      <!-- 🔴 主張 2 的量測對象 -->
+      <a class="ri-card ri-card--link" href="#hit" data-ri-claim="touch-target">
+        <h3 class="ri-card__title">粗指標 44px</h3>
+        <p class="ri-card__body">
+          WCAG 2.5.5 的 AAA 目標尺寸。按下去會看到往內長的光暈 ——
+          那個 outline 畫在元件邊界內側，所以不會把版面推開。
+        </p>
+      </a>
+      <!-- 🔴 主張 3 的量測對象 -->
+      <a class="ri-card ri-card--link" href="#hit" data-ri-claim="anypointer-target">
+        <h3 class="ri-card__title">混合裝置 40px</h3>
+        <p class="ri-card__body">
+          筆電接觸控螢幕時 <code>pointer</code> 說 fine、
+          <code>any-pointer</code> 說 coarse —— 兩個答案都對，
+          因為它們問的是不同的問題。
+        </p>
+      </a>
+      <div class="ri-card">
+        <h3 class="ri-card__title">細指標 28px</h3>
+        <p class="ri-card__body">
+          滑鼠不需要 44px。硬給的話版面會鬆散，
+          而且按鈕看起來像觸控 App。
+        </p>
+      </div>
+    </div>
+
+    <h3 style="margin-top: var(--ri-space-7)">表單控件同理</h3>
+    <div class="ri-stack" style="max-width: 30rem">
+      <div class="ri-field">
+        <label class="ri-label" for="f-mail">電子郵件</label>
+        <input class="ri-input" id="f-mail" type="email" placeholder="you@example.com">
+        <span class="ri-hint">欄位高度跟著 --ri-hit-min 走。</span>
+      </div>
+      <div class="ri-check-row">
+        <input class="ri-check" id="f-ok" type="checkbox" checked>
+        <label class="ri-label" for="f-ok">
+          原生控件用 accent-color 著色，不重畫
+        </label>
+      </div>
+      <div class="ri-row">
+        <button class="ri-btn ri-btn--solid">送出</button>
+        <button class="ri-btn ri-btn--soft">取消</button>
+        <button class="ri-btn ri-btn--outline" disabled>停用中</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 手勢 ══════════ -->
+  <section class="section" id="gesture">
+    <h2>手勢交給瀏覽器，不要用 JS 攔</h2>
+    <p>
+      下面這條時間軸可以橫向拖，但**往下滑仍然能捲動整頁** ——
+      <code>touch-action: pan-y</code> 把縱軸留給瀏覽器。
+      JS <code>preventDefault</code> 做不到這種分軸授權，它只能全攔或全不攔。
+    </p>
+
+    <!-- 🔴 主張 4 的量測對象① -->
+    <div class="ri-pan-area" data-ri-claim="pan-area">
+      <div class="timeline">
+        <div class="timeline__item">2026-10 擷取</div>
+        <div class="timeline__item">58 個能力查詢</div>
+        <div class="timeline__item">hover 49 處</div>
+        <div class="timeline__item">pointer 6 處</div>
+        <div class="timeline__item">複合條件 1 處</div>
+        <div class="timeline__item">bundle 側原為 0</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top: var(--ri-space-7)">內部捲動不要把外層帶走</h3>
+    <p>
+      捲到這個區塊的底端時，整頁**不會**跟著往下衝 ——
+      <code>overscroll-behavior-y: contain</code> 切斷了捲動鏈。
+    </p>
+    <!-- 🔴 主張 4 的量測對象② ＋ 主張 5 的量測對象（同一個元素：
+         它既是 overscroll 鏈的切斷點，也是設了 scrollbar-gutter 的捲動容器。
+         ⚠️ 第一版我另外放了一個 display:contents 的空 div 當 scroll-area，
+            那量不到 scrollbar-gutter —— display:contents 的元素沒有捲動盒。 -->
+    <div class="ri-scroll-area"
+         data-ri-claim="overscroll-area"
+         data-ri-claim-2="scroll-area"
+         id="ri-scroll-area">
+      <p>原站實測的能力查詢分佈：</p>
+      <ul>
+        <li><code>(hover: hover)</code> 49 區塊 / 153 宣告 —— 管視覺回饋</li>
+        <li><code>(pointer: coarse)</code> 6 區塊 / 23 宣告 —— 管命中與按壓</li>
+        <li><code>(hover: none)</code> 2 區塊 —— 管某些元件該不該存在</li>
+        <li><code>(hover: none) and (pointer: coarse)</code> 1 區塊</li>
+      </ul>
+      <p>
+        捲軸本身也是版面的一部分：<code>scrollbar-gutter: stable</code>
+        讓空間先留好，內容變長時左右不跳動。
+      </p>
+      <p>
+        這取代的是 <code>::-webkit-scrollbar</code> ——
+        原站實測用了 10 處，但那是非標準屬性，只有 Blink 認。
+      </p>
+    </div>
+
+    <h3 style="margin-top: var(--ri-space-7)">純 hover 元件要有替代路徑</h3>
+    <p>
+      Tooltip 在不能 hover 的裝置上永遠不會出現。
+      原站的做法是把觸發器藏起來 —— 本份照做，但**同時**把資訊用常駐文字給出來。
+    </p>
+    <div class="ri-tooltip-wrap">
+      <span>擷取範圍</span>
+      <button class="ri-tooltip-trigger" aria-describedby="tip-1">ⓘ</button>
+      <span class="ri-tooltip" id="tip-1" role="tooltip">
+        5 個頁面 / 8 個 media query / 雙主題 819 個變數
+      </span>
+    </div>
+    <p class="ri-tooltip-fallback">
+      擷取範圍：5 個頁面 / 8 個 media query / 雙主題 819 個變數
+    </p>
+
+    <p style="margin-top: var(--ri-space-5)">
+      <span class="ri-hover-only ri-badge">
+        這個徽章只在能 hover 的裝置上存在
+      </span>
+    </p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="ri-shell" style="padding-block: 0">
+    拆解自 <a href="https://api.example.com/">www.radix-ui.com</a>，擷取 2026-10-08。
+    風格分類 <code>input-capability</code>（第 1 份）。
+    主張驗證 <code>node scripts/_ri-claims-2026-10-08.mjs</code>。
+  </div>
+</footer>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

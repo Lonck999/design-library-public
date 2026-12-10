@@ -1,0 +1,182 @@
+/* ============================================================
+   Layer Cascade — reset 與版面層
+   拆解自 daisyui.com（2026-09-18）
+
+   🔴 這一層放在 lc.reset 與 lc.layout 兩個層裡，
+   而 lc.reset 是**第一層** —— 所以它的 `*` 選擇器
+   雖然特異性 0，照樣被後面每一層蓋過。
+
+   這就是分層的價值：reset 不必寫得很弱才安全，
+   也不必用 `:where()` 把特異性歸零 —— 它在最前面的層，
+   本來就輸給後面所有東西。
+   ============================================================ */
+
+@layer lc.reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ul[role='list'],
+  ol[role='list'] {
+    list-style: none;
+    padding: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer lc.base {
+  body {
+    background-color: var(--lc-base-100);
+    color: var(--lc-base-content);
+    font-family: var(--lc-font-sans);
+    font-size: var(--lc-text-base);
+    /* 🔴 原站實測 body 是 16px/24px = 1.5（不是 1.75）。
+       1.75 是 `p` 的比值（21px/12px），兩者不同不可混用 ——
+       verify.mjs 的「排版 body 行高差 0.25」就是在報這件事。 */
+    line-height: var(--lc-leading-normal);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--lc-font-display);
+  }
+
+  h1 {
+    font-size: var(--lc-text-3xl);
+    font-weight: 400;
+    line-height: var(--lc-leading-tight);
+  }
+
+  h2 {
+    font-size: var(--lc-text-2xl);
+    font-weight: 900;
+    line-height: var(--lc-leading-none);
+  }
+
+  h3 {
+    font-size: var(--lc-text-lg);
+    font-weight: 600;
+    line-height: var(--lc-leading-normal);
+  }
+
+  p {
+    line-height: var(--lc-leading-relaxed);
+    max-width: var(--lc-measure);
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--lc-font-mono);
+    font-size: var(--lc-text-xs);
+    line-height: var(--lc-leading-snug);
+  }
+
+  /* 🔴 焦點環：用 color-mix 從當前角色色推導，不寫死顏色。
+     所以 focus 環在任何背景上都是「該處語意色的半透明外擴」。 */
+  :focus-visible {
+    outline: 2px solid color-mix(in oklab, currentColor 70%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+@layer lc.layout {
+  .lc-container {
+    width: 100%;
+    max-width: var(--lc-container);
+    margin-inline: auto;
+    padding-inline: var(--lc-space-4);
+  }
+
+  .lc-stack > * + * {
+    margin-block-start: var(--lc-stack-gap, var(--lc-space-4));
+  }
+
+  .lc-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--lc-cluster-gap, var(--lc-space-3));
+  }
+
+  .lc-grid {
+    display: grid;
+    gap: var(--lc-space-6);
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(var(--lc-grid-min, 18rem), 100%), 1fr)
+    );
+  }
+
+  .lc-split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lc-space-4);
+  }
+
+  .lc-section {
+    padding-block: var(--lc-space-20);
+  }
+
+  .lc-divider {
+    border: 0;
+    border-block-start: var(--lc-border) solid
+      color-mix(in oklab, var(--lc-base-content) 12%, transparent);
+    margin-block: var(--lc-space-6);
+  }
+}

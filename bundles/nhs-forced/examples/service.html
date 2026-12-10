@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NHS Forced — 服務頁</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="nf-skip" href="#main">跳至主要內容</a>
+
+<div class="nf-band">
+  <div class="nf-container">
+    <strong>NHS Forced</strong>
+  </div>
+</div>
+
+<div class="nf-container">
+  <main id="main">
+
+    <section class="nf-section">
+      <h1 class="nf-h1">預約一般科門診</h1>
+
+      <p class="nf-prose">
+        這一頁示範的是「一般使用情境」—— 沒有任何看得出來的高對比設計。
+        整份 bundle 的識別度<strong>在這一頁上完全看不見</strong>，
+        那正是它最值得記住的地方：這類設計的正確樣子，
+        就是一般模式下跟別人沒兩樣。
+      </p>
+
+      <h2 class="nf-h2">開始之前</h2>
+      <p class="nf-prose">
+        你需要準備 NHS 號碼與出生日期。
+        如果你沒有 NHS 號碼，可以用姓名與郵遞區號查詢。
+      </p>
+
+      <div class="nf-panel">
+        <h3 class="nf-h3">這項服務需要多久</h3>
+        <p class="nf-p">大約 5 分鐘。中途可以儲存並稍後繼續。</p>
+      </div>
+
+      <h2 class="nf-h2">你的資料</h2>
+      <div class="nf-stack" id="form"></div>
+
+      <h2 class="nf-h2">確認</h2>
+      <div class="nf-stack" id="notices"></div>
+
+      <p class="nf-p" id="actions"></p>
+
+      <h2 class="nf-h2">其他服務</h2>
+      <div class="nf-grid" id="cards"></div>
+
+      <h2 class="nf-h2">正文排版</h2>
+      <p class="nf-prose">
+        NHS 的正文是 19px，比多數設計系統大一階；行高實測 28px（1.47）。
+        版心 992px、一行約 66ch。這些不是為了好看，
+        是為了讓視力較弱的人不必放大也讀得完一行。
+      </p>
+      <p class="nf-prose">
+        標題方面有一個容易誤判的地方：<strong>h2 與 h3 實測同為 22px</strong>。
+        那不是抓錯 —— NHS 靠 margin 與位置區分層級，不是靠字級。
+        本 bundle 忠實保留，沒有硬拉開一階。
+      </p>
+      <p class="nf-prose">
+        連結像<a class="nf-link" href="#">這樣</a>，
+        底線厚度 <code>max(3px, 0.1875rem, 0.12em)</code>，
+        而且 <code>text-decoration-skip-ink: none</code> ——
+        底線不因為字母下緣而斷開。這兩個決定都讓底線更像「形狀」而不是裝飾，
+        所以它在任何偏好模式下都活著。
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<div class="nf-band nf-band--dark">
+  <div class="nf-container">
+    <p class="nf-p">拆解自 nhsuk.github.io/nhsuk-frontend（2026-09-30）</p>
+  </div>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var N = window.NHSForced;
+
+  document.getElementById('form').innerHTML =
+    N.Input({ id: 'nhs-no', label: 'NHS 號碼', placeholder: '485 777 3456' }) +
+    N.Input({ id: 'dob', label: '出生日期', placeholder: 'DD MM YYYY' });
+
+  document.getElementById('notices').innerHTML = [
+    N.Alert({ kind: 'info', text: '你的預約會在確認後寄送簡訊通知。' }),
+    N.Alert({ kind: 'warning', text: '這項服務在國定假日不提供。' })
+  ].join('');
+
+  document.getElementById('actions').innerHTML =
+    N.Button({ text: '儲存並繼續' }) + ' ' +
+    N.Button({ text: '返回上一步', variant: 'secondary' });
+
+  document.getElementById('cards').innerHTML = [
+    N.Card({ title: '查詢處方', body: '查看重複處方與領藥紀錄。', href: '#' }),
+    N.Card({ title: '健康紀錄', body: '檢視 GP 健康紀錄與檢驗結果。', href: '#' })
+  ].join('');
+
+  try {
+    N.assertNoInlineColor(document.body);
+    N.assertPseudoHost(document.body);
+  } catch (e) {
+    var box = document.createElement('div');
+    box.className = 'nf-alert nf-alert--error';
+    box.setAttribute('role', 'alert');
+    box.textContent = '紅線檢查失敗：' + e.message;
+    document.getElementById('main').prepend(box);
+  }
+})();
+</script>
+</body>
+</html>

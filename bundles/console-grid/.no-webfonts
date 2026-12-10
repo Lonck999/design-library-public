@@ -1,0 +1,7 @@
+本 bundle 刻意不內嵌字型：原站 Cloudscape 用 Open Sans（Google Fonts），
+但資料密集介面的字型需求是「小字級下 x-height 夠高、數字等寬」，
+系統字疊代（-apple-system / Segoe UI / Roboto）全部滿足，
+且省下一次網路往返 —— 主控台是每天開一整天的工具，首屏速度比字型個性重要。
+
+需要完全還原原站觀感時自行加：
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">

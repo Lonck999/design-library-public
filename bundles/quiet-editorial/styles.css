@@ -1,0 +1,97 @@
+/* ==========================================================
+   Quiet Editorial Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+   <link rel="stylesheet" href="components/components.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → typography → spacing → motion
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/typography.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/motion.css');
+
+/* ==========================================================
+   基礎重置
+   ========================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, svg, video { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--color-link); }
+
+:focus-visible {
+  outline: 1px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* ==========================================================
+   版面容器
+
+   ⚠ 內距 40px 起跳。這套系統的邊界留白比一般網站寬。
+   ========================================================== */
+
+.qe-container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--space-3xl);
+}
+
+.qe-measure { max-width: var(--measure); }
+.qe-measure-wide { max-width: var(--measure-wide); }
+
+/* 區塊：上下 80px 是常態 */
+.qe-section { padding: var(--space-5xl) 0; }
+.qe-section--tight { padding: var(--space-4xl) 0; }
+.qe-section--loose { padding: var(--space-6xl) 0; }
+
+/* ==========================================================
+   內頁版面（probe-pages 實測）
+
+   ⚠ 原站首頁與內頁最大的差別是**標題級距**，不是容器寬：
+
+     | 頁 | 主容器 | 行寬 measure | h1 | 二欄 |
+     |---|---|---|---|---|
+     | `/`（首頁）| 1440px(100%) | 775px | **50px** ×2 | grid 24 欄 |
+     | `/product/*` | 1440px(100%) | 775px | **32px** ×1 | **無** |
+
+   兩頁的 header 54px(fixed) / nav 132px(static) / footer 72px 完全一致，
+   aside 兩頁都沒有。**內頁把 h1 從 50px 降到 32px，並拿掉二欄網格。**
+
+   加 `.qe-page--inner` 到內頁的根容器就會套用這套規則。
+   ========================================================== */
+
+.qe-page--inner {
+  --text-display: 32px;          /* 實測：內頁 h1 一律 32px */
+  --text-h1:      32px;
+  --leading-display: 1.19;       /* 32px 配 38px 行高 = 1.19（實測 h3/h4）*/
+}
+.qe-page--inner .qe-grid--2 { grid-template-columns: 1fr; }  /* 內頁不分二欄 */
+
+/* 行寬：首頁與內頁實測都是 775px */
+.qe-measure-page { max-width: 775px; }
+
+/* header / nav / footer 的實測高度 */
+.qe-header { height: 54px; position: fixed; top: 0; left: 0; width: 100%; z-index: 99; }
+.qe-footer { min-height: 72px; }

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" class="lx-dark-auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaTeX Manuscript — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 只給這一頁的骨架，不是 bundle 的一部分 */
+  .kit-section {
+    margin-top: var(--lx-space-2xl);
+    padding-top: var(--lx-space-s);
+    border-top: var(--lx-rule-w-thin) solid var(--lx-rule-faint);
+  }
+  .kit-label {
+    font-size: var(--lx-size-small);
+    font-variant-caps: var(--lx-caps-small);
+    letter-spacing: 0.06em;
+    color: var(--lx-ink-faint);
+    margin-bottom: var(--lx-space-2xs);
+  }
+  .kit-row {
+    display: flex;
+    gap: var(--lx-space-s);
+    flex-wrap: wrap;
+    align-items: baseline;
+    margin-bottom: var(--lx-space-s);
+  }
+  .kit-swatches { display: flex; gap: var(--lx-space-2xs); flex-wrap: wrap; }
+  .kit-swatch {
+    width: 4.5rem;
+    font-size: 0.7rem;
+    text-align: center;
+    color: var(--lx-ink-faint);
+  }
+  .kit-chip {
+    display: block;
+    height: 3rem;
+    border: 1px solid var(--lx-rule-faint);
+    margin-bottom: 0.25rem;
+  }
+  .kit-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--lx-space-s);
+  }
+  .kit-compare > div { border-left: 2px solid var(--lx-rule-faint); padding-left: var(--lx-space-xs); }
+  @media (max-width: 700px) { .kit-compare { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<a class="lx-skip" href="#main">Skip to content</a>
+
+<div class="lx-page">
+
+  <h1 class="lx-title">UI Kit</h1>
+  <p class="lx-author">LaTeX Manuscript</p>
+  <p class="lx-date">typeset-flow &#183; 2026&#8211;09&#8211;21</p>
+
+  <main id="main" class="lx-prose">
+
+    <!-- ============ 排版行為旋鈕 ============ -->
+    <section class="kit-section">
+      <h2>The four knobs</h2>
+      <p class="lx-no-indent">Everything below changes by editing one custom
+      property. No selector is touched.</p>
+
+      <div class="kit-compare">
+        <div>
+          <p class="kit-label">justify + hyphens (default)</p>
+          <p style="text-align: justify; hyphens: auto;">The incomprehensibility
+          of certain extraordinarily long constructions notwithstanding, the line
+          breaker distributes slack evenly across every available word space.</p>
+        </div>
+        <div>
+          <p class="kit-label">left + none</p>
+          <p style="text-align: left; hyphens: none;">The incomprehensibility
+          of certain extraordinarily long constructions notwithstanding, the line
+          breaker distributes slack evenly across every available word space.</p>
+        </div>
+      </div>
+
+      <div class="kit-compare">
+        <div>
+          <p class="kit-label">indent mode</p>
+          <div class="lx-indent-pars">
+            <p>First paragraph of a section is flush left.</p>
+            <p>The next one is indented, because it continues the argument.</p>
+            <p>And so is this one. Vertical space is almost absent.</p>
+          </div>
+        </div>
+        <div>
+          <p class="kit-label">spaced mode</p>
+          <div>
+            <p>First paragraph of a section.</p>
+            <p>The next one is separated by a full line of space.</p>
+            <p>And so is this one. No indent anywhere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 數字與大寫型態 ============ -->
+    <section class="kit-section">
+      <h2>Numerals and capitals</h2>
+      <p class="kit-label">These require real OpenType features in the font file</p>
+
+      <div class="kit-row">
+        <span>Body (oldstyle, proportional):
+          <span class="lx-num-body">0123456789 &#183; 1781 &#183; 2026</span></span>
+      </div>
+      <div class="kit-row">
+        <span>Table (lining, tabular):
+          <span class="lx-num-table">0123456789 &#183; 1781 &#183; 2026</span></span>
+      </div>
+      <div class="kit-row">
+        <span>Small capitals:
+          <span class="lx-smallcaps">Libertinus Serif Regular</span></span>
+      </div>
+      <div class="kit-row">
+        <span>Ligatures: office, flour, affluent, fjord</span>
+      </div>
+    </section>
+
+    <!-- ============ 色票 ============ -->
+    <section class="kit-section">
+      <h2>Paper, ink, rule</h2>
+      <p class="kit-label">Three structural values. The rest are functional, not decorative.</p>
+      <div class="kit-swatches">
+        <span class="kit-swatch"><span class="kit-chip" style="background: var(--lx-paper)"></span>paper</span>
+        <span class="kit-swatch"><span class="kit-chip" style="background: var(--lx-ink)"></span>ink</span>
+        <span class="kit-swatch"><span class="kit-chip" style="background: var(--lx-ink-soft)"></span>ink-soft</span>
+        <span class="kit-swatch"><span class="kit-chip" style="background: var(--lx-ink-faint)"></span>ink-faint</span>
+        <span class="kit-swatch"><span class="kit-chip" style="background: var(--lx-rule)"></span>rule</span>
+        <span class="kit-swatch"><span class="kit-chip" style="background: var(--lx-surface)"></span>surface</span>
+        <span class="kit-swatch"><span class="kit-chip" style="background: var(--lx-link-visited)"></span>visited</span>
+        <span class="kit-swatch"><span class="kit-chip" style="background: var(--lx-mark)"></span>mark</span>
+      </div>
+    </section>
+
+    <!-- ============ 標題階 ============ -->
+    <section class="kit-section">
+      <h2>Headings</h2>
+      <h1>Heading level one</h1>
+      <h2>Heading level two</h2>
+      <h3>Heading level three</h3>
+      <h4>Heading level four</h4>
+    </section>
+
+    <!-- ============ 文稿環境 ============ -->
+    <section class="kit-section">
+      <h2>Manuscript environments</h2>
+      <p class="kit-label">Numbering comes from CSS counters, never from markup</p>
+
+      <div class="lx-theorem">Every sequence of real numbers has a monotone
+      subsequence.</div>
+
+      <div class="lx-lemma">A monotone bounded sequence converges.</div>
+
+      <div class="lx-definition">A sequence is <em>monotone</em> if it is either
+      non-decreasing or non-increasing.</div>
+
+      <div class="lx-proof" title="(of the theorem)">Call an index a peak if every
+      later term is smaller. If there are infinitely many peaks they form a
+      non-increasing subsequence; otherwise, beyond the last peak one may always
+      choose a larger later term, giving an increasing subsequence.</div>
+
+      <div class="lx-display">a<sub>n+1</sub> &#8805; a<sub>n</sub> for all n &#8805; N</div>
+    </section>
+
+    <!-- ============ 引文與圖 ============ -->
+    <section class="kit-section">
+      <h2>Quotation and figure</h2>
+
+      <blockquote class="lx-quote">
+        <p>Typography exists to honour content.</p>
+        <cite>Robert Bringhurst</cite>
+      </blockquote>
+
+      <figure class="lx-figure">
+        <svg width="260" height="90" viewBox="0 0 260 90" role="img"
+             aria-label="Three horizontal rules illustrating booktabs">
+          <rect x="10" y="14" width="240" height="2.3" fill="currentColor"></rect>
+          <rect x="10" y="44" width="240" height="1.4" fill="currentColor"></rect>
+          <rect x="10" y="76" width="240" height="2.3" fill="currentColor"></rect>
+        </svg>
+        <figcaption class="lx-figcaption">The only three rules a table needs.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ 表格 ============ -->
+    <section class="kit-section">
+      <h2>Table</h2>
+      <table class="lx-table">
+        <caption class="lx-caption">Measured values taken from the source.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Property</th>
+            <th scope="col" class="lx-num">Value</th>
+            <th scope="col">Origin</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>measure</td><td class="lx-num">80ch</td><td>body max-width</td></tr>
+          <tr><td>indent</td><td class="lx-num">1.463rem</td><td>LaTeX article 12pt</td></tr>
+          <tr><td>leading</td><td class="lx-num">1.8</td><td>body line-height</td></tr>
+          <tr><td>rule thin</td><td class="lx-num">1.36px</td><td>midrule</td></tr>
+          <tr><td>rule thick</td><td class="lx-num">2.27px</td><td>toprule</td></tr>
+          <tr><td>breakpoint</td><td class="lx-num">1050px</td><td>sidenote fold</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ============ 清單 ============ -->
+    <section class="kit-section">
+      <h2>Lists</h2>
+      <ul>
+        <li>Unordered item</li>
+        <li>Another item</li>
+      </ul>
+      <ol>
+        <li>Ordered item</li>
+        <li>Another ordered item</li>
+      </ol>
+      <dl class="lx-deflist">
+        <dt>Measure</dt><dd>The length of a line, counted in characters.</dd>
+        <dt>Rivers</dt><dd>Pale channels formed by aligned word spaces.</dd>
+      </dl>
+      <nav class="lx-toc" aria-label="Table of contents">
+        <ol>
+          <li>Introduction
+            <ol>
+              <li>Motivation</li>
+              <li>Prior work</li>
+            </ol>
+          </li>
+          <li>Method</li>
+          <li>Results</li>
+        </ol>
+      </nav>
+    </section>
+
+    <!-- ============ 碼區 ============ -->
+    <section class="kit-section">
+      <h2>Code</h2>
+      <p class="lx-no-indent">Inline: <code class="lx-code">font-variant-numeric</code>
+      never hyphenates. Press <kbd class="lx-kbd">Ctrl</kbd> +
+      <kbd class="lx-kbd">P</kbd> to print.</p>
+      <pre class="lx-pre"><code class="lx-code">:root {
+  --lx-justify: justify;
+  --lx-hyphens: auto;
+  --lx-indent:  1.463rem;
+  --lx-measure: 80ch;
+}</code></pre>
+    </section>
+
+    <!-- ============ UI ============ -->
+    <section class="kit-section">
+      <h2>Interface</h2>
+      <div class="kit-row">
+        <button type="button" class="lx-button">Default</button>
+        <button type="button" class="lx-button lx-button-primary">Primary</button>
+        <a class="lx-link" href="#main">A link</a>
+        <a class="lx-link" href="#visited-demo" style="color: var(--lx-link-visited)">A visited link</a>
+      </div>
+      <div class="kit-row">
+        <input class="lx-input" type="text" placeholder="Author name">
+        <input class="lx-input" type="email" placeholder="Email">
+      </div>
+      <hr class="lx-rule">
+      <hr class="lx-asterism">
+      <p class="lx-meta">Metadata line &#183; 2026 &#183; design-library</p>
+    </section>
+
+    <!-- ============ 側註 ============ -->
+    <section class="kit-section">
+      <h2>Sidenotes</h2>
+
+      <label class="lx-sidenote-toggle-label" for="k-sn-1">&#8226;</label>
+      <input type="checkbox" id="k-sn-1" class="lx-sidenote-toggle">
+      <aside class="lx-sidenote">A right sidenote. It floats outside the measure,
+      and the prose flows around it &#8212; something grid cannot do.</aside>
+
+      <p class="lx-no-indent">Above one thousand and fifty pixels the notes sit in
+      the margin. Below that width they collapse, and the small marker becomes a
+      toggle that reveals the note inline. No JavaScript is involved: the
+      mechanism is a hidden checkbox and an adjacent sibling selector.</p>
+
+      <label class="lx-sidenote-toggle-label" for="k-sn-2">&#8226;</label>
+      <input type="checkbox" id="k-sn-2" class="lx-sidenote-toggle">
+      <aside class="lx-sidenote lx-left">A left sidenote, aligned to its right
+      edge so that its ragged side faces outward.</aside>
+
+      <p>Sidenote text is set smaller and in a softer ink, but it is never
+      justified &#8212; the column is too narrow for justification to do anything
+      except open gaps.</p>
+    </section>
+
+    <!-- ============ 多欄 ============ -->
+    <section class="kit-section">
+      <h2>Columns</h2>
+      <div class="lx-columns">
+        <p class="lx-no-indent">Bibliographies and indices are the places where
+        multiple columns earn their keep, because each entry is short and
+        self-contained.</p>
+        <p>Items are prevented from breaking across a column boundary, and orphans
+        and widows are held at two lines.</p>
+        <p>Below seven hundred pixels the layout falls back to a single column.</p>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+</body>
+</html>

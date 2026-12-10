@@ -1,0 +1,80 @@
+/* ══════════════════════════════════════════════════════════════
+   Vacant Cell — 元件骨架（🔴 不准出現 :empty，見 presence.css）
+   拆解自 zachleat.com，擷取 2026-10-21。presence-driven 第 2 份。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 上／下一篇：兩欄 grid，dt 疊在 dd 上（grid-row:1） ──
+   原站逐字：grid-template-columns 1fr 1fr；gap .5em 1.5em（≥31.25em 為 .5em 20%）；margin 0 0 3em */
+.vc-nextprev {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--zp-np-gap-row) var(--zp-np-gap-col);
+  margin: 0 0 3em;
+}
+@media (width >= 31.25em) { .vc-nextprev { column-gap: 20%; } }
+.vc-nextprev dt, .vc-nextprev dd { grid-row: 1; margin: 0; }
+.vc-nextprev dt {
+  z-index: 1; pointer-events: none;
+  display: flex; justify-content: center; align-items: center;
+}
+.vc-nextprev dt span {
+  text-transform: uppercase; font-size: var(--zp-step-chip); font-weight: 700; line-height: 1.3;
+  color: var(--zp-chip-ink); background-color: var(--zp-chip-bg);
+  border-radius: var(--zp-radius-1); margin: 1em; padding: 0.25em 0.5em;
+}
+.vc-nextprev .vc-np-next { grid-column: 1; }
+.vc-nextprev .vc-np-prev { grid-column: 2; }
+.vc-nextprev dd { aspect-ratio: 1200 / 630; min-height: 6rem; }
+.vc-nextprev dd a { display: block; height: 100%; padding: 0; }
+.vc-nextprev .vc-np-card {
+  display: flex; align-items: end; height: 100%; padding: 0.75em;
+  border: 1px solid var(--zp-border); box-shadow: 0 2px 12px rgb(0 0 0 / 0.2);
+  /* 原站這裡是 OG 截圖；本份沒有圖，用 primary 實色代替（#FFF on #3C603C 7.17，由 python 實算；opacity .85 時實際略低，非原站） */
+  background: var(--zp-primary);
+  color: #FFFFFF; font-weight: 700; text-decoration: none; opacity: 0.85;
+}
+.vc-nextprev a:is(:hover, :focus-visible) .vc-np-card { opacity: 1; }
+
+/* ── 文章目錄 ── */
+.vc-toc { display: block; }
+.vc-toc__title { font-weight: 700; font-size: 0.875rem; text-transform: uppercase; color: var(--zp-text-secondary); margin-block-end: 0.5em; }
+.vc-toc ol { margin: 0; padding-inline-start: 1.25em; }
+.vc-toc li { font-size: 0.9375rem; }
+/* 偏離原站：原站目錄連結 18px 高、列表連結 22px —— 低於 WCAG 2.2 2.5.8 的 24px。
+   用 padding-block 撐到 ≥24，不改字級（UX-CHECKLIST 03 Fitts）。 */
+.vc-toc a { display: inline-block; padding-block: 0.1875rem; }
+
+/* ── 文章列表：寬版「標題 …… 標籤」一行 ── */
+.vc-posts { list-style: none; margin: 0; padding: 0; }
+.vc-post { padding-block: 0.25em; }
+@media (width >= 45em) {
+  .vc-post { display: flex; justify-content: space-between; gap: 0.5em; }
+  .vc-posts .vc-tags { white-space: nowrap; flex-wrap: nowrap; justify-content: flex-end; }
+}
+.vc-post__link { color: var(--zp-heading); font-weight: 700; display: inline-block; padding-block: 0.125rem; }
+
+/* ── 標籤 ── */
+.vc-tags {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--zp-gap-tag);
+  vertical-align: text-bottom; font-family: var(--zp-font-ui); font-weight: 800;
+}
+.vc-tag {
+  display: inline-flex; align-items: center; height: var(--zp-tag-h);
+  font-size: var(--zp-step-tag); padding: 0.25em 0.5em; border-radius: var(--zp-radius-2);
+  color: var(--zp-text-secondary); border: 1px solid var(--zp-border); text-decoration: none;
+}
+.vc-tag--boost { color: var(--zp-boost-text); background: var(--zp-boost-bg); border-color: transparent; }
+.vc-tag--like  { color: var(--zp-like-text);  background: var(--zp-like-bg);  border-color: transparent; }
+.vc-tag--view  { color: var(--zp-view-text);  background: var(--zp-view-bg);  border-color: transparent; }
+.vc-tag--reply { color: var(--zp-reply-text); background: var(--zp-reply-bg); border-color: transparent; }
+.vc-tag:is(:hover, :focus-visible) { border-color: var(--zp-link-active); }
+.vc-about { background: var(--zp-about-bg); padding: 1em; border-radius: var(--zp-radius-2); margin-block: 2em; }
+.vc-tag--fire { color: var(--zp-fire-text); background: var(--zp-fire-bg); border-color: rgb(255 153 0 / 0.5); }
+
+.vc-btn {
+  font: 600 1rem/1.2 var(--zp-font); padding: 0.625em 1em; min-height: 44px;
+  border-radius: var(--zp-radius-1); border: 1px solid var(--zp-border);
+  background: var(--zp-bg-alt); color: var(--zp-heading); cursor: pointer;
+}
+.vc-btn:hover { border-color: var(--zp-link-active); }
+.vc-btn:disabled { opacity: 0.55; cursor: not-allowed; }

@@ -1,0 +1,167 @@
+/* ==========================================================
+   Pixel Quest — Motion
+
+   原站 12 組 keyframes，屬於這套設計的有五組。
+   其餘是框架產物（react-loading-skeleton、BeatLoader 等）。
+
+   ⚠ 這套系統的動效個性：發光與位移，不用淡入。
+     東西是「亮起來」「浮起來」「滑過去」的。
+   ========================================================== */
+
+/* ==========================================================
+   1. 背景橫向捲動 —— hero 的雲層／草地無限捲動
+
+   ⚠ 位移量必須等於背景圖的寬度，否則接縫會跳。
+      原站是 1050px。換圖就要改這個數字。
+   ========================================================== */
+
+@keyframes pq-sky-move {
+  0%   { background-position: 0 center; }
+  100% { background-position: 1050px center; }
+}
+
+.pq-sky {
+  background-repeat: repeat-x;
+  animation: pq-sky-move var(--dur-sky) linear infinite;
+}
+
+/* ==========================================================
+   2. 發光呼吸 —— 提示點、線上狀態、可互動元素
+   ========================================================== */
+
+@keyframes pq-glow {
+  0%, 100% { background-color: #209CEE; box-shadow: 0 0 5px #209CEE; }
+  50%      { background-color: #057AC7; box-shadow: 0 0 5px #057AC7; }
+}
+
+@keyframes pq-glow-white {
+  0%, 100% {
+    background-color: rgba(255, 255, 255, .7);
+    box-shadow: 0 0 5px rgba(255, 255, 255, .7);
+  }
+  50% {
+    background-color: #FFFFFF;
+    box-shadow: 0 0 20px #FFFFFF;   /* ← 光暈範圍放大 4 倍 */
+  }
+}
+
+.pq-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  animation: pq-glow var(--dur-glow) ease-in-out infinite;
+}
+.pq-dot--white { animation-name: pq-glow-white; }
+
+/* ==========================================================
+   3. 上下漂浮 —— 可拾取的物件、提示箭頭
+
+   ⚠ 幅度只有 10px（±5px）。再大就變成在跳，不是在浮。
+   ========================================================== */
+
+@keyframes pq-oscillate {
+  0%   { transform: translateY(5px); }
+  100% { transform: translateY(-5px); }
+}
+
+.pq-float {
+  animation: pq-oscillate 1.6s ease-in-out infinite alternate;
+}
+
+/* ==========================================================
+   4. 游標閃爍
+
+   ⚠ 用 step-end 不是 ease —— 終端機游標是硬切，不是漸變。
+   ========================================================== */
+
+@keyframes pq-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+.pq-caret {
+  display: inline-block;
+  width: .6em; height: 1.1em;
+  background: currentColor;
+  vertical-align: text-bottom;
+  animation: pq-blink 1s step-end infinite;
+}
+
+/* ==========================================================
+   5. 彩虹漸層流動 —— 特殊獎勵、限定徽章
+
+   ⚠ 用得很少。整頁最多出現一次，
+      否則會從「稀有」變成「吵」。
+   ========================================================== */
+
+@keyframes pq-rainbow {
+  0%, 50%, 100% { background-position: 100% 50%; }
+  25%           { background-position: 0%   20%; }
+  75%           { background-position: 0%   60%; }
+}
+
+.pq-rainbow {
+  background: linear-gradient(90deg, #FF6B6B, #FACC15, #4ADE80, #157DD0, #C084FC);
+  background-size: 300% 300%;
+  animation: pq-rainbow 6s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  /* ⚠ 用 -webkit-text-fill-color 而不是 color: transparent。
+     兩者視覺一樣，但 `color` 保留實際墨色 ——
+     不支援 background-clip 的瀏覽器有可讀的 fallback，
+     稽核工具量對比時也讀得到真實值而不是 rgba(0,0,0,0)。 */
+  color: var(--color-gold-ink);
+  -webkit-text-fill-color: transparent;
+}
+
+/* ==========================================================
+   6. 進場動畫
+
+   ⚠ 預設不掛動畫。
+      backwards + paused 會讓元素永久停在 opacity: 0 ——
+      JS 沒載入時內容整段消失。
+      只有 JS 確認環境後加上 .pq-motion-ready 才進入等待狀態。
+   ========================================================== */
+
+@keyframes pq-rise {
+  0%   { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.pq-motion-ready .pq-rise {
+  animation: pq-rise .4s var(--ease-out) backwards;
+  animation-play-state: paused;
+}
+.pq-motion-ready .pq-rise.is-visible { animation-play-state: running; }
+
+/* 依序進場 */
+.pq-motion-ready .pq-stagger > * {
+  animation: pq-rise .4s var(--ease-out) backwards;
+  animation-play-state: paused;
+}
+.pq-motion-ready .pq-stagger.is-visible > * { animation-play-state: running; }
+.pq-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.pq-stagger > *:nth-child(2) { animation-delay: 60ms; }
+.pq-stagger > *:nth-child(3) { animation-delay: 120ms; }
+.pq-stagger > *:nth-child(4) { animation-delay: 180ms; }
+.pq-stagger > *:nth-child(5) { animation-delay: 240ms; }
+.pq-stagger > *:nth-child(6) { animation-delay: 300ms; }
+
+/* ==========================================================
+   降級
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .pq-sky, .pq-dot, .pq-float, .pq-caret, .pq-rainbow {
+    animation: none;
+  }
+  .pq-rainbow {
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    background: none;
+    color: var(--color-gold);
+  }
+  .pq-rise, .pq-stagger > * { animation: none; opacity: 1; }
+  * { transition-duration: .01ms !important; }
+}

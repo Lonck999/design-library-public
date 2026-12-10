@@ -1,0 +1,55 @@
+/* ══════════════════════════════════════════════════════════════
+   Clamp Shelf — 基礎元素與版面
+   原站：內文 Inter 17–18px／1.75、h1 Graphik 55px 600、底色暖白 #fefdfc。
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cs-bg, #fefdfc);
+  color: var(--cs-ink, #25221e);
+  font-family: var(--cs-font, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  font-size: var(--cs-body-base-font-size, 1.0625rem);
+  line-height: var(--cs-body-base-line-height, 1.75);
+  letter-spacing: var(--cs-body-base-letter-spacing, .005em);
+}
+h1, h2, h3 { margin: 0; color: var(--cs-ink, #25221e); font-weight: 600; }
+/* h1 原站 55px／63.25px、-0.55px（draft typography.elements.h1 逐字）*/
+h1 { font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.4375rem); line-height: 1.15; letter-spacing: -.01em; }
+h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); line-height: 1.25; letter-spacing: -.005em; }
+h3 { font-size: var(--cs-body-base-font-size, 1.0625rem); line-height: 1.4; }
+p  { margin: 0; }
+a  { color: var(--cs-link, #0f66ae); }
+
+.cs-container { max-inline-size: 1360px; margin-inline: auto; padding-inline: var(--cs-space-24, 1.5rem); }
+.cs-section { padding-block: var(--cs-space-48, 3rem); }
+.cs-section + .cs-section { padding-block-start: 0; }
+.cs-section__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--cs-space-16, 1rem); margin-block-end: var(--cs-space-24, 1.5rem); }
+.cs-eyebrow { font-size: var(--cs-body-2xs-font-size, .75rem); letter-spacing: var(--cs-body-2xs-letter-spacing, .025em); text-transform: uppercase; color: var(--cs-ink-2, #5e6a6c); font-weight: 600; }
+
+/* 卡片格線：auto-fill，欄寬由容器決定 —— 截斷的量隨欄寬變，所以行數 token 才有意義 */
+.cs-grid { display: grid; gap: var(--cs-space-16, 1rem); grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.cs-grid--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+
+.cs-header { border-block-end: 1px solid var(--cs-line, rgba(37, 34, 30, .12)); background: var(--cs-bg, #fefdfc); }
+.cs-header__inner { display: flex; align-items: center; gap: var(--cs-space-24, 1.5rem); block-size: 64px; }
+.cs-logo { display: inline-flex; align-items: center; gap: var(--cs-space-8, .5rem); font-weight: 700; color: var(--cs-ink, #25221e); text-decoration: none; font-size: 1.25rem; }
+.cs-logo__mark { inline-size: 28px; block-size: 28px; border-radius: var(--cs-radius, 8px); background: var(--cs-brand, #e34432); }
+.cs-header__nav { display: flex; gap: var(--cs-space-16, 1rem); margin-inline-start: auto; }
+.cs-header__nav a { color: var(--cs-ink, #25221e); text-decoration: none; font-size: var(--cs-body-sm-font-size, 1rem); }
+.cs-header__nav a:hover { text-decoration: underline; }
+
+.cs-hero { background: var(--cs-tint, #fff6f0); padding-block: var(--cs-space-64, 4rem); }
+.cs-hero p { max-inline-size: 38rem; margin-block-start: var(--cs-space-16, 1rem); color: var(--cs-ink-2, #5e6a6c); }
+.cs-hero__actions { display: flex; flex-wrap: wrap; gap: var(--cs-space-12, .75rem); margin-block-start: var(--cs-space-24, 1.5rem); }
+
+.cs-skip { position: absolute; inset-inline-start: -999px; }
+.cs-skip:focus { inset-inline-start: var(--cs-space-16, 1rem); inset-block-start: var(--cs-space-16, 1rem); z-index: 10; background: var(--cs-card, #fff); padding: var(--cs-space-8, .5rem) var(--cs-space-12, .75rem); }
+
+/* 焦點：原站 --shadow-focus（1px 藍＋4px 淺藍光暈）。
+   🔴 本份改用 outline —— forced-colors 下 box-shadow 會被拿掉（preference-adaptive 的教訓） */
+:focus-visible { outline: 2px solid var(--cs-focus, #1f60c2); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .cs-header__nav { display: none; }
+}

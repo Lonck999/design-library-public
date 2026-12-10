@@ -1,0 +1,20 @@
+/* Turn Signal — 色票（careem.com/ar-AE 淺色 computed，scripts/_cd-look-2026-11-24.mjs；擷取 2026-11-24）
+   ⚠ draft 的按鈕前兩名（تخصيص 白底、قبول الكل 深綠）是 cookie 同意卡裡的按鈕，不是首頁元件 —— 不當樣本；
+     主按鈕取 header／hero 的 .lozenge-button（同一組色，只是 cookie 卡用 md 尺寸）。 */
+:root {
+  --ts-page: #F7FAFC;              /* body 區段底（draft palette #F7FAFC） */
+  --ts-surface: #FFFFFF;           /* 服務卡 bg-primary */
+  --ts-body-ink: #000000;          /* body／section computed color rgb(0,0,0)；有字的元素各自用 --ts-ink */
+  --ts-ink: #232424;               /* h2／h3 typography--color-primary */
+  --ts-ink-2: #474747;             /* 服務卡描述 typography--color-secondary */
+  --ts-line: #E8EBEA;              /* 服務卡 border-secondary */
+  --ts-line-strong: #D4D6D6;       /* tertiary 按鈕框 rgb(212,214,214) */
+  --ts-night: #081411;             /* hero 底 --color-nearly-black */
+  --ts-nav-bg: rgba(8, 20, 17, .96); /* header .nav-surface（computed color(srgb .031 .078 .067 / .96)） */
+  --ts-forest: #00342C;            /* lozenge-button--primary 底 */
+  --ts-mint: #00E784;              /* 主按鈕字、頁尾品牌連結 */
+  --ts-teal: #008470;              /* 服務卡 CTA typography--color-state-success */
+  --ts-footer: #002923;            /* .app-footer bg-secondary-inverse rgb(0,41,35) */
+  --ts-on-dark: #FFFFFF;
+  --ts-focus: #008470;
+}

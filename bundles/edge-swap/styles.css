@@ -1,0 +1,20 @@
+/* ══════════════════════════════════════════════════════════════
+   Edge Swap — 單一入口
+   拆解自 apple.com/ae-ar，擷取 2026-11-23。風格分類 direction-mirrored —— 第 1 份。
+
+   > 版面的起點終點全寫邏輯屬性，瀏覽器依 dir 自己翻；邏輯屬性碰不到的三件事
+   > （translate／keyframes 的 X、env() 安全區、transform-origin 這類只收 left／right 關鍵字的值）
+   > 吃同一組方向 token：--es-factor（±1）、--es-safe-start／end、--es-start／end。
+   > token 掛在每個帶 dir 的元素上 ⇒ RTL 頁裡的 LTR 孤島自己重設。元件 CSS 沒有任何 [dir] 分支。
+   > 只有指向起點／終點的圖示翻面（返回、前往、麵包屑分隔）；放大鏡、購物袋、關閉、播放不翻。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css     Apple 淺色 computed 色票
+   2. tokens/scale.css      字級（17／56／28／40／12）、導覽 44、膠囊 980px、字族（含阿拉伯文後備）
+   3. tokens/direction.css  🔴 本份識別度：方向 token（唯一有 [dir] 選擇器的檔）
+   4. components/layout.css 導覽、子選單、圖示、了解更多、膠囊、tile、點狀分頁、頁尾麵包屑、LTR 孤島橫幅
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/direction.css");
+@import url("components/layout.css");

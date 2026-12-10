@@ -1,0 +1,46 @@
+/* ══════════════════════════════════════════════════════════════
+   Presence Slot — 元件基線
+   🔴 本檔不准出現 :empty（唯一來源是 tokens/presence.css）——
+      元件只負責「有內容時的骨架」，「空的時候怎麼辦」一律交給 presence.css。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 活動卡（原站 .event）── */
+.ps-event {
+  display: flex; flex-direction: column;
+  padding: var(--ps-space-2xs);
+  border-radius: var(--ps-radius);
+  font-size: 0.875em;          /* 實測 17.92px（20.48 × 0.875） */
+  width: 100%;
+}
+.ps-event__name { font-size: var(--ps-step-0); font-weight: 700; margin: 0 0 var(--ps-space-2xs); }
+.ps-event__meta {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  margin: 0 0 0.5em; color: var(--ps-ink-secondary);
+}
+.ps-event__meta svg { width: 1em; height: 1em; flex: none; margin-block-start: .3em; }
+
+/* ── 按鈕（原站 button, .btn 逐字：#111 底＋3px 同色框＋白字、500、padding .75rem 1rem）── */
+.ps-btn {
+  display: inline-flex; align-items: center; gap: .5em;
+  padding: 0.75rem 1rem; border: 3px solid var(--ps-button); border-radius: var(--ps-radius);
+  background: var(--ps-button); color: #fff;
+  font: inherit; font-weight: 500; cursor: pointer;
+}
+/* （非原站）次要按鈕：原站沒有第二種按鈕，示範頁的「清除」需要一個不搶主按鈕的樣子 */
+.ps-btn--ghost { background: transparent; color: var(--ps-ink); border-color: currentcolor; }
+
+/* ── 表單（原站 newsletter）── */
+.ps-form { display: grid; gap: var(--ps-space-s); max-width: 36rem; }
+.ps-field { display: grid; gap: .25rem; }
+.ps-field input {
+  font: inherit; padding: .5em .75em;
+  border: 1px solid currentcolor; border-radius: var(--ps-radius);
+  background: var(--ps-canvas); color: var(--ps-ink);
+}
+
+/* ── 註記（原站 aside[role=note]）── */
+.ps-note { padding: 1.5rem; margin-block-end: 2rem; background: var(--ps-note-fill); border: var(--ps-presence-edge, 0); }
+.ps-note--update { background: var(--ps-note-update); }
+
+/* ── meta 列（presence.css ④ 的示範骨架）── */
+.ps-meta { display: flex; gap: .5em; color: var(--ps-ink-secondary); font-size: var(--ps-step--1); }

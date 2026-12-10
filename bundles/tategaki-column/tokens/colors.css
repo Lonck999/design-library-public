@@ -1,0 +1,105 @@
+/* Tategaki Column — 顏料
+ * 拆解自 www.iwanami.co.jp（岩波書店，擷取 2026-09-28）
+ *
+ * ⚠ 每個值都是從 captures/iwanami/ 讀出來的，不是挑的。
+ *   CSS 變數 22 個全部第一方（唯一外網域是 Google Fonts），
+ *   來源見 captures/iwanami/theme-modes.json 的 vars。
+ *
+ * 🔴 原站 dualTheme: false（theme-modes.json 實測 —— mechanism 四項全空、
+ *   CSS 裡 0 次 prefers-color-scheme）。這一份**照實做單一主題**，
+ *   不自己編一套深色。理由見 README「沒有做的事」那節。
+ */
+
+:root {
+  /* ── 紙面 ────────────────────────────────────────────────
+     實測 body computed backgroundColor = #EFEFEF，
+     且 body 有 background-image: url(/images/org/bg.jpg)（紙紋）。
+     本 bundle 不搬原站圖檔（版權），改用純色 —— 這是減法，已註明。
+     🔴 底色畫在 body 不畫 html：audit-render.mjs 的 effBg 走訪刻意
+        排除 documentElement，畫在 html 上會讓整頁誤報低對比
+        （KNOWN-ISSUES 2026-09-25 OPEN）。 */
+  --tc-paper:        #EFEFEF;   /* 實測 body 底 */
+  --tc-surface:      #FFFFFF;   /* 實測 card-bg，weight 1058 */
+  --tc-surface-sunk: #EEEEEE;   /* 實測 background/button-bg，weight 304 */
+
+  /* ── 墨 ──────────────────────────────────────────────────
+     四階，全部來自原站變數，不是同一色調出來的深淺。 */
+  --tc-ink:        #222222;   /* --font-color1，實測對比 13.84 */
+  --tc-ink-strong: #333333;   /* --main-color1 */
+  --tc-ink-mid:    #555555;   /* --main-color2，對比 7.50 */
+  --tc-ink-soft:   #6A6A6A;   /* --main-color3，對比 5.26 */
+  /* 🔴 #999999（原站 --text/border 用）對紙面只有 2.48 ——
+     低於 AA 4.5。原站拿它當正文旁的次要文字，本 bundle
+     **只允許它當邊框**，不得當文字色。這是修正不是照抄，
+     理由與證據見 README「三個按鈕對比不足」那節。 */
+  --tc-rule:       #999999;
+  --tc-rule-soft:  #DDDDDD;   /* --bordercolor */
+
+  /* ── 主色 ────────────────────────────────────────────────
+     --sub-color1 是原站唯一的品牌強調色。 */
+  --tc-accent:     #01A3B0;   /* 實測。對紙面 2.66（_tc-contrast.mjs 實算）
+                                 → 只能當底色與邊框，不能當文字色 */
+  --tc-accent-ink: #017780;   /* 🔴 加法：#01A3B0 當文字對紙面只有 2.66，
+                                 這是同色相（HSV 184.46° / S 0.994）壓暗到
+                                 明度 73% 的值，對紙面 4.62、對白底 5.31
+                                 （兩個數字都由 _tc-contrast.mjs 實算）。
+                                 原站沒有這個值。
+                                 ⚠ 初稿我寫 #017A83 並標「4.57」—— 那個數字
+                                 是編的，實算 4.44、不及格。驗證器抓到的。 */
+  --tc-on-accent:  #FFFFFF;   /* 白字疊 #01A3B0 實算 3.06 → 見下方警語 */
+
+  /* ── 叢書色盤（原站最特別的資產）────────────────────────
+     🔴 這不是「同一色的深淺」，是**每一套叢書一個色相**。
+        岩波文庫赤 / 青 / 緑 的傳統延伸到網頁上，
+        所以「這本書屬於哪一套」用顏色就讀得出來，不必寫字。
+     實測（captures/iwanami/theme-modes.json）：
+       原站 `--color-*` 變數 **15 個**，去重後**只有 12 個不同色值**
+       —— bunkei / tan / zensho / jiten 四個共用 #E5901C。
+       🔴 那不是重複的錯誤，是「同一個色被四套叢書共用」的事實：
+          變數名保留了語意分群，色值層面它們是一組。
+       本 bundle 收 **14 個變數**（略去 --color-tan，因為它與 bunkei
+       完全同值且同屬文系，留一個代表即可 —— 這是減法，已註明）。
+     ⚠ 用途是**標籤與書脊色條**，不是文字色。
+        白字疊上去 14 個裡有 9 個不到 3.0（_tc-contrast.mjs 實算），
+        那 9 個一律改用 .tc-tag--ink 的墨字。 */
+  --tc-series-shin:     #D7003A;  /* 新書      */
+  --tc-series-jr:       #2CB5CE;  /* ジュニア新書 */
+  --tc-series-jidou:    #AFC700;  /* 児童書    */
+  --tc-series-bun:      #2D95D9;  /* 文庫      */
+  --tc-series-genbun:   #A8826D;  /* 現代文庫  */
+  --tc-series-bunkei:   #E5901C;  /* 文系      */
+  --tc-series-rikei:    #46B515;  /* 理系      */
+  --tc-series-degi:     #4C6CB3;  /* デジタル  */
+  --tc-series-science:  #59B9C6;  /* 科学      */
+  --tc-series-junista:  #2CA9E1;  /* ジュニスタ */
+  --tc-series-booklet:  #C85179;  /* ブックレット */
+  --tc-series-zensho:   #E5901C;  /* 全書      */
+  --tc-series-jiten:    #E5901C;  /* 辞典      */
+  --tc-series-ondemand: #3EB370;  /* オンデマンド */
+
+  /* ── 另一個第一方色：Web目録按鈕 ────────────────────────────
+     實測 `.search_wrap .inner .webmokuroku { background-color: rgb(78,55,11) }`
+     出現 3 次（含兩個斷點的覆寫）。
+     🔴 這個色 verify.mjs 一開始報「token 裡沒有對應（最近 inkStrong ΔE=18.37）」，
+        我先去查它在原站是什麼 —— 是「Web目録」（線上書目）按鈕的深褐底，
+        不是雜訊也不是第三方。所以補成具名 token 而不是硬湊一個近似色。
+     ⚠ 深褐是日本書業的傳統色（用在目錄與書函上），與青綠的品牌色分工明確：
+        #01A3B0 是「岩波」，#4E370B 是「書目／檢索」。
+     白字疊上去實算 **11.20**、它當文字色對紙面實算 **9.74**
+     （兩個數字都由 _tc-contrast.mjs 算出，⚠ 初稿我憑印象寫 11.28 ——
+      又是一個沒算就寫的數字，差得不多但性質跟前三個一樣）。 */
+  --tc-catalog: #4E370B;
+
+  /* ── 傍点／ルビ ──────────────────────────────────────────
+     🔴 加法（原站 text-emphasis 實測 0 次、<ruby> 0 個）。
+        但傍点與ルビ是直排的核心語言，缺了它這份就只是「轉 90 度」。
+        色值不新增，沿用既有墨階。 */
+  --tc-emphasis: var(--tc-ink);       /* 傍点與本文同色 —— 它是重音不是標記 */
+  --tc-ruby:     var(--tc-ink-soft);  /* ルビ比本文淡一階，才不會搶讀 */
+}
+
+/* 🔴 白字疊 --tc-accent 實算 3.06（_tc-contrast.mjs），
+   所以本 bundle 的 accent 底色按鈕**一律用大字**（≥ 24px / 700），
+   走 WCAG 的 large-text 3.0 門檻，不用 4.5。
+   小字要 accent 就改用 --tc-accent-ink 當文字、透明底。
+   ⚠ 這個約束寫進 components/components.css 的註解，不是只寫在這裡。 */

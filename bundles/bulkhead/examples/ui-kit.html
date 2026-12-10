@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulkhead — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 例頁專用排版（不屬於 bundle）*/
+  .kit-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-block-end: 1.5rem; }
+  .kit-swatch { inline-size: 6rem; font-size: .75rem; }
+  .kit-swatch > i { display: block; block-size: 2.5rem; border: 1px solid var(--bh-stroke); border-radius: var(--bh-round); }
+  .kit-bg { background: var(--bh-bg); }
+  .kit-text { background: var(--bh-text); }
+  .kit-glare { background: var(--bh-glare); }
+  .kit-mid { background: var(--bh-mid); }
+  .kit-quote-bg { background: var(--bh-quote-bg); }
+  .kit-quote-line { background: var(--bh-quote-line); }
+  .kit-code-bg { background: var(--bh-code-bg); }
+  @media (forced-colors: active) { .kit-swatch > i { forced-color-adjust: none; } }  /* 色票本身就是要看原色 */
+  .kit-label { font-family: var(--bh-font-mono); font-size: .75rem; color: var(--bh-mid); }
+</style>
+</head>
+<body>
+<div class="bh-page">
+  <header><h1 class="bh-title">UI Kit</h1><div class="bh-description">Four kinds of bulkhead, and what they cost.</div></header>
+  <main>
+    <article>
+      <h2>Colour</h2>
+      <div class="kit-row">
+        <div class="kit-swatch"><i class="kit-bg"></i>bg</div>
+        <div class="kit-swatch"><i class="kit-text"></i>text</div>
+        <div class="kit-swatch"><i class="kit-glare"></i>glare</div>
+        <div class="kit-swatch"><i class="kit-mid"></i>mid</div>
+        <div class="kit-swatch"><i class="kit-quote-bg"></i>quote</div>
+        <div class="kit-swatch"><i class="kit-quote-line"></i>quote-line</div>
+        <div class="kit-swatch"><i class="kit-code-bg"></i>code</div>
+      </div>
+
+      <h2>Type</h2>
+      <p class="bh-title" style="font-size:var(--bh-largest)">Petite Caps Display</p>
+      <h3>Article title, Rubik 500</h3>
+      <p>Body copy in Rubik 350, a <a href="#">link with a ten-percent underline</a> that darkens and drops on hover.</p>
+      <p class="bh-meta">Meta · smaller size · mid grey</p>
+
+      <h2>Buttons</h2>
+      <div class="kit-row">
+        <button type="button" class="bh-btn">Subscribe</button>
+        <a class="bh-btn" href="#">Read the series</a>
+        <button type="button" class="bh-btn" disabled>Disabled</button>
+        <span class="kit-label">.bh-btn — not on the original (see README)</span>
+      </div>
+
+      <h2>Widget bulkhead — contain: layout style</h2>
+      <div class="kit-row">
+        <span class="bh-share" role="group" aria-label="Share">
+          <button type="button" aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4 4h-3v7h-2V7H8l4-4zM5 12h2v7h10v-7h2v9H5v-9z"/></svg></button>
+          <button type="button" aria-label="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1 1.4 1.4 1-1a2 2 0 1 1 2.83 2.83l-3 3a2 2 0 0 1-2.83 0L10 14zm4-4a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1-1.4-1.4-1 1a2 2 0 1 1-2.83-2.83l3-3a2 2 0 0 1 2.83 0L14 10z"/></svg></button>
+        </span>
+        <span class="kit-label">hover scales 1.7× past the host — no paint containment</span>
+      </div>
+
+      <h2>Room bulkhead — contain: content</h2>
+      <pre class="bh-code"><code><span class="line"><span class="k">const</span> a = <span class="s">"room one"</span>;</span><span class="line"><span class="f">count</span>(a);</span><span class="line"><span class="c">// 3 lines</span></span></code></pre>
+      <pre class="bh-code"><code><span class="line"><span class="k">const</span> b = <span class="s">"room two"</span>;</span><span class="line"><span class="c">// a second room, laid out on its own</span></span></code></pre>
+
+      <h2>Strip bulkhead — contain: inline-size layout paint</h2>
+      <div class="bh-strip" role="region" tabindex="0" aria-label="Filmstrip"><div class="bh-filmstrip">
+        <figure><div></div><figcaption>0.0s</figcaption></figure><figure><div></div><figcaption>0.5s</figcaption></figure><figure><div></div><figcaption>1.0s</figcaption></figure><figure><div></div><figcaption>1.5s</figcaption></figure><figure><div></div><figcaption>2.0s</figcaption></figure><figure><div></div><figcaption>2.5s</figcaption></figure><figure><div></div><figcaption>3.0s</figcaption></figure><figure><div></div><figcaption>3.5s</figcaption></figure><figure><div></div><figcaption>4.0s</figcaption></figure><figure><div></div><figcaption>4.5s</figcaption></figure>
+      </div></div>
+
+      <h2>Cards</h2>
+      <a class="bh-card" href="#"><h3>Compartments, Not Optimisations</h3><p>Every block declares what it won't leak.</p></a>
+      <a class="bh-card" href="#"><h3>The Cost of a Room</h3><p>Focus rings, fixed positioning, and print.</p></a>
+
+      <h2>Quote &amp; contents</h2>
+      <blockquote class="bh-quote"><p>A room may not lend its size, its paint, or its numbering to anyone outside.</p></blockquote>
+      <nav class="bh-toc" aria-label="Contents"><h4>Contents</h4><ul><li><a href="#">Rooms</a></li><li><a href="#">Widgets</a></li><li><a href="#">Strips</a></li></ul></nav>
+    </article>
+  </main>
+  <footer>Bulkhead · UI Kit</footer>
+</div>
+</body>
+</html>

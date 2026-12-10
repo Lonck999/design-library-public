@@ -1,0 +1,243 @@
+/* ══════════════════════════════════════════════════════════════
+   NHS Forced — 色彩 token
+   拆解自 nhsuk.github.io/nhsuk-frontend/components/button/（NHS.UK frontend）
+   擷取 2026-09-30。風格分類 preference-adaptive —— 第 2 份（2/2，補滿）
+
+   ── 與第 1 份（contrast-yield / USWDS）的分工 ────────────────
+   兩份都在講「顏色的決定權交給使用者」，但解法**完全相反**，
+   放在一起才看得出這個維度有兩種做法：
+
+     contrast-yield   把靠顏色表達的意思**搬到別的通道**
+                      （形狀／粗細／位置／文字）——「顏色沒了，我用別的說」
+     nhs-forced（本份）把**同一個形狀**改用另一種畫法畫出來
+                      ——「顏色沒了，我還是畫那個形狀，只是換支筆」
+
+   ── 本份的主張（6/6 實測成立，node scripts/_nf-claims-2026-09-30.mjs）──
+   NHS 的按鈕有一條 4px 的厚度，一般模式用 box-shadow 畫。
+   🔴 box-shadow 在 forced-colors: active 下**會被整個移除**（規格要求，
+      陰影屬裝飾性顏色）—— 實測 normal `rgb(0,64,30) 0px 4px 0px 0px`
+      → forced `none`。厚度沒了，按鈕會塌成一塊平面。
+
+   NHS 的解法不是「高對比時改用別的視覺語言」，而是
+   **一般模式下就先把幾何建好、只是不上色**：
+
+     .nhsuk-button::after, ::before { content:""; position:absolute; inset:-2px; }
+     .nhsuk-button::before          { bottom:-6px; border:2px solid transparent; }
+                                                              ^^^^^^^^^^^ 透明
+     @media (forced-colors: active) {
+       .nhsuk-button, .nhsuk-button::before { border-color: ButtonBorder; }
+     }
+
+   實測兩個模式下 `::before` 的幾何**完全相同**（-2px / -2px / -6px / -2px），
+   只有 border-color 從 `a=0.00`（透明）變成 `a=1.00`（不透明的系統色）。
+   → 那 4px 的厚度一直都在，一般模式由陰影畫、高對比模式由邊框畫。
+
+      🔴 **一個容易講過頭的地方（2026-09-30 用負向控制實測釐清）：**
+         Chrome 在 forced-colors 下會把**透明邊框也一併換成系統色** ——
+         把上面 `@media` 裡的 `border-color: ButtonBorder` 整行刪掉，
+         邊框照樣可見（實測仍是 2px 白）。
+         所以作者真正不可取代的貢獻是 **`border-width: 2px` 這個幾何**，
+         不是那行顏色宣告。
+         把透明邊框整條刪掉（`border: none`）才會真的出事 ——
+         而那正是負向控制植入1 驗的東西。
+         ⚠ 那行 `border-color: ButtonBorder` 仍然保留：它讓意圖可讀，
+           而且不依賴「瀏覽器會自動處理」這個實作細節。
+
+   🔴 這就是本份的識別度，而且它是**一般模式下完全看不見的設計** ——
+      截圖比對、目視瀏覽、check-bundles 全部抓不到（G-6 同型）。
+
+   ── 負向控制（證明這不是瀏覽器自己做的）──────────────────
+   lightningdesignsystem（CSS forced-colors = 0）同樣量一次：
+   `::before content=none / border=0px` —— 沒有預建的幾何。
+   而 CDP getMatchedStylesForNode 實測：
+     nhsuk-frontend/components/button/  命中 36/48 節點、19 條規則
+     lightningdesignsystem              命中  0/25 節點、 0 條規則
+   ⚠ 為什麼要用「命中規則」而不是「computed 有沒有變」：
+     forced-colors 是**瀏覽器強制接管**，網站一行都沒寫也會整組變色。
+     用 computed 差異當判準時，本次四個候選站**全部通過**——那個綠是假的。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ---------- 頁面 ----------
+     實測 body 底 #F0F4F5（grey-5）/ 文字 #212B32，對比 13.02。
+     ⚠ 底色不是白：NHS 用淺灰底 + 白卡片做出層次，
+       而那個層次在 forced-colors 下會塌成同一個 Canvas ——
+       所以每個表面都另外有邊框（見 components.css）。 */
+  --nf-page:              #F0F4F5;
+  --nf-ink:               #212B32;
+  --nf-ink-secondary:     #4C6272;
+
+  /* ---------- 表面 ----------
+     --nf-surface 是卡片白；--nf-template 是模板外層的更深一階灰。 */
+  --nf-surface:           #FFFFFF;
+  --nf-template:          #D8DDE0;
+
+  /* ---------- 品牌 ----------
+     #005EB8 是 NHS Blue，整個系統的軸。 */
+  --nf-brand:             #005EB8;
+  --nf-brand-dark:        #003087;
+  --nf-brand-deep:        #002F5C;
+
+  /* ---------- 語意色 ----------
+     🔴 每一個在 forced-colors 下都會被換掉 ——
+        所以元件不可以「只靠這個色」表達角色，見 components.css 的紅線。 */
+  --nf-success:           #007F3B;   /* green   —— 主要按鈕也用它 */
+  --nf-error:             #D5281B;   /* red     —— warning 按鈕 */
+  --nf-warm-yellow:       #FFB81C;
+  --nf-orange:            #ED8B00;
+  --nf-aqua:              #00A499;
+  --nf-purple:            #330072;   /* 造訪過的連結 */
+  --nf-dark-pink:         #7C2855;
+
+  /* ---------- 灰階五階 ---------- */
+  --nf-grey-1:            #4C6272;
+  --nf-grey-2:            #768692;
+  --nf-grey-3:            #AEB7BD;
+  --nf-grey-4:            #D8DDE0;
+  --nf-grey-5:            #F0F4F5;
+
+  /* ---------- 焦點 ----------
+     🔴 NHS 的焦點態是「黃底 + 黑字 + 黑色厚度」，不是外框光暈。
+        實測 focus 時 background-color 變 #FFEB3B、box-shadow 變
+        `rgb(33,43,50) 0px 4px 0px 0px`。
+        forced-colors 下實測換成 outline-color: Highlight（量到 4px solid）——
+        ⚠ 這是關鍵：focus 若只用 box-shadow 畫，高對比下會**完全消失**，
+        而那是鍵盤使用者唯一的定位訊號（沉默失敗）。 */
+  --nf-focus:             #FFEB3B;
+  --nf-focus-ink:         #212B32;
+
+  /* ---------- 連結 ---------- */
+  --nf-link:              #005EB8;
+  --nf-link-visited:      #330072;
+  --nf-link-hover:        #003087;
+  --nf-link-active:       #212B32;
+
+  /* ---------- 邊框 ---------- */
+  --nf-border:            #D8DDE0;
+  --nf-border-secondary:  #AEB7BD;
+  --nf-border-input:      #4C6272;
+
+  /* ---------- 按鈕：主要（green）----------
+     shadow 色是 active 色，不是隨手調暗的值 —— 那是「按下去之後
+     厚度消失、按鈕下沉 4px」這個動作的落點色。 */
+  --nf-btn:               #007F3B;
+  --nf-btn-ink:           #FFFFFF;
+  --nf-btn-hover:         #00662F;
+  --nf-btn-active:        #00401E;
+  --nf-btn-shadow:        #00401E;
+
+  /* ---------- 按鈕：次要（實心白底藍字）---------- */
+  --nf-btn2-bg:           #FFFFFF;
+  --nf-btn2-ink:          #005EB8;
+  --nf-btn2-border:       #005EB8;
+  --nf-btn2-hover:        #D9E7F4;
+  --nf-btn2-active:       #C7DCEF;
+  --nf-btn2-shadow:       #005EB8;
+
+  /* ---------- 按鈕：反白（深底上用）---------- */
+  --nf-btnr-bg:           #FFFFFF;
+  --nf-btnr-ink:          #212B32;
+  --nf-btnr-hover:        #D9D9D9;
+  --nf-btnr-active:       #B3B3B3;
+  --nf-btnr-shadow:       #B3B3B3;
+
+  /* ---------- 按鈕：警告（紅，破壞性動作）---------- */
+  --nf-btnw-bg:           #D5281B;
+  --nf-btnw-hover:        #AA2016;
+  --nf-btnw-active:       #6B140E;
+  --nf-btnw-shadow:       #6B140E;
+
+  /* ---------- 按鈕：登入（藍）---------- */
+  --nf-btnl-bg:           #005EB8;
+  --nf-btnl-hover:        #004B93;
+  --nf-btnl-active:       #002F5C;
+  --nf-btnl-shadow:       #002F5C;
+
+  /* ---------- 厚度 ----------
+     🔴 這是本 bundle 的主角。一般模式用 box-shadow 畫，
+        forced-colors 下改由 ::before 的 border 畫，幾何不變。 */
+  --nf-lift:              4px;
+  --nf-edge:              2px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   forced-colors: active —— 顏色交出去
+   🔴 這一段的每一條都指向**系統色關鍵字**，不是我調的顏色。
+      在這個模式下指定任何自訂色都是沒有用的（會被一起換掉）。
+
+   ⚠ 這裡只重新定義 token；「厚度怎麼換一支筆畫」在 components.css。
+   ══════════════════════════════════════════════════════════════ */
+@media (forced-colors: active) {
+  :root {
+    --nf-page:             Canvas;
+    --nf-ink:              CanvasText;
+    --nf-ink-secondary:    GrayText;
+    --nf-surface:          Canvas;
+    --nf-template:         Canvas;
+
+    --nf-brand:            CanvasText;
+    --nf-brand-dark:       CanvasText;
+    --nf-brand-deep:       CanvasText;
+
+    /* 🔴 語意色全部塌成 CanvasText —— 這不是「損失」而是前提：
+       成功／錯誤／警告的差別必須由**別的東西**撐住，見 components.css。 */
+    --nf-success:          CanvasText;
+    --nf-error:            CanvasText;
+    --nf-warm-yellow:      CanvasText;
+    --nf-orange:           CanvasText;
+    --nf-aqua:             CanvasText;
+    --nf-purple:           VisitedText;
+    --nf-dark-pink:        CanvasText;
+
+    --nf-grey-1:           GrayText;
+    --nf-grey-2:           GrayText;
+    --nf-grey-3:           GrayText;
+    --nf-grey-4:           CanvasText;
+    --nf-grey-5:           Canvas;
+
+    --nf-focus:            Highlight;
+    --nf-focus-ink:        HighlightText;
+
+    --nf-link:             LinkText;
+    --nf-link-visited:     VisitedText;
+    --nf-link-hover:       LinkText;
+    --nf-link-active:      LinkText;
+
+    --nf-border:           CanvasText;
+    --nf-border-secondary: CanvasText;
+    --nf-border-input:     CanvasText;
+
+    /* 🔴 按鈕一律走 Button* 三兄弟：底 ButtonFace、字 ButtonText、框 ButtonBorder。
+       四種按鈕（主要／次要／反白／警告）在這個模式下**長得一樣** ——
+       那是對的：系統色盤沒有「綠色按鈕」這個概念，
+       角色差異改由文字內容與位置承擔（見 README 的「不要做什麼」）。 */
+    --nf-btn:              ButtonFace;
+    --nf-btn-ink:          ButtonText;
+    --nf-btn-hover:        ButtonFace;
+    --nf-btn-active:       ButtonFace;
+    --nf-btn-shadow:       ButtonBorder;
+
+    --nf-btn2-bg:          ButtonFace;
+    --nf-btn2-ink:         ButtonText;
+    --nf-btn2-border:      ButtonBorder;
+    --nf-btn2-hover:       ButtonFace;
+    --nf-btn2-active:      ButtonFace;
+    --nf-btn2-shadow:      ButtonBorder;
+
+    --nf-btnr-bg:          ButtonFace;
+    --nf-btnr-ink:         ButtonText;
+    --nf-btnr-hover:       ButtonFace;
+    --nf-btnr-active:      ButtonFace;
+    --nf-btnr-shadow:      ButtonBorder;
+
+    --nf-btnw-bg:          ButtonFace;
+    --nf-btnw-hover:       ButtonFace;
+    --nf-btnw-active:      ButtonFace;
+    --nf-btnw-shadow:      ButtonBorder;
+
+    --nf-btnl-bg:          ButtonFace;
+    --nf-btnl-hover:       ButtonFace;
+    --nf-btnl-active:      ButtonFace;
+    --nf-btnl-shadow:      ButtonBorder;
+  }
+}

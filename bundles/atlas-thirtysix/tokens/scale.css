@@ -1,0 +1,177 @@
+/* ==========================================================
+   Atlas Thirtysix — 尺標（格線、間距、字級、圓角、動效）
+
+   拆解自 retool.com，擷取 2026-09-12。
+
+   🔴 本檔最重要的是最上面那段格線變數。
+   這套系統的所有長度都可以回推到「一欄有多寬」，
+   所以格線不是版面的一部分，格線就是尺標本身。
+   ========================================================== */
+
+:root {
+  /* ------------------------------------------------------
+     一、格線尺標　🔴 整份 bundle 的核心
+
+     原站實測（一字不改）：
+       --dvt-site-max-width: 2240px
+       --dvt-grid-inner-max: 1440px
+       --dvt-document-width: min(100dvw, 2240px)
+       --dvt-grid-items: 26        手機
+       --dvt-grid-items: 36        @media (min-width: 768px)
+       --dvt-grid-col: 文件寬 / 欄數
+       @media (min-width: 1440px) 改用 1440/欄數 → 欄寬凍結
+
+     ⚠ 三條 @media 只改**兩個變數**，沒有任何一條在搬版面。
+     ⚠ 欄寬是一個具體長度，不是 1fr。所以它能拿去當 padding、
+       當位移、當任何長度 —— 原站確實這樣用。
+     ------------------------------------------------------ */
+  --at36-site-max: 2240px;
+  --at36-inner-max: 1440px;
+  --at36-doc-width: min(100dvw, var(--at36-site-max));
+  --at36-items: 26;
+  --at36-col: calc(var(--at36-doc-width) / var(--at36-items));
+  --at36-outer: var(--at36-col);
+  --at36-inner: calc(var(--at36-col) * var(--at36-items) - var(--at36-outer) * 2);
+
+  /* ------------------------------------------------------
+     二、間距尺標
+
+     實測基數 4px（信心 0.91，12 個樣本）。
+     出現次數：4 ×195、8 ×68、16 ×43、24 ×38、40 ×23、
+               6 ×17、2 ×13、12 ×10、32 ×9、64 ×4、80 ×2
+
+     ⚠ 這是一個「4 的倍數但跳階不規律」的尺標 ——
+     4→8→16→24→40→64→80，不是 4/8/12/16/20/24 的等差。
+     照抄等差會讓版面的節奏不一樣。
+     ------------------------------------------------------ */
+  --at36-space-2xs: 2px;
+  --at36-space-xs:  4px;
+  --at36-space-s:   8px;
+  --at36-space-m:   16px;
+  --at36-space-l:   24px;
+  --at36-space-xl:  32px;
+  --at36-space-2xl: 40px;
+  --at36-space-3xl: 64px;
+  --at36-space-4xl: 80px;
+
+  --at36-gutter: var(--at36-space-l);
+
+  /* ------------------------------------------------------
+     三、字級尺標
+
+     🔴 原站標題全部是 clamp，而且**六階共用同一個斜率**
+     （1.92308vw），只有起點與終點不同。
+     實測（一字不改，來自 .headline-* 規則）：
+     ------------------------------------------------------ */
+  --at36-text-h-xl:  clamp(4rem,     2.76923rem  + 1.92308vw, 4.5rem);
+  --at36-text-h-lg:  clamp(3.25rem,  2.01923rem  + 1.92308vw, 3.75rem);
+  --at36-text-h-md:  clamp(2.5rem,   1.26923rem  + 1.92308vw, 3rem);
+  --at36-text-h-sm:  clamp(1.75rem,  0.519231rem + 1.92308vw, 2.25rem);
+  --at36-text-h-xs:  clamp(1.5rem,   0.269231rem + 1.92308vw, 2rem);
+  --at36-text-h-xxs: clamp(1.25rem,  0.634615rem + 0.961538vw, 1.5rem);
+
+  /* 內文與 UI 是固定值，不跟著縮放 ——
+     ⚠ 這是刻意的：標題是版面元素、內文是閱讀元素。
+     實測 .text-body 1rem / .text-body-lg 1.125rem / .text-body-sm 0.875rem，
+     全部寫死；只有 caption 那一組用了 clamp。 */
+  --at36-text-body-lg: 1.125rem;
+  --at36-text-body:    1rem;
+  --at36-text-body-sm: 0.875rem;
+  --at36-text-caption:    clamp(0.75rem, 0.442308rem + 0.480769vw, 0.875rem);
+  --at36-text-caption-sm: clamp(0.65rem, 0.403846rem + 0.384615vw, 0.75rem);
+
+  /* 字重　實測 --font-weight-*
+     🔴 標題用 300（Light），不是 600/700。
+     大字配細字重是這個站最強的視覺簽名之一。
+     ⚠ 380 與 570 是可變字型才有的中間值 ——
+     換成系統字體會被四捨五入到 400 / 600，這是必然損失。 */
+  --at36-weight-headline: 300;
+  --at36-weight-headline-xxs: 380;
+  --at36-weight-body: 300;
+  --at36-weight-title: 570;
+  --at36-weight-semibold: 600;
+  --at36-weight-bold: 700;
+
+  /* 字距　實測 --letter-spacing-*
+     標題負字距、內文正字距 —— 兩個方向相反。 */
+  --at36-track-h-xl: -0.0266em;
+  --at36-track-h-lg: -0.02266em;
+  --at36-track-h-md: -0.01133em;
+  --at36-track-h-sm: -0.01133em;
+  --at36-track-body:  0.0126em;
+
+  /* 行高　標題 1.05（極緊）、內文 1.5、UI 1.2 */
+  --at36-leading-headline: 1.05;
+  --at36-leading-body: 1.5;
+  --at36-leading-longform: 1.75;
+  --at36-leading-ui: 1.2;
+
+  /* 字體堆疊
+     🔴 原站是 Saans VF + Px Grotesk（商業授權，不得內嵌）。
+     這裡是等價系統堆疊。見 .no-webfonts 與 README 的「代價」段。 */
+  --at36-font-sans: ui-sans-serif, system-ui, -apple-system,
+                    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --at36-font-ui:   var(--at36-font-sans);
+
+  /* ------------------------------------------------------
+     四、圓角
+
+     🔴 實測分布是兩個極端：
+       0px    1318 次   ← 容器，壓倒性
+       pill     13 次   ← 所有 CTA
+       其餘合計 72 次
+
+     ⚠ 中間值（4/5/8/16/20/36）保留是因為它們真的存在，
+     但**不要拿來當預設**。容器直角、按鈕膠囊才是這套的樣子。
+     ------------------------------------------------------ */
+  --at36-radius-none: 0px;
+  --at36-radius-xs:   4px;
+  --at36-radius-sm:   5px;
+  --at36-radius-md:   8px;
+  --at36-radius-lg:   16px;
+  --at36-radius-xl:   20px;
+  --at36-radius-2xl:  36px;
+  --at36-radius-full: 9999px;
+
+  /* ------------------------------------------------------
+     五、動效
+
+     🔴 --at36-ease 是整站最一致的訊號：
+     實測 90 次 opacity transition 全部用它。
+     前段快、後段慢得極端 —— 是「重物停下來」的感覺。
+     ⚠ 不要換成 ease-out，那會讓整個站的手感垮掉。
+     ------------------------------------------------------ */
+  --at36-ease:          cubic-bezier(.72, 0, .12, 1);
+  --at36-ease-out:      cubic-bezier(.12, 1, .72, 1);
+  --at36-ease-out-back: cubic-bezier(.12, 1.4, .72, 1);
+  --at36-ease-in:       cubic-bezier(.12, 0, .72, 0);
+  --at36-ease-soft:     cubic-bezier(.24, .01, .36, 1);
+  --at36-sine:          cubic-bezier(.36, 0, .64, 1);
+
+  --at36-dur-fast:  0.2s;
+  --at36-dur-base:  0.3s;
+  --at36-dur-slow:  0.4s;
+  --at36-dur-slowest: 0.6s;
+
+  /* 版面固定件高度（原站實測，sticky 定位要用） */
+  --at36-nav-height: 4rem;
+  --at36-sticky-offset: 2.5rem;
+}
+
+/* 🔴 欄數切換：整套系統唯一的響應式行為。
+   26 → 36 欄，其餘什麼都不改。 */
+@media (min-width: 768px) {
+  :root {
+    --at36-items: 36;
+    --at36-nav-height: 5rem;
+    --at36-outer: calc((var(--at36-doc-width) - var(--at36-inner)) / 2);
+    --at36-inner: calc(var(--at36-col) * calc(var(--at36-items) - 2));
+  }
+}
+
+/* 🔴 1440px 之後欄寬凍結 —— 版面不再長大，只是左右留白變多。
+   ⚠ 這跟「max-width 卡住」不一樣：欄寬本身變成常數，
+   所以所有從欄寬推導出來的長度也一起凍結。 */
+@media (min-width: 1440px) {
+  :root { --at36-col: calc(var(--at36-inner-max) / var(--at36-items)); }
+}

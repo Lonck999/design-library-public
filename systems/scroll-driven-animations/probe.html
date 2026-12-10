@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #1B6B9E;
+  --color-secondary: #7A5B00;
+  --color-tertiary: #1F7D40;
+  --color-neutral: #CCCCCC;
+  --color-background: #FFFFFF;
+  --color-text: #000000;
+  --color-ink: #000000;
+  --color-surface: #F0F8FF;
+  --color-border: #1B6B9E;
+  --color-onPrimary: #F0F8FF;
+  --color-onSecondary: #FFFFE0;
+  --color-bgPage: #FFFFFF;
+  --color-bgRaised: #F0F8FF;
+  --color-bgWarm: #FFFFE0;
+  --color-bgMute: #CCCCCC;
+  --color-inkBody: #333333;
+  --color-inkStrong: #101010;
+  --color-inkSubtle: #5A5A5A;
+  --color-primaryDeep: #14506F;
+  --color-secondaryDeep: #5C4400;
+  --color-primaryRaw: #3398DA;
+  --color-secondaryRaw: #DAA520;
+  --color-tertiaryRaw: #33DA6E;
+  --color-borderMute: #333333;
+  --color-link: #1B6B9E;
+  --color-focus: #7A5B00;
+  --color-progress: #E5004C;
+  --color-markerActive: #FF00FA;
+  --color-markerIdle: #CCCCCC;
+  --rounded-none: 0px;
+  --rounded-sm: 4px;
+  --rounded-md: 8.8px;
+  --rounded-full: 9999px;
+  --space-3xs: 4px;
+  --space-2xs: 8px;
+  --space-xs: 12px;
+  --space-s: 16px;
+  --space-m: 24px;
+  --space-l: 32px;
+  --space-xl: 44px;
+  --space-2xl: 64px;
+  --space-3xl: 112px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #FFFFFF;
+  color: #000000;
+  font-family: "ui-sans-serif", system-ui, sans-serif;
+  font-size: 1.375rem;
+  line-height: 1.42;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: "Iowan Old Style", system-ui, sans-serif; font-size: 3.4375rem; font-weight: 700; line-height: 1; }
+[data-typo="h2"] { font-family: "Iowan Old Style", system-ui, sans-serif; font-size: 2.0625rem; font-weight: 700; line-height: 1.42; }
+[data-typo="h3"] { font-family: "Iowan Old Style", system-ui, sans-serif; font-size: 1.5125rem; font-weight: 700; line-height: 1.42; }
+[data-typo="body"] { font-family: "ui-sans-serif", system-ui, sans-serif; font-size: 1.375rem; font-weight: 300; line-height: 1.42; }
+[data-typo="p"] { font-family: "ui-sans-serif", system-ui, sans-serif; font-size: 1.375rem; font-weight: 300; line-height: 1.42; }
+[data-typo="a"] { font-family: "ui-sans-serif", system-ui, sans-serif; font-size: 1.375rem; font-weight: 300; line-height: 1.42; }
+[data-typo="li"] { font-family: "ui-sans-serif", system-ui, sans-serif; font-size: 1.375rem; font-weight: 300; line-height: 1.42; }
+[data-typo="code"] { font-family: "ui-monospace", system-ui, sans-serif; font-size: 1.375rem; font-weight: 300; line-height: 1.42; }
+[data-typo="ui-label"] { font-family: "ui-sans-serif", system-ui, sans-serif; font-size: 1.1rem; font-weight: 300; line-height: 1.42; }
+[data-comp="button"] { background-color: #F0F8FF; color: #1B6B9E; border-radius: 8.8px; padding: 12px; font-size: 1.1rem; font-family: "ui-sans-serif", system-ui, sans-serif; font-weight: 300; }
+[data-comp="button-primary"] { background-color: #F0F8FF; color: #1B6B9E; border-radius: 8.8px; padding: 12px; font-size: 1.1rem; font-family: "ui-sans-serif", system-ui, sans-serif; font-weight: 300; }
+[data-comp="button-secondary"] { background-color: #FFFFE0; color: #7A5B00; border-radius: 8.8px; padding: 12px; font-size: 1.1rem; font-family: "ui-sans-serif", system-ui, sans-serif; font-weight: 300; }
+[data-comp="card"] { background-color: #FFFFFF; color: #333333; border-radius: 8.8px; padding: 12px; }
+[data-comp="panel"] { background-color: #F0F8FF; color: #333333; border-radius: 8.8px; padding: 16px; }
+[data-comp="input"] { background-color: #FFFFFF; color: #333333; border-radius: 8.8px; padding: 12px; }
+[data-comp="tag"] { background-color: #FFFFFF; color: #333333; border-radius: 4px; padding: 4px; }
+[data-comp="link"] { color: #1B6B9E; font-size: 1.375rem; font-family: "ui-sans-serif", system-ui, sans-serif; font-weight: 300; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+--sc-range-enter:       entry 0% entry 100%;
+--sc-range-enter-early: entry 0% entry 60%;
+--sc-range-enter-late:  entry 25% cover 50%;
+--sc-range-exit-cross:  exit-crossing 0% exit-crossing 100%;
+--sc-range-contain:     contain 0% contain 100%;
+--sc-range-head:        0 150px;
+--sc-range-edge-in:     1em 2em;
+--sc-range-edge-out:    calc(100% - 2em) calc(100% - 1em);
+
+
+html { scroll-timeline: --sc-page block; }
+
+@keyframes sc-grow-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.sc-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 0.5rem;
+  background: #E5004C;
+  transform-origin: 0 50%;
+  animation: sc-grow-progress auto linear;
+  animation-timeline: --sc-page;
+}
+
+
+@keyframes sc-reveal {
+  from { opacity: 0; translate: 0 2rem; clip-path: inset(45% 20% 45% 20%); }
+  to   { opacity: 1; translate: 0 0;   clip-path: inset(0% 0% 0% 0%); }
+}
+
+.sc-reveal {
+  animation: sc-reveal linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 60%;
+}
+
+
+.sc-stack { --sc-count: 4; view-timeline-name: --sc-stack-tl; timeline-scope: --sc-stack-tl; }
+
+.sc-stack__item {
+  --sc-index0: calc(var(--sc-index) - 1);
+  --sc-reverse: calc(var(--sc-count) - var(--sc-index0));
+  position: sticky;
+  inset-block-start: 2rem;
+  animation: sc-stack-scale linear forwards;
+  animation-timeline: --sc-stack-tl;
+  animation-range:
+    exit-crossing calc(var(--sc-index0) / var(--sc-count) * 100%)
+    exit-crossing calc(var(--sc-index) / var(--sc-count) * 100%);
+}
+
+@keyframes sc-stack-scale { to { transform: scale(calc(1.1 - 0.1 * var(--sc-reverse))); } }
+
+
+@keyframes sc-detect-scroll { from, to { --sc-can-scroll: ; } }
+
+.sc-scroller {
+  overflow-y: auto;
+  scroll-timeline: --sc-scroller y;
+  animation: sc-detect-scroll;
+  animation-timeline: --sc-scroller;
+  animation-fill-mode: none;
+}
+
+.sc-scroller::before, .sc-scroller::after {
+  content: '';
+  position: sticky;
+  inset-inline: 0;
+  block-size: 1.5em;
+  animation-name: sc-edge-reveal;
+  animation-timeline: --sc-scroller;
+  animation-fill-mode: both;
+  --sc-vis-yes: var(--sc-can-scroll) visible;
+  --sc-vis-no: hidden;
+  visibility: var(--sc-vis-yes, var(--sc-vis-no));
+}
+
+.sc-scroller::before { inset-block-start: 0; animation-range: 1em 2em; }
+.sc-scroller::after  { inset-block-end: 0; animation-direction: reverse;
+                       animation-range: calc(100% - 2em) calc(100% - 1em); }
+
+
+.sc-carousel { --sc-count: 5; timeline-scope: --sc-carousel-tl; }
+.sc-carousel__track { scroll-timeline: --sc-carousel-tl x; overflow-x: auto;
+                      display: flex; scroll-snap-type: x mandatory; }
+
+@keyframes sc-marker-on { 0%, 100% { background: #FF00FA; } }
+
+.sc-carousel__markers a {
+  background: #CCCCCC;
+  animation: sc-marker-on linear;
+  animation-timeline: --sc-carousel-tl;
+  animation-range: calc((var(--sc-i) - 1) * (100% / var(--sc-count)))
+                   calc(var(--sc-i) * (100% / var(--sc-count)) + 1px);
+}
+
+
+.sc-card, .card, [data-comp="card"] {
+  background: transparent;
+  border: 0px solid transparent;
+  box-shadow: none;
+  border-radius: 8.8px;
+}
+.sc-card:hover, .sc-card:focus-within,
+.card:hover, [data-comp="card"]:hover {
+  background: color-mix(in srgb, #F0F8FF 64%, transparent);
+  outline: 0.2em dotted #1B6B9E;
+}
+.sc-card:target, .card:target {
+  background: color-mix(in srgb, #1F7D40 16%, transparent);
+  outline: 0.2em dotted #1F7D40;
+}
+
+
+.sc-btn, .btn, [data-comp="button"] {
+  border: 2px solid #1B6B9E;
+  border-radius: 8.8px;
+  background-color: #F0F8FF;
+  color: #1B6B9E;
+  padding: 0.77em;
+  font-size: 1.1rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  transition: color 0.25s ease-in-out, background-color 0.25s ease-in-out;
+}
+
+.sc-btn--primary, .gds-button, [data-comp="button-primary"] {
+  border: 4px solid #1B6B9E;
+  border-radius: 8.8px;
+  background-color: #F0F8FF;
+  color: #1B6B9E;
+  font-weight: 700;
+}
+
+.sc-btn--special, [data-comp="button-secondary"] {
+  border: 4px solid #7A5B00;
+  border-radius: 8.8px;
+  background-color: #FFFFE0;
+  color: #7A5B00;
+  font-weight: 700;
+}
+
+.sc-scroller, .panel, [data-comp="panel"] {
+  border: 2px solid #CCCCCC;
+  border-radius: 8.8px;
+  background-color: #F0F8FF;
+}
+
+.sc-tag, .input, [data-comp="input"], [data-comp="tag"] {
+  border: 1px solid #333333;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  color: #333333;
+}
+
+
+.sc-btn:hover, .btn:hover, [data-comp="button"]:hover,
+.sc-btn:focus-visible, .btn:focus-visible { color: #14506F; }
+
+.sc-btn--special:hover, [data-comp="button-secondary"]:hover { color: #5C4400; }
+
+.sc-link:hover, .link:hover, [data-comp="link"]:hover { color: #14506F; }
+
+:where(.sc-btn, .sc-link, .sc-card, .sc-marker, .btn, .card, .link):focus-visible {
+  outline: 0.2em dotted #7A5B00;
+  outline-offset: 0.25rem;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.sc-reveal, .sc-stack__item, .sc-header--shrink, .sc-header--shrink *) {
+    animation: none !important;   /* 🔴 這行才是關鍵 */
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
+    clip-path: none !important;
+  }
+}
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#1B6B9E"></i><b>primary</b><code>#1B6B9E</code></div>
+<div class="sw"><i style="background:#7A5B00"></i><b>secondary</b><code>#7A5B00</code></div>
+<div class="sw"><i style="background:#1F7D40"></i><b>tertiary</b><code>#1F7D40</code></div>
+<div class="sw"><i style="background:#CCCCCC"></i><b>neutral</b><code>#CCCCCC</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>background</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#000000"></i><b>text</b><code>#000000</code></div>
+<div class="sw"><i style="background:#000000"></i><b>ink</b><code>#000000</code></div>
+<div class="sw"><i style="background:#F0F8FF"></i><b>surface</b><code>#F0F8FF</code></div>
+<div class="sw"><i style="background:#1B6B9E"></i><b>border</b><code>#1B6B9E</code></div>
+<div class="sw"><i style="background:#F0F8FF"></i><b>onPrimary</b><code>#F0F8FF</code></div>
+<div class="sw"><i style="background:#FFFFE0"></i><b>onSecondary</b><code>#FFFFE0</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>bgPage</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#F0F8FF"></i><b>bgRaised</b><code>#F0F8FF</code></div>
+<div class="sw"><i style="background:#FFFFE0"></i><b>bgWarm</b><code>#FFFFE0</code></div>
+<div class="sw"><i style="background:#CCCCCC"></i><b>bgMute</b><code>#CCCCCC</code></div>
+<div class="sw"><i style="background:#333333"></i><b>inkBody</b><code>#333333</code></div>
+<div class="sw"><i style="background:#101010"></i><b>inkStrong</b><code>#101010</code></div>
+<div class="sw"><i style="background:#5A5A5A"></i><b>inkSubtle</b><code>#5A5A5A</code></div>
+<div class="sw"><i style="background:#14506F"></i><b>primaryDeep</b><code>#14506F</code></div>
+<div class="sw"><i style="background:#5C4400"></i><b>secondaryDeep</b><code>#5C4400</code></div>
+<div class="sw"><i style="background:#3398DA"></i><b>primaryRaw</b><code>#3398DA</code></div>
+<div class="sw"><i style="background:#DAA520"></i><b>secondaryRaw</b><code>#DAA520</code></div>
+<div class="sw"><i style="background:#33DA6E"></i><b>tertiaryRaw</b><code>#33DA6E</code></div>
+<div class="sw"><i style="background:#333333"></i><b>borderMute</b><code>#333333</code></div>
+<div class="sw"><i style="background:#1B6B9E"></i><b>link</b><code>#1B6B9E</code></div>
+<div class="sw"><i style="background:#7A5B00"></i><b>focus</b><code>#7A5B00</code></div>
+<div class="sw"><i style="background:#E5004C"></i><b>progress</b><code>#E5004C</code></div>
+<div class="sw"><i style="background:#FF00FA"></i><b>markerActive</b><code>#FF00FA</code></div>
+<div class="sw"><i style="background:#CCCCCC"></i><b>markerIdle</b><code>#CCCCCC</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">p</span><span data-typo="p">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">a</span><span data-typo="a">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">li</span><span data-typo="li">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">code</span><span data-typo="code">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">ui-label</span><span data-typo="ui-label">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button</span><span data-comp="button" class="chip">button</span></div>
+<div class="row"><span class="label">button-primary</span><span data-comp="button-primary" class="chip">button-primary</span></div>
+<div class="row"><span class="label">button-secondary</span><span data-comp="button-secondary" class="chip">button-secondary</span></div>
+<div class="row"><span class="label">card</span><span data-comp="card" class="chip">card</span></div>
+<div class="row"><span class="label">panel</span><span data-comp="panel" class="chip">panel</span></div>
+<div class="row"><span class="label">input</span><span data-comp="input" class="chip">input</span></div>
+<div class="row"><span class="label">tag</span><span data-comp="tag" class="chip">tag</span></div>
+<div class="row"><span class="label">link</span><span data-comp="link" class="chip">link</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

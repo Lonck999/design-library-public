@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hairline Wrap — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 例頁專用排版（不屬於 bundle）*/
+  .kit-label { display: block; font: 600 12px/1.4 var(--hw-font-mono); color: var(--hw-muted); margin: 0 0 6px; }
+  .kit-swatches { display: flex; flex-wrap: wrap; gap: 12px; }
+  .kit-swatch { inline-size: 9rem; font-size: 12px; color: var(--hw-muted); overflow-wrap: anywhere; }
+  .kit-swatch > i { display: block; block-size: 2.5rem; border-radius: 4px; border: 1px solid var(--hw-muted); margin-block-end: 4px; }  /* rule 色在深底上太淡，色票框看不見（claude -p）*/
+  .kit-c-bg { background: var(--hw-bg); } .kit-c-ink { background: var(--hw-ink); } .kit-c-primary { background: var(--hw-primary); }
+  .kit-c-code { background: var(--hw-code-bg); } .kit-c-hero { background: var(--hw-hero); } .kit-c-h2 { background: var(--hw-h2); }
+  @media (forced-colors: active) { .kit-swatch > i { forced-color-adjust: none; } }
+  /* 例頁專用：把模糊陰影的連結並排，讓 clone 的差別看得見（bundle 本身的連結沒有模糊）*/
+  .kit-blur { box-shadow: 0 2px 4px var(--hw-primary) !important; }
+</style>
+</head>
+<body>
+<a class="hw-skip" href="#main">Skip to content</a>
+<header class="hw-hero">
+  <p class="hw-meta">Hairline Wrap · fragment-cloned</p>
+  <h1 class="hw-h1">The underline is a shadow. Whether it breaks at the wrap depends on which way the shadow grows.</h1>
+  <p class="hw-meta">Links inherit the text colour; the only thing that marks them is a <a class="hw-link" href="#links" data-hw-probe="hero-link">1.5px box-shadow</a>.</p>
+</header>
+
+<main class="hw-page hw-prose" id="main">
+
+  <h2 class="hw-h2" id="compare">Clone vs. slice</h2>
+  <p>Same markup, same width. The left column is the bundle as shipped; the right forces <code class="hw-code">slice</code>.</p>
+  <div class="hw-compare">
+    <figure>
+      <span class="kit-label">clone（本份）</span>
+      <p class="hw-narrow">Flexbox has <a class="hw-link" href="#" data-hw-probe="link-clone">very good browser support across the board</a> today.</p>
+      <p class="hw-narrow">Set <code class="hw-code" data-hw-probe="code-clone">margin-inline: auto on the child</code> to centre it.</p>
+      <p class="hw-narrow">Search hit: <mark class="hw-hit" data-hw-probe="hit-clone">centre an element horizontally</mark> here.</p>
+      <p class="hw-narrow">Blurred: <a class="hw-link kit-blur" href="#" data-hw-probe="blur-clone">a shadow with blur radius wraps</a> too.</p>
+      <figcaption>Every fragment closes its own decoration.</figcaption>
+    </figure>
+    <figure>
+      <span class="kit-label">slice（對照）</span>
+      <p class="hw-narrow">Flexbox has <a class="hw-link hw-slice-demo" href="#" data-hw-probe="link-slice">very good browser support across the board</a> today.</p>
+      <p class="hw-narrow">Set <code class="hw-code hw-slice-demo" data-hw-probe="code-slice">margin-inline: auto on the child</code> to centre it.</p>
+      <p class="hw-narrow">Search hit: <mark class="hw-hit hw-slice-demo" data-hw-probe="hit-slice">centre an element horizontally</mark> here.</p>
+      <p class="hw-narrow">Blurred: <a class="hw-link hw-slice-demo kit-blur" href="#" data-hw-probe="blur-slice">a shadow with blur radius wraps</a> too.</p>
+      <figcaption>The 1.5px hairline looks the same; padding, rings and blur get cut at the break.</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="hw-h2" id="links">In running text</h2>
+  <p>Links keep the paragraph colour and weight 500. The <a href="#" data-hw-probe="link-prose">underline is drawn with box-shadow: 0 1.5px 0 and disappears on hover</a>, so pointing at a link is the feedback.</p>
+  <p>Inline code like <code data-hw-probe="code">box-decoration-break: clone</code> keeps 6px of padding on both sides of a wrap. When a link wraps code, the line moves onto the chip: <a href="#" data-hw-probe="codelink"><code>fit-content</code></a>.</p>
+  <p>Keyboard keys are inline-block and never fragment: press <kbd class="hw-kbd" data-hw-probe="kbd">Ctrl</kbd> + <kbd class="hw-kbd">F</kbd>.</p>
+
+  <aside class="hw-callout hw-callout--info hw-prose" data-hw-probe="callout-info">
+    <p>Callouts only re-point <code>--hw-primary</code>. This <a href="#" data-hw-probe="link-info">link inside an info callout</a> picks up the indigo line automatically.</p>
+  </aside>
+  <aside class="hw-callout hw-callout--warning hw-prose" data-hw-probe="callout-warning">
+    <p>In a warning, the <a href="#" data-hw-probe="link-warning">same link rule draws an amber hairline</a> and the chip turns <code>cream</code>.</p>
+  </aside>
+  <aside class="hw-callout hw-callout--success hw-prose">
+    <p>Success uses <a href="#">green</a> and <code>mint</code>.</p>
+  </aside>
+
+  <h2 class="hw-h2">Components</h2>
+  <div class="hw-row">
+    <button type="button" class="hw-btn" data-hw-probe="btn">Submit</button>
+    <button type="button" class="hw-btn" disabled data-hw-probe="btn-disabled">Disabled</button>
+  </div>
+  <div class="hw-grid hw-grid--after-row">
+    <article class="hw-card" data-hw-probe="card"><h3 class="hw-h3 hw-course-title">CSS for JavaScript Developers</h3><div class="hw-prose"><p>A course card stays dark in both themes. Its <a href="#">links use the dark-theme hairline</a> and <code>chips</code>.</p></div></article>
+    <article class="hw-card"><h3 class="hw-h3 hw-course-title">The Joy of React</h3><div class="hw-prose"><p>Short <a href="#">links</a> never break, so clone costs nothing.</p></div></article>
+  </div>
+
+  <h2 class="hw-h2">Colour</h2>
+  <div class="kit-swatches">
+    <div class="kit-swatch"><i class="kit-c-bg"></i>bg #FFFFFF / #0D0F12</div>
+    <div class="kit-swatch"><i class="kit-c-hero"></i>hero #C5EAFC / #182939</div>
+    <div class="kit-swatch"><i class="kit-c-ink"></i>ink #0A0C10 / #E3E6E8</div>
+    <div class="kit-swatch"><i class="kit-c-primary"></i>primary #4242FA / #809FFF</div>
+    <div class="kit-swatch"><i class="kit-c-h2"></i>h2 #2C0B8E / #E6B3FF</div>
+    <div class="kit-swatch"><i class="kit-c-code"></i>code #E8F1FC / #1A1F23</div>
+  </div>
+</main>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

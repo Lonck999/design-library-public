@@ -1,0 +1,205 @@
+/* ══════════════════════════════════════════════════════════════
+   Pico Native — 色彩
+   拆解自 picocss.com（Pico CSS v2 官方站，MIT），擷取 2026-10-14。
+   風格分類 form-stateful —— 第 2 份（2/2）
+
+   ── 原站的雙主題機制（查證過 CSS，不是讀 probe 的結論）──────────
+   `probe-theme.mjs` 報 dualTheme: true / method: prefers-color-scheme，
+   🔴 但它的 `changedVars` 是空的、light.vars 與 dark.vars **103 個
+      token 逐字相同** —— 兩邊量到的其實是同一份。
+      （已開 KNOWN-ISSUES：probe 兩次量測共用同一個 CSSOM 快照。）
+
+   ✅ 所以下面的 light/dark 成對值是我自己從 styles.css 解出來的，
+      三個來源一致（互為佐證，不是同一處抄三遍）：
+        ① `:root:not([data-theme="dark"]), [data-theme="light"]`
+        ② `@media (prefers-color-scheme: dark)` 內的 `:root:not([data-theme])`
+        ③ `[data-theme="dark"]`（②③逐字相同 —— OS 偏好與手動切換同一套值）
+
+   🔴 本 bundle 以 **dark 為主題方向**（capture 當時原站是 dark，
+      `theme-modes.json` 的 dark.bg #13171F 與 extract 的頁面底色一致）。
+      light 寫在 `[data-theme="light"]` 與 prefers-color-scheme 裡。
+
+   ── 這份的顏色觀：底色是留給「狀態」的 ─────────────────────────
+   表單元件靜止態的底色與頁面底色**只差 4%**（#1C212C vs #13171F），
+   邊框才是載資訊的那一層 —— 所以 valid / invalid 改的是 border-color，
+   不是 background。這樣「有顏色」永遠只代表一件事：有狀態。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 版面 ───────────────────────────────────────────────── */
+  --pn-bg: #13171f;
+  --pn-ink: #c2c7d0;
+  --pn-h1: #f0f1f3;
+  --pn-h2: #e0e3e7;
+  --pn-h3: #c2c7d0;
+  --pn-muted: #7b8495;
+  --pn-border: #202632;
+  --pn-card-bg: #181c25;
+
+  /* ── 語意角色：各自一個色，不是同一色的深淺 ─────────────── */
+  --pn-primary: #01aaff;             /* 連結與焦點環（亮，給文字用） */
+  --pn-primary-bg: #0172ad;          /* 實心按鈕底（暗，給底色用） */
+  --pn-primary-hover-bg: #017fc0;
+  --pn-primary-inverse: #ffffff;
+  --pn-secondary: #969eaf;
+  --pn-secondary-bg: #525f7a;
+  --pn-contrast: #dfe3eb;
+  --pn-contrast-bg: #eff1f4;
+  --pn-contrast-inverse: #000000;
+
+  /* 🔴 primary 有兩個值不是冗餘：#01aaff 當底色時白字只有 2.4:1，
+     #0172ad 當文字時只有 3.4:1。一個色撐不住兩種用途，
+     所以 token 從一開始就分成 `-bg` 與不帶後綴兩顆。 */
+
+  /* ── 表單元件 ───────────────────────────────────────────── */
+  --pn-field-bg: #1c212c;
+  --pn-field-border: #2a3140;
+  --pn-field-ink: #e0e3e7;
+  --pn-field-placeholder: #8891a4;
+  --pn-field-disabled-opacity: 0.5;
+
+  /* ── 驗證態：只改邊框，而且分「靜止」與「聚焦」兩階 ─────── */
+  --pn-invalid-border: #954a50;      /* rgb(149.5, 74, 80) */
+  --pn-invalid-active: #b7403b;      /* rgb(183.25, 63.5, 59) */
+  --pn-valid-border: #2a7b6f;
+  --pn-valid-active: #16896a;        /* rgb(22, 137, 105.5) */
+
+  /* 🔴 「靜止」與「聚焦」各一個值也不是冗餘：聚焦時邊框要壓過
+     1.25px 的焦點環，彩度必須更高；靜止時用同一個高彩度值，
+     整張表單會變成一片紅綠燈。 */
+
+  /* 🔴 驗證態的「文字色」是另外兩顆，不可沿用上面的邊框色。
+     邊框與文字的對比門檻不同 —— 邊框是非文字元素（WCAG 3:1 即可），
+     而提示文字要 4.5:1。
+
+     實測（audit-render.mjs）：直接拿 --pn-invalid-active #B7403B
+     當 .pn-help 的文字色只有 **3.26:1**，--pn-valid-active 是 4.12:1
+     —— 兩個都不合格，而且**邊框本身是合格的**，
+     所以這個錯誤不會從邊框上看出來。
+
+     ⚠️ 我初版就是這樣寫的：把邊框 token 直接拿去當文字色。
+        看起來很合理（同一個語意用同一個顏色），
+        但那是把「3:1 就夠的用途」的值搬到「要 4.5:1 的用途」上。 */
+  --pn-invalid-text: #e34f49;        /* 在 #13171F 上 4.68:1 */
+  --pn-valid-text: #189674;          /* 在 #13171F 上 4.83:1 */
+
+  /* ── 其他原生零件 ───────────────────────────────────────── */
+  --pn-switch-bg: #333c4e;
+  --pn-progress-bg: #202632;
+  --pn-code-bg: #1a1f28;
+  --pn-mark-bg: #014063;
+  --pn-mark-ink: #ffffff;
+  --pn-ins: #62af9a;
+  --pn-del: #cd7e7b;
+  --pn-selection: rgba(1, 170, 255, 0.1875);
+
+  /* 🔴 accent-color 一行，瀏覽器自己把 checkbox / radio / range /
+     progress 全部上色。見 tokens/state.css 的軸② */
+  accent-color: var(--pn-primary-bg);
+  color-scheme: dark light;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   light —— 手動切換（[data-theme]）與 OS 偏好用同一組值
+   ⚠ 順序：手動切換寫在 media query 後面，才蓋得過 OS 偏好。
+   ══════════════════════════════════════════════════════════════ */
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --pn-bg: #ffffff;
+    --pn-ink: #373c44;
+    --pn-h1: #2d3138;
+    --pn-h2: #373c44;
+    --pn-h3: #424751;
+    --pn-muted: #646b79;
+    --pn-border: #e7eaf0;
+    --pn-card-bg: #ffffff;
+
+    --pn-primary: #0172ad;
+    --pn-primary-bg: #0172ad;
+    --pn-primary-hover-bg: #02659a;
+    --pn-primary-inverse: #ffffff;
+    --pn-secondary: #5d6b89;
+    --pn-secondary-bg: #525f7a;
+    --pn-contrast: #181c25;
+    --pn-contrast-bg: #181c25;
+    --pn-contrast-inverse: #ffffff;
+
+    --pn-field-bg: #fbfcfc;
+    --pn-field-border: #cfd5e2;
+    --pn-field-ink: #23262c;
+    --pn-field-placeholder: #646b79;
+
+    --pn-invalid-border: #b76a6b;
+    --pn-invalid-active: #c84f48;
+    --pn-valid-border: #4c9a8a;
+    --pn-valid-active: #279977;
+
+    /* light 主題的文字色要往「暗」走（白底），與 dark 的方向相反 */
+    --pn-invalid-text: #bf4c45;      /* 在 #FFFFFF 上 4.84:1 */
+    --pn-valid-text: #218265;        /* 在 #FFFFFF 上 4.72:1 */
+
+    --pn-switch-bg: #bfc7d9;
+    --pn-progress-bg: #dfe3eb;
+    --pn-code-bg: #f3f4f7;
+    --pn-mark-bg: #fde7c0;
+    --pn-mark-ink: #0f1114;
+    --pn-ins: #1c6954;
+    --pn-del: #883835;
+    --pn-selection: rgba(2, 154, 232, 0.25);
+
+    color-scheme: light dark;
+  }
+}
+
+[data-theme="light"] {
+  --pn-bg: #ffffff;
+  --pn-ink: #373c44;
+  --pn-h1: #2d3138;
+  --pn-h2: #373c44;
+  --pn-h3: #424751;
+  --pn-muted: #646b79;
+  --pn-border: #e7eaf0;
+  --pn-card-bg: #ffffff;
+
+  --pn-primary: #0172ad;
+  --pn-primary-bg: #0172ad;
+  --pn-primary-hover-bg: #02659a;
+  --pn-primary-inverse: #ffffff;
+  --pn-secondary: #5d6b89;
+  --pn-secondary-bg: #525f7a;
+  --pn-contrast: #181c25;
+  --pn-contrast-bg: #181c25;
+  --pn-contrast-inverse: #ffffff;
+
+  --pn-field-bg: #fbfcfc;
+  --pn-field-border: #cfd5e2;
+  --pn-field-ink: #23262c;
+  --pn-field-placeholder: #646b79;
+
+  --pn-invalid-border: #b76a6b;
+  --pn-invalid-active: #c84f48;
+  --pn-valid-border: #4c9a8a;
+  --pn-valid-active: #279977;
+
+  /* light 主題的文字色要往「暗」走（白底），與 dark 的方向相反 */
+  --pn-invalid-text: #bf4c45;      /* 在 #FFFFFF 上 4.84:1 */
+  --pn-valid-text: #218265;        /* 在 #FFFFFF 上 4.72:1 */
+
+  --pn-switch-bg: #bfc7d9;
+  --pn-progress-bg: #dfe3eb;
+  --pn-code-bg: #f3f4f7;
+  --pn-mark-bg: #fde7c0;
+  --pn-mark-ink: #0f1114;
+  --pn-ins: #1c6954;
+  --pn-del: #883835;
+  --pn-selection: rgba(2, 154, 232, 0.25);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] { color-scheme: dark; }
+
+::selection {
+  background-color: var(--pn-selection);
+}

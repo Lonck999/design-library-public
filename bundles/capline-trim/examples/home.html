@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capline Trim — 首頁示範</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 只給這一頁的骨架 */
+  .hero { padding-block: var(--ct-space-4) var(--ct-space-3); }
+  .site-header {
+    border-block-end: 1px solid var(--ct-divider);
+    background: var(--ct-page);
+  }
+  .site-header__inner {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: var(--ct-space-1); flex-wrap: wrap;
+    padding-block: calc(var(--ct-space-1) - 0.25lh) 0.25lh;
+  }
+  .brand {
+    font-family: var(--ct-font-display); font-weight: 800;
+    font-size: var(--ct-text-lg); text-decoration: none; color: var(--ct-heading);
+  }
+  .site-footer {
+    margin-block-start: var(--ct-space-5);
+    padding-block: var(--ct-space-2);
+    border-block-start: 1px solid var(--ct-divider);
+  }
+  .section { margin-block: var(--ct-space-4); }
+  .skip {
+    position: absolute; inset-inline-start: -9999px;
+    background: var(--ct-brand); color: var(--ct-brand-ink);
+    padding: 0.25lh 1ch; z-index: 10;
+  }
+  .skip:focus-visible { inset-inline-start: var(--ct-space-05); inset-block-start: var(--ct-space-05); }
+  /* JS 填進來的實際 px 標籤（見 components.bundle.js）*/
+  .ct-ruler__row { grid-template-columns: 6ch 1fr 9ch; }
+  .ct-ruler__px { color: var(--ct-muted); text-align: end; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳至主要內容</a>
+
+<header class="site-header">
+  <div class="ct-container site-header__inner">
+    <a class="brand" href="#main">Capline&nbsp;Trim</a>
+    <ul class="ct-nav" style="border-block-start: 0; padding-block: 0">
+      <li><a href="#main" aria-current="page">首頁</a></li>
+      <li><a href="#how">怎麼算</a></li>
+      <li><a href="#units">單位</a></li>
+      <li><a href="../examples/ui-kit.html">UI Kit</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main" class="ct-container">
+
+  <section class="hero">
+    <p class="ct-display">留白<br>不是挑出來的</p>
+    <div class="ct-flow ct-prose">
+      <p>
+        一行文字在排版引擎裡的高度，不等於字母的高度。
+        <code>line-height: 1.5</code> 配 <code>font-size: 40px</code> 會給你 60px 的行盒，
+        但字母只佔其中約 28px —— 多出來的被<strong>平均分到上下兩邊</strong>，
+        那叫 half-leading，而它是看不見的。
+      </p>
+      <p>
+        於是每次你寫 <code>margin-bottom: 24px</code> 想讓標題和正文差 24px，
+        實際的視覺間距是 24px <strong>加上兩個 half-leading</strong> ——
+        而那個值會隨行高和字型變。
+      </p>
+      <p>
+        <strong>先把它砍掉，再用字型自己的度量當單位。</strong>
+      </p>
+    </div>
+    <div class="ct-flow ct-flow--tight" style="margin-block-start: var(--ct-flow-section)">
+      <div>
+        <a class="ct-btn" href="#how">看怎麼算</a>
+        <a class="ct-btn ct-btn--outline" href="../examples/ui-kit.html">完整 UI Kit</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <h2>一行 CSS，全站生效</h2>
+    <div class="ct-flow ct-prose">
+      <p>原站把它寫在 <code>*</code> 上 —— 不是某個元件的修飾，是整個站的前提：</p>
+    </div>
+    <pre><code>*, ::before, ::after {
+  line-height: calc(var(--line-height) * var(--line-height-scale, 1));
+  text-box: cap alphabetic;   /* ← 等於 trim-both cap alphabetic */
+}</code></pre>
+    <div class="ct-flow ct-prose">
+      <p>
+        實測首頁 9 個取樣元素（<code>body</code> / <code>h1</code> / <code>h2</code> /
+        <code>h3</code> / <code>p</code> / <code>a</code> / <code>li</code> /
+        <code>.Button</code> / <code>footer</code>）的 computed 值
+        <strong>全部是 <code>trim-both | cap alphabetic</code></strong>，相異值只有一種。
+      </p>
+    </div>
+
+    <h3>它真的改變幾何</h3>
+    <div class="ct-trim-demo">
+      <div class="ct-trim-demo__case ct-trim-demo__case--off">
+        <span class="ct-trim-demo__label">text-box-trim: none</span>
+        <span class="ct-trim-demo__text">Hamburgefonstiv</span>
+      </div>
+      <div class="ct-trim-demo__case ct-trim-demo__case--on">
+        <span class="ct-trim-demo__label">text-box-trim: trim-both</span>
+        <span class="ct-trim-demo__text">Hamburgefonstiv</span>
+      </div>
+    </div>
+    <div class="ct-trim-demo__fallback">
+      🔴 這個瀏覽器不支援 <code>text-box-trim</code> —— 上面兩格會一樣高。
+      <code>@supports</code> 退路已生效：版面仍可用，只是垂直留白偏鬆。
+    </div>
+  </section>
+
+  <section class="section" id="units">
+    <h2>六種單位，四種歸字型管</h2>
+    <div class="ct-ruler">
+      <div class="ct-ruler__row"><span>1cap</span><span class="ct-ruler__bar ct-ruler__bar--cap"></span></div>
+      <div class="ct-ruler__row"><span>1ex</span><span class="ct-ruler__bar ct-ruler__bar--ex"></span></div>
+      <div class="ct-ruler__row"><span>1ch</span><span class="ct-ruler__bar ct-ruler__bar--ch"></span></div>
+      <div class="ct-ruler__row"><span>1lh</span><span class="ct-ruler__bar ct-ruler__bar--lh"></span></div>
+      <div class="ct-ruler__row"><span>1em</span><span class="ct-ruler__bar ct-ruler__bar--em"></span></div>
+      <div class="ct-ruler__row"><span>1rem</span><span class="ct-ruler__bar ct-ruler__bar--rem"></span></div>
+    </div>
+    <div class="ct-flow ct-prose" style="margin-block-start: var(--ct-flow-base)">
+      <p>
+        最能說明差別的一個實測：把語系切成 <code>zh-Hans</code> 時
+        （原站套 <code>--line-height-scale: 1.15</code>）——
+      </p>
+      <ul>
+        <li><code>1cap</code> 13.891 → <strong>13.891</strong>（沒變，它問的是字型）</li>
+        <li><code>1lh</code> 25 → <strong>28.75</strong>（變了，它問的是作者設的行高）</li>
+      </ul>
+      <p>
+        所以 <code>0.5cap</code> 寫的是「半個大寫字高」，換字型它自己會對；
+        <code>0.5rem</code> 寫的是「8px」，換字型它還是 8px。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>兩層節奏</h2>
+    <div class="ct-grid">
+      <article class="ct-card">
+        <h3 class="ct-card__title">lh 層</h3>
+        <p class="ct-card__subtitle">散文節奏 —— 跟行高走</p>
+        <div class="ct-card__body">
+          <p><code>.Article-main p { margin-block-end: 1lh }</code>（全站 23 次，最常見的一階）</p>
+          <p><code>.Highlight hgroup p { 0.66lh }</code></p>
+          <p>🔴 語系係數一改，段距跟著改。</p>
+        </div>
+        <div class="ct-card__footer"><span class="ct-tag ct-tag--brand">13 / 20 個段落</span></div>
+      </article>
+      <article class="ct-card">
+        <h3 class="ct-card__title">em 層</h3>
+        <p class="ct-card__subtitle">語意塊內 —— 只跟字級走</p>
+        <div class="ct-card__body">
+          <p>基底規則 <code>p { margin-block: 0 0.5em }</code></p>
+          <p>標題到正文 <code>0.4em</code>（原站 <code>.PluginCard h3</code>）</p>
+          <p>語系係數改了它不動。</p>
+        </div>
+        <div class="ct-card__footer"><span class="ct-tag">7 / 20 個段落</span></div>
+      </article>
+      <article class="ct-card">
+        <h3 class="ct-card__title">rem 層</h3>
+        <p class="ct-card__subtitle">元件外框 —— 跟版面網格走</p>
+        <div class="ct-card__body">
+          <p>卡片 <code>padding</code>、格線 <code>gap</code>、容器 <code>gutter</code>。</p>
+          <p>🔴 這一層<strong>不該</strong>統一成 lh —— 那會讓按鈕的 padding 隨行高跳動。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>最反直覺的一處：負的外距</h2>
+    <pre><code>.Footer glyphs-giant-hover-title {
+  margin-block-end: calc(0.5cap + 0.0333em - 0.5lh);
+}</code></pre>
+    <div class="ct-flow ct-prose">
+      <p>
+        實測 font-size 479.92 / 1cap 333.531 ⇒ <strong>−57.213px</strong>。
+      </p>
+      <p>
+        <code>trim-both</code> 砍掉 descender 的空間後，大字的視覺重心比盒底高一截，
+        於是作者算出那一截有多高（<code>0.5cap</code> 與 <code>0.5lh</code> 的差），再把它扣掉。
+      </p>
+      <p>
+        <strong>這個補償量只能算不能挑</strong> ——
+        它取決於字型的 cap／行高比，寫死的 px 換字型就錯。
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer ct-container">
+  <p class="ct-display" style="font-size: var(--ct-text-2xl)">Capline&nbsp;Trim</p>
+  <div class="ct-flow ct-flow--tight" style="font-size: var(--ct-text-sm); color: var(--ct-muted)">
+    <p>
+      拆解自 <a href="https://api.example.com/">glyphsapp.com</a>，擷取 2026-10-04。
+      風格分類 <code>metric-derived-spacing</code>（1/2）。
+    </p>
+    <p>
+      🔴 零字型載入 —— 原站用 ABC Arizona Serif 與 Accia（商用零售授權），
+      而且<strong>內嵌會違背本份的主張</strong>：這份 bundle 要證明的正是
+      「換字型版面照樣對齊」。
+    </p>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

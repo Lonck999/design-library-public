@@ -1,0 +1,77 @@
+/* ══════════════════════════════════════════════════════════════
+   NHS Forced — 基底
+   拆解自 nhsuk.github.io/nhsuk-frontend/components/button/
+   擷取 2026-09-30。風格分類 preference-adaptive —— 第 2 份（2/2，補滿）
+
+   主張：**同一個形狀，換一支筆畫。**
+
+   NHS 的按鈕有一條 4px 的厚度。一般模式用 box-shadow 畫，
+   而 box-shadow 在 `forced-colors: active` 下**會被整個移除**
+   （規格要求，陰影屬裝飾性顏色）—— 厚度會消失，按鈕塌成一塊平面。
+
+   NHS 的解法不是「高對比時改用另一套視覺語言」，
+   而是**一般模式下就先把幾何建好、只是不上色**：
+
+     .nhsuk-button::before { inset:-2px; bottom:-6px;
+                             border: 2px solid transparent; }
+                                              ^^^^^^^^^^^ 透明
+     @media (forced-colors: active) {
+       .nhsuk-button, .nhsuk-button::before { border-color: ButtonBorder; }
+     }
+
+   實測（`node scripts/_nf-claims-2026-09-30.mjs`，6/6 成立）：
+     ::before 幾何   normal = forced = `-2px / -2px / -6px / -2px`
+     ::before border normal `2px a=0.00` → forced `2px a=1.00`
+     box-shadow      normal `rgb(0,64,30) 0px 4px 0px 0px` → forced `none`
+     focus           normal 黃底 #FFEB3B → forced `4px solid Highlight`
+
+   🔴 這份 bundle 的識別度在一般模式下**完全看不見**。
+      截圖比對、目視瀏覽、check-bundles 全部抓不到（G-6 同型）——
+      唯一驗得到的方式是開真瀏覽器、強制 forced-colors、量 computed。
+
+   ⚠ 本 bundle 的 @import 不放進 @layer —— 放進去會讓使用者無法
+     用自己的 layer 順序覆寫（那是 cascade-layered 分類的題目）。
+   ══════════════════════════════════════════════════════════════ */
+
+@import url("./tokens/colors.css");
+@import url("./tokens/scale.css");
+@import url("./tokens/fonts.css");
+@import url("./components/layout.css");
+@import url("./components/components.css");
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   關於這一份「不做」的事
+   ══════════════════════════════════════════════════════════════
+   · **深色主題**：`theme-modes.json` 的 `dualTheme` 是 false，
+     mechanism 四項全空（prefersColorScheme / attrs / classes / storageKeys）。
+     照實做，不自己編一套深色。
+     ⚠ KNOWN-ISSUES 2026-09-25 有一條「probe-theme 對無切換器的 OS 驅動
+       雙主題會報假陰性」（chriscoyier），本次另外用 CDP 強制
+       `prefers-color-scheme` 兩輪比對過，欄位 0 個不同 —— 是真的單一主題。
+
+   · **NHS 識別元素**：NHS 藍底白字的 logo、字型 Frutiger 本體 ——
+     那是機關識別與商用授權字型，不是設計語言，不搬（見 .no-webfonts）。
+
+   · **Web Components / JS 行為**：原站的 `data-module="nhsuk-button"`
+     只做「空白鍵觸發連結按鈕」這一件事。本 bundle 是純 CSS，不附 JS ——
+     🔴 `probe-interactive.json` 的 `found: []` 是誠實的空結果
+        （純靜態頁／CSS :hover 實作），不是探測失敗。
+
+   · **prefers-reduced-data / prefers-reduced-transparency**：
+     原站 CSS 各 0 處，本 bundle 不自己加。
+
+   🔴 三件事是「原站沒有而本份加的」，不可講成實測值：
+     ① `prefers-contrast: more` 區塊 —— 原站 CSS 0 處、線上實測 0 欄位改變。
+        寫它的理由是立場延伸（forced-colors 是極端版、prefers-contrast
+        是中間版），**驗證腳本不對它做任何主張**。
+     ② `.nf-alert` 的四種邊框線型 —— 原站的警示元件不在本次擷取頁上，
+        線型分角色是本份依「顏色被拿走後意思還在嗎」這條原則推導的。
+     ③ `.nf-skip` 跳過連結 —— 原站有，但本份把未聚焦狀態的顏色明確寫出來
+        （G-6 的 `.ce-skip` 對比 1 事故與 `.ds-skip` 復發，同一個坑兩次）。
+   ══════════════════════════════════════════════════════════════ */

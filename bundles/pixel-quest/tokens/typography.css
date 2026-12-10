@@ -1,0 +1,117 @@
+/* ==========================================================
+   Pixel Quest — Typography
+
+   ⚠ 像素字的三個必要設定（缺一不可）：
+
+     font-weight: 400              絕不加粗，會糊掉
+     line-height: 1.4              像素字要更鬆，1.2 會擠
+     -webkit-font-smoothing: none  關閉抗鋸齒，保留硬邊
+
+   最後一項最常被忘記。沒關掉抗鋸齒，像素字的邊緣會被
+   瀏覽器磨圓，看起來像壞掉的字型而不是像素風。
+   ========================================================== */
+
+:root {
+  /* ---------- 字級 ---------- */
+  --text-display: 40px;
+  --text-h1:      32px;
+  --text-h2:      24px;
+  --text-h3:      18px;
+  --text-body:    16px;
+  --text-small:   14px;
+  --text-xs:      12px;
+  --text-2xs:     11px;
+
+  /* ---------- 行高 ----------
+     ⚠ 像素字用 1.4，比一般標題的 1.2 鬆。
+        字形本身是方塊狀，行距太近會黏在一起。 */
+  --leading-pixel: 1.4;
+  --leading-tight: 1.2;
+  --leading-body:  1.5;
+
+  --tracking-label: 0.08em;
+
+  --measure: 42rem;
+}
+
+/* ==========================================================
+   像素字：只給標題與 CTA
+   ========================================================== */
+
+.pq-display,
+.pq-h1,
+.pq-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;                 /* ⚠ 硬規則 */
+  line-height: var(--leading-pixel);
+  letter-spacing: 0;                /* 本身已經很寬，不要再加 */
+  -webkit-font-smoothing: none;     /* ⚠ 關抗鋸齒 */
+  -moz-osx-font-smoothing: unset;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.pq-display { font-size: var(--text-display); }
+.pq-h1      { font-size: var(--text-h1); }
+.pq-h2      { font-size: var(--text-h2); }
+
+/* ⚠ 像素字很寬，一行放不了幾個字。
+   設計時就要假設標題會折成兩三行 —— 給它足夠的容器寬度。 */
+.pq-display, .pq-h1 { max-width: 22ch; }
+
+/* ==========================================================
+   一般文字：Mulish
+   ⚠ h3 以下一律不用像素字
+   ========================================================== */
+
+.pq-h3 {
+  font-family: var(--font-body);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: var(--leading-body);
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.pq-text, .pq-prose {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: var(--leading-body);
+  color: var(--color-ink-muted);
+  max-width: var(--measure);
+}
+
+.pq-prose p { margin: 0 0 1em; }
+.pq-prose p:last-child { margin-bottom: 0; }
+.pq-prose strong { color: var(--color-ink); font-weight: 700; }
+
+.pq-prose a {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pq-prose a:hover { color: var(--color-ink); }
+
+.pq-small { font-size: var(--text-small); color: var(--color-ink-muted); }
+
+/* 標籤：全大寫小字，字距拉開 */
+.pq-label {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-ink-dim);
+}
+
+/* 程式碼 */
+.pq-code {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  color: var(--color-ink);
+}

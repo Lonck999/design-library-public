@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intrinsic Cube — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .kit-section { padding-block: var(--ic-space-l); }
+  .kit-section + .kit-section { border-block-start: 1px solid var(--ic-rule); }
+  .kit-label {
+    color: var(--ic-ink-muted);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: var(--ic-text-meta);
+    margin-block-end: var(--ic-space-2xs);
+  }
+  /* 用來示範「同一個元件、不同容器寬度」 */
+  .cq-demo { display: flex; flex-wrap: wrap; gap: var(--ic-space-s); }
+  .cq-demo > * { border: 1px dashed var(--ic-mid-shade); padding: var(--ic-space-2xs); }
+  .cq-narrow { inline-size: 18rem; }
+  .cq-wide   { inline-size: 30rem; }
+</style>
+</head>
+<body>
+
+<div class="ic-wrapper">
+
+  <header class="kit-section ic-flow">
+    <span class="ic-eyebrow">UI Kit</span>
+    <h1 class="ic-h1">Intrinsic Cube</h1>
+    <p class="ic-lede">
+      所有元件的樣本。拆解自 set.studio，風格分類 fluid-intrinsic。
+    </p>
+  </header>
+
+  <!-- ---------- 排版 ---------- -->
+  <section class="kit-section">
+    <p class="kit-label">排版 / typography</p>
+    <div class="ic-flow">
+      <h1 class="ic-h1">Heading 1</h1>
+      <h2 class="ic-h2">Heading 2</h2>
+      <h3 class="ic-h3">Heading 3</h3>
+      <h4 class="ic-h4">Heading 4</h4>
+      <p class="ic-lede">Lede：導言文字，比內文大一階，行長限制在 50ch。</p>
+      <p class="ic-prose-text">
+        內文（prose）。行長用 ch 而不是 px 定義 ——
+        65ch 表示「一行大約 65 個字元」。換字體、換字級，
+        行長自動維持在可讀區間，這是 px 做不到的。
+      </p>
+      <p class="ic-meta">Meta：次要資訊，用 --ic-mid（對比 4.96，達 AA）。</p>
+    </div>
+  </section>
+
+  <!-- ---------- 按鈕 ---------- -->
+  <section class="kit-section">
+    <p class="kit-label">按鈕 / button</p>
+    <div class="ic-cluster">
+      <button class="ic-button" type="button">Primary</button>
+      <button class="ic-button" data-variant="secondary" type="button">Secondary</button>
+      <button class="ic-button" data-variant="ghost" type="button">Ghost</button>
+      <button class="ic-button" type="button" disabled>Disabled</button>
+    </div>
+    <p class="ic-meta" style="margin-block-start:var(--ic-space-2xs)">
+      🔴 主按鈕底色用 --ic-primary-shade (#bc1a1a) 而非 --ic-primary (#e01616)：
+      後者配淺字只有 4.43，未達 AA 4.5。shade 是原站自己的 token，得 5.76。
+    </p>
+  </section>
+
+  <!-- ---------- 標籤 ---------- -->
+  <section class="kit-section">
+    <p class="kit-label">標籤 / badge</p>
+    <div class="ic-cluster">
+      <span class="ic-badge">Default</span>
+      <span class="ic-badge" data-variant="accent">Accent</span>
+    </div>
+  </section>
+
+  <!-- ---------- 表單 ---------- -->
+  <section class="kit-section">
+    <p class="kit-label">表單 / field</p>
+    <div class="ic-flow">
+      <div class="ic-field">
+        <label class="ic-label" for="kit-name">姓名</label>
+        <input class="ic-input" id="kit-name" type="text" placeholder="請輸入姓名">
+      </div>
+      <div class="ic-field">
+        <label class="ic-label" for="kit-mail">電子郵件</label>
+        <input class="ic-input" id="kit-mail" type="email" placeholder="you@example.com">
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 卡片 ---------- -->
+  <section class="kit-section">
+    <p class="kit-label">卡片 / card ・ work-card</p>
+    <div class="ic-grid" style="--ic-grid-min:18rem">
+      <article class="ic-card">
+        <span class="ic-eyebrow">分類</span>
+        <h3 class="ic-card__title">卡片標題</h3>
+        <p class="ic-card__body">卡片內文。原站的卡片圓角全為 0、無陰影 —— 分層靠留白與線條。</p>
+        <p class="ic-card__meta">2026-09-11</p>
+      </article>
+      <article class="ic-work-card">
+        <span class="ic-work-card__client">客戶名稱</span>
+        <p class="ic-work-card__statement">一句話講清楚做了什麼</p>
+        <p class="ic-work-card__impact">量化成果寫在這裡</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ---------- 容器查詢示範（本 bundle 的招牌）---------- -->
+  <section class="kit-section">
+    <p class="kit-label">容器查詢 / container query —— 同一份 HTML，兩種容器寬</p>
+    <p class="ic-prose-text" style="margin-block-end:var(--ic-space-s)">
+      🔴 下面兩張卡片的 HTML **完全相同**，只是外層容器寬度不同（18rem vs 30rem）。
+      窄的那張標題自動縮小 —— 而視窗寬度從頭到尾沒變。
+      這就是 @container 與 @media 的根本差異。
+    </p>
+    <div class="cq-demo">
+      <div class="cq-narrow">
+        <p class="kit-label">容器 18rem</p>
+        <article class="ic-card">
+          <h3 class="ic-card__title">同一份 HTML</h3>
+          <p class="ic-card__body">容器窄，標題與內文自動降階。</p>
+        </article>
+      </div>
+      <div class="cq-wide">
+        <p class="kit-label">容器 30rem</p>
+        <article class="ic-card">
+          <h3 class="ic-card__title">同一份 HTML</h3>
+          <p class="ic-card__body">容器寬，維持原本字級。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 引言 ---------- -->
+  <section class="kit-section">
+    <p class="kit-label">引言 / quote</p>
+    <blockquote class="ic-quote">
+      斷點是一種猜測。內在式版面不猜。
+      <cite class="ic-quote__cite">Intrinsic Cube</cite>
+    </blockquote>
+  </section>
+
+  <!-- ---------- 版面基元 ---------- -->
+  <section class="kit-section">
+    <p class="kit-label">版面基元 / layout primitives</p>
+    <div class="ic-flow">
+      <p class="ic-meta">cluster —— 擠在一起、自動換行</p>
+      <div class="ic-cluster">
+        <span class="ic-badge">one</span><span class="ic-badge">two</span>
+        <span class="ic-badge">three</span><span class="ic-badge">four</span>
+      </div>
+
+      <p class="ic-meta">repel —— 兩端對齊</p>
+      <div class="ic-repel" style="border:1px dashed var(--ic-mid-shade);padding:var(--ic-space-2xs)">
+        <span class="ic-badge">左</span><span class="ic-badge">右</span>
+      </div>
+
+      <p class="ic-meta">switcher —— 夠寬並排、不夠寬堆疊</p>
+      <div class="ic-switcher" style="--ic-switcher-basis:14rem">
+        <div style="border:1px dashed var(--ic-mid-shade);padding:var(--ic-space-2xs)">A</div>
+        <div style="border:1px dashed var(--ic-mid-shade);padding:var(--ic-space-2xs)">B</div>
+        <div style="border:1px dashed var(--ic-mid-shade);padding:var(--ic-space-2xs)">C</div>
+      </div>
+
+      <p class="ic-meta">grid —— auto-fill + minmax，零斷點</p>
+      <div class="ic-grid" style="--ic-grid-min:10rem">
+        <div style="border:1px dashed var(--ic-mid-shade);padding:var(--ic-space-2xs)">1</div>
+        <div style="border:1px dashed var(--ic-mid-shade);padding:var(--ic-space-2xs)">2</div>
+        <div style="border:1px dashed var(--ic-mid-shade);padding:var(--ic-space-2xs)">3</div>
+        <div style="border:1px dashed var(--ic-mid-shade);padding:var(--ic-space-2xs)">4</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 尺標 ---------- -->
+  <section class="kit-section">
+    <p class="kit-label">流體間距尺標 / space scale</p>
+    <div id="specimen"></div>
+  </section>
+
+  <!-- ---------- 配色 ---------- -->
+  <section class="kit-section">
+    <p class="kit-label">配色 / colors</p>
+    <div class="ic-grid" style="--ic-grid-min:12rem">
+      <div><span class="ic-badge">#f8f3ec</span><p class="ic-meta">light — 全站底色</p></div>
+      <div><span class="ic-badge">#2b2b2b</span><p class="ic-meta">dark — 內文 12.83</p></div>
+      <div><span class="ic-badge">#6a6968</span><p class="ic-meta">mid — 次要 4.96</p></div>
+      <div><span class="ic-badge">#e01616</span><p class="ic-meta">primary — 4.43，僅大字/圖形</p></div>
+      <div><span class="ic-badge">#bc1a1a</span><p class="ic-meta">primary-shade — 5.76，文字安全</p></div>
+    </div>
+    <div style="margin-block-start:var(--ic-space-s)">
+      <div data-scheme="invert" style="padding:var(--ic-space-s)">
+        <h3 class="ic-h3">反白區</h3>
+        <p class="ic-prose-text">深底淺字，對比 12.83。</p>
+        <span class="ic-badge">badge on invert</span>
+      </div>
+    </div>
+    <div style="margin-block-start:var(--ic-space-s)">
+      <div data-scheme="accent" style="padding:var(--ic-space-s)">
+        <h3 class="ic-h3">紅底區</h3>
+        <p class="ic-prose-text">用 shade 底色，對比 5.76。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="kit-section">
+    <p class="ic-meta">Intrinsic Cube — 拆解自 set.studio，2026-09-11。</p>
+  </footer>
+
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  document.getElementById('specimen').innerHTML = IntrinsicCube.ScaleSpecimen({});
+</script>
+</body>
+</html>

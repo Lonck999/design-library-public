@@ -1,0 +1,38 @@
+/* ══════════════════════════════════════════════════════════════
+   Seam Rank — 🔴 本份識別度：兩段式疊層序
+   拆解自 getbootstrap.com/docs/6.0（Bootstrap v6 scss/_config.scss $zindex-levels）。
+
+   段一（元件內，個位數）：相鄰元件互相壓住 1px 邊框（margin-inline-start: -1px）時，
+         「狀態比較重要的那一顆」把自己的邊框／focus ring 疊到鄰居上面。
+         原站逐字：btn-group hover 1／active·checked 2／focus 3；
+                   input-group 按鈕平時 2／valid 3／invalid 4／focus 5；
+                   pagination hover 2／focus·active 3；list-group hover 1／active 2。
+   段二（全域，1000 起每階 +10）：浮層與固定列。原站逐字 menu 1000 … toast 1070。
+
+   🔴 兩段之間的空檔（6～999）就是設計：元件內的任何狀態都贏不了任何一個浮層，
+      所以元件**不需要** isolation 也不會蓋到選單（原站 btn-group／input-group 都沒有 isolation，實測 iso=0）。
+
+   偏離 #2：原站段一是字面數字（只有 .z-0～.z-3 工具類有 token）。本份把段一也命名成 token，
+            數值取 input-group 那組（1～5，是原站用到的最大集合）；btn-group 的 focus 因此從 3 變 5 ——
+            同一元件內的**相對順序不變**（hover < selected < focus），而相對順序是唯一有意義的東西。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  /* 段一：元件內狀態層 */
+  --sr-z-under:    -1;   /* .z-n1 */
+  --sr-z-rest:      0;
+  --sr-z-hover:     1;   /* btn-group hover、list-group hover */
+  --sr-z-selected:  2;   /* btn-group active/checked、input-group 內的按鈕平時、pagination hover */
+  --sr-z-valid:     3;   /* input-group .is-valid */
+  --sr-z-invalid:   4;   /* input-group .is-invalid */
+  --sr-z-focus:     5;   /* input-group :focus（btn-group 原站 3、pagination 原站 3，見偏離 #2）*/
+
+  /* 段二：全域浮層階梯（$zindex-levels 逐字）*/
+  --sr-z-menu:    1000;
+  --sr-z-sticky:  1010;
+  --sr-z-fixed:   1020;
+  --sr-z-drawer:  1030;
+  --sr-z-dialog:  1040;
+  --sr-z-popover: 1050;
+  --sr-z-tooltip: 1060;
+  --sr-z-toast:   1070;
+}

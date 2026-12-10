@@ -1,0 +1,37 @@
+/* ══════════════════════════════════════════════════════════════
+   Spring Ladder — 色彩
+   值逐字取自 captures/airbnb/styles.css 的 :root（--palette-*），名稱保留原站的暱稱方便對照：
+     hof #222222（主字）、foggy #6A6A6A（次要字）、bobo #B0B0B0、deco #DDDDDD（描邊）、
+     bebe #EBEBEB、faint #F7F7F7（內容區底）、rausch #FF385C（品牌）、
+     bg-tertiary-core #DA1249（搜尋鈕 computed 實測 rgb(218,18,73)）。
+   🔴 rausch #FF385C 上白字只有 3.52 —— 原站的搜尋鈕用的是較深的 #DA1249（5.04），本份的「有字的粉紅」一律用後者。
+   ⚠ 雙主題：theme-modes.json dualTheme=false（CSS 裡有 data-color-scheme="dark" 的選擇器，但首頁沒切）⇒ 本份只做亮色，
+     不捏造暗色版。forced-colors 另外處理（見 layout.css 檔尾）。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --sl-hof: #222222;      /* 主字（白底 15.91）*/
+  --sl-foggy: #6A6A6A;    /* 次要字（白底 5.41；bebe 底 4.54）*/
+  --sl-bobo: #B0B0B0;     /* ⚠ 白底 2.17：只給停用與裝飾，不放字 */
+  --sl-deco: #DDDDDD;     /* 1px 描邊 */
+  --sl-bebe: #EBEBEB;     /* 搜尋列被選取時的底、骨架 */
+  --sl-faint: #F7F7F7;    /* 內容區底 */
+  --sl-white: #FFFFFF;
+  --sl-rausch: #FF385C;   /* 品牌色：只給圖示與大面積，不給小字 */
+  --sl-rausch-deep: #DA1249; /* 搜尋鈕底（白字 5.04）*/
+
+  /* 角色 */
+  --sl-bg: var(--sl-white);
+  --sl-surface: var(--sl-white);
+  --sl-sunken: var(--sl-faint);
+  --sl-ink: var(--sl-hof);
+  --sl-ink-soft: var(--sl-foggy);
+  --sl-line: var(--sl-deco);
+  --sl-focus: var(--sl-hof);
+  --sl-action: var(--sl-rausch-deep);
+  --sl-on-action: var(--sl-white);
+
+  /* 陰影：逐字 */
+  --sl-elev-bar: 0 0 0 1px rgb(0 0 0 / .02), 0 8px 24px rgb(0 0 0 / .1);      /* --elevation-elevation3（搜尋膠囊）*/
+  --sl-elev-pick: 0 3px 12px rgb(0 0 0 / .1), 0 1px 2px rgb(0 0 0 / .08);     /* 搜尋列選取塊 computed */
+  --sl-elev-card: 0 6px 16px rgb(0 0 0 / .12);                                 /* --elevation-secondary-box-shadow */
+}

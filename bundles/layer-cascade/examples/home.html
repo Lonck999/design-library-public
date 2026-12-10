@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer Cascade — 首頁範例</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 範例頁自己的版面 —— 放進 lc.demo 層（宣告在最後，所以贏過所有既有層）*/
+  @layer lc.demo {
+    .hero {
+      padding-block: var(--lc-space-20);
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: var(--lc-text-4xl);
+      font-weight: 900;
+      line-height: var(--lc-leading-none);
+      margin-inline: auto;
+      max-width: 24ch;
+    }
+    .hero p {
+      margin-inline: auto;
+      margin-block-start: var(--lc-space-4);
+      max-width: 52ch;
+      color: color-mix(in oklab, var(--lc-base-content) 70%, var(--lc-base-100));
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--lc-space-3);
+      margin-block-start: var(--lc-space-8);
+    }
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--lc-space-4);
+      padding-block: var(--lc-space-4);
+      border-block-end: var(--lc-border) solid
+        color-mix(in oklab, var(--lc-base-content) 12%, transparent);
+    }
+    .site-nav a {
+      font-family: var(--lc-font-display);
+      font-size: var(--lc-text-base);
+      font-weight: 300;
+    }
+    .site-nav a:hover { text-decoration: underline; }
+    .brand {
+      font-family: var(--lc-font-display);
+      font-size: var(--lc-text-lg);
+      font-weight: 900;
+    }
+    .feature-num {
+      font-family: var(--lc-font-mono);
+      font-size: var(--lc-text-xs);
+      /* 🔴 不可直接用 var(--lc-primary) 當文字色 ——
+         primary 是「當底色」設計的，在深色卡片底上只有對比 3.0
+         （2026-09-18 audit-render 實測）。
+         改成與 base-content 混，讓它在兩個主題都夠深/夠亮，
+         同時保留藍紫色相。 */
+      color: color-mix(in oklab, var(--lc-primary) 45%, var(--lc-base-content));
+    }
+    .code-block {
+      font-family: var(--lc-font-mono);
+      font-size: var(--lc-text-xs);
+      line-height: 1.9;
+      background-color: var(--lc-base-200);
+      border: var(--lc-border) solid
+        color-mix(in oklab, var(--lc-base-content) 10%, transparent);
+      border-radius: var(--lc-radius-box);
+      padding: var(--lc-space-4);
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .site-footer {
+      padding-block: var(--lc-space-8);
+      margin-block-start: var(--lc-space-20);
+      border-block-start: var(--lc-border) solid
+        color-mix(in oklab, var(--lc-base-content) 12%, transparent);
+      font-family: var(--lc-font-mono);
+      font-size: var(--lc-text-xs);
+      color: color-mix(in oklab, var(--lc-base-content) 60%, var(--lc-base-100));
+    }
+    .muted {
+      color: color-mix(in oklab, var(--lc-base-content) 65%, var(--lc-base-100));
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="lc-container">
+  <nav class="site-nav">
+    <span class="brand">Layer&nbsp;Cascade</span>
+    <div class="lc-cluster">
+      <a href="#why">為什麼</a>
+      <a href="#how">怎麼用</a>
+      <a href="ui-kit.html">UI Kit</a>
+      <span class="lc-cluster" style="gap: var(--lc-space-2)">
+        <span class="muted" style="font-family: var(--lc-font-mono); font-size: var(--lc-text-xs)">深色</span>
+        <input type="checkbox" class="lc-theme-controller" value="dark" aria-label="切換深色主題">
+      </span>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="lc-badge lc-badge-primary">cascade-layered</span>
+    <h1>誰蓋掉誰，由層序決定</h1>
+    <p>
+      不靠選擇器特異性競爭，不靠 <code>!important</code>。
+      八個具名層依序宣告，後面的層贏 —— 換打包順序也不會壞。
+    </p>
+    <div class="hero-actions">
+      <a class="lc-btn lc-btn-primary lc-btn-lg" href="ui-kit.html">看 UI Kit</a>
+      <a class="lc-btn lc-btn-lg lc-btn-outline" href="#why">為什麼要這樣做</a>
+    </div>
+  </header>
+
+  <hr class="lc-divider">
+
+  <section class="lc-section" id="why">
+    <h2>三個識別特徵</h2>
+    <div class="lc-grid" style="margin-block-start: var(--lc-space-8)">
+
+      <article class="lc-card">
+        <div class="lc-card-body">
+          <span class="feature-num">01</span>
+          <h3 class="lc-card-title">層序取代特異性</h3>
+          <p class="muted">
+            傳統寫法要蓋掉一條規則，只能把選擇器寫得更長，
+            於是特異性一路往上漲，最後只剩 <code>!important</code>。
+            分層之後，工具類只寫一個 class 也蓋得掉巢狀選擇器。
+          </p>
+        </div>
+      </article>
+
+      <article class="lc-card">
+        <div class="lc-card-body">
+          <span class="feature-num">02</span>
+          <h3 class="lc-card-title">顏色只定義兩個值</h3>
+          <p class="muted">
+            每個語意角色只有「基色 + 其上的文字色」。
+            邊框、陰影、hover、active、disabled 全部用
+            <code>color-mix()</code> 推導 ——
+            新增一個角色只要兩行。
+          </p>
+        </div>
+      </article>
+
+      <article class="lc-card">
+        <div class="lc-card-body">
+          <span class="feature-num">03</span>
+          <h3 class="lc-card-title">深度是數字不是顏色</h3>
+          <p class="muted">
+            <code>--depth</code> 是無單位數字，被乘進陰影 alpha
+            與邊框加深的百分比。改一個數字，
+            整組立體效果一起消失，不必碰任何顏色值。
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="lc-section" id="how">
+    <h2>怎麼用</h2>
+    <div class="lc-grid" style="--lc-grid-min: 24rem; margin-block-start: var(--lc-space-8)">
+      <div>
+        <h3 style="margin-block-end: var(--lc-space-3)">層序寫在最前面</h3>
+        <div class="code-block">@layer lc.reset, lc.tokens, lc.base, lc.layout,
+       lc.components, lc.variants, lc.states,
+       lc.utilities;</div>
+        <p class="muted" style="margin-block-start: var(--lc-space-3)">
+          這一行在 <code>tokens/colors.css</code> 的第一行，
+          所以它必須第一個被匯入。之後的檔案不管誰先誰後，
+          都會落進自己宣告的層裡。
+        </p>
+      </div>
+
+      <div>
+        <h3 style="margin-block-end: var(--lc-space-3)">新增角色只要兩行</h3>
+        <div class="code-block">@layer lc.variants {
+  .lc-btn-brand {
+    --lc-btn-bg: oklch(55% 0.2 300);
+    --lc-btn-fg: oklch(97% 0.02 300);
+  }
+}</div>
+        <p class="muted" style="margin-block-start: var(--lc-space-3)">
+          不必為它寫 border、shadow、hover、active、disabled ——
+          元件層已經把那些定義成「從 <code>--lc-btn-bg</code> 推導」。
+        </p>
+      </div>
+    </div>
+
+    <div class="lc-alert lc-alert-info" style="margin-block-start: var(--lc-space-8)">
+      <span>
+        想加自己的樣式？把新層宣告在最後即可，
+        不必改任何既有檔案 —— 本頁的版面就放在 <code>lc.demo</code> 層。
+      </span>
+    </div>
+  </section>
+
+  <section class="lc-section">
+    <h2>兩個旋鈕，同一份 CSS</h2>
+    <div class="lc-grid" style="--lc-grid-min: 20rem; margin-block-start: var(--lc-space-8)">
+      <div class="lc-card" data-depth="raised">
+        <div class="lc-card-body">
+          <h3 class="lc-card-title">立體（depth: 1）</h3>
+          <p class="muted">陰影、內光、邊框加深全部生效。</p>
+          <div class="lc-cluster">
+            <button class="lc-btn lc-btn-primary">Primary</button>
+            <button class="lc-btn lc-btn-accent">Accent</button>
+          </div>
+        </div>
+      </div>
+      <div class="lc-card" data-depth="flat">
+        <div class="lc-card-body">
+          <h3 class="lc-card-title">全平（depth: 0）</h3>
+          <p class="muted">只改一個數字，沒有碰任何顏色值。</p>
+          <div class="lc-cluster">
+            <button class="lc-btn lc-btn-primary">Primary</button>
+            <button class="lc-btn lc-btn-accent">Accent</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="lc-split">
+      <span>Layer Cascade — 拆解自 daisyui.com（2026-09-18）</span>
+      <span>風格分類 cascade-layered｜字型 Outfit（OFL 1.1）</span>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

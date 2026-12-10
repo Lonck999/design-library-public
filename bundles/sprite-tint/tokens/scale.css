@@ -1,0 +1,48 @@
+/* ══════════════════════════════════════════════════════════════
+   Sprite Tint — 字型與尺標
+   draft.json：間距基數 4（信心 0.73，樣本 11）、尺標 8/9/10/12/14/20/32；圓角 0/4/6/8/15
+
+   字型：
+   · Inter（SIL OFL 1.1）—— 原站 Inter-variable-ASCII-subset；本份內嵌 latin 子集一個檔（同 stroke-ink 那份，OFL.txt 同目錄）
+   · 🔴 h1 原站用 IonEina（Ionic 自有字型，code.ionicframework.com 供檔，無公開授權）⇒ **不收**，
+        退回原站自己的 fallback 堆疊 "Helvetica Neue", Helvetica —— 粗體幾何無襯線，字距 -0.03em 照收。
+   ══════════════════════════════════════════════════════════════ */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/Inter/inter-roman-latin.woff2") format("woff2");
+  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --st-font: "Inter", "Inter UI", Helvetica, Arial, sans-serif;
+  --st-font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --st-font-mono: ui-monospace, Menlo, Monaco, Consolas, monospace;
+
+  --st-text: 16px;
+  --st-tracking: -0.015em;      /* 原站 body letter-spacing -0.24px @16 */
+  --st-h1: 48px;                /* 48/54，-0.03em */
+  --st-h1-leading: 54px;
+  --st-lead: 18px;              /* p.lead 18/32 */
+  --st-lead-leading: 32px;
+  --st-small: 13px;             /* nav、toggle、.btn */
+  --st-micro: 10px;             /* 版本 badge、格子名稱 */
+
+  --st-space-1: 4px;
+  --st-space-2: 8px;
+  --st-space-3: 12px;
+  --st-space-4: 20px;
+  --st-space-5: 32px;
+  --st-space-6: 60px;           /* 原站 icon-search 左右 padding、空結果 70 */
+
+  --st-radius-badge: 4px;
+  --st-radius-input: 6px;
+  --st-radius: 8px;             /* .btn、格子 */
+  --st-radius-toast: 15px;
+
+  --st-elev-1: 0 3px 6px 0 rgb(0 0 0 / .10), 0 1px 3px 0 rgb(0 0 0 / .08);   /* 搜尋框、格子 hover（shadowIn 終點）*/
+  --st-elev-2: 0 6px 12px 0 rgb(0 0 0 / .10), 0 1px 3px 0 rgb(0 0 0 / .08);  /* 搜尋框 focus */
+  --st-elev-3: 0 16px 32px 0 rgb(0 0 0 / .10), 0 8px 16px 0 rgb(0 0 0 / .08); /* toast */
+}

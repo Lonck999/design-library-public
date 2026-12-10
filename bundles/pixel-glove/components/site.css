@@ -1,0 +1,202 @@
+/* ══════════════════════════════════════════════════════════════
+   Pixel Glove — 元件（@layer pg-components）
+   🔴 這個檔一個 `cursor` 都不寫（主張 A1）：元件拿到什麼游標，只看它是什麼元素／什麼狀態，
+      由 tokens/cursor.css 的角色指派決定。要新元件換游標 ⇒ 用對的元素（a[href]／button／:disabled），不是寫 cursor。
+   邊框照原站：4px 黑框、四角用 5×5 SVG 挖成像素圓角（border-image）、右下 4px 內陰影當「厚度」。
+   ══════════════════════════════════════════════════════════════ */
+@layer pg-components {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--pg-page); }
+  body {
+    margin: 0;
+    font-family: var(--pg-font);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--pg-ink);
+    background: var(--pg-page);
+    -webkit-font-smoothing: antialiased;
+  }
+  img { image-rendering: pixelated; }
+
+  /* ── 頁首（原站 fixed 白底 ＋ 底線）── */
+  .pg-head {
+    position: sticky; top: 0; z-index: 2;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px;
+    padding: 16px 24px;
+    background: var(--pg-page);
+    border-bottom: var(--pg-px) solid var(--pg-line);
+  }
+  .pg-head__name { margin: 0; font-size: 24px; line-height: 1.5; }
+  .pg-head__name a { color: inherit; text-decoration: none; }
+  .pg-head nav ul { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; font-size: 12px; }
+  .pg-head nav a { color: var(--pg-link); }
+
+  .pg-main { max-width: 980px; margin: 0 auto; padding: 48px 16px 64px; }
+  .pg-main > section { margin-block: 0 56px; }
+  /* 頁首 sticky：錨點跳過來不能被它蓋住（12-10 第二意見看圖抓到：#set／#try 的第一行被頁首壓住）。頁首高 1280＝72px、390＝106px（換行）*/
+  .pg-main [id] { scroll-margin-top: 88px; }
+  /* 標題字重照原站：UA 的 bold（Press Start 2P 只有 400 ⇒ 瀏覽器合成粗體，原站就是這個樣子）*/
+  h1, h2, h3 { font-weight: 700; margin: 0 0 24px; }
+  h1 { font-size: 32px; line-height: 1.5; }
+  h2 { font-size: 24px; line-height: 1.5; }
+  h3 { font-size: 16px; line-height: 1.5; }
+  p { margin: 0 0 16px; }
+  a { color: var(--pg-link); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  :focus-visible { outline: var(--pg-px) dashed var(--pg-ink); outline-offset: var(--pg-px); }
+  code, kbd { font-family: inherit; font-size: 12px; background: var(--pg-hover); padding: 2px 4px; }
+
+  /* ── 容器（原站 .nes-container：4px 黑框；with-title 標題壓在框線上）── */
+  .pg-box {
+    position: relative;
+    margin: 32px 4px 24px;
+    padding: 24px 32px;
+    border: var(--pg-px) solid var(--pg-line);
+  }
+  .pg-box > .pg-box__title {
+    display: table;
+    margin: -46px 0 16px;
+    padding: 0 8px;
+    font-size: 16px;
+    background: var(--pg-page);
+  }
+  .pg-box--dark { color: var(--pg-on-dark); background: var(--pg-dark); border-color: var(--pg-on-dark); outline: var(--pg-px) solid var(--pg-dark); }
+  .pg-box--dark > .pg-box__title { background: var(--pg-dark); }
+  .pg-box--dark a { color: #9ED2F6; }
+
+  /* ── 按鈕（原站 .nes-btn）── */
+  .pg-btn {
+    position: relative;
+    display: inline-block;
+    margin: 4px;
+    padding: 6px 8px;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    color: var(--pg-ink);
+    background-color: var(--pg-page);
+    border-style: solid;
+    border-width: var(--pg-px);
+    border-image-slice: 2;
+    border-image-width: 2;
+    border-image-outset: 2;
+    border-image-repeat: stretch;
+    border-image-source: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="5" height="5"><path d="M2 1 h1 v1 h-1 z M1 2 h1 v1 h-1 z M3 2 h1 v1 h-1 z M2 3 h1 v1 h-1 z" fill="rgb(33,37,41)"/></svg>');
+    user-select: none;
+    --pg-btn-shade: var(--pg-shade);
+  }
+  .pg-btn::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--pg-px) * -1);
+    box-shadow: inset calc(var(--pg-px) * -1) calc(var(--pg-px) * -1) var(--pg-btn-shade);
+    pointer-events: none;
+  }
+  .pg-btn:hover { background-color: var(--pg-hover); }
+  .pg-btn:active:not(:disabled)::after { box-shadow: inset var(--pg-px) var(--pg-px) var(--pg-btn-shade); }
+  /* 色鈕：底色照原站、字一律墨色（原站白字 2.0～3.1）；hover 不換底（原站 hover 底配墨字 3.09～4.34 不過）⇒ 陰影加厚一格 */
+  .pg-btn--primary { background-color: var(--pg-primary); --pg-btn-shade: var(--pg-primary-shade); }
+  .pg-btn--success { background-color: var(--pg-success); --pg-btn-shade: var(--pg-success-shade); }
+  .pg-btn--warning { background-color: var(--pg-warning); --pg-btn-shade: var(--pg-warning-shade); }
+  .pg-btn--error   { background-color: var(--pg-error);   --pg-btn-shade: var(--pg-error-shade); }
+  .pg-btn:is(.pg-btn--primary, .pg-btn--success, .pg-btn--warning, .pg-btn--error) { color: var(--pg-on-color); }
+  .pg-btn--primary:hover { background-color: var(--pg-primary); }
+  .pg-btn--success:hover { background-color: var(--pg-success); }
+  .pg-btn--warning:hover { background-color: var(--pg-warning); }
+  .pg-btn--error:hover   { background-color: var(--pg-error); }
+  .pg-btn:is(.pg-btn--primary, .pg-btn--success, .pg-btn--warning, .pg-btn--error):hover::after {
+    box-shadow: inset calc(var(--pg-px) * -2) calc(var(--pg-px) * -2) var(--pg-btn-shade);
+  }
+  /* 不能按（原站 .is-disabled：#d3d3d3 ＋ .6）—— 狀態來自 :disabled，不靠 class */
+  .pg-btn:disabled { color: var(--pg-ink); background-color: var(--pg-disabled); opacity: .6; }
+  .pg-btn:disabled::after { box-shadow: inset calc(var(--pg-px) * -1) calc(var(--pg-px) * -1) var(--pg-shade); }
+
+  /* ── 表單（原站 .nes-input／.nes-textarea／.nes-select／.nes-radio／.nes-checkbox）── */
+  .pg-field { margin: 0 0 24px; }
+  .pg-field > label { display: block; margin-bottom: 8px; }
+  .pg-input, .pg-textarea, .pg-select {
+    width: calc(100% - 8px);
+    margin: 4px;
+    padding: 8px 16px;
+    font: inherit;
+    color: var(--pg-ink);
+    background: var(--pg-page);
+    border-style: solid;
+    border-width: var(--pg-px);
+    border-image-slice: 2;
+    border-image-width: 2;
+    border-image-outset: 2;
+    border-image-repeat: stretch;
+    border-image-source: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="5" height="5"><path d="M2 1 h1 v1 h-1 z M1 2 h1 v1 h-1 z M3 2 h1 v1 h-1 z M2 3 h1 v1 h-1 z" fill="rgb(33,37,41)"/></svg>');
+    border-radius: 0;
+  }
+  .pg-textarea { min-height: 96px; resize: vertical; }
+  .pg-select { appearance: none; padding-right: 40px; background: var(--pg-page) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="12" shape-rendering="crispEdges"><path d="M0 0h16v4h-4v4h-8v-4h-4z M4 8h8v4h-8z" fill="rgb(33,37,41)"/></svg>') no-repeat right 12px center; }
+  .pg-input:disabled { background: var(--pg-hover); color: #5A6168; }
+  .pg-choices { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0 0 24px; padding: 0; border: 0; }
+  .pg-choices legend { margin-bottom: 8px; padding: 0; }
+  .pg-choice { display: inline-flex; align-items: center; gap: 12px; padding: 4px 0; }
+  .pg-choice input {
+    appearance: none; margin: 0; flex: none;
+    width: 20px; height: 20px;
+    border: var(--pg-px) solid var(--pg-ink);
+    background: var(--pg-page);
+  }
+  .pg-choice input[type=radio] { border-radius: 0; clip-path: polygon(25% 0, 75% 0, 75% 25%, 100% 25%, 100% 75%, 75% 75%, 75% 100%, 25% 100%, 25% 75%, 0 75%, 0 25%, 25% 25%); }
+  .pg-choice input:checked { background: var(--pg-ink); box-shadow: inset 0 0 0 var(--pg-px) var(--pg-page); }
+  .pg-choice input:disabled { border-color: #8A8F94; background: var(--pg-hover); }
+  .pg-choice:has(input:disabled) { color: #5A6168; }
+
+  /* ── 游標表（示範：每張游標圖 2x 原寸 ＋ 熱點十字）── */
+  .pg-sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+  .pg-sheet > li { display: grid; justify-items: start; gap: 12px; padding: 16px; border: var(--pg-px) solid var(--pg-line); }
+  .pg-sheet__pic { position: relative; width: 96px; height: 96px; background:
+      conic-gradient(var(--pg-hover) 25%, var(--pg-page) 0 50%, var(--pg-hover) 0 75%, var(--pg-page) 0) 0 0 / 12px 12px; }
+  .pg-sheet__pic img { position: absolute; inset: 0; width: 96px; height: 96px; }
+  /* 十字：熱點座標（1x 32px 格）× 3 ＝ 這張 96px 圖上的位置；數字讀 tokens/cursor.css 的 --pg-hot-* */
+  .pg-sheet__pic::after {
+    content: ""; position: absolute; width: 3px; height: 3px;
+    left: calc(var(--hx) * 3px); top: calc(var(--hy) * 3px);
+    outline: 2px solid #E40000; outline-offset: 3px;
+  }
+  .pg-sheet__pic--glove { --hx: var(--pg-hot-glove-x); --hy: var(--pg-hot-glove-y); }
+  .pg-sheet__pic--hand  { --hx: var(--pg-hot-hand-x);  --hy: var(--pg-hot-hand-y); }
+  .pg-sheet__pic--beam  { --hx: var(--pg-hot-beam-x);  --hy: var(--pg-hot-beam-y); }
+  .pg-sheet__pic--stop  { --hx: var(--pg-hot-stop-x);  --hy: var(--pg-hot-stop-y); }
+  .pg-sheet dl { margin: 0; font-size: 12px; line-height: 2; }
+  .pg-sheet dt { display: inline; }
+  .pg-sheet dd { display: inline; margin: 0; }
+  .pg-sheet dd::after { content: ""; display: block; }
+
+  /* ── 開關列 ── */
+  .pg-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .pg-switch [aria-pressed="false"]::before { content: "▶ "; }
+  .pg-switch [aria-pressed="true"]::before { content: "■ "; }
+
+  /* ── token 表 ── */
+  .pg-table-wrap { overflow-x: auto; }
+  .pg-table-wrap:focus-visible { outline-offset: 0; }
+  .pg-table-hint { display: none; font-size: 12px; }
+  .pg-table { border-collapse: collapse; font-size: 12px; line-height: 2; min-width: 600px; }
+  .pg-table th, .pg-table td { padding: 8px 12px; border: var(--pg-px) solid var(--pg-line); text-align: left; vertical-align: top; }
+  .pg-table thead th { background: var(--pg-dark); color: var(--pg-on-dark); border-color: var(--pg-dark); }
+
+  .pg-foot { padding: 24px 16px; border-top: var(--pg-px) solid var(--pg-line); text-align: center; font-size: 12px; }
+
+  @media (max-width: 768px) {
+    .pg-main { padding-top: 32px; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 18px; }
+    .pg-box { padding: 24px 16px; }
+    .pg-main [id] { scroll-margin-top: 122px; }
+    .pg-table-hint { display: block; }
+  }
+  @media (forced-colors: active) {
+    .pg-btn { border-image: none; border-color: ButtonText; }
+    .pg-btn::after { box-shadow: none; }
+    .pg-input, .pg-textarea, .pg-select { border-image: none; border-color: CanvasText; }
+    .pg-sheet__pic::after { outline-color: Highlight; }
+  }
+}

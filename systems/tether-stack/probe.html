@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #A70043;
+  --color-secondary: #266478;
+  --color-tertiary: #D2E3E9;
+  --color-neutral: #536972;
+  --color-background: #FFFFFF;
+  --color-text: #0F242C;
+  --color-ink: #0F242C;
+  --color-surface: #FFFFFF;
+  --color-border: #536972;
+  --color-onPrimary: #FFFFFF;
+  --color-onSecondary: #FFFFFF;
+  --color-brandBlue: #266478;
+  --color-brandPink: #E50073;
+  --color-brandPinkLight: #FF3487;
+  --color-gray1: #E0EAEE;
+  --color-gray2: #778084;
+  --color-gray3: #536972;
+  --color-gray4: #2C4149;
+  --color-gray5: #0F242C;
+  --color-callout: #D2E3E9;
+  --color-overlayBg: #266478;
+  --color-overlayBorder: #778084;
+  --color-anchorBg: #E50073;
+  --color-darkBackground: #0F242C;
+  --color-darkText: #FFFFFF;
+  --color-darkAction: #FF3487;
+  --color-darkBorder: #778084;
+  --color-darkCallout: #2C4149;
+  --rounded-none: 0px;
+  --rounded-s: 4.9px;
+  --rounded-m: 9.8px;
+  --space-2xs: 2px;
+  --space-xs: 4px;
+  --space-s: 8px;
+  --space-m: 12px;
+  --space-l: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #FFFFFF;
+  color: #0F242C;
+  font-family: "-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", helvetica, arial, sans-serif", system-ui, sans-serif;
+  font-size: 19.6px;
+  line-height: 1.5;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: "-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", helvetica, arial, sans-serif", system-ui, sans-serif; font-size: 48.7px; font-weight: 700; }
+[data-typo="h2"] { font-family: "-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", helvetica, arial, sans-serif", system-ui, sans-serif; font-size: 36.6px; font-weight: 700; }
+[data-typo="h3"] { font-family: "-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", helvetica, arial, sans-serif", system-ui, sans-serif; font-size: 22.9px; font-weight: 700; }
+[data-typo="p"] { font-family: "-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", helvetica, arial, sans-serif", system-ui, sans-serif; font-size: 19.6px; font-weight: 400; line-height: 1.5; }
+[data-typo="a"] { font-family: "-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", helvetica, arial, sans-serif", system-ui, sans-serif; font-size: 19.6px; font-weight: 400; line-height: 1.5; }
+[data-typo="li"] { font-family: "-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", helvetica, arial, sans-serif", system-ui, sans-serif; font-size: 19.6px; font-weight: 400; line-height: 1.5; }
+[data-typo="button"] { font-family: "-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", helvetica, arial, sans-serif", system-ui, sans-serif; font-size: 19.6px; font-weight: 700; line-height: 1.4; }
+[data-typo="code"] { font-family: "ui-monospace, SFMono-Regular, "SF Mono", Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace", system-ui, sans-serif; font-size: 19.6px; font-weight: 400; line-height: 1.5; }
+[data-typo="body"] { font-family: "-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", helvetica, arial, sans-serif", system-ui, sans-serif; font-size: 19.6px; font-weight: 400; line-height: 1.5; }
+[data-comp="button"] { background-color: #536972; color: #FFFFFF; border-radius: 4.9px; padding: 16px; font-size: 19.6px; font-family: "-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", helvetica, arial, sans-serif", system-ui, sans-serif; font-weight: 700; }
+[data-comp="button-accent"] { background-color: #A70043; color: #FFFFFF; border-radius: 4.9px; padding: 16px; font-size: 19.6px; font-family: "-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", helvetica, arial, sans-serif", system-ui, sans-serif; font-weight: 700; }
+[data-comp="anchor"] { background-color: #E50073; color: #FFFFFF; border-radius: 0px; padding: 12px; }
+[data-comp="overlay"] { background-color: #266478; color: #FFFFFF; border-radius: 4.9px; padding: 12px; }
+[data-comp="card"] { background-color: #D2E3E9; color: #0F242C; border-radius: 4.9px; padding: 24px; }
+[data-comp="code"] { background-color: #D2E3E9; color: #0F242C; border-radius: 0px; padding: 12px; }
+[data-comp="input"] { background-color: #FFFFFF; color: #0F242C; border-radius: 4.9px; padding: 12px; }
+[data-comp="link"] { color: #A70043; font-size: 19.6px; font-family: "-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", helvetica, arial, sans-serif", system-ui, sans-serif; font-weight: 400; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+/* 隱式：跟著自己的 position-anchor */
+#panel { position-anchor: --btn; width: anchor-size(width); }
+
+/* 具名：直接指定跟哪一個錨 */
+#panel { width: anchor-size(--btn width); }
+
+/* 不只服務定位：用錨點的高當外距 */
+#panel { margin: anchor-size(height); }
+
+
+@media (prefers-color-scheme: dark) {
+  html {
+    --action:      var(--brand-pink-light);
+    --bg:          var(--gray-5);
+    --border:      var(--gray-2);
+    --callout:     var(--gray-4);
+    --button-text: var(--text);
+    --text:        white;
+  }
+}
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#A70043"></i><b>primary</b><code>#A70043</code></div>
+<div class="sw"><i style="background:#266478"></i><b>secondary</b><code>#266478</code></div>
+<div class="sw"><i style="background:#D2E3E9"></i><b>tertiary</b><code>#D2E3E9</code></div>
+<div class="sw"><i style="background:#536972"></i><b>neutral</b><code>#536972</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>background</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#0F242C"></i><b>text</b><code>#0F242C</code></div>
+<div class="sw"><i style="background:#0F242C"></i><b>ink</b><code>#0F242C</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>surface</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#536972"></i><b>border</b><code>#536972</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>onPrimary</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>onSecondary</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#266478"></i><b>brandBlue</b><code>#266478</code></div>
+<div class="sw"><i style="background:#E50073"></i><b>brandPink</b><code>#E50073</code></div>
+<div class="sw"><i style="background:#FF3487"></i><b>brandPinkLight</b><code>#FF3487</code></div>
+<div class="sw"><i style="background:#E0EAEE"></i><b>gray1</b><code>#E0EAEE</code></div>
+<div class="sw"><i style="background:#778084"></i><b>gray2</b><code>#778084</code></div>
+<div class="sw"><i style="background:#536972"></i><b>gray3</b><code>#536972</code></div>
+<div class="sw"><i style="background:#2C4149"></i><b>gray4</b><code>#2C4149</code></div>
+<div class="sw"><i style="background:#0F242C"></i><b>gray5</b><code>#0F242C</code></div>
+<div class="sw"><i style="background:#D2E3E9"></i><b>callout</b><code>#D2E3E9</code></div>
+<div class="sw"><i style="background:#266478"></i><b>overlayBg</b><code>#266478</code></div>
+<div class="sw"><i style="background:#778084"></i><b>overlayBorder</b><code>#778084</code></div>
+<div class="sw"><i style="background:#E50073"></i><b>anchorBg</b><code>#E50073</code></div>
+<div class="sw"><i style="background:#0F242C"></i><b>darkBackground</b><code>#0F242C</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>darkText</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#FF3487"></i><b>darkAction</b><code>#FF3487</code></div>
+<div class="sw"><i style="background:#778084"></i><b>darkBorder</b><code>#778084</code></div>
+<div class="sw"><i style="background:#2C4149"></i><b>darkCallout</b><code>#2C4149</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">p</span><span data-typo="p">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">a</span><span data-typo="a">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">li</span><span data-typo="li">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">button</span><span data-typo="button">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">code</span><span data-typo="code">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button</span><span data-comp="button" class="chip">button</span></div>
+<div class="row"><span class="label">button-accent</span><span data-comp="button-accent" class="chip">button-accent</span></div>
+<div class="row"><span class="label">anchor</span><span data-comp="anchor" class="chip">anchor</span></div>
+<div class="row"><span class="label">overlay</span><span data-comp="overlay" class="chip">overlay</span></div>
+<div class="row"><span class="label">card</span><span data-comp="card" class="chip">card</span></div>
+<div class="row"><span class="label">code</span><span data-comp="code" class="chip">code</span></div>
+<div class="row"><span class="label">input</span><span data-comp="input" class="chip">input</span></div>
+<div class="row"><span class="label">link</span><span data-comp="link" class="chip">link</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

@@ -1,0 +1,56 @@
+/* ══════════════════════════════════════════════════════════════
+   Presence Slot — 尺標 / 字體 / 間距
+   拆解自 sarasoueidan.com，擷取 2026-10-20。
+
+   🔴 間距是 Utopia 式流體尺標（原站 --space-* ＝ --fc-*-min/max 在
+      320px～1140px 之間線性插值），**不是**固定的 4/8 倍數 ——
+      extract 報「間距基數 4、信心 0.69」是在 1440 寬單點量到的切面。
+      實測 1440 寬：.event padding 10px（＝ 2xs 上限）、.event__type 下距 20px（＝ s 上限）。
+
+   🔴 字級是 `calc(.2vw + Nrem)`（原站 --step-*），1440 寬實測：
+      body 20.48px ／ h1 47.776px ／ h2 39.808px ——
+      ⚠️ 但 h1/h2 本身寫的是 2.986rem / 2.488rem（固定），只有內文跟著 vw 走。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 字族：原站就是系統字體堆疊（不是 web font）── */
+  --ps-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+             sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --ps-mono: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+
+  /* ── 字級（原站 --step-*）── */
+  --ps-step-0: calc(.2vw + 1.1rem);     /* 內文 —— 1440 寬 = 20.48px */
+  --ps-step-1: calc(.2vw + 1.2rem);
+  --ps-step-2: calc(.2vw + 1.44rem);
+  --ps-step-4: calc(.2vw + 2.074rem);
+  --ps-h1: 2.986rem;                    /* 47.776px，900 */
+  --ps-h2: 2.488rem;                    /* 39.808px，700 */
+  /* 🔴 原站 pill 寫 font-size: var(--step--1)，但 --step--1 **從未定義**
+        ⇒ 宣告無效、改繼承 .event 的 0.875em（實測 17.92px）。
+        本 bundle 把「實際生效的那個值」寫成 token，而不是去補一個原站沒有的級距。 */
+  --ps-step--1: 0.875em;
+  --ps-leading: 1.6;
+  --ps-leading-tight: 1.2;
+
+  /* ── 流體間距（Utopia：min@320 → max@1140；係數 --ps-fluid-unit 定義在檔尾）── */
+  --ps-space-2xs: clamp(0.5rem,  calc(0.5rem  + 2px * var(--ps-fluid-unit, 0)), 0.625rem);  /*  8 → 10 */
+  --ps-space-xs:  clamp(0.75rem, calc(0.75rem + 3px * var(--ps-fluid-unit, 0)), 0.9375rem); /* 12 → 15 */
+  --ps-space-s:   clamp(1rem,    calc(1rem    + 4px * var(--ps-fluid-unit, 0)), 1.25rem);   /* 16 → 20 */
+  --ps-space-m:   clamp(1.5rem,  calc(1.5rem  + 6px * var(--ps-fluid-unit, 0)), 1.875rem);  /* 24 → 30 */
+  --ps-space-l:   clamp(2rem,    calc(2rem    + 8px * var(--ps-fluid-unit, 0)), 2.5rem);    /* 32 → 40 */
+
+  /* ── 存在時才出現的盒子（原站寫死的數字，不是尺標）── */
+  --ps-tag-pad: 0.1em 0.5em;       /* pill：1440 寬實測 1.792px 8.96px */
+  --ps-region-pad: 1rem;           /* status/alert：實測 16px */
+  --ps-radius: .25rem;             /* --border-radius；.event 與 pill 都是 4px */
+  --ps-radius-region: 0.5rem;      /* status/alert：實測 8px */
+}
+
+/* 插值係數：320px 以下 0、1140px 以上 1（原站 --fluid-screen 在 ≥1140 被鎖住） */
+:root { --ps-fluid-unit: clamp(0, (100vw - 320px) / 820px, 1); }
+@supports not (width: calc((100vw - 320px) / 820px)) {
+  /* 🔴 長度相除得到純數字是 CSS Values 4 的 typed arithmetic —— 不支援的瀏覽器
+        會讓整條 --ps-fluid-unit 失效、退回 var() 的 fallback 0 ＝ 所有間距停在下限。
+        那是「小一號」不是「壞掉」，所以照 fallback 走，不另寫 JS 補。 */
+  :root { --ps-fluid-unit: 0; }
+}

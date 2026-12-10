@@ -1,0 +1,95 @@
+/* ==========================================================
+   Kelly Block — 間距與格線
+
+   🔴 這套系統用 48 欄格線，不是常見的 12 欄。
+
+   欄數是 1 → 12 → 24 → 48，每次翻倍。
+   48 欄不是為了排 48 個東西，是為了讓元素能對齊到 1/48
+   的位置（相當於 12 欄格線的 1/4 格）——
+   它要的是「精確對齊的自由度」，不是「更多欄」。
+   ========================================================== */
+
+:root {
+  /* ---------- 間距尺標（基數 4，實測信心 0.9）---------- */
+  --kb-space-xxs: 2px;
+  --kb-space-xs: 4px;
+  --kb-space-sm: 8px;
+  --kb-space-md: 12px;
+  --kb-space-lg: 24px;
+  --kb-space-xl: 40px;
+  --kb-space-xxl: 80px;
+  --kb-space-block: 120px;
+
+  /* ---------- 格線 ---------- */
+  --kb-max-content-width: 1680px;
+  --kb-columns: 1;
+  --kb-gutter: 1rem;
+  --kb-col-width: calc(100vw - var(--kb-gutter) * 2);
+
+  /* 區塊上下留白。隨螢幕成長，是頁面節奏的唯一來源 ——
+     這套系統沒有分隔線、沒有卡片間距，區塊之間就靠這個。 */
+  --kb-block-padding: 5rem;
+}
+
+@media screen and (min-width: 560px) {
+  :root {
+    --kb-columns: 12;
+    --kb-gutter: 1.5rem;
+    --kb-col-width: calc(
+      (min(100vw, var(--kb-max-content-width)) - var(--kb-gutter) * 2) / var(--kb-columns)
+    );
+  }
+}
+
+@media screen and (min-width: 768px) {
+  :root {
+    --kb-columns: 24;
+    --kb-col-width: calc(min(100vw, var(--kb-max-content-width)) / var(--kb-columns));
+    /* 🔴 邊距自己就是一欄。所以 ≥768px 之後內容區只有 22 欄可用，
+       ≥960px 是 46 欄。算版面時記得扣掉。 */
+    --kb-gutter: var(--kb-col-width);
+  }
+}
+
+@media screen and (min-width: 960px) {
+  :root {
+    --kb-columns: 48;
+    --kb-block-padding: 7.5rem;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  :root { --kb-block-padding: 10rem; }
+}
+
+/* ---------- 容器 ---------- */
+.kb-container {
+  width: calc(min(var(--kb-max-content-width), 100vw) - var(--kb-gutter) * 2);
+  margin-inline: auto;
+}
+
+.kb-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--kb-columns), 1fr);
+  gap: var(--kb-space-lg);
+}
+
+/* ---------- 區塊 ----------
+   ⚠ min-height: 100dvh 是原站行為 —— 每個區塊至少一屏高。
+      這是活動網站的節奏（一次看一件事），
+      放進資訊密集的頁面會變成大量空白，那時請自行移除。 */
+.kb-block {
+  min-height: 100dvh;
+  padding-block: var(--kb-block-padding);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 0;   /* 🔴 這套系統的區塊永遠是方的 */
+  box-shadow: none;   /* 🔴 永遠沒有陰影 */
+}
+
+/* 不要滿屏的版本（內頁用） */
+.kb-block--flow {
+  min-height: auto;
+  padding-block: var(--kb-block-padding);
+}

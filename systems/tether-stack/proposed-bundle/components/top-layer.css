@@ -1,0 +1,135 @@
+/* ============================================================
+   Tether Stack — 頂層（popover / dialog）與 z-index 的退場
+   拆解自 https://api.example.com/（2026-10-01 擷取）
+
+   ============================================================
+   🔴 原站全站 z-index 只出現 1 次 —— 這不是疏漏，是機制換了
+
+   實測（scripts/_ts-anchor-live2-2026-10-01.mjs）：
+       全站 z-index 出現次數 = 1
+       popover 屬性使用      = 有（實測 :popover-open 命中）
+       瀏覽器支援 popover    = true
+
+   對照全庫：既有 bundle 用 position:absolute 58 處、
+   position:fixed 22 處、**z-index 64 處**。
+
+   🔴 差別在「誰決定疊序」：
+       z-index     → 由數字決定，需要全庫維護一張層級表
+       top layer   → 由**開啟順序**決定，後開的在上面
+
+   ============================================================
+   🔴 popover 與 dialog 的分工（不要互相替代）
+
+   | | `popover` | `<dialog open>` |
+   |---|---|---|
+   | 焦點 | 不搶（light dismiss） | modal 時搶走 |
+   | 背景可互動 | ✅ 可以 | ❌ 被 ::backdrop 隔開 |
+   | Esc 關閉 | ✅ | ✅ |
+   | 點外面關閉 | ✅ `popover="auto"` | 要自己寫 |
+   | 適合 | 選單、tooltip、提示 | 必須先回答的對話框 |
+
+   ⚠️ 用 dialog 做選單是常見誤用：它會搶焦點並鎖住背景，
+     使用者只是想看個下拉，結果整頁不能動。
+
+   ============================================================
+   🔴 錨定 + top layer 的組合有一個容易忽略的前提
+
+   一般錨定要求「錨點是浮層的祖先，或兩者在同一可及範圍」。
+   但浮層進了 top layer 之後它**脫離原本的 DOM 位置去渲染** ——
+   所以 `position-anchor` 必須用**具名錨**，不能靠 DOM 關係隱式取得。
+
+   實測原站的 popover 範例正是這樣寫的：
+       #my-target-popover-position-area {
+         position-anchor: --my-anchor-popover-position-area;
+         position-area: end;
+       }
+   量到的 computed：position: fixed、position-anchor 有值、
+   position-area: end，浮層與錨點的垂直間隙 10px。
+
+   ⚠️ 而同一頁另一個 popover（#my-target-popover）量到
+     `position-anchor: normal` —— 它**沒有**用錨定，
+     是純 popover 靠瀏覽器預設定位。
+     🔴 同一頁兩個看起來一樣的浮層，一個錨定一個沒有，
+       畫面上看不出差別。這就是「只寫一半不會報錯」的樣子。
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. popover：選單／提示類浮層
+   ------------------------------------------------------------ */
+.ts-popover {
+  /* 🔴 popover 預設 position: fixed 且 inset: auto，
+     不重設 margin 的話瀏覽器的預設居中邏輯會跟錨定打架 */
+  margin: 0;
+  inset: auto;
+
+  position-anchor: --ts-anchor-default;
+  position-area: block-end span-inline-end;
+
+  box-sizing: border-box;
+  min-width: 12rem;
+  background: var(--ts-overlay-bg);
+  color: var(--ts-overlay-text);
+  border: var(--ts-border-w) solid var(--ts-overlay-border);
+  border-radius: var(--ts-radius-s);
+  padding: var(--ts-space-s) var(--ts-space-m);
+  font: var(--ts-weight-normal) var(--ts-text-s) / var(--ts-leading-body) var(--ts-font-sans);
+
+  position-try-fallbacks: flip-block, flip-inline;
+}
+
+/* 🔴 :popover-open 而不是 [open]。
+   popover 沒有 open 屬性 —— 用 [open] 的話樣式永遠不會套上，
+   而且沒有任何錯誤訊息。 */
+.ts-popover:popover-open {
+  /* 開啟時才給間隙，關閉時不佔版面 */
+  margin-block-start: var(--ts-gap-tight);
+}
+
+/* ------------------------------------------------------------
+   2. dialog：必須先回答的對話框
+   ------------------------------------------------------------ */
+.ts-dialog {
+  box-sizing: border-box;
+  max-width: 32rem;
+  background: var(--ts-bg);
+  color: var(--ts-text);
+  border: var(--ts-border-w) solid var(--ts-border);
+  border-radius: var(--ts-radius-s);
+  padding: var(--ts-space-xl);
+  font: var(--ts-weight-normal) var(--ts-text-s) / var(--ts-leading-body) var(--ts-font-sans);
+}
+
+/* 🔴 ::backdrop 在 top layer 裡自成一層，
+   它**不吃 :root 的自訂屬性繼承**（在部分瀏覽器上曾是這樣），
+   所以這裡寫實色而不是 var()，避免安靜地變透明。 */
+.ts-dialog::backdrop {
+  background: rgba(15, 36, 44, 0.72);
+}
+
+/* ------------------------------------------------------------
+   3. tooltip：不搶焦點、極短進場
+   ------------------------------------------------------------ */
+.ts-tooltip {
+  margin: 0;
+  inset: auto;
+  position-anchor: --ts-anchor-default;
+  position-area: block-start center;
+
+  box-sizing: border-box;
+  max-width: 20rem;
+  background: var(--ts-gray-5);
+  color: #ffffff;
+  border: var(--ts-border-w) solid var(--ts-gray-2);
+  border-radius: var(--ts-radius-s);
+  padding: var(--ts-space-2xs) var(--ts-space-s);
+  font: var(--ts-weight-normal) var(--ts-text-s) / 1.4 var(--ts-font-sans);
+
+  position-try-fallbacks: flip-block;
+}
+
+/* ------------------------------------------------------------
+   4. 疊序：不用 z-index，用開啟順序
+   ⚠️ 這段沒有 CSS 可寫 —— 它是**沒有程式碼**的那個特徵。
+      要讓 B 蓋在 A 上面，就晚一點呼叫 B.showPopover()。
+      如果你發現自己想寫 z-index，先問是不是該用 top layer。
+   ------------------------------------------------------------ */

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bar — Plot Cell</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="pc-header">
+  <a class="pc-brand" href="#"><span class="pc-brand__mark" aria-hidden="true"><i style="--value:2;--c:var(--pc-series-1)"></i><i style="--value:3;--c:var(--pc-series-3)"></i><i style="--value:4;--c:var(--pc-series-5)"></i></span>Plot Cell</a>
+  <nav class="pc-nav" aria-label="Main">
+    <a href="#">Get Started</a><a href="#">Components</a><a href="#" aria-current="page">Charts</a><a href="#">Customization</a>
+  </nav>
+</header>
+<div class="pc-shell">
+  <aside class="pc-sidebar" aria-label="Docs">
+    <h4>Get Started</h4>
+    <ul><li><a href="#">Installation</a></li><li><a href="#">Usage</a></li><li><a href="#">Anatomy</a></li></ul>
+    <h4>Charts</h4>
+    <ul><li><a href="#" aria-current="page">Bar</a></li><li><a href="#column">Column</a></li><li><a href="#area">Area</a></li><li><a href="#pie">Pie</a></li></ul>
+  </aside>
+  <main class="pc-main">
+    <article class="pc-prose">
+      <h1>Bar</h1>
+      <p>A bar chart is a table. Each <code>&lt;td&gt;</code> carries its raw number in an inline <code>--value</code> and as readable text; the stylesheet turns that number into a length. No canvas, no SVG, no script.</p>
+
+      <h2 id="usage">Usage</h2>
+      <div class="pc-code" data-lang="html"><pre><span class="tag">&lt;table</span> class="pc-chart pc-chart--bar" style="--max:100"<span class="tag">&gt;</span>
+  <span class="tag">&lt;caption&gt;</span>Revenue by year<span class="tag">&lt;/caption&gt;</span>
+  <span class="tag">&lt;tbody&gt;</span>
+    <span class="tag">&lt;tr&gt;&lt;th</span> scope="row"<span class="tag">&gt;</span>2022<span class="tag">&lt;/th&gt;</span>
+        <span class="tag">&lt;td</span> style="--value:20"<span class="tag">&gt;</span>$20K<span class="tag">&lt;/td&gt;&lt;/tr&gt;</span>
+    …
+<span class="tag">&lt;/table&gt;</span></pre></div>
+
+      <figure class="pc-figure">
+        <table class="pc-chart pc-chart--bar" style="--max:100">
+          <caption>Revenue by year</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">Revenue</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2022</th><td style="--value:20">$20K</td></tr>
+            <tr><th scope="row">2023</th><td style="--value:40">$40K</td></tr>
+            <tr><th scope="row">2024</th><td style="--value:60">$60K</td></tr>
+            <tr><th scope="row">2025</th><td style="--value:80">$80K</td></tr>
+            <tr><th scope="row">2026</th><td style="--value:100">$100K</td></tr>
+          </tbody>
+        </table>
+      </figure>
+
+      <h2 id="reverse">Orientation</h2>
+      <p>Direction is a modifier class. The data does not change.</p>
+      <figure class="pc-figure">
+        <table class="pc-chart pc-chart--bar pc-chart--reverse pc-chart--mono" style="--max:100">
+          <caption>Revenue by year (reversed)</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">Revenue</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2022</th><td style="--value:20">$20K</td></tr>
+            <tr><th scope="row">2023</th><td style="--value:40">$40K</td></tr>
+            <tr><th scope="row">2024</th><td style="--value:60">$60K</td></tr>
+          </tbody>
+        </table>
+      </figure>
+
+      <h2 id="column">Column</h2>
+      <p>Same markup, other axis: <code>block-size: calc((100% − room) × var(--size))</code>.</p>
+      <figure class="pc-figure">
+        <table class="pc-chart pc-chart--column" style="--max:100">
+          <caption>Revenue by year</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">Revenue</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2022</th><td style="--value:20">$20K</td></tr>
+            <tr><th scope="row">2023</th><td style="--value:40">$40K</td></tr>
+            <tr><th scope="row">2024</th><td style="--value:60">$60K</td></tr>
+            <tr><th scope="row">2025</th><td style="--value:80">$80K</td></tr>
+            <tr><th scope="row">2026</th><td style="--value:100">$100K</td></tr>
+          </tbody>
+        </table>
+      </figure>
+
+      <h2 id="area">Area</h2>
+      <p>Each cell is one trapezoid: left edge from the previous value (<code>--from</code>), right edge from its own. <code>clip-path: polygon()</code> does the drawing.</p>
+      <figure class="pc-figure">
+        <table class="pc-chart pc-chart--area" style="--max:100">
+          <caption>Monthly visitors (thousands)</caption>
+          <thead><tr><th scope="col">Month</th><th scope="col">Visitors</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Jan</th><td style="--from:20;--value:40">40</td></tr>
+            <tr><th scope="row">Feb</th><td style="--from:40;--value:35">35</td></tr>
+            <tr><th scope="row">Mar</th><td style="--from:35;--value:70">70</td></tr>
+            <tr><th scope="row">Apr</th><td style="--from:70;--value:55">55</td></tr>
+            <tr><th scope="row">May</th><td style="--from:55;--value:90">90</td></tr>
+            <tr><th scope="row">Jun</th><td style="--from:90;--value:80">80</td></tr>
+          </tbody>
+        </table>
+      </figure>
+
+      <h2 id="pie">Pie</h2>
+      <p>Slice angles are <code>1turn × --start … 1turn × --end</code> inside one <code>conic-gradient</code>. The running total is the only number the author computes — CSS cannot sum siblings.</p>
+      <figure class="pc-figure">
+        <table class="pc-chart pc-chart--pie">
+          <caption>Traffic sources</caption>
+          <thead><tr><th scope="col">Source</th><th scope="col">Share</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Search</th><td style="--start:0;--end:0.42">42%</td></tr>
+            <tr><th scope="row">Direct</th><td style="--start:0.42;--end:0.67">25%</td></tr>
+            <tr><th scope="row">Social</th><td style="--start:0.67;--end:0.85">18%</td></tr>
+            <tr><th scope="row">Referral</th><td style="--start:0.85;--end:0.95">10%</td></tr>
+            <tr><th scope="row">Other</th><td style="--start:0.95;--end:1">5%</td></tr>
+          </tbody>
+        </table>
+      </figure>
+
+      <footer class="pc-footer"><a href="#">← Usage</a><span>Every chart on this page is a &lt;table&gt;.</span><a href="#column">Column →</a></footer>
+    </article>
+  </main>
+</div>
+</body>
+</html>

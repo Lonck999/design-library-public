@@ -1,0 +1,63 @@
+/* ==========================================================
+   Console Grid Design System — 統一入口
+   只要 import 這一支：
+
+     <link rel="stylesheet" href="styles.css">
+
+   拆解自 cloudscape.design（AWS Cloudscape Design System，
+   官方 React demo `/examples/react/table.html`），風格分類：data-dense
+   擷取日期：2026-09-08
+
+   ⚠ import 順序不可調換：
+     colors → density → typography
+     （typography 的 body 用到 colors 的 --cg-text / --cg-bg-page，
+       也用到 density 的 --cg-space-scaled-*、--cg-motion-fast；
+       components.css 三者都用到。）
+
+   本 bundle 不內嵌字型（見 .no-webfonts）——
+   原站用 Open Sans，這裡以系統字疊代。
+   ========================================================== */
+
+@import url('./tokens/colors.css');
+@import url('./tokens/density.css');
+@import url('./tokens/typography.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { max-width: 100%; }
+
+/* ---------- 版面 ----------
+   ⚠ 主控台的頁面底比容器底「暗」。
+     表格是主角，所以表格底用最亮的白，周圍全部退後。 */
+.cg-app {
+  min-block-size: 100vh;
+  background: var(--cg-bg-page);
+  padding: var(--cg-space-scaled-xl);
+}
+
+.cg-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cg-space-scaled-l);
+}
+
+/* ---------- 可存取性 ---------- */
+.cg-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ⚠ 尊重使用者的減少動態偏好。
+   資料密集介面的動態本來就克制，關掉不損失任何資訊。 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

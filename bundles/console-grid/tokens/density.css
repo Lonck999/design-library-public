@@ -1,0 +1,139 @@
+/* ==========================================================
+   Console Grid — 密度 token（本份的核心）
+   拆解自 cloudscape.design，擷取日期：2026-09-08
+
+   🔴 這支是整份 bundle 最容易抄錯的地方，先讀完再改。
+
+   間距不是一組 token，是「一組基底 + 兩條平行軌道」：
+
+       基底尺標（10 階，永遠不動）
+            │
+            ├──→ 軌道一 scaled  ← 密度改變時整條重新指向
+            └──→ 軌道二 static  ← 任何密度下都指著同一階
+
+   實測 .awsui-compact-mode 區塊（3398 字元）：
+       --space-scaled-*  被重新定義  14 個
+       --space-static-*  被重新定義   0 個
+       基底尺標           被重新定義   0 個
+
+   ⚠ 密度切換「不產生新數字」。compact 下的每一個值
+     仍然是基底那 10 階之一，只是往下挪了一階。
+     所以緊湊模式下的節奏依然對得齊。
+   ========================================================== */
+
+:root {
+  /* ---------- 基底尺標：10 階，永遠不動 ---------- */
+  --cg-space-none: 0px;
+  --cg-space-xxxs: 2px;
+  --cg-space-xxs:  4px;
+  --cg-space-xs:   8px;
+  --cg-space-s:    12px;
+  --cg-space-m:    16px;
+  --cg-space-l:    20px;
+  --cg-space-xl:   24px;
+  --cg-space-xxl:  32px;
+  --cg-space-xxxl: 40px;
+
+  /* ---------- 軌道一：scaled ----------
+     用在「資料多了就該擠一點」的距離：
+       儲存格 padding、區塊之間的間距、面板留白 */
+  --cg-space-scaled-xxxs: var(--cg-space-xxxs);
+  --cg-space-scaled-xxs:  var(--cg-space-xxs);
+  --cg-space-scaled-xs:   var(--cg-space-xs);
+  --cg-space-scaled-s:    var(--cg-space-s);
+  --cg-space-scaled-m:    var(--cg-space-m);
+  --cg-space-scaled-l:    var(--cg-space-l);
+  --cg-space-scaled-xl:   var(--cg-space-xl);
+  --cg-space-scaled-xxl:  var(--cg-space-xxl);
+  --cg-space-scaled-xxxl: var(--cg-space-xxxl);
+
+  /* ---------- 軌道二：static ----------
+     用在「擠了會壞掉」的結構性距離：
+       圖示與文字的間隙、焦點環 gutter、按鈕內的圖示邊距
+
+     🔴 這條是 press-ledger（PatternFly）那套三層間接
+        表達不出來的東西 —— 它的角色全部一起縮，
+        沒有辦法說「這個距離不准跟著縮」。
+        Cloudscape 用「加一條平行軌道」解決，不是加參數。 */
+  --cg-space-static-xxxs: var(--cg-space-xxxs);
+  --cg-space-static-xxs:  var(--cg-space-xxs);
+  --cg-space-static-xs:   var(--cg-space-xs);
+  --cg-space-static-s:    var(--cg-space-s);
+  --cg-space-static-m:    var(--cg-space-m);
+  --cg-space-static-l:    var(--cg-space-l);
+  --cg-space-static-xl:   var(--cg-space-xl);
+  --cg-space-static-xxl:  var(--cg-space-xxl);
+  --cg-space-static-xxxl: var(--cg-space-xxxl);
+
+  /* ---------- 邊框寬 ---------- */
+  --cg-border-divider-width: 1px;
+  --cg-border-item-width:    2px;   /* 按鈕邊框、焦點環 */
+  --cg-border-active-width:  4px;
+
+  /* ---------- 圓角：語意分層 ----------
+     ⚠ data-dense 不等於直角。
+       press-ledger 是 0px 壓倒性（3640 次），
+       Cloudscape 同樣密集卻用圓角分「層級」：
+
+         container 16px  這是一個獨立的面
+         item       8px  面裡面的東西
+         pill      20px  可以按的東西
+         badge      4px  一個標記，不是一個面
+
+       圓角在這裡是語意，不是裝飾。 */
+  --cg-radius-none:      0px;
+  --cg-radius-badge:     4px;
+  --cg-radius-item:      8px;
+  --cg-radius-container: 16px;
+  --cg-radius-pill:      20px;
+  --cg-radius-full:      999px;
+
+  /* ---------- 動態 ----------
+     資料密集介面的動態原則是克制。
+     ⚠ 表格列本身完全沒有 transition：200 列同時做 hover 動畫會掉幀，
+       而且使用者視線在快速掃描，動畫只會製造殘影。
+       動態只加在「使用者明確操作的那一個元素」上。 */
+  --cg-motion-fast:     90ms;    /* hover / focus 的顏色變化 */
+  --cg-motion-moderate: 135ms;   /* dropdown 淡入、圖示旋轉 */
+  --cg-motion-slow:     180ms;   /* 面板展開 */
+  --cg-motion-ease:     ease-out;
+}
+
+/* ==========================================================
+   密度切換：只換 scaled 的指向
+
+   ⚠ 用法是加在容器上，元件完全不需要參數：
+
+       <div class="cg-compact">              整塊變密
+       <table class="cg-context-compact-table">  只有這張表變密
+
+   實測原站 awsui-context-* 共 7 個：
+     compact-table / content-header / top-navigation /
+     alert / flashbar / flashbar-warning / app-layout-toolbar
+
+   本份只實作 compact-table（其餘 6 個是版面框架用，
+   不屬於「密度」這個主題，收進來會失焦）。
+
+   🔴 這是與 press-ledger 的第二個根本差異：
+      那套是「容器內全部變密」（全域式），
+      這套可以「工具列維持寬鬆、只有中間那張表變密」，
+      而且兩者節奏仍對得齊 —— 因為 compact 只是換指向，
+      尺標本身沒動。
+   ========================================================== */
+
+.cg-compact,
+.cg-context-compact-table {
+  --cg-space-scaled-xxxs: var(--cg-space-none);   /*  2px →  0px */
+  --cg-space-scaled-xxs:  var(--cg-space-xxxs);   /*  4px →  2px */
+  --cg-space-scaled-xs:   var(--cg-space-xxs);    /*  8px →  4px */
+  --cg-space-scaled-s:    var(--cg-space-xs);     /* 12px →  8px */
+  --cg-space-scaled-m:    var(--cg-space-s);      /* 16px → 12px */
+  --cg-space-scaled-l:    var(--cg-space-m);      /* 20px → 16px */
+  --cg-space-scaled-xl:   var(--cg-space-l);      /* 24px → 20px */
+  --cg-space-scaled-xxl:  var(--cg-space-xl);     /* 32px → 24px */
+  --cg-space-scaled-xxxl: var(--cg-space-xxl);    /* 40px → 32px */
+
+  /* ⚠ static 與基底尺標在這裡「刻意什麼都不寫」。
+       實測原站 compact 區塊對 static 的重定義數 = 0。
+       若在這裡順手加一行 static，整個機制就沒有意義了。 */
+}

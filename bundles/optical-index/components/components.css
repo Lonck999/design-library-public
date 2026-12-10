@@ -1,0 +1,412 @@
+/* ============================================================
+   optical-index — 元件層
+
+   🔴 來源誠實聲明（G-7）：
+   原站 sampleHealth = 按鈕 0 / 卡片 0。
+   **這不是抓取失敗，也不是資料被污染。** 已逐項查證：
+     - page.html 裡 `<button>` 0 個
+     - 帶連字號的自訂標籤 0 個 → 不是 Web Components
+     - onetrust / mkto / intercom / cookie 遮罩 0 個 → 沒有第三方疊層
+     - 站上真正的元件是 30 個 `<article class="typeface">`
+       與 67 個 `input[type=range]`，抽取器的 card/button 選擇器對不上
+
+   所以按鈕 token **不是從 computed.json 量的**，而是從
+   第一方 /assets/style.css 的 `a.big-button` 規則直接讀出來，
+   再用 _oi-axis-probe.mjs 在瀏覽器裡驗證算繪值：
+     background #FF0066 / color #fff / radius 4px / padding 12px 8px 16px
+     shadow  3px3px + 2px2px + 1px1px  皆為 #3397D9 硬邊、零模糊
+     hover   位移 1px、抽掉最外層陰影
+     active  位移 2px、只剩最內層陰影
+
+   ⚠ 顏色已依 tokens/colors.css 的說明換成合規值（#C4004E / #1A5F90），
+     幾何與陰影結構則一比一沿用。
+   ============================================================ */
+
+/* ---- 按鈕：原站唯一的按鈕語言（a.big-button / a.load-more）---- */
+.oi-btn {
+  display: block;
+  width: 100%;
+  padding: var(--oi-pad-btn);
+  text-align: center;
+  text-decoration: none;
+  position: relative;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--oi-font);
+  font-size: var(--oi-text-body);
+  line-height: var(--oi-lh-base);
+  border-radius: var(--oi-radius-btn);
+  background: var(--oi-accent-surface);
+  /* 🔴 用 --oi-on-accent 不用 --oi-ink-invert —— 見 colors.css 的說明。
+     深色模式下 ink-invert 會變成深底色，配深粉底 = 對比 2.35 ✗ */
+  color: var(--oi-on-accent);
+  /* 🔴 連軸值也一起過渡 —— 按下去時字會「變重」，不只是位移。
+     這是可變字型才做得到的狀態回饋。 */
+  font-variation-settings: 'wght' var(--oi-wght-body);
+  box-shadow: var(--oi-shadow-rest);
+  transition: top 80ms ease, left 80ms ease, box-shadow 80ms ease,
+              font-variation-settings 160ms ease;
+  top: 0;
+  left: 0;
+}
+
+.oi-btn:hover {
+  top: 1px;
+  left: 1px;
+  box-shadow: var(--oi-shadow-hover);
+  color: var(--oi-on-accent);
+  font-variation-settings: 'wght' var(--oi-wght-strong);
+}
+
+.oi-btn:active {
+  top: 2px;
+  left: 2px;
+  box-shadow: var(--oi-shadow-active);
+  font-variation-settings: 'wght' var(--oi-wght-emph);
+}
+
+.oi-btn:focus-visible {
+  outline: 3px solid var(--oi-blue-surface);
+  outline-offset: 2px;
+}
+
+/* ---- 次要按鈕：原站的 .loading-more 狀態（黃底粉字）---- */
+.oi-btn--quiet {
+  background: var(--oi-bg-note);
+  color: var(--oi-ink-on-note);
+  box-shadow: var(--oi-shadow-hover);
+  top: 1px;
+  left: 1px;
+}
+
+.oi-btn--quiet:hover {
+  color: var(--oi-ink-on-note);
+}
+
+.oi-btn--inline {
+  display: inline-block;
+  width: auto;
+  padding: 0.5em 1em 0.625em;
+}
+
+/* ---- 🔴 滑桿：原站的招牌元件（67 個 input[type=range]）----
+   字型試用站的核心互動 —— 拖滑桿即時改軸值。
+   這是「軸值參與動作」那條配額要求的具體實作。 */
+.oi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  margin: var(--oi-space-sm) 0;
+  font-size: var(--oi-text-small);
+  font-variation-settings: 'opsz' var(--oi-opsz-small), 'wght' var(--oi-wght-meta);
+}
+
+.oi-slider::-webkit-slider-runnable-track {
+  height: var(--oi-track-h);
+  background: var(--oi-track);
+  border-radius: 0;
+}
+
+.oi-slider::-moz-range-track {
+  height: var(--oi-track-h);
+  background: var(--oi-track);
+  border-radius: 0;
+}
+
+.oi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--oi-thumb-d);
+  height: var(--oi-thumb-d);
+  background: var(--oi-thumb);
+  border: 0;
+  border-radius: 50%;
+  margin-top: calc((var(--oi-track-h) - var(--oi-thumb-d)) / 2);
+  cursor: ew-resize;
+}
+
+.oi-slider::-moz-range-thumb {
+  width: var(--oi-thumb-d);
+  height: var(--oi-thumb-d);
+  background: var(--oi-thumb);
+  border: 0;
+  border-radius: 50%;
+  cursor: ew-resize;
+}
+
+.oi-slider:focus-visible {
+  outline: 3px solid var(--oi-blue-surface);
+  outline-offset: 4px;
+}
+
+/* 軸列：標籤 + 目前值 + 滑桿（原站 .controls / .val 的結構）*/
+.oi-axis-row {
+  display: grid;
+  grid-template-columns: 4.5em 1fr 4em;
+  align-items: center;
+  gap: var(--oi-space-sm);
+  margin-top: var(--oi-space-sm);
+}
+
+.oi-axis-row__tag,
+.oi-axis-row__val {
+  font-size: var(--oi-text-small);
+  font-variation-settings: 'opsz' var(--oi-opsz-small), 'wght' var(--oi-wght-meta);
+  color: var(--oi-ink-muted);
+}
+
+.oi-axis-row__val {
+  text-align: right;
+  /* 數字要等寬對齊，否則拖滑桿時整行會跳動 */
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 條目（原站 article.typeface）----
+   ⚠ 原站沒有卡片框線、沒有陰影、沒有圓角 ——
+     條目之間只靠留白與一條細線分隔。不要自己加卡片外觀。 */
+.oi-entry {
+  padding-top: var(--oi-space-2xl);
+  border-top: 1px solid var(--oi-border-soft);
+  margin-top: var(--oi-space-2xl);
+}
+
+.oi-entry:first-child {
+  border-top: 0;
+  margin-top: 0;
+}
+
+.oi-entry__title {
+  font-size: var(--oi-text-body);
+  font-variation-settings: 'wght' var(--oi-wght-nav);
+  margin: 0;
+}
+
+.oi-entry__meta {
+  font-size: var(--oi-text-small);
+  font-variation-settings: 'opsz' var(--oi-opsz-small), 'wght' var(--oi-wght-meta);
+  color: var(--oi-ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--oi-space-md);
+  margin-top: var(--oi-space-2xs);
+}
+
+/* ---- 標籤（原站 234 個 .tag，出現次數最多的元件）---- */
+.oi-tag {
+  font-size: var(--oi-text-small);
+  line-height: var(--oi-lh-loose);
+  font-variation-settings: 'opsz' var(--oi-opsz-small), 'wght' var(--oi-wght-meta);
+  color: var(--oi-ink);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-right: var(--oi-space-md);
+  cursor: pointer;
+}
+
+.oi-tag:hover {
+  color: var(--oi-accent);
+}
+
+.oi-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--oi-space-md);
+  margin-top: var(--oi-space-sm);
+}
+
+/* ---- 警示框（原站 .warning：粉框 + 黃底）---- */
+.oi-note {
+  background: var(--oi-bg-note);
+  border: 0.2em solid var(--oi-ink-on-note);
+  color: var(--oi-ink-on-note);
+  padding: var(--oi-pad-note);
+  margin-top: var(--oi-gap-flow);
+  /* 🔴 原站 .warning p 寫的是 max-width: none —— 因為它的警示框本身很窄。
+     這裡的框是滿版的，照抄 none 會讓行長衝到 145ch（實測），
+     所以改成限制**框本身**的寬度，內文的 max-width: none 維持不變。
+     ⚠ 這是「照抄原站規則」與「原站的前提不成立」的分界：
+       規則要抄的是它的意圖（警示框裡不要再縮排），不是那三個字。 */
+  max-width: calc(var(--oi-measure) + 4rem);
+}
+
+.oi-note > p {
+  max-width: none;
+  margin-top: 0;
+}
+
+/* ---- 導覽（768px 以下堆疊、以上橫排 —— probe 量到的唯一斷點）---- */
+.oi-nav {
+  display: block;
+  padding-bottom: var(--oi-space-lg);
+  border-bottom: 1px solid var(--oi-border);
+}
+
+.oi-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.oi-nav li {
+  margin-top: var(--oi-space-2xs);
+}
+
+/* 🔴 可點目標高度：原站導覽連結實測只有 19px 高，
+   低於 WCAG 2.2 的 24×24 最小目標尺寸（_oi-layout-probe 抓到）。
+   用 padding 撐到 24，不改字級 —— 視覺上幾乎看不出差別，
+   但手指點得到。⚠ 這是原站沒做而我們補的，不是量到的。 */
+.oi-nav a {
+  display: inline-block;
+  min-height: 24px;
+  padding-block: 2px;
+}
+
+@media (min-width: 768px) {
+  .oi-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--oi-space-xl);
+  }
+
+  .oi-nav li {
+    margin-top: 0;
+  }
+}
+
+/* ---- 欄位 ---- */
+.oi-field {
+  display: block;
+  margin-top: var(--oi-gap-flow);
+}
+
+.oi-field__label {
+  display: block;
+  font-size: var(--oi-text-small);
+  font-variation-settings: 'opsz' var(--oi-opsz-small), 'wght' var(--oi-wght-meta);
+  color: var(--oi-ink-muted);
+  margin-bottom: var(--oi-space-2xs);
+}
+
+.oi-field__input {
+  width: 100%;
+  /* 🔴 沒有 border-box，width:100% + 1px 邊框 + padding 會溢出 3px，
+     在 390px 下就是一條橫向捲軸（_oi-layout-probe 實測 doc 393 > vw 390）。 */
+  box-sizing: border-box;
+  font-family: var(--oi-font);
+  font-size: var(--oi-text-body);
+  font-variation-settings: 'wght' var(--oi-wght-body);
+  color: var(--oi-ink);
+  background: var(--oi-bg);
+  border: 1px solid var(--oi-border-soft);
+  border-radius: 0;
+  padding: var(--oi-space-sm);
+}
+
+.oi-field__input:focus-visible {
+  outline: 3px solid var(--oi-blue-surface);
+  outline-offset: 0;
+  border-color: var(--oi-blue-surface);
+}
+
+/* ---- 版面外殼 ---- */
+.oi-page {
+  max-width: var(--oi-container);
+  margin: 0 auto;
+  padding: var(--oi-pad-page);
+  /* 🔴 沒有這兩條，390px 下整頁會被撐出橫向捲軸。
+     根因：grid/flex 子項的 min-width 預設是 auto，
+     裡面 88px 的字樣（.oi-specimen）撐不下就把整個軌道撐寬，
+     而 nav / ul / li 全部跟著變成 412px。
+     量測證據：_oi-layout-probe.mjs @390px 報 73 個元素溢出。 */
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* grid / flex 子項一律解除 min-width: auto */
+.oi-page > *,
+.oi-entry > *,
+.oi-axis-row > * {
+  min-width: 0;
+}
+
+.oi-header {
+  padding-bottom: var(--oi-gap-flow);
+  border-bottom: 1px solid var(--oi-border);
+}
+
+.oi-footer {
+  margin-top: var(--oi-space-4xl);
+  padding-top: var(--oi-gap-flow);
+  border-top: 1px solid var(--oi-border-soft);
+  font-size: var(--oi-text-small);
+  font-variation-settings: 'opsz' var(--oi-opsz-small), 'wght' var(--oi-wght-meta);
+  color: var(--oi-ink-muted);
+}
+
+/* ---- 跳至主要內容 ----
+   ⚠ 這個元件自帶底色與文字色，若日後加容器級 a:not() 規則，
+     必須把 .oi-skip 放進 :not() 清單（KNOWN-ISSUES 那條，已中招 4 份）。 */
+.oi-skip {
+  position: absolute;
+  left: -9999px;
+  background: var(--oi-blue-surface);
+  color: #FFFFFF;
+  padding: var(--oi-space-sm) var(--oi-space-lg);
+  text-decoration: none;
+  font-variation-settings: 'wght' var(--oi-wght-nav);
+}
+
+.oi-skip:focus {
+  left: var(--oi-space-lg);
+  top: var(--oi-space-lg);
+  z-index: 100;
+  color: #FFFFFF;
+}
+
+/* ================================================================
+   🔴 軸值動畫：原站 @keyframes spinnee 的做法
+   原站用 Zycon（一個把字符本身做成動畫的實驗字型）跑 M1/M2 軸。
+   Zycon 沒有開放授權，所以這裡改用 Roboto Flex 的 wght 軸 ——
+   **手法一比一沿用：直接把 font-variation-settings 放進 keyframe。**
+
+   ⚠ 這是 variable-type 分類「軸值參與狀態與動作」那條的實作證據：
+     一般字型只能動 opacity / transform，軸值動畫是可變字型獨有的。
+   ================================================================ */
+@keyframes oi-pulse-wght {
+  0%   { font-variation-settings: 'opsz' 20, 'wght' 200; }
+  50%  { font-variation-settings: 'opsz' 20, 'wght' 800; }
+  100% { font-variation-settings: 'opsz' 20, 'wght' 200; }
+}
+
+.oi-pulse {
+  display: inline-block;
+  animation: oi-pulse-wght 2.4s ease-in-out infinite;
+}
+
+@keyframes oi-opsz-sweep {
+  0%   { font-variation-settings: 'opsz' 8,   'wght' 400; }
+  50%  { font-variation-settings: 'opsz' 144, 'wght' 400; }
+  100% { font-variation-settings: 'opsz' 8,   'wght' 400; }
+}
+
+.oi-sweep {
+  display: inline-block;
+  animation: oi-opsz-sweep 4s ease-in-out infinite;
+}
+
+/* 🔴 減少動態偏好 —— 停掉動畫，但保留一個可讀的靜止軸值，
+   不要讓元素停在 keyframe 的隨機中間值上。 */
+@media (prefers-reduced-motion: reduce) {
+  .oi-pulse,
+  .oi-sweep {
+    animation: none;
+    font-variation-settings: 'opsz' 20, 'wght' 500;
+  }
+
+  .oi-btn {
+    transition: none;
+  }
+}

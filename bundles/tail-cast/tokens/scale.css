@@ -1,0 +1,41 @@
+/* ══════════════════════════════════════════════════════════════
+   Tail Cast — 字型與尺標
+
+   字型：原站 adobe-clean（Adobe 自有字型，Typekit 授權，不可再散布）⇒ 不收。
+   🔴 改用原站堆疊裡**自己寫的下一個退路** "Source Sans Pro" 的後繼 Source Sans 3
+      （同一位設計師 Paul D. Hunt、Adobe 出品、SIL OFL 1.1；OFL.txt 同目錄）。
+      檔案與 understudy 那份相同（可變字型 wght 200–900，upright）。
+
+   尺標：draft.json 間距基數 4（信心 0.57）—— 低信心來自 Storybook 外框的雜訊；
+         Popover 自己的量都是 4 的倍數或半格（4／6／8／12／16），照 Spectrum 的 spacing-75/100/200 收。
+   ══════════════════════════════════════════════════════════════ */
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../assets/fonts/SourceSans3/SourceSans3Var-Upright.woff2") format("woff2-variations"),
+       url("../assets/fonts/SourceSans3/SourceSans3Var-Upright.woff2") format("woff2");
+}
+
+:root {
+  --tc-font: "Source Sans 3", "Source Sans Pro", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  --tc-font-mono: "Source Code Pro", ui-monospace, Menlo, Monaco, monospace;
+
+  --tc-text: 14px;          /* menu-item-label-font-size，行高 1.3 = 18.2px */
+  --tc-leading: 1.3;
+  --tc-text-lg: 16px;
+  --tc-heading-size: 18px;  /* draft h1 18/23.4/700 */
+
+  --tc-space-50: 2px;
+  --tc-space-75: 4px;       /* popover 上下 padding（popover-top-to-content-area）*/
+  --tc-space-100: 8px;      /* popover-animation-distance */
+  --tc-space-200: 12px;     /* menu item 左右 */
+  --tc-space-300: 16px;
+  --tc-space-400: 24px;
+
+  --tc-radius: 8px;         /* corner-radius-100：popover、menu item、action button 同一個 */
+  --tc-control-h: 32px;     /* action button、menu item min-height */
+
+  --tc-duration: .13s;      /* animation-duration-100 */
+}

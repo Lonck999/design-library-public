@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section Broadsheet — 首頁範例</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  /* 範例頁自己的版面，不屬於設計系統 */
+  .demo-hero { padding: var(--space-3xl) 0; }
+  .demo-note {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: var(--text-meta-ls);
+    color: var(--color-ink-muted);
+    border-left: 2px solid var(--color-border);
+    padding-left: var(--space-md);
+    margin: var(--space-xl) 0;
+  }
+  .demo-switcher { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-xl); }
+  header { padding: var(--space-lg) 0; border-bottom: var(--border-width) solid var(--color-border); }
+  .demo-headrow { display: flex; justify-content: space-between; align-items: center; gap: var(--space-lg); flex-wrap: wrap; }
+  .demo-brand { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 600; color: var(--color-section); }
+  footer { margin-top: var(--space-3xl); padding: var(--space-xl) 0; border-top: var(--border-width) solid var(--color-border); }
+</style>
+</head>
+<body>
+
+<!-- 🔴 header 不需要知道分類是什麼。
+     它用 CSS 的 :has(~ main.section-*) 反向讀取下面 <main> 的 class，
+     所以整頁只有一個地方寫分類。 -->
+<header>
+  <div class="sb-container demo-headrow">
+    <span class="demo-brand">Section Broadsheet</span>
+    <nav class="sb-nav" aria-label="Sections">
+      <a href="#" class="sb-nav__link--society">SOCIETY</a>
+      <a href="#" class="sb-nav__link--psychology">PSYCHOLOGY</a>
+      <a href="#" class="sb-nav__link--philosophy" aria-current="page">PHILOSOPHY</a>
+      <a href="#" class="sb-nav__link--science">SCIENCE</a>
+      <a href="#" class="sb-nav__link--culture">CULTURE</a>
+    </nav>
+    <button class="sb-btn sb-btn--secondary" type="button" id="themeBtn">DARK</button>
+  </div>
+</header>
+
+<!-- 分類寫在這裡，且**只寫在這裡** -->
+<main class="section-philosophy">
+
+  <div class="sb-container">
+
+    <section class="demo-hero">
+      <div class="sb-metarow">
+        <span class="sb-meta sb-meta--section">PHILOSOPHY</span>
+        <span class="sb-meta">3200 words</span>
+        <span class="sb-meta">31 AUG 2026</span>
+      </div>
+      <h1>The quiet argument for<br>reading slowly</h1>
+      <p class="sb-prose">
+        長文散文站要解決的問題與新聞站不同：同一個版型要裝五種性質差很遠的內容，
+        而讀者需要在點進去之前就知道自己要讀的是哪一類。
+      </p>
+      <div class="demo-switcher">
+        <button class="sb-btn" type="button">Subscribe</button>
+        <button class="sb-btn sb-btn--ghost" type="button">Save essay</button>
+        <button class="sb-btn sb-btn--secondary" type="button">MORE</button>
+      </div>
+    </section>
+
+    <p class="demo-note">
+      🔴 按下面五個鈕，注意整頁的色（含 header 品牌字、導覽底線、按鈕、色帶）
+      一起換掉 —— JS 只改了 &lt;main&gt; 的 class，其餘全由 CSS 變數傳遞。
+    </p>
+
+    <div class="demo-switcher" id="switcher"></div>
+
+    <hr class="sb-rule sb-rule--section">
+
+    <h2>最新文章</h2>
+    <div class="sb-grid" id="cards"></div>
+
+    <hr class="sb-rule">
+
+    <div class="sb-band">
+      <h2>bg-section</h2>
+      <p>
+        原站這個工具類出現 58 次，是整站最常用的一個。
+        色帶上的文字色由 --color-section-ink 決定 ——
+        culture 分類會自動改用黑字，因為橙底白字對比只有 3.81，未達 AA。
+      </p>
+      <a href="#">這是色帶上的連結</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="sb-container">
+    <span class="sb-meta">SECTION BROADSHEET — 拆解自 aeon.co，2026-08-31</span>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  var SB = window.SectionBroadsheet;
+
+  /* 分類切換：只改 <main> 的 class */
+  var main = document.querySelector('main');
+  var sw = document.getElementById('switcher');
+  sw.innerHTML = SB.sections.map(function (s) {
+    return '<button class="sb-btn sb-btn--ghost" type="button" data-sec="' + s + '">' +
+      s.toUpperCase() + '</button>';
+  }).join('');
+  sw.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-sec]');
+    if (!b) return;
+    main.className = 'section-' + b.dataset.sec;
+    document.querySelector('.sb-meta--section').textContent = b.dataset.sec.toUpperCase();
+  });
+
+  /* 卡片 —— 無框無底色，忠於原站 */
+  var essays = [
+    { section: 'PHILOSOPHY', meta: '3200 words',
+      title: 'The quiet argument for reading slowly',
+      body: '為什麼在資訊過載的年代，慢讀反而是一種必要的技術。' },
+    { section: 'SCIENCE', meta: '4100 words',
+      title: 'What a fungus knows about time',
+      body: '菌絲網路沒有神經系統，卻能記住事情。那算不算一種認知？' },
+    { section: 'CULTURE', meta: '2600 words',
+      title: 'The last typesetters of the city',
+      body: '活字印刷最後一批師傅，與他們不肯數位化的理由。' }
+  ];
+  document.getElementById('cards').innerHTML = essays.map(function (e) {
+    return SB.Card({
+      section: e.section, meta: e.meta, title: e.title,
+      body: e.body, href: '#', ruled: true
+    });
+  }).join('');
+
+  /* 主題切換 */
+  SB.theme.restore();
+  var tb = document.getElementById('themeBtn');
+  function sync() { tb.textContent = SB.theme.get() === 'dark' ? 'LIGHT' : 'DARK'; }
+  sync();
+  tb.addEventListener('click', function () { SB.theme.toggle(); sync(); });
+</script>
+</body>
+</html>

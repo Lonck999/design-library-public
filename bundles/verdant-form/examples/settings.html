@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdant Form — 設定頁</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="vf-layout">
+
+<header>
+  <strong>Verdant</strong>
+</header>
+
+<aside>
+  <nav class="vf-nav-menu">
+    <ul>
+      <li class="selected"><a href="#account">帳號</a></li>
+      <li><a href="#notify">通知</a></li>
+      <li><a href="#billing">帳單</a></li>
+      <li><a href="#danger">危險區</a></li>
+    </ul>
+  </nav>
+</aside>
+
+<main>
+
+<h1>設定</h1>
+<p>這一頁展示<strong>版面</strong>：三個斷點換的是「有幾欄」，不是「字多大」。
+把視窗拉窄到 960px 以下，左側欄會收起來，而字級完全不變。</p>
+
+<section id="account">
+  <h2>帳號</h2>
+  <form class="vf-form">
+    <fieldset class="vf-fieldset">
+      <legend>基本資料</legend>
+      <label class="vf-label">
+        顯示名稱
+        <input class="vf-input" type="text" value="Lonck" required>
+      </label>
+      <label class="vf-label">
+        電子郵件
+        <input class="vf-input" type="email" value="lonck@example.com" required>
+        <small>變更後需要重新驗證。</small>
+      </label>
+      <label class="vf-label">
+        帳號 ID（不可變更）
+        <input class="vf-input" type="text" value="usr_8f21ac" readonly>
+      </label>
+    </fieldset>
+    <button class="vf-button accent" type="submit">儲存</button>
+  </form>
+</section>
+
+<section id="notify">
+  <h2>通知</h2>
+  <form class="vf-form">
+    <fieldset class="vf-fieldset">
+      <legend>電子郵件</legend>
+      <label class="vf-label"><input class="vf-input" type="checkbox" checked> 安全性警示</label>
+      <label class="vf-label"><input class="vf-input" type="checkbox" checked> 帳單通知</label>
+      <label class="vf-label"><input class="vf-input" type="checkbox" id="partial"> 產品更新（僅部分子項）</label>
+      <label class="vf-label"><input class="vf-input" type="checkbox"> 行銷訊息</label>
+    </fieldset>
+    <fieldset class="vf-fieldset">
+      <legend>頻率</legend>
+      <label class="vf-label"><input class="vf-input" type="radio" name="freq" checked> 即時</label>
+      <label class="vf-label"><input class="vf-input" type="radio" name="freq"> 每日彙整</label>
+      <label class="vf-label"><input class="vf-input" type="radio" name="freq"> 每週彙整</label>
+    </fieldset>
+  </form>
+</section>
+
+<section id="billing">
+  <h2>帳單</h2>
+  <div class="vf-flash attention">
+    信用卡將於 <strong>2026-11-30</strong> 到期。
+  </div>
+  <div class="vf-panel">
+    <h3>本期用量</h3>
+    <p>API 請求 <meter class="vf-meter" min="0" max="100" low="60" high="85" optimum="20" value="41">41</meter>
+       <output class="vf-output">41%</output></p>
+    <p>儲存空間 <meter class="vf-meter" min="0" max="100" low="60" high="85" optimum="20" value="88">88</meter>
+       <output class="vf-output">88%</output></p>
+  </div>
+  <table class="vf-table">
+    <caption>近三期</caption>
+    <thead><tr><th>日期</th><th>項目</th><th>金額</th><th>狀態</th></tr></thead>
+    <tbody>
+      <tr><td>2026-09-01</td><td>Pro 月費</td><td>NT$ 600</td><td>已付款</td></tr>
+      <tr><td>2026-08-01</td><td>Pro 月費</td><td>NT$ 600</td><td>已付款</td></tr>
+      <tr><td>2026-07-01</td><td>Pro 月費</td><td>NT$ 600</td><td>已退款</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="danger">
+  <h2>危險區</h2>
+  <fieldset class="vf-fieldset danger">
+    <legend>刪除帳號</legend>
+    <p>此操作無法復原。請輸入你的使用者名稱以確認。</p>
+    <label class="vf-label">
+      輸入 <code>Lonck</code> 以確認
+      <input class="vf-input" type="text" pattern="Lonck" required
+             placeholder="Lonck">
+      <small>輸入錯的字再離開欄位 → 紅框；輸入 <code>Lonck</code> → 綠框。</small>
+    </label>
+    <button class="vf-button danger">永久刪除</button>
+  </fieldset>
+</section>
+
+</main>
+
+<footer>
+  <small>拆解自 <a href="https://api.example.com/">matcha.mizu.sh</a>（MIT）</small>
+</footer>
+
+<script>document.getElementById('partial').indeterminate = true;</script>
+</body>
+</html>

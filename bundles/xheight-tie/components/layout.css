@@ -1,0 +1,89 @@
+/* ══════════════════════════════════════════════════════════════
+   xheight-tie — 版面
+   原站：深灰頁首頁尾、左側紅色書脊（main 的 padding-left 露出來）、
+   紙色內頁；首頁文章列與側欄用 flex-wrap 的 with-sidebar，窄到 29.5rem
+   以下用容器查詢拿掉分隔線（不是看視窗）。
+   ══════════════════════════════════════════════════════════════ */
+
+.xt-global {
+  color: var(--xt-headfoot);
+  background: var(--xt-headfoot-bg);
+  padding: var(--xt-flow) var(--xt-gutter);
+  font-size: var(--xt-step--1);
+  line-height: var(--xt-lh-looser);
+}
+.xt-global a { color: var(--xt-headfoot-link); text-decoration-color: var(--xt-headfoot-line); opacity: .8; }
+.xt-global a:hover, .xt-global a:focus-visible { opacity: 1; color: var(--xt-headfoot-link); text-decoration-color: var(--xt-headfoot); }
+
+.xt-masthead { display: flex; justify-content: space-between; align-items: center; gap: var(--xt-lh-body); flex-wrap: wrap; }
+.xt-masthead nav { display: flex; gap: .25em; align-items: center; }
+
+.xt-logo {
+  font-family: var(--xt-font-h1);
+  font-size: var(--xt-step-4);
+  font-weight: 900;
+  font-variation-settings: "opsz" 52;
+  font-size-adjust: var(--xt-xh-display);
+  line-height: 1;
+}
+.xt-logo a { text-decoration: none; opacity: .9; }
+
+/* 書脊：main 自己是紅色，左內距由 clamp 給；.xt-page 蓋回紙色 */
+.xt-main {
+  flex-grow: 999;
+  display: flex;
+  background: var(--xt-spine-bg);
+  padding-inline-start: clamp(1vw, -17.1892rem + 24.3243vw, 10vw);
+}
+.xt-page {
+  flex-grow: 1;
+  max-inline-size: 100%;
+  background: var(--xt-page-bg);
+  color: var(--xt-page);
+  padding-block: calc(var(--xt-lh-body) * 2);
+}
+
+.xt-intro { font-size: var(--xt-step-4); line-height: var(--xt-lh-h2); max-inline-size: calc(36 * var(--xt-step-2)); margin-block-end: calc(var(--xt-lh-body) * 2); }
+
+/* with-sidebar（原站 485～502）＋ 容器查詢拿掉分隔線（1122～1137） */
+.xt-archive { display: flex; flex-wrap: wrap; container: xt-archive / inline-size; }
+.xt-archive > .xt-main-col {
+  flex-basis: 0; flex-grow: 999; min-inline-size: 16rem;
+  border-block-start: 1px solid var(--xt-line);
+  border-inline-end: 1px solid var(--xt-line);
+  padding-block: var(--xt-lh-body);
+  padding-inline-end: 2.5%;
+  margin-inline-start: 2.5%;
+}
+.xt-archive > .xt-side {
+  flex-basis: 33.3%; flex-grow: 1; min-inline-size: 12rem;
+  border-block-start: 1px solid var(--xt-line);
+  padding-block: var(--xt-lh-body);
+  padding-inline-start: 2.5%;
+  margin-inline-end: 2.5%;
+}
+@container xt-archive (width < 29.5rem) {
+  .xt-archive > .xt-main-col { border-inline-end: none; padding-inline-end: 0; margin-inline-end: 2.5%; }
+  .xt-archive > .xt-side { margin-inline-start: 2.5%; padding-inline-start: 0; }
+}
+
+/* 旁注：60rem 以上掛到版心右側 */
+.xt-aside-group { position: relative; }
+.xt-aside-group aside {
+  font-family: var(--xt-font-cond);
+  font-stretch: 85%;
+  color: var(--xt-note);
+  margin-block: var(--xt-lh-body);
+}
+.xt-aside-group aside p { padding-inline-start: .5em; border-inline-start: 2px solid var(--xt-line); font-size: var(--xt-step--1); line-height: var(--xt-lh-looser); }
+@media (min-width: 60rem) {
+  .xt-aside-group aside {
+    position: absolute; inset-block-start: 0;
+    inline-size: var(--xt-marginalia);
+    inset-inline-end: calc((var(--xt-marginalia) + .5vw) * -1);
+    margin-block-start: calc(var(--xt-lh-body) / 4);
+  }
+}
+
+.xt-footer { padding-block-end: var(--xt-lh-body); }
+.xt-footer .xt-icons { display: flex; gap: .5em; flex-wrap: wrap; }

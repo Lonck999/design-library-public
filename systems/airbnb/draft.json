@@ -1,0 +1,526 @@
+{
+  "slug": "airbnb",
+  "source": {
+    "url": "https://api.example.com/",
+    "title": "Airbnb | 度假屋、小木屋、海邊房源等",
+    "capturedAt": "2026-11-11T19:18:38.509Z",
+    "style": "spring-eased",
+    "note": "spring-eased 第2份：彈簧曲線是 :root 上有名字的 token 矩陣（速度×回彈），與 settle-curve（散寫於工具類/inline、token 是我收斂的）互補"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-11-11T19:23:15.674Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "light",
+    "pageBackground": "#FFFFFF",
+    "pageBackgroundFrom": "body",
+    "pageBackgroundImage": "none",
+    "pageInk": "#222222",
+    "bodyContrast": 15.91
+  },
+  "palette": [
+    {
+      "hex": "#F7F7F7",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 96.9
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 936,
+      "contrastOnPageBg": 1.07,
+      "isNeutral": true
+    },
+    {
+      "hex": "#222222",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 13.3
+      },
+      "usedAs": [
+        "background",
+        "text"
+      ],
+      "weight": 580,
+      "contrastOnPageBg": 15.91,
+      "isNeutral": true
+    },
+    {
+      "hex": "#6C6C6C",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 42.4
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 270,
+      "contrastOnPageBg": 5.25,
+      "isNeutral": true
+    },
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 56,
+      "contrastOnPageBg": 1,
+      "isNeutral": true
+    },
+    {
+      "hex": "#DDDDDD",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 86.7
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 5,
+      "contrastOnPageBg": 1.36,
+      "isNeutral": true
+    },
+    {
+      "hex": "#EBEBEB",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 92.2
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 5,
+      "contrastOnPageBg": 1.19,
+      "isNeutral": true
+    },
+    {
+      "hex": "#F2F2F2",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 94.9
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 3,
+      "contrastOnPageBg": 1.12,
+      "isNeutral": true
+    },
+    {
+      "hex": "#DA1249",
+      "hsl": {
+        "h": 344,
+        "s": 84.7,
+        "l": 46.3
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 2,
+      "contrastOnPageBg": 5.04,
+      "isNeutral": false
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#DA1249",
+      "hsl": {
+        "h": 344,
+        "s": 84.7,
+        "l": 46.3
+      },
+      "usedAs": [
+        "background"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "\"Airbnb Cereal VF\", Circular, -apple-system, \"system-ui\", Roboto, \"Helvetica Neue\", sans-serif",
+    "monoStack": null,
+    "allStacks": [
+      {
+        "stack": "\"Airbnb Cereal VF\", Circular, -apple-system, \"system-ui\", Roboto, \"Helvetica Neue\", sans-serif",
+        "count": 82
+      }
+    ],
+    "elements": {
+      "h2": {
+        "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, \"system-ui\", Roboto, \"Helvetica Neue\", sans-serif",
+        "fontSize": "22px",
+        "fontWeight": "500",
+        "lineHeight": "26px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.18
+      },
+      "h3": {
+        "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, \"system-ui\", Roboto, \"Helvetica Neue\", sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "18px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.29
+      },
+      "a": {
+        "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, \"system-ui\", Roboto, \"Helvetica Neue\", sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "18px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.29
+      },
+      "button": {
+        "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, \"system-ui\", Roboto, \"Helvetica Neue\", sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "18px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.29
+      },
+      "li": {
+        "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, \"system-ui\", Roboto, \"Helvetica Neue\", sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20.02px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.43
+      },
+      "body": {
+        "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, \"system-ui\", Roboto, \"Helvetica Neue\", sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20.02px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.43
+      }
+    }
+  },
+  "spacing": {
+    "base": 4,
+    "baseConfidence": 0.55,
+    "steps": [
+      2,
+      4,
+      8,
+      10,
+      11,
+      12,
+      15,
+      16,
+      24,
+      48
+    ],
+    "sampleCount": 12,
+    "sampleWeight": 64,
+    "measured": true,
+    "containerMaxWidth": 1380
+  },
+  "radius": {
+    "base": 4,
+    "baseConfidence": 0.99,
+    "steps": [
+      0,
+      4,
+      8,
+      12,
+      32,
+      50
+    ],
+    "sampleCount": 6,
+    "sampleWeight": 320,
+    "measured": true,
+    "hasPill": true,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [],
+    "cards": []
+  },
+  "signature": {
+    "notes": [
+      "hover/active 有位移或縮放（實體按壓感）",
+      "原站有 30 組自訂 CSS 動畫（kf-s0j3wl, kf-h0qfv9, kf-1qnooym, kf-14dwuik, kf-12tey57, kf-uo7jbc, kf-ogm7kb, kf-1ma8klo, kf-aozddt, kf-ng66tb, kf-1i1njk0, kf-17sxjk4, kf-1c30mo4, kf-1kfidyc, kf-ye8ntg, kf-slu2u8, kf-vzf8zx, kf-15xg541, kf-1dhnwt1, kf-mbjk4k, kf-1if0uhs, kf-fdfy4n, kf-15hj99a, kf-8a1ptl, kf-1yga91q, kf-di9uyu, kf-1lqhvtr, kf-mpuv5h, kf-1p3inxi, kf-15cs9sp）——可完整複製，務必寫進特徵 CSS",
+      "⚠ 捲動觸發動畫用 IntersectionObserver（JS）——CSS 抓不到觸發邏輯，只能抓到終點樣式",
+      "⚠ 頁面含 canvas/video（0/4）——那是程式繪圖或影片，不是設計系統的一部分",
+      "存在全圓角（pill）元件"
+    ],
+    "css": {
+      "shadows": [
+        "color(srgb 0 0 0 / 0.02) 0px 0px 0px 1px, color(srgb 0 0 0 / 0.1) 0px 8px 24px 0px"
+      ],
+      "transitions": [
+        "text-decoration-thickness, box-shadow, background-color | 0.3s, 0.3s, 0.3s | cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1)",
+        "transform | 0.25s | cubic-bezier(0.2, 0, 0, 1)",
+        "box-shadow, transform, color | 0.2s, 0.1s, 0.1s | cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0, 0, 1, 1)",
+        "box-shadow, transform, background-color, border-color, color | 0.2s, 0.25s, 0.3s, 0.3s, 0.3s | cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1)"
+      ],
+      "interactionStates": [
+        {
+          "selector": ".dir.atm_70_1majrtb_1s76pf2:has(input:focus-visible)",
+          "declarations": {
+            "box-shadow": "0 0 0 2px var(--palette-bg-primary),0 0 0 4px var(--palette-text-primary)"
+          }
+        },
+        {
+          "selector": ".dir.atm_70_1l64qlu_1s76pf2:has(input:focus-visible)",
+          "declarations": {
+            "box-shadow": "0 0 0 2px var(--palette-grey0),0 0 0 4px var(--palette-grey1000)"
+          }
+        },
+        {
+          "selector": "a:focus-visible .atm_7l_oouaqw_p1rsue",
+          "declarations": {
+            "color": "var(--palette-always-white)"
+          }
+        },
+        {
+          "selector": ".profile-card-radio-input:focus-visible + .atm_kd_dzrex9_dh72ee",
+          "declarations": {
+            "outline-color": "",
+            "outline-style": "",
+            "outline-width": ""
+          }
+        },
+        {
+          "selector": ".profile-card-radio-input:focus-visible + .atm_kh_yh40bf_dh72ee",
+          "declarations": {
+            "outline-offset": "2px"
+          }
+        },
+        {
+          "selector": ".atm_kd_glywfm_1208ska:focus-visible + [data-star]",
+          "declarations": {
+            "outline-color": "initial",
+            "outline-style": "none",
+            "outline-width": "initial"
+          }
+        },
+        {
+          "selector": ".dir.atm_5j_ftgil2_1208ska:focus-visible + [data-star]",
+          "declarations": {
+            "border-top-left-radius": "8px",
+            "border-top-right-radius": "8px",
+            "border-bottom-right-radius": "8px",
+            "border-bottom-left-radius": "8px"
+          }
+        },
+        {
+          "selector": ".dir.atm_70_vxques_1208ska:focus-visible + [data-star]",
+          "declarations": {
+            "box-shadow": "0 0 0 2px var(--palette-grey0),0 0 0 4px var(--palette-border-primary)"
+          }
+        },
+        {
+          "selector": ".dir.atm_70_j3k4o4_i99l5g.atm_70_j3k4o4_i99l5g.atm_70_j3k4o4_i99l5g:has(input:focus-visible)",
+          "declarations": {
+            "box-shadow": "0 0 0 1px var(--palette-border-tertiary) inset,0 0 0 2px var(--palette-bg-primary),0 0 0 4px var(--p"
+          }
+        },
+        {
+          "selector": ".dir.atm_70_akqjgf_i99l5g.atm_70_akqjgf_i99l5g.atm_70_akqjgf_i99l5g:has(input:focus-visible)",
+          "declarations": {
+            "box-shadow": "0 0 0 1px var(--palette-border-tertiary-selected) inset,0 0 0 2px var(--palette-bg-primary),0 0 0 4p"
+          }
+        },
+        {
+          "selector": ".dir.atm_26_vjbwx7_1bfmnna:not(:disabled):hover + [data-toggle]",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": ""
+          }
+        },
+        {
+          "selector": ".atm_7l_14zl091_1bfmnna:not(:disabled):hover + [data-toggle]",
+          "declarations": {
+            "color": "var(--palette-grey1000)"
+          }
+        },
+        {
+          "selector": ".dir.atm_26_16bqp6e_1bfmnna:not(:disabled):hover + [data-toggle]",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": ""
+          }
+        },
+        {
+          "selector": ".atm_7l_1unxc8z_1bfmnna:not(:disabled):hover + [data-toggle]",
+          "declarations": {
+            "color": "var(--palette-grey0)"
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "kf-s0j3wl",
+          "css": "@keyframes kf-s0j3wl { \n  0% { height: var(--container_height-from); width: var(--container_width-from); }\n  100% { height: var(--container_height-to); width: var(--container_width-to); }\n}"
+        },
+        {
+          "name": "kf-h0qfv9",
+          "css": "@keyframes kf-h0qfv9 { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}"
+        },
+        {
+          "name": "kf-1qnooym",
+          "css": "@keyframes kf-1qnooym { \n  0% { filter: var(--slide-up-from-bottom_source_screen_in_scrim_from,brightness(0.6)); opacity: var(--slide-up-from-bottom_source_screen_in_from_opacity,1); scale: var(--slide-up-from-bottom_source_screen_in_from_scale,0.952); translate: var(--slide-up-from-bottom_source_screen_in_from_x,0%) var(--slide-up-from-bottom_source_screen_in_from_y,0%); }\n  0% { opacity: var(--slide-up-from-bottom_source_screen_in_from_opacity,1); }\n  100% { opacity: var(--slide-up-from-bottom_source_screen_in_to_opacity,1); }\n  100% { filter: var(--slide-up-from-bottom_source_screen_in_scrim_to,brightness(1)); opacity: var(--slide-up-from-bottom_source_screen_in_to_opacity,1); scale: var(--slide-up-from-bottom_source_screen_in_to_scale,1); translate: var(--slide-up-from-bottom_source_screen_in_to_x,0%) var(--slide-up-from-bottom_source_screen_in_to_y,0%); }\n}"
+        },
+        {
+          "name": "kf-14dwuik",
+          "css": "@keyframes kf-14dwuik { \n  0% { filter: var(--slide-up-from-bottom_source_screen_out_scrim_from,brightness(1)); opacity: var(--slide-up-from-bottom_source_screen_out_from_opacity,1); scale: var(--slide-up-from-bottom_source_screen_out_from_scale,1); translate: var(--slide-up-from-bottom_source_screen_out_from_x,0%) var(--slide-up-from-bottom_source_screen_out_from_y,0%); }\n  0% { opacity: var(--slide-up-from-bottom_source_screen_out_from_opacity,1); }\n  100% { opacity: var(--slide-up-from-bottom_source_screen_out_to_opacity,1); }\n  100% { filter: var(--slide-up-from-bottom_source_screen_out_scrim_to,brightness(0.6)); opacity: var(--slide-up-from-bottom_source_screen_out_to_opacity,1); scale: var(--slide-up-from-bottom_source_screen_out_to_scale,0.952); translate: var(--slide-up-from-bottom_source_screen_out_to_x,0%) var(--slide-up-from-bottom_source_screen_out_to_y,0%); }\n}"
+        },
+        {
+          "name": "kf-12tey57",
+          "css": "@keyframes kf-12tey57 { \n  0% { opacity: 0; }\n  18% { opacity: 1; }\n}"
+        },
+        {
+          "name": "kf-uo7jbc",
+          "css": "@keyframes kf-uo7jbc { \n  0% { transform: rotateY(0deg); }\n  50% { transform: rotateY(90deg); }\n  100% { transform: rotateY(180deg); }\n}"
+        },
+        {
+          "name": "kf-ogm7kb",
+          "css": "@keyframes kf-ogm7kb { \n  100% { outline-offset: -3px; }\n}"
+        },
+        {
+          "name": "kf-1ma8klo",
+          "css": "@keyframes kf-1ma8klo { \n  0% { outline-width: 12px; }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": ".dir.atm_p_1wq8rtk",
+          "animation": "0.4s ease 0s 1 normal none running kf-s0j3wl"
+        },
+        {
+          "selector": ".dir.atm_p_1e2waxf",
+          "animation": "kf-h0qfv9 250ms var(--motion-linear-curve-animation-timing-function)"
+        },
+        {
+          "selector": ".dir.atm_p_mgvkau",
+          "animation": "kf-1qnooym var(--slide-up-from-bottom_source_screen_in_duration,var(--slide-up-from-bottom_duration,500ms)) var(--slide-up-from-bottom_source_screen_in_easing,v"
+        },
+        {
+          "selector": ".dir.atm_p_ob30r8",
+          "animation": "kf-14dwuik var(--slide-up-from-bottom_source_screen_out_duration,var(--slide-up-from-bottom_duration,500ms)) var(--slide-up-from-bottom_source_screen_out_easing"
+        },
+        {
+          "selector": ".dir.atm_p_6fcykb",
+          "animation": "100ms var(--motion-linear-curve-animation-timing-function) both kf-h0qfv9"
+        },
+        {
+          "selector": ".dir.atm_p_1bk8ns5",
+          "animation": "kf-1c30mo4 0.25s var(--motion-enter-curve-animation-timing-function) both"
+        },
+        {
+          "selector": ".dir.atm_p_uri1hq",
+          "animation": "kf-h0qfv9 200ms var(--motion-linear-curve-animation-timing-function) calc(var(--wallet-network-start) + 90ms) both,kf-olng90 var(--wallet-soft-bounce-duration) "
+        },
+        {
+          "selector": ".dir.atm_p_1o53rhh",
+          "animation": "kf-h0qfv9 200ms var(--motion-enter-curve-animation-timing-function)"
+        },
+        {
+          "selector": ".dir.atm_p_1iwedr1",
+          "animation": "kf-h0qfv9 400ms var(--motion-linear-curve-animation-timing-function) 1000ms both"
+        },
+        {
+          "selector": ".dir.atm_p_1yfs93c",
+          "animation": "kf-h0qfv9 400ms var(--motion-linear-curve-animation-timing-function) 750ms both"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 30,
+      "frameworkKeyframes": 0,
+      "jsLibs": [],
+      "svgCount": 30,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 647,
+    "colorVars": {
+      "--elevation-sharp-edge-background": "rgba(0,0,0,0.08)",
+      "--material-backgrounds-extra-thin-background-color": "rgba(218,218,218,0.40)",
+      "--material-backgrounds-thin-background-color": "rgba(240,240,240,0.50)",
+      "--material-backgrounds-regular-background-color": "rgba(250,250,250,0.72)",
+      "--material-backgrounds-thick-background-color": "rgba(240,240,240,0.86)",
+      "--material-backgrounds-extra-thick-background-color": "rgba(255,255,255,0.925)",
+      "--palette-black": "#000000",
+      "--palette-hof": "#222222",
+      "--palette-foggy": "#6A6A6A",
+      "--palette-bobo": "#B0B0B0",
+      "--palette-deco": "#DDDDDD",
+      "--palette-bebe": "#EBEBEB",
+      "--palette-faint": "#F7F7F7",
+      "--palette-white": "#FFFFFF",
+      "--palette-arches": "#C13515",
+      "--palette-arches2": "#B32505",
+      "--palette-arches12": "#FFF8F6",
+      "--palette-ondo": "#E07912",
+      "--palette-spruce": "#008A05",
+      "--palette-rausch": "#FF385C",
+      "--palette-product-rausch": "#E00B41",
+      "--palette-plus": "#92174D",
+      "--palette-luxe": "#222222",
+      "--palette-bg-primary": "#FFFFFF",
+      "--palette-bg-primary-disabled": "#F2F2F2",
+      "--palette-bg-primary-hover": "#F7F7F7",
+      "--palette-bg-primary-selected": "#F7F7F7",
+      "--palette-bg-primary-error": "#FFF5F3",
+      "--palette-bg-primary-core": "#FF385C",
+      "--palette-bg-primary-luxe": "#222222",
+      "--palette-bg-primary-plus": "#92174D",
+      "--palette-bg-primary-inverse": "#222222",
+      "--palette-bg-primary-inverse-hover": "#3F3F3F",
+      "--palette-bg-primary-inverse-disabled": "#DDDDDD",
+      "--palette-bg-primary-inverse-error": "#C13515",
+      "--palette-bg-primary-inverse-error-hover": "#A3150F",
+      "--palette-bg-secondary": "#F7F7F7",
+      "--palette-bg-tertiary-legacy": "#8C8C8C",
+      "--palette-bg-tertiary": "#EBEBEB",
+      "--palette-bg-tertiary-hover": "#6C6C6C"
+    }
+  },
+  "warnings": [
+    "沒抓到按鈕樣本，按鈕 token 需人工判讀截圖",
+    "沒抓到卡片樣本",
+    "間距基數 4px 信心偏低（0.55，樣本 12 個 / 加權 64），尺標可能不規則"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

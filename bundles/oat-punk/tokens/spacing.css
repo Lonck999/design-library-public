@@ -1,0 +1,144 @@
+/* ==========================================================
+   Oat Punk — Spacing / Radius / Shadow
+
+   ⚠ 圓角全部 0。沒有 2px，沒有 4px。
+
+     硬邊是這套系統的骨架。一有圓角就會軟掉，
+     整個「麥克筆直接寫在紙上」的調性就沒了。
+
+     唯一的例外是極少數的狀態徽章可以用 pill。
+   ========================================================== */
+
+:root {
+  /* 原站實測基數 8 —— `間距.common` 第 1 名 `{"value":"8","count":116}`，
+     116 個樣本，遠高於第 2 名的 1.6（36 個）。這個基數很扎實。 */
+  --space-xxs: 4px;
+  --space-xs:  6px;    /* 原站實測 6px ×12（導覽按鈕的上下內距） */
+  --space-sm:  8px;    /* ← 基數 */
+  --space-md:  12px;   /* 原站實測 12px ×2（tertiary 按鈕上下內距） */
+  --space-lg:  16px;   /* 原站實測 16px ×18 */
+  --space-xl:  24px;   /* 原站實測 24px ×6（Show more 按鈕左右內距） */
+  --space-xxl: 32px;
+  --space-3xl: 48px;
+  --space-4xl: 64px;
+  --space-5xl: 96px;
+
+  /* ⚠ 原站實測 containerMaxWidth 是 **1399px**（≈ 1440 減去捲軸），
+     也就是原站的內容區**幾乎是滿版的**（page-patterns 四頁全部 100%）。
+     本 bundle 收在 1200px 是**刻意的取捨**：
+     Oatly 有大量滿版圖片撐場，1399px 的純文字行寬會讀不下去。
+     要完全對齊原站請改成 1399px。 */
+  --container-max:  1200px;
+  --container-text: 720px;
+  --site-container-max: 1399px;   /* 原站實測值，備查 */
+
+  /* ---------- 圓角：全部 0 ---------- */
+  --radius-none: 0;
+  --radius-sm:   0;
+  --radius-md:   0;
+  --radius-lg:   0;
+  --radius-xl:   0;
+  --radius-pill: 9999px;   /* 只給狀態徽章 */
+
+  /* ---------- 線寬 ---------- */
+  --line-base:  1px;
+  --line-bold:  2px;
+  --line-nav:   8px;    /* 導覽按鈕的粗白邊 */
+
+  --touch-min: 44px;
+}
+
+/* ==========================================================
+   版面
+   ========================================================== */
+.ds-container {
+  max-width: var(--container-max);
+  margin-left: auto; margin-right: auto;
+  padding: 0 var(--space-lg);
+}
+/* ⚠ 要重寫 margin。單獨改 max-width 不會重新置中。 */
+.ds-container--text {
+  max-width: var(--container-text);
+  margin-left: auto; margin-right: auto;
+}
+
+.ds-stack { display: grid; gap: var(--space-lg); }
+/* ⚠ align-items 用 stretch 而不是 center。
+   這套系統的按鈕有硬陰影，高度不一致時陰影底邊會參差不齊，
+   比一般 UI 更明顯。stretch 讓同一列的元件自動等高。 */
+.ds-row   { display: flex; align-items: stretch; gap: var(--space-md); flex-wrap: wrap; }
+.ds-row--center { align-items: center; }
+
+/* ⚠ 2026-08-29 更正：舊註解寫「原站實測三個尺寸都是 3 欄，欄數固定」。
+
+   複驗 probe-responsive 的原始資料後發現**這個結論取樣取錯了對象**：
+   那個 3 欄的選擇器是 `ul.BrowserFooter_LinkList__yugME`
+   —— 是**頁尾的連結清單**，不是內容區的卡片格線。
+   探針挑的是「頁面上欄數最多的那個容器」，剛好挑到頁尾。
+
+   所以「欄數固定不隨斷點改變」這件事，實測資料只證明了
+   **頁尾連結清單**在 390 / 768 / 1440 都是 3 欄，
+   **沒有**證明內容卡片格線也是。⚠ 不要拿它做全稱推論（G-7）。
+
+   真正有原站依據的是卡片尺寸：10 個卡片樣本量到 303 與 643 兩種寬度
+   （303×303、303×643、643×303、643×643、643×983），
+   643 ≈ 303×2 + 37 —— 這是一個 **2 欄基準、大卡佔雙欄**的格線。
+   本 bundle 用 auto-fit minmax(260px) 讓它自己流動，
+   在 1200px 容器下會排 3～4 欄，是**刻意的簡化**，不是原站值。 */
+.ds-cards {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* 想要更接近原站的「大卡佔雙欄」節奏時掛這個修飾詞 */
+.ds-cards--wide { grid-column: span 2; }
+
+/* ⚠ 只設上下 padding，不要用 `padding: X 0` 簡寫。
+
+   簡寫會把左右內距一併設成 0 —— 同時掛 .ds-section 與 .ds-container
+   的元素，container 的左右內距會被覆蓋掉，內容直接貼到視窗邊緣
+   （首頁範例的 hero 與卡片區實測到）。
+
+   兩個 class 各管各的軸向，才能安全組合。 */
+.ds-section { padding-top: var(--space-5xl); padding-bottom: var(--space-5xl); }
+
+/* ==========================================================
+   斷點（probe-responsive 實測，2026-08-29）
+
+   原站 CSS 宣告 8 個斷點（依規則數）：
+     min-768px(250) / max-767px(60) / min-992px(33) / max-576px(31)
+     max-1199px(12) / max-768px(12) / max-1439px(9) / min-1200px(7)
+
+   **實測真的會換版的只有一個交界**：
+     767px → h1 字級 28px → 32px
+     768px → h1 字級 28px → 32px
+   （前後 1px 都量到變化，是同一個 768px 交界的兩側）
+
+   三個視窗的實測值：
+     @390px  主容器 100% / h1 28px / nav **隱藏** / 溢出 0%
+     @768px  主容器 100% / h1 32px / nav **隱藏** / 溢出 0%
+     @1440px 主容器 100% / h1 32px / nav **隱藏** / 溢出 0%
+
+   ⚠ 兩個「nav 隱藏」的注意事項：
+     1. 三個尺寸的 nav 都是隱藏的 —— 連 1440px 也是。
+        Oatly 桌機版的主導覽藏在漢堡選單後面，不是常駐橫列。
+     2. 但 page-patterns 又量到 nav 126px `sticky`。
+        兩者不衝突：**存在且佔位（sticky 126px），但視覺上收起來**。
+
+   本 bundle 用 640px 一個斷點（縮字級 + 收窄 padding + 減細白邊），
+   **跟原站的 768px 不同**。理由：原站的 h1 只從 28 變 32px（+14%），
+   本 bundle 的 --text-display 從 48 變 34px（-29%），
+   變化幅度大得多，所以要更早開始收。
+   ⚠ 這是刻意不對齊，不是漏掉。
+   ========================================================== */
+@media (max-width: 640px) {
+  :root { --space-5xl: 56px; --line-nav: 5px; }
+  .ds-container { padding: 0 var(--space-md); }
+}
+
+/* ⚠ 原站的 768px 交界（h1 28→32px）**不能寫在這支檔案裡** ——
+   styles.css 的 import 順序是 spacing → typography，
+   typography.css 的 `:root { --text-h1: 30px }` 會蓋掉這裡的 media query
+   （兩者特異性相同，後載入的贏）。
+   該規則已放在 tokens/typography.css 的檔尾。 */

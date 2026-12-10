@@ -1,0 +1,108 @@
+/* ============================================================
+   LaTeX Manuscript — 主入口
+   LaTeX 文稿排版慣例的設計系統
+
+   拆解自 https://latex.vercel.app/（LaTeX.css，2026-09-21 擷取）
+   風格分類：typeset-flow（Library 第 2 份）
+
+   ============================================================
+   🔴 這份跟 typeset-flow（gwern）的分工
+
+   兩份同屬 typeset-flow，但抓的是這個分類的不同半邊：
+
+   | | typeset-flow（gwern.net）| 本份（LaTeX.css）|
+   |---|---|---|
+   | 核心 | OpenType 特性 token 化 | **斷行與對齊的規則** |
+   | 具體 | onum / smcp / ss01 切換 | justify + hyphens 成對開關 |
+   | 版面 | 70ch，側註凸出右緣 | 80ch，側註浮到**版心外** |
+   | 段落 | 首行縮排 1.75em | 首行縮排 1.463rem（LaTeX 12pt 原值）|
+   | 特有 | 舊體數字全站整批換 | **定理/定義/證明環境**、booktabs 表格、列印 |
+
+   實測互補性（本 repo 全庫 44 個 bundle）：
+       text-align: justify → 0 個
+       hyphens: auto       → 0 個
+   一行可重跑：
+       grep -rl "hyphens: *auto" bundles --include='*.css'
+
+   ============================================================
+   🔴 兩個旋鈕是一組的，不要只開一個
+
+       --lx-justify: justify;   ← 兩端對齊
+       --lx-hyphens: auto;      ← 自動斷字
+
+   只開 justify 不開 hyphens → 長單字撐開字距，出現「河流」
+   只開 hyphens 不開 justify → 右緣本來就參差，斷字白白增加閱讀成本
+
+   LaTeX 之所以看起來整齊，是因為兩件事一起做。
+   要關就兩個一起關（改成 left / none）。
+
+   ============================================================
+   🔴 字型特性會靜默消失 —— 這是第二次踩到
+
+   原站宣告 `.author { font-variant-caps: small-caps }`，
+   但**原站自己的 Libertinus woff2 沒有 smcp**
+   （實測只剩 cpsp/kern/mark/mkmk）。
+   瀏覽器於是用「縮小的大寫字母」合成假小型大寫 ——
+   筆畫比正文細、字腔比例不對，而且不報錯。
+
+   本 bundle 從上游 Libertinus 7.051 OTF 自行 subset，
+   `--layout-features` 明確保留 smcp/c2sc/onum/tnum/…
+   驗證腳本（讀 GSUB 表，不是看檔案存不存在）：
+
+       scripts/verify-otf-features.py bundles/latex-manuscript/assets/fonts
+
+   👉 完整經過見 tokens/fonts.css 檔頭。
+
+   ============================================================
+   匯入順序
+
+   1. tokens/colors.css   紙、墨、線（最不重要的一層）
+   2. tokens/fonts.css    🔴 字型 + 四個排版行為旋鈕（核心）
+   3. tokens/scale.css    尺標（rem 版面 / em 正文，嚴格分開）
+   4. components/layout.css      版心、float 側註、折疊、列印
+   5. components/components.css  正文流、文稿環境、表格、UI
+   6. components/motion.css      特徵層（只有狀態回饋，紙不會動）
+
+   ⚠️ 順序有意義：後面的檔案會用到前面定義的變數。
+   本 bundle **不用 @layer**（那是 cascade-layered 的識別度），
+   覆蓋關係就是匯入順序 + 特異性。
+   ============================================================ */
+
+@import url('tokens/colors.css');
+@import url('tokens/fonts.css');
+@import url('tokens/scale.css');
+@import url('components/layout.css');
+@import url('components/components.css');
+@import url('components/motion.css');
+
+/* ---------- 基底 ---------- */
+
+html {
+  font-size: 100%;
+  /* 🔴 讓瀏覽器知道這是深淺都支援的頁面 —— 捲軸與表單控制項才會跟著翻 */
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--lx-paper);
+  color: var(--lx-ink);
+  font-family: var(--lx-font-serif);
+  font-size: var(--lx-size-body);
+  line-height: var(--lx-leading-body);
+  /* 🔴 hyphens 放在 body 而不只是 .lx-prose：
+     原站也這麼做，因為側註、圖說、腳註都在 .lx-prose 之外，
+     那些地方一樣需要斷字（欄寬更窄，更需要）。*/
+  hyphens: var(--lx-hyphens);
+  -webkit-hyphens: var(--lx-hyphens);
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-variant-ligatures: var(--lx-ligatures);
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}

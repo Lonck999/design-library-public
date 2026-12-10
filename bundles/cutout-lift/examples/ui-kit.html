@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutout Lift — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 例頁專用（不屬於 bundle） */
+  .kit-head { padding-block: 56px 32px; display: grid; gap: 16px; }
+  .kit-head p { max-inline-size: 60ch; color: var(--cl-faint-ink); }
+  .kit-head code, .kit-p code { font: 14px/1 ui-monospace, Menlo, monospace; background: var(--cl-wash-1); padding: 2px 5px; border-radius: 4px; color: var(--cl-ink); }
+  .kit-h { margin: 64px 0 8px; }
+  .kit-p { margin: 0 0 24px; max-inline-size: 66ch; color: var(--cl-faint-ink); }
+  .kit-planks { display: grid; gap: 24px; }
+  /* ❌ 對照組（只在例頁，不屬於 bundle）：同參數，兩種錯寫法 */
+  .kit-compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .kit-compare > figure { margin: 0; display: grid; gap: 12px; justify-items: center; padding: 32px 32px 24px; background: var(--cl-white); align-content: start; }
+  .kit-compare figcaption { font-size: 14px; line-height: 22px; justify-self: stretch; }
+  .kit-compare .cl-stack { inline-size: 100%; }
+  .kit-compare figcaption b { display: block; font-weight: 500; }
+  .kit-compare figcaption span { color: var(--cl-faint-ink); }
+  /* 對照區把影子加深：預設 .1 在縮圖裡三格看不出差別 */
+  .kit-compare { --cl-cast-color: rgb(0 0 0 / .35); }
+  .kit-boxshadow { box-shadow: 0 16px 32px rgb(0 0 0 / .35); }
+  .kit-perlayer .cl-stack__layer { filter: drop-shadow(0 16px 32px rgb(0 0 0 / .35)); }
+  .kit-buttons { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 32px 24px; background: var(--cl-white); }
+  .kit-nav { display: inline-flex; align-items: center; gap: 12px; margin-inline-start: auto; padding-inline-start: 16px; border-inline-start: 1px solid var(--cl-border-faint); font-size: 14px; color: var(--cl-faint-ink); }
+  @media (max-width: 900px) { .kit-compare { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="cl-skip" href="#main">跳至主要內容</a>
+<main id="main" class="cl-container">
+  <header class="kit-head">
+    <h1>Cutout Lift</h1>
+    <p>去背的產品 UI 不放進卡片框，直接疊在白色 plank 上；影子寫在包住它的那層 <code>filter: drop-shadow()</code>，所以影子沿著圖的剪影走，圖檔透明的那一側不會出現方影。拆解自 <a class="cl-link" href="https://api.example.com">dropbox.com</a> 首頁（擷取 2026-11-10）。</p>
+    <p><a class="cl-btn" href="#planks">免費試用 Dropbox<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8.7 2.3 14.4 8l-5.7 5.7-1.4-1.4L10.6 9H2V7h8.6L7.3 3.7z"/></svg></a></p>
+  </header>
+
+  <h2 class="kit-h" id="planks">Planks</h2>
+  <p class="kit-p">左文右圖。右邊一張是去背 PNG（alpha=0 佔 45%），一組是 DOM 疊三層 —— 兩種影子都只有一道，都寫在外層。</p>
+  <div class="kit-planks">
+    <section class="cl-plank" data-cl-probe="png">
+      <div class="cl-plank__copy">
+        <p class="cl-eyebrow">安全分享</p>
+        <h2>自己決定誰能看、誰能改</h2>
+        <p>設定連結到期日、密碼與下載權限，檔案離開你的手上之後仍然由你控制。</p>
+        <a class="cl-btn cl-btn--outline" href="#">了解分享設定<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8.7 2.3 14.4 8l-5.7 5.7-1.4-1.4L10.6 9H2V7h8.6L7.3 3.7z"/></svg></a>
+      </div>
+      <div class="cl-plank__media"><div class="cl-cutout cl-cutout--firm" data-cl-probe="png-cutout"><img src="../assets/visuals/stack.png" alt="三層錯開的分享介面：照片、分享對話框、權限選單" width="600" height="500" decoding="async"></div></div>
+    </section>
+
+    <section class="cl-plank" data-cl-probe="dom">
+      <div class="cl-plank__copy">
+        <p class="cl-eyebrow">DOM 版</p>
+        <h2>不用圖片也一樣</h2>
+        <p>三層用 grid 疊在同一格再錯開位置；每一層只有底色和圓角，影子仍然只有外層那一道。</p>
+      </div>
+      <div class="cl-plank__media"><div class="cl-cutout" data-cl-probe="dom-cutout"><div class="cl-stack" role="img" aria-label="分享對話框示意"><div class="cl-stack__layer cl-stack__layer--photo"></div><div class="cl-stack__layer cl-stack__layer--dialog"><div class="cl-fake"><div class="cl-fake__title">分享「秋季提案」</div><div class="cl-fake__field">輸入名稱或 email</div><div class="cl-fake__row"><span class="cl-fake__dot"></span>Lin</div><div class="cl-fake__row"><span class="cl-fake__dot"></span>Chen</div><div class="cl-fake__row"><span class="cl-fake__dot"></span>Wu</div></div></div><div class="cl-stack__layer cl-stack__layer--menu"><div class="cl-fake__item" aria-current="true">可以編輯</div><div class="cl-fake__item">可以檢視</div><div class="cl-fake__item">移除</div></div></div></div></div>
+    </section>
+
+    <section class="cl-plank cl-plank--inverse" data-cl-probe="inverse">
+      <div class="cl-plank__copy">
+        <p class="cl-eyebrow" style="color: rgb(247 245 242 / .8)">反白段</p>
+        <h2>深底上不投影</h2>
+        <p>黑色的影子在 #1E1919 上看不見，只會讓剪影邊緣發髒 —— 反白 plank 裡 <code style="color:inherit;background:rgb(247 245 242/.15)">.cl-cutout</code> 的 filter 歸零。</p>
+        <a class="cl-btn cl-btn--outline" href="#">查看方案<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8.7 2.3 14.4 8l-5.7 5.7-1.4-1.4L10.6 9H2V7h8.6L7.3 3.7z"/></svg></a>
+      </div>
+      <div class="cl-plank__media"><div class="cl-cutout" data-cl-probe="inverse-cutout"><img src="../assets/visuals/stack.png" alt="" width="520" height="433" decoding="async"></div></div>
+    </section>
+  </div>
+
+  <h2 class="kit-h">為什麼一定要 drop-shadow、而且只能寫一層</h2>
+  <p class="kit-p">同一張去背圖、同樣的影子參數（加深到 .35 方便看）。<code>box-shadow</code> 沿元素的矩形框畫，透明的區域旁邊也會出現方影；把 <code>drop-shadow</code> 寫在每一層上，上層會往下層投影，疊出一圈圈髒邊。</p>
+  <div class="kit-compare" data-cl-probe="compare">
+    <figure data-cl-probe="good"><div class="cl-cutout"><div class="cl-stack" role="img" aria-label="正確：外層 drop-shadow"><div class="cl-stack__layer cl-stack__layer--photo"></div><div class="cl-stack__layer cl-stack__layer--dialog"><div class="cl-fake"><div class="cl-fake__title">分享</div><div class="cl-fake__field">email</div></div></div><div class="cl-stack__layer cl-stack__layer--menu"><div class="cl-fake__item" aria-current="true">可以編輯</div><div class="cl-fake__item">移除</div></div></div></div><figcaption><b>✅ 外層一道 drop-shadow</b><span>影子沿階梯剪影走，層與層之間乾淨</span></figcaption></figure>
+    <figure data-cl-probe="boxshadow"><div class="kit-boxshadow"><div class="cl-stack" role="img" aria-label="錯：box-shadow"><div class="cl-stack__layer cl-stack__layer--photo"></div><div class="cl-stack__layer cl-stack__layer--dialog"><div class="cl-fake"><div class="cl-fake__title">分享</div><div class="cl-fake__field">email</div></div></div><div class="cl-stack__layer cl-stack__layer--menu"><div class="cl-fake__item" aria-current="true">可以編輯</div><div class="cl-fake__item">移除</div></div></div></div><figcaption><b>❌ box-shadow</b><span>影子沿圖框畫：照片右邊明明是空的，框外照樣有一條方影</span></figcaption></figure>
+    <figure data-cl-probe="perlayer"><div class="kit-perlayer"><div class="cl-stack" role="img" aria-label="錯：每層各一道"><div class="cl-stack__layer cl-stack__layer--photo"></div><div class="cl-stack__layer cl-stack__layer--dialog"><div class="cl-fake"><div class="cl-fake__title">分享</div><div class="cl-fake__field">email</div></div></div><div class="cl-stack__layer cl-stack__layer--menu"><div class="cl-fake__item" aria-current="true">可以編輯</div><div class="cl-fake__item">移除</div></div></div></div><figcaption><b>❌ 每層各寫 drop-shadow</b><span>上層往下層投影，疊在照片與對話框上</span></figcaption></figure>
+  </div>
+
+  <h2 class="kit-h">Buttons</h2>
+  <p class="kit-p">原站 <code>.dwg-button</code>：2px 同色邊框、底色 .1s 換、focus 是 3px 的 <code>#428BFF</code> 環。</p>
+  <div class="kit-buttons" data-cl-probe="buttons">
+    <a class="cl-btn" href="#">免費試用 Dropbox<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8.7 2.3 14.4 8l-5.7 5.7-1.4-1.4L10.6 9H2V7h8.6L7.3 3.7z"/></svg></a>
+    <a class="cl-btn cl-btn--outline" href="#">購買方案<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8.7 2.3 14.4 8l-5.7 5.7-1.4-1.4L10.6 9H2V7h8.6L7.3 3.7z"/></svg></a>
+    <span class="kit-nav"><span>導覽列用（矮版、無箭頭）</span><a class="cl-btn cl-btn--nav" href="#">開始使用</a></span>
+  </div>
+
+  <p class="kit-p" style="margin-block: 48px 72px">字型：原站 Sharp Grotesk／Atlas Grotesk 為商用授權不散布，用原站堆疊自己的系統字退路。示意圖為自繪（scripts/_cl-visual-2026-11-10.py），非 Dropbox 素材。</p>
+</main>
+</body>
+</html>

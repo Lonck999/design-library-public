@@ -1,0 +1,98 @@
+/* ==========================================================
+   Umbra Ladder — Components（元件層樣式）
+   搭配 components/components.bundle.js 使用。
+
+   ⚠ 元件的「形狀與色票」都在 styles.css 與 tokens/ 裡，
+     這一支只放**元件內部的排版**（子元素間距、對齊）。
+     分開的理由：想換元件庫的人可以只丟掉這支，token 還留著。
+   ========================================================== */
+
+/* ---------- Card 內部 ---------- */
+.ul-card__kicker {
+  color: var(--ul-primary);
+  text-transform: uppercase;
+  letter-spacing: var(--ul-label-tracking);
+  margin-bottom: var(--ul-space-xs);
+}
+.ul-card__title { margin: 0 0 var(--ul-space-sm); }
+.ul-card__dek   { margin: 0 0 var(--ul-space-sm); color: var(--ul-on-surface-variant); }
+.ul-card__body  { margin: 0; }
+.ul-card__meta  {
+  margin-top: var(--ul-space-sm);
+  color: var(--ul-on-surface-variant);
+}
+/* ⚠ M3 的卡片動作區靠右——這是 Material 的慣例，
+     與左對齊的內容形成「內容讀左、動作點右」的分工。 */
+.ul-card__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ul-space-sm);
+  margin-top: var(--ul-space-md);
+}
+
+/* ---------- Field 內部 ---------- */
+.ul-field { margin-bottom: var(--ul-space-md); }
+.ul-field__label {
+  display: block;
+  margin-bottom: var(--ul-space-xs);
+  color: var(--ul-on-surface-variant);
+  letter-spacing: var(--ul-label-tracking);
+}
+.ul-field__hint {
+  margin-top: var(--ul-space-xs);
+  color: var(--ul-on-surface-variant);
+}
+
+/* ---------- List ---------- */
+.ul-list { list-style: none; padding: 0; margin: 0; }
+.ul-list__item {
+  padding: var(--ul-space-sm) var(--ul-space-md);
+  border-radius: var(--ul-corner-full);
+  margin-bottom: var(--ul-space-xs);
+}
+/* ⚠ 列表項的 hover 用色調梯升一階，不是換色。
+     實測原站 mat-mdc-list-item 選中態底色 #DAE2F9＝secondary-container。 */
+.ul-list__item:hover { background-color: var(--ul-surface-container); }
+
+/* ---------- Divider ---------- */
+.ul-divider {
+  border: none;
+  border-top: 1px solid var(--ul-outline-variant);
+  margin: var(--ul-space-md) 0;
+}
+
+/* ---------- Row ---------- */
+.ul-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ul-space-md);
+}
+.ul-row > * { flex: 1 1 240px; }
+
+/* ---------- ElevationScale（招牌展示）----------
+   六個方塊並排，看見「不透明度不變、位移與模糊在長大」。
+   ⚠ 底色刻意用 surface-0（純白），因為陰影要有夠亮的底才看得清楚。
+     放在 surface-dim 上會看不出 level1 與 level2 的差別。 */
+.ul-elev-scale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ul-space-lg);
+  padding: var(--ul-space-lg);
+}
+.ul-elev-scale__item {
+  flex: 0 0 auto;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ul-corner-md);
+  letter-spacing: var(--ul-label-tracking);
+}
+
+/* ---------- Segmented 內的按鈕 ----------
+   ⚠ 必須壓掉 .ul-btn 的膠囊圓角，否則方向性圓角會被覆蓋。
+     這是唯一允許覆寫按鈕形狀的地方。 */
+.ul-segmented .ul-btn { border-radius: 0; }
+.ul-segmented .ul-btn:first-child { border-radius: var(--ul-corner-lg-start); }
+.ul-segmented .ul-btn:last-child  { border-radius: var(--ul-corner-lg-end); }

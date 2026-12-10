@@ -1,0 +1,137 @@
+/* ══════════════════════════════════════════════════════════════
+   Subject Hold — 元件（只讀 token；🔴 本檔 0 處 object-position、0 處數字 aspect-ratio —— 主張 F3／F4）
+   元件挑框用 --sh-frame: var(--sh-ar-*)，焦點由 markup 上每張圖自己帶（--focal）。
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--sh-bg);
+  color: var(--sh-ink);
+  font-family: var(--sh-font-body);
+  font-size: var(--sh-body);
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+img { max-inline-size: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--sh-focus-ring); outline-offset: 2px; }
+.sh-skip { position: absolute; inset-inline-start: var(--sh-space-2); inset-block-start: var(--sh-space-2); z-index: 10; translate: 0 -200%; }
+.sh-skip:focus { translate: 0 0; }
+
+.sh-h1, .sh-h3, .sh-h4 { font-family: var(--sh-font-display); font-weight: 700; text-transform: uppercase; margin: 0; }
+.sh-h1 { font-size: var(--sh-h1); line-height: 1; letter-spacing: var(--sh-h1-track); }
+.sh-h3 { font-size: var(--sh-h3); line-height: 1.1; }
+.sh-h4 { font-size: var(--sh-h4); line-height: 1.1; }
+.sh-note { font-size: var(--sh-small); color: var(--sh-muted); margin: 0; }
+.sh-wrap { padding-inline: var(--sh-page-margin); }
+.sh-section { padding-block: var(--sh-space-6); }
+.sh-section__head { display: flex; justify-content: space-between; align-items: end; gap: var(--sh-space-4); margin-block-end: var(--sh-space-5); flex-wrap: wrap; }
+
+/* ── 按鈕（原站 .button／.button-secondary）──────────────────── */
+.sh-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: calc(1rem - 1px) calc(1.5rem - 1px);   /* 原站 16/24；扣掉下面那條透明框 */
+  border: 1px solid transparent; border-radius: var(--sh-radius);   /* 透明框：forced-colors 下會被畫成 ButtonBorder，平常看不見（verify-forced-colors 第一輪 0/9）*/
+  background: var(--sh-action); color: var(--sh-on-action);
+  font: 400 var(--sh-body) / normal var(--sh-font-body);
+  text-decoration: none; cursor: pointer;
+  box-shadow: inset 0 0 0 0 var(--sh-ink);
+  transition: color .125s ease-in-out, box-shadow .125s ease-in-out, background-color .125s ease-in-out;
+}
+.sh-btn:hover { background: var(--sh-action-hover); }
+.sh-btn--ghost { background: var(--sh-bg); color: var(--sh-ink); box-shadow: inset 0 0 0 1px var(--sh-ink); }
+.sh-btn--ghost:hover { background: var(--sh-ghost-hover); }
+
+/* ── 頁首 ─────────────────────────────────────────────────── */
+.sh-header { display: flex; align-items: center; justify-content: space-between; gap: var(--sh-space-4); padding-block: var(--sh-space-4); border-block-end: 1px solid var(--sh-line); }
+.sh-logo { font: 700 1.5rem / 1 var(--sh-font-display); text-transform: uppercase; letter-spacing: var(--sh-h1-track); text-decoration: none; }
+.sh-nav { display: flex; gap: var(--sh-space-5); list-style: none; margin: 0; padding: 0; }
+.sh-nav a { text-decoration: none; }
+.sh-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── 分割 hero（原站 media-block：左圖右字、首屏 #C9584C）──────── */
+.sh-split { display: grid; grid-template-columns: 1fr 1fr; min-block-size: var(--sh-section-h); background: var(--sh-clay); color: var(--sh-on-clay); }
+.sh-split > .sh-frame { --sh-frame: auto; }                 /* 寬層：框＝格子的高（被 grid 撐開），不用比例 */
+.sh-split__copy { display: flex; flex-direction: column; justify-content: center; gap: var(--sh-space-5); padding: var(--sh-space-6); }
+.sh-split__copy .sh-h1 { color: var(--sh-bg); }
+.sh-split__copy p { margin: 0; max-inline-size: 32ch; }
+
+/* ── 商品卡（原站 product-card：比例＝主題設定 2:3）──────────── */
+.sh-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sh-space-4) var(--sh-space-3); list-style: none; margin: 0; padding: 0; }
+.sh-card { display: flex; flex-direction: column; gap: var(--sh-space-2); }
+.sh-card > .sh-frame { --sh-frame: var(--sh-ar-card); }
+.sh-card a { text-decoration: none; }
+.sh-card__price { margin: 0; }
+
+/* ── 同一張圖、三種框（本份的示範區）────────────────────────── */
+.sh-trio { display: grid; grid-template-columns: 2fr 3fr 7fr; gap: var(--sh-space-3); align-items: start; }
+.sh-trio figure { margin: 0; display: grid; gap: var(--sh-space-2); }
+.sh-trio .sh-frame[data-frame="card"] { --sh-frame: var(--sh-ar-card); }
+.sh-trio .sh-frame[data-frame="square"] { --sh-frame: var(--sh-ar-square); }
+.sh-trio .sh-frame[data-frame="banner"] { --sh-frame: var(--sh-ar-banner); }
+
+/* ── 層疊輪播（原站 layered-slideshow：作用中那張展開，其他收成 56px 的條）──
+   面板內容的寬固定＝「容器 − 其他條」，貼在面板的 inline-end；面板寬變了只是露出多少，圖的框不變。
+   ⇒ 框比例只跟「容器寬 × 區塊高」走：1440×900 是 2.27:1、390 寬是 1.22:1 —— 焦點兩邊都在框內（F1）。 */
+.sh-layered { container-type: inline-size; overflow: hidden; block-size: var(--sh-section-h); --sh-active-w: calc(100cqi - (var(--sh-tabs, 3) - 1) * var(--sh-tab-w)); }
+.sh-layered__panels { display: flex; block-size: 100%; }
+.sh-layered__panel { position: relative; flex: 0 0 var(--sh-tab-w); min-inline-size: var(--sh-tab-w); overflow: hidden; transition: flex-grow .6s cubic-bezier(.4, 0, .2, 1), flex-basis .6s cubic-bezier(.4, 0, .2, 1); }
+.sh-layered__panel[aria-current="true"] { flex: 1 1 0; }
+.sh-layered__content { position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: var(--sh-active-w); border-inline-start: 1px solid var(--sh-bg); }
+.sh-layered__panel:first-child .sh-layered__content { border-inline-start: 0; }
+.sh-layered__caption { position: absolute; inset-inline-start: var(--sh-space-6); inset-block-end: var(--sh-space-6); display: grid; gap: var(--sh-space-3); justify-items: start; padding: var(--sh-space-4); background: var(--sh-bg); color: var(--sh-ink); opacity: 0; transition: opacity .48s .24s; }
+.sh-layered__panel[aria-current="true"] .sh-layered__caption { opacity: 1; }
+.sh-layered__tab { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: var(--sh-tab-w); border: 1px solid transparent; padding: var(--sh-space-4) 0; background: transparent; cursor: pointer; z-index: 1; display: flex; justify-content: center; align-items: flex-start; }
+/* 收起來的條要看得出「這是另一張、可以點」：條頂一個白底直書標籤（原站的 tab 是 opacity 0、只在 focus 時出現 ——
+   claude -p 看 1280 預覽時把兩條收起的面板講成「圖沒鋪滿、底層露出」，所以本份讓它看得見）*/
+.sh-layered__tab-label { writing-mode: vertical-rl; padding: var(--sh-space-3) var(--sh-space-1); background: var(--sh-bg); color: var(--sh-ink); font: 700 var(--sh-small) / 1 var(--sh-font-display); text-transform: uppercase; letter-spacing: 0.08em; }
+.sh-layered__tab:hover .sh-layered__tab-label { background: var(--sh-ghost-hover); }
+.sh-layered__panel[aria-current="true"] .sh-layered__tab { display: none; }
+.sh-layered__tab:focus-visible { outline: 2px solid var(--sh-bg); outline-offset: -4px; }
+
+/* ── 讀物卡（原站 resource-card：4:5）────────────────────────── */
+.sh-reads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sh-space-4); list-style: none; margin: 0; padding: 0; }
+.sh-read { display: grid; gap: var(--sh-space-2); }
+.sh-read .sh-frame { --sh-frame: var(--sh-ar-resource); margin-block-end: var(--sh-space-2); }
+.sh-read a { text-decoration: none; }
+.sh-read a:hover .sh-h4 { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── 影片槽（不挑框 ⇒ 用素材自己的 --ratio）──────────────────── */
+.sh-film-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--sh-space-5); align-items: center; }
+.sh-film { display: grid; place-items: center; }
+.sh-film__badge { position: relative; z-index: 1; padding: var(--sh-space-2) var(--sh-space-3); background: var(--sh-bg); color: var(--sh-ink); font: 700 var(--sh-small) / 1 var(--sh-font-display); text-transform: uppercase; letter-spacing: 0.08em; }
+.sh-film-row__copy { display: grid; gap: var(--sh-space-3); justify-items: start; }
+.sh-film-row__copy p { margin: 0; }
+
+/* ── 頁尾 ─────────────────────────────────────────────────── */
+.sh-footer { background: var(--sh-night); color: var(--sh-on-night); padding-block: var(--sh-space-6); display: flex; justify-content: space-between; gap: var(--sh-space-4); flex-wrap: wrap; }
+.sh-footer :focus-visible { outline-color: var(--sh-on-night); }
+
+/* ── 寬度層（原站 750／990）──────────────────────────────────── */
+@media (max-width: 989px) {
+  .sh-cards, .sh-reads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 749px) {
+  .sh-header { flex-wrap: wrap; row-gap: var(--sh-space-2); }
+  .sh-header nav { order: 3; flex-basis: 100%; }   /* 窄層導覽換到第二列，不藏（claude -p 第一輪：390 寬沒有選單入口）*/
+  .sh-nav { gap: var(--sh-space-4); overflow-x: auto; }
+  .sh-film-row { grid-template-columns: 1fr; }
+  .sh-split { grid-template-columns: 1fr; min-block-size: 0; }
+  .sh-split > .sh-frame { --sh-frame: initial; }   /* 窄層：不挑框 ⇒ 退回這張圖自己的 --ratio（原站 adapt）*/
+  .sh-trio { grid-template-columns: 2fr 3fr; }
+  .sh-trio figure:last-child { grid-column: 1 / -1; }
+  /* 層疊輪播改直排：作用中 320px，其他收成 44px 的列（原站 --layered-panel-height-mobile／--button-height）*/
+  .sh-layered { block-size: auto; }
+  .sh-layered__panels { flex-direction: column; }
+  .sh-layered__panel { flex: 0 0 var(--sh-tab-h); min-inline-size: 0; transition-property: flex-basis; }
+  .sh-layered__panel[aria-current="true"] { flex: 0 0 var(--sh-layer-panel-h-n); }
+  .sh-layered__content { inset-inline: 0; inset-block: auto 0; inline-size: auto; block-size: var(--sh-layer-panel-h-n); border-inline-start: 0; border-block-start: 1px solid var(--sh-bg); }
+  .sh-layered__panel:first-child .sh-layered__content { border-block-start: 0; }
+  .sh-layered__caption { inset-inline-start: var(--sh-space-4); inset-block-end: var(--sh-space-4); }
+  .sh-layered__tab { inset-inline: 0; inset-block: 0 auto; inline-size: auto; block-size: var(--sh-tab-h); padding: 0 var(--sh-space-4); align-items: center; justify-content: flex-start; }
+  .sh-layered__tab-label { writing-mode: horizontal-tb; padding: var(--sh-space-1) var(--sh-space-2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-layered__panel, .sh-layered__caption, .sh-btn { transition-duration: 0.01ms; transition-delay: 0s; }
+}

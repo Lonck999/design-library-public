@@ -1,0 +1,151 @@
+/* Pin Yield — 元件（apple.com/apple-vision-pro，擷取 2026-11-25）
+   🔴 本檔沒有任何「高度」@media：釘不釘、多高、遮罩多長全部讀 tokens/height.css 的 token。
+      寬度 @media 只有文案排版（置中／靠起點），跟高度無關。 */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--py-page);
+  color: var(--py-ink);
+  font: 400 var(--py-body)/var(--py-body-lh) var(--py-font);
+  letter-spacing: var(--py-track-body);
+  -webkit-font-smoothing: antialiased;
+}
+:lang(zh) { font-family: var(--py-font), var(--py-font-zh); letter-spacing: 0; }
+a { color: var(--py-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--py-focus); outline-offset: 2px; }
+
+/* ── 全站導覽（不釘：原站 #globalnav position: absolute 在頁頂） ── */
+.py-globalnav {
+  position: relative; z-index: 3;
+  block-size: var(--py-nav);
+  display: flex; align-items: center; justify-content: center; gap: 36px;
+  background: var(--py-nav-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  font-size: var(--py-nav-font); letter-spacing: var(--py-track-nav);
+}
+.py-globalnav a { color: var(--py-nav-ink); }
+@media (max-width: 734px) {
+  /* 7 個連結 ＋ 36px 間距在 390 寬溢出 23px（_py-claims P10 第二輪抓到；原站手機收成漢堡選單，本份只縮間距） */
+  .py-globalnav { gap: 14px; }
+  .py-localnav__link { display: none; }
+}
+.py-globalnav a:hover { color: #000; text-decoration: none; }
+
+/* ── 產品導覽（永遠釘住：52px 很便宜，不吃高度預算） ── */
+.py-localnav {
+  position: sticky; inset-block-start: 0; z-index: 4;
+  block-size: var(--py-top);
+  display: flex; align-items: center; gap: 24px;
+  padding-inline: max(22px, var(--py-gutter));
+  background: var(--py-nav-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  border-block-end: 1px solid rgba(0, 0, 0, .16);
+}
+.py-localnav__title { font: 600 21px/1.14 var(--py-font-display); letter-spacing: .011em; margin-inline-end: auto; }
+.py-localnav__link { font-size: var(--py-nav-font); color: var(--py-ink); }
+
+/* ── 膠囊按鈕（.button-neutral／.button-tertiary-neutral） ── */
+.py-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-block-size: 44px;
+  padding: var(--py-pill-pad);
+  border: 1px solid transparent; border-radius: var(--py-pill-radius);
+  background: var(--py-neutral); color: var(--py-on-neutral);
+  font: inherit; letter-spacing: var(--py-track-body);
+  cursor: pointer; text-decoration: none;
+  transition: background-color .24s var(--py-ease), border-color .24s var(--py-ease), color .24s var(--py-ease);
+}
+.py-btn:hover { background: var(--py-neutral-hover); text-decoration: none; }
+.py-btn:active { background: var(--py-neutral-active); }
+.py-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px var(--py-focus); }
+.py-btn--tertiary { background: transparent; color: var(--py-ink); border-color: var(--py-ink); }
+.py-btn--tertiary:hover { background: var(--py-neutral-hover); color: var(--py-on-neutral); border-color: transparent; }
+.py-btn--sm { min-block-size: 24px; padding: var(--py-pill-sm-pad); font-size: var(--py-nav-font); letter-spacing: var(--py-track-nav); }
+.py-btn--action { background: var(--py-action); }
+.py-btn--action:hover { background: #0077ED; }
+@media (forced-colors: active) { .py-btn { border-color: ButtonText; } }
+
+/* ══ 舞台：本份識別度 ══════════════════════════════════════════ */
+.py-stage {
+  position: relative;
+  /* 往上鑽到產品導覽底下（原站 .section-hero margin-top: calc(var(--padding-top) * -1)）：導覽是半透明的，照片從它後面透出來 */
+  margin-block-start: calc(-1 * var(--py-top));
+  block-size: var(--py-stage-h);
+  background: var(--py-stage);
+}
+.py-stage__pin {
+  position: var(--py-pin);
+  inset-block-start: var(--py-pin-top);
+  block-size: var(--py-pin-h);
+  overflow: hidden;
+  z-index: 0;
+}
+/* 照片佔位：object-fit: cover 的效果 —— 視窗越矮，裁得越多 */
+.py-stage__photo {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 42% 38% at 50% 46%, var(--py-photo-c) 0 30%, transparent 31%),
+    radial-gradient(ellipse 60% 55% at 50% 52%, var(--py-photo-a), transparent 70%),
+    linear-gradient(180deg, var(--py-photo-a), var(--py-photo-b));
+}
+.py-stage__scrim {
+  position: absolute; inset-inline: 0; inset-block-end: 0;
+  block-size: var(--py-scrim-h);
+  background: linear-gradient(0deg, rgba(var(--py-scrim), var(--py-scrim-a)), rgba(var(--py-scrim), .3) 50%, rgba(var(--py-scrim), 0));
+  pointer-events: none;
+}
+.py-stage__copy {
+  position: absolute; inset-block-end: 0; inset-inline: var(--py-gutter);
+  z-index: 1;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+  padding-block-end: var(--py-copy-pb);
+}
+.py-stage__mark { font: 600 var(--py-display)/var(--py-display-lh) var(--py-font-display); letter-spacing: var(--py-track-display); margin: 0 0 9px; }
+.py-stage__tagline { font: 600 var(--py-tagline)/var(--py-tagline-lh) var(--py-font-display); letter-spacing: var(--py-track-tagline); margin: 0 0 var(--py-copy-gap); max-inline-size: 18em; }
+.py-stage__ctas { display: flex; gap: 14px; margin: 0; padding: 0; list-style: none; flex: none; }
+@media (max-width: 734px) {
+  .py-stage__copy { flex-direction: column; align-items: center; text-align: center; justify-content: flex-end; gap: 0; }
+  .py-stage__mark { font-size: 40px; line-height: 44px; }
+  .py-stage__tagline { font-size: 21px; }
+}
+
+/* 下一段：在釘住期間從底下蓋上來；放棄釘住時 overlap＝0，正常接在後面 */
+.py-cover {
+  position: relative; z-index: 1;
+  margin-block-start: var(--py-overlap);
+  background: var(--py-cover);
+  padding: 120px var(--py-gutter) 100px;
+}
+.py-cover__inner { max-inline-size: var(--py-content); margin-inline: auto; }
+.py-lede { font: 600 var(--py-lede)/var(--py-lede-lh) var(--py-font-display); letter-spacing: var(--py-track-lede); color: var(--py-ink-3); /* 原站 #86868B：21px 600 不算 WCAG 大字（要 700），#FBFBFD 上 3.4 —— 改用 ink-3 */ max-inline-size: 40em; }
+.py-lede strong { color: var(--py-ink); font-weight: 600; }
+.py-h2 { font: 600 var(--py-display)/var(--py-display-lh) var(--py-font-display); letter-spacing: var(--py-track-display); margin: 0 0 24px; }
+
+/* ── tile（20px 圓角、白字標題） ── */
+.py-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; margin-block-start: 56px; }
+.py-tile {
+  position: relative; min-block-size: 340px; overflow: hidden;
+  border: 1px solid transparent; border-radius: var(--py-tile-radius);
+  background: linear-gradient(160deg, #2A2F38, #5B6575);
+  color: #FFFFFF; padding: 32px;
+}
+.py-tile--lg { border-radius: var(--py-tile-radius-lg); grid-column: 1 / -1; min-block-size: 420px; background: linear-gradient(160deg, #1D1D1F, #44464D); }
+.py-tile h3 { font: 700 var(--py-tile-h)/var(--py-tile-h-lh) var(--py-font-display); letter-spacing: .004em; margin: 0 0 12px; }
+.py-tile p { font-size: var(--py-body); line-height: var(--py-body-lh); margin: 0; color: rgba(255, 255, 255, .86); max-inline-size: 26em; }
+
+/* ── 門檻表（例頁說明用） ── */
+.py-table { inline-size: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px; line-height: 20px; margin-block-start: 32px; }
+.py-table th, .py-table td { text-align: start; padding: 10px 12px; border-block-end: 1px solid var(--py-line); vertical-align: top; }
+.py-table th { font-weight: 600; }
+.py-table code { font-size: 13px; }
+.py-note { font-size: 14px; line-height: 20px; color: var(--py-ink-3); }
+
+/* ── 頁尾 ── */
+.py-footer { background: var(--py-stage); color: var(--py-ink-3); font-size: 12px; line-height: 16px; padding: 24px var(--py-gutter); border-block-start: 1px solid var(--py-line); }
+
+@media (prefers-reduced-motion: reduce) {
+  .py-btn { transition: none; }
+}

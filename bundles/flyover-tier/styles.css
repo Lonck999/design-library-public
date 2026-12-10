@@ -1,0 +1,20 @@
+/* ══════════════════════════════════════════════════════════════
+   Flyover Tier — 單一入口
+   拆解自 saltdesignsystem.com（J.P. Morgan Salt DS，Apache-2.0），擷取 2026-11-14。
+   風格分類 stacking-ordered —— 第 2 份（補 seam-rank 的空洞：語意名非等距、元件別名、flyover 最高）。
+
+   > 疊層序的階用「誰會從哪裡開出來」命名：可能從任何容器裡打開的浮層（flyover）放在最上面，
+   > 高過 modal 與 drawer；元件只讀「自己的別名，沒設就回全域階」。
+
+   ⚠ 所有 token 宣告在 .ft-provider（原站 .salt-density-*），不在 :root —— 用法：
+     <body class="ft-provider ft-page" data-mode="light">
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css       兩主題（data-mode="light|dark"）
+   2. tokens/scale.css        字型、尺寸
+   3. tokens/stack.css        🔴 本份識別度：語意疊層階
+   4. components/layout.css   Button／Header／List／Overlay／Tooltip／Dialog＋Scrim／Drawer／Toast
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/stack.css");
+@import url("components/layout.css");

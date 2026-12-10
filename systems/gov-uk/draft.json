@@ -1,0 +1,617 @@
+{
+  "slug": "gov-uk",
+  "source": {
+    "url": "https://api.example.com",
+    "title": "Welcome to GOV.UK",
+    "capturedAt": "2026-08-28T02:33:51.139Z",
+    "style": "corporate-neutral",
+    "note": "2026-08-28 重抓：修正 shadow DOM 穿透與第三方排除後複驗"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-09-11T10:01:49.342Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "light",
+    "pageBackground": "#FFFFFF",
+    "pageBackgroundFrom": "body",
+    "pageBackgroundImage": "none",
+    "pageInk": "#000000",
+    "bodyContrast": 21
+  },
+  "palette": [
+    {
+      "hex": "#1D70B8",
+      "hsl": {
+        "h": 208,
+        "s": 72.8,
+        "l": 41.8
+      },
+      "usedAs": [
+        "background",
+        "border",
+        "button-bg",
+        "button-text"
+      ],
+      "weight": 1290,
+      "contrastOnPageBg": 5.17,
+      "isNeutral": false
+    },
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "background",
+        "text",
+        "button-text"
+      ],
+      "weight": 752,
+      "contrastOnPageBg": 1,
+      "isNeutral": true
+    },
+    {
+      "hex": "#1A65A6",
+      "hsl": {
+        "h": 208,
+        "s": 72.9,
+        "l": 37.6
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 750,
+      "contrastOnPageBg": 6.08,
+      "isNeutral": false
+    },
+    {
+      "hex": "#0B0C0C",
+      "hsl": {
+        "h": 180,
+        "s": 4.3,
+        "l": 4.5
+      },
+      "usedAs": [
+        "text",
+        "border",
+        "button-text"
+      ],
+      "weight": 585,
+      "contrastOnPageBg": 19.59,
+      "isNeutral": true
+    },
+    {
+      "hex": "#D2E2F1",
+      "hsl": {
+        "h": 209,
+        "s": 52.5,
+        "l": 88.4
+      },
+      "usedAs": [
+        "background",
+        "button-bg"
+      ],
+      "weight": 303,
+      "contrastOnPageBg": 1.32,
+      "isNeutral": false
+    },
+    {
+      "hex": "#CECECE",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 80.8
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 100,
+      "contrastOnPageBg": 1.57,
+      "isNeutral": true
+    },
+    {
+      "hex": "#8EB8DC",
+      "hsl": {
+        "h": 208,
+        "s": 52.7,
+        "l": 71
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 5,
+      "contrastOnPageBg": 2.09,
+      "isNeutral": false
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#1D70B8",
+      "hsl": {
+        "h": 208,
+        "s": 72.8,
+        "l": 41.8
+      },
+      "usedAs": [
+        "background",
+        "border",
+        "button-bg",
+        "button-text"
+      ]
+    },
+    {
+      "hex": "#D2E2F1",
+      "hsl": {
+        "h": 209,
+        "s": 52.5,
+        "l": 88.4
+      },
+      "usedAs": [
+        "background",
+        "button-bg"
+      ]
+    },
+    {
+      "hex": "#1A65A6",
+      "hsl": {
+        "h": 208,
+        "s": 72.9,
+        "l": 37.6
+      },
+      "usedAs": [
+        "text"
+      ]
+    },
+    {
+      "hex": "#8EB8DC",
+      "hsl": {
+        "h": 208,
+        "s": 52.7,
+        "l": 71
+      },
+      "usedAs": [
+        "border"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "\"GDS Transport\", arial, sans-serif",
+    "monoStack": null,
+    "allStacks": [
+      {
+        "stack": "\"GDS Transport\", arial, sans-serif",
+        "count": 115
+      }
+    ],
+    "elements": {
+      "h1": {
+        "fontFamily": "\"GDS Transport\", arial, sans-serif",
+        "fontSize": "64px",
+        "fontWeight": "700",
+        "lineHeight": "76.8px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.2
+      },
+      "h2": {
+        "fontFamily": "\"GDS Transport\", arial, sans-serif",
+        "fontSize": "36px",
+        "fontWeight": "700",
+        "lineHeight": "40px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.11
+      },
+      "h3": {
+        "fontFamily": "\"GDS Transport\", arial, sans-serif",
+        "fontSize": "19px",
+        "fontWeight": "700",
+        "lineHeight": "25px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.32
+      },
+      "p": {
+        "fontFamily": "\"GDS Transport\", arial, sans-serif",
+        "fontSize": "19px",
+        "fontWeight": "400",
+        "lineHeight": "25px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.32
+      },
+      "a": {
+        "fontFamily": "\"GDS Transport\", arial, sans-serif",
+        "fontSize": "19px",
+        "fontWeight": "700",
+        "lineHeight": "24.7px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.3
+      },
+      "button": {
+        "fontFamily": "\"GDS Transport\", arial, sans-serif",
+        "fontSize": "19px",
+        "fontWeight": "700",
+        "lineHeight": "20px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.05
+      },
+      "li": {
+        "fontFamily": "\"GDS Transport\", arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      },
+      "body": {
+        "fontFamily": "\"GDS Transport\", arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      }
+    }
+  },
+  "spacing": {
+    "base": 5,
+    "baseConfidence": 0.77,
+    "steps": [
+      4,
+      5,
+      10,
+      15,
+      19,
+      20,
+      30,
+      32,
+      40,
+      60
+    ],
+    "sampleCount": 12,
+    "sampleWeight": 218,
+    "measured": true,
+    "containerMaxWidth": 990
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 1,
+    "steps": [
+      0
+    ],
+    "sampleCount": 1,
+    "sampleWeight": 417,
+    "measured": true,
+    "hasPill": false,
+    "allZero": true
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "GOV.UK",
+        "backgroundColor": "#1D70B8",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "0px",
+        "padding": "0px 0px 0px 0px",
+        "fontSize": "30px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 5.17,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Search GOV.UK",
+        "backgroundColor": "#D2E2F1",
+        "backgroundImage": null,
+        "textColor": "#1D70B8",
+        "borderRadius": "0px",
+        "padding": "0px 0px 0px 0px",
+        "fontSize": "13.3333px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 3.91,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Yes this page is useful",
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "textColor": "#0B0C0C",
+        "borderRadius": "0px",
+        "padding": "8px 10px 7px 10px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(11, 12, 12)",
+        "boxShadow": "rgb(11, 12, 12) 0px 3px 0px 0px",
+        "transition": "all",
+        "contrast": 19.59,
+        "contrastBasis": "page-background"
+      }
+    ],
+    "cards": [
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(206, 206, 206)",
+        "boxShadow": null,
+        "padding": "5px 0px 20px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(206, 206, 206)",
+        "boxShadow": null,
+        "padding": "5px 0px 20px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(206, 206, 206)",
+        "boxShadow": null,
+        "padding": "5px 0px 20px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(206, 206, 206)",
+        "boxShadow": null,
+        "padding": "5px 0px 20px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(206, 206, 206)",
+        "boxShadow": null,
+        "padding": "5px 0px 20px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(206, 206, 206)",
+        "boxShadow": null,
+        "padding": "5px 0px 20px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(206, 206, 206)",
+        "boxShadow": null,
+        "padding": "5px 0px 20px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(206, 206, 206)",
+        "boxShadow": null,
+        "padding": "5px 0px 20px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(206, 206, 206)",
+        "boxShadow": null,
+        "padding": "5px 0px 20px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": "1px solid rgb(206, 206, 206)",
+        "boxShadow": null,
+        "padding": "5px 0px 20px 0px",
+        "backdropFilter": null
+      }
+    ]
+  },
+  "signature": {
+    "notes": [
+      "全站圓角為 0，硬邊是刻意的風格選擇"
+    ],
+    "css": {
+      "shadows": [
+        "rgb(11, 12, 12) 0px 3px 0px 0px"
+      ],
+      "interactionStates": [
+        {
+          "selector": ".govuk-link:hover",
+          "declarations": {
+            "text-decoration-thickness": "max(3px, 0.1875rem, 0.12em)",
+            "text-decoration-skip-ink": "none"
+          }
+        },
+        {
+          "selector": ".govuk-link:focus",
+          "declarations": {
+            "outline-color": "rgba(0, 0, 0, 0)",
+            "outline-style": "solid",
+            "outline-width": "3px",
+            "color": "var(--govuk-focus-text-colour, #0b0c0c)",
+            "background-color": "var(--govuk-focus-colour, #ffdd00)",
+            "box-shadow": "0 -2px var(--govuk-focus-colour, #ffdd00),0 4px var(--govuk-focus-text-colour, #0b0c0c)",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".govuk-link:hover",
+          "declarations": {
+            "color": "var(--govuk-link-hover-colour, #0f385c)"
+          }
+        },
+        {
+          "selector": ".govuk-link:active",
+          "declarations": {
+            "color": "var(--govuk-link-active-colour, #0b0c0c)"
+          }
+        },
+        {
+          "selector": ".govuk-link:focus",
+          "declarations": {
+            "color": "var(--govuk-focus-text-colour, #0b0c0c)"
+          }
+        },
+        {
+          "selector": ".govuk-link--muted:hover, .govuk-link--muted:active",
+          "declarations": {
+            "color": "var(--govuk-text-colour, #0b0c0c)"
+          }
+        },
+        {
+          "selector": ".govuk-link--muted:focus",
+          "declarations": {
+            "color": "var(--govuk-focus-text-colour, #0b0c0c)"
+          }
+        },
+        {
+          "selector": ".govuk-link--text-colour:active, .govuk-link--text-colour:focus",
+          "declarations": {
+            "color": "var(--govuk-text-colour, #0b0c0c)"
+          }
+        },
+        {
+          "selector": ".govuk-link--inverse:focus",
+          "declarations": {
+            "color": "var(--govuk-focus-text-colour, #0b0c0c)"
+          }
+        },
+        {
+          "selector": ".govuk-link--no-underline:not(:hover):not(:active)",
+          "declarations": {
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".govuk-link--no-visited-state:hover",
+          "declarations": {
+            "color": "var(--govuk-link-hover-colour, #0f385c)"
+          }
+        },
+        {
+          "selector": ".govuk-link--no-visited-state:active",
+          "declarations": {
+            "color": "var(--govuk-link-active-colour, #0b0c0c)"
+          }
+        },
+        {
+          "selector": ".govuk-link--no-visited-state:focus",
+          "declarations": {
+            "color": "var(--govuk-focus-text-colour, #0b0c0c)"
+          }
+        },
+        {
+          "selector": ".govuk-link-image:focus",
+          "declarations": {
+            "outline-color": "rgba(0, 0, 0, 0)",
+            "outline-style": "solid",
+            "outline-width": "3px",
+            "box-shadow": "0 0 0 4px var(--govuk-focus-colour, #ffdd00),0 0 0 8px var(--govuk-focus-text-colour, #0b0c0c)"
+          }
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 0,
+      "frameworkKeyframes": 0,
+      "jsLibs": [],
+      "svgCount": 13,
+      "verdict": "none — 未偵測到自訂動畫"
+    }
+  },
+  "originalCssVariables": {
+    "total": 99,
+    "colorVars": {
+      "--govuk-brand-colour": "#1d70b8",
+      "--govuk-text-colour": "#0b0c0c",
+      "--govuk-template-background-colour": "#f4f8fb",
+      "--govuk-body-background-colour": "#ffffff",
+      "--govuk-print-text-colour": "#000000",
+      "--govuk-secondary-text-colour": "#484949",
+      "--govuk-focus-colour": "#ffdd00",
+      "--govuk-focus-text-colour": "#0b0c0c",
+      "--govuk-error-colour": "#ca3535",
+      "--govuk-success-colour": "#0f7a52",
+      "--govuk-border-colour": "#cecece",
+      "--govuk-input-border-colour": "#0b0c0c",
+      "--govuk-hover-colour": "#cecece",
+      "--govuk-link-colour": "#1a65a6",
+      "--govuk-link-visited-colour": "#54319f",
+      "--govuk-link-hover-colour": "#0f385c",
+      "--govuk-link-active-colour": "#0b0c0c",
+      "--govuk-surface-background-colour": "#f4f8fb",
+      "--govuk-surface-text-colour": "#0b0c0c",
+      "--govuk-surface-border-colour": "#8eb8dc",
+      "--foreground-color": "#0b0c0c",
+      "--background-color": "#ffffff",
+      "--focus-border-color": "#0b0c0c",
+      "--focus-outline-color": "#ffdd00",
+      "--button-background-color": "#ffffff",
+      "--button-hover-color": "#f3f2f1",
+      "--primary-button-color": "#00703c",
+      "--primary-button-hover-color": "#005a30",
+      "--tertiary-button-border-color": "#505a5f",
+      "--pressed-button-foreground-color": "#ffffff",
+      "--pressed-button-border-color": "#0b0c0c",
+      "--pressed-button-background-color": "#0b0c0c",
+      "--tooltip-background-color": "#383F43",
+      "--tooltip-foreground-color": "#ffffff",
+      "--modal-background-color": "#0b0c0c",
+      "--attributions-foreground-color": "#0b0c0c",
+      "--attributions-background-color": "#ffffff80",
+      "--fixed-foreground-color": "#0b0c0c",
+      "--app-border-color": "#cecece",
+      "--content-border-color": "#f3f2f1"
+    }
+  },
+  "warnings": [
+    "1 個按鈕文字對比低於 WCAG AA 4.5:1"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>clipboard-glass — Home</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../components/components.css">
+  <style>
+    /* Demo-only styles */
+    .demo-hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: var(--space-xl);
+    }
+
+    .demo-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 800px;
+    }
+
+    .demo-content h1 {
+      font-family: var(--font-display);
+      font-size: 60px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      margin-bottom: var(--space-md);
+    }
+
+    .demo-content p {
+      font-size: 18px;
+      color: var(--color-neutral-800);
+      margin-bottom: var(--space-lg);
+    }
+
+    .demo-buttons {
+      display: flex;
+      gap: var(--space-sm);
+      justify-content: center;
+    }
+
+    .demo-glass-showcase {
+      position: relative;
+      margin-top: var(--space-xl);
+      padding: var(--space-lg);
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .demo-feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .demo-feature-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--color-neutral-100);
+      border-radius: var(--radius-lg);
+    }
+
+    .demo-feature-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--color-neutral-900);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* ⚠ 不可寫死 white：底色是 --color-neutral-900，
+         深色主題下它會翻成白 → 白底白字（2026-09-09 實際踩到）。
+         用 --color-page-bg，它必然與 neutral-900 對比最大且自動跟著主題。 */
+      color: var(--color-page-bg);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="cg-skip">Skip to main content</a>
+
+  <!-- 玻璃導覽列 -->
+  <nav class="cg-nav cg-glass">
+    <a href="#" class="cg-nav__link">Home</a>
+    <a href="#" class="cg-nav__link">Features</a>
+    <a href="#" class="cg-nav__link">Pricing</a>
+    <a href="#" class="cg-btn cg-btn--secondary">Download</a>
+  </nav>
+
+  <!-- Hero 區塊 -->
+  <main id="main" class="demo-hero">
+    <!-- 模糊漸層背景 -->
+    <div class="cg-blur-bg"></div>
+
+    <div class="demo-content">
+      <span class="cg-badge cg-glass-subtle">✨ New in v2.0</span>
+
+      <h1>Your clipboard,<br>supercharged</h1>
+
+      <p>Access your clipboard history instantly. Search, organize, and paste anything you've ever copied.</p>
+
+      <div class="demo-buttons">
+        <a href="#" class="cg-btn cg-btn--primary">Download for macOS</a>
+        <a href="#" class="cg-btn cg-btn--secondary">Learn more</a>
+      </div>
+    </div>
+
+    <!-- 玻璃展示卡片 -->
+    <div class="demo-glass-showcase cg-glass">
+      <h4 style="margin-bottom: var(--space-md); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.05em;">Features</h4>
+      <div class="demo-feature-list">
+        <div class="demo-feature-item">
+          <div class="demo-feature-icon">📋</div>
+          <span>Unlimited clipboard history</span>
+        </div>
+        <div class="demo-feature-item">
+          <div class="demo-feature-icon">🔍</div>
+          <span>Instant search</span>
+        </div>
+        <div class="demo-feature-item">
+          <div class="demo-feature-icon">🔒</div>
+          <span>End-to-end encryption</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

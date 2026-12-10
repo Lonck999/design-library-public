@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="cb-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chain Brake — 捲動的邊界由 CSS 宣告</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="cb-page">
+
+<header class="cb-header">
+  <div class="cb-container" style="display:flex;align-items:center;gap:16px;width:100%">
+    <span class="cb-header__brand">Chain&nbsp;Brake</span>
+    <span class="cb-tag cb-tag--accent">scroll-boundary 1/2</span>
+    <nav class="cb-header__nav">
+      <a href="#chain">捲動鏈</a>
+      <a href="#gutter">捲軸槽</a>
+      <a href="#anchor">閱讀位置</a>
+      <a href="ui-kit.html">UI Kit</a>
+    </nav>
+  </div>
+</header>
+
+<div class="cb-container">
+<main class="cb-main">
+
+  <section class="cb-section">
+    <div class="cb-section__head">
+      <h1>捲到底之後，<br>那個手勢給誰？</h1>
+      <p class="cb-lead">
+        浮層裡的清單捲到盡頭，手指還在往上推 ——
+        瀏覽器預設會把剩下的動量交給祖先，於是整個頁面在浮層還開著的時候往下滑。
+        這件事有兩種解法：在 JS 裡攔住事件，或者在 CSS 裡宣告邊界。
+      </p>
+    </div>
+    <p class="cb-note">
+      拆解自 <strong>heroui.com</strong>（HeroUI v3 官方文件站），擷取 2026-10-10。
+      原站把 <code>overscroll-behavior: contain</code> 用在
+      <strong>11 個元件選擇器</strong>上、<code>scrollbar-gutter</code> 用在
+      <strong>22 個</strong>上，而且全部透過 token 讀值 —— 那是一整套系統，不是單處修補。
+    </p>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════ -->
+  <section class="cb-section" id="chain">
+    <div class="cb-section__head">
+      <h2>① 捲動鏈截斷 <span class="cb-tag">核心</span></h2>
+      <p class="cb-section__note">
+        <code>overscroll-behavior: contain</code> ——
+        取代「在 wheel / touchmove 上 preventDefault」。
+        那個做法會連帶卡住整頁捲動，在 iOS 的 passive listener 下根本無效，
+        而且鍵盤的 PageDown 完全不受它管。
+      </p>
+    </div>
+
+    <div class="cb-grid">
+      <article class="cb-card">
+        <h3 class="cb-card__title">抽屜的內文（contain）</h3>
+        <p class="cb-card__body">
+          捲到底之後背後的頁面不會動。鍵盤的 PageDown 照樣能用。
+        </p>
+        <section class="cb-drawer" style="margin-top:8px">
+          <header class="cb-drawer__head"><h3 class="cb-card__title">Drawer</h3></header>
+          <div class="cb-drawer__body cb-scroll-contain cb-scrollbar" id="demo-drawer" tabindex="0">
+            <p>捲到這個區塊的底部之後，手勢不會傳給背後的頁面。</p>
+            <p>那是因為這個元素帶著 <code>overscroll-behavior: contain</code>。</p>
+            <p>沒有任何 JS 在攔 <code>wheel</code> 或 <code>touchmove</code>。</p>
+            <p>鍵盤的 PageDown 也照樣能用 —— 攔事件的做法會讓它失效。</p>
+            <p>捲軸的外觀來自四個 token，切換主題時一起換。</p>
+            <p>而這個容器的 <code>min-height</code> 是 0 ——
+               grid 項目不歸零的話會被內容撐開、永遠不捲，
+               於是 contain 寫了也沒有效果。</p>
+          </div>
+          <footer class="cb-drawer__foot">
+            <button type="button" class="cb-btn cb-btn--ghost">Cancel</button>
+            <button type="button" class="cb-btn cb-btn--primary">Confirm</button>
+          </footer>
+        </section>
+      </article>
+
+      <article class="cb-card">
+        <h3 class="cb-card__title">清單浮層（contain ＋ scroll-padding）</h3>
+        <p class="cb-card__body">
+          原站七種 popover 全部這樣處理：dropdown、select、combo-box、
+          autocomplete、date-picker、date-range-picker、color-picker。
+        </p>
+        <ul class="cb-popover cb-listbox cb-scrollbar" role="listbox"
+            style="list-style:none;margin:8px 0 0" id="demo-listbox">
+          <li class="cb-popover__item cb-listbox__option" role="option" aria-selected="true">Alpha</li>
+          <li class="cb-popover__item cb-listbox__option" role="option">Bravo</li>
+          <li class="cb-popover__item cb-listbox__option" role="option">Charlie</li>
+          <li class="cb-popover__item cb-listbox__option" role="option">Delta</li>
+          <li class="cb-popover__item cb-listbox__option" role="option">Echo</li>
+          <li class="cb-popover__item cb-listbox__option" role="option">Foxtrot</li>
+          <li class="cb-popover__item cb-listbox__option" role="option">Golf</li>
+          <li class="cb-popover__item cb-listbox__option" role="option">Hotel</li>
+          <li class="cb-popover__item cb-listbox__option" role="option">India</li>
+          <li class="cb-popover__item cb-listbox__option" role="option">Juliett</li>
+        </ul>
+        <dl class="cb-readout" data-comp="readout" id="readout-listbox" style="margin-top:12px">
+          <dt>overscroll-behavior</dt><dd data-cb="ob">—</dd>
+          <dt>scrollbar-gutter</dt><dd data-cb="gutter">—</dd>
+          <dt>overflow-anchor</dt><dd data-cb="anchor">—</dd>
+          <dt>真的可捲</dt><dd data-cb="scrollable">—</dd>
+        </dl>
+      </article>
+    </div>
+
+    <p class="cb-note cb-note--warn">
+      <strong>contain 不是 none。</strong>
+      <code>contain</code> 截斷捲動鏈但保留瀏覽器的 overscroll 效果
+      （Android 的下拉更新、macOS 的橡皮筋）；<code>none</code> 連那些一起關掉。
+      原站 11 處全部用 <code>contain</code>，一處 <code>none</code> 都沒有。
+      兩者在桌機上看起來一模一樣 —— 選錯了在開發機上完全看不出來。
+    </p>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════ -->
+  <section class="cb-section" id="gutter">
+    <div class="cb-section__head">
+      <h2>③ 捲軸算進版面 <span class="cb-tag">核心</span></h2>
+      <p class="cb-section__note">
+        <code>scrollbar-gutter</code> ＋ 四個 token ——
+        取代「量 <code>innerWidth - clientWidth</code> 再補 padding-right」。
+        那段 JS 在 overlay scrollbar 的平台（macOS 預設、行動裝置）量到的是
+        <strong>0</strong>，所以「修好了」只在 Windows 上成立。
+      </p>
+    </div>
+
+    <div class="cb-grid">
+      <article class="cb-card">
+        <h3 class="cb-card__title">原站的做法：auto（預設）</h3>
+        <p class="cb-card__body">
+          22 個元件只寫 <code>scrollbar-gutter: var(--scrollbar-gutter)</code>，
+          不各自挑值。切主題時換 token，全站跟著換。
+        </p>
+        <div class="cb-scroll-contain cb-scrollbar" id="demo-auto"
+             style="max-height:140px;display:grid;gap:8px;align-content:start;padding:12px;border:1px solid var(--cb-line);border-radius:12px;margin-top:8px">
+          <div class="cb-feed__item">內容不滿一頁時沒有捲軸</div>
+          <div class="cb-feed__item">內容變多時捲軸出現</div>
+          <div class="cb-feed__item">那一瞬間版面會往左縮 16px</div>
+          <div class="cb-feed__item">在 overlay scrollbar 的平台上不會</div>
+          <div class="cb-feed__item">所以這個問題只有部分使用者遇得到</div>
+          <div class="cb-feed__item">而那正是它難被發現的原因</div>
+        </div>
+      </article>
+
+      <article class="cb-card">
+        <h3 class="cb-card__title">本 bundle 的延伸：stable</h3>
+        <p class="cb-card__body">
+          槽永遠佔著位置，於是「從不可捲變成可捲」時版面不橫跳。
+          <strong>原站沒有做這件事</strong>（22 條宣告全是 auto，
+          <code>stable</code> 在原站 916KB CSS 裡出現 0 次）。
+        </p>
+        <div class="cb-scroll-contain cb-scrollbar" id="demo-stable"
+             data-cb-scrollbar-gutter="stable"
+             style="max-height:140px;display:grid;gap:8px;align-content:start;padding:12px;border:1px solid var(--cb-line);border-radius:12px;margin-top:8px">
+          <div class="cb-feed__item">右邊永遠留著捲軸的槽</div>
+          <div class="cb-feed__item">代價是內容不滿一頁時也留著</div>
+          <div class="cb-feed__item">所以它不該是全域預設</div>
+          <div class="cb-feed__item">只開在「內容長度會變」的容器上</div>
+          <div class="cb-feed__item">對話框內文、無限列表、會展開的面板</div>
+          <div class="cb-feed__item">原站選擇不開，本 bundle 也預設不開</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="cb-table-wrap">
+      <div class="cb-table-scroll cb-scrollbar">
+        <table class="cb-table">
+          <thead>
+            <tr><th>原站選擇器</th><th>overscroll-behavior</th><th>scrollbar-gutter</th><th>實測可捲</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>.dropdown__popover</td><td>contain</td><td>var(--scrollbar-gutter)</td><td>✓</td></tr>
+            <tr><td>.select__popover</td><td>contain</td><td>var(--scrollbar-gutter)</td><td>✓</td></tr>
+            <tr><td>.combo-box__popover</td><td>contain</td><td>var(--scrollbar-gutter)</td><td>✓</td></tr>
+            <tr><td>.autocomplete__popover</td><td>contain</td><td>var(--scrollbar-gutter)</td><td>✓</td></tr>
+            <tr><td>.drawer__body</td><td>contain</td><td>var(--scrollbar-gutter)</td><td>✓ 2856/665</td></tr>
+            <tr><td>.alert-dialog__body</td><td>contain</td><td>var(--scrollbar-gutter)</td><td>✓</td></tr>
+            <tr><td>.modal__body--scroll-inside</td><td>contain</td><td>var(--scrollbar-gutter)</td><td>✓</td></tr>
+            <tr><td>.date-picker__popover</td><td>contain</td><td>auto</td><td>✓</td></tr>
+            <tr><td>.color-picker__popover</td><td>contain</td><td>auto</td><td>✓</td></tr>
+            <tr><td>.table__scroll-container</td><td>—</td><td>auto</td><td>✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════ -->
+  <section class="cb-section" id="anchor">
+    <div class="cb-section__head">
+      <h2>② 閱讀位置錨定 <span class="cb-tag">核心</span></h2>
+      <p class="cb-section__note">
+        <code>overflow-anchor</code> ——
+        取代「存 scrollTop → 內容插入 → 還原 scrollTop」。
+        那套補償永遠慢一帧：插入與還原之間畫面已經跳過去了。
+      </p>
+    </div>
+
+    <p class="cb-note cb-note--warn">
+      <strong>這條軸原站沒有用。</strong>
+      <code>overflow-anchor</code> 在 heroui.com 的 916KB CSS 裡出現
+      <strong>0 次</strong>。下面是本 bundle 自己寫的最小實作，
+      用來讓這條軸可被示範 —— <strong>不是從原站拆下來的</strong>。
+      真的在用它的站（gwern.net、primer.style）留給第 2 份去抓。
+    </p>
+
+    <article class="cb-card">
+      <h3 class="cb-card__title">動態列表：sentinel 不可當錨點</h3>
+      <p class="cb-card__body">
+        反直覺的一條：<strong>宣告 <code>none</code> 才是在使用這個功能</strong>。
+        <code>.cb-feed__sentinel { overflow-anchor: none }</code>
+        是在說「我不可以當錨」—— 否則內容長出來時瀏覽器會死守 sentinel 的位置，
+        結果新內容往上推、使用者的視線被帶走。
+      </p>
+      <ul class="cb-feed cb-scrollbar" style="list-style:none;margin-top:8px" id="demo-feed">
+        <li class="cb-feed__item">訊息 1 —— 先把這個列表捲到中間</li>
+        <li class="cb-feed__item">訊息 2</li>
+        <li class="cb-feed__item">訊息 3</li>
+        <li class="cb-feed__item">訊息 4</li>
+        <li class="cb-feed__item">訊息 5</li>
+        <li class="cb-feed__item">訊息 6</li>
+        <li class="cb-feed__item">訊息 7</li>
+        <li class="cb-feed__item">訊息 8</li>
+        <li class="cb-feed__item">訊息 9</li>
+        <li class="cb-feed__item">訊息 10 —— 這裡已經超出容器高度</li>
+        <li class="cb-feed__sentinel">載入更多…（overflow-anchor: none）</li>
+      </ul>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button type="button" class="cb-btn cb-btn--primary" id="btn-prepend">在頂端插入 3 筆</button>
+        <button type="button" class="cb-btn cb-btn--ghost" id="btn-reset">重設</button>
+      </div>
+      <p class="cb-card__body" style="margin-top:8px">
+        先把列表捲到中間，再按「在頂端插入」——
+        閱讀位置應該<strong>留在原來那一則</strong>，而不是被往下推。
+      </p>
+    </article>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════ -->
+  <section class="cb-section">
+    <div class="cb-section__head">
+      <h2>⑤ clip 不是 hidden</h2>
+      <p class="cb-section__note">
+        兩者的視覺結果一模一樣，所以選錯永遠不會被看到 ——
+        只會在「某個元素莫名其妙自己捲了一點」時冒出來。
+      </p>
+    </div>
+    <div class="cb-grid">
+      <article class="cb-card">
+        <h3 class="cb-card__title">overflow: hidden</h3>
+        <p class="cb-card__body">
+          內容被裁掉，<strong>但這個元素變成了捲動容器</strong> ——
+          JS 可以 scrollTop 它，而且它會吃掉子孫的 scrollIntoView，
+          造成「版面莫名偏移」。
+        </p>
+      </article>
+      <article class="cb-card">
+        <h3 class="cb-card__title">overflow: clip</h3>
+        <p class="cb-card__body">
+          內容被裁掉，<strong>不建立捲動容器</strong>。
+          而且只有它吃 <code>overflow-clip-margin</code>，
+          可以讓裁切邊界外擴一點給 focus ring 留空間。
+          原站實測 12 處。
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cb-section">
+    <div class="cb-section__head">
+      <h2>🔴 這份 bundle 的紅線</h2>
+    </div>
+    <p class="cb-note cb-note--warn">
+      <strong>JS 不准攔捲動、不准補償版面。</strong>
+      整份在講「這兩件事 CSS 自己做得到」，JS 攔事件就是把它搶回來。
+      <code>cb.assertNoJsScrollHacks()</code> 掃描 DOM 並
+      <strong>throw 不是 warn</strong> —— 警告會被忽略，
+      而這兩個錯誤在開發機上都看不出來。
+    </p>
+    <dl class="cb-readout" id="readout-audit">
+      <dt>宣告了邊界的元素</dt><dd data-cb="declared">—</dd>
+      <dt>其中不可捲（宣告無效）</dt><dd data-cb="inert">—</dd>
+      <dt>JS 介入捲動的紅線</dt><dd data-cb="redline">—</dd>
+    </dl>
+  </section>
+
+</main>
+</div>
+
+<footer class="cb-footer">
+  <div class="cb-container">
+    Chain Brake — scroll-boundary (1/2) · 拆解自 heroui.com，擷取 2026-10-10 ·
+    邊界由 CSS 宣告，不是用 JS 攔事件
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+/* 🔴 這支示範腳本只做兩件事：唯讀回報、與插入內容讓軸②看得見。
+      它不攔任何捲動事件、不改任何樣式 —— 那是本 bundle 的紅線。 */
+(function () {
+  "use strict";
+
+  /* 量測面板（唯讀） */
+  cb.bindReadout(document.getElementById("readout-listbox"),
+                 document.getElementById("demo-listbox"));
+
+  /* 稽核：宣告了邊界卻不可捲的元素 */
+  var audit = cb.auditInertDeclarations(document);
+  var panel = document.getElementById("readout-audit");
+  var set = function (k, v) {
+    var el = panel.querySelector('[data-cb="' + k + '"]');
+    if (el) el.textContent = v;
+  };
+  if (audit) {
+    set("declared", audit.declaredCount + " 個");
+    set("inert", audit.inertCount === 0
+      ? "0 個 ✓"
+      : audit.inertCount + " 個（" +
+        audit.inert.map(function (r) { return r.selector; }).slice(0, 3).join("、") + "）");
+  }
+
+  /* 紅線稽核：throw 代表有 JS 介入，這裡接住並顯示結果 */
+  try {
+    cb.assertNoJsScrollHacks(document);
+    set("redline", "通過 ✓（沒有 preventDefault、沒有 inline 補償）");
+  } catch (e) {
+    set("redline", "🔴 " + e.message);
+  }
+
+  /* 軸②示範：在頂端插入內容，閱讀位置應該不動 */
+  var feed = document.getElementById("demo-feed");
+  var n = 0;
+  document.getElementById("btn-prepend").addEventListener("click", function () {
+    for (var i = 0; i < 3; i++) {
+      var li = document.createElement("li");
+      li.className = "cb-feed__item";
+      li.dataset.injected = "1";
+      li.textContent = "↑ 插入的舊訊息 " + (++n);
+      feed.insertBefore(li, feed.firstChild);
+    }
+  });
+  document.getElementById("btn-reset").addEventListener("click", function () {
+    feed.querySelectorAll('[data-injected="1"]').forEach(function (el) { el.remove(); });
+    n = 0;
+    feed.scrollTop = 0;
+  });
+})();
+</script>
+</body>
+</html>

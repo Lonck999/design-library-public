@@ -1,0 +1,57 @@
+/* ══════════════════════════════════════════════════════════════
+   Hairline Wrap — 色彩（雙主題）
+   原站 joshwcomeau.com 把整組 --color-* 寫在 <html style="…"> 上，
+   由 JS 依 prefers-color-scheme／localStorage 選一套，並在 <html> 掛 data-color-mode。
+   本份用 light-dark()：預設跟 OS，[data-color-mode] 可強制。
+
+   數值來源：scripts/_hw-live-2026-11-06.mjs，390 寬，CDP 強制 prefers-color-scheme
+   兩輪讀 <html> 的 computed 自訂屬性（2026-11-06）。逐一列 light ／ dark。
+   ══════════════════════════════════════════════════════════════ */
+:root { color-scheme: light dark; }
+:root[data-color-mode="light"] { color-scheme: light; }
+:root[data-color-mode="dark"]  { color-scheme: dark; }
+
+:root {
+  /* 頁面 —— 正文區 div.cwckrty 的底色；hero 區另用 sky-subtle */
+  --hw-bg:          light-dark(#FFFFFF, #0D0F12);   /* --color-background */
+  --hw-hero:        light-dark(#C5EAFC, #182939);   /* --color-sky-subtle */
+  --hw-ink:         light-dark(#0A0C10, #E3E6E8);   /* --color-text */
+  --hw-muted:       light-dark(#5A6072, #9CA8B4);   /* --color-gray-700 */
+  --hw-rule:        light-dark(#C8CAD0, #454D54);   /* --color-gray-300 */
+
+  /* 🔴 識別度：連結底線的顏色。連結文字本身是 inherit（＝正文色），能認出它的只有這條 1.5px */
+  --hw-primary:     light-dark(#4242FA, #809FFF);   /* --color-primary */
+  --hw-h2:          light-dark(#2C0B8E, #E6B3FF);   /* --color-tertiary：內文 h2 用它 */
+  --hw-h3:          light-dark(#262D40, #D9E0E8);   /* --color-gray-900 */
+
+  /* inline code 晶片 */
+  --hw-code-bg:     light-dark(#E8F1FC, #1A1F23);   /* --color-code-bg */
+
+  /* callout 三種語意：底（-100）、code 晶片（-200）、強調色（重設給 --hw-primary，連結底線跟著換色）
+     原站 .i6el1g6.b1btlj5u { --color-primary: var(--color-info-500) } 等三條；
+     🔴 warning 在 light 另有一條 html[data-color-mode="light"] .wcnkszl .a1tdgj4y { box-shadow: … var(--color-warning-700) }
+        —— 淺色時 warning-500 #FF9D00 在奶油底上太淡，原站只在 light 換深一階。本份用 light-dark() 一條寫完。 */
+  --hw-info-100:    light-dark(#E8F1FC, #172436);
+  --hw-info-200:    light-dark(#D8E3F8, #232F43);
+  --hw-info-accent: light-dark(#4433FF, #3366FF);   /* --color-info-500 */
+  --hw-warning-100: light-dark(#FBF4D0, #231C15);
+  --hw-warning-200: light-dark(#F7EBBA, #2E271F);
+  --hw-warning-accent: light-dark(#CC7000, #FFAA00); /* light: --color-warning-700（原站覆寫）、dark: --color-warning-500 */
+  --hw-success-100: light-dark(#ECF8F4, #112221);
+  --hw-success-200: light-dark(#CFECE0, #1A2D2C);
+  --hw-success-accent: light-dark(#008035, #00CC88); /* --color-success-500 */
+
+  /* 元件 */
+  --hw-btn-bg:      light-dark(#000000, oklch(0.9 0.22 97.52));  /* 原站 Submit：light 黑、dark 亮黃 */
+  --hw-btn-ink:     light-dark(#FFFFFF, #000000);
+  --hw-card-bg:     #151F28;                        /* 課程卡：兩個主題都是深底 */
+  --hw-card-ink:    #E3E6E8;
+  --hw-kbd-bg:      light-dark(#E6E8F0, #5D666F);   /* --kbd-background-color */
+  --hw-kbd-edge:    light-dark(#C8CAD0, #454D54);   /* --kbd-border-color */
+
+  /* 🔸 本份補寫（原站沒有）：搜尋命中的環形標記 —— 見 fragment.css ⑤ */
+  --hw-hit-bg:      light-dark(#FBF4D0, #2E271F);
+  --hw-hit-ring:    light-dark(#CC7000, #FFAA00);
+
+  --hw-focus:       var(--hw-primary);
+}

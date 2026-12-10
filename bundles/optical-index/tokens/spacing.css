@@ -1,0 +1,68 @@
+/* ============================================================
+   optical-index — 間距層
+   來源：v-fonts.com 實測（captures/optical-index/_axis-probe.json
+   與 draft.json spacing，root font-size = 16px）
+
+   ⚠ extract.mjs 報「基數 6px 信心 0.72，樣本 11」——
+     這是 KNOWN-ISSUES 2026-09-10 OPEN 那條的現象（px 空間找 GCD）。
+     原站的間距骨幹其實是**百分比與 em**，不是固定 px：
+       main { padding: 2% }        → 1440px 視窗實測 28.7969px
+       * + * { margin-top: 1rem }  → 16px
+       a.big-button { padding: .75em .5em 1em }  → 實測 12px 8px 16px
+       .warning p  { padding: 1% 2% calc(1% + .25em) }
+
+   🔴 所以這一層的判準不是「湊出一把 px 尺標」，
+      而是**保留「間距跟著字級走」這個性質** ——
+      這與 opsz 軸跟著字級走是同一個設計主張的兩面。
+      能用 em 的地方就用 em，不要換算成 px 凍結住。
+   ============================================================ */
+
+:root {
+  /* ---- em 基礎（跟著所在元素的字級縮放，這是本層的主力）---- */
+  --oi-pad-btn:    0.75em 0.5em 1em;  /* 原站 a.big-button 實測 12/8/16px */
+  --oi-gap-flow:   1rem;              /* 原站 * + * { margin-top: 1rem } */
+  --oi-gap-tight:  0.25em;
+  --oi-gap-loose:  3em;               /* big-button margin-top 實測 48px */
+
+  /* ---- rem 尺標（版面骨架用，不隨區域字級變）---- */
+  --oi-space-3xs: 0.125rem;  /*  2px */
+  --oi-space-2xs: 0.25rem;   /*  4px */
+  --oi-space-xs:  0.375rem;  /*  6px  = extract 抓到的基數 */
+  --oi-space-sm:  0.5rem;    /*  8px */
+  --oi-space-md:  0.75rem;   /* 12px */
+  --oi-space-lg:  1rem;      /* 16px */
+  --oi-space-xl:  1.375rem;  /* 22px  實測尺標值 */
+  --oi-space-2xl: 1.75rem;   /* 28px  實測尺標值 */
+  --oi-space-3xl: 2.75rem;   /* 44px */
+  --oi-space-4xl: 4rem;      /* 64px */
+
+  /* ---- 🔴 百分比留白：原站的骨幹，不要換成固定 px ----
+     main { padding: 2% } 在 390px 螢幕是 7.8px、1440px 是 28.8px。
+     這讓小螢幕自動變緊、大螢幕自動變鬆，不需要任何 media query。 */
+  --oi-pad-page:   2%;
+  --oi-pad-note:   1% 2%;
+
+  --oi-measure:    72ch;     /* 內文行長上限 */
+  --oi-container:  1382px;   /* 實測 containerMaxWidth */
+
+  /* 圓角：原站幾乎全是 0，唯一例外是 a.big-button 的 .25em（實測 4px）*/
+  --oi-radius:     0;
+  --oi-radius-btn: 0.25em;
+
+  /* 🔴 硬邊位移陰影 —— 原站 a.big-button 實測三層堆疊，
+     顏色是藍色（--oi-blue-raw），不是黑。壓下去時逐層抽掉一層，
+     視覺上就是「按鈕真的被按進去」。 */
+  --oi-shadow-rest:  3px 3px 0 0 var(--oi-blue-raw),
+                     2px 2px 0 0 var(--oi-blue-raw),
+                     1px 1px 0 0 var(--oi-blue-raw);
+  --oi-shadow-hover: 2px 2px 0 0 var(--oi-blue-raw),
+                     1px 1px 0 0 var(--oi-blue-raw);
+  --oi-shadow-active: 1px 1px 0 0 var(--oi-blue-raw);
+
+  /* 斷點：probe-responsive 只量到一個有效斷點（768px，nav block→flex）。
+     ⚠ 取樣點是 390/768/1440 —— 1440 以上沒量過
+       （KNOWN-ISSUES 的 probe-responsive 涵蓋範圍那條）。
+       已 grep 原站 CSS 確認只有一條 @media(min-width:768px)、8 條規則，
+       沒有更大的斷點，所以這次沒有被那個限制影響。 */
+  --oi-bp-md: 768px;
+}

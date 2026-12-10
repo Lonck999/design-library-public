@@ -1,0 +1,92 @@
+/* ==========================================================
+   Press Block — Colors
+
+   🔴 本系統的核心：**--border 與 --main 在深色模式「不變」**
+
+   多數雙主題系統會把邊框與主色一起調暗，Press Block 不這麼做。
+   原站 CSS 實測（captures/neobrutalism/styles.css）：
+
+     :root { --border: oklch(0% 0 0); --main: oklch(67.47% .1725 259.61); }
+     .dark { --background: …; --secondary-background: …; --foreground: …;
+             --border: oklch(0% 0 0);   ← 一樣是純黑
+             --ring:   oklch(100% 0 0); ← 只有這個換成白 }
+
+   ⚠ `.dark` 區塊裡**根本沒有重新定義 --main**，
+     所以主色在深淺兩套主題是同一個藍。這是刻意的：
+     neo-brutalism 的識別來自「黑框 + 硬陰影」，
+     不是來自顏色深淺。框一旦跟著變淡，風格就消失了。
+
+   ── 來源 ──────────────────────────────────────────────────
+   色值全部來自 captures/neobrutalism/styles.css 的 :root / .dark
+   定義（原站原文，oklch 一字未改），
+   hex 對照值為 captures/neobrutalism/computed.json 的實測算繪結果，
+   對比數字為本 bundle 實算（WCAG 2.1 相對亮度）。
+   ========================================================== */
+
+:root {
+  /* ---------- 原站原文（oklch，一字未改） ---------- */
+  --background:            oklch(93.46% .0304 254.32);  /* 淡藍紙感底 */
+  --secondary-background:  oklch(100% 0 0);             /* 純白：卡片、輸入框 */
+  --foreground:            oklch(0% 0 0);               /* 純黑字 */
+  --main:                  oklch(67.47% .1725 259.61);  /* 主色藍 */
+  --main-foreground:       oklch(0% 0 0);               /* 主色上面的字：黑 */
+  --border:                oklch(0% 0 0);               /* 🔴 純黑框，深淺主題皆同 */
+  --ring:                  oklch(0% 0 0);               /* 對焦環 */
+  --overlay:               oklch(0% 0 0 / .8);          /* Modal 遮罩 */
+
+  /* ---------- hex 對照（computed.json 實測算繪值） ----------
+     給不支援 oklch 的環境參考，也方便肉眼比對截圖。
+     ⚠ 這些是「算繪結果」不是原站原文，改色請改上面的 oklch。 */
+  --hex-background:           #DCEBFE;  /* 黑字對比 17.36 */
+  --hex-secondary-background: #FFFFFF;  /* 黑字對比 21    */
+  --hex-foreground:           #000000;
+  --hex-main:                 #5294FF;  /* 黑字對比 7.04 ✓ AAA */
+
+  /* ---------- 圖表 / 強調色（原站原文） ----------
+     實測這五個色也被當成按鈕底色輪流使用（computed.json buttons）。
+     全部搭**黑字**，不是白字 —— 見下方對比表。 */
+  --chart-1: oklch(67.47% .1726 259.49);  /* 藍   #5294FF 黑字 7.04 */
+  --chart-2: oklch(67.28% .2147 24.22);   /* 紅橙 */
+  --chart-3: oklch(86.03% .176 92.36);    /* 黃   */
+  --chart-4: oklch(79.76% .2044 153.08);  /* 綠   #05E17A 黑字 13.87 */
+  --chart-5: oklch(66.34% .1806 277.2);   /* 紫   #A985FF 黑字 9.82 */
+  --chart-active-dot: #000;
+
+  /* computed.json 另外實測到三個被當按鈕底的高彩度色（hex 為算繪值）： */
+  --hex-accent-orange: #FF7A05;  /* 黑字對比 9.42  ✓ AAA */
+  --hex-accent-green:  #05E17A;  /* 黑字對比 13.87 ✓ AAA */
+  --hex-accent-purple: #A985FF;  /* 黑字對比 9.82  ✓ AAA */
+
+  /* ---------- 語意別名 ---------- */
+  --color-page:      var(--background);
+  --color-surface:   var(--secondary-background);
+  --color-ink:       var(--foreground);
+  --color-accent:    var(--main);
+  --color-accent-in: var(--main-foreground);
+}
+
+/* ==========================================================
+   深色主題（原站 .dark 原文）
+
+   只換四個值：底、次底、字、對焦環。
+   🔴 --border 仍是純黑、--main 完全沒出現在這個區塊。
+   ========================================================== */
+.dark {
+  --background:           oklch(29.12% .0633 270.86);  /* 深靛藍 */
+  --secondary-background: oklch(23.93% 0 0);           /* 近黑灰：卡片 */
+  --foreground:           oklch(92.49% 0 0);           /* 近白字 */
+  --main-foreground:      oklch(0% 0 0);               /* 主色上仍是黑字 */
+  --border:               oklch(0% 0 0);               /* 🔴 不變 */
+  --ring:                 oklch(100% 0 0);             /* 唯一換白的 */
+  --chart-active-dot:     #fff;
+
+  --hex-background:           #20294B;  /* 近白字對比 11.37 */
+  --hex-secondary-background: #1F1F1F;  /* 近白字對比 13.21 */
+  --hex-foreground:           #E6E6E6;
+}
+
+/* ⚠ 深色模式下「黑框配深底」對比很低（框幾乎看不見），
+   原站的補償做法是把陰影拿掉、改用邊框顏色反白的變體：
+     .dark\:border-\[\#fff\] { border-color: rgb(255,255,255); }
+   實測 styles.css 確實有這條。要在深色底強調輪廓時用它。 */
+.dark .border-invert { border-color: #FFFFFF; }

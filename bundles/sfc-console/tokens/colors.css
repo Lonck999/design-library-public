@@ -1,0 +1,165 @@
+/* ==========================================================
+   SFC Console — Colors
+   超任 16-bit 主機介面的配色：夜晚城堡的紫金調
+
+   ⚠ 三階面板色（surface / neutral / surface-low）必須成組使用。
+     單獨拿一階當純色背景，立體感會整個消失。
+   ========================================================== */
+
+:root {
+  /* ---------- 頁面底層 ---------- */
+  --color-bg:            #16102B;   /* 深紫底，不是純黑（純黑會讓面板浮不起來） */
+  --color-bg-alt:        #1E1738;   /* 頁面漸層的上緣 */
+  --color-bg-grid:       rgba(255, 255, 255, 0.028);  /* 像素格線，極淡 */
+
+  /* ---------- 面板三階（成組使用） ---------- */
+  --color-surface:       #3B2F63;   /* 亮面 — 漸層起點 */
+  --color-neutral:       #2B2150;   /* 主色 — 漸層中段 42% */
+  --color-surface-low:   #211A41;   /* 暗面 — 漸層終點 */
+
+  /* ---------- 邊框三色（SNES 質感的骨架） ---------- */
+  --color-edge:          #0A0716;   /* 外框黑 */
+  --color-edge-light:    #6D5AA8;   /* 內亮邊（左上） */
+  --color-edge-dark:     #14102A;   /* 內暗邊（右下） */
+
+  /* ---------- 文字三階 ---------- */
+  --color-ink:           #F2ECDD;   /* 主文 — 暖白，不是純白 */
+  --color-ink-soft:      #BFB3D6;   /* 次要 */
+  --color-ink-dim:       #8A7FA8;   /* 更次要 */
+
+  /* ---------- 主色：金 ---------- */
+  --color-primary:         #F5C542;   /* 標題、選中狀態、主要按鈕 */
+  /* 深色模式不用拆「底色用／文字用」—— 金色在深底上兩種角色都夠亮
+     （文字對比 10.3、當底色配深墨字 10.2）。這種「淺色要拆、深色不用拆」
+     的不對稱是 KNOWN-ISSUES #16 記載的常見形狀。 */
+  --color-primary-surface: #F5C542;
+  --color-primary-high:  #FFE27A;   /* 金色漸層的亮部 */
+  --color-primary-low:   #A3761A;   /* 金色漸層的暗部 */
+  --color-on-primary:    #2A1C04;   /* 金底上的文字色 */
+
+  /* ---------- 輔色 ---------- */
+  --color-secondary:     #59C9E8;   /* 青 — 連結 */
+  --color-secondary-low: #1F6F96;
+  --color-accent:        #B98AF0;   /* 紫 — 標籤 */
+  --color-success:       #7FD06A;   /* 綠 — HP 條、成功狀態 */
+  --color-danger:        #E8637A;   /* 紅 — 警示、愛心 */
+
+  /* ---------- 程式碼區塊 ---------- */
+  --color-code-bg:       #140F28;
+  --color-code-edge:     #3A2F66;
+  --color-code-text:     #D8D2E8;
+
+  /* 語法高亮（SFC 調色盤） */
+  --color-syntax-keyword: #FF9EC4;
+  --color-syntax-func:    #7FD8FF;
+  --color-syntax-string:  #B6E88A;
+  --color-syntax-number:  #FFC86B;
+  --color-syntax-comment: #9790B4;   /* 畫在 --color-code-bg #2A2140 上，原 #8B82A8 只有 4.21，未達 AA。
+                                       #9790B4 = 5.01 ✓（頁面底上 6.09）。
+                                       ⚠ 挑色時要用 code block 的底，不是頁面底 —— 見 KNOWN-ISSUES。 */   /* #7D7499 在 code-bg 上只有 4.28，提亮到 5.19 */
+  --color-syntax-type:    #D7A8FF;
+  --color-syntax-attr:    #FFE27A;
+  --color-syntax-punct:   #9C93B8;
+
+  /* ---------- 標籤底色（貼紙色，兩套主題都不變）----------
+     ⚠ KNOWN-ISSUES #15：底色不隨主題反轉的元件，文字色也不能反轉。
+        標籤是「貼在介面上的實體物」—— 它在現實裡有自己的固定顏色，
+        不會因為房間燈光變暗就變色。
+
+        初版讓標籤吃 --color-secondary / --color-accent / --color-success，
+        那三個在淺色模式會被壓暗（#1F7FA6 等）以便當文字用，
+        結果標籤變成深藍底配深墨字 —— 實測對比只有 3.2～4.37。
+
+        改成一組獨立的貼紙色，深淺兩套都一樣亮，配深墨字都在 7 以上。 */
+  --color-tag-cyan:   #8FE0F7;
+  --color-tag-green:  #9BEF7F;
+  --color-tag-violet: #D9B6FF;
+  --color-tag-gold:   #F5C542;
+  --color-tag-ink:    #1A1206;   /* 寫死不吃 token —— 見上方 #15 */
+
+  /* ---------- 陰影用 ---------- */
+  --color-drop:          rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================
+   淺色模式：白天的羊皮紙地圖
+   用 data-theme="light" 切換
+   ========================================================== */
+[data-theme="light"] {
+  --color-bg:            #EFE1C1;
+  --color-bg-alt:        #F7ECD4;
+  --color-bg-grid:       rgba(90, 60, 20, 0.035);
+
+  --color-surface:       #FFFAEE;
+  --color-neutral:       #F6E9CF;
+  --color-surface-low:   #E6D3AE;
+
+  --color-edge:          #4A3419;
+  --color-edge-light:    #FFFDF6;
+  --color-edge-dark:     #B39463;
+
+  --color-ink:           #3C2C14;
+  --color-ink-soft:      #6D5734;
+  /* #93805C 只有 2.96，壓暗到 #6E5D3C（bg 4.92 / panel 5.31）*/
+  --color-ink-dim:       #6E5D3C;
+
+  /* ⚠ 2026-08-29 對比修正：#C98A12 當**文字**用在羊皮紙底上只有 2.27，
+     遠不到 AA。金色在深淺兩套裡都是「亮色」，
+     所以淺色模式必須把「文字用的金」再壓暗一階（KNOWN-ISSUES #16）。
+     底色用的金維持不動，否則按鈕會變成深咖啡色、失去金屬感。 */
+  --color-primary:       #86590A;   /* 文字用（bg 4.70 / panel 5.07）*/
+  --color-primary-surface: #C98A12; /* 底色用 —— 按鈕、選中塊維持原本亮度 */
+  --color-primary-high:  #F4CF6A;
+  --color-primary-low:   #7A5008;   /* 在 --color-surface-low #E6D3AE 上對比 4.80 ✓（原 #86590A 是 4.15，未達 AA） */
+  --color-on-primary:    #2A1C04;
+
+  --color-secondary:     #1F7FA6;
+  --color-secondary-low: #B9DCEA;
+  --color-accent:        #7B4FB5;
+  --color-success:       #3F8B34;
+  --color-danger:        #BF3A52;
+
+  --color-code-bg:       #2A2140;
+  --color-code-edge:     #6A5A3A;
+
+  --color-drop:          rgba(74, 52, 25, 0.32);
+}
+
+/* 自動跟隨系統偏好。
+   :not([data-theme="dark"]) 讓手動設定仍能覆蓋自動判斷。 */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --color-bg:            #EFE1C1;
+    --color-bg-alt:        #F7ECD4;
+    --color-bg-grid:       rgba(90, 60, 20, 0.035);
+
+    --color-surface:       #FFFAEE;
+    --color-neutral:       #F6E9CF;
+    --color-surface-low:   #E6D3AE;
+
+    --color-edge:          #4A3419;
+    --color-edge-light:    #FFFDF6;
+    --color-edge-dark:     #B39463;
+
+    --color-ink:           #3C2C14;
+    --color-ink-soft:      #6D5734;
+    --color-ink-dim:       #6E5D3C;
+
+    --color-primary:       #86590A;
+    --color-primary-surface: #C98A12;
+    --color-primary-high:  #F4CF6A;
+    --color-primary-low:   #7A5008;   /* 在 --color-surface-low #E6D3AE 上對比 4.80 ✓（原 #86590A 是 4.15，未達 AA） */
+    --color-on-primary:    #2A1C04;
+
+    --color-secondary:     #1F7FA6;
+    --color-secondary-low: #B9DCEA;
+    --color-accent:        #7B4FB5;
+    --color-success:       #3F8B34;
+    --color-danger:        #BF3A52;
+
+    --color-code-bg:       #2A2140;
+    --color-code-edge:     #6A5A3A;
+
+    --color-drop:          rgba(74, 52, 25, 0.32);
+  }
+}

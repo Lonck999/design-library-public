@@ -1,0 +1,20 @@
+/* ══════════════════════════════════════════════════════════════
+   Hairline Mark — 單一入口
+   拆解自 textualist.org（textualist），擷取 2026-11-16。兩套主題（prefers-color-scheme）。
+   風格分類 glyph-stroked —— 第 2 份。
+
+   > 描邊不是裝飾，是一把尺：字越小，描邊越細，但細得比字慢。
+   > 3.5rem→1.5px、1.4rem→0.8px、1rem→0.6px —— 描邊寬綁在「尺寸階」上，不綁在字級上。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/fonts.css        DM Mono／Source Serif 4／Source Sans 3（內嵌 woff2）
+   2. tokens/colors.css       亮／暗兩組；--hm-outline 暗色換 muted
+   3. tokens/scale.css        字級、間距、680px 單一斷點
+   4. tokens/stroke.css       🔴 本份識別度：三階「字級 → 描邊寬」
+   5. components/layout.css   Mark／Nav／Hero／Entry／Footer
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/fonts.css");
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/stroke.css");
+@import url("components/layout.css");

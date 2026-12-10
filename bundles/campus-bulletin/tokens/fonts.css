@@ -1,0 +1,65 @@
+/* ==========================================================
+   Campus Bulletin — Fonts
+
+   來源：Yale School of Art（captures/yale-art/）
+
+   原站有兩個自家 web font，本 bundle **都不內嵌**：
+
+     @font-face "Yale New"  → yalenew-roman-webfont.woff2  （襯線，內文）
+     @font-face "Univers"   → univers-55-roman.woff2       （無襯線，標題與 UI）
+
+   🔴 **兩個都是授權字型，不可散布。**
+     - Univers 是 Linotype/Monotype 的商業字型
+     - "Yale New" 是耶魯委製的機構專用字型（Matthew Carter 為 Yale 設計）
+
+   所以本 bundle 帶 `.no-webfonts` 標記，用系統字堆疊逼近其調性。
+   ⚠ 這與 foundry-grid 的做法一致（那份的原站字型也是商品）。
+
+   ── 調性怎麼逼近 ──────────────────────────────────
+
+   Univers 是 1957 年的瑞士新式無襯線（Adrian Frutiger），
+   骨架與 Helvetica 同源、字腔略開、末端水平切齊。
+   系統字裡最接近的是 Helvetica Neue / Arial —— 直接同源。
+
+   Yale New 是過渡期襯線（transitional serif），
+   對比適中、襯線平直、x 高度偏大。
+   系統字裡 Georgia 的 x 高度與對比最接近；
+   Times New Roman 太細、Palatino 太人文，都會走味。
+
+   ⚠ 不要用 Inter / Roboto 代替 Univers ——
+     它們是 grotesque/geometric 混血，字腔閉、末端斜切，
+     會讓整體從「瑞士公文」變成「現代 SaaS」。
+   ========================================================== */
+
+:root {
+  /* 標題、導覽、UI 標籤 —— 對應原站的 Univers。
+     實測 fontStacks 第一名 `Univers, sans-serif`，出現 138 次。 */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+
+  /* 內文、引文 —— 對應原站的 "Yale New"。
+     實測 `"Yale New", serif` 出現 21 次，用在 p / h2 / button。
+     ⚠ 注意：原站的 **h2 是襯線、h3 是無襯線** —— 不是「標題全襯線」。
+       詳見 typography.css 的階層說明。 */
+  --font-serif: Georgia, "Times New Roman", ui-serif, serif;
+
+  /* 原站 --font-mono 實測值，照抄（全是系統字，可安全沿用） */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+               "Liberation Mono", "Courier New", monospace;
+}
+
+/* ==========================================================
+   為什麼帶 .no-webfonts
+
+   `check-bundles.mjs` / `verify-fonts.mjs` 看到 font-family 列了
+   具名字型卻找不到檔案時，會判定「字型會 404」並嘗試補下載
+   （KNOWN-ISSUES #1 的自動修復）。
+
+   ⚠ 對這份 bundle 而言那是**錯的修法** ——
+     堆疊裡每一個具名字型（Helvetica Neue / Arial / Georgia /
+     Times New Roman / Menlo…）都是**系統內建**，
+     本來就不需要、也不能散布。
+
+   `.no-webfonts` 標記就是告訴驗證器「這是刻意的」。
+   前例：foundry-grid 曾被自動補進 112 個 Inter woff2（4.4MB）
+   並改寫原站堆疊，後來還原並加標記。
+   ========================================================== */

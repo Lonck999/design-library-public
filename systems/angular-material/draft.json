@@ -1,0 +1,555 @@
+{
+  "slug": "angular-material",
+  "source": {
+    "url": "https://api.example.com",
+    "title": "Angular Material UI component library",
+    "capturedAt": "2026-09-05T19:02:28.435Z",
+    "style": "material-tonal",
+    "note": "M3 六階三層合成陰影 + 方向性 corner 尺標；165 個 --mat-sys-* 定義在 light DOM（G-20 已驗）"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-09-11T10:01:49.334Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "light",
+    "pageBackground": "#FAF9FD",
+    "pageBackgroundFrom": "body",
+    "pageBackgroundImage": "none",
+    "pageInk": "#1A1B1F",
+    "bodyContrast": 16.41
+  },
+  "palette": [
+    {
+      "hex": "#FAF9FD",
+      "hsl": {
+        "h": 255,
+        "s": 50,
+        "l": 98.4
+      },
+      "usedAs": [
+        "card-bg",
+        "button-bg",
+        "background"
+      ],
+      "weight": 1867,
+      "contrastOnPageBg": 1,
+      "isNeutral": false
+    },
+    {
+      "hex": "#D7E3FF",
+      "hsl": {
+        "h": 222,
+        "s": 100,
+        "l": 92.2
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 685,
+      "contrastOnPageBg": 1.23,
+      "isNeutral": false
+    },
+    {
+      "hex": "#005CBB",
+      "hsl": {
+        "h": 210,
+        "s": 100,
+        "l": 36.7
+      },
+      "usedAs": [
+        "button-text",
+        "text"
+      ],
+      "weight": 560,
+      "contrastOnPageBg": 6.17,
+      "isNeutral": false
+    },
+    {
+      "hex": "#44474E",
+      "hsl": {
+        "h": 222,
+        "s": 6.8,
+        "l": 28.6
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 330,
+      "contrastOnPageBg": 8.88,
+      "isNeutral": true
+    },
+    {
+      "hex": "#1A1B1F",
+      "hsl": {
+        "h": 228,
+        "s": 8.8,
+        "l": 11.2
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 50,
+      "contrastOnPageBg": 16.41,
+      "isNeutral": true
+    },
+    {
+      "hex": "#C4C6D0",
+      "hsl": {
+        "h": 230,
+        "s": 11.3,
+        "l": 79.2
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 45,
+      "contrastOnPageBg": 1.62,
+      "isNeutral": true
+    },
+    {
+      "hex": "#00458F",
+      "hsl": {
+        "h": 211,
+        "s": 100,
+        "l": 28
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 20,
+      "contrastOnPageBg": 8.91,
+      "isNeutral": false
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#005CBB",
+      "hsl": {
+        "h": 210,
+        "s": 100,
+        "l": 36.7
+      },
+      "usedAs": [
+        "button-text",
+        "text"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "Roboto, \"Helvetica Neue Light\", \"Helvetica Neue\", Helvetica, Arial, \"Lucida Grande\", sans-serif",
+    "monoStack": null,
+    "allStacks": [
+      {
+        "stack": "Roboto, \"Helvetica Neue Light\", \"Helvetica Neue\", Helvetica, Arial, \"Lucida Grande\", sans-serif",
+        "count": 30
+      },
+      {
+        "stack": "Roboto",
+        "count": 20
+      },
+      {
+        "stack": "\"Material Icons\"",
+        "count": 6
+      }
+    ],
+    "elements": {
+      "h1": {
+        "fontFamily": "Roboto, \"Helvetica Neue Light\", \"Helvetica Neue\", Helvetica, Arial, \"Lucida Grande\", sans-serif",
+        "fontSize": "56px",
+        "fontWeight": "500",
+        "lineHeight": "56px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1
+      },
+      "h2": {
+        "fontFamily": "Roboto, \"Helvetica Neue Light\", \"Helvetica Neue\", Helvetica, Arial, \"Lucida Grande\", sans-serif",
+        "fontSize": "20px",
+        "fontWeight": "300",
+        "lineHeight": "28px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.4
+      },
+      "p": {
+        "fontFamily": "Roboto, \"Helvetica Neue Light\", \"Helvetica Neue\", Helvetica, Arial, \"Lucida Grande\", sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "28px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.75
+      },
+      "a": {
+        "fontFamily": "Roboto, \"Helvetica Neue Light\", \"Helvetica Neue\", Helvetica, Arial, \"Lucida Grande\", sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      },
+      "button": {
+        "fontFamily": "Roboto",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "normal",
+        "letterSpacing": "0.096px",
+        "textTransform": null,
+        "lineHeightRatio": null
+      },
+      "li": {
+        "fontFamily": "Roboto, \"Helvetica Neue Light\", \"Helvetica Neue\", Helvetica, Arial, \"Lucida Grande\", sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      },
+      "body": {
+        "fontFamily": "Roboto, \"Helvetica Neue Light\", \"Helvetica Neue\", Helvetica, Arial, \"Lucida Grande\", sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      }
+    }
+  },
+  "spacing": {
+    "base": 8,
+    "baseConfidence": 0.76,
+    "steps": [
+      8,
+      10,
+      12,
+      15,
+      16,
+      18,
+      20,
+      24,
+      25,
+      50
+    ],
+    "sampleCount": 10,
+    "sampleWeight": 62,
+    "measured": true,
+    "containerMaxWidth": 1416
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 0.95,
+    "steps": [
+      0,
+      8,
+      12
+    ],
+    "sampleCount": 3,
+    "sampleWeight": 177,
+    "measured": true,
+    "hasPill": true,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "Skip to main content",
+        "backgroundColor": "#FAF9FD",
+        "backgroundImage": null,
+        "textColor": "#005CBB",
+        "borderRadius": "pill/full",
+        "padding": "0px 24px 0px 24px",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "letterSpacing": "0.096px",
+        "textTransform": null,
+        "border": null,
+        "boxShadow": "rgba(0, 0, 0, 0.2) 0px 2px 1px -1px, rgba(0, 0, 0, 0.14) 0px 1px 1px 0px, rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+        "transition": "box-shadow 0.28s cubic-bezier(0.4, 0, 0.2, 1)",
+        "contrast": 6.17,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Get started",
+        "backgroundColor": "#FAF9FD",
+        "backgroundImage": null,
+        "textColor": "#005CBB",
+        "borderRadius": "pill/full",
+        "padding": "0px 24px 0px 24px",
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "letterSpacing": "0.096px",
+        "textTransform": null,
+        "border": null,
+        "boxShadow": "rgba(0, 0, 0, 0.2) 0px 2px 1px -1px, rgba(0, 0, 0, 0.14) 0px 1px 1px 0px, rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+        "transition": "box-shadow 0.28s cubic-bezier(0.4, 0, 0.2, 1)",
+        "contrast": 6.17,
+        "contrastBasis": "own-background"
+      }
+    ],
+    "cards": [
+      {
+        "backgroundColor": "#FAF9FD",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgb(196, 198, 208)",
+        "boxShadow": "rgba(0, 0, 0, 0.2) 0px 0px 0px 0px, rgba(0, 0, 0, 0.14) 0px 0px 0px 0px, rgba(0, 0, 0, 0.12) 0px 0px 0px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FAF9FD",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgb(196, 198, 208)",
+        "boxShadow": "rgba(0, 0, 0, 0.2) 0px 0px 0px 0px, rgba(0, 0, 0, 0.14) 0px 0px 0px 0px, rgba(0, 0, 0, 0.12) 0px 0px 0px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FAF9FD",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgb(196, 198, 208)",
+        "boxShadow": "rgba(0, 0, 0, 0.2) 0px 0px 0px 0px, rgba(0, 0, 0, 0.14) 0px 0px 0px 0px, rgba(0, 0, 0, 0.12) 0px 0px 0px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FAF9FD",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgb(196, 198, 208)",
+        "boxShadow": "rgba(0, 0, 0, 0.2) 0px 0px 0px 0px, rgba(0, 0, 0, 0.14) 0px 0px 0px 0px, rgba(0, 0, 0, 0.12) 0px 0px 0px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FAF9FD",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgb(196, 198, 208)",
+        "boxShadow": "rgba(0, 0, 0, 0.2) 0px 0px 0px 0px, rgba(0, 0, 0, 0.14) 0px 0px 0px 0px, rgba(0, 0, 0, 0.12) 0px 0px 0px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FAF9FD",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgb(196, 198, 208)",
+        "boxShadow": "rgba(0, 0, 0, 0.2) 0px 0px 0px 0px, rgba(0, 0, 0, 0.14) 0px 0px 0px 0px, rgba(0, 0, 0, 0.12) 0px 0px 0px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FAF9FD",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgb(196, 198, 208)",
+        "boxShadow": "rgba(0, 0, 0, 0.2) 0px 0px 0px 0px, rgba(0, 0, 0, 0.14) 0px 0px 0px 0px, rgba(0, 0, 0, 0.12) 0px 0px 0px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#FAF9FD",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgb(196, 198, 208)",
+        "boxShadow": "rgba(0, 0, 0, 0.2) 0px 0px 0px 0px, rgba(0, 0, 0, 0.14) 0px 0px 0px 0px, rgba(0, 0, 0, 0.12) 0px 0px 0px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      }
+    ]
+  },
+  "signature": {
+    "notes": [
+      "原站有 2 組自訂 CSS 動畫（_mat-menu-enter, _mat-menu-exit）——可完整複製，務必寫進特徵 CSS",
+      "存在全圓角（pill）元件"
+    ],
+    "css": {
+      "shadows": [
+        "rgba(0, 0, 0, 0.2) 0px 0px 0px 0px, rgba(0, 0, 0, 0.14) 0px 0px 0px 0px, rgba(0, 0, 0, 0.12) 0px 0px 0px 0px",
+        "rgba(0, 0, 0, 0.2) 0px 2px 1px -1px, rgba(0, 0, 0, 0.14) 0px 1px 1px 0px, rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+        "rgba(0, 0, 0, 0.2) 0px 3px 3px -2px, rgba(0, 0, 0, 0.14) 0px 3px 4px 0px, rgba(0, 0, 0, 0.12) 0px 1px 8px 0px"
+      ],
+      "transitions": [
+        "background | 0.3s | ease",
+        "all | 0.3s | ease-in-out",
+        "box-shadow | 0.28s | cubic-bezier(0.4, 0, 0.2, 1)",
+        "transform | 0.5s | ease-in-out"
+      ],
+      "interactionStates": [
+        {
+          "selector": ".mdc-button:active",
+          "declarations": {
+            "outline-color": "initial",
+            "outline-style": "none",
+            "outline-width": "initial"
+          }
+        },
+        {
+          "selector": ".mat-mdc-button:hover > .mat-mdc-button-persistent-ripple::before",
+          "declarations": {
+            "opacity": "var(--mat-button-text-hover-state-layer-opacity, var(--mat-sys-hover-state-layer-opacity))"
+          }
+        },
+        {
+          "selector": ".mat-mdc-button.cdk-program-focused > .mat-mdc-button-persistent-ripple::before, .mat-mdc-button.cdk-keyboard-",
+          "declarations": {
+            "opacity": "var(--mat-button-text-focus-state-layer-opacity, var(--mat-sys-focus-state-layer-opacity))"
+          }
+        },
+        {
+          "selector": ".mat-mdc-button:active > .mat-mdc-button-persistent-ripple::before",
+          "declarations": {
+            "opacity": "var(--mat-button-text-pressed-state-layer-opacity, var(--mat-sys-pressed-state-layer-opacity))"
+          }
+        },
+        {
+          "selector": ".mat-mdc-unelevated-button:hover > .mat-mdc-button-persistent-ripple::before",
+          "declarations": {
+            "opacity": "var(--mat-button-filled-hover-state-layer-opacity, var(--mat-sys-hover-state-layer-opacity))"
+          }
+        },
+        {
+          "selector": ".mat-mdc-unelevated-button.cdk-program-focused > .mat-mdc-button-persistent-ripple::before, .mat-mdc-unelevate",
+          "declarations": {
+            "opacity": "var(--mat-button-filled-focus-state-layer-opacity, var(--mat-sys-focus-state-layer-opacity))"
+          }
+        },
+        {
+          "selector": ".mat-mdc-unelevated-button:active > .mat-mdc-button-persistent-ripple::before",
+          "declarations": {
+            "opacity": "var(--mat-button-filled-pressed-state-layer-opacity, var(--mat-sys-pressed-state-layer-opacity))"
+          }
+        },
+        {
+          "selector": ".mat-mdc-raised-button:hover > .mat-mdc-button-persistent-ripple::before",
+          "declarations": {
+            "opacity": "var(--mat-button-protected-hover-state-layer-opacity, var(--mat-sys-hover-state-layer-opacity))"
+          }
+        },
+        {
+          "selector": ".mat-mdc-raised-button.cdk-program-focused > .mat-mdc-button-persistent-ripple::before, .mat-mdc-raised-button",
+          "declarations": {
+            "opacity": "var(--mat-button-protected-focus-state-layer-opacity, var(--mat-sys-focus-state-layer-opacity))"
+          }
+        },
+        {
+          "selector": ".mat-mdc-raised-button:active > .mat-mdc-button-persistent-ripple::before",
+          "declarations": {
+            "opacity": "var(--mat-button-protected-pressed-state-layer-opacity, var(--mat-sys-pressed-state-layer-opacity))"
+          }
+        },
+        {
+          "selector": ".mat-mdc-raised-button:focus",
+          "declarations": {
+            "box-shadow": "var(--mat-button-protected-focus-container-elevation-shadow, var(--mat-sys-level1))"
+          }
+        },
+        {
+          "selector": ".mat-mdc-raised-button:active, .mat-mdc-raised-button:focus:active",
+          "declarations": {
+            "box-shadow": "var(--mat-button-protected-pressed-container-elevation-shadow, var(--mat-sys-level1))"
+          }
+        },
+        {
+          "selector": ".mat-mdc-outlined-button:hover > .mat-mdc-button-persistent-ripple::before",
+          "declarations": {
+            "opacity": "var(--mat-button-outlined-hover-state-layer-opacity, var(--mat-sys-hover-state-layer-opacity))"
+          }
+        },
+        {
+          "selector": ".mat-mdc-outlined-button.cdk-program-focused > .mat-mdc-button-persistent-ripple::before, .mat-mdc-outlined-bu",
+          "declarations": {
+            "opacity": "var(--mat-button-outlined-focus-state-layer-opacity, var(--mat-sys-focus-state-layer-opacity))"
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "_mat-menu-enter",
+          "css": "@keyframes _mat-menu-enter { \n  0% { opacity: 0; transform: scale(0.8); }\n  100% { opacity: 1; transform: none; }\n}"
+        },
+        {
+          "name": "_mat-menu-exit",
+          "css": "@keyframes _mat-menu-exit { \n  0% { opacity: 1; }\n  100% { opacity: 0; }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": ".mat-mdc-menu-panel",
+          "animation": "120ms cubic-bezier(0, 0, 0.2, 1) 0s 1 normal none running _mat-menu-enter"
+        },
+        {
+          "selector": ".mat-mdc-menu-panel.mat-menu-panel-exit-animation",
+          "animation": "100ms linear 25ms 1 normal forwards running _mat-menu-exit"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 2,
+      "frameworkKeyframes": 0,
+      "jsLibs": [],
+      "svgCount": 6,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 165,
+    "colorVars": {
+      "--mat-sys-background": "#faf9fd",
+      "--mat-sys-error": "#ba1a1a",
+      "--mat-sys-error-container": "#ffdad6",
+      "--mat-sys-inverse-on-surface": "#f2f0f4",
+      "--mat-sys-inverse-primary": "#abc7ff",
+      "--mat-sys-inverse-surface": "#2f3033",
+      "--mat-sys-on-background": "#1a1b1f",
+      "--mat-sys-on-error": "#ffffff",
+      "--mat-sys-on-error-container": "#93000a",
+      "--mat-sys-on-primary": "#ffffff",
+      "--mat-sys-on-primary-container": "#00458f",
+      "--mat-sys-on-primary-fixed": "#001b3f",
+      "--mat-sys-on-primary-fixed-variant": "#00458f",
+      "--mat-sys-on-secondary": "#ffffff",
+      "--mat-sys-on-secondary-container": "#3e4759",
+      "--mat-sys-on-secondary-fixed": "#131c2b",
+      "--mat-sys-on-secondary-fixed-variant": "#3e4759",
+      "--mat-sys-on-surface": "#1a1b1f",
+      "--mat-sys-on-surface-variant": "#44474e",
+      "--mat-sys-on-tertiary": "#ffffff",
+      "--mat-sys-on-tertiary-container": "#0000ef",
+      "--mat-sys-on-tertiary-fixed": "#00006e",
+      "--mat-sys-on-tertiary-fixed-variant": "#0000ef",
+      "--mat-sys-outline": "#74777f",
+      "--mat-sys-outline-variant": "#c4c6d0",
+      "--mat-sys-primary": "#005cbb",
+      "--mat-sys-primary-container": "#d7e3ff",
+      "--mat-sys-primary-fixed": "#d7e3ff",
+      "--mat-sys-primary-fixed-dim": "#abc7ff",
+      "--mat-sys-scrim": "#000000",
+      "--mat-sys-secondary": "#565e71",
+      "--mat-sys-secondary-container": "#dae2f9",
+      "--mat-sys-secondary-fixed": "#dae2f9",
+      "--mat-sys-secondary-fixed-dim": "#bec6dc",
+      "--mat-sys-shadow": "#000000",
+      "--mat-sys-surface": "#faf9fd",
+      "--mat-sys-surface-bright": "#faf9fd",
+      "--mat-sys-surface-container": "#efedf0",
+      "--mat-sys-surface-container-high": "#e9e7eb",
+      "--mat-sys-surface-container-highest": "#e3e2e6"
+    }
+  },
+  "warnings": [],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

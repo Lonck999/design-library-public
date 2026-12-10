@@ -1,0 +1,91 @@
+/* ==========================================================
+   Press Ledger Design System — 統一入口
+   只要 import 這一支：
+
+     <link rel="stylesheet" href="styles.css">
+
+   拆解自 patternfly.org（Red Hat PatternFly v6），風格分類：data-dense
+   擷取日期：2026-09-07
+
+   ⚠ import 順序不可調換：
+     colors → density → typography
+     （density 的 .pl-theme-dark 陰影覆寫需要 colors 已定義主題 class；
+       typography 的 h1 margin 用到 density 的 --pl-space-gap-*；
+       typography 的 .pl-num--up/down 用到 colors 的 --pl-num-*）
+   ========================================================== */
+
+@import url('./tokens/colors.css');
+@import url('./tokens/density.css');
+@import url('./tokens/typography.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { max-width: 100%; }
+body { margin: 0; }
+
+/* ---------- 連結 ----------
+   實測原站連結 #0066CC（對比 5.57，達 AA）且**有底線**。
+   ⚠ 這與本庫多數 bundle 相反（多數是無底線靠顏色）。
+     資料密集介面裡連結常出現在表格儲存格中，
+     周圍全是同色文字，只靠顏色分辨太吃力 —— 底線是必要的。 */
+a {
+  color: var(--pl-text-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+a:hover { color: var(--pl-brand-hover); }
+
+/* ---------- 焦點 ----------
+   實測原站用 outline 而非 box-shadow。
+   照抄：outline 不會被 overflow:hidden 裁掉，
+   在表格這種到處都是滾動容器的地方更可靠。 */
+:focus-visible {
+  outline: var(--pl-focus-width) solid var(--pl-focus-color);
+  outline-offset: var(--pl-focus-offset);
+}
+
+/* ---------- 版面容器 ---------- */
+.pl-page {
+  max-width: var(--pl-container-max);
+  margin: 0 auto;
+  padding: var(--pl-space-inset-page-chrome);
+}
+
+/* 實測原站版面：header 70px + 側欄 254px + 主內容
+   ⚠ 側欄寬度固定不縮放，斷點只改主內容佔比。 */
+.pl-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--pl-space-gap-group-to-group-h-default);
+}
+@media (min-width: 1200px) {
+  .pl-shell { grid-template-columns: var(--pl-sidebar-width) 1fr; }
+}
+
+.pl-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-gap-group-to-group-v-default);
+}
+
+.pl-row {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-gap-action-to-action);
+  flex-wrap: wrap;
+}
+
+/* ==========================================================
+   減少動態
+   實測原站有 20 組自訂動畫，且**自帶 reduced-motion 變體**
+   （pf-v6-c-skeleton-loading-reduced-motion）——
+   代表它把「動畫要能關掉」當成設計的一部分，不是事後補的。
+   照抄這個態度。
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

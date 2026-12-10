@@ -1,0 +1,124 @@
+/* ==========================================================
+   SFC Console — Typography
+
+   階層策略：
+     介面用 Cubic 11 像素字，字級固定在 12/16/22/26/33
+     （像素字在非整數倍字級下會糊掉，所以刻意不用 rem 縮放）
+
+     內文用系統字體，17px / 行高 1.8 / 欄寬 40em
+     這組數字算出來約 65-75 字元一行，是長文的最佳閱讀區間
+   ========================================================== */
+
+:root {
+  /* ---------- 介面層（像素字） ---------- */
+  --text-h1:        33px;   /* 文章主標 */
+  --text-h1-lh:     1.35;
+  --text-h2:        26px;   /* 章節標題 */
+  --text-h2-lh:     1.35;
+  --text-h3:        22px;   /* 小節標題、卡片標題 */
+  --text-h3-lh:     1.35;
+  --text-ui:        16px;   /* 按鈕、導覽 */
+  --text-ui-lh:     1;
+  --text-ui-sm:     12px;   /* 標籤、meta、頁尾 */
+  --text-ui-sm-lh:  1.2;
+
+  /* ---------- 內文層（系統字體） ---------- */
+  --text-body:      17px;   /* 文章內文 */
+  --text-body-lh:   1.8;
+  --text-body-sm:   15px;   /* 卡片摘要、次要說明 */
+  --text-body-sm-lh: 1.75;
+
+  /* ---------- 程式碼 ---------- */
+  --text-code:      14px;
+  --text-code-lh:   1.7;
+
+  /* ---------- 字重 ----------
+     像素字沒有真正的粗體，瀏覽器會用合成粗體把它糊掉。
+     所以介面層一律 400，靠字級和顏色做層級。 */
+  --weight-ui:      400;
+  --weight-body:    400;
+  --weight-strong:  700;   /* 只用於內文的 <strong> */
+
+  /* ---------- 內文欄寬 ---------- */
+  --measure:        40em;  /* 約 65-75 字元 */
+}
+
+/* ==========================================================
+   排版基礎樣式
+   ========================================================== */
+
+.ds-h1 {
+  font-family: var(--font-ui);
+  font-size: var(--text-h1);
+  line-height: var(--text-h1-lh);
+  font-weight: var(--weight-ui);
+  color: var(--color-primary);
+  text-shadow: 0 2px 0 var(--color-edge);
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+.ds-h2 {
+  font-family: var(--font-ui);
+  font-size: var(--text-h2);
+  line-height: var(--text-h2-lh);
+  font-weight: var(--weight-ui);
+  color: var(--color-primary);
+  padding-bottom: var(--space-sm);
+  border-bottom: 3px solid var(--color-edge);
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+.ds-h3 {
+  font-family: var(--font-ui);
+  font-size: var(--text-h3);
+  line-height: var(--text-h3-lh);
+  font-weight: var(--weight-ui);
+  color: var(--color-ink);
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+/* 內文：這裡刻意不用像素字 */
+.ds-prose {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  color: var(--color-ink);
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.ds-prose a {
+  color: var(--color-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ds-prose a:hover { color: var(--color-primary); }
+
+.ds-prose strong {
+  color: var(--color-primary-high);
+  font-weight: var(--weight-strong);
+}
+[data-theme="light"] .ds-prose strong { color: var(--color-primary-low); }
+
+.ds-prose code:not(pre code) {
+  font-family: var(--font-code);
+  font-size: 0.9em;
+  background: var(--color-surface-low);
+  border: 2px solid var(--color-edge);
+  padding: 1px 5px;
+  color: var(--color-primary-high);
+}
+[data-theme="light"] .ds-prose code:not(pre code) { color: var(--color-primary-low); }
+
+/* 🔴 跟隨系統淺色時也要套用同一組覆蓋。
+      原本只寫了 [data-theme="light"]，使用者若沒手動切主題、而是讓系統決定，
+      套到的是深色值 --color-primary-high #F4CF6A，畫在淺底 #E6D3AE 上
+      對比只有 1.02 —— 字幾乎完全看不見，而這正是預設路徑。
+      通則：每一條 [data-theme=X] 的覆蓋，都要有對應的 @media 版本。 */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .ds-prose strong { color: var(--color-primary-low); }
+  :root:not([data-theme="dark"]) .ds-prose code:not(pre code) { color: var(--color-primary-low); }
+}

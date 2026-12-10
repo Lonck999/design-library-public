@@ -1,0 +1,138 @@
+/* ══════════════════════════════════════════════════════════════
+   Hydrate Gate — 閘門（本份識別度，必須最後載入）
+
+   > 元件升級前不畫「長得一樣的替身」，而是：**整批藏起來、位置先留好、畫完才放行。**
+
+   原站 www.va.gov（captures/va/page.html <style data-styles>，Stencil 執行期插入）逐字：
+     va-accordion, va-accordion-item, … , va-textarea { visibility: hidden }
+     .hydrated { visibility: inherit }
+   以及唯一一條佔位：
+     va-header-navigation:not(:defined), va-header-navigation:not(.hydrated)
+       { display:block; min-height: var(--vads-spacing-8); background-color: var(--vads-color-primary-darker) }
+
+   與 part-seam（redhat，:not(:defined) 畫出同一顆紅藥丸）的分界：
+     part-seam  —— 文字在 light DOM 經 <slot> 投影 ⇒ 升級前就有東西可畫 ⇒ 畫替身
+     本份       —— 文字在**屬性**裡（<va-button text="Create account">）⇒ 升級前宿主 0×0、沒東西可畫
+                   ⇒ 原站只能藏（visibility）＋ 版面跳一下（CLS）
+   🔴 本份補上原站沒做的：用 `content: attr(text)` 在宿主的 ::before 量出同尺寸的隱形盒子 ——
+      **閘門關著時位置已經留好**，放行時不跳（_hg-claims ⑦：Δ ≤ 2px）。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── ① 閘門本體：只在 JS 真的會跑時才關 ─────────────────────────
+   🔴 原站的 <style data-styles> 是 Stencil 執行期插入的 —— 關 JS 實測（NOJS=1）**根本沒有這條規則**，
+      所以 JS 壞掉時不會整頁永遠隱形。本份對應：閘門掛在 html.hg-gate 上，
+      而 hg-gate 是 <head> 裡一行 inline script 加的（JS 沒跑 ⇒ 沒有閘門 ⇒ 佔位文字直接可見）。
+   🔴 再加原站沒有的保險：head script 3 秒後若元件仍未註冊就拿掉 hg-gate（_hg-claims ⑧）。 */
+html.hg-gate :is(hg-button, hg-link, hg-link-action, hg-icon, hg-text-input):not(.hydrated) {
+  visibility: hidden;
+}
+.hydrated { visibility: inherit; }
+
+/* ── ② 位置先留好：用屬性裡的文字撐出同尺寸的盒子 ─────────────
+   每一條的盒子模型都對齊 components.bundle.js 裡 shadow 樣式的同一組 token；
+   升級後 .hydrated 成立 ⇒ 這些 ::before／::after 整批失效。 */
+hg-button:not(.hydrated) { display: inline-block; vertical-align: top; }
+hg-button:not(.hydrated)::before {
+  content: attr(text);
+  display: inline-flex;
+  box-sizing: border-box;
+  padding: var(--hg-button-padding, .6em 1.25em);
+  border-radius: var(--hg-radius-md);
+  font: 700 var(--hg-text-md)/1.2 var(--hg-font-sans);
+  /* 沒 JS 時這就是畫面上的樣子：保留可讀的按鈕外觀（閘門關著時看不到）*/
+  background-color: var(--hg-button-bg, var(--hg-primary));
+  color: var(--hg-button-ink, #fff);
+  box-shadow: var(--hg-button-ring, none);
+}
+hg-link:not(.hydrated)::before {
+  content: attr(text);
+  color: var(--hg-link-ink, var(--hg-primary));
+  text-decoration: underline;
+}
+hg-link-action:not(.hydrated) { display: inline-flex; }
+hg-link-action:not(.hydrated)::before {
+  content: attr(text);
+  display: block;
+  padding-block: var(--hg-space-1);
+  padding-inline-start: calc(24px + var(--hg-space-1));   /* 24px 圓形 icon ＋ 8px gap */
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--hg-action-ink, var(--hg-primary));
+  text-decoration: underline;
+}
+hg-icon:not(.hydrated) {
+  display: inline-block;
+  inline-size: var(--hg-icon-size, 40px);
+  block-size: var(--hg-icon-size, 40px);
+  flex: none;
+}
+hg-text-input:not(.hydrated) { display: block; }
+hg-text-input[form-heading]:not(.hydrated)::before {
+  content: attr(form-heading);
+  display: block;
+  margin-block-end: var(--hg-space-2);
+  font: 700 var(--hg-heading-form)/1.2 var(--hg-font-sans);
+}
+hg-text-input:not(.hydrated)::after {
+  content: attr(label);
+  display: block;
+  line-height: 1.4;
+  /* label 下方 8px ＋ 輸入框 2.5rem（shadow 內 [part=input] block-size）*/
+  padding-block-end: calc(var(--hg-space-1) + 2.5rem);
+}
+
+/* ── ③ 宿主參數：variant 只換值，shadow 裡只有一份畫法 ─────────
+   原站 va-button[secondary] 的 shadow 是 .usa-button--outline 一組 class；
+   本份改成宿主上的 --hg-button-*，三種狀態（hover／active）也只是值。 */
+hg-button {
+  --hg-button-bg: var(--hg-primary);
+  --hg-button-bg-hover: var(--hg-primary-dark);
+  --hg-button-bg-active: var(--hg-primary-darker);
+  --hg-button-ink: #fff;
+}
+hg-button[secondary] {
+  --hg-button-bg: var(--hg-surface);
+  --hg-button-bg-hover: var(--hg-surface);
+  --hg-button-bg-active: var(--hg-surface);
+  --hg-button-ink: var(--hg-primary);
+  --hg-button-ink-hover: var(--hg-primary-dark);
+  --hg-button-ring: inset 0 0 0 2px var(--hg-primary);
+  --hg-button-ring-hover: inset 0 0 0 2px var(--hg-primary-dark);
+  --hg-button-ring-active: inset 0 0 0 2px var(--hg-primary-darker);
+}
+hg-link[reverse], hg-link-action[type="reverse"] {
+  --hg-link-ink: #fff;
+  --hg-link-visited: #fff;
+  --hg-link-ink-hover: var(--hg-focus);
+  --hg-link-bg-hover: transparent;
+  --hg-action-ink: #fff;
+  --hg-action-ink-hover: var(--hg-focus);
+  --hg-action-icon-bg: #fff;
+  --hg-action-icon-ink: #000;
+  --hg-action-icon-bg-hover: var(--hg-focus);
+}
+/* 福利入口徽章色：原站是 va-icon 宿主上的 utility class（vads-u-background-color--hub-*）*/
+hg-icon[tone="health"]     { --hg-icon-bg: var(--hg-hub-health); }
+hg-icon[tone="disability"] { --hg-icon-bg: var(--hg-hub-disability); }
+hg-icon[tone="education"]  { --hg-icon-bg: var(--hg-hub-education); }
+hg-icon[tone="careers"]    { --hg-icon-bg: var(--hg-hub-careers); }
+hg-icon[tone="pension"]    { --hg-icon-bg: var(--hg-hub-pension); }
+hg-icon[tone="housing"]    { --hg-icon-bg: var(--hg-hub-housing); }
+
+/* ── ④ ::part —— 消費端能改的，只有元件開放的部位 ────────────────
+   原站 styles.css 31 條 ::part，全是這個形狀：
+     va-button#mdFormButton::part(button) { margin-right: 0 }
+     .homepage-email-update-wrapper .homepage-email-input::part(form-header) { font-size: var(--vads-font-size-lg) }
+   🔴 但本份的閘門有一條原站沒碰到的限制：**::part 只在升級後才有對象** ——
+      閘門關著時 shadow 還不存在，::part 改的值留不了位。所以：
+        會改尺寸的（字級、padding）→ 寫成宿主參數（--hg-*），佔位與 shadow 都讀得到
+        只改外觀的（顏色、hover）   → 用 ::part
+      原站首頁那條 `::part(form-header){font-size}` 照搬成 ::part，升級時標題會從 17px 跳到 22px（_hg-claims ⑦、負向控制 partsize）。 */
+.hg-signup hg-text-input { --hg-heading-form: var(--hg-text-lg); }        /* 原站 ::part(form-header) 的值，改走宿主參數 */
+.hg-signup hg-text-input::part(input) { max-inline-size: none; }          /* 只改寬度上限，宿主本來就是 block 滿寬 */
+.hg-feedback hg-button::part(button):hover { background-color: var(--hg-primary-alt-lightest); }   /* 純外觀 */
+
+@media (forced-colors: active) {
+  hg-button { --hg-button-ring: none; }
+  hg-link-action { --hg-action-icon-bg: CanvasText; --hg-action-icon-ink: Canvas; }
+}

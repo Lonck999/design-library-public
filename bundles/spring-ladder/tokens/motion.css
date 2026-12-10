@@ -1,0 +1,67 @@
+/* ══════════════════════════════════════════════════════════════
+   Spring Ladder — 動作（🔴 本份識別度：每一條 transition 只讀 tokens/spring.css 的成對 token）
+
+   四條紅線（README 有對應的主張與植入）：
+   1. 曲線只能是 --sl-ease-*；元件不准寫 cubic-bezier( 或 linear(… 數字
+   2. 回彈（*-bounce）只給幾何：left/right/translate/inline-size。opacity、color、background 一律
+      用 --sl-ease-linear（原站 --motion-linear-curve 逐字）或無回彈那排
+      —— 原站實測：帶 bounce 的 token 用在 transform 9、left/right 8、width/padding/margin 6，opacity **0**
+   3. 時長跟曲線成對：--sl-dur-X 配 --sl-ease-X。曲線是在那個時長下取樣的，拆開用彈簧就不是那個彈簧
+      ⚠ 原站自己沒完全守住（151 處裡 41 處寫死時長）—— 本份守住，偏離記在 README
+   4. 雙閘門：動作只在 prefers-reduced-motion: no-preference 下存在；
+      另外 (update: slow)／(update: none)（電子紙、列印）再關一次 —— 原站逐字用同一組 media query
+      ⚠ update 閘門用「關掉」寫法而不是 `and (update: fast)` 疊進開的那條：
+        不認得 update 的瀏覽器會讓整條 query 失效 ⇒ 疊進去會把動作全關掉，關的寫法則只是被忽略
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --sl-ease-linear: cubic-bezier(0,0,1,1);   /* 原站 --motion-linear-curve-animation-timing-function（逐字），給 opacity */
+  --sl-dur-fade: 175ms;                       /* 原站 opacity 175ms（switch 那條規則逐字）*/
+}
+
+/* ── 靜止狀態不在這裡（layout.css）。這裡只有「怎麼走過去」── */
+@media (prefers-reduced-motion: no-preference) {
+  /* 搜尋列選取塊：兩條邊各走各的。往右：右緣（前緣）用 fast-bounce 先到，左緣（後緣）用 slow-bounce 晚 50ms 跟上
+     ⇒ 移動途中拉長、到了再縮回，兩條邊各自過衝一次。往左反過來（原站 .dir-ltr/.dir-rtl 兩組各兩條規則）*/
+  .sl-search__pick {
+    transition:
+      inset-inline-end   var(--sl-dur-fast-bounce) var(--sl-ease-fast-bounce),
+      inset-inline-start var(--sl-dur-slow-bounce) var(--sl-ease-slow-bounce) 50ms,
+      opacity var(--sl-dur-fade) var(--sl-ease-linear);
+  }
+  .sl-search[data-dir="back"] .sl-search__pick {
+    transition:
+      inset-inline-start var(--sl-dur-fast-bounce) var(--sl-ease-fast-bounce),
+      inset-inline-end   var(--sl-dur-slow-bounce) var(--sl-ease-slow-bounce) 50ms,
+      opacity var(--sl-dur-fade) var(--sl-ease-linear);
+  }
+  .sl-search { transition: background-color var(--sl-dur-standard) var(--sl-ease-standard); }
+
+  /* 搜尋鈕：按壓縮放，無回彈的 snappy（縮到 .95：原站 `:active:enabled { transform: scale(0.95) }` 逐字）*/
+  .sl-search__go { transition: scale var(--sl-dur-snappy) var(--sl-ease-snappy); }
+
+  /* 地圖標記：價格長出來的寬度用 slow-bounce（原站 ProminentMarkerPill width 762.28ms、峰值 1.0442 —— 真瀏覽器實測）；
+     底色換色不回彈 */
+  .sl-marker { interpolate-size: allow-keywords; transition: background-color var(--sl-dur-standard) var(--sl-ease-standard), color var(--sl-dur-standard) var(--sl-ease-standard); }
+  .sl-marker__price { transition: inline-size var(--sl-dur-slow-bounce) var(--sl-ease-slow-bounce); }
+
+  /* 切換開關：圓鈕位移 medium-bounce；勾勾淡入用 linear（原站 opacity 175ms linear，逐字）；軌道換色 standard */
+  /* 按住時圓鈕縮到 .84 用 snappy（不回彈）—— 原站 `:active:not(:disabled) > [data-slider]` 的 scale 逐字 */
+  .sl-switch__thumb { transition: translate var(--sl-dur-medium-bounce) var(--sl-ease-medium-bounce), scale var(--sl-dur-snappy) var(--sl-ease-snappy); }
+  .sl-switch__check { transition: opacity var(--sl-dur-fade) var(--sl-ease-linear); }
+  .sl-switch__track { transition: background-color var(--sl-dur-standard) var(--sl-ease-standard); }
+
+  /* 頁首縮小：字級、行高、間距、內距 —— 版面屬性**不回彈**（一過衝下面整頁會抖），用 fast */
+  .sl-head {
+    transition:
+      font-size     var(--sl-dur-fast) var(--sl-ease-fast),
+      line-height   var(--sl-dur-fast) var(--sl-ease-fast),
+      gap           var(--sl-dur-fast) var(--sl-ease-fast),
+      padding-block var(--sl-dur-fast) var(--sl-ease-fast);
+  }
+}
+
+/* 原站逐字：@media (prefers-reduced-motion: reduce), (update: slow), (update: none) —— 這裡只需要後兩個（前一個上面的閘門已處理）*/
+@media (update: slow), (update: none) {
+  .sl-search__pick, .sl-search, .sl-search__go, .sl-marker, .sl-marker__price,
+  .sl-switch__thumb, .sl-switch__check, .sl-switch__track, .sl-head { transition: none; }
+}

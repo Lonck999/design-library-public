@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<title>手繪感技法驗證</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Gaegu:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+  body { background:#FDFBF5; color:#2B2622; font-family:system-ui; padding:32px; margin:0; }
+  h2 { font-size:15px; letter-spacing:.06em; text-transform:uppercase; color:#8A7F72;
+       margin:40px 0 14px; }
+  .row { display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start; }
+  .lab { font-size:11px; color:#8A7F72; margin-top:6px; }
+
+  /* ── 技法 1：不對稱 border-radius ───────────────── */
+  .t1 {
+    padding:18px 24px; background:#FFF; border:2px solid #2B2622;
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  }
+  .t1b {
+    padding:18px 24px; background:#FFF; border:2px solid #2B2622;
+    border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+  }
+
+  /* ── 技法 2：SVG filter 位移（真抖動）───────────── */
+  .t2 {
+    padding:18px 24px; background:#FFE8CC; border:2.5px solid #2B2622;
+    filter:url(#wobble);
+  }
+  .t2-strong { filter:url(#wobble-strong); }
+
+  /* ── 技法 3：雙層描邊（模擬畫兩次）─────────────── */
+  .t3 { position:relative; padding:18px 24px; background:#FFF; }
+  .t3::before, .t3::after {
+    content:''; position:absolute; inset:0;
+    border:2px solid #2B2622;
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  }
+  .t3::after {
+    transform: rotate(-.5deg) translate(1.5px, 1px);
+    border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+    opacity:.55;
+  }
+
+  /* ── 技法 4：手寫字體 ─────────────────────────── */
+  .f1 { font-family:'Caveat',cursive; font-size:34px; }
+  .f2 { font-family:'Gaegu',cursive; font-size:26px; }
+  .f3 { font-family:'Nanum Pen Script',cursive; font-size:28px; }
+  .cjk { font-size:22px; }
+
+  /* ── 技法 5：手繪底線／分隔線（純 SVG path）────── */
+  .u { display:inline-block; position:relative; font-size:22px; font-weight:600; }
+  .u svg { position:absolute; left:-4%; bottom:-12px; width:108%; height:12px; }
+
+  /* ── 技法 6：不規則填色區塊（clip-path）────────── */
+  .t6 {
+    padding:20px 26px; background:#B8D8BA; color:#2B2622;
+    clip-path: polygon(1% 4%, 99% 0%, 100% 94%, 2% 100%);
+  }
+  .t7 {
+    padding:20px 26px; background:#F4A896;
+    clip-path: polygon(0% 3%, 98% 1%, 100% 97%, 3% 99%);
+  }
+
+  /* ── 技法 8：紙張紋理（SVG noise，非圖檔）──────── */
+  .paper {
+    padding:24px; background:#FFFDF7; position:relative;
+    border:2px solid #2B2622;
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  }
+  .paper::before {
+    content:''; position:absolute; inset:0; pointer-events:none;
+    border-radius:inherit;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <filter id="wobble">
+    <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wobble-strong">
+    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="4" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<h2>1 · 不對稱 border-radius（最便宜）</h2>
+<div class="row">
+  <div><div class="t1">卡片 A hand-drawn</div><div class="lab">255/15/225/15</div></div>
+  <div><div class="t1b">卡片 B hand-drawn</div><div class="lab">鏡像值，相鄰不重複</div></div>
+</div>
+
+<h2>2 · SVG feTurbulence 位移（真抖動）</h2>
+<div class="row">
+  <div><div class="t2">scale 4 溫和抖動</div><div class="lab">邊線真的歪了</div></div>
+  <div><div class="t2 t2-strong">scale 7 強烈抖動</div><div class="lab">接近蠟筆感</div></div>
+</div>
+
+<h2>3 · 雙層描邊（畫兩次的手感）</h2>
+<div class="row">
+  <div><div class="t3">描兩次的框</div><div class="lab">::before + ::after 錯位</div></div>
+</div>
+
+<h2>4 · 手寫字體（免費可商用）</h2>
+<div class="row">
+  <div><div class="f1">Caveat — Hand drawn</div><div class="lab">Caveat 拉丁</div></div>
+  <div><div class="f2">Gaegu — Hello</div><div class="lab">Gaegu 拉丁+韓</div></div>
+  <div><div class="f3">Nanum Pen Script</div><div class="lab">Nanum Pen</div></div>
+</div>
+<div class="row" style="margin-top:12px">
+  <div><div class="f2 cjk">Gaegu 中文測試：手繪風格</div><div class="lab">⚠ 檢查中文有沒有 fallback</div></div>
+  <div><div class="f3 cjk">Nanum 中文測試：手繪風格</div><div class="lab">⚠ 同上</div></div>
+</div>
+
+<h2>5 · 手繪底線（純 SVG path，非圖檔）</h2>
+<div class="row">
+  <span class="u">重點強調
+    <svg viewBox="0 0 200 12" preserveAspectRatio="none">
+      <path d="M2,8 C40,3 70,10 105,6 S165,3 198,7" stroke="#F4A896"
+            stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    </svg>
+  </span>
+  <span class="u" style="margin-left:40px">雙線刪除
+    <svg viewBox="0 0 200 12" preserveAspectRatio="none">
+      <path d="M2,7 C50,4 90,10 140,5 S180,8 198,6" stroke="#2B2622"
+            stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M4,10 C55,7 95,12 145,8 S182,10 196,9" stroke="#2B2622"
+            stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".5"/>
+    </svg>
+  </span>
+</div>
+
+<h2>6 · 不規則色塊（clip-path 四角微歪）</h2>
+<div class="row">
+  <div class="t6">綠色標籤</div>
+  <div class="t7">橘色標籤</div>
+</div>
+
+<h2>7 · 紙張紋理（feTurbulence 生成，非圖檔）</h2>
+<div class="row">
+  <div class="paper" style="max-width:420px">
+    這塊的底紋是 SVG feTurbulence 即時生成的 noise，<br>
+    不是貼圖 —— 檔案大小 0，可以無限縮放。
+  </div>
+</div>
+
+</body>
+</html>

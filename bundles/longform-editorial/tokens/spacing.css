@@ -1,0 +1,121 @@
+/* ==========================================================
+   Longform Editorial — Spacing, Radius, Motion
+   ========================================================== */
+
+:root {
+  /* ---------- 間距（基數 4）---------- */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   12px;
+  --space-lg:   20px;
+  --space-xl:   24px;
+  --space-2xl:  32px;
+  --space-3xl:  40px;
+  --space-4xl:  64px;
+  --space-5xl:  96px;
+
+  --container: 1320px;
+
+  /* ---------- 圓角 ----------
+     ⚠ 最大只到 6px。這是印刷感的來源 ——
+       圓角一大就變成現代 SaaS 介面
+
+     實測分佈（546 個樣本）：
+       0px      525 (96%)   ← 骨架層：區塊、圖片、分隔
+       4px        8         ← 內容區按鈕（wp-block-button__link）
+       pill       6         ← 標籤
+       6px        6         ← Newspack 帳號彈窗的按鈕
+       5px        3         ← 大型 CTA（Help Us Fund / Try it now）
+       3px        3         ← Newspack 的方案選擇鈕
+       2px        1
+
+     ⚠⚠ 5px 與 3px 是原站真的量到的值，不是誤差。
+        5px 出現在最大的兩顆 CTA 上（360×52、123×54），
+        3px 出現在 Newspack 的 Select 鈕上。
+        bundle 只收 4px（主按鈕）與 5px（大型 CTA），
+        3px / 6px 屬於 Newspack 帳號系統的介面，不是文章版面的一部分。 */
+  --radius-none: 0;
+  --radius-sm:   2px;
+  --radius-md:   4px;   /* 按鈕（實測 8 個，最常見的按鈕圓角）*/
+  --radius-cta:  5px;   /* 大型 CTA（實測 3 個：Help Us Fund、Try it now）*/
+  --radius-lg:   6px;
+  --radius-full: 9999px;
+
+  /* ---------- 陰影 ----------
+     ⚠ 全站唯一一種，實測 3 次：`rgba(0,0,0,.1) 0 0 20px 10px`。
+       只用在燈箱與彈出層。
+       內容區塊完全不用陰影 —— 分層靠留白與細線 */
+  --shadow-overlay: rgba(0, 0, 0, 0.1) 0px 0px 20px 10px;
+
+  /* ---------- 動效 ----------
+     實測 transition 前三名：
+       color      0.11s ease-in-out  ×68  ← 最常用，連結變色
+       opacity    0.11s ease-in-out  ×13
+       fill       0.12s ease-in-out  ×11  （SVG 圖示）
+       all        0.15s ease-in-out  ×10
+       transform  0.1s  ease         ×6
+     ⚠ 原站的主節奏是 **0.11s**，比 bundle 原本寫的 0.15s 快。 */
+  --dur-fast: .11s;    /* ← 實測主值（68 次）*/
+  --dur-hover: .15s;   /* 按鈕背景／位移，實測 background 0.15s ×4 */
+  --dur-base: .25s;
+  --dur-slow: .4s;
+  --ease: ease-in-out;
+}
+
+/* ==========================================================
+   斷點
+
+   ⚠ 對齊原站實測（probe-responsive）。
+
+   原站 CSS 宣告的斷點（依規則數）：
+     min-782(276) ← 規則最多，WordPress 主題的主斷點
+     min-600(127) / min-1168(28) / min-744(20) / min-960(12)
+     / max-781(12) / max-600(11) / min-1054(9)
+
+   **實測會換版的只有一個：**
+     600px → 一行欄數 7 → 6（ul.menu，也就是導覽選單）
+
+   三個視窗寬度的實測：
+     @390px   主容器佔 90% / 欄數 4(ul.menu) / nav 隱藏 / 溢出 0%
+     @768px   主容器佔 90% / 欄數 8(ul.menu) / nav 隱藏 / 溢出 0%
+     @1440px  主容器佔 83% / 欄數 2(div.site) / nav 隱藏 / 溢出 0%
+
+   ⚠⚠ 舊版寫「實測原站在 401px 有 h1 字級變化（48px → 64px）」——
+      **新資料裡沒有這件事**。新的 `responsive.json` 的
+      `effectiveBreakpoints` 只有 600px 一筆，而且三個快照的 `h1` 全是 `null`
+      （首頁沒有 h1，只有 h2×20 / h3×28）。401px 那筆已刪除。
+
+   ⚠ 主容器實測佔比是 90%（窄）→ 83%（寬），不是滿版。
+     1440px 下 83% ≈ 1195px，跟 `containerMaxWidth: 1320` 是兩件事
+     （後者是最外層的 `.site`，前者是內容欄）。
+   ========================================================== */
+
+:root {
+  --bp-sm:  600px;    /* 實測唯一會換版的斷點 */
+  --bp-md:  744px;
+  --bp-lg:  782px;    /* 原站規則最多的斷點 */
+  --bp-xl:  1168px;
+  --container-content: 83%; /* 實測 @1440px 的主容器佔比（--container 定義在上面）*/
+}
+
+/* ≤600px（原站 max-600）：導覽欄數從 7 掉到 6，標題縮一階 */
+@media (max-width: 600px) {
+  :root {
+    --text-display: 32px;
+    --text-h1:      28px;
+    --text-h2:      24px;
+    --text-h3:      20px;
+    --text-body:    18px;   /* ⚠ 只降到 18，不要降到 16 */
+    --measure: 100%;
+    --container-content: 90%;   /* 實測 @390px / @768px 都是 90% */
+  }
+}
+
+/* 601–781（原站 max-781 有 12 條規則）：內容欄仍是 90% */
+@media (min-width: 601px) and (max-width: 781px) {
+  :root {
+    --text-display: 36px;
+    --text-h1:      32px;
+    --container-content: 90%;
+  }
+}

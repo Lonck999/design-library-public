@@ -1,0 +1,17 @@
+/* ══════════════════════════════════════════════════════════════
+   Sprite Tint — 單一入口
+   拆解自 ionic.io/ionicons，擷取 2026-11-08。
+   風格分類 css-painted-icon —— 第 2 份
+
+   > 圖示住在 sprite 裡，外面的選擇器碰不到它；能穿過去的只有繼承。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css      原站實測色（單一淺色主題）
+   2. tokens/scale.css       Inter（OFL，內嵌 latin 子集）、4px 基數、字級、陰影
+   3. components/layout.css  版面、按鈕、搜尋、圖示格、toast
+   4. tokens/icon.css        🔴 本份識別度：.ionicon 三條規則＋可繼承的旋鈕（必須最後）
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("tokens/icon.css");

@@ -1,0 +1,23 @@
+零載入 bundle：原站的字型**不可轉散布**，不是「原站沒用 web font」。
+
+查證（2026-10-01）：
+  grep -c "@font-face" captures/tether-stack/styles.css  → 24
+  全部 24 個的 src 都指向 use.typekit.net，家族是
+    freight-sans-pro / freight-text-pro / source-code-pro
+    （以及 tk-* 前綴的同族 metric 變體）
+
+🔴 freight-sans-pro 與 freight-text-pro 是 **Adobe Typekit（Adobe Fonts）**
+供應的商業字型，授權綁「已註冊的網域」—— 把 woff2 抓下來放進 bundle
+並推上 GitHub 等於再散布，違反授權。source-code-pro 雖然是 OFL
+（可散布），但只補它會變成「一半原生一半代用」的混搭堆疊，
+反而比整組用系統字體更不忠實。
+
+⚠️ 更重要的理由：**這份 bundle 的識別度在幾何，不在字型。**
+它的三個特徵（錨定關係、@position-try 退路階梯、anchor-size 尺寸連動）
+全部是位置與尺寸的計算，換掉字型不影響任何一項 ——
+對照 marginalia（中文字型 211 個 subset 是它的核心）正好相反。
+
+因此 styles.css 用等寬優先的系統堆疊，並在 tokens/fonts.css
+記下原站的實際家族供查證。
+
+audit-fonts.mjs 不得補 web font。

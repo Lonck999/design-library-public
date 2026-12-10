@@ -1,0 +1,52 @@
+/* ══════════════════════════════════════════════════════════════
+   Device Rule — 色彩
+   值全部來自 linear.app 樣式表（captures/linear-hairline/styles.css）與 theme-modes.json，擷取 2026-11-17。
+   原站預設深色、[data-theme="light"] 切淺色（theme-modes dualTheme true）。本份同：預設深色，data-theme="light" 切淺色。
+
+   🔴 線色一律是「半透明」（白 5／8／15% 或黑 5／8%），不是不透明灰：
+      同一條 --dr-line 疊在 level-0、panel、level-2 任何一層上都剛好亮一階，不必每層各配一個線色。
+      而 1 個裝置像素的線 + 5% 透明度 ⇒ 很淡 —— 只拿來畫「裝飾性分界」；
+      控制項（輸入框、次要按鈕）用 --dr-line-control（WCAG 1.4.11 對底 ≥ 3:1，見 README 與 _dr-claims ⑨）。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  color-scheme: dark;
+  --dr-bg:        #08090a;   /* --color-bg-level-0 */
+  --dr-panel:     #0f1011;   /* --color-bg-level-1 / bg-panel */
+  --dr-raised:    #161718;   /* 浮層卡（原站 card 樣本 #161718）*/
+  --dr-level-2:   #141516;
+  --dr-text:      #f7f8f8;   /* --color-text-primary */
+  --dr-text-2:    #d0d6e0;   /* --color-text-secondary */
+  --dr-muted:     #8a8f98;   /* --color-text-tertiary */
+  --dr-accent:    #7170ff;   /* --color-accent */
+  --dr-brand:     #5e6ad2;   /* --color-brand-bg */
+  --dr-on-brand:  #ffffff;
+  --dr-invert:    #e5e5e6;   /* 主按鈕底（原站 Sign up / Get started）*/
+  --dr-on-invert: #08090a;
+
+  --dr-line-faint:   #ffffff0d;  /* --color-border-translucent */
+  --dr-line:         #ffffff14;  /* --color-border-translucent-strong */
+  --dr-line-strong:  #ffffff26;  /* --color-border-tertiary（深色）*/
+  --dr-line-control: #6c7079;    /* 本份補：控制項外框，對 bg／panel ≥ 3:1（原站沒有控制項線色）*/
+  --dr-focus:        #7170ff;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --dr-bg:        #ffffff;
+  --dr-panel:     #f8f8f8;
+  --dr-raised:    #ffffff;
+  --dr-level-2:   #f4f4f4;
+  --dr-text:      #282a30;
+  --dr-text-2:    #3c4149;
+  --dr-muted:     #62666d;   /* 原站淺色 text-tertiary #6f6e77 在 #f8f8f8 上 4.67:1；本份取 quaternary #62666d 拉開餘裕 */
+  --dr-accent:    #5e6ad2;
+  --dr-brand:     #5e6ad2;
+  --dr-on-brand:  #ffffff;
+  --dr-invert:    #282a30;
+  --dr-on-invert: #ffffff;
+
+  --dr-line-faint:   #0000000d;
+  --dr-line:         #00000014;
+  --dr-line-strong:  #00000026;
+  --dr-line-control: #8a8f98;
+  --dr-focus:        #5e6ad2;
+}

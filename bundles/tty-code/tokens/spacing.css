@@ -1,0 +1,81 @@
+/* ========================================
+   TTY Code — 間距系統
+   ========================================
+   
+   原站實測：
+   - 容器最大寬：576px（非常窄，像終端機視窗）
+   - 內距：原站幾乎沒有傳統的「卡片內距」
+   - 間距基數：看起來用 8px 或 rem
+   
+   設計邏輯：
+   - 間距要精準，因為等寬字的對齊很敏感
+   - 用 ch 單位比較自然（1ch = 一個等寬字元的寬度）
+   - 容器窄，讓內容看起來像終端機輸出
+*/
+
+:root {
+  /* 間距比例尺 */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.5rem;    /* 24px */
+  --space-6: 2rem;      /* 32px */
+  --space-8: 3rem;      /* 48px */
+  --space-10: 5rem;     /* 80px - 原站實測 */
+  
+  /* 字元單位（更 terminal 風格） */
+  --space-1ch: 1ch;
+  --space-2ch: 2ch;
+  --space-4ch: 4ch;
+  --space-8ch: 8ch;
+  
+  /* 容器 */
+  --container-max: 576px;   /* 原站實測 */
+  --container-wide: 720px;  /* 寬一點的版本 */
+  --container-full: 100%;
+  
+  /* 行號寬度 */
+  --line-number-width: 3ch;
+  
+  /* 圓角：零！這是 terminal，不要圓角 */
+  --radius-none: 0;
+  --radius-sm: 2px;   /* 如果真的需要，最多 2px */
+}
+
+/* 容器 */
+.tc-container {
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+
+.tc-container-wide {
+  max-width: var(--container-wide);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+
+/* 全寬（用於導覽列等） */
+.tc-full {
+  width: 100%;
+}
+
+/* 段落間距 */
+.tc-prose > * + * {
+  margin-top: var(--space-5);
+}
+
+/* 緊湊間距（用於列表） */
+.tc-tight > * + * {
+  margin-top: var(--space-2);
+}
+
+/* 寬鬆間距（用於區塊分隔） */
+.tc-loose > * + * {
+  margin-top: var(--space-8);
+}

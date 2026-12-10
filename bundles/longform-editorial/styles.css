@@ -1,0 +1,124 @@
+/* ==========================================================
+   Longform Editorial Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+   <link rel="stylesheet" href="components/components.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → typography → spacing → motion
+     typography 用到 fonts 的變數，spacing 的 media query
+     會覆寫 typography 的字級。
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/typography.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/motion.css');
+
+/* ==========================================================
+   基礎重置
+   ========================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, svg, video { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--color-link); }
+a:hover { color: var(--color-link-hover); }
+
+/* 焦點指示：襯線系統也要能鍵盤操作 */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   版面容器
+   ========================================================== */
+
+.le-container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--space-xl);
+}
+
+.le-measure { max-width: var(--measure); }
+.le-measure-wide { max-width: var(--measure-wide); }
+
+/* ==========================================================
+   內頁版面規則（probe-pages 實測）
+
+   ⚠ probe-pages 走了 5 個路徑，但**只有首頁 `/` 是設計頁**。
+     另外 4 個（`/feed`、`/comments/*`、`/wp-json`、
+     `/wp-json/oembed/1.0/*`）是 WordPress 的 RSS／API 端點，
+     `parts` 四項全是 `null`、沒有標題、沒有 measure ——
+     **不是文章頁，不能拿來推論內頁版面。**
+
+   > 🔴 這一站的 probe-pages **沒有走到任何一篇文章頁**。
+   >   下面的數字全部來自首頁，內頁版面是**未知**，不是「跟首頁一樣」。
+
+   首頁實測：
+
+     主容器  1440px（佔視窗 100%）
+     行寬    measure **276px**  ← 首頁是列表，欄很窄
+     標題    h2 32px × 20、h3 24px × 28（**沒有 h1**）
+     二欄    無（twoCol: null）
+     文字量  7608 字元
+     header  1440×65   position: **sticky**
+     nav     435×38    position: static（x=2425，在捲動區內）
+     aside   475×900   position: **fixed**   ← 這站有側欄，而且是固定的
+     footer  1440×199  position: static
+   ========================================================== */
+
+/* 首頁的骨架：sticky header 65px + fixed aside 475px + footer 199px */
+.le-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  background: var(--color-bg);
+}
+
+.le-aside {
+  position: fixed;
+  right: 0;
+  top: 65px;                      /* 讓開 sticky header */
+  width: 475px;
+  max-width: 40vw;
+  height: calc(100vh - 65px);
+  overflow-y: auto;
+  padding: var(--space-2xl);
+}
+
+.le-footer { min-height: 199px; padding: var(--space-3xl) 0; }
+
+/* 首頁列表欄：實測行寬 276px。⚠ 這是**列表**的行寬，不是內文的。
+   內文仍用 --measure（40rem）。兩者不要混用。 */
+.le-list-measure { max-width: 276px; }
+
+/* 有 fixed 側欄時，主內容要讓開，否則會被蓋住 */
+.le-with-aside { padding-right: 475px; }
+@media (max-width: 1168px) {
+  .le-aside { position: static; width: 100%; max-width: none; height: auto; }
+  .le-with-aside { padding-right: 0; }
+}

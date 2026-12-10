@@ -1,0 +1,31 @@
+/* ══════════════════════════════════════════════════════════════
+   Hydrate Gate — 色彩
+   值全部來自 captures/va/styles.css 的 --vads-color-*（逐字）。
+   原站無雙主題（probe-theme：dualTheme false、prefersColorScheme false）⇒ 本份只有淺色。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --hg-primary: #005ea2;          /* --vads-color-primary／--vads-color-link */
+  --hg-primary-dark: #1a4480;     /* --vads-color-primary-dark（按鈕 hover）*/
+  --hg-primary-darker: #162e51;   /* --vads-color-primary-darker（頁首、按鈕 active）*/
+  --hg-primary-alt-lightest: #e1f3f8;
+  --hg-ink: #1b1b1b;              /* --vads-color-base */
+  --hg-ink-muted: #3d4551;        /* --vads-color-base-darker */
+  --hg-input-border: #565c65;     /* --vads-color-base-dark；va-text-input 實測 1px solid #565C65 */
+  --hg-surface: #ffffff;
+  --hg-surface-alt: #f0f0f0;      /* --vads-color-base-lightest */
+  --hg-link-visited: #54278f;     /* --vads-color-link-visited */
+  --hg-focus: #face00;            /* --vads-color-action-focus-on-light */
+  --hg-crisis: #8b0a03;           /* Veterans Crisis Line 按鈕實測底色 */
+  --hg-error: #b50909;            /* --vads-color-secondary-dark */
+  --hg-warning: #ffbe2e;          /* 頁尾連結 hover */
+
+  /* 福利入口圓形徽章（--vads-color-hub-*，va-icon 宿主上的 utility class）*/
+  --hg-hub-health: #3f57a6;
+  --hg-hub-disability: #a23737;
+  --hg-hub-education: #162e51;
+  --hg-hub-careers: #bd5727;
+  --hg-hub-pension: #4d8055;
+  --hg-hub-housing: #8e704f;
+  --hg-hub-insurance: #6f7a41;
+  --hg-hub-burials: #2378c3;
+}

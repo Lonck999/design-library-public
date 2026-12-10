@@ -1,0 +1,111 @@
+/* ══════════════════════════════════════════════════════════════
+   Pointer Branch — 尺標 / 圓角 / 動態 / 字體
+   拆解自 base-ui.com，擷取 2026-10-09。
+   風格分類 input-capability —— 第 2 份（2/2）
+
+   ── 實測值（systems/pointer-branch/draft.json）──────────────
+   間距基數 4（信心 **0.66**，樣本 9）尺標 [2,3,4,6,8,10,12,16,24]
+   圓角基數 8（信心 0.91，樣本 6）尺標 [0,4,6,8,11,12] ＋ pill
+   容器最大寬 1424px（實測 mainW 768 / mainRatio 53%）
+
+   🔴 **draft warning 的處置（G-3：每條 warning 都要處理掉或說明）**
+      warning：「間距基數 4px 信心偏低（0.66，樣本 9 個 / 加權 3028）」
+
+      **不採用 extract 推出來的 [2,3,4,6,8,10,12,16,24]。**
+      理由不是信心低，是那組數字裡的 **3 與 10 不是尺標上的階**：
+      它們來自 `.SelectItem` 的格線值（`10px 16px 6px auto 28px`，見 input.css）
+      與 `.DemoTab` 的 `padding: 4px 12px 5px`（下內距比上內距多 1px，
+      是為了補償底線的視覺重心，不是間距階）。
+      ⇒ 把它們當階會得到一個有 3px 與 10px 的尺標，而那兩個值
+        在這個站的任何「留白」語境裡都不存在。
+
+      ✅ 改用原站 CSS 裡**真的宣告出來的** `--space-*` 系列（逐一讀出的字面值）：
+         實測 `--space-4 / -8 / -12 / -16 / -24` 都在 CSS 裡出現並被引用
+         （`.SearchTrigger` 的 gap、`.MobileNavClearSearch` 的 width/height/right）。
+      ⇒ 尺標是 4 的倍數，與 extract 推的「基數 4」一致，
+        但**階的集合**用宣告值不用推算值（G-155：數字對上不等於來源對上）。
+
+   ⚠️ 30 組自訂 keyframes 只有 2 組（`accordion-overscroll-overlay`、
+      `table-cell-overscroll-overlay`）—— extract 說「可完整複製，務必寫進特徵 CSS」。
+      🔴 **未照辦**，理由：那兩組是手風琴/表格在**橫向溢出時**
+         於邊緣淡入漸層遮罩的實作細節，屬於「捲動溢出提示」這個
+         別的維度（已被 `agent-reel` / `relay-passage` 涵蓋），
+         與「輸入裝置能力」無關。搬進來會稀釋識別度（G-88 / G-90）。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 字體：零載入（見 .no-webfonts）──────────────────────────
+        實測原站三組堆疊：
+          "Paper Mono", ui-monospace, …   522 次（程式碼區塊，佔比最高）
+          "die grotesk a", system-ui, …   416 次（正文）
+          "die grotesk b", system-ui, …    21 次（標題）
+
+        🔴 `die grotesk` 與 `Paper Mono` 都是**商用零售字型**
+           （本 repo 有版控會推上 GitHub，內嵌等於再散布）。
+        ✅ 替代：兩者的 fallback 本來就是 `system-ui` / `ui-monospace`，
+           所以掉到系統字體是原站自己寫的降級路徑，不是我編的。
+        ⚠️ 本份的識別度**完全不在字型上**（在能力分支上），
+           所以零載入對主張沒有任何影響。
+           🔴 `audit-fonts.mjs` 不得為這份補 web font。*/
+  --pb-font-sans: system-ui, -apple-system, "Segoe UI", Roboto,
+                  "Helvetica Neue", sans-serif;
+  --pb-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+                  "Liberation Mono", "Courier New", monospace;
+
+  /* ── 字級（實測 computed，不是推算）────────────────────────
+        h1 34px/43.2px(1.27) 700 · h2 21px/26px(1.24) 700
+        h3 18px/28px(1.56) 700 · p 14px/20px(1.43) · body 16px/24px(1.5)
+        code 13px/20px · button 14px/14px(1.0)
+     ⚠️ `button` 的 lineHeightRatio 是 **1.0** —— 不是抓錯。
+        原站 `.SelectItem` / `.MenuItem` 明寫 `line-height: 1`，
+        因為它們的高度由 `height` 決定（28px / 36px），
+        行高若大於 1 會把文字推出格線。*/
+  --pb-text-h1:   34px;
+  --pb-text-h2:   21px;
+  --pb-text-h3:   18px;
+  --pb-text-body: 16px;
+  --pb-text-sm:   14px;
+  --pb-text-code: 13px;
+  --pb-text-ui:   15px;   /* 原站 --font-size-15 = .9375rem，用在 .SearchTrigger */
+
+  --pb-lh-h1:   1.27;
+  --pb-lh-h2:   1.24;
+  --pb-lh-h3:   1.56;
+  --pb-lh-body: 1.5;
+  --pb-lh-sm:   1.43;
+  --pb-lh-tight: 1;   /* 🔴 列表項專用，見上方說明 */
+
+  /* ── 間距：用原站宣告的 --space-* 字面值（不用 extract 推的階）── */
+  --pb-space-4:  4px;
+  --pb-space-8:  8px;
+  --pb-space-12: 12px;
+  --pb-space-16: 16px;
+  --pb-space-24: 24px;
+  --pb-space-32: 32px;
+
+  /* ── 圓角（實測基數 8 信心 0.91）────────────────────────────
+        實測字面值：--radius-4 / -6 / -8 / -12
+        ⚠️ extract 報的 11px 是 `calc(var(--radius-12) - 1px)` 算出來的
+           （原站用在 `&[data-has-overflow-x]` 的子角上），**不是一個階**。*/
+  --pb-radius-4:  4px;    /* 列表項的 ::before 鋪底 */
+  --pb-radius-6:  6px;    /* .SideNavLink */
+  --pb-radius-8:  8px;    /* .GhostButton / .SearchTrigger */
+  --pb-radius-12: 12px;   /* 面板 */
+  --pb-radius-pill: 100%; /* .MobileNavClearSearch 的圓形圖示鈕 */
+
+  /* ── 動態 ────────────────────────────────────────────────
+        實測原站 .SearchTrigger 的 hover transition 75ms / delay 25ms
+        🔴 delay 25ms 是刻意的：游標快速掠過時不要閃一下底色。
+           ⚠️ 這個延遲**只在能 hover 的裝置上有意義** ——
+              觸控的 :active 不應該有延遲（按下就要立刻回饋），
+              所以 components.css 的兩個分支用不同的 duration。*/
+  --pb-dur-hover: 75ms;
+  --pb-delay-hover: 25ms;
+  --pb-dur-press: 0ms;    /* 🔴 按壓回饋不延遲也不過渡 */
+  --pb-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── 版面 ────────────────────────────────────────────────── */
+  --pb-container: 1424px;
+  --pb-measure: 68ch;     /* 實測 measure 522px ÷ 字級 ≈ 65~70ch */
+  --pb-border-w: 1px;
+}

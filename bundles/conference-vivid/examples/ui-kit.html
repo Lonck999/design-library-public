@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#41B983">
+<title>Conference Vivid — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit-section { margin: var(--space-3xl) 0; }
+  .kit-label {
+    font-size: var(--text-xs); font-weight: 700; color: var(--color-ink-muted);
+    margin: 0 0 var(--space-sm);
+  }
+  .kit-grid { display:grid; gap:var(--space-lg); grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); }
+  .kit-sw { display:flex; flex-wrap:wrap; gap:var(--space-lg); }
+  .kit-sw span { font-size:var(--text-xs); color:var(--color-ink-muted); }
+  .kit-sw i {
+    display:block; width:104px; height:56px;
+    border-radius:var(--radius-lg); margin-bottom:4px;
+    border:1px solid var(--color-border);
+  }
+  .kit-type { display:flex; align-items:baseline; gap:var(--space-lg); margin-bottom:var(--space-md); }
+  .kit-type .kit-label { width:96px; flex:none; margin:0; }
+  .anim-stage {
+    border:1px solid var(--color-border); border-radius:var(--radius-lg);
+    padding:var(--space-lg); display:flex; gap:var(--space-xl);
+    align-items:center; flex-wrap:wrap;
+  }
+</style>
+</head>
+<body>
+<!-- ⚠ 切換鈕放左下角。右上角是最容易衝突的位置 ——
+     topbar 的 CTA、購物車、使用者選單都習慣擺在那裡，
+     fixed 元素放右上遲早會疊上去（pixel-quest 就撞到 Sign Up）。 -->
+<button id="themeBtn" class="cv-btn" style="position:fixed;bottom:16px;left:16px;z-index:999;font-size:12px;padding:6px 12px;background:var(--color-surface,#fff)">切換主題</button>
+
+
+<a class="ds-skip" href="#main">跳至主要內容</a>
+
+<div class="ds-container">
+  <div id="topbar"></div>
+</div>
+
+<div class="ds-container" style="padding-bottom:var(--space-4xl)">
+
+  <div class="ds-section">
+    <span class="ds-eyebrow">DESIGN SYSTEM</span>
+    <h1 class="ds-h1">Conference <span class="ds-gradient-text">Vivid</span></h1>
+    <p class="ds-muted" style="margin:0">活動站 · 一條漸層扛起全部視覺能量</p>
+  </div>
+
+  <main id="main">
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Colors</h2>
+      <p class="kit-label">品牌漸層 — 中間穿過黑色，讓紫和綠不會混成濁色</p>
+      <div style="height:80px;border-radius:var(--radius-lg);background-image:var(--gradient-brand)"></div>
+      <p class="kit-label" style="margin-top:var(--space-lg)">色票</p>
+      <div class="kit-sw" id="swMain"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Motion</h2>
+      <p class="kit-label">⚠ 動畫 100% 純 CSS，JS 只負責加 .is-started 決定何時開始</p>
+      <div class="anim-stage">
+        <div>
+          <p class="kit-label">路徑描繪 + 漂浮（兩段式）</p>
+          <div class="cv-float" data-cv-animate>
+            <svg class="cv-draw" width="150" height="90" viewBox="0 0 150 90" fill="none" aria-hidden="true">
+              <path d="M8 74 C 40 74, 44 16, 74 16 S 110 74, 142 74"
+                    stroke="#41B983" stroke-width="3" stroke-linecap="round"/>
+              <path d="M74 16 L 96 34 L 74 40 Z" stroke="#873DFF" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <p class="kit-label">漸層流動</p>
+          <div class="cv-gradient-animate"
+               style="width:150px;height:64px;border-radius:var(--radius-lg);background-image:var(--gradient-brand)"></div>
+        </div>
+        <div style="min-width:180px">
+          <p class="kit-label">依序進場 (stagger)</p>
+          <div class="cv-stagger ds-stack" style="gap:var(--space-2xs)" data-cv-animate>
+            <div class="cv-tag cv-tag--primary">第一個</div>
+            <div class="cv-tag">第二個</div>
+            <div class="cv-tag">第三個</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Typography</h2>
+      <div class="kit-type"><span class="kit-label">h1 / 64</span><span class="ds-h1" style="margin:0">主標題</span></div>
+      <div class="kit-type"><span class="kit-label">h2 / 40</span><span class="ds-h2" style="margin:0">章節</span></div>
+      <div class="kit-type"><span class="kit-label">h3 / 24</span><span class="ds-h3" style="margin:0">小節</span></div>
+      <div class="kit-type" style="align-items:flex-start">
+        <span class="kit-label">body / 16</span>
+        <p class="ds-prose" style="margin:0">
+          活動站的排版邏輯：標題負責喊，內文負責交代細節，中間沒有模糊地帶。
+          h1 對內文是 <strong>4 倍</strong>的字級落差。
+        </p>
+      </div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Button</h2>
+      <div class="ds-row" id="btnRow"></div>
+      <p class="kit-label" style="margin-top:var(--space-lg)">票根按鈕：只有左邊圓角，形成票根形狀</p>
+      <div class="ds-row" id="btnRow2"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Tag</h2>
+      <div class="ds-row" id="tagRow"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Speaker</h2>
+      <div class="kit-grid cv-stagger" id="speakerGrid" data-cv-animate></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Schedule</h2>
+      <div id="scheduleBox"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Ticket</h2>
+      <div class="kit-grid" id="ticketGrid"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Card</h2>
+      <div class="kit-grid" id="cardGrid"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Sponsor</h2>
+      <div id="sponsorBox"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">Input</h2>
+      <div style="max-width:360px" id="fieldBox"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var C = ConferenceVivid, $ = function (s) { return document.querySelector(s); };
+
+  $('#topbar').innerHTML = C.Topbar({ raw:true,
+    content:'<strong style="font-weight:700">v-conf</strong><div style="flex:1"></div>' +
+      C.Nav({ items:[
+        { label:'UI Kit', href:'#', current:true },
+        { label:'首頁', href:'home.html' },
+        { label:'議程', href:'#' }
+      ]}) +
+      C.Button({ label:'立即報名', variant:'primary', size:'sm' })
+  });
+
+  $('#swMain').innerHTML = [
+    ['var(--color-vue)','#41B983 Vue 綠'],
+    ['var(--color-violet)','#873DFF 電光紫*'],
+    ['var(--color-secondary)','#35475A 深藍灰'],
+    ['var(--color-accent)','#FF7800 橘'],
+    ['var(--color-ink)','#171717 主文']
+  ].map(function (c) {
+    return '<span><i style="background:' + c[0] + '"></i>' + c[1] + '</span>';
+  }).join('') + '<span style="font-size:var(--text-xs);color:var(--color-ink-dim);align-self:flex-end">* 只出現在漸層裡</span>';
+
+  $('#btnRow').innerHTML =
+    C.Button({ label:'立即報名', variant:'primary' }) +
+    C.Button({ label:'看議程' }) +
+    C.Button({ label:'關於我們', variant:'ghost' }) +
+    C.Button({ label:'已售完', disabled:true });
+
+  $('#btnRow2').innerHTML =
+    C.Button({ label:'早鳥優惠 NT$1,800', variant:'ticket' });
+
+  $('#tagRow').innerHTML =
+    C.Tag({ label:'進階' }) + C.Tag({ label:'中文', variant:'primary' }) +
+    C.Tag({ label:'限量', variant:'accent' }) + C.Tag({ label:'Workshop', variant:'outline' });
+
+  $('#speakerGrid').innerHTML = [
+    { name:'Evan You', title:'Vue.js 作者' },
+    { name:'林小明', title:'資深前端工程師 @ Acme' },
+    { name:'陳大文', title:'技術總監 @ Foobar' },
+    { name:'Sarah Chen', title:'DX Engineer @ Vercel' }
+  ].map(function (s) { return C.Speaker({ name:s.name, title:s.title, href:'#' }); }).join('');
+
+  $('#scheduleBox').innerHTML = C.Schedule({ items:[
+    { time:'09:30', title:'報到 · 領取名牌', type:'break' },
+    { time:'10:00', title:'Keynote：Vue 的下一個十年', speaker:'Evan You',
+      tags:[{ label:'Keynote', variant:'primary' }, '中文'], href:'#' },
+    { time:'11:00', title:'從 Options API 搬到 Composition API 的實戰經驗',
+      speaker:'林小明', tags:['進階','中文'], href:'#' },
+    { time:'12:00', title:'午餐 · 交流時間', type:'break' },
+    { time:'13:30', title:'Nuxt 4 全端開發工作坊', speaker:'Sarah Chen',
+      tags:[{ label:'Workshop', variant:'accent' }, 'English'], href:'#' }
+  ]});
+
+  $('#ticketGrid').innerHTML =
+    C.Ticket({ name:'一般票', price:'NT$2,400',
+      features:['全場議程','午餐與茶點','紀念周邊'], href:'#' }) +
+    C.Ticket({ name:'早鳥票', price:'NT$1,800', tag:'限量 100 張', featured:true,
+      features:['全場議程','午餐與茶點','紀念周邊','講者交流晚宴'], cta:'搶購早鳥', href:'#' }) +
+    C.Ticket({ name:'學生票', price:'NT$1,200',
+      features:['全場議程','午餐與茶點','需出示學生證'], href:'#' });
+
+  $('#cardGrid').innerHTML =
+    C.Card({ title:'交通資訊', tag:'場地', href:'#',
+      body:'台北南港展覽館二館 · 捷運南港展覽館站 5 號出口步行 3 分鐘' }) +
+    C.Card({ title:'徵求講者', tag:'CFP', tagVariant:'accent', href:'#',
+      body:'議程徵稿至 6/30 截止，歡迎投稿。' }) +
+    C.Card({ variant:'gradient', title:'成為贊助商', href:'#', raw:true,
+      content:'<p class="cv-card__body" style="color:rgba(255,255,255,.85)">' +
+              '一頁最多兩處漸層——這是其中一處。</p>' });
+
+  $('#sponsorBox').innerHTML = C.Sponsors({ items:[
+    { name:'Vercel' }, { name:'Netlify' }, { name:'GitLab' }, { name:'JetBrains' }
+  ]});
+
+  $('#fieldBox').innerHTML = C.Field({ label:'Email', type:'email', placeholder:'you@example.com' });
+
+  C.initMotion();
+  if (ConferenceVivid.theme) { ConferenceVivid.theme.restore();
+    var _tb = document.getElementById('themeBtn');
+    if (_tb) _tb.addEventListener('click', function () { ConferenceVivid.theme.toggle(); });
+  }
+
+})();
+</script>
+</body>
+</html>

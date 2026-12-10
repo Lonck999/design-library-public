@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-Hant" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shardwell — Hex Floor 示範頁</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../components/components.bundle.js" defer></script>
+</head>
+<body>
+<div class="hf-announce" role="region" aria-label="公告">Shardwell Edge 開放預覽：分散式 Postgres，每個分片都在本機 NVMe。<a href="#">Learn more</a></div>
+<div class="hf-wrap">
+  <header class="hf-header">
+    <a class="hf-logo" href="#">shardwell</a>
+    <nav class="hf-nav" aria-label="主要">
+      <a href="#">Platform</a><a href="#">Resources</a><a href="#">Blog</a><a href="#">Docs</a><a href="#">Pricing</a>
+    </nav>
+    <div class="hf-header__end">
+      <a href="#">Sign in</a>
+      <button type="button" class="hf-btn hf-btn--ghost hf-btn--sm" data-hf-theme>切到淺色</button>
+      <a class="hf-btn hf-btn--outline hf-btn--sm" href="#">View sandbox</a>
+      <a class="hf-btn hf-btn--sm" href="#">Get in touch</a>
+    </div>
+  </header>
+  <details class="hf-menu">
+    <summary>Navigation</summary>
+    <div class="hf-menu__panel">
+      <a href="#">Platform</a><a href="#">Resources</a><a href="#">Blog</a><a href="#">Docs</a><a href="#">Pricing</a><a href="#">Sign in</a>
+      <button type="button" class="hf-btn hf-btn--ghost hf-btn--sm" data-hf-theme>切到淺色</button>
+    </div>
+  </details>
+
+  <main class="hf-main">
+    <section aria-labelledby="hero">
+      <h1 class="hf-h1" id="hero">The fastest place to run a sharded database.</h1>
+      <p>Shardwell runs <a href="#">horizontally sharded Postgres</a> on <a href="#">local NVMe drives</a>, with branching, online schema changes and <a href="#">deployment options</a> for every region you sell in.</p>
+      <p class="hf-muted">示範品牌與數字都是虛構的；版面照原站首頁的區塊順序（公告 → 客戶牆 → 引述 → 分頁面板 → 指標 → 清單 → 頁尾）。</p>
+      <ul class="hf-logos" aria-label="客戶">
+        <li>NORTHWIND</li><li>LUMEN</li><li>PARCEL</li><li>ORBITAL</li><li>KESTREL</li><li>FATHOM</li>
+        <li>HALCYON</li><li>MERIDIAN</li><li>BASALT</li><li>TALLY</li><li>ARGO</li><li>QUILL</li>
+      </ul>
+      <blockquote class="hf-quote">
+        <p>We moved our heaviest write path to Shardwell and stopped thinking about the database.</p>
+        <footer>Mara Ilves, VP Engineering @ Parcel</footer>
+      </blockquote>
+    </section>
+
+    <hr class="hf-dots">
+
+    <section aria-labelledby="engines">
+      <h2 class="hf-h2" id="engines">Engines</h2>
+      <div class="hf-tabs">
+        <div class="hf-tabs__list" role="tablist" aria-label="引擎">
+          <button role="tab" id="t-shard" aria-controls="p-shard" aria-selected="true">Shard</button>
+          <button role="tab" id="t-edge" aria-controls="p-edge" aria-selected="false" tabindex="-1">Edge</button>
+          <button role="tab" id="t-pg" aria-controls="p-pg" aria-selected="false" tabindex="-1">Postgres</button>
+        </div>
+        <div class="hf-tabs__panel" role="tabpanel" id="p-shard" aria-labelledby="t-shard">
+          <p>Shardwell <strong>Shard</strong> lets you <a href="#">scale horizontally through explicit sharding</a>; the router sends each query to the primary that owns the key.</p>
+          <div class="hf-diagram" aria-label="架構圖：路由 → 三個主節點 → 六個副本">
+            <div class="hf-node hf-node--gate">Router</div>
+            <div class="hf-arrow" aria-hidden="true">▼</div>
+            <div class="hf-bus" aria-hidden="true"></div>
+            <div class="hf-row">
+              <div class="hf-node hf-node--primary">Primary</div><div class="hf-node hf-node--primary">Primary</div><div class="hf-node hf-node--primary">Primary</div>
+            </div>
+            <div class="hf-bus" aria-hidden="true"></div>
+            <div class="hf-row hf-row--6">
+              <div class="hf-node">Replica</div><div class="hf-node">Replica</div><div class="hf-node">Replica</div><div class="hf-node">Replica</div><div class="hf-node">Replica</div><div class="hf-node">Replica</div>
+            </div>
+          </div>
+        </div>
+        <div class="hf-tabs__panel" role="tabpanel" id="p-edge" aria-labelledby="t-edge" hidden>
+          <p><strong>Edge</strong> keeps a read replica in every region and routes reads to the nearest one.</p>
+        </div>
+        <div class="hf-tabs__panel" role="tabpanel" id="p-pg" aria-labelledby="t-pg" hidden>
+          <p><strong>Postgres</strong> is a single primary with <a href="#">query insights</a> and branching.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="hf-dots">
+
+    <section aria-labelledby="perf">
+      <h2 class="hf-h2" id="perf">Performance</h2>
+      <p>Moving to <a href="#">Shardwell Metal</a> dropped p99 query latency from tens of milliseconds to single digits.</p>
+      <figure class="hf-metrics" aria-label="查詢延遲儀表板（示範資料）">
+        <div class="hf-metrics__tabs">
+          <div><span class="hf-muted">Query latency</span><b>3–5ms p95</b></div>
+          <div><span class="hf-muted">Anomalies</span><b>No events</b></div>
+          <div><span class="hf-muted">Queries</span><b>319–4.6k/s</b></div>
+          <div><span class="hf-muted">Rows read</span><b>931–48.1k/s</b></div>
+          <div><span class="hf-muted">Errors</span><b>No errors</b></div>
+        </div>
+        <ul class="hf-legend">
+          <li class="hf-s1">p50 0ms</li><li class="hf-s2">p95 3ms</li><li class="hf-s3">p99 5ms</li><li class="hf-s4">p99.9 25ms</li>
+        </ul>
+        <div class="hf-chart" aria-hidden="true">
+          <i class="hf-s1" style="--h: 4%"></i><i class="hf-s2" style="--h: 12%"></i><i class="hf-s3" style="--h: 57%"></i><i class="hf-s4" style="--h: 81%"></i><i class="hf-s1" style="--h: 4%"></i><i class="hf-s2" style="--h: 12%"></i><i class="hf-s3" style="--h: 68%"></i><i class="hf-s4" style="--h: 87%"></i><i class="hf-s1" style="--h: 4%"></i><i class="hf-s2" style="--h: 12%"></i><i class="hf-s3" style="--h: 62%"></i><i class="hf-s4" style="--h: 92%"></i><i class="hf-s1" style="--h: 4%"></i><i class="hf-s2" style="--h: 12%"></i><i class="hf-s3" style="--h: 64%"></i><i class="hf-s4" style="--h: 83%"></i><i class="hf-s1" style="--h: 4%"></i><i class="hf-s2" style="--h: 12%"></i><i class="hf-s3" style="--h: 58%"></i><i class="hf-s4" style="--h: 83%"></i><i class="hf-s1" style="--h: 4%"></i><i class="hf-s2" style="--h: 12%"></i><i class="hf-s3" style="--h: 74%"></i><i class="hf-s4" style="--h: 93%"></i><i class="hf-s1" style="--h: 4%"></i><i class="hf-s2" style="--h: 12%"></i><i class="hf-s3" style="--h: 66%"></i><i class="hf-s4" style="--h: 85%" data-alert></i><i class="hf-s1" style="--h: 2%"></i><i class="hf-s2" style="--h: 6%"></i><i class="hf-s3" style="--h: 13%"></i><i class="hf-s4" style="--h: 27%"></i><i class="hf-s1" style="--h: 2%"></i><i class="hf-s2" style="--h: 6%"></i><i class="hf-s3" style="--h: 13%"></i><i class="hf-s4" style="--h: 25%"></i><i class="hf-s1" style="--h: 2%"></i><i class="hf-s2" style="--h: 6%"></i><i class="hf-s3" style="--h: 9%"></i><i class="hf-s4" style="--h: 25%"></i><i class="hf-s1" style="--h: 2%"></i><i class="hf-s2" style="--h: 6%"></i><i class="hf-s3" style="--h: 13%"></i><i class="hf-s4" style="--h: 21%"></i><i class="hf-s1" style="--h: 2%"></i><i class="hf-s2" style="--h: 6%"></i><i class="hf-s3" style="--h: 11%"></i><i class="hf-s4" style="--h: 30%"></i>
+        </div>
+      </figure>
+    </section>
+
+    <hr class="hf-dots">
+
+    <section aria-labelledby="uptime">
+      <h2 class="hf-h2" id="uptime">Uptime</h2>
+      <p>Every plan carries an <a href="#">SLA commitment</a>. The operations below never take your database offline:</p>
+      <ul class="hf-stars">
+        <li><span><a href="#">Deploy schema changes fully online</a></span></li>
+        <li><span><a href="#">Revertable schema changes</a></span></li>
+        <li><span>Online version updates, rolled out one replica at a time while the other replicas keep serving reads</span></li>
+        <li><span><a href="#">Online cluster resizing and resharding</a></span></li>
+      </ul>
+      <aside class="light hf-island" aria-label="淺色孤島">
+        <p><strong>Light island.</strong> 這一塊掛 <code>.light</code>：深色頁裡拿淺色角色（<a href="#">藍連結</a>是 blue-600 不是 blue-400），P3 螢幕上照樣分級。</p>
+        <a class="hf-btn hf-btn--sm" href="#">Start a branch</a>
+      </aside>
+      <h3 class="hf-h3">Status</h3>
+      <p>See the <a href="#">status page</a> for the last 90 days.</p>
+    </section>
+
+    <hr class="hf-dots">
+
+    <section aria-labelledby="gamut">
+      <h2 class="hf-h2" id="gamut">One hex floor, one oklch lift</h2>
+      <p>每一格的色塊讀 <code>var(--&lt;hue&gt;-&lt;N&gt;)</code>；下面印的是這台螢幕現在拿到的 computed 值。sRGB 螢幕上全是 <code>rgb()</code>；P3 螢幕上分級的 20 階變成 <code>oklch()</code>，標「不分級」的照舊。</p>
+      <div class="hf-gamut">
+        <p class="hf-gamut__state" data-hf-gamut-state aria-live="polite">…</p>
+        <h3>分級的 20 階（P3 螢幕換成 oklch）</h3>
+        <ol>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--red-500)"></span><span class="hf-gamut__name">--red-500</span><code>…</code></li>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--red-600)"></span><span class="hf-gamut__name">--red-600</span><code>…</code></li>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--orange-300)"></span><span class="hf-gamut__name">--orange-300</span><code>…</code></li>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--orange-500)"></span><span class="hf-gamut__name">--orange-500</span><code>…</code></li>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--orange-600)"></span><span class="hf-gamut__name">--orange-600</span><code>…</code></li>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--green-100)"></span><span class="hf-gamut__name">--green-100</span><code>…</code></li>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--green-400)"></span><span class="hf-gamut__name">--green-400</span><code>…</code></li>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--green-500)"></span><span class="hf-gamut__name">--green-500</span><code>…</code></li>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--green-600)"></span><span class="hf-gamut__name">--green-600</span><code>…</code></li>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--green-700)"></span><span class="hf-gamut__name">--green-700</span><code>…</code></li>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--green-800)"></span><span class="hf-gamut__name">--green-800</span><code>…</code></li>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--green-900)"></span><span class="hf-gamut__name">--green-900</span><code>…</code></li>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--blue-200)"></span><span class="hf-gamut__name">--blue-200</span><code>…</code></li>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--blue-400)"></span><span class="hf-gamut__name">--blue-400</span><code>…</code></li>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--blue-500)"></span><span class="hf-gamut__name">--blue-500</span><code>…</code></li>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--blue-600)"></span><span class="hf-gamut__name">--blue-600</span><code>…</code></li>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--blue-800)"></span><span class="hf-gamut__name">--blue-800</span><code>…</code></li>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--purple-300)"></span><span class="hf-gamut__name">--purple-300</span><code>…</code></li>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--purple-400)"></span><span class="hf-gamut__name">--purple-400</span><code>…</code></li>
+          <li data-graded="true"><span class="hf-gamut__chip" style="--chip: var(--purple-500)"></span><span class="hf-gamut__name">--purple-500</span><code>…</code></li>
+        </ol>
+        <h3>不分級的對照（兩種螢幕同一個 hex）</h3>
+        <ol>
+          <li data-graded="false"><span class="hf-gamut__chip" style="--chip: var(--gray-500)"></span><span class="hf-gamut__name">--gray-500</span><code>…</code></li>
+          <li data-graded="false"><span class="hf-gamut__chip" style="--chip: var(--yellow-500)"></span><span class="hf-gamut__name">--yellow-500</span><code>…</code></li>
+          <li data-graded="false"><span class="hf-gamut__chip" style="--chip: var(--red-400)"></span><span class="hf-gamut__name">--red-400</span><code>…</code></li>
+          <li data-graded="false"><span class="hf-gamut__chip" style="--chip: var(--blue-700)"></span><span class="hf-gamut__name">--blue-700</span><code>…</code></li>
+          <li data-graded="false"><span class="hf-gamut__chip" style="--chip: var(--purple-600)"></span><span class="hf-gamut__name">--purple-600</span><code>…</code></li>
+          <li data-graded="false"><span class="hf-gamut__chip" style="--chip: var(--purple-700)"></span><span class="hf-gamut__name">--purple-700</span><code>…</code></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hf-footer">
+    <div class="hf-footer__cols">
+      <div><h2>Company</h2><ul><li><a href="#">About</a></li><li><a href="#">Blog</a></li><li><a href="#">Careers</a></li></ul></div>
+      <div><h2>Product</h2><ul><li><a href="#">Case studies</a></li><li><a href="#">Enterprise</a></li><li><a href="#">Pricing</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="#">Documentation</a></li><li><a href="#">Status</a></li><li><a href="#">Support</a></li></ul></div>
+      <div><h2>Courses</h2><ul><li><a href="#">Sharding 101</a></li><li><a href="#">Postgres for developers</a></li></ul></div>
+      <div><h2>Open source</h2><ul><li><a href="#">Router</a></li><li><a href="#">GitHub</a></li></ul></div>
+    </div>
+    <div class="hf-footer__legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a><span>© 2026 Shardwell, Inc.</span></div>
+  </footer>
+</div>
+</body>
+</html>

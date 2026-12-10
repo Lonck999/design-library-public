@@ -1,0 +1,132 @@
+/* ==========================================================
+   Clay Kit — 主入口
+
+   新擬態風格的 UI Kit，源自 Themesberg Neumorphism UI。
+   元件與背景同色，深度靠雙向陰影建立。
+
+   用法：
+   <link rel="stylesheet" href="styles.css">
+   <script src="components/components.bundle.js"></script>
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/typography.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/motion.css');
+@import url('./components/components.css');
+
+/* ==========================================================
+   基礎樣式
+   ========================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-ink-soft);
+  background-color: var(--color-bg);
+}
+
+/* ==========================================================
+   新擬態核心陰影變數
+
+   ⚠ 這些變數必須放在 :root 才能被 components 繼承
+     它們是從 CSS 變數組合出來的，不能寫死值
+   ========================================================== */
+
+:root {
+  /* 凸起陰影：右下深 + 左上亮 */
+  --shadow-raised: 
+    var(--color-shadow-dark) 3px 3px 6px 0px,
+    var(--color-shadow-light) -3px -3px 6px 0px;
+  
+  /* 較強的凸起陰影（卡片用） */
+  --shadow-raised-lg:
+    var(--color-shadow-dark) 6px 6px 12px 0px,
+    var(--color-shadow-light) -6px -6px 12px 0px;
+
+  /* 內陷陰影：按下狀態 */
+  --shadow-inset:
+    var(--color-shadow-dark) 2px 2px 5px 0px inset,
+    var(--color-shadow-light) -3px -3px 7px 0px inset;
+
+  /* 小型元素的輕微凸起 */
+  --shadow-raised-sm:
+    var(--color-shadow-dark) 2px 2px 4px 0px,
+    var(--color-shadow-light) -2px -2px 4px 0px;
+}
+
+/* ==========================================================
+   標題
+   ========================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 var(--spacing-4) 0;
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-ink);
+}
+
+h1 { font-size: var(--font-size-5xl); }
+h2 { font-size: var(--font-size-4xl); }
+h3 { font-size: var(--font-size-3xl); }
+h4 { font-size: var(--font-size-2xl); }
+h5 { font-size: var(--font-size-xl); }
+h6 { font-size: var(--font-size-lg); }
+
+/* ==========================================================
+   連結
+   ========================================================== */
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ==========================================================
+   Skip Link（可及性）
+
+   ⚠ 容器級 a 規則不可覆蓋此元件（KNOWN-ISSUES 同型問題）
+   ========================================================== */
+
+.ck-skip {
+  position: absolute;
+  left: -9999px;
+  z-index: 9999;
+  padding: var(--spacing-2) var(--spacing-4);
+  background: var(--color-primary);
+  color: var(--color-on-primary) !important;
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-medium);
+}
+
+.ck-skip:focus {
+  left: var(--spacing-4);
+  top: var(--spacing-4);
+}

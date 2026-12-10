@@ -1,0 +1,303 @@
+/* ============================================================
+   Anchor Follow — 錨定定位（本 bundle 的核心，先讀這個檔）
+   拆解自 https://api.example.com/components/dropdown/（2026-10-03 擷取）
+
+   ============================================================
+   🔴 一句話：方向是「兩個軸變數的乘積」，不是 12 條定位規則
+
+   原站只有**一條**定位宣告，之後所有方向都靠改變數：
+
+       .af-dropdown {
+         position-area: var(--af-anchor-v, block-end)
+                        var(--af-anchor-h, span-inline-end);
+       }
+
+   這是整份的設計決策。要新增一個方向 ⇒ 給兩個變數值，
+   **不要再寫一條 `position-area:`** —— 那會讓座標系退化成 case 列表。
+
+   實測線上 position-area 的 29 個真值正好是兩軸的乘積：
+       end span-end 10 / end span-start 7 / end center 3
+       start span-end 1 / start center 1 / start span-start 1
+       left/right × span-bottom/center/span-top 各 1
+   （scripts/_da-claims-2026-10-03.mjs，CDP computed）
+
+   ============================================================
+   🔴 錨定是真的在算位置 —— 這是本份存在的理由
+
+   實測：打開 popover → 捲動 120px → 量浮層與錨點各自位移
+
+       | 浮層 | 錨點 | 浮層位移 | 錨點位移 | 跟上了 |
+       |---|---|---|---|---|
+       | #changelog  | --changelog  | (0,-32)  | (0,-32)  | ✅ |
+       | #popover-1  | --anchor-1   | (0,-120) | (0,-120) | ✅ |
+
+   位移**完全相等** ⇒ 位置由錨定關係算出，不是 JS 在 scroll 事件裡補。
+   頁面上 JS 定位庫（floating-ui / popper / tippy）命中數 = 0。
+
+   ⚠ 對照：anchored-overlay（primer）那份線上 producers = 0，
+     錨定路徑被屬性開關擋著，走的是 JS 算座標的舊路。
+     **同一個流派，一份是「CSS 寫了」、一份是「真的在跑」。**
+
+   ============================================================
+   🔴 anchor-name 與 position-anchor 必須成對（這條沿用 primer 的教訓）
+
+   只寫一半不會報錯 —— 浮層安靜地退回一般定位，看起來只是
+   「位置怪怪的」，沒有任何訊號。
+
+   實測本站 4 對全部成對（consumersWithLiveAnchor = 4、
+   consumersOrphan = []）。這是健康的樣本。
+
+   ⚠ 但實測也抓到一個**反例**，而且它就在同一頁上：
+     `#navbar-item-5` 的 computed `position-anchor` 是 `normal`
+     （= 沒有錨點），`position-area: end center` 照樣宣告著。
+     捲動測試：浮層位移 (0,0)、錨點查不到 —— **它沒有跟著任何東西**。
+     🔴 這正是「只寫一半」的實物：position-area 有、anchor 沒有，
+        於是 position-area 整條失效而畫面上看不出錯。
+
+   ============================================================
+   🔴 原站沒有退路 —— 下面的 @position-try 是我補的
+
+   實測：computedWithFallbacks = 0、cssHasPositionTryAtRule = false，
+   而 `CSS.supports("position-try-fallbacks","flip-block")` = true
+   ⇒ 瀏覽器支援，是原站沒寫。
+
+   擠壓測試（CDP 改成 420×420 再開浮層）：
+       pop [164,111,144,277]  anchor [164,56,36,15]
+       popBelowAnchor=true  overflowsRight=-112  overflowsBottom=-32
+   ⚠ **沒有溢出，但也沒有翻邊** —— 那個浮層本來就小，塞得進去。
+     「沒出事」不等於「有退路」。
+
+   → 本 bundle 補上退路並標明來源。依 G-8 的反向：
+     不要把原站的缺口當成「這個流派就是這樣」。
+   ============================================================ */
+
+/* ── 錨點（觸發器）────────────────────────────────────────
+   🔴 每個觸發器要有自己的具名錨。名字用 --af-anchor-<用途>，
+      不要用 --anchor-1 / --anchor-2（原站用了編號，那是示範頁的做法，
+      真實專案裡會撞名且看不出是誰）。 */
+.af-anchor {
+  anchor-name: var(--af-anchor-name);
+}
+
+/* 觸發器 ＋ 浮層的外層包裝（components.bundle.js 會產出它）
+   🔴 它存在的理由只有一個：讓「觸發器與它的浮層」在 DOM 上是一組，
+      方便 `.af-dropdown-content`（details 路徑）找到定位脈絡。
+   ⚠ popover 路徑**不需要**它來定位（popover 在 top layer，
+      位置由錨定關係算，與 DOM 位置無關）—— 所以這裡不給 position，
+      給了反而會變成無意義的定位脈絡。 */
+.af-anchor-scope {
+  display: inline-block;
+}
+
+/* ── 浮層容器：唯一的定位宣告 ───────────────────────────── */
+.af-dropdown {
+  position: relative;   /* details 路徑要用它當定位脈絡（見本檔最後一段）*/
+  display: inline-block;
+
+  /* 🔴 本份的核心：兩軸乘積。預設「下方、向行尾展開」 */
+  position-area: var(--af-anchor-v, block-end)
+                 var(--af-anchor-h, span-inline-end);
+}
+
+/* ── 12 個方向修飾類別：只改變數，不碰 position-area ──────
+   🔴 照原站的語意：
+      -v 軸 = block-start / block-end / span-top / span-bottom / center
+      -h 軸 = left / right / center / span-inline-start / span-inline-end
+      兩軸正交，可任意組合。 */
+.af-dropdown-bottom { --af-anchor-v: block-end; }
+.af-dropdown-top    { --af-anchor-v: block-start; }
+.af-dropdown-start  { --af-anchor-h: span-inline-end; }
+.af-dropdown-end    { --af-anchor-h: span-inline-start; }
+.af-dropdown-center { --af-anchor-h: center; }
+
+/* 左右兩側展開：換軸時**兩個變數都要給** ——
+   只改 -h 會讓 -v 停在 block-end，浮層會卡在左下角而不是正左方。
+   🔴 這就是原站 .dropdown-left { --anchor-h: left; --anchor-v: span-bottom; }
+      為什麼要寫兩個值的原因。 */
+.af-dropdown-left  { --af-anchor-h: left;  --af-anchor-v: span-bottom; }
+.af-dropdown-right { --af-anchor-h: right; --af-anchor-v: span-bottom; }
+
+/* 組合覆寫（原站有的 6 個）：後面的值蓋掉前面 */
+.af-dropdown-center.af-dropdown-left  { --af-anchor-h: left;  --af-anchor-v: center; }
+.af-dropdown-center.af-dropdown-right { --af-anchor-h: right; --af-anchor-v: center; }
+.af-dropdown-end.af-dropdown-left     { --af-anchor-h: left;  --af-anchor-v: span-top; }
+.af-dropdown-end.af-dropdown-right    { --af-anchor-h: right; --af-anchor-v: span-top; }
+.af-dropdown-start.af-dropdown-left   { --af-anchor-h: left;  --af-anchor-v: span-bottom; }
+.af-dropdown-start.af-dropdown-right  { --af-anchor-h: right; --af-anchor-v: span-bottom; }
+
+/* ── 退路階梯（🔴 原站沒有，本 bundle 補的）────────────────
+   四個具名退路，涵蓋兩軸各自翻面與兩軸同時翻。
+   ⚠ `flip-block` / `flip-inline` 是內建關鍵字，不用自己定義；
+      下面四個是「翻完還是不夠時」的收尾（貼齊視窗邊並限高）。 */
+@position-try --af-fit-block-end {
+  position-area: block-end span-inline-end;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+@position-try --af-fit-block-start {
+  position-area: block-start span-inline-end;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+@position-try --af-fit-inline-end {
+  position-area: block-end span-inline-start;
+  max-width: 90vw;
+}
+@position-try --af-fit-corner {
+  position-area: block-start span-inline-start;
+  max-height: 50vh;
+  max-width: 90vw;
+  overflow: auto;
+}
+
+/* ── popover 路徑（主要路徑：真的進 top layer）──────────── */
+.af-dropdown[popover] {
+  position: fixed;
+  position-anchor: var(--af-anchor-target);
+  margin: var(--af-overlay-gap) 0 0 0;   /* 與錨點的間隙 */
+  padding: var(--af-space-s);
+  inset: auto;                            /* 🔴 見下方說明 */
+
+  /* 🔴 退路：原站沒有，這是本 bundle 加的
+     順序＝先翻水平（選單通常左右有空間）、再翻垂直、最後收尾 */
+  position-try-fallbacks:
+    flip-inline, flip-block, flip-inline flip-block,
+    --af-fit-block-start, --af-fit-inline-end, --af-fit-corner;
+
+  background-color: var(--af-overlay-bg);
+  color: var(--af-base-content);
+  border: var(--af-border) solid var(--af-border-color, var(--af-base-300));
+  border-radius: var(--af-radius-box);
+  box-shadow: 0 1px 3px oklch(0 0 0 / 0.1), 0 1px 2px -1px oklch(0 0 0 / 0.1);
+
+  /* 🔴 轉場四個屬性缺一不可（實測原站的清單）：
+       opacity + scale  → 看得見的動作
+       display          → 不列進去，關閉時元素瞬間消失、退場動畫播不完
+       overlay          → 不列進去，它會提早離開 top layer，動畫中途被裁切
+     再加 transition-behavior: allow-discrete 讓 display/overlay 這兩個
+     離散屬性也能參與轉場。 */
+  transition-property: opacity, scale, display, overlay;
+  transition-duration: var(--af-dur);
+  transition-timing-function: var(--af-ease);
+  transition-behavior: allow-discrete;
+
+  transform-origin: center top;
+  opacity: 0;
+  scale: var(--af-overlay-scale-closed);
+}
+
+/* 🔴 `inset: auto` —— 這裡要講清楚，因為我原本寫錯過
+   初版我在這裡寫「position-area 要生效的前提是四邊 inset 都是 auto，
+   任一邊被指定就會蓋掉格子定位」，並引 G-122 當理由。
+   **那是推測，實測不成立。**
+
+   負向控制（scripts/_af-negctl-2026-10-03.sh 植入 4）把這行改成
+   `inset: 0` 後重量所有浮層座標：
+
+       ov1 pop=[45,328,208,156]   ov2 pop=[79,370,208,122]
+       ov3 pop=[81,488,208,122]   ov4 pop=[182,618,208,122]
+       —— 與 `inset: auto` 的基準**完全相同**，一個像素都沒變。
+
+   原因：popover 的 UA 預設樣式本來就是 `inset: 0; margin: auto;`，
+   而 `position-area` 是**先**把元素放進格子區域、inset/margin 再在
+   那個區域內作用。所以 `inset: 0 + margin: auto` 是「填滿並居中於
+   格子區域」，完全合法 —— 原站 `.dropdown[popover] { margin: auto; }`
+   走的正是這條路。
+
+   ⚠ 本 bundle 仍寫 `inset: auto`，但理由不是「不寫會壞」，而是：
+     它讓浮層**依內容決定尺寸**並對齊格子邊，搭配下面那行
+     `margin: var(--af-overlay-gap) 0 0 0` 做出與錨點的間隙。
+     要改成原站的 `inset: 0; margin: auto` 也可以，那會變成
+     「在格子區域內居中」—— 兩種都對，但**不要混用**。
+
+   🔴 G-122 講的是另一件事：`inset` 簡寫會吃掉**非錨定定位**裡
+      單獨寫的 `top`/`left`。那條仍然成立，只是與這裡無關。 */
+
+.af-dropdown[popover]:popover-open {
+  opacity: 1;
+  scale: 1;
+}
+
+/* @starting-style：進場的起點。
+   🔴 沒有它的話，元素從 display:none 變成可見的那一刻
+   已經是終態，進場動畫整段不播（退場照播，所以很容易誤判成「有動畫」）。 */
+@starting-style {
+  .af-dropdown[popover]:popover-open {
+    opacity: 0;
+    scale: var(--af-overlay-scale-closed);
+  }
+}
+
+.af-dropdown[popover]::backdrop {
+  background-color: oklch(0 0 0 / 0.3);
+}
+
+/* ── details 路徑（退路：不需要 JS、不進 top layer）───────
+   實測原站同一頁三種開法並存：
+       [popover]  5 個（position: fixed，z-index 999）
+       <details>  1 個（position: relative，內容 absolute，z-index 1）
+       <dialog>   1 個（position: fixed，z-index 999）
+   🔴 details 路徑的內容是 `position: absolute` 且**沒有**錨定 ——
+      實測 contentAnchored.area = "none"。
+      它靠的是 `.af-dropdown` 自己 `position: relative` 當定位脈絡。
+      → 兩條路徑的定位機制不同，不要以為加了類別就自動錨定。 */
+.af-dropdown:is(details) {
+  overflow: revert-layer;   /* 原站這樣寫：避免外層 overflow 裁掉選單 */
+}
+.af-dropdown:is(details) > summary::-webkit-details-marker { display: none; }
+.af-dropdown:is(details) > summary { list-style: none; cursor: pointer; }
+
+.af-dropdown-content {
+  position: absolute;
+  z-index: 1;
+  margin-top: var(--af-overlay-gap);
+  padding: var(--af-space-s);
+  background-color: var(--af-overlay-bg);
+  border: var(--af-border) solid var(--af-base-300);
+  border-radius: var(--af-radius-box);
+  box-shadow: 0 1px 3px oklch(0 0 0 / 0.1), 0 1px 2px -1px oklch(0 0 0 / 0.1);
+  transform-origin: center top;
+  opacity: 0;
+  scale: var(--af-overlay-scale-closed);
+  display: none;
+  transition-property: opacity, scale, display;
+  transition-duration: var(--af-dur);
+  transition-timing-function: var(--af-ease);
+  transition-behavior: allow-discrete;
+}
+
+.af-dropdown:is(details)[open] > .af-dropdown-content,
+.af-dropdown:focus-within > .af-dropdown-content,
+.af-dropdown-hover:hover > .af-dropdown-content {
+  display: block;
+  opacity: 1;
+  scale: 1;
+}
+
+/* ── 🔴 reduced-motion：動作是裝飾，開關是功能 ───────────
+   浮層的 scale/opacity 轉場關掉之後，**浮層仍然要出現、仍然要在對的位置**。
+   ⚠ 不可以用 `transition: none` 一刀切掉 —— 那會連 `display`/`overlay`
+     的離散轉場一起關掉，在某些瀏覽器上造成關閉時殘留。
+     所以這裡只把時間縮到 1ms 並取消 scale。 */
+@media (prefers-reduced-motion: reduce) {
+  .af-dropdown[popover],
+  .af-dropdown-content {
+    transition-duration: 1ms;
+    scale: 1;
+  }
+  @starting-style {
+    .af-dropdown[popover]:popover-open { scale: 1; }
+  }
+}
+
+/* ── 🔴 沒有錨定支援時的退路 ─────────────────────────────
+   `position-area` 不支援時，上面那條唯一的定位宣告整個失效，
+   浮層會掉到文件流的某處。這段用 @supports **反向**偵測補上
+   傳統定位 —— 支援的瀏覽器不會讀到它。 */
+@supports not (position-area: block-end) {
+  .af-dropdown[popover] {
+    position: absolute;
+    inset: auto auto auto 0;
+    top: calc(100% + var(--af-overlay-gap));
+  }
+}

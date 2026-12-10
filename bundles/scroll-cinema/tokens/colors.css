@@ -1,0 +1,60 @@
+/* ============================================================
+   Scroll Cinema — 色彩 token
+   拆解自 scroll-driven-animations.style（2026-09-16）
+
+   🔴 原站的按鈕對比不合格，本 bundle **刻意不照抄**（G-3 交代）：
+
+   下表的對比值全部由 `scripts/_sc-contrast.py` 實算（WCAG 2.x 相對亮度），
+   不是估的：
+
+   | 按鈕 | 原站前景/背景 | 原站對比 | 本 bundle | 對比 |
+   |---|---|---|---|---|
+   | primary  | #3398DA on #F0F8FF | 2.95 | #1B6B9E on #F0F8FF | 5.37 |
+   | special  | #DAA520 on #FFFFE0 | 2.20 | #7A5B00 on #FFFFE0 | 6.21 |
+   | neutral  | #333333 on #CCCCCC | 7.87 | 原樣保留           | 7.87 |
+
+   ⚠ draft.json 報原站 neutral 按鈕對比 7.38，實算是 7.87 ——
+   draft 的 contrast 欄位算的是**去重後代表元素**的值，本表以實算為準。
+
+   原站色相（204° 藍 / 43° 金）完整保留，只降明度到通過 WCAG AA 4.5:1。
+   原始值仍以 `--sc-blue-raw` / `--sc-gold-raw` 留存，供想還原原樣的人使用。
+   ============================================================ */
+
+:root {
+  /* ---- 頁面底層 ---- */
+  --sc-bg-page: #ffffff;
+  --sc-bg-raised: #f0f8ff;   /* aliceblue，原站按鈕底與卡片 hover 底 */
+  --sc-bg-warm: #ffffe0;     /* lightyellow，強調型按鈕底 */
+  --sc-bg-mute: #cccccc;     /* 次要／停用按鈕底 */
+
+  /* ---- 文字 ---- */
+  --sc-ink: #000000;
+  --sc-ink-strong: #101010;
+  --sc-ink-body: #333333;
+  --sc-ink-subtle: #5a5a5a;
+
+  /* ---- 品牌色（已校正對比，見檔頭表格）---- */
+  --sc-blue: #1b6b9e;
+  --sc-blue-deep: #14506f;   /* hover：比 --sc-blue 再深一階 */
+  --sc-blue-raw: #3398da;    /* 原站值，對比 2.95，僅供裝飾用途 */
+  --sc-gold: #7a5b00;
+  --sc-gold-deep: #5c4400;
+  --sc-gold-raw: #daa520;    /* 原站值，對比 2.20，僅供裝飾用途 */
+  --sc-green: #1f7d40;       /* 原站 --green-light #33da6e 校正後 */
+  --sc-green-raw: #33da6e;
+
+  /* ---- 邊界與焦點 ---- */
+  --sc-border: var(--sc-blue);
+  --sc-border-mute: var(--sc-ink-body);
+  --sc-focus: var(--sc-gold);
+
+  /* ---- 捲動進度指示（這套系統的識別色）----
+     進度條與標記點是「捲動位置」的視覺化，用實心高彩度，
+     刻意與內容色分離：它不是內容，是儀表。 */
+  --sc-progress: #e5004c;
+  --sc-marker-active: #ff00fa;
+  --sc-marker-idle: var(--sc-bg-mute);
+
+  /* ---- 捲動陰影（容器可捲動時才出現的上下漸層）---- */
+  --sc-scroll-shadow: rgb(0 0 0 / 0.22);
+}

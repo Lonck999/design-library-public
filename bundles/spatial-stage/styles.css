@@ -1,0 +1,72 @@
+/* Spatial Stage — 基底
+ * 拆解自 cssbattle.dev（擷取 2026-09-23）
+ * 主張：深度是一套座標系，不是一層陰影。
+ */
+@import url("./tokens/colors.css");
+@import url("./tokens/scale.css");
+@import url("./tokens/fonts.css");
+@import url("./components/components.css");
+@import url("./components/depth.css");
+@import url("./components/layout.css");
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ss-stage);
+  color: var(--ss-ink);
+  font-family: var(--ss-font-sans);
+  font-size: var(--ss-text-p);
+  font-weight: var(--ss-weight-body);
+  line-height: var(--ss-lh-base);
+  letter-spacing: var(--ss-ls-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  color: var(--ss-ink-strong);
+  font-weight: var(--ss-weight-strong);
+}
+h1 { font-size: var(--ss-text-h1); line-height: var(--ss-lh-base); letter-spacing: var(--ss-ls-base); }
+h2 { font-size: var(--ss-text-h2); line-height: var(--ss-lh-base); letter-spacing: var(--ss-ls-base); }
+
+/* ⚠ h3 在原站是「分區標籤」而不是第三級標題：小字、全大寫、大字距。
+ * 實測 14px / uppercase / letter-spacing 1.6px。照抄這個角色。 */
+h3 {
+  font-size: var(--ss-text-h3);
+  text-transform: uppercase;
+  letter-spacing: var(--ss-ls-label);
+  color: var(--ss-ink-mute);
+}
+
+p { margin: 0 0 var(--ss-space-lg); }
+
+a {
+  color: var(--ss-ink);
+  font-size: var(--ss-text-a);
+  font-weight: var(--ss-weight-strong);
+  line-height: var(--ss-lh-tight);
+  letter-spacing: var(--ss-ls-tight);
+  text-decoration: none;
+}
+a:hover, a:focus-visible { text-decoration: underline; }
+
+code, pre, .ss-mono { font-family: var(--ss-font-mono); }
+
+:focus-visible {
+  outline: 2px solid var(--ss-accent);
+  outline-offset: 2px;
+}
+
+/* 🔴 全域降級：所有 3D 傾斜在 reduced-motion 下變成靜止的平面。
+ * 深度是本 bundle 的識別，但它不能是無法關掉的。 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

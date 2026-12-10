@@ -1,0 +1,56 @@
+/* ══════════════════════════════════════════════════════════════
+   Understudy — 基礎元素與版面（不碰 @font-face，不碰替身）
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--us-bg, #ffffff);
+  color: var(--us-ink, #2a303c);
+  font-family: var(--us-font-sans, "Understudy Sans", "Understudy Sans Fallback", Arial, sans-serif);
+  font-size: var(--us-body-size, .9375rem);
+  line-height: var(--us-body-lh, 1.3125rem);
+  -webkit-font-smoothing: antialiased;   /* 原站 html 逐字 */
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--us-font-serif, "Understudy Serif", "Understudy Serif Fallback", Georgia, serif);
+  font-weight: 600;
+  color: var(--us-ink, #2a303c);
+}
+h1 { font-size: var(--us-title-size, 1.5rem); line-height: var(--us-title-lh, 1.75rem); letter-spacing: .02rem; }
+h2, h3 { font-size: var(--us-card-title-size, 1.125rem); line-height: var(--us-card-title-lh, 1.3125rem); }
+h4 {
+  font-family: var(--us-font-sans, "Understudy Sans", "Understudy Sans Fallback", Arial, sans-serif);
+  font-size: var(--us-kicker-size, .875rem); line-height: var(--us-kicker-lh, 1rem);
+  letter-spacing: .2px; text-transform: uppercase;
+}
+p { margin: 0; }
+
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }       /* 原站 .ds-live-feed__link:hover → underline */
+
+/* 焦點：原站 outline .2rem solid blue-bg-cta、offset -.2rem（往內畫，卡片邊緣不外擴） */
+:focus-visible {
+  outline: 2px solid var(--us-focus, #016ed3);
+  outline-offset: -2px;
+}
+
+.us-page {
+  max-width: var(--us-container, 1040px);
+  margin-inline: auto;
+  padding: var(--us-space-6, 1.5rem) var(--us-space-4, 1rem);
+}
+.us-grid {
+  display: grid;
+  gap: var(--us-space-6, 1.5rem);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  h1 { font-size: var(--us-title-size-md, 2.25rem); line-height: var(--us-title-lh-md, 2.625rem); }
+  .us-grid { grid-template-columns: 2fr 1fr; }
+}
+@media (min-width: 1024px) {
+  h1 { font-size: var(--us-title-size-lg, 2.5rem); line-height: var(--us-title-lh-lg, 2.75rem); }
+}

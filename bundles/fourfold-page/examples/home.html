@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fourfold Page — 範例首頁</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+</head>
+<body>
+<div class="ff-root">
+
+  <!-- alert：橫貫整個視窗，不參與 page grid -->
+  <div class="ff-alert" style="background: var(--bg-sunken); padding: var(--gutter) var(--page-margin); text-align: center; font-size: var(--small); font-family: var(--font-sans);">
+    這一列示範 <code>full</code> 以外的東西：alert 是 body 具名區域，跟版面格線是兩套系統。
+  </div>
+
+  <header class="ff-banner">
+    <div class="ff-banner__inner">
+      <a class="ff-banner__logo" href="#">Fourfold</a>
+      <div class="ff-banner__menu">
+        <a href="#">Journal</a>
+        <a href="#">Contact</a>
+        <button data-btn="outline xsmall" data-ff-theme-toggle>切換主題</button>
+      </div>
+      <nav class="ff-banner__nav" aria-label="Main">
+        <a href="#">Services</a>
+        <a href="#">Work</a>
+        <a href="#">Open Source</a>
+        <a href="#">Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="ff-main ff-page-grid">
+
+    <!-- page：內文欄。不寫 --column 時的預設 -->
+    <div class="ff-block">
+      <h1>一張格線，貫穿整個網站</h1>
+      <p>
+        這一段落在 <strong>page</strong> 欄 —— 也就是整個系統的預設位置。
+        它的寬度不是我設的，是 <code>--page: 30rem</code> 跟視窗一起算出來的。
+      </p>
+    </div>
+
+    <!-- wide：比內文寬一圈 -->
+    <div class="ff-block" style="--column: wide;">
+      <p style="background: var(--bg-raised); padding: var(--gutter); border-radius: var(--radius);">
+        這一塊落在 <strong>wide</strong>。它比上面的段落往兩邊各多一格
+        （<code>--extra</code>，由 <code>wide-page</code> 減 <code>page</code> 再除二算出來）。
+        <br><br>
+        🔴 注意：在 38rem 以下的視窗，wide 跟 page 是<strong>同一個位置</strong> ——
+        四個具名區間全部重疊。把視窗拉窄就會看到它自動貼齊內文，
+        而這段 HTML 完全沒有任何 media query。
+      </p>
+    </div>
+
+    <!-- content：再寬一圈 -->
+    <div class="ff-block" style="--column: content;">
+      <ul data-grid="cards">
+        <li>
+          <article class="ff-card">
+            <span class="ff-card__flag">格線</span>
+            <div class="ff-card__body">
+              <h3><a href="#">具名線，不是數字</a></h3>
+              <p>元件說「我從 wide-start 排到 wide-end」，不說「我從第 3 欄排到第 7 欄」。換了斷點也不必改。</p>
+              <p class="ff-xsmall">content 欄 · 卡片列</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="ff-card">
+            <span class="ff-card__flag">流體</span>
+            <div class="ff-card__body">
+              <h3><a href="#">欄數自己決定</a></h3>
+              <p>這排卡片用 <code>auto-fit</code> + <code>minmax</code>，沒有寫死欄數，所以它一個 media query 都不需要。</p>
+              <p class="ff-xsmall">content 欄 · 卡片列</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="ff-card">
+            <span class="ff-card__flag">節奏</span>
+            <div class="ff-card__body">
+              <h3><a href="#">一個 gutter</a></h3>
+              <p>整套間距只有一個自由變數 <code>--gutter: .75rem</code>，其餘全是它的倍數或分數。</p>
+              <p class="ff-xsmall">content 欄 · 卡片列</p>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </div>
+
+    <!-- full：貼齊視窗兩側 -->
+    <div class="ff-block ff-clip-left" style="--column: full; background: var(--bg-sunken); padding-block: var(--spacer);">
+      <div class="ff-page-grid">
+        <div style="--column: page;">
+          <h2>這一塊是 full</h2>
+          <p>
+            底色橫貫整個視窗，但<strong>裡面的文字仍然對齊 page 欄</strong> ——
+            因為它在內部又開了一次 <code>.ff-page-grid</code>。
+            這是這套系統處理「滿版底色 + 對齊內文」的標準做法，
+            不需要負 margin，也不需要重算 padding。
+          </p>
+          <p>左上角那個斜切角是 <code>--clip-angle</code>，大小綁 <code>--double-gutter</code>，跟著間距系統一起縮放。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- subgrid 示範 -->
+    <!-- 🔴 .ff-subgrid 必須是 .ff-page-grid 的**直接子元素**。
+         包在別的 div 裡面的話它就不是 grid item，subgrid 會靜默降級成
+         一般 grid（沒有繼承到任何具名線），兩個子元素會擠在同一欄 ——
+         而且畫面上看不出錯，只是「對齊怪怪的」。 -->
+    <h2 class="ff-block" style="--column: content;">subgrid：孫元素也對得上</h2>
+    <div class="ff-subgrid" style="--column: content; row-gap: var(--gutter); margin-block: var(--double-gutter);">
+      <p style="grid-column: page;">這個 <code>&lt;p&gt;</code> 在巢狀容器裡面，但它宣告的是母格線的 <code>page</code>。</p>
+      <p style="grid-column: wide;">這一個宣告 <code>wide</code>。兩者落點跟頁面最上方那兩塊<strong>完全對齊</strong>，雖然它們隔了一層 DOM。</p>
+    </div>
+
+    <div class="ff-block" style="--column: page;">
+      <hr class="ff-rule">
+      <p class="ff-rotate" style="display: inline-block; background: var(--accent); color: var(--on-accent); padding: var(--shim) var(--gutter); font-family: var(--font-sans);">
+        允許歪掉的貼紙（-3deg）
+      </p>
+    </div>
+
+  </main>
+
+  <div class="ff-cta ff-page-grid" style="background: var(--bg-raised); padding-block: var(--spacer);">
+    <div style="--column: page;">
+      <h2>談談你的專案</h2>
+      <p>連結的 hover 回饋是<strong>底線變粗</strong>，不是變色 —— 滑過 <a href="#">這個連結</a> 看看。</p>
+      <p>
+        <a data-btn href="#">開始討論</a>
+        <a data-btn="outline" href="#">先看作品</a>
+        <button data-btn="ghost small" type="button">或訂閱電子報</button>
+      </p>
+    </div>
+  </div>
+
+  <footer class="ff-footer ff-page-grid" style="padding-block: var(--spacer);">
+    <div style="--column: content; display: grid; gap: var(--gutter); grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); font-family: var(--font-sans); font-size: var(--small);">
+      <div>
+        <h3>Fourfold</h3>
+        <p>拆解自 oddbird.net 的版面語言。</p>
+      </div>
+      <div>
+        <h3>欄位</h3>
+        <p>full ⊃ content ⊃ wide ⊃ page</p>
+      </div>
+      <div>
+        <h3>斷點</h3>
+        <p>只有一個：38rem。而且它只改欄寬。</p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

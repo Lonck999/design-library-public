@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clay Kit — UI Kit</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    /* 頁面專屬版面，非設計系統的一部分 */
+    .page-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--spacing-8);
+    }
+    
+    .section {
+      margin-bottom: var(--spacing-12);
+    }
+    
+    .section__title {
+      font-size: var(--font-size-2xl);
+      margin-bottom: var(--spacing-6);
+      padding-bottom: var(--spacing-2);
+      border-bottom: 2px solid var(--color-border);
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--spacing-6);
+    }
+    
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-4);
+      align-items: center;
+    }
+    
+    .color-swatch {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-3);
+      padding: var(--spacing-3);
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-raised);
+    }
+    
+    .color-swatch__color {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-inset);
+    }
+    
+    .color-swatch__label {
+      font-size: var(--font-size-sm);
+      color: var(--color-ink-dim);
+    }
+    
+    .color-swatch__value {
+      font-family: var(--font-family-mono);
+      font-size: var(--font-size-xs);
+      color: var(--color-ink-soft);
+    }
+    
+    .type-sample {
+      margin-bottom: var(--spacing-4);
+    }
+    
+    .form-row {
+      margin-bottom: var(--spacing-4);
+      max-width: 400px;
+    }
+    
+    .theme-toggle-wrapper {
+      position: fixed;
+      top: var(--spacing-4);
+      right: var(--spacing-4);
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="ck-skip">跳至主要內容</a>
+  
+  <div class="theme-toggle-wrapper">
+    <button class="ck-btn ck-btn--sm" onclick="ClayKit.theme.toggle()">
+      切換主題
+    </button>
+  </div>
+
+  <div class="page-container" id="main">
+    <header style="text-align: center; margin-bottom: var(--spacing-12);">
+      <h1>Clay Kit</h1>
+      <p style="font-size: var(--font-size-xl); color: var(--color-ink-dim);">
+        新擬態風格 UI Kit — 元件從背景「擠」出來的質感
+      </p>
+    </header>
+
+    <!-- 色票 -->
+    <section class="section">
+      <h2 class="section__title">色票</h2>
+      <div class="grid">
+        <div class="color-swatch">
+          <div class="color-swatch__color" style="background: var(--color-bg);"></div>
+          <div>
+            <div class="color-swatch__label">Background</div>
+            <div class="color-swatch__value">--color-bg</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch__color" style="background: var(--color-ink);"></div>
+          <div>
+            <div class="color-swatch__label">Ink</div>
+            <div class="color-swatch__value">--color-ink</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch__color" style="background: var(--color-primary);"></div>
+          <div>
+            <div class="color-swatch__label">Primary</div>
+            <div class="color-swatch__value">--color-primary</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch__color" style="background: var(--color-success);"></div>
+          <div>
+            <div class="color-swatch__label">Success</div>
+            <div class="color-swatch__value">--color-success</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch__color" style="background: var(--color-danger);"></div>
+          <div>
+            <div class="color-swatch__label">Danger</div>
+            <div class="color-swatch__value">--color-danger</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch__color" style="background: var(--color-shadow-dark);"></div>
+          <div>
+            <div class="color-swatch__label">Shadow Dark</div>
+            <div class="color-swatch__value">--color-shadow-dark</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 字級 -->
+    <section class="section">
+      <h2 class="section__title">字級階梯</h2>
+      <div class="type-sample" style="font-size: var(--font-size-5xl); font-weight: var(--font-weight-bold);">
+        標題一 48px
+      </div>
+      <div class="type-sample" style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);">
+        標題二 30px
+      </div>
+      <div class="type-sample" style="font-size: var(--font-size-xl); font-weight: var(--font-weight-medium);">
+        標題三 20px
+      </div>
+      <div class="type-sample" style="font-size: var(--font-size-base);">
+        內文基本 16px — 新擬態的識別來自柔和的雙向陰影，讓元件像從軟塑膠上「擠」出來。
+      </div>
+      <div class="type-sample" style="font-size: var(--font-size-sm); color: var(--color-ink-dim);">
+        次要文字 14px — 用於說明、標籤、輔助資訊
+      </div>
+    </section>
+
+    <!-- 按鈕 -->
+    <section class="section">
+      <h2 class="section__title">按鈕</h2>
+      
+      <h3 style="font-size: var(--font-size-lg); margin: var(--spacing-4) 0;">預設（新擬態）</h3>
+      <div class="row">
+        <button class="ck-btn">預設按鈕</button>
+        <button class="ck-btn ck-btn--pressed">按下狀態</button>
+        <button class="ck-btn" disabled>停用</button>
+      </div>
+      
+      <h3 style="font-size: var(--font-size-lg); margin: var(--spacing-4) 0;">主要行動（實心）</h3>
+      <div class="row">
+        <button class="ck-btn ck-btn--primary">主要按鈕</button>
+        <button class="ck-btn ck-btn--success">成功</button>
+        <button class="ck-btn ck-btn--danger">危險</button>
+      </div>
+      
+      <h3 style="font-size: var(--font-size-lg); margin: var(--spacing-4) 0;">尺寸</h3>
+      <div class="row">
+        <button class="ck-btn ck-btn--sm">小型</button>
+        <button class="ck-btn">中型</button>
+        <button class="ck-btn ck-btn--lg">大型</button>
+      </div>
+      
+      <h3 style="font-size: var(--font-size-lg); margin: var(--spacing-4) 0;">膠囊形</h3>
+      <div class="row">
+        <button class="ck-btn ck-btn--pill">膠囊按鈕</button>
+        <button class="ck-btn ck-btn--primary ck-btn--pill">膠囊主要</button>
+      </div>
+    </section>
+
+    <!-- 卡片 -->
+    <section class="section">
+      <h2 class="section__title">卡片</h2>
+      <div class="grid">
+        <div class="ck-card">
+          <div class="ck-card__header">
+            <h3 class="ck-card__title">功能特色</h3>
+            <p class="ck-card__subtitle">新擬態設計風格</p>
+          </div>
+          <div class="ck-card__body">
+            <p>元件與背景同色，深度完全來自雙向陰影。右下深色陰影配合左上亮色高光，營造出從平面「擠」出來的質感。</p>
+          </div>
+          <div class="ck-card__footer">
+            <button class="ck-btn ck-btn--sm ck-btn--primary">了解更多</button>
+          </div>
+        </div>
+        
+        <div class="ck-card">
+          <div class="ck-card__header">
+            <h3 class="ck-card__title">設定面板</h3>
+            <p class="ck-card__subtitle">適合長時間互動的介面</p>
+          </div>
+          <div class="ck-card__body">
+            <p>新擬態非常適合儀表板、設定頁、工具介面等使用者會停留調整參數的場合。柔和的視覺減少眼睛疲勞。</p>
+          </div>
+        </div>
+        
+        <div class="ck-card">
+          <div class="ck-card__header">
+            <h3 class="ck-card__title">可及性提醒</h3>
+          </div>
+          <div class="ck-card__body">
+            <p>⚠ 新擬態的天然對比較低。主要行動按鈕使用實心底色，確保 WCAG AA 達標。次要元素用陰影凸顯。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 表單 -->
+    <section class="section">
+      <h2 class="section__title">表單元件</h2>
+      
+      <div class="form-row">
+        <label class="ck-label" for="name">姓名</label>
+        <input type="text" id="name" class="ck-input" placeholder="請輸入姓名">
+      </div>
+      
+      <div class="form-row">
+        <label class="ck-label" for="email">電子郵件</label>
+        <input type="email" id="email" class="ck-input" placeholder="example@mail.com">
+      </div>
+      
+      <div class="form-row">
+        <label class="ck-label">通知開關</label>
+        <div class="row">
+          <div class="ck-toggle" role="switch" tabindex="0" aria-checked="false"></div>
+          <span>關閉</span>
+          <div class="ck-toggle ck-toggle--on" role="switch" tabindex="0" aria-checked="true"></div>
+          <span>開啟</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 其他元件 -->
+    <section class="section">
+      <h2 class="section__title">其他元件</h2>
+      
+      <h3 style="font-size: var(--font-size-lg); margin: var(--spacing-4) 0;">頭像</h3>
+      <div class="row">
+        <div class="ck-avatar ck-avatar--sm">小</div>
+        <div class="ck-avatar">中</div>
+        <div class="ck-avatar ck-avatar--lg">大</div>
+        <div class="ck-avatar">CK</div>
+      </div>
+      
+      <h3 style="font-size: var(--font-size-lg); margin: var(--spacing-4) 0;">標籤</h3>
+      <div class="row">
+        <span class="ck-badge">預設</span>
+        <span class="ck-badge ck-badge--primary">主要</span>
+        <span class="ck-badge ck-badge--success">成功</span>
+        <span class="ck-badge ck-badge--danger">錯誤</span>
+      </div>
+      
+      <h3 style="font-size: var(--font-size-lg); margin: var(--spacing-4) 0;">進度條</h3>
+      <div style="max-width: 400px;">
+        <div class="ck-progress" style="margin-bottom: var(--spacing-3);">
+          <div class="ck-progress__bar" style="width: 25%;"></div>
+        </div>
+        <div class="ck-progress" style="margin-bottom: var(--spacing-3);">
+          <div class="ck-progress__bar" style="width: 60%;"></div>
+        </div>
+        <div class="ck-progress">
+          <div class="ck-progress__bar" style="width: 90%;"></div>
+        </div>
+      </div>
+      
+      <h3 style="font-size: var(--font-size-lg); margin: var(--spacing-4) 0;">圖示圓圈</h3>
+      <div class="row">
+        <div class="ck-icon-circle ck-icon-circle--sm">⚡</div>
+        <div class="ck-icon-circle">🎨</div>
+        <div class="ck-icon-circle ck-icon-circle--lg">🚀</div>
+      </div>
+    </section>
+
+    <!-- 陰影展示 -->
+    <section class="section">
+      <h2 class="section__title">新擬態陰影</h2>
+      <p style="margin-bottom: var(--spacing-6);">
+        核心公式：右下深 + 左上亮，光源固定在左上角
+      </p>
+      <div class="grid">
+        <div class="ck-card" style="text-align: center;">
+          <div style="font-size: var(--font-size-sm); color: var(--color-ink-dim); margin-bottom: var(--spacing-2);">凸起（預設）</div>
+          <code style="font-size: var(--font-size-xs);">box-shadow: var(--shadow-raised);</code>
+        </div>
+        <div class="ck-card" style="text-align: center; box-shadow: var(--shadow-inset);">
+          <div style="font-size: var(--font-size-sm); color: var(--color-ink-dim); margin-bottom: var(--spacing-2);">內陷（按下）</div>
+          <code style="font-size: var(--font-size-xs);">box-shadow: var(--shadow-inset);</code>
+        </div>
+        <div class="ck-card" style="text-align: center; box-shadow: var(--shadow-raised-lg);">
+          <div style="font-size: var(--font-size-sm); color: var(--color-ink-dim); margin-bottom: var(--spacing-2);">強凸起</div>
+          <code style="font-size: var(--font-size-xs);">box-shadow: var(--shadow-raised-lg);</code>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="../components/components.bundle.js"></script>
+  <script>
+    // 還原主題設定
+    ClayKit.theme.restore();
+    
+    // Toggle 互動
+    document.querySelectorAll('.ck-toggle').forEach(function(el) {
+      el.addEventListener('click', function() {
+        this.classList.toggle('ck-toggle--on');
+        var isOn = this.classList.contains('ck-toggle--on');
+        this.setAttribute('aria-checked', isOn);
+      });
+      el.addEventListener('keydown', function(e) {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          this.click();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

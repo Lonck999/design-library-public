@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>從 Options API 搬到 Composition API — PIXEL DEV LOG</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: linear-gradient(180deg, var(--color-surface), var(--color-neutral) 60%, var(--color-surface-low));
+    border-bottom: 4px solid var(--color-edge);
+    box-shadow: 0 4px 0 var(--color-drop), inset 0 2px 0 var(--color-edge-light);
+  }
+  .topbar__inner {
+    max-width: var(--container-max); margin: 0 auto;
+    min-height: var(--nav-height); padding: 10px var(--space-lg);
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; cursor: pointer; }
+  .brand__name {
+    font-family: var(--font-ui); font-size: 22px; color: var(--color-primary);
+    text-shadow: 0 2px 0 var(--color-edge);
+    -webkit-font-smoothing: none; font-smooth: never;
+  }
+  nav.mainnav { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+
+  .layout { display: grid; grid-template-columns: minmax(0,1fr) 268px; gap: var(--space-2xl); align-items: start; }
+  .side { display: grid; gap: 18px; position: sticky; top: calc(var(--nav-height) + var(--space-2xl)); }
+
+  .article-head { margin-bottom: var(--space-xl); padding: var(--space-xl) 22px; }
+  .article-head h1 {
+    font-family: var(--font-ui); font-size: 33px; line-height: 1.35;
+    margin: 0 0 var(--space-md); color: var(--color-primary);
+    text-shadow: 0 2px 0 var(--color-edge);
+    -webkit-font-smoothing: none; font-smooth: never;
+  }
+  .article-meta {
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+    font-family: var(--font-ui); font-size: 12px; color: var(--color-ink-dim);
+    -webkit-font-smoothing: none;
+  }
+
+  .prose h2 {
+    font-family: var(--font-ui); font-size: 26px; margin: 44px 0 14px;
+    color: var(--color-primary); padding-bottom: var(--space-sm);
+    border-bottom: 3px solid var(--color-edge);
+    scroll-margin-top: calc(var(--nav-height) + var(--space-2xl));
+    -webkit-font-smoothing: none; font-smooth: never;
+  }
+  .prose h3 {
+    font-family: var(--font-ui); font-size: 20px; margin: 30px 0 10px;
+    color: var(--color-ink); scroll-margin-top: calc(var(--nav-height) + var(--space-2xl));
+    -webkit-font-smoothing: none; font-smooth: never;
+  }
+  .prose p { margin: 0 0 18px; }
+  .prose ul, .prose ol { margin: 0 0 18px; padding-left: 1.4em; }
+  .prose li { margin-bottom: var(--space-sm); }
+  .prose blockquote {
+    margin: var(--space-2xl) 0; padding: var(--space-lg) 18px;
+    background: linear-gradient(180deg, var(--color-surface), var(--color-surface-low));
+    border: 2px solid var(--color-edge);
+    box-shadow: inset 0 0 0 2px var(--color-primary-low), 0 4px 0 var(--color-drop);
+    color: var(--color-ink-soft);
+  }
+  .prose blockquote p:last-child { margin: 0; }
+
+  /* 卷軸式目錄 */
+  .toc .roll {
+    height: 14px; background: var(--gradient-gold);
+    border: 2px solid var(--color-edge);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.5);
+  }
+  .toc__body {
+    padding: 14px 14px var(--space-lg);
+    background: linear-gradient(180deg, var(--color-surface), var(--color-surface-low));
+    border-left: 2px solid var(--color-edge); border-right: 2px solid var(--color-edge);
+  }
+  .toc h4 {
+    font-family: var(--font-ui); font-size: 16px; margin: 0 0 10px;
+    color: var(--color-primary); -webkit-font-smoothing: none; font-smooth: never;
+  }
+  .toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .toc a {
+    display: block; padding: 6px var(--space-sm);
+    font-family: var(--font-ui); font-size: 14px; color: var(--color-ink-soft);
+    text-decoration: none; cursor: pointer; border: 2px solid transparent;
+    -webkit-font-smoothing: none; font-smooth: never;
+  }
+  .toc a:hover { color: var(--color-primary-high); background: rgba(255,255,255,.06); border-color: var(--color-edge); }
+  .toc a.on { color: var(--color-primary); }
+  .toc a.on::before { content: "▶ "; }
+  .toc a.lv3 { padding-left: 20px; font-size: 13px; }
+
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 44px; max-width: var(--measure); }
+  .pager .sfc-panel { cursor: pointer; padding: 14px; }
+  .pager .sfc-panel:hover { filter: brightness(1.1); }
+  .pager small {
+    font-family: var(--font-ui); font-size: 12px; color: var(--color-ink-dim);
+    display: block; margin-bottom: 6px; -webkit-font-smoothing: none;
+  }
+  .pager b {
+    font-family: var(--font-ui); font-size: 15px; font-weight: 400; line-height: 1.5;
+    color: var(--color-ink); -webkit-font-smoothing: none; font-smooth: never;
+  }
+  .pager .next { text-align: right; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .side { position: static; }
+    .article-head h1 { font-size: 24px; }
+  }
+  @media (max-width: 560px) {
+    nav.mainnav { width: 100%; margin-left: 0; }
+    nav.mainnav .sfc-btn { flex: 1 1 0; min-width: 0; }
+    .pager { grid-template-columns: 1fr; }
+    .pager .next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <button class="brand">
+      <span class="sfc-avatar"></span>
+      <span class="brand__name">PIXEL DEV LOG</span>
+    </button>
+    <nav class="mainnav" id="nav"></nav>
+  </div>
+</header>
+
+<main class="ds-container" style="padding-top:var(--space-2xl); padding-bottom:60px;">
+
+  <div id="crumb" style="margin-bottom:var(--space-lg)"></div>
+
+  <div class="layout">
+    <div>
+      <header class="sfc-panel article-head">
+        <h1>從 Options API 搬到 Composition API 的實戰筆記</h1>
+        <div class="article-meta" id="meta"></div>
+      </header>
+
+      <article class="ds-prose prose">
+        <p>去年把一個三年前的 Vue 2 專案整包搬到 Vue 3，中間走了不少冤枉路。這篇把過程中比較有價值的判斷寫下來，重點不是「Composition API 有多好」，而是<strong>什麼時候該搬、什麼時候不必搬</strong>。</p>
+
+        <blockquote>
+          <p>先說結論：如果一個元件的 <code>&lt;script&gt;</code> 不到 80 行、邏輯也沒有要共用，維持 Options API 完全沒問題。硬要重寫只是在製造 code review 的負擔。</p>
+        </blockquote>
+
+        <h2 id="s1">為什麼要搬</h2>
+        <p>舊專案裡有一個訂單列表頁，光是 <code>methods</code> 就塞了二十幾個函式，篩選、分頁、匯出、輪詢全混在一起。要改一個篩選條件，得在四個生命週期鉤子之間跳來跳去。這種檔案才是 Composition API 真正要解決的問題——<strong>把同一件事的程式碼放在一起</strong>。</p>
+
+        <h3 id="s1-1">判斷標準</h3>
+        <ul>
+          <li>同一個功能的程式碼被拆散在三個以上的 option 區塊</li>
+          <li>有邏輯需要跨元件共用，而目前是用 mixin 硬湊</li>
+          <li>需要比較精準的 TypeScript 型別推導</li>
+          <li>元件超過 300 行，讀起來已經要靠搜尋</li>
+        </ul>
+        <p>如果一條都沒中，那就先放著。技術債要挑有利息的還。</p>
+
+        <h2 id="s2">把邏輯抽成 composable</h2>
+        <p>最實際的第一步，是把「有狀態的重複邏輯」抽成 composable：</p>
+
+        <div id="code1"></div>
+
+        <p>重點在最後那個 <code>watch(page, load, { immediate: true })</code>。把「換頁就重抓」的責任收進 composable 裡，呼叫端只要改 <code>page.value</code>，剩下的不用管。這種<strong>把副作用封裝在邊界內</strong>的寫法，是 Composition API 最值錢的地方。</p>
+
+        <h2 id="s3">踩到的三個坑</h2>
+        <ol>
+          <li><strong>解構就失去響應性。</strong> 從 <code>reactive</code> 物件解構出來的值是死的。我後來的規則是：composable 一律回傳 <code>ref</code>。</li>
+          <li><strong><code>ref</code> 在 template 裡自動解包，在 script 裡不會。</strong> 新人幾乎百分之百踩一次。</li>
+          <li><strong>生命週期只能在 setup 同步階段註冊。</strong> 放在 <code>await</code> 之後的 <code>onMounted</code> 不會生效，而且不會報錯，超難查。</li>
+        </ol>
+
+        <h2 id="s4">小結</h2>
+        <ul>
+          <li>Composition API 解決的是<strong>邏輯組織</strong>，不是效能</li>
+          <li>先抽 composable，再談整包遷移</li>
+          <li>用「反正要改它」當作遷移的觸發點，成本最低</li>
+        </ul>
+      </article>
+
+      <nav class="pager">
+        <div class="sfc-panel prev"><small>◀ 上一篇</small><b>Vite 打包優化：把首屏從 2.4s 壓到 0.9s</b></div>
+        <div class="sfc-panel next"><small>下一篇 ▶</small><b>Nuxt 3 SSR 水合錯誤，我踩過的五個坑</b></div>
+      </nav>
+    </div>
+
+    <aside class="side">
+      <div class="toc">
+        <div class="roll"></div>
+        <div class="toc__body">
+          <h4>目錄</h4>
+          <ul id="tocList">
+            <li><a data-to="s1">為什麼要搬</a></li>
+            <li><a class="lv3" data-to="s1-1">判斷標準</a></li>
+            <li><a data-to="s2">把邏輯抽成 composable</a></li>
+            <li><a data-to="s3">踩到的三個坑</a></li>
+            <li><a data-to="s4">小結</a></li>
+          </ul>
+        </div>
+        <div class="roll"></div>
+      </div>
+
+      <div class="sfc-panel" style="padding:14px 16px">
+        <h4 style="font-family:var(--font-ui);font-size:16px;margin:0 0 12px;color:var(--color-primary);-webkit-font-smoothing:none">存檔點</h4>
+        <p style="font-size:14px;color:var(--color-ink-soft);margin:0 0 12px;line-height:1.8">讀到一半？這裡假裝可以存檔。</p>
+        <div id="saveBtn"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var S = SFCConsole;
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  $('#nav').innerHTML =
+    S.Button({ label:'首頁', attrs:{ 'data-nav':'home' } }) +
+    S.Button({ label:'文章', current:true }) +
+    S.Button({ label:'☾ 夜間', variant:'gold', attrs:{ id:'themeBtn' } });
+
+  $('#crumb').innerHTML = S.Breadcrumb({
+    items:[{ label:'首頁', href:'home.html' }, { label:'技術', href:'#' }, { label:'從 Options API 搬到 Composition API' }]
+  });
+
+  $('#meta').innerHTML =
+    S.Tag({ label:'技術', variant:'primary' }) +
+    '<span>2026-08-12</span><span>・</span><span>約 12 分鐘</span><span>・</span><span>Vue 3</span>';
+
+  $('#saveBtn').innerHTML = S.Button({ label:'儲存進度', variant:'gold', size:'sm', block:true });
+
+  $('#code1').innerHTML = S.CodeBlock({
+    filename:'composables/usePagination.ts', raw:true,
+    code:
+      '<span class="k">import</span> { ref, computed, watch } <span class="k">from</span> <span class="s">\'vue\'</span>\n\n' +
+      '<span class="c">// 泛型讓呼叫端能保留原本的資料型別</span>\n' +
+      '<span class="k">export function</span> <span class="f">usePagination</span>&lt;<span class="t">T</span>&gt;(\n' +
+      '  <span class="a">fetcher</span>: (<span class="a">page</span>: <span class="t">number</span>) =&gt; <span class="t">Promise</span>&lt;{ items: <span class="t">T</span>[] }&gt;,\n' +
+      '  <span class="a">pageSize</span> = <span class="n">20</span>\n) {\n' +
+      '  <span class="k">const</span> page  = <span class="f">ref</span>(<span class="n">1</span>)\n' +
+      '  <span class="k">const</span> items = <span class="f">ref</span>&lt;<span class="t">T</span>[]&gt;([])\n\n' +
+      '  <span class="k">async function</span> <span class="f">load</span>() {\n' +
+      '    <span class="k">const</span> res = <span class="k">await</span> <span class="f">fetcher</span>(page.value)\n' +
+      '    items.value = res.items\n  }\n\n' +
+      '  <span class="c">// page 一變就重新抓，呼叫端不用自己記得</span>\n' +
+      '  <span class="f">watch</span>(page, load, { <span class="a">immediate</span>: <span class="k">true</span> })\n\n' +
+      '  <span class="k">return</span> { page, items, <span class="a">reload</span>: load }\n}'
+  });
+
+  /* TOC 跳轉與捲動高亮 */
+  var links = $$('#tocList a');
+  links.forEach(function (a) {
+    a.addEventListener('click', function () {
+      var t = document.getElementById(a.getAttribute('data-to'));
+      if (!t) return;
+      var offset = ($('.topbar').offsetHeight || 64) + 16;
+      window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - offset, behavior:'smooth' });
+    });
+  });
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var line = ($('.topbar').offsetHeight || 64) + 40;
+      var active = null;
+      links.forEach(function (a) {
+        var el = document.getElementById(a.getAttribute('data-to'));
+        if (el && el.getBoundingClientRect().top <= line) active = a;
+      });
+      links.forEach(function (a) { a.classList.toggle('on', a === active); });
+    });
+  }, { passive:true });
+
+  S.theme.restore();
+  var tb = $('#themeBtn');
+  function sync() { tb.textContent = S.theme.get() === 'dark' ? '☾ 夜間' : '☀ 白天'; }
+  sync();
+  tb.addEventListener('click', function () { S.theme.toggle(); sync(); });
+
+  S.bindInteractions();
+})();
+</script>
+</body>
+</html>

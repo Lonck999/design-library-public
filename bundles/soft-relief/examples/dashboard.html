@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E0E0E0">
+<title>Soft Relief — 設定頁</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .topbar {
+    display: flex; align-items: center; gap: var(--space-md);
+    max-width: var(--container-max); margin: 0 auto;
+    padding: var(--space-xl) var(--space-xl) var(--space-2xl);
+  }
+  .brand {
+    display: flex; align-items: center; gap: var(--space-sm);
+    font-size: var(--text-h3); font-weight: 700;
+    color: var(--color-ink); text-decoration: none;
+  }
+  .brand__mark {
+    width: 40px; height: 40px; border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-raised-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .layout {
+    display: grid; grid-template-columns: 240px minmax(0,1fr);
+    gap: var(--space-2xl); align-items: start;
+  }
+
+  .sidenav { display: grid; gap: var(--space-sm); }
+  .sidenav button {
+    display: flex; align-items: center; gap: var(--space-sm);
+    width: 100%; text-align: left;
+    padding: var(--space-sm) var(--space-md);
+    font-family: var(--font-sans); font-size: var(--text-body-sm); font-weight: 600;
+    color: var(--color-ink-soft);
+    background: var(--color-surface);
+    border: none; border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-raised-sm);
+    cursor: pointer;
+    transition: box-shadow var(--motion-normal), color var(--motion-normal);
+  }
+  .sidenav button:hover { color: var(--color-ink); }
+  .sidenav button[aria-current="true"] {
+    color: var(--color-ink);
+    box-shadow: var(--shadow-inset-sm);   /* 選中 = 凹陷 */
+  }
+
+  .setting-row {
+    display: flex; align-items: center; gap: var(--space-md);
+    padding: var(--space-md) 0;
+  }
+  .setting-row + .setting-row { border-top: 1px solid rgba(0,31,63,.07); }
+  .setting-row__text { flex: 1; min-width: 0; }
+  .setting-row__text strong { display: block; font-size: var(--text-body); }
+  .setting-row__text span { font-size: var(--text-body-sm); color: var(--color-ink-soft); }
+
+  .stat-grid { display: grid; gap: var(--space-2xl); grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); }
+  .stat { text-align: center; }
+  .stat__num { display: block; font-size: 1.75rem; font-weight: 700; color: var(--color-ink); }
+  .stat__label { font-size: var(--text-ui-sm); color: var(--color-ink-soft); }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidenav { grid-template-columns: repeat(auto-fit, minmax(120px,1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<a class="ds-skip" href="#main">跳至主要內容</a>
+
+<header class="topbar">
+  <a href="#" class="brand"><span class="brand__mark">◕</span>Soft Relief</a>
+  <div style="margin-left:auto; display:flex; gap:var(--space-sm); align-items:center" id="topActions"></div>
+</header>
+
+<div class="ds-container">
+  <div id="crumb" style="margin-bottom:var(--space-lg)"></div>
+
+  <div class="layout">
+
+    <aside class="sidenav" id="sidenav"></aside>
+
+    <main id="main" class="ds-stack">
+
+      <section class="sr-panel">
+        <h2 class="ds-h2" style="margin-top:0">外觀設定</h2>
+        <div id="settings"></div>
+      </section>
+
+      <section class="sr-panel">
+        <h2 class="ds-h2" style="margin-top:0">使用統計</h2>
+        <div class="stat-grid" id="stats"></div>
+      </section>
+
+      <section class="sr-panel">
+        <h2 class="ds-h2" style="margin-top:0">個人資料</h2>
+        <div class="ds-row" style="margin-bottom:var(--space-xl)">
+          <span id="avatarBox"></span>
+          <div>
+            <strong style="display:block">地瓜球工程師</strong>
+            <span class="ds-small">lonck@example.com</span>
+          </div>
+          <span style="margin-left:auto" id="planTag"></span>
+        </div>
+        <div id="profileForm"></div>
+        <div class="ds-row" style="margin-top:var(--space-xl)" id="formActions"></div>
+      </section>
+
+      <section>
+        <h2 class="ds-h2">這個風格怎麼用</h2>
+        <div id="codeBox"></div>
+        <p class="ds-prose">
+          新擬態適合<strong>設定頁、儀表板、工具介面</strong>——使用者是來調整參數的，
+          柔和的質感讓長時間操作不疲勞。不適合需要快速引導的流程（結帳、註冊），
+          因為它的視覺層級太平，指不出「下一步在哪」。
+        </p>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div style="height:var(--space-4xl)"></div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var S = SoftRelief, $ = function (s) { return document.querySelector(s); };
+
+  $('#topActions').innerHTML =
+    S.Button({ label:'UI Kit', href:'ui-kit.html', size:'sm' }) +
+    S.Button({ label:'儲存', variant:'primary', size:'sm' });
+
+  $('#crumb').innerHTML = S.Breadcrumb({
+    items:[{ label:'首頁', href:'#' }, { label:'帳號', href:'#' }, { label:'設定' }]
+  });
+
+  $('#sidenav').innerHTML = [
+    { label:'◕  外觀', current:true },
+    { label:'⚙  一般' },
+    { label:'⚑  通知' },
+    { label:'⚿  安全性' }
+  ].map(function (it) {
+    return '<button' + (it.current ? ' aria-current="true"' : '') + '>' + it.label + '</button>';
+  }).join('');
+
+  $('#settings').innerHTML = [
+    { t:'深色模式', d:'這套系統在深色底下立體感會減弱', on:false },
+    { t:'減少動態', d:'關閉所有過場動畫', on:false },
+    { t:'自動儲存', d:'每 30 秒儲存一次草稿', on:true },
+    { t:'柔和陰影強度', d:'降低陰影對比，適合小螢幕', on:true }
+  ].map(function (s) {
+    return '<div class="setting-row">' +
+      '<div class="setting-row__text"><strong>' + s.t + '</strong><span>' + s.d + '</span></div>' +
+      S.Toggle({ label:s.t, checked:s.on }) + '</div>';
+  }).join('');
+
+  $('#stats').innerHTML = [
+    { n:'24px', l:'標準圓角' },
+    { n:'60px', l:'陰影模糊' },
+    { n:'12.55', l:'主按鈕對比' },
+    { n:'1.07', l:'新擬態對比' }
+  ].map(function (s) {
+    return '<div class="stat"><span class="stat__num">' + s.n + '</span>' +
+           '<span class="stat__label">' + s.l + '</span></div>';
+  }).join('');
+
+  $('#avatarBox').innerHTML = S.Avatar({ name:'地瓜球', size:'lg' });
+  $('#planTag').innerHTML = S.Tag({ label:'Pro', variant:'solid' });
+
+  $('#profileForm').innerHTML =
+    S.Field({ label:'顯示名稱', value:'地瓜球工程師' }) +
+    '<div style="height:var(--space-lg)"></div>' +
+    S.Field({ label:'個人簡介', multiline:true, rows:3, placeholder:'一句話介紹自己' });
+
+  $('#formActions').innerHTML =
+    S.Button({ label:'儲存變更', variant:'primary' }) +
+    S.Button({ label:'取消', variant:'outline' });
+
+  $('#codeBox').innerHTML = S.CodeBlock({
+    filename:'setup.css', raw:true,
+    code:
+      '<span class="c">/* 陰影兩色從底色推導，換底色時要跟著換 */</span>\n' +
+      '<span class="f">:root</span> {\n' +
+      '  <span class="k">--color-bg</span>: #E0E0E0;\n' +
+      '  <span class="k">--color-shadow-dark</span>:  #BEBEBE;  <span class="c">/* 亮度 × 0.85 */</span>\n' +
+      '  <span class="k">--color-shadow-light</span>: #FFFFFF;  <span class="c">/* 亮度 × 1.12 */</span>\n' +
+      '}\n\n' +
+      '<span class="c">/* 選中狀態 = 凹陷，不是換顏色 */</span>\n' +
+      '<span class="f">.nav-item[aria-current]</span> {\n' +
+      '  <span class="k">box-shadow</span>: <span class="k">var</span>(--shadow-inset-sm);\n' +
+      '}'
+  });
+
+  S.bindInteractions();
+})();
+</script>
+</body>
+</html>

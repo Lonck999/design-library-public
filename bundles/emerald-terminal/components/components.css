@@ -1,0 +1,307 @@
+/* ==========================================================
+   Emerald Terminal — Components CSS
+
+   核心手法：1px padding 的漸層外框。
+
+   卡片不是 border，是「外層漸層 + 內層實色」。
+   漸層從頂端微亮到底色，做出「光從上方打下來」的立體感。
+
+   ⚠ 這裡用的是單元素寫法（雙 background + background-clip），
+     不需要多包一層 DOM。原站是兩層 DOM，效果一樣。
+   ========================================================== */
+
+/* ==========================================================
+   Card / Panel —— 漸層外框（招牌）
+   ========================================================== */
+.et-card,
+[data-comp="card"] {
+  display: block;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl) var(--space-lg);
+  color: var(--color-ink);
+  text-decoration: none;
+  background:
+    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+    linear-gradient(var(--card-edge-top) 0%, var(--card-edge-bot) 100%) border-box;
+  transition: background var(--et-base) var(--et-ease);
+}
+.et-card--interactive { cursor: pointer; }
+.et-card--interactive:hover,
+[data-comp="card"]:hover {
+  background:
+    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+    linear-gradient(var(--card-edge-top-hover) 0%, var(--card-edge-bot) 100%) border-box;
+}
+.et-card__title { font-family: var(--font-display); font-size: var(--text-h3);
+  font-weight: var(--text-h3-w); line-height: var(--text-h3-lh);
+  color: var(--color-ink); margin: 0 0 var(--space-sm); }
+.et-card__body  { font-size: var(--text-copy); line-height: var(--text-copy-lh);
+  color: var(--color-ink-2); margin: 0; }
+.et-card__meta  { display: flex; gap: var(--space-sm); align-items: center;
+  flex-wrap: wrap; font-size: var(--text-sm); color: var(--color-ink-3);
+  margin-bottom: var(--space-sm); }
+
+/* Panel：便宜版分層，用 inset 描邊。
+   ⚠ 漸層外框給主角卡片；量大的列表項用這個，不需要雙背景。 */
+.et-panel,
+[data-comp="panel"],
+[data-comp="figure"] {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--ring);
+  padding: var(--space-lg);
+  color: var(--color-ink);
+}
+.et-panel--top { background: var(--color-surface-top); box-shadow: var(--ring), var(--shadow-pop); }
+
+/* ==========================================================
+   Button
+
+   ⚠ 主要按鈕的邊框用「亮綠 30% 透明」，不是深綠實色。
+      深綠按鈕在深底上沒有輪廓會糊掉 ——
+      這是全站最容易被漏掉的細節。
+   ========================================================== */
+.et-btn,
+[data-comp="button"] {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--space-sm);
+  font-family: var(--font-sans);
+  font-size: var(--text-ui); font-weight: var(--text-ui-w);
+  line-height: var(--text-ui-lh);
+  padding: var(--space-sm) var(--space-lg);
+  min-height: var(--touch-min);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: var(--motion-color);
+}
+.et-btn:hover,
+[data-comp="button"]:hover {
+  background: var(--color-surface-hi);
+  border-color: var(--color-border-hover);
+}
+
+.et-btn--primary,
+[data-comp="button-primary"] {
+  background: var(--color-brand-deep);
+  color: var(--color-on-brand);
+  border-color: var(--color-brand-edge);
+}
+.et-btn--primary:hover,
+[data-comp="button-primary"]:hover {
+  background: var(--color-brand-deep-hi);
+  border-color: var(--color-brand);
+}
+
+.et-btn--ghost { background: transparent; border-color: transparent; color: var(--color-ink-2); }
+.et-btn--ghost:hover { background: var(--color-surface); color: var(--color-ink); }
+
+.et-btn--sm { font-size: var(--text-sm); padding: var(--space-xxs) var(--space-md);
+  min-height: 32px; }
+.et-btn--block { width: 100%; }
+.et-btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+/* ==========================================================
+   Tab —— pill 切換
+
+   ⚠ 選中態的邊框是「純亮白」，跟全站的低對比描邊完全相反。
+      分頁需要一眼看出「我在這」，這裡刻意破例。
+   ========================================================== */
+.et-tabs { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+.et-tab {
+  padding: var(--space-sm) var(--space-xxl);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink-3);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  cursor: pointer;
+  transition: var(--motion-ui);
+}
+.et-tab:hover { color: var(--color-ink); }
+.et-tab[aria-selected="true"] {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+/* ==========================================================
+   Tag
+   ========================================================== */
+.et-tag {
+  display: inline-flex; align-items: center; gap: var(--space-xxs);
+  font-size: var(--text-sm); line-height: 1;
+  padding: var(--space-xxs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink-2);
+  border: 1px solid var(--color-border);
+}
+.et-tag--brand { background: var(--color-brand-dim); color: var(--color-brand);
+  border-color: var(--color-brand-edge); }
+.et-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* ==========================================================
+   Input
+
+   ⚠ 輸入框底色用「頁面底色」，比卡片更暗。
+      可輸入的區域是「凹進去的」—— 跟程式碼區塊同一個邏輯。
+   ========================================================== */
+.et-input, .et-textarea,
+[data-comp="input"] {
+  width: 100%;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border-solid);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  transition: var(--motion-color);
+}
+.et-input::placeholder, .et-textarea::placeholder { color: var(--color-ink-3); }
+.et-input:focus, .et-textarea:focus,
+[data-comp="input"]:focus {
+  outline: none;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 2px rgba(62, 207, 142, .2);
+}
+.et-textarea { min-height: 96px; resize: vertical; }
+.et-field { display: grid; gap: var(--space-xs); }
+.et-label { font-size: var(--text-sm); color: var(--color-ink-3); }
+
+/* ==========================================================
+   Code block
+
+   ⚠ 底色比卡片更暗（用頁面底色），跟一般做法相反。
+      這樣程式碼看起來像「嵌進去的凹槽」，不是浮起來的卡片。
+   ========================================================== */
+.et-code,
+[data-comp="dialogue"] {
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  font-weight: var(--text-code-w);
+  line-height: var(--text-code-lh);
+  background: var(--code-bg);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl) var(--space-lg);
+  box-shadow: var(--ring);
+  overflow-x: auto;
+  color: var(--color-ink);
+}
+.et-code pre { margin: 0; }
+.tok-keyword { color: var(--syntax-keyword); }
+.tok-string  { color: var(--syntax-string); }
+.tok-fn      { color: var(--syntax-func); }
+.tok-comment { color: var(--syntax-comment); }
+.tok-number  { color: var(--syntax-number); }
+
+/* ==========================================================
+   Topbar / Nav
+   ========================================================== */
+.et-topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--color-bg-blur);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border-solid);
+}
+.et-topbar__inner {
+  max-width: var(--container-max); margin: 0 auto;
+  padding: var(--space-md) var(--space-xl);
+  display: flex; align-items: center; gap: var(--space-lg);
+}
+.et-brand { display: flex; align-items: center; gap: var(--space-sm);
+  font-family: var(--font-display); font-weight: 700; font-size: 20px;
+  color: var(--color-ink); text-decoration: none; }
+.et-brand__mark { width: 22px; height: 22px; border-radius: 5px;
+  background: linear-gradient(135deg, var(--color-brand), var(--color-brand-deep)); }
+.et-nav { display: flex; gap: var(--space-md); margin-left: auto; flex-wrap: wrap;
+  align-items: center; }
+/* ⚠ 一定要排除 .et-btn。
+   .et-nav a 的特異性 (0,2,0) 高於 .et-btn--primary (0,1,0)，
+   不排除的話 topbar 裡的 CTA 按鈕文字會被染成次要灰 ——
+   淺色模式下淺綠底配 #4A4D4B 對比只剩 4.0，不到 AA。 */
+.et-nav a:not(.et-btn):not(.ds-skip) { font-size: var(--text-ui); color: var(--color-ink-2); }
+.et-nav a:not(.et-btn):not(.ds-skip):hover { color: var(--color-ink); text-decoration: none; }
+
+/* ==========================================================
+   Footer
+   ========================================================== */
+.et-footer {
+  border-top: 1px solid var(--color-border-solid);
+  padding: var(--space-xxl) 0;
+  color: var(--color-ink-3);
+  font-size: var(--text-sm);
+}
+
+/* ==========================================================
+   Menu / Dropdown 面板
+
+   來源：probe-interactive 2026-08-29 抓到的「Toggle theme」下拉
+   （`role="menu"`、`cls="z-50 min-w-32 overflow-hidden"`、box 240×94）。
+
+   ⚠ 誠實標註：該筆的 `looksReal` 是 **false**，
+      駁回理由是「position: static 且與觸發器無 aria-controls 關聯」。
+      **未經人工瀏覽器複驗**（KNOWN-ISSUES 要求的複驗步驟本次未執行）。
+      因此下面只採用它的**幾何量測值**（圓角 6px、內距 4px、
+      最小寬 128px、z-index 50、兩段式陰影、`enter .15s ease`），
+      顏色改吃 bundle token —— 原站量到的 `#FFFFFF` 底是**淺色站**的值，
+      直接搬到本 bundle 的深色預設會變成白塊。
+   ========================================================== */
+.et-menu,
+[data-comp="menu"] {
+  min-width: 128px;
+  padding: var(--space-xxs);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-top);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, .1), 0 2px 4px -2px rgba(0, 0, 0, .1);
+  overflow: hidden;
+  z-index: 50;
+  color: var(--color-ink);
+}
+.et-menu__item {
+  display: flex; align-items: center; gap: var(--space-sm);
+  width: 100%;
+  padding: var(--space-xs) var(--space-sm);
+  border: 0; background: transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans); font-size: var(--text-ui);
+  color: var(--color-ink-2);
+  cursor: pointer;
+  text-align: left;
+  transition: var(--motion-color);
+}
+.et-menu__item:hover,
+.et-menu__item[aria-selected="true"] {
+  background: var(--color-surface-hi);
+  color: var(--color-ink);
+}
+/* 進場：原站量到 `animation: enter .15s ease`，只做淡入，不做位移
+   —— 與本系統「動效只做顏色」的原則一致。 */
+@keyframes et-menu-enter { from { opacity: 0; } to { opacity: 1; } }
+.et-menu[data-state="open"] { animation: et-menu-enter .15s ease both; }
+
+/* ==========================================================
+   主題切換鈕
+
+   ⚠ 放左下角。右上角是 CTA / 使用者選單的地盤，
+      固定定位的東西擺那裡一定會撞到（Pixel Quest 踩過）。
+   ========================================================== */
+.et-theme-toggle--fixed {
+  position: fixed; left: var(--space-lg); bottom: var(--space-lg); z-index: 50;
+  box-shadow: var(--shadow-pop);
+}
+
+/* ⚠ 640px 是原站實測會換版的斷點（probe-responsive 2026-08-29）：
+   h1 在 <640px 量到 34px、≥640px 量到 46px。
+   所以這裡的 h1 用 34px（實測值），不是先前的 32px（憑感覺挑的）。
+   h2 / h3 的行動版字級原站沒有量到，以下兩個值是補的。 */
+@media (max-width: 640px) {
+  :root { --text-h1: 34px; --text-h2: 26px; --text-h3: 20px; }
+  .et-tab { padding: var(--space-sm) var(--space-lg); }
+}

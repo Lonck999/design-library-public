@@ -1,0 +1,20 @@
+/* ══════════════════════════════════════════════════════════════
+   Hex Floor — 單一入口
+   拆解自 planetscale.com（PlanetScale 首頁），擷取 2026-12-03（深色截圖；淺色走原站 :root 那一組角色）。
+   風格分類 gamut-graded —— 第 2 份（滿額 2/2）。capture slug planetscale-gamut。
+
+   > 色盤只有 hex（地板）；分級發生在色盤上面那一層「色階別名」：
+   > --blue-600: var(--color-blue-600)，P3 螢幕再把 --blue-600 換成 oklch()。
+   > 只換 sRGB 畫不出來的那幾階（20／79），灰與黃一階都不換；元件只讀角色，角色只讀色階，沒有人讀色盤。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/palette.css  ① 色盤：原站 79 個 --color-* hex（產生器逐字抄，勿手改）—— 私有，只有 gamut.css 讀
+   2. tokens/gamut.css    ② 色階：79 個別名地板 ＋ 20 個 oklch 升級（@supports ＋ @media 兩層條件；產生器輸出，勿手改）
+   3. tokens/roles.css    ③ 角色 --hf-*（淺深主題、每個主題入口都宣告）與尺標
+   4. components/site.css 公告條、頁首、按鈕、分頁、架構圖、指標、引述、清單、色域面板、頁尾
+   字型：系統等寬（ui-monospace 開頭），不載字型檔（.no-webfonts）
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/palette.css");
+@import url("tokens/gamut.css");
+@import url("tokens/roles.css");
+@import url("components/site.css");

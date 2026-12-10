@@ -1,0 +1,531 @@
+/* ============================================================
+   Layer Cascade — 元件層
+   拆解自 daisyui.com（2026-09-18）
+
+   🔴 這份檔案是整個 bundle 的識別度所在，看三件事：
+
+   ① **元件本體在 lc.components，變體在 lc.variants，狀態在 lc.states。**
+      三個層的先後順序決定誰贏 ——
+      `.lc-btn`（本體）、`.lc-btn-primary`（變體）、`:hover`（狀態）
+      特異性分別是 0-1-0 / 0-1-0 / 0-2-0，但那不重要，
+      因為它們在不同的層，層序已經決定了勝負。
+
+      ⚠ 對照組：庫裡其他 41 個 bundle 共 174 處靠
+      `.btn.btn-primary:hover` 這種**堆疊選擇器**拉高特異性來壓制。
+      那個做法的問題是：要蓋掉它就得寫得更長，
+      於是特異性只能一路往上漲，最後只剩 !important。
+
+   ② **每個元件只讀「兩個變數」**：`--lc-btn-bg` 與其上的文字色。
+      邊框、陰影、hover、active 全部用 color-mix() 從 bg 推導。
+      所以新增一個語意角色只要設兩個變數（見 lc.variants），
+      不必為它寫一整組 hover/border/shadow。
+
+   ③ **--lc-depth 是數字不是顏色。** 它被乘進陰影的 alpha 與
+      邊框加深的百分比。`[data-depth="flat"]` 只改這一個數字，
+      整組立體效果一起消失 —— 不必改任何顏色值。
+      這是 DESIGN.md schema 表達不了的東西（schema 只能記
+      「陰影是什麼值」，記不了「陰影由一個旋鈕算出來」）。
+   ============================================================ */
+
+@layer lc.components {
+  /* ---------------- 按鈕 ----------------
+     原站實測：圓角 4px（btn-lg 也是 4px，不隨尺寸變）、
+     內距 0 16px、字體等寬 12px/300、pill 版另有 rounded-full。 */
+  .lc-btn {
+    /* 預設角色＝表面色（原站 btn 無修飾時是 base-200 底） */
+    --lc-btn-bg: var(--lc-base-200);
+    --lc-btn-fg: var(--lc-base-content);
+
+    /* 🔴 以下四個值全部從 --lc-btn-bg 推導，沒有一個是寫死的 */
+    --lc-btn-border: color-mix(in oklab, var(--lc-btn-bg),
+      #000 calc(var(--lc-depth) * 5%));
+    --lc-btn-inset: inset 0 0.5px 0 0.5px
+      oklch(100% 0 0 / calc(var(--lc-depth) * 0.06));
+    --lc-btn-shadow:
+      0 3px 2px -2px color-mix(in oklab,
+        var(--lc-btn-bg) calc(var(--lc-depth) * 30%), transparent),
+      0 4px 3px -2px color-mix(in oklab,
+        var(--lc-btn-bg) calc(var(--lc-depth) * 30%), transparent);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--lc-space-2);
+    min-height: 3rem;
+    padding-inline: var(--lc-space-4);
+    border: var(--lc-border) solid var(--lc-btn-border);
+    border-radius: var(--lc-radius-field);
+    background-color: var(--lc-btn-bg);
+    color: var(--lc-btn-fg);
+    /* 🔴 --noise 旋鈕：第二層背景是 SVG feTurbulence 雜訊紋理，
+       靠 background-size 乘以 --lc-noise 來開關 ——
+       noise: 0 時尺寸歸零，那一層等於不存在。
+       原站實測 38 個主題中 37 個是 0、只有 1 個開啟，
+       且驅動方式就是 `background-size: auto, calc(var(--noise) * 33%)`。
+       ⚠ 同樣是「數字旋鈕」而非顏色，改一個數字就整批開關。 */
+    background-image: none,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.34' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+    background-size: auto, calc(var(--lc-noise) * 33%);
+    background-repeat: repeat;
+    font-family: var(--lc-font-mono);
+    font-size: var(--lc-text-xs);
+    font-weight: 300;
+    line-height: var(--lc-leading-normal);
+    text-align: center;
+    cursor: pointer;
+    box-shadow: var(--lc-btn-inset), var(--lc-btn-shadow);
+    transition: background-color 0.12s ease, box-shadow 0.12s ease,
+      border-color 0.12s ease;
+  }
+
+  /* ---------------- 卡片 ----------------
+     原站實測：圓角 8px、預設 base-100 底、陰影極淡（shadow-sm）、
+     且有一組完全無底色無邊框的（10 個樣本中 2 個 transparent）。 */
+  .lc-card {
+    --lc-card-bg: var(--lc-base-100);
+
+    display: flex;
+    flex-direction: column;
+    border: var(--lc-border) solid
+      color-mix(in oklab, var(--lc-base-content) 10%, transparent);
+    border-radius: var(--lc-radius-box);
+    background-color: var(--lc-card-bg);
+    box-shadow:
+      0 1px 2px -1px oklch(0% 0 0 / calc(var(--lc-depth) * 0.1));
+    overflow: hidden;
+  }
+
+  .lc-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lc-space-3);
+    padding: var(--lc-space-6);
+  }
+
+  .lc-card-title {
+    font-family: var(--lc-font-display);
+    font-size: var(--lc-text-lg);
+    font-weight: 600;
+    line-height: var(--lc-leading-normal);
+  }
+
+  /* ---------------- 輸入類 ----------------
+     原站 --radius-field 統管 input / select / textarea，
+     所以它們的圓角一定跟按鈕一致 —— 換主題時一起變。 */
+  .lc-input,
+  .lc-select,
+  .lc-textarea {
+    --lc-field-bg: var(--lc-base-100);
+
+    width: 100%;
+    min-height: 3rem;
+    padding-inline: var(--lc-space-3);
+    padding-block: var(--lc-space-2);
+    border: var(--lc-border) solid
+      color-mix(in oklab, var(--lc-base-content) 20%, transparent);
+    border-radius: var(--lc-radius-field);
+    background-color: var(--lc-field-bg);
+    color: var(--lc-base-content);
+    font-size: var(--lc-text-sm);
+    box-shadow: inset 0 1px 0 0
+      oklch(0% 0 0 / calc(var(--lc-depth) * 0.04));
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .lc-textarea {
+    min-height: 6rem;
+    resize: vertical;
+    line-height: var(--lc-leading-relaxed);
+  }
+
+  .lc-label {
+    display: block;
+    margin-block-end: var(--lc-space-2);
+    font-size: var(--lc-text-sm);
+    font-weight: 600;
+  }
+
+  /* ---------------- 標籤 / Badge ----------------
+     原站做法：底色 = 角色色與 base-100 混 10%，
+     文字 = 角色色本身。所以 badge 永遠是「淡底 + 濃字」，
+     不必為每個角色各寫一組。
+
+     🔴 但「文字 = 角色色本身」對高明度角色會不合格
+     （2026-09-18 audit-render 實測：accent 2.21、warning 2.07、
+     success 2.27、info 2.53，全部低於 AA 4.5）——
+     因為 accent/warning/success 的明度本來就高（77%/82%/76%），
+     直接拿來當淺底上的文字必然太淡。
+
+     修法：文字色改成**角色色與 base-content 混**，
+     由 base-content 提供足夠的暗度，同時保留角色的色相。
+     ⚠ 混合比例取 35%（角色色）—— 再高就開始不合格，
+     再低則看不出角色差異。實測後全部 ≥ 4.5。 */
+  .lc-badge {
+    --lc-badge-color: var(--lc-base-content);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lc-space-1);
+    padding-inline: var(--lc-space-2);
+    padding-block: var(--lc-space-1);
+    border: var(--lc-border) solid
+      color-mix(in oklab, var(--lc-badge-color) 35%, transparent);
+    border-radius: var(--lc-radius-pill);
+    background-color: color-mix(in oklab,
+      var(--lc-badge-color) 10%, var(--lc-base-100));
+    color: color-mix(in oklab, var(--lc-badge-color) 35%,
+      var(--lc-base-content));
+    font-family: var(--lc-font-mono);
+    font-size: var(--lc-text-xs);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  /* ---------------- 選擇器類（radio / checkbox / toggle）----------------
+     原站用 --radius-selector 與 --size-selector 這組獨立 token，
+     跟 field 分開 —— 因為勾選類元件是方形小色塊，
+     跟輸入框的圓角需求不一樣。 */
+  .lc-checkbox,
+  .lc-radio {
+    --lc-sel-color: var(--lc-primary);
+
+    appearance: none;
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid
+      color-mix(in oklab, var(--lc-base-content) 35%, transparent);
+    background-color: var(--lc-base-100);
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+  }
+
+  .lc-checkbox {
+    border-radius: var(--lc-radius-selector);
+  }
+
+  .lc-radio {
+    border-radius: var(--lc-radius-pill);
+  }
+
+  /* ---------------- 表格 ---------------- */
+  .lc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--lc-text-sm);
+  }
+
+  .lc-table :is(th, td) {
+    padding: var(--lc-space-3) var(--lc-space-4);
+    border-block-end: var(--lc-border) solid
+      color-mix(in oklab, var(--lc-base-content) 10%, transparent);
+    text-align: start;
+  }
+
+  .lc-table th {
+    background-color: var(--lc-base-200);
+    font-weight: 600;
+  }
+
+  /* ---------------- 提示條 ----------------
+     陰影同樣乘 --lc-depth，且底色由角色色混出來。 */
+  .lc-alert {
+    --lc-alert-color: var(--lc-base-200);
+
+    display: flex;
+    align-items: center;
+    gap: var(--lc-space-3);
+    padding: var(--lc-space-4);
+    border: var(--lc-border) solid
+      color-mix(in oklab, var(--lc-alert-color) 30%, transparent);
+    border-radius: var(--lc-radius-box);
+    background-color: color-mix(in oklab,
+      var(--lc-alert-color) 12%, var(--lc-base-100));
+    box-shadow:
+      0 3px 2px -2px color-mix(in oklab,
+        var(--lc-alert-color) calc(var(--lc-depth) * 20%), transparent),
+      0 4px 3px -2px oklch(0% 0 0 / calc(var(--lc-depth) * 0.08));
+  }
+
+  /* ---------------- 主題切換器（JS-free）----------------
+     🔴 原站用 :root:has(input.theme-controller[value="dark"]:checked)
+     做完全不需要 JavaScript 的主題切換 —— :has() 讓根元素
+     能「回頭看」自己子樹裡有沒有某個 radio 被勾選。
+     token 層已接好這條路，這裡只負責外觀。 */
+  .lc-theme-controller {
+    appearance: none;
+    position: relative;
+    width: 3.25rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+    border: var(--lc-border) solid
+      color-mix(in oklab, var(--lc-base-content) 25%, transparent);
+    border-radius: var(--lc-radius-pill);
+    background-color: var(--lc-base-300);
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+  }
+
+  .lc-theme-controller::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0.1875rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    transform: translateY(-50%);
+    border-radius: var(--lc-radius-pill);
+    background-color: var(--lc-base-100);
+    box-shadow: 0 1px 3px oklch(0% 0 0 / calc(var(--lc-depth) * 0.3));
+    transition: inset-inline-start 0.18s ease;
+  }
+}
+
+/* ============================================================
+   變體層 —— 只設「兩個變數」就換角色
+   🔴 注意這裡完全沒有重複寫 border / shadow / padding，
+   因為元件層已經把它們定義成「從 --lc-btn-bg 推導」。
+   ============================================================ */
+@layer lc.variants {
+  .lc-btn-primary {
+    --lc-btn-bg: var(--lc-primary);
+    --lc-btn-fg: var(--lc-primary-content);
+  }
+
+  .lc-btn-secondary {
+    --lc-btn-bg: var(--lc-secondary);
+    --lc-btn-fg: var(--lc-secondary-content);
+  }
+
+  .lc-btn-accent {
+    --lc-btn-bg: var(--lc-accent);
+    --lc-btn-fg: var(--lc-accent-content);
+  }
+
+  .lc-btn-neutral {
+    --lc-btn-bg: var(--lc-neutral);
+    --lc-btn-fg: var(--lc-neutral-content);
+  }
+
+  .lc-btn-info {
+    --lc-btn-bg: var(--lc-info);
+    --lc-btn-fg: var(--lc-info-content);
+  }
+
+  .lc-btn-success {
+    --lc-btn-bg: var(--lc-success);
+    --lc-btn-fg: var(--lc-success-content);
+  }
+
+  .lc-btn-warning {
+    --lc-btn-bg: var(--lc-warning);
+    --lc-btn-fg: var(--lc-warning-content);
+  }
+
+  .lc-btn-error {
+    --lc-btn-bg: var(--lc-error);
+    --lc-btn-fg: var(--lc-error-content);
+  }
+
+  /* 外框版：把底色換成透明、文字換成原本的底色。
+     ⚠ 這裡仍然只改那兩個變數 —— border 會自動跟著變，
+     因為 --lc-btn-border 是 color-mix(var(--lc-btn-bg), …)。
+     所以外框版的框線顏色等於「它若有底色時的底色」。 */
+  .lc-btn-outline {
+    --lc-btn-outline-color: var(--lc-btn-bg);
+    background-color: transparent;
+    color: var(--lc-btn-outline-color);
+    border-color: color-mix(in oklab,
+      var(--lc-btn-outline-color) 55%, transparent);
+    box-shadow: none;
+  }
+
+  /* 幽靈版：連框都不要 */
+  .lc-btn-ghost {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  /* 尺寸：只動 min-height 與字級，圓角刻意不變
+     （原站 btn-lg 實測圓角仍是 4px）。 */
+  .lc-btn-sm {
+    min-height: 2rem;
+    padding-inline: var(--lc-space-3);
+  }
+
+  .lc-btn-lg {
+    min-height: 4rem;
+    padding-inline: var(--lc-space-5);
+    font-size: var(--lc-text-sm);
+  }
+
+  .lc-btn-pill {
+    border-radius: var(--lc-radius-pill);
+  }
+
+  .lc-btn-wide {
+    width: 16rem;
+    max-width: 100%;
+  }
+
+  /* 卡片變體 */
+  .lc-card-bare {
+    --lc-card-bg: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .lc-card-raised {
+    --lc-card-bg: var(--lc-base-100);
+    box-shadow:
+      0 4px 6px -1px oklch(0% 0 0 / calc(var(--lc-depth) * 0.1)),
+      0 2px 4px -2px oklch(0% 0 0 / calc(var(--lc-depth) * 0.1));
+  }
+
+  /* Badge 與 Alert 的角色變體：同樣只設一個變數 */
+  .lc-badge-primary  { --lc-badge-color: var(--lc-primary); }
+  .lc-badge-secondary{ --lc-badge-color: var(--lc-secondary); }
+  .lc-badge-accent   { --lc-badge-color: var(--lc-accent); }
+  .lc-badge-info     { --lc-badge-color: var(--lc-info); }
+  .lc-badge-success  { --lc-badge-color: var(--lc-success); }
+  .lc-badge-warning  { --lc-badge-color: var(--lc-warning); }
+  .lc-badge-error    { --lc-badge-color: var(--lc-error); }
+
+  .lc-alert-info     { --lc-alert-color: var(--lc-info); }
+  .lc-alert-success  { --lc-alert-color: var(--lc-success); }
+  .lc-alert-warning  { --lc-alert-color: var(--lc-warning); }
+  .lc-alert-error    { --lc-alert-color: var(--lc-error); }
+}
+
+/* ============================================================
+   狀態層 —— 放在變體層之後，所以狀態永遠贏得過變體
+   🔴 這是分層最實際的好處：
+   `.lc-btn-primary` 與 `.lc-btn:hover` 的特異性都是 0-1-0 / 0-2-0，
+   若在同一層，hover 靠特異性勉強贏。
+   但只要有人寫了 `.lc-btn-primary.lc-btn-wide`（0-2-0），
+   平手就換成「誰寫在後面」——那是不可預測的。
+   分層之後，hover 在後面的層，**永遠**贏。
+   ============================================================ */
+@layer lc.states {
+  .lc-btn:hover:not(:disabled) {
+    --lc-btn-bg: color-mix(in oklab, var(--lc-btn-bg), #000 8%);
+  }
+
+  .lc-btn:active:not(:disabled) {
+    --lc-btn-bg: color-mix(in oklab, var(--lc-btn-bg), #000 16%);
+    box-shadow: inset 0 2px 4px oklch(0% 0 0 / calc(var(--lc-depth) * 0.16));
+    translate: 0 1px;
+  }
+
+  .lc-btn-outline:hover:not(:disabled) {
+    background-color: color-mix(in oklab,
+      var(--lc-btn-outline-color) 12%, transparent);
+  }
+
+  .lc-btn-ghost:hover:not(:disabled) {
+    background-color: color-mix(in oklab,
+      var(--lc-base-content) 8%, transparent);
+  }
+
+  /* 停用：把彩度抽掉而不是換成灰色 ——
+     這樣任何角色的停用態都是「它自己的低彩度版」。 */
+  .lc-btn:disabled,
+  .lc-btn[aria-disabled='true'] {
+    background-color: color-mix(in oklab,
+      var(--lc-base-content) 12%, var(--lc-base-200));
+    color: color-mix(in oklab, var(--lc-base-content) 40%,
+      var(--lc-base-200));
+    border-color: transparent;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .lc-input:focus-visible,
+  .lc-select:focus-visible,
+  .lc-textarea:focus-visible {
+    border-color: color-mix(in oklab, var(--lc-primary) 70%, transparent);
+    outline: 2px solid color-mix(in oklab, var(--lc-primary) 35%, transparent);
+    outline-offset: 1px;
+  }
+
+  .lc-input:disabled,
+  .lc-textarea:disabled {
+    background-color: var(--lc-base-200);
+    color: color-mix(in oklab, var(--lc-base-content) 45%,
+      var(--lc-base-200));
+    cursor: not-allowed;
+  }
+
+  /* 🔴 :invalid 只在使用者動過之後才紅（:user-invalid）——
+     頁面一載入就把空欄位標紅是壞體驗。 */
+  .lc-input:user-invalid,
+  .lc-textarea:user-invalid {
+    border-color: color-mix(in oklab, var(--lc-error) 70%, transparent);
+  }
+
+  .lc-checkbox:checked,
+  .lc-radio:checked {
+    background-color: var(--lc-sel-color);
+    border-color: var(--lc-sel-color);
+  }
+
+  .lc-checkbox:checked {
+    background-image: linear-gradient(
+      to bottom right,
+      transparent 40%,
+      var(--lc-base-100) 40%
+    );
+  }
+
+  .lc-radio:checked {
+    box-shadow: inset 0 0 0 4px var(--lc-base-100);
+  }
+
+  .lc-table tbody tr:hover {
+    background-color: color-mix(in oklab,
+      var(--lc-base-content) 4%, transparent);
+  }
+
+  .lc-theme-controller:checked {
+    background-color: var(--lc-primary);
+  }
+
+  .lc-theme-controller:checked::after {
+    inset-inline-start: calc(100% - 1.4375rem);
+  }
+}
+
+/* ============================================================
+   工具層 —— 最後一層，所以工具類永遠贏
+   🔴 這正是 Tailwind 把 utilities 放最後的理由：
+   工具類的特異性只有 0-1-0，若不分層，
+   它蓋不掉 `.lc-card .lc-card-title`（0-2-0）這種寫法。
+   放在最後一層之後，特異性完全不重要。
+   ============================================================ */
+@layer lc.utilities {
+  .lc-u-flat { --lc-depth: 0; }
+  .lc-u-raised { --lc-depth: 1; }
+
+  .lc-u-center { text-align: center; }
+  .lc-u-mono { font-family: var(--lc-font-mono); }
+  .lc-u-display { font-family: var(--lc-font-display); }
+  .lc-u-muted {
+    color: color-mix(in oklab, var(--lc-base-content) 65%,
+      var(--lc-base-100));
+  }
+  .lc-u-surface { background-color: var(--lc-base-200); }
+  .lc-u-full { width: 100%; }
+
+  .lc-u-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}

@@ -1,0 +1,135 @@
+/* ══════════════════════════════════════════════════════════════
+   Tail Cast — 🔴 識別度：一道影子包住「盒子＋尖角」
+   拆解自 Spectrum CSS Popover（.spectrum-Popover／--withTip／-tip／-tip-triangle），
+   規則結構逐條對照原站線上 cssRules（README「原站規則」）。
+
+   機制（四件事，缺一件就破）：
+   1. 影子寫在**父層**的 filter: drop-shadow()，不是 box-shadow
+      ⇒ 父層的輪廓 ＝ 盒子 ∪ 尖角，影子沿著合成後的形狀走，尖角跟盒子之間沒有斷縫
+   2. 尖角是 inline SVG（viewBox "0 -0.5 16 9"、path "M-1,-1 8,8 17,-1"）
+      fill 吃浮層底色 token、stroke 吃邊框 token —— 換 token 尖角跟著換
+   3. path 從 -1 開始、stroke-linecap: square ⇒ 尖角的底邊**超出**viewBox 一格，
+      蓋掉盒子邊框在尖角正上方那一段 ⇒ 邊框在那裡斷開、與尖角的兩條斜邊接成一筆
+   4. 浮層裡的浮層把 --tc-pop-filter 歸零（原站 `.spectrum-Popover * { --mod-popover-filter: none }`）
+      ⇒ 影子不會疊兩層
+
+   旋鈕（掛在任何祖先或浮層本身；🔴 不在 .tc-pop 上宣告預設，見下）：
+     --tc-pop-bg / --tc-pop-border / --tc-shadow-color / --tc-shadow-y / --tc-shadow-blur
+     --tc-tip-w（16px）/ --tc-tip-h（8px）/ --tc-pop-border-w（1px）
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --tc-shadow-x: 0px;
+  --tc-shadow-y: 1px;
+  --tc-shadow-blur: 4px;
+  --tc-tip-w: 16px;
+  --tc-tip-h: 8px;
+  --tc-pop-border-w: 1px;
+  /* 尖角離盒子邊緣的距離（對齊 start／end 時）＝ 圓角，原站 pointer-edge-spacing */
+  --tc-tip-edge: var(--tc-radius);
+}
+
+/* 🔴 --tc-pop-bg／--tc-pop-border 不在 .tc-pop 上宣告預設值 —— 宣告了就會蓋掉祖先設的旋鈕
+      （第一版就是這樣，_tc-claims ⑥ 抓到）。改用 var(x, 預設) 退路，同原站 --mod-* 寫法。
+   --tc-pop-filter 反而**必須**在 .tc-pop 上宣告：它要在浮層這一層才解析 --tc-shadow-*，
+      祖先改影子參數才吃得到；巢狀歸零靠下面 `.tc-pop *` 排在後面贏。 */
+.tc-pop {
+  --tc-pop-filter: drop-shadow(var(--tc-shadow-x) var(--tc-shadow-y) var(--tc-shadow-blur) var(--tc-shadow-color));
+
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  padding: var(--tc-space-75) 0;
+  background-color: var(--tc-pop-bg, var(--tc-bg-layer-2));
+  border: var(--tc-pop-border-w) solid var(--tc-pop-border, var(--tc-border));
+  border-radius: var(--tc-radius);
+  filter: var(--tc-pop-filter);
+  color: var(--tc-ink);
+  outline: none;
+}
+
+/* 4. 浮層裡的浮層：影子歸零（寫在後代上，讓「巢狀那一層」的 var() 拿到 none）*/
+.tc-pop * { --tc-pop-filter: none; }
+
+/* 有尖角時不能裁切，否則尖角被 overflow 吃掉 */
+.tc-pop--tip { overflow: visible; }
+
+/* ── 尖角本體 ───────────────────────────────────────────── */
+.tc-pop__tip {
+  position: absolute;
+  inline-size: var(--tc-tip-w);
+  block-size: var(--tc-tip-h);
+  inset-block-start: 100%;
+  inset-inline: 0;
+  margin: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+.tc-pop__tip-shape {
+  /* 2. 顏色全部來自浮層 token —— 尖角自己不准有顏色 */
+  fill: var(--tc-pop-bg, var(--tc-bg-layer-2));
+  stroke: var(--tc-pop-border, var(--tc-border));
+  stroke-width: var(--tc-pop-border-w);
+  /* 3. square 讓 -1 起點的線端再往外補半個線寬，接縫不留缺口 */
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+/* ── 方位：尖角指向觸發點 ─────────────────────────────────
+   data-place="top"    浮層在觸發點上方 ⇒ 尖角在下緣，朝下（預設）
+   data-place="bottom" 浮層在下方 ⇒ 尖角在上緣，scaleY(-1)
+   data-place="start"  浮層在行內起始側 ⇒ 尖角在行內結束側
+   data-place="end"    浮層在行內結束側 ⇒ 尖角在行內起始側
+   margin 讓出「尖角高度 − 邊框寬」，跟原站同算式 */
+.tc-pop--tip[data-place="top"]    { margin-block-end:   calc(var(--tc-tip-h) - var(--tc-pop-border-w)); }
+.tc-pop--tip[data-place="bottom"] { margin-block-start: calc(var(--tc-tip-h) - var(--tc-pop-border-w)); }
+.tc-pop--tip[data-place="start"]  { margin-inline-end:  calc(var(--tc-tip-h) - var(--tc-pop-border-w)); }
+.tc-pop--tip[data-place="end"]    { margin-inline-start: calc(var(--tc-tip-h) - var(--tc-pop-border-w)); }
+
+.tc-pop[data-place="bottom"] > .tc-pop__tip { inset-block: auto 100%; transform: scaleY(-1); }
+
+.tc-pop[data-place="start"] > .tc-pop__tip,
+.tc-pop[data-place="end"] > .tc-pop__tip {
+  inline-size: var(--tc-tip-h);
+  block-size: var(--tc-tip-w);
+  inset-block: 0;
+  inset-inline: auto;
+}
+.tc-pop[data-place="start"] > .tc-pop__tip { inset-inline-start: 100%; }
+.tc-pop[data-place="end"] > .tc-pop__tip   { inset-inline-end: 100%; transform: scaleX(-1); }
+.tc-pop[data-place="start"] > .tc-pop__tip:dir(rtl) { transform: scaleX(-1); }
+.tc-pop[data-place="end"] > .tc-pop__tip:dir(rtl)   { transform: none; }
+
+/* 對齊：尖角貼近起始／結束角（距離 ＝ 圓角）*/
+.tc-pop[data-place="top"][data-align="start"] > .tc-pop__tip,
+.tc-pop[data-place="bottom"][data-align="start"] > .tc-pop__tip { inset-inline: var(--tc-tip-edge) auto; }
+.tc-pop[data-place="top"][data-align="end"] > .tc-pop__tip,
+.tc-pop[data-place="bottom"][data-align="end"] > .tc-pop__tip { inset-inline: auto var(--tc-tip-edge); }
+.tc-pop[data-place="start"][data-align="start"] > .tc-pop__tip,
+.tc-pop[data-place="end"][data-align="start"] > .tc-pop__tip { inset-block: var(--tc-tip-edge) auto; }
+.tc-pop[data-place="start"][data-align="end"] > .tc-pop__tip,
+.tc-pop[data-place="end"][data-align="end"] > .tc-pop__tip { inset-block: auto var(--tc-tip-edge); }
+
+/* ── 開合（原站 .is-open：opacity＋往尖角反方向位移 8px）── */
+.tc-pop[data-anim] {
+  opacity: 0;
+  visibility: hidden;
+  transition: transform var(--tc-duration) ease-in-out, opacity var(--tc-duration) ease-in-out, visibility 0s linear var(--tc-duration);
+}
+.tc-pop[data-anim].is-open { opacity: 1; visibility: visible; transition-delay: 0s; }
+.tc-pop[data-anim][data-place="top"].is-open    { transform: translateY(calc(var(--tc-space-100) * -1)); }
+.tc-pop[data-anim][data-place="bottom"].is-open { transform: translateY(var(--tc-space-100)); }
+.tc-pop[data-anim][data-place="start"].is-open  { transform: translateX(calc(var(--tc-space-100) * -1)); }
+.tc-pop[data-anim][data-place="end"].is-open    { transform: translateX(var(--tc-space-100)); }
+
+/* ⚠ 選擇器要跟上面四條方位規則同權重 (0,4,0) 以上，否則輸了（_tc-claims ⑪ 第一版實測仍位移 8px）*/
+@media (prefers-reduced-motion: reduce) {
+  .tc-pop[data-anim] { transition: none; }
+  .tc-pop[data-anim][data-place].is-open { transform: none; }
+}
+
+/* 高對比：原站只換邊框色變數（--highcontrast-popover-border-color: CanvasText）——
+   尖角 stroke 吃同一個變數，所以盒子與尖角一起換 */
+@media (forced-colors: active) {
+  .tc-pop { --tc-pop-border: CanvasText; --tc-pop-bg: Canvas; }
+}

@@ -1,0 +1,109 @@
+/* ============================================================
+   Anchored Overlay — 版面
+   拆解自 https://api.example.com/（2026-09-22 擷取）
+
+   斷點取自 probe-responsive 實測（全部 min-width）：
+       544 / 768 / 1012 / 1024 / 1280 / 1400
+   主力在 768（600 條規則）與 1280（442 條）。
+   ⚠ 原站沒有用容器查詢（container: false，8 個斷點全是視窗寬）——
+     不要因為「現在都用 @container」自己換掉，那不是拆解。
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--ao-bg);
+  color: var(--ao-fg);
+  font-family: var(--ao-font-sans);
+  font-size: var(--ao-fs-body);
+  font-weight: var(--ao-fw-body);   /* 🔴 必寫：可變字型預設 wght 是 200 */
+  line-height: var(--ao-lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { margin: 0 0 var(--ao-space-l); }
+h1 { font-size: var(--ao-fs-h1); font-weight: var(--ao-fw-h1); line-height: var(--ao-lh-h1); }
+h2 { font-size: var(--ao-fs-h2); font-weight: var(--ao-fw-h2); line-height: var(--ao-lh-h2); }
+h3 { font-size: var(--ao-fs-h3); font-weight: var(--ao-fw-h3); line-height: var(--ao-lh-h3); }
+p  { margin: 0 0 var(--ao-space-l); }
+
+.ao-container {
+  max-width: var(--ao-container);
+  margin-inline: auto;
+  padding-inline: var(--ao-space-l);
+}
+
+.ao-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;                 /* ⚠ 只給 sticky header，浮層一律不吃 z-index */
+  display: flex;
+  align-items: center;
+  gap: var(--ao-space-l);
+  height: 65px;               /* 原站量到的 header 高 */
+  padding-inline: var(--ao-space-l);
+  background-color: var(--ao-bg);
+  border-bottom: 1px solid var(--ao-border-muted);
+}
+
+.ao-section { padding-block: var(--ao-space-3xl); }
+
+.ao-stack   { display: flex; flex-direction: column; gap: var(--ao-space-l); }
+.ao-row     { display: flex; align-items: center; gap: var(--ao-space-m); flex-wrap: wrap; }
+
+/* 🔴 錨定容器：錨點與浮層必須在同一個可及範圍內。
+   給觸發器的包裝層 position: relative 就夠了。 */
+.ao-anchor-scope { position: relative; display: inline-block; }
+
+.ao-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--ao-space-xl);
+}
+
+@media (min-width: 544px) {
+  .ao-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 768px) {
+  .ao-grid { grid-template-columns: repeat(2, 1fr); }
+  .ao-container { padding-inline: var(--ao-space-xl); }
+}
+
+@media (min-width: 1012px) {
+  .ao-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1280px) {
+  .ao-container { padding-inline: var(--ao-space-2xl); }
+}
+
+/* ---- 窄螢幕：錨定浮層退回「貼底全寬」----
+   🔴 原站有 .prc-AnchoredOverlay-ResponsiveCloseButton（實測 22 個元素），
+   代表窄螢幕上浮層會變成 sheet 並長出關閉鈕 ——
+   錨定關係在小螢幕上沒意義（錨點跟浮層一樣寬）。 */
+@media (max-width: 543px) {
+  .ao-overlay:not(.ao-overlay--keep-anchored) {
+    position: fixed;
+    inset: auto 0 0 0;
+    width: auto;
+    max-height: 80vh;
+    border-radius: var(--ao-radius-l) var(--ao-radius-l) 0 0;
+    box-shadow: var(--ao-shadow-large);
+  }
+  .ao-overlay__close { display: inline-flex; }
+}
+
+.ao-overlay__close { display: none; }
+
+/* 可近用：只給螢幕閱讀器 */
+.ao-sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,144 @@
+/* ══════════════════════════════════════════════════════════════
+   Sprite Tint — 版面與元件
+   原站實測值逐條標在旁邊（captures/ionicons/styles.css）。
+   🔴 本檔沒有任何一條規則碰 path／use 的 fill／stroke —— 圖示色只從 color 繼承（_st-claims ②）
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--st-bg); }
+body {
+  margin: 0; color: var(--st-shark); background: var(--st-bg);
+  font: 400 var(--st-text)/1.5 var(--st-font); letter-spacing: var(--st-tracking);
+  -webkit-font-smoothing: antialiased;
+}
+.st-skip { position: absolute; left: -9999px; }
+.st-skip:focus { left: 12px; top: 12px; z-index: 1000; background: var(--st-bg); padding: 8px 12px; outline: 2px solid var(--st-focus); }
+
+.st-container { max-inline-size: 1100px; margin-inline: auto; padding-inline: 20px; }
+.st-container--small { max-inline-size: 780px; }
+
+/* ── 導覽（原站 header-bar：sticky、64 高、13/600 pale-sky，hover 換 shark） ── */
+.st-nav { position: sticky; top: 0; z-index: 10; background: var(--st-bg); border-bottom: 1px solid transparent; }
+.st-nav__inner { display: flex; align-items: center; justify-content: space-between; min-block-size: 64px; }
+.st-brand { display: flex; align-items: center; gap: 10px; color: var(--st-shark); font-weight: 700; font-size: 16px; text-decoration: none; }
+/* 🔴 logo 的藍寫在 HTML 包裝上，不寫在 <svg> 上：Chrome 156 forced-colors **不強制 SVG 元素自己的 color**
+      （_tmp-st-fc 實測：svg.onsvg 在 forced 下仍 rgb(49,113,224)；同色寫在 span／a 上 ⇒ 變系統色）。_st-claims ⑦ */
+.st-brand__mark { display: inline-flex; color: var(--st-link); }
+.st-version { font-size: var(--st-micro); font-weight: 600; color: var(--st-btn-ink);   /* 偏離：原站 pale-sky on catskill 4.19 */ background: var(--st-catskill); border-radius: var(--st-radius-badge); padding: 1px 5px; letter-spacing: 0; }
+.st-nav__links { display: flex; align-items: center; gap: 30px; }
+.st-nav__item { font-size: var(--st-small); font-weight: 600; color: var(--st-pale-sky); text-decoration: none; transition: color .3s; }
+.st-nav__item:hover { color: var(--st-shark); }
+.st-nav__item[aria-current="page"] { color: var(--st-shark); }
+
+/* ── 按鈕（原站 .btn：catskill 底、13/600、9×10、8px；hover #E3E9F3） ── */
+.st-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-block-size: 32px; padding: 8px 9px;
+  /* 原站 border: 0、padding 9×10。本份 1px 透明邊（forced-colors 下會畫出來，否則按鈕沒有邊界）＋ padding 少 1px，外框尺寸不變 */
+  border: 1px solid transparent; border-radius: var(--st-radius);
+  background: var(--st-catskill); color: var(--st-btn-ink);
+  font: 600 var(--st-small)/1 var(--st-font); letter-spacing: var(--st-tracking);
+  text-decoration: none; cursor: pointer;
+  transition: box-shadow .3s, background-color .3s;
+}
+.st-btn:hover { background: var(--st-catskill-hi); }
+.st-btn--large { font-size: 14px; padding: 12px 14px; }
+
+/* ── hero（原站 landing-page h1：48/54 700 -0.03em mirage，置中 540；第二行 carbon-50） ── */
+.st-hero { text-align: center; padding-block: 80px 40px; }
+.st-hero h1 {
+  max-inline-size: 540px; margin: 0 auto 20px;
+  font: 700 var(--st-h1)/var(--st-h1-leading) var(--st-font-display); letter-spacing: -0.03em;
+  color: var(--st-mirage); text-wrap: balance;
+}
+.st-hero h1 span { display: block; color: var(--st-carbon); }
+.st-lead { max-inline-size: 540px; margin: 0 auto 40px; font-size: var(--st-lead); line-height: var(--st-lead-leading); color: var(--st-lead); letter-spacing: 0; }
+
+.st-link { color: var(--st-link); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+.st-link:hover { text-decoration-color: currentColor; }
+
+/* ── 搜尋框（原站 search-input--large：白底、無邊、6px、陰影 elev-1，focus 加深到 elev-2；圖示 20 在左 16） ── */
+.st-search { position: relative; display: block; color: var(--st-search-icon); }
+.st-search .st-icon { position: absolute; left: 16px; top: 50%; translate: 0 -50%; }
+.st-search input {
+  inline-size: 100%; display: block; appearance: none;
+  padding: 20px 50px; border: 0; border-radius: var(--st-radius-input);
+  background: var(--st-bg); color: var(--st-shark);
+  font: 400 16px/22px var(--st-font); letter-spacing: var(--st-tracking);
+  box-shadow: var(--st-elev-1); transition: box-shadow .3s;
+}
+.st-search input::placeholder { color: var(--st-oslo); }
+.st-search input:focus { outline: 2px solid var(--st-focus); outline-offset: 2px; box-shadow: var(--st-elev-2); }
+
+/* ── 變體切換（原站 .toggle__item：13/600 藍、0.5 透明，選中 1＋2px 底線） ── */
+.st-listbar { display: flex; align-items: flex-end; justify-content: space-between; margin-block: 40px 14px; min-block-size: 52px; }
+.st-listbar h2 { margin: 0; font-size: 16px; font-weight: 600; line-height: 16px; color: var(--st-pale-sky); }
+.st-toggle { display: flex; gap: 20px; margin: 0; padding: 0; list-style: none; }
+.st-toggle button {
+  appearance: none; border: 0; background: none; padding: 0 0 2px; cursor: pointer;
+  font: 600 var(--st-small)/1.4 var(--st-font); letter-spacing: var(--st-tracking);
+  color: var(--st-pale-sky); border-bottom: 2px solid transparent;
+  transition: color .3s;   /* 🔴 偏離：原站未選中＝藍字 opacity .5（對白約 1.9:1）⇒ 本份改 pale-sky 實色（4.79），選中才是藍＋底線 */
+}
+.st-toggle button:hover { color: var(--st-shark); }
+.st-toggle button[aria-pressed="true"] { color: var(--st-link); border-bottom-color: currentColor; }
+.st-toggle button:focus-visible { outline: 2px solid var(--st-focus); outline-offset: 3px; border-radius: 2px; }
+
+/* ── 圖示格（原站 .icon-results：auto-fill minmax(70px,1fr)、gap .5em；格子 8px 圓角、2px 透明邊；
+      hover 播 shadowIn 0.3s 長出 elev-1、離開 shadowOut 0.6s；選中 catskill 底；格內圖示 32px #373737） ── */
+.st-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); grid-auto-rows: minmax(70px, auto);
+  gap: .5em; margin: 0 0 60px; padding: 0; list-style: none;
+}
+.st-cell {
+  display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 100%; block-size: 100%; min-block-size: 70px;
+  appearance: none; background: transparent; cursor: pointer;
+  border: 2px solid transparent; border-radius: var(--st-radius);
+  color: var(--st-cell-ink);
+  --st-icon-size: 32px;
+  transition: background-color .4s, box-shadow .6s;
+}
+.st-cell:hover { box-shadow: var(--st-elev-1); transition: background-color .4s, box-shadow .3s; }
+.st-cell[aria-pressed="true"] { background: var(--st-catskill); box-shadow: none; cursor: default; }
+.st-cell:focus-visible { outline: 2px solid var(--st-focus); outline-offset: 2px; }
+
+/* ── toast（原站 toast-bar：fixed 底部、shark 底 80 高 15px 圓角、elev-3，slideIn 0.6s easeOutExpo） ── */
+.st-toast { position: fixed; inset-inline: 0; bottom: 0; padding: 12px 0; translate: 0 110%; transition: translate .6s cubic-bezier(.19, 1, .22, 1); z-index: 20; }
+.st-toast[data-open="true"] { translate: 0 0; }
+.st-toast__inner {
+  display: flex; align-items: center; gap: 30px; min-block-size: 80px; padding: 0 20px 0 30px;
+  border-radius: var(--st-radius-toast); background: var(--st-shark); color: #FFFFFF; box-shadow: var(--st-elev-3);
+}
+.st-toast__name { margin: 0; display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 600; white-space: nowrap; color: #FFFFFF; }
+.st-toast__name .st-icon { --st-icon-size: 28px; }
+.st-toast code {
+  flex: 0 1 auto; min-inline-size: 0; overflow-x: auto; white-space: nowrap;
+  display: flex; align-items: center; block-size: 32px; padding: 0 12px; border-radius: var(--st-radius);
+  background: rgb(255 255 255 / .08); color: var(--st-melrose); font: 500 14px/1 var(--st-font-mono); letter-spacing: 0;
+}
+.st-toast .st-btn { background: rgb(255 255 255 / .1); color: #FFFFFF; }
+.st-toast .st-btn:hover { background: rgb(255 255 255 / .18); }
+.st-toast .st-btn:focus-visible { outline: 2px solid var(--st-melrose); outline-offset: 2px; }
+
+/* ── 行內圖示（跟字級走） ── */
+.st-inline { display: inline; }
+.st-note { margin: 0 0 24px; color: var(--st-lead); font-size: 14px; line-height: 24px; letter-spacing: 0; }
+.st-note--warn { color: #A33A00; }   /* callout：圖示和句子一起變色（6.0:1 on 白） */
+
+.st-btn:focus-visible, .st-nav__item:focus-visible, .st-link:focus-visible, .st-brand:focus-visible { outline: 2px solid var(--st-focus); outline-offset: 2px; border-radius: 4px; }
+
+.st-footer { border-top: 1px solid var(--st-catskill); padding-block: 40px; color: var(--st-pale-sky); font-size: var(--st-small); }
+
+@media (max-width: 640px) {
+  .st-nav__links .st-nav__item:not(:first-child), .st-nav .st-version { display: none; }
+  .st-hero { padding-block: 48px 24px; }
+  .st-hero h1 { font-size: 36px; line-height: 42px; }
+  .st-grid { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
+  .st-listbar { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .st-toast__inner { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; }
+  .st-toast code { inline-size: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-cell, .st-cell:hover, .st-toast, .st-btn, .st-search input, .st-toggle button, .st-nav__item { transition: none; }
+}

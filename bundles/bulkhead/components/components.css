@@ -1,0 +1,260 @@
+/* ══════════════════════════════════════════════════════════════
+   Bulkhead — 元件
+   值逐字取自 captures/infrequently/styles.css，偏離處就地註明。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 標題 ─────────────────────────────────────────────────── */
+.bh-page h1, .bh-page h2, .bh-page h3, .bh-page h4 {
+  font-weight: 500; letter-spacing: -0.015em; text-wrap: balance;
+}
+.bh-title {
+  font-family: var(--bh-font-display);
+  font-size: var(--bh-display);
+  font-variant: petite-caps;
+  font-stretch: 400%;            /* 夾到 wdth 軸上限 112.5%（見 tokens/fonts.css）*/
+  margin-block: .2rem;
+}
+.bh-title a { text-decoration: none; color: inherit; }
+@media (width >= 60rem) { .bh-title { margin-block-start: 1rem; } }
+.bh-description { max-inline-size: 20rem; margin-inline: auto; font-size: var(--bh-smaller); }
+
+.bh-page main h2 { font-size: var(--bh-largest); margin-block: 1rem; }
+.bh-page article > h2, .bh-page article > header h2 { font-size: var(--bh-large, var(--bh-larger)); margin-block: 1rem; }
+.bh-page article > h3 { font-size: var(--bh-larger); }
+
+/* ── 連結：常態 10% 底線 → hover 時底線變濃並往下退 ─────────── */
+.bh-page a {
+  color: var(--bh-glare);
+  text-decoration-color: var(--bh-slate);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .2rem;
+}
+@media (width >= 35rem) {
+  .bh-page a { text-decoration-thickness: 1px; text-decoration-color: var(--bh-underline); }
+  .bh-page a:hover, .bh-page a:focus {
+    color: var(--bh-text);
+    text-decoration-color: var(--bh-slate);
+    text-underline-offset: .4rem;
+    transition: color var(--bh-dur), text-decoration-color var(--bh-dur), text-underline-offset var(--bh-dur);
+  }
+}
+/* 焦點環：原站逐字（但原站寫 var(--rouding) 拼錯 ⇒ border-radius 從未生效；本份改正）*/
+.bh-page a:focus-visible,
+.bh-page button:focus-visible,
+.bh-page summary:focus-visible {
+  border-radius: var(--bh-round);
+  background-color: var(--bh-quote-bg);
+  outline: var(--bh-ring-w) solid var(--bh-quote-line);
+  outline-offset: var(--bh-ring-offset);
+  box-shadow: 0 0 0 var(--bh-ring-halo) var(--bh-quote-bg);
+}
+/* ⚠️ 原站 outline 色 --color-quote-border #E1D3C8 疊白只有 1.46:1（實算），不及 WCAG 2.4.11 的 3:1。
+   halo #FFF1E5 更淡 ⇒ 環實際上靠底色塊被看見，不是靠線。
+   本份保留原站外觀但在 outline 外再壓一條 glare 色的 1px（3:1 由它負責）—— 見 README 偏離。 */
+.bh-page a:focus-visible,
+.bh-page button:focus-visible,
+.bh-page summary:focus-visible {
+  box-shadow: 0 0 0 var(--bh-ring-halo) var(--bh-quote-bg),
+              0 0 0 calc(var(--bh-ring-halo) + 1px) var(--bh-glare);
+}
+
+.bh-permalink { text-decoration: none; }
+.bh-permalink::after { content: " #"; opacity: 0; transition: opacity var(--bh-dur) ease-out; }
+.bh-permalink:hover::after { opacity: .5; }
+
+/* ── 文章 ─────────────────────────────────────────────────── */
+.bh-meta { font-size: var(--bh-smaller); color: var(--bh-mid); }
+.bh-page article > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--bh-font-display);
+  font-size: 4.45rem; font-weight: 200; line-height: .685;
+  text-transform: uppercase;
+  margin: .26rem .4rem 0 .1rem;
+}
+.bh-page article ul, .bh-page article ol { padding-inline-start: 1em; }
+.bh-page article .bh-tldr { font-style: italic; margin-block-end: var(--bh-flow); }
+
+/* ── 目錄盒 ───────────────────────────────────────────────── */
+.bh-toc {
+  border-radius: var(--bh-round);
+  border-inline-start: 1px solid var(--bh-mid);
+  background-color: var(--bh-raised);
+  font-size: var(--bh-smaller);
+  line-height: var(--bh-lh-loose);
+  padding: 1em 0 .5em;
+}
+.bh-toc > h4 { padding-inline-start: var(--bh-flow); margin: 0; font-style: italic; font-weight: 600; }
+.bh-toc > ul { padding: 0 var(--bh-flow) 0 calc(1.8 * var(--bh-flow)); margin: 0; line-height: 2rem; }
+.bh-toc > ul > li::marker { content: ">  "; }
+
+/* ── 引文 ─────────────────────────────────────────────────── */
+.bh-quote {
+  inline-size: 87%;
+  margin: var(--bh-flow) auto;
+  border: 1px solid var(--bh-quote-line);
+  border-radius: 3px;
+  background: linear-gradient(to bottom, var(--bh-quote-bg), var(--bh-quote-bg-2));
+}
+.bh-quote > p { padding: .1rem 1rem; }
+
+/* ── 程式碼（room 艙：isolation ＋ contain: content，原站逐字）── */
+.bh-code {
+  isolation: isolate;
+  display: block;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  margin: var(--bh-flow) 0;
+  padding: var(--bh-flow-half) var(--bh-flow);
+  border-radius: var(--bh-round);
+  background: var(--bh-code-bg);
+  color: var(--bh-code-ink);
+  font-family: var(--bh-font-mono);
+  font-size: var(--bh-smaller);
+  line-height: var(--bh-lh-compact);
+}
+/* 🔴 counter-reset 必須寫在**子層 code**，不可寫在 .bh-code 本身（原站也是 `& > code { counter-reset }`）。
+   .bh-code 帶 contain: style ⇒ 寫在艙本身的 reset 管不到艙裡的子孫，行號全變 1、不報錯。
+   最小夾具實測（AX tree 讀 ::before 文字）：reset 在 pre＋contain:style → 1 1 1；
+   reset 在 code → 1 2 3。第一版我搬規則時往上提了一層，是 claude -p 看預覽圖抓到的（_bh-claims ⑰）。 */
+.bh-code > code { counter-reset: step; }
+.bh-code .line { display: block; }
+.bh-code .line::before {
+  counter-increment: step;
+  content: counter(step);
+  display: inline-block; inline-size: 1.5rem; text-align: end;
+  margin-inline-end: .5rem; padding-inline-end: .5rem;
+  border-inline-end: 1px solid; color: var(--bh-code-dim);
+}
+.bh-code .k { color: var(--bh-code-key); }
+.bh-code .s { color: var(--bh-code-str); }
+.bh-code .f { color: var(--bh-code-fn); }
+.bh-code .c { color: var(--bh-code-dim); font-style: italic; }
+
+/* ── 上一篇／下一篇 ───────────────────────────────────────── */
+.bh-older-newer { display: flex; flex-direction: row; align-content: space-around; font-size: var(--bh-smaller); }
+.bh-older-newer > * { flex-grow: 1; }
+.bh-older-newer > .next { text-align: end; }
+
+/* ── 分享（widget 艙）──────────────────────────────────────── */
+.bh-share {
+  float: right;
+  display: inline-flex;
+  gap: .25rem;
+  padding-inline-end: .3rem;
+  opacity: .7;
+  font-size: var(--bh-body);
+  transition: opacity var(--bh-dur) ease-in-out;
+}
+.bh-share:hover, .bh-share:focus-within { opacity: 1; }
+.bh-share > button {
+  appearance: none; border: 0; background: none; cursor: pointer;
+  color: var(--bh-text);
+  padding: 0 .5rem;
+  line-height: var(--bh-lh);
+  font: inherit;
+  transition: transform var(--bh-dur) ease-in-out;
+  transform-origin: center;
+}
+.bh-share > button:hover { transform: scale(1.7); }   /* 原站 --hover-scale: 1.7 */
+.bh-share > button svg { inline-size: 1em; block-size: 1em; fill: currentColor; vertical-align: -.125em; }
+
+/* ── 影格條（strip 艙）────────────────────────────────────── */
+.bh-filmstrip {
+  display: flex;
+  gap: 2px;
+  margin-block: var(--bh-flow);
+  padding-block-end: .5rem;
+  font-size: var(--bh-smaller);
+}
+.bh-filmstrip > figure {
+  flex: 0 0 auto;
+  margin: 0;
+  inline-size: 7rem;
+  text-align: center;
+  color: var(--bh-mid);
+}
+.bh-filmstrip > figure > div {
+  aspect-ratio: 9 / 16;
+  background: var(--bh-raised);
+  border: 1px solid var(--bh-stroke);
+  /* 影格內容：WebPageTest 影格條就是「同一頁在不同時間點的樣子」——
+     前兩格白屏、接著頁首、再來文字、最後圖片。用漸層畫骨架，不放截圖（原站影格是第三方網站的截圖）。 */
+  --skel: var(--bh-mid);
+  background-repeat: no-repeat;
+}
+.bh-filmstrip > figure:nth-child(n+3) > div {
+  background-image: linear-gradient(var(--skel), var(--skel));
+  background-size: 100% 12%; background-position: 0 0;
+}
+.bh-filmstrip > figure:nth-child(n+5) > div {
+  background-image: linear-gradient(var(--skel), var(--skel)),
+    repeating-linear-gradient(to bottom, transparent 0 6px, var(--bh-stroke) 6px 9px);
+  background-size: 100% 12%, 80% 30%; background-position: 0 0, 50% 24%;
+}
+.bh-filmstrip > figure:nth-child(n+7) > div {
+  background-image: linear-gradient(var(--skel), var(--skel)),
+    repeating-linear-gradient(to bottom, transparent 0 6px, var(--bh-stroke) 6px 9px),
+    linear-gradient(var(--bh-quote-line), var(--bh-quote-line));
+  background-size: 100% 12%, 80% 30%, 80% 28%; background-position: 0 0, 50% 24%, 50% 82%;
+}
+
+/* ── 腳註（deferred 艙）────────────────────────────────────── */
+.bh-footnotes { font-size: var(--bh-smaller); }
+.bh-footnotes > ol { counter-reset: steps; margin: 0; padding-inline-start: 0; list-style-position: inside; }
+.bh-footnotes > ol > li { counter-increment: steps; }
+.bh-footnotes > ol > li::marker { content: "[" counter(steps) "]"; letter-spacing: 2px; }
+.bh-footnotes-sep {
+  display: flex; gap: .3em;
+  font-family: var(--bh-font-display); font-variant: petite-caps; font-style: italic;
+  letter-spacing: .06em; color: var(--bh-mid);
+}
+.bh-footnotes-sep::before, .bh-footnotes-sep::after {
+  content: ""; flex: 1 1 0%; border-block-start: 1px solid var(--bh-mid); margin-block-start: .8em;
+}
+
+/* ── 導覽 ─────────────────────────────────────────────────── */
+.bh-nav ul {
+  display: flex; justify-content: center; inline-size: 100%;
+  list-style: none; padding: 0; margin: 0;
+  font-size: var(--bh-smaller); font-weight: 400;
+}
+.bh-nav li:not(:last-child) { padding-inline-end: .6rem; }
+.bh-nav a { text-decoration: none; }
+
+/* ── 按鈕（補寫：原站沒有 light-DOM 按鈕，全在 share-button／micro-lighter 的 shadow DOM 裡）
+   外觀取自原站焦點態的同一組色（引文底＋引文框），讓按鈕與焦點環同一個語言。── */
+.bh-btn {
+  appearance: none;
+  display: inline-block;
+  font: inherit; font-size: var(--bh-smaller); font-weight: 500;
+  color: var(--bh-glare);
+  background-color: var(--bh-quote-bg);
+  border: 1px solid var(--bh-quote-line);
+  border-radius: var(--bh-round);
+  padding: .35em .9em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--bh-dur), border-color var(--bh-dur);
+}
+.bh-btn:hover { background-color: var(--bh-quote-bg-2); border-color: var(--bh-mid); }
+.bh-btn:disabled { opacity: .55; cursor: not-allowed; }
+
+/* ── 卡片（文章摘要列；原站首頁列表零塗裝，只靠間距與 h2）── */
+.bh-card {
+  display: block;
+  text-decoration: none;          /* 整張卡是一個連結；不拿掉 .bh-page a 的底線會把標題與描述糊成四行底線 */
+  padding-block: var(--bh-flow);
+  border-block-end: 1px solid var(--bh-stroke);
+  color: var(--bh-text);
+}
+.bh-card > h3 { margin: 0 0 .25rem; font-size: var(--bh-larger); }
+.bh-card > p { margin: 0; font-size: var(--bh-smaller); }
+
+/* ── forced-colors：環與按鈕交給系統色 ──────────────────────── */
+@media (forced-colors: active) {
+  .bh-page a:focus-visible, .bh-page button:focus-visible { outline-color: Highlight; box-shadow: none; }
+  .bh-btn { border-color: ButtonText; }
+  /* 分享鈕原站無框（圖示即按鈕）；forced-colors 下圖示被系統色接管但點擊範圍看不出來 ⇒ 補框 */
+  .bh-share > button { border: 1px solid ButtonText; }
+  .bh-btn:disabled { color: GrayText; border-color: GrayText; }
+}

@@ -1,0 +1,113 @@
+/* ============================================================
+   Anchor Follow — 尺標 token
+   拆解自 https://api.example.com/components/dropdown/（2026-10-03 擷取）
+
+   ============================================================
+   🔴 圓角不是一條尺標，是「三個角色各一個變數」
+
+   原站的圓角 token 不是 radius-s / m / l，而是按**元件角色**命名：
+
+       --radius-selector   checkbox、radio、toggle、badge（最小的那些）
+       --radius-field      button、input、select、menu item（可輸入／可點的）
+       --radius-box        card、modal、dropdown-content（容器）
+
+   🔴 這是刻意的：換主題時三個角色可以各走各的。
+      實測原站同時存在 0rem / .25rem / .5rem / 1rem / 2rem 五種值在不同主題下，
+      而**同一個主題內三個角色的值常常不同** ——
+      所以它不能被壓成「base 4 的等差尺標」。
+
+   ⚠ `extract.mjs` 報的是 `radius: { base: 4, steps: [0,2,4,6,8], hasPill: true }`，
+     信心 0.97。那組數字沒有錯（量到的 computed 值確實是那些），
+     **但它把「三個角色」攤平成一條尺標了** ——
+     照 steps 做會得到「所有東西圓角一致」的結果，而原站的味道正是
+     「膠囊形的 badge ＋ 小圓角的按鈕 ＋ 中圓角的浮層」三者並存。
+     （與 KNOWN-ISSUES 2026-10-02 那條 WATCH 同型：
+       圓角的**結構**資訊在單值階裡會消失。）
+
+   → 所以下面分兩層：`--af-radius-*`（角色，給元件用）
+     與 `--af-radius-step-*`（單值階，給 verify 比對用）。
+
+   ============================================================
+   🔴 間距：4px 基數，但 extract 的信心只有 0.71
+
+   `extract.mjs` 報 base 4、信心 0.71、樣本 11，
+   steps `[2.1, 3.675, 4, 6, 8, 12, 16, 24, 40, 48]`。
+
+   ⚠ 那個 2.1 與 3.675 不是設計決策，是 Tailwind 的 rem 換算殘值
+     （0.131rem、0.229rem 這類來自 `calc()` 的結果）。
+     信心 0.71 偏低正是因為它們在。**不要把它們做成 token。**
+
+   實際在用的是 0.5rem / 0.75rem / 1rem 這組（實測 .menu padding: 0.5rem、
+   menu item padding-block: 0.375rem / padding-inline: 0.75rem、
+   .dropdown-content margin-top: 0.5rem）。
+
+   ============================================================
+   🔴 `--border` 是一個變數，不是寫死的 1px
+
+   原站 `--border: 1px` 與 `--border: 2px` 兩種值都存在（不同主題），
+   而 `.menu :where(li ul)::before` 的分隔線寬度直接讀 `var(--border)`。
+   → 邊界粗細是主題的一部分，不是元件的常數。
+   ============================================================ */
+
+:root {
+  /* ---- 圓角：按角色（主要用這組）---- */
+  --af-radius-selector: 0.25rem;  /* badge / checkbox / toggle */
+  --af-radius-field:    0.25rem;  /* button / input / menu item */
+  --af-radius-box:      0.5rem;   /* card / dropdown-content / modal */
+  --af-radius-pill:     3.40282e38px;  /* 膠囊（原站用極大值不用 9999px）*/
+
+  /* ---- 圓角：單值階（verify 比對用，勿直接套在元件上）----
+     extract 量到 base 4 / steps [0,2,4,6,8] / 信心 0.97 */
+  --af-radius-step-0: 0px;
+  --af-radius-step-1: 2px;
+  --af-radius-step-2: 4px;
+  --af-radius-step-3: 6px;
+  --af-radius-step-4: 8px;
+
+  /* ---- 間距：只收真的在用的那組 ---- */
+  --af-space-3xs: 0.125rem;  /* 2px */
+  --af-space-2xs: 0.25rem;   /* 4px */
+  --af-space-xs:  0.375rem;  /* 6px  — menu item 的垂直內距 */
+  --af-space-s:   0.5rem;    /* 8px  — menu 內距、浮層與錨點的間隙 */
+  --af-space-m:   0.75rem;   /* 12px — menu item 的水平內距 */
+  --af-space-l:   1rem;      /* 16px */
+  --af-space-xl:  1.5rem;    /* 24px */
+  --af-space-2xl: 2.5rem;    /* 40px */
+  --af-space-3xl: 3rem;      /* 48px */
+
+  /* ---- 邊界粗細（主題的一部分）---- */
+  --af-border: 1px;
+
+  /* ---- 浮層寬度：工具式，不是具名尺標 ----
+     🔴 與 anchored-overlay（primer）相反：那份是具名尺標
+        （medium × small 兩個字描述一個浮層），
+        本份是直接給寬度（w-52 = 13rem）。兩種做法都寫進庫是刻意的。 */
+  --af-overlay-w-sm: 9rem;    /* 144px — 實測 changelog 浮層 */
+  --af-overlay-w-md: 13rem;   /* 208px — 實測 popover-1 浮層 */
+  --af-overlay-w-lg: 14rem;   /* 224px — 實測 navbar 浮層 */
+
+  /* ---- 浮層與錨點的間隙 ----
+     🔴 實測 gapToAnchor.popTop_minus_anchorBottom：
+          popover-1 = 0px（緊貼）
+          changelog = 40px（因為它的錨點是一行小字，浮層往下讓開）
+        → 間隙不是固定值，是 margin 疊在 position-area 之上的結果。
+          原站 .dropdown-content 用 margin-top: 0.5rem。 */
+  --af-overlay-gap: 0.5rem;
+
+  /* ---- 動作 ----
+     實測原站浮層轉場：
+       transition-property: opacity, scale, display, overlay
+       transition-duration: 0.2s
+       transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1)
+       transition-behavior: allow-discrete
+     🔴 `display` 與 `overlay` 在清單裡 ＋ allow-discrete 是關鍵：
+        少了它們，浮層關閉時會瞬間消失（來不及播退場動畫）。 */
+  --af-ease:     cubic-bezier(0.4, 0, 0.2, 1);
+  --af-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --af-dur:      0.2s;
+  --af-dur-fast: 0.15s;
+
+  /* ---- 浮層的起始狀態（進場前 / 退場後）----
+     實測 opacity: 0; scale: 0.95; transform-origin: center top */
+  --af-overlay-scale-closed: 0.95;
+}

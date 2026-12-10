@@ -1,0 +1,84 @@
+/* Verdant Form — 尺標
+ * 來源：matcha.mizu.sh 實測（captures/matcha-css/，擷取 2026-09-27）
+ *
+ * 🔴 `extract.mjs` 明確判定【間距基數未測得】：
+ *      最佳候選 4 的整除率只有 0.43（< 0.5），
+ *      觀測值 [2.34375, 3.2, 4, 6, 8, 16, 18, 27, 32, 64]
+ *    所以這裡**不填一個推測的 base**（draft.json 的 warnings 明文要求）。
+ *
+ *    原因查得到：那些非整數（2.34375 / 3.2 / 27）來自原站把間距寫成
+ *    **em 與 rem 的混用**（`padding: .2rem .4rem` 的 code、
+ *    `.375rem .8125rem` 的 td、`.5em` 的 abbr::after），
+ *    在 18px 的根字級下換算出來就不是 4 的倍數。
+ *    ⚠ 這不是「原站沒有尺標」，是**尺標的單位不是 px** ——
+ *      整除率那把尺量的是 px，對 rem-based 系統必然失準
+ *      （KNOWN-ISSUES 2026-09-10 OPEN 記的就是這件事）。
+ *
+ *    所以本檔照原站的方式，用 **rem 當尺標單位**，並把 px 等價值
+ *    寫在註解裡供對照（根字級 18px）。
+ */
+
+:root {
+  /* 🔴 根字級 18px 不是預設的 16px —— 原站 `--ft-size: 18px`。
+   *   所有 rem 尺標都要乘以 1.125 才是 px。改掉這一個值，
+   *   整套間距與字級會一起縮放，那是刻意的。 */
+  --vf-root-size: 18px;
+
+  /* ── 間距：以 rem 為單位的等差尺標 ────────────────── */
+  --vf-space-3xs: 0.125rem;  /*  2.25px  按鈕的外距 */
+  --vf-space-2xs: 0.25rem;   /*  4.5px   checkbox 與標籤的距離 */
+  --vf-space-xs:  0.375rem;  /*  6.75px  表格儲存格的縱向 padding */
+  --vf-space-s:   0.5rem;    /*  9px     fieldset 的縱向 padding */
+  --vf-space-m:   0.75rem;   /* 13.5px   按鈕的橫向 padding */
+  --vf-space-l:   1rem;      /* 18px     🔴 主節奏：form/fieldset/label 都用它 */
+  --vf-space-xl:  1.5rem;    /* 27px     body 的左右留白 */
+  --vf-space-2xl: 2rem;      /* 36px     區塊之間 */
+
+  /* 🔴 1rem 是整份設計的主節奏：form 的 padding、fieldset 的 margin-bottom、
+   *   label 的 margin-bottom、p 的 margin-bottom 全都是它。
+   *   原站的垂直韻律靠「每個區塊自己負責底部 1rem」建立，
+   *   而不是靠父層的 gap —— 所以最後一個元素要用 :last-child 收掉，
+   *   見 components/forms.css 的 `:is(form,label):last-child`。 */
+
+  /* ── 圓角：實測只有三階，而且 0 佔壓倒性多數 ──────── */
+  /* captures/matcha-css/computed.json 的 radii：
+   *   0px × 3315、6px × 636、5px × 46、12px × 1
+   *   🔴 5px 與 12px 不收：5px 是 `calc(var(--bd-radius) - 1px)`
+   *     算出來的（summary 在 details[open] 時的上緣），
+   *     12px 是 `calc(2 * var(--bd-radius))`（dialog）——
+   *     兩者都是從 6px 推導的，不是獨立的設計值。 */
+  --vf-radius-none: 0px;
+  --vf-radius:      6px;                               /* 原站 --bd-radius */
+  --vf-radius-half: calc(0.5 * var(--vf-radius));      /* meter/progress */
+  --vf-radius-inner: calc(var(--vf-radius) - 1px);     /* 嵌在框裡的上緣 */
+  --vf-radius-dialog: calc(2 * var(--vf-radius));
+
+  /* 🔴 checkbox 的圓角是 0、radio 是 50% —— 那是**形狀承載語意**：
+   *   方的可以複選、圓的只能單選。不要為了統一而把 checkbox 也改圓。 */
+
+  /* ── 邊框寬度：三階，各有職責 ─────────────────────── */
+  --vf-border:        1px;   /* 一般控制項 */
+  --vf-border-strong: 2px;   /* 🔴 fieldset 與 radio —— 見下 */
+  --vf-border-checked: 0.25rem; /* radio 選中時：不是換色，是把環加粗到填滿 */
+
+  /* 🔴 fieldset 用 2px 而控制項用 1px，差別是**分組比欄位重**。
+   *   radio 未選是 2px 的環、選中變成 0.25rem（4.5px）的厚環 ——
+   *   選中狀態靠「邊框變厚」表達，中心留白，所以在強制對比模式下
+   *   仍然看得出來（顏色可能被系統換掉，粗細不會）。 */
+
+  /* ── 動效：全站只有一個時長 ───────────────────────── */
+  --vf-duration: 0.2s;
+  /* 🔴 實測原站 23 條互動規則，transition 的時長**全部**是
+   *   var(--tr-duration) = 0.2s，沒有第二個值。
+   *   而且 transition 的屬性清單是逐項列舉的
+   *   （border-color / background / color / filter），不是 all ——
+   *   見 components/forms.css。 */
+
+  /* ── 版面 ─────────────────────────────────────────── */
+  --vf-content-width: 1024px;  /* 原站 --ct-width */
+  --vf-header-height: 3.5rem;  /* 原站 --ly-header-size */
+}
+
+html {
+  font-size: var(--vf-root-size);
+}

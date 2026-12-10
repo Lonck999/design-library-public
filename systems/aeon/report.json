@@ -1,0 +1,293 @@
+{
+  "slug": "aeon",
+  "verifiedAt": "2026-10-07T20:12:05.814Z",
+  "source": "Aeon | a world of ideas",
+  "baseline": {
+    "frozen": true,
+    "capturedAt": "2026-09-09T13:59:46.751Z",
+    "ageDays": 28,
+    "updateCount": 0
+  },
+  "scores": {
+    "色彩基準": "2/2",
+    "原站主色覆蓋": "3/3",
+    "排版": "4/4（3 項原站無對應樣本，無法驗證）",
+    "圓角": "通過",
+    "特徵CSS": "無特徵需求"
+  },
+  "issues": [],
+  "detail": {
+    "colorChecks": [
+      {
+        "item": "頁面底色",
+        "original": "#FFFFFF",
+        "reproduced": "#FFFFFF",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "item": "頁面文字色",
+        "original": "#000000",
+        "reproduced": "#000000",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "originalColorCoverage": [
+      {
+        "originalColor": "#9C110D",
+        "nearestToken": "secondary",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#C16E15",
+        "nearestToken": "sectionCulture",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#FFFFFF",
+        "nearestToken": "neutral",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "typography": [
+      {
+        "item": "h1",
+        "matchedAgainst": "h1",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "72px",
+          "fontWeight": "600",
+          "lineHeight": 1
+        },
+        "reproduced": {
+          "fontSize": "72px",
+          "fontWeight": "600",
+          "lineHeight": 1
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h2",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "20px",
+          "fontWeight": "400",
+          "lineHeight": 1.4
+        },
+        "reproduced": {
+          "fontSize": "20px",
+          "fontWeight": "400",
+          "lineHeight": 1.4
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h3",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對且字級差距大：原站沒有這個階層的樣本",
+        "original": {
+          "fontSize": "20px",
+          "fontWeight": "400",
+          "lineHeight": 1.4
+        },
+        "reproduced": {
+          "fontSize": "24px",
+          "fontWeight": "600",
+          "lineHeight": 1.2
+        },
+        "fontSizeDiffPct": 20,
+        "lineHeightDiff": -0.2,
+        "weightMatch": false,
+        "ok": null
+      },
+      {
+        "item": "h4",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對且字級差距大：原站沒有這個階層的樣本",
+        "original": {
+          "fontSize": "20px",
+          "fontWeight": "400",
+          "lineHeight": 1.4
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.4
+        },
+        "fontSizeDiffPct": -20,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": null
+      },
+      {
+        "item": "body-md",
+        "matchedAgainst": "p",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.5
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.5
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "body-sm",
+        "matchedAgainst": "p",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "內文次級（body-sm/lg）在原站只擷到一種尺寸做代表",
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.5
+        },
+        "reproduced": {
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": 1.4
+        },
+        "fontSizeDiffPct": -25,
+        "lineHeightDiff": -0.1,
+        "weightMatch": true,
+        "ok": null
+      },
+      {
+        "item": "ui-label",
+        "matchedAgainst": "button",
+        "fuzzyMatch": true,
+        "matchedSample": {
+          "from": "buttons[]（原站實測實例，非單一代表值）",
+          "text": "MORE",
+          "fontSize": "12px",
+          "origButtonSizes": [
+            "12px",
+            "14px",
+            "16px"
+          ]
+        },
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": null
+        },
+        "reproduced": {
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": 1.4
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": null,
+        "weightMatch": true,
+        "ok": true
+      }
+    ],
+    "radius": {
+      "originalDominant": [
+        "0px",
+        "pill/full",
+        "4px"
+      ],
+      "reproduced": [
+        "0px"
+      ],
+      "originalAllZero": false,
+      "reproducedAllZero": true,
+      "svgShapedCount": 1,
+      "ok": true,
+      "note": null
+    },
+    "components": [
+      {
+        "item": "button",
+        "reproducedBg": "#9D1D20",
+        "nearestOriginalBg": "#9D1D20",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "0px"
+      },
+      {
+        "item": "button-hover",
+        "reproducedBg": "#9C110D",
+        "nearestOriginalBg": "#9D1D20",
+        "deltaE": 4.01,
+        "grade": "可接受",
+        "ok": true,
+        "radius": "0px"
+      },
+      {
+        "item": "button-secondary",
+        "reproducedBg": "#ECECEC",
+        "nearestOriginalBg": "#ECECEC",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "0px"
+      },
+      {
+        "item": "button-primary",
+        "reproducedBg": "#000000",
+        "nearestOriginalBg": "#035A6D",
+        "deltaE": 29.18,
+        "grade": "完全不同",
+        "ok": false,
+        "radius": "0px"
+      }
+    ],
+    "signatureCSS": []
+  },
+  "files": {
+    "probe": "probe.html",
+    "probeScreenshot": "probe.png",
+    "originalScreenshot": "../../captures/aeon/viewport.png"
+  }
+}

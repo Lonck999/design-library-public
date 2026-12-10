@@ -1,0 +1,115 @@
+/**
+ * Typing Mono — Animation Tokens
+ * 
+ * 原站特色：游標閃爍動畫、打字效果、錯誤抖動
+ * 全部可用純 CSS 實現
+ */
+
+:root {
+  /* ─────────────────────────────────────────────────────────────
+     Timing
+     ───────────────────────────────────────────────────────────── */
+  --tm-duration-fast: 0.125s;
+  --tm-duration-normal: 0.25s;
+  --tm-duration-slow: 0.5s;
+
+  --tm-ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --tm-ease-in: ease-in;
+  --tm-ease-out: ease-out;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   Keyframes — 原站核心動畫
+   ───────────────────────────────────────────────────────────────── */
+
+/* 游標閃爍（平滑漸變） */
+@keyframes tm-caret-smooth {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* 游標閃爍（硬切） */
+@keyframes tm-caret-hard {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* 淡入 */
+@keyframes tm-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 淡出 */
+@keyframes tm-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* 錯誤抖動 */
+@keyframes tm-shake {
+  0% { transform: translateX(2px); }
+  50% { transform: translateX(-2px); }
+  100% { transform: translateX(2px); }
+}
+
+/* 載入條 */
+@keyframes tm-loader {
+  0% { transform: translateX(-100%) scaleX(0); }
+  50% { transform: translateX(0) scaleX(1); }
+  100% { transform: translateX(100%) scaleX(0); }
+}
+
+/* 鍵盤按鍵閃爍 */
+@keyframes tm-key-flash {
+  0% {
+    color: var(--tm-bg);
+    background-color: var(--tm-accent);
+    border-color: var(--tm-accent);
+  }
+  100% {
+    color: var(--tm-text-dim);
+    background-color: var(--tm-bg);
+    border-color: var(--tm-text-dim);
+  }
+}
+
+/* 高亮環（設定項目選中） */
+@keyframes tm-ring-flash {
+  0% { outline: 0.25em solid var(--tm-accent); }
+  100% { outline: 0.25em solid transparent; }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   Animation Utility Classes
+   ───────────────────────────────────────────────────────────────── */
+
+.tm-caret {
+  animation: tm-caret-smooth 1s var(--tm-ease-default) infinite;
+}
+
+.tm-caret--hard {
+  animation: tm-caret-hard 1s var(--tm-ease-default) infinite;
+}
+
+.tm-shake {
+  animation: tm-shake 0.1s ease-in-out infinite;
+}
+
+.tm-fade-in {
+  animation: tm-fade-in var(--tm-duration-normal) var(--tm-ease-default);
+}
+
+.tm-fade-out {
+  animation: tm-fade-out var(--tm-duration-normal) var(--tm-ease-default) forwards;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   Transition Defaults
+   ───────────────────────────────────────────────────────────────── */
+
+.tm-transition {
+  transition: color var(--tm-duration-fast) var(--tm-ease-default),
+              background-color var(--tm-duration-fast) var(--tm-ease-default),
+              opacity var(--tm-duration-fast) var(--tm-ease-default);
+}

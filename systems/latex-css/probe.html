@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #1B1818;
+  --color-secondary: #525252;
+  --color-tertiary: #737373;
+  --color-neutral: #AFB3B6;
+  --color-background: #F9FAFB;
+  --color-text: #1B1818;
+  --color-ink: #1B1818;
+  --color-surface: #EAEFF4;
+  --color-surfaceAlt: #FFFFFF;
+  --color-border: #000000;
+  --color-borderFaint: #636363;
+  --color-onPrimary: #F9FAFB;
+  --color-onSecondary: #F9FAFB;
+  --color-accent: #A80000;
+  --color-onAccent: #FFFFFF;
+  --color-link: #1B1818;
+  --color-linkVisited: #A80000;
+  --color-linkHover: #000000;
+  --color-focus: #1B62E8;
+  --color-selectionBg: #E4DE8C;
+  --color-selectionInk: #1B1818;
+  --color-codeBg: #EAEFF4;
+  --color-codeInk: #1B1818;
+  --color-kbdBg: #FFFFFF;
+  --color-kbdBorder: #AFB3B6;
+  --color-sidenoteInk: #525252;
+  --rounded-none: 0px;
+  --rounded-default: 0px;
+  --rounded-kbd: 2px;
+  --rounded-code: 4px;
+  --space-3xs: 4px;
+  --space-2xs: 8px;
+  --space-xs: 12px;
+  --space-s: 16px;
+  --space-m: 20px;
+  --space-l: 32px;
+  --space-xl: 36px;
+  --space-2xl: 56px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #F9FAFB;
+  color: #1B1818;
+  font-family: "Libertinus Serif", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: "Libertinus Serif", system-ui, sans-serif; font-size: 2.5rem; font-weight: 600; line-height: 1.2; }
+[data-typo="h2"] { font-family: "Libertinus Serif", system-ui, sans-serif; font-size: 1.7rem; font-weight: 600; line-height: 1.2; }
+[data-typo="h3"] { font-family: "Libertinus Serif", system-ui, sans-serif; font-size: 1.4rem; font-weight: 600; line-height: 1.2; }
+[data-typo="h4"] { font-family: "Libertinus Serif", system-ui, sans-serif; font-size: 1.2rem; font-weight: 600; line-height: 1.2; }
+[data-typo="body"] { font-family: "Libertinus Serif", system-ui, sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.8; }
+[data-typo="p"] { font-family: "Libertinus Serif", system-ui, sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.8; }
+[data-typo="a"] { font-family: "Libertinus Serif", system-ui, sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.8; }
+[data-typo="li"] { font-family: "Libertinus Serif", system-ui, sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.8; }
+[data-typo="blockquote"] { font-family: "Libertinus Serif", system-ui, sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.8; }
+[data-typo="code"] { font-family: "Libertinus Mono", system-ui, sans-serif; font-size: 0.8075rem; font-weight: 400; line-height: 1.5; }
+[data-typo="small"] { font-family: "Libertinus Serif", system-ui, sans-serif; font-size: 0.85rem; font-weight: 400; line-height: 1.5; }
+[data-typo="sidenote"] { font-family: "Libertinus Serif", system-ui, sans-serif; font-size: 0.8rem; font-weight: 400; line-height: 1.5; }
+[data-comp="button"] { background-color: #F9FAFB; color: #1B1818; border-radius: 0px; padding: 8px; font-size: 1rem; font-family: "Libertinus Serif", system-ui, sans-serif; font-weight: 400; }
+[data-comp="button-primary"] { background-color: #1B1818; color: #F9FAFB; border-radius: 0px; padding: 8px; font-size: 1rem; font-family: "Libertinus Serif", system-ui, sans-serif; font-weight: 400; }
+[data-comp="input"] { background-color: #F9FAFB; color: #1B1818; border-radius: 0px; padding: 4px; }
+[data-comp="panel"] { background-color: #EAEFF4; color: #1B1818; border-radius: 0px; padding: 16px; }
+[data-comp="blockquote"] { background-color: #F9FAFB; color: #1B1818; border-radius: 0px; padding: 20px; }
+[data-comp="table"] { background-color: #F9FAFB; color: #1B1818; border-radius: 0px; padding: 4px; }
+[data-comp="code"] { background-color: #EAEFF4; color: #1B1818; border-radius: 4px; padding: 12px; }
+[data-comp="sidenote"] { background-color: #F9FAFB; color: #525252; border-radius: 0px; padding: 0px; font-size: 0.8rem; font-family: "Libertinus Serif", system-ui, sans-serif; font-weight: 400; }
+[data-comp="link"] { color: #1B1818; font-size: 1rem; font-family: "Libertinus Serif", system-ui, sans-serif; font-weight: 400; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+/* ① 連結：與正文同色，只靠底線區分（LaTeX hyperref 的預設） */
+.link, [data-comp="link"], a {
+  color: #1B1818;
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.16em;
+  text-decoration-skip-ink: auto;
+}
+
+/* ② 已造訪連結：唯一的非中性色，且是功能色不是裝飾色 */
+.link:visited, [data-comp="link"]:visited, a:visited {
+  color: #A80000;
+}
+
+/* ③ 元件邊框：細實線直角，與表格的線同一套語言 */
+.btn, .panel, .card, .figure, .input, .dialogue,
+[data-comp="button"], [data-comp="button-primary"], [data-comp="panel"],
+[data-comp="card"], [data-comp="figure"], [data-comp="input"],
+[data-comp="dialogue"] {
+  border: 1.36px solid #000000;
+  border-radius: 0;
+  background-color: #F9FAFB;
+  color: #1B1818;
+  font-family: "Libertinus Serif", Georgia, serif;
+}
+
+/* ④ 主要按鈕：實心反白 */
+[data-comp="button-primary"] {
+  background-color: #1B1818;
+  color: #F9FAFB;
+}
+
+/* ⑤ hover：整塊反白（不用陰影，紙上沒有陰影） */
+.btn:hover, [data-comp="button"]:hover {
+  background-color: #1B1818;
+  color: #F9FAFB;
+}
+
+.link:hover, [data-comp="link"]:hover, a:hover {
+  text-decoration-thickness: 0.12em;
+}
+
+/* ⑥ focus：原站量到的唯一 signature（outline-offset: 2px） */
+.btn:focus-visible, .input:focus-visible, .link:focus-visible,
+[data-comp="button"]:focus-visible, [data-comp="input"]:focus-visible,
+[data-comp="link"]:focus-visible, a:focus {
+  outline: 2px solid #1B62E8;
+  outline-offset: 2px;
+}
+
+/* ⑦ 輸入：只有底線，像手稿上的填寫欄 */
+.input, [data-comp="input"] {
+  border: 0;
+  border-bottom: 1.36px solid #000000;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+/* ⑧ 表格：booktabs —— 只有橫線，沒有任何直線 */
+.table, [data-comp="table"], table {
+  border-collapse: collapse;
+  border-radius: 0;
+  border-top: 2.27px solid #000000;
+  border-bottom: 2.27px solid #000000;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ⑨ 碼區 */
+.code, [data-comp="code"], code, pre {
+  background-color: #EAEFF4;
+  color: #1B1818;
+  border-radius: 4px;
+  font-family: "Libertinus Mono", Menlo, monospace;
+  hyphens: none;
+}
+
+/* ⑩ 面板／引文：無底色無陰影，只有一條左邊線 */
+.panel, .dialogue, [data-comp="panel"], [data-comp="blockquote"], blockquote {
+  background-color: #F9FAFB;
+  border: 0;
+  border-left: 2.27px solid #636363;
+  border-radius: 0;
+}
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#1B1818"></i><b>primary</b><code>#1B1818</code></div>
+<div class="sw"><i style="background:#525252"></i><b>secondary</b><code>#525252</code></div>
+<div class="sw"><i style="background:#737373"></i><b>tertiary</b><code>#737373</code></div>
+<div class="sw"><i style="background:#AFB3B6"></i><b>neutral</b><code>#AFB3B6</code></div>
+<div class="sw"><i style="background:#F9FAFB"></i><b>background</b><code>#F9FAFB</code></div>
+<div class="sw"><i style="background:#1B1818"></i><b>text</b><code>#1B1818</code></div>
+<div class="sw"><i style="background:#1B1818"></i><b>ink</b><code>#1B1818</code></div>
+<div class="sw"><i style="background:#EAEFF4"></i><b>surface</b><code>#EAEFF4</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>surfaceAlt</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#000000"></i><b>border</b><code>#000000</code></div>
+<div class="sw"><i style="background:#636363"></i><b>borderFaint</b><code>#636363</code></div>
+<div class="sw"><i style="background:#F9FAFB"></i><b>onPrimary</b><code>#F9FAFB</code></div>
+<div class="sw"><i style="background:#F9FAFB"></i><b>onSecondary</b><code>#F9FAFB</code></div>
+<div class="sw"><i style="background:#A80000"></i><b>accent</b><code>#A80000</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>onAccent</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#1B1818"></i><b>link</b><code>#1B1818</code></div>
+<div class="sw"><i style="background:#A80000"></i><b>linkVisited</b><code>#A80000</code></div>
+<div class="sw"><i style="background:#000000"></i><b>linkHover</b><code>#000000</code></div>
+<div class="sw"><i style="background:#1B62E8"></i><b>focus</b><code>#1B62E8</code></div>
+<div class="sw"><i style="background:#E4DE8C"></i><b>selectionBg</b><code>#E4DE8C</code></div>
+<div class="sw"><i style="background:#1B1818"></i><b>selectionInk</b><code>#1B1818</code></div>
+<div class="sw"><i style="background:#EAEFF4"></i><b>codeBg</b><code>#EAEFF4</code></div>
+<div class="sw"><i style="background:#1B1818"></i><b>codeInk</b><code>#1B1818</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>kbdBg</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#AFB3B6"></i><b>kbdBorder</b><code>#AFB3B6</code></div>
+<div class="sw"><i style="background:#525252"></i><b>sidenoteInk</b><code>#525252</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h4</span><span data-typo="h4">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">p</span><span data-typo="p">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">a</span><span data-typo="a">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">li</span><span data-typo="li">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">blockquote</span><span data-typo="blockquote">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">code</span><span data-typo="code">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">small</span><span data-typo="small">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">sidenote</span><span data-typo="sidenote">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button</span><span data-comp="button" class="chip">button</span></div>
+<div class="row"><span class="label">button-primary</span><span data-comp="button-primary" class="chip">button-primary</span></div>
+<div class="row"><span class="label">input</span><span data-comp="input" class="chip">input</span></div>
+<div class="row"><span class="label">panel</span><span data-comp="panel" class="chip">panel</span></div>
+<div class="row"><span class="label">blockquote</span><span data-comp="blockquote" class="chip">blockquote</span></div>
+<div class="row"><span class="label">table</span><span data-comp="table" class="chip">table</span></div>
+<div class="row"><span class="label">code</span><span data-comp="code" class="chip">code</span></div>
+<div class="row"><span class="label">sidenote</span><span data-comp="sidenote" class="chip">sidenote</span></div>
+<div class="row"><span class="label">link</span><span data-comp="link" class="chip">link</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

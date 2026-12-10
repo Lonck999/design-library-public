@@ -1,0 +1,197 @@
+/* ============================================================
+   Layer Cascade — 動態層
+   拆解自 daisyui.com（2026-09-18）
+
+   原站有 18 組自訂 keyframes，但**不是每一組都在用**：
+   實測 `animationRules` 只有 16 條規則真的掛上 animation。
+   本 bundle 只複製「真的被使用」的那幾組（下表 count > 0）：
+
+   | keyframes | 掛在哪 | 時長 / easing |
+   |---|---|---|
+   | dropdown | `.dropdown[popover]`、`.dropdown-content` | 0.2s ease |
+   | toast    | `.toast > *`      | 0.25s ease-out |
+   | radio    | `.radio:checked`  | 0.2s ease-out |
+   | skeleton | `.skeleton`       | 1.8s ease-in-out infinite |
+   | progress | `.progress:indeterminate` | 5s ease-in-out infinite |
+   | reveal   | 進場（7 個變體差在 delay） | 時間驅動 |
+
+   ⚠ G-9 式的誠實標註：`aura` / `aura-glow` / `aura-glow-after` /
+   `rating` / `menu` / `set-page-has-scroll` 這 6 組在原站有定義
+   但 `animation` 掛載數為 0（實測），**不是我漏抄，是原站沒在用**。
+   它們依賴首頁特有的 DOM 結構（光暈背景、星級評分），
+   搬進通用 bundle 會變成沒有出處的裝飾，故不複製。
+
+   🔴 這些動畫全部是**時間驅動**（duration + easing）——
+   這個 bundle 的識別度不在動態，而在 @layer 的覆蓋權架構。
+   與 `scroll-cinema`（捲動驅動）刻意區分，不要混淆兩者。
+
+   ⚠ 所有 keyframes 名稱都不帶 `__` 或已知函式庫前綴
+   （KNOWN-ISSUES 2026-09-10 的 VENDOR_KF 判準），
+   且已回查原站 HTML 確認是第一方：這些 class
+   （.dropdown / .toast / .skeleton / .progress）全部是 daisyUI 自己的元件名。
+   ============================================================ */
+
+@layer lc.components {
+  @keyframes lc-dropdown {
+    0% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes lc-toast {
+    0% {
+      opacity: 0;
+      scale: 0.9;
+    }
+    100% {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  @keyframes lc-radio {
+    0% {
+      padding: 5px;
+    }
+    50% {
+      padding: 3px;
+    }
+  }
+
+  @keyframes lc-skeleton {
+    0% {
+      background-position: 150% center;
+    }
+    100% {
+      background-position: -50% center;
+    }
+  }
+
+  @keyframes lc-progress {
+    50% {
+      background-position-x: -115%;
+    }
+  }
+
+  @keyframes lc-reveal {
+    0% {
+      opacity: 0;
+      transform: translateY(0.25em);
+    }
+  }
+
+  /* ---------------- 骨架屏 ----------------
+     底色由 base-300 與 base-100 混出漸層，
+     所以換主題時骨架屏自動跟著變，不必另設顏色。 */
+  .lc-skeleton {
+    border-radius: var(--lc-radius-box);
+    background-image: linear-gradient(
+      105deg,
+      transparent 0%,
+      transparent 40%,
+      var(--lc-base-100) 50%,
+      transparent 60%,
+      transparent 100%
+    );
+    background-size: 200% auto;
+    background-repeat: no-repeat;
+    background-color: var(--lc-base-300);
+    animation: lc-skeleton 1.8s ease-in-out infinite;
+  }
+
+  /* ---------------- 進度條 ---------------- */
+  .lc-progress {
+    appearance: none;
+    width: 100%;
+    height: 0.5rem;
+    border: none;
+    border-radius: var(--lc-radius-pill);
+    background-color: var(--lc-base-300);
+    overflow: hidden;
+  }
+
+  .lc-progress::-webkit-progress-bar {
+    background-color: var(--lc-base-300);
+    border-radius: var(--lc-radius-pill);
+  }
+
+  .lc-progress::-webkit-progress-value {
+    background-color: var(--lc-primary);
+    border-radius: var(--lc-radius-pill);
+  }
+
+  .lc-progress::-moz-progress-bar {
+    background-color: var(--lc-primary);
+    border-radius: var(--lc-radius-pill);
+  }
+
+  .lc-progress:indeterminate {
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--lc-primary) -1%,
+      var(--lc-primary) 10%,
+      transparent 10%,
+      transparent 90%
+    );
+    background-size: 200%;
+    background-position-x: 15%;
+    animation: lc-progress 5s ease-in-out infinite;
+  }
+
+  /* ---------------- 下拉面板 ----------------
+     用原生 popover，所以不需要 JavaScript 開關。 */
+  .lc-dropdown[popover] {
+    position: absolute;
+    margin: 0;
+    padding: var(--lc-space-2);
+    border: var(--lc-border) solid
+      color-mix(in oklab, var(--lc-base-content) 12%, transparent);
+    border-radius: var(--lc-radius-box);
+    background-color: var(--lc-base-100);
+    color: var(--lc-base-content);
+    box-shadow: 0 8px 24px -8px oklch(0% 0 0 / calc(var(--lc-depth) * 0.25));
+    animation: lc-dropdown 0.2s ease;
+  }
+
+  .lc-dropdown[popover]::backdrop {
+    background-color: transparent;
+  }
+
+  /* ---------------- 浮動提示 ---------------- */
+  .lc-toast {
+    position: fixed;
+    inset-block-end: var(--lc-space-4);
+    inset-inline-end: var(--lc-space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--lc-space-2);
+    z-index: 60;
+  }
+
+  .lc-toast > * {
+    animation: lc-toast 0.25s ease-out;
+  }
+
+  /* ---------------- 進場 ----------------
+     7 個變體只差 animation-delay，本體共用同一組 keyframes。
+     ⚠ 原站用的是 animation-timeline: view() 之外的純時間驅動版本，
+     所以這裡不需要捲動時間軸。 */
+  .lc-reveal {
+    animation: lc-reveal 0.5s ease-out both;
+  }
+
+  .lc-reveal-slow {
+    animation: lc-reveal 0.5s ease-out 0.15s both;
+  }
+
+  .lc-reveal-slower {
+    animation: lc-reveal 0.5s ease-out 0.3s both;
+  }
+}
+
+@layer lc.states {
+  .lc-radio:checked,
+  .lc-radio[aria-checked='true'] {
+    animation: lc-radio 0.2s ease-out;
+  }
+}

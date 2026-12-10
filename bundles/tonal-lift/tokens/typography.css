@@ -1,0 +1,94 @@
+/* ==========================================================
+   Tonal Lift — Typography
+   拆解自 beercss.com（Beer CSS 5.0.3，capturedAt 2026-09-05）
+
+   ## 字級尺標
+
+   實測 beer.css 定義的標題級距（rem 制）：
+
+     h1 3.5625rem (57px)   h4 2rem    (32px)
+     h2 2.8125rem (45px)   h5 1.75rem (28px)
+     h3 2.25rem   (36px)   h6 1.5rem  (24px)
+
+   內文 body：.875rem (14px) / line-height 1.5rem (24px) / letter-spacing .0313rem
+
+   ⚠️ **實測值與框架定義有一處不一致，這裡誠實記錄：**
+     擷取頁面時量到的 h4 是 **24px**，但 beer.css 寫的是 2rem (32px)。
+     原因是文件站自己覆寫了標題大小（`--catalog-*` 那組變數）。
+     本 bundle 採用**框架定義值**（beer.css）為準，
+     因為那才是這套設計系統本身的尺標，文件站的覆寫是該站的排版選擇。
+
+   🔴 三個容易被忽略但影響很大的地方：
+
+     ① **標題全部 font-weight: 400**，不是 700。
+        M3 靠「字級差」建立階層，不靠「字重差」。
+        把 h1 改成 bold 會立刻不像 M3——這是最快破壞識別度的改法。
+
+     ② **letter-spacing 是正值**（.0313rem ≈ 0.5px），連標題也是。
+        多數設計系統會把大標題的字距收緊（負值），M3 反其道而行。
+        這讓它在小字級時特別清晰，是為了行動裝置優先。
+
+     ③ **內文只有 14px**，比一般網頁的 16px 小。
+        搭配 24px 行高（1.71 倍）維持可讀性。
+        ⚠ 改大內文而不改行高，整個節奏會垮掉。
+   ========================================================== */
+
+:root {
+  /* ---------- 字體堆疊 ----------
+     實測原站 --font 值，1110 個元素使用。
+     Inter 優先，但**不內嵌 web font**——原站對正文字體
+     走的是系統字體策略（見 .no-webfonts）。
+     ⚠ 只有圖示字體（Material Symbols）是 @font-face 載入的，
+       正文完全依賴系統既有字體。 */
+  --tl-font: Inter, Roboto, "Helvetica Neue", "Arial Nova",
+             "Nimbus Sans", "Noto Sans", Arial, sans-serif;
+  --tl-font-mono: monospace;
+
+  /* ---------- 字級 ---------- */
+  --tl-text-h1: 3.5625rem;
+  --tl-text-h2: 2.8125rem;
+  --tl-text-h3: 2.25rem;
+  --tl-text-h4: 2rem;
+  --tl-text-h5: 1.75rem;
+  --tl-text-h6: 1.5rem;
+  --tl-text-body: .875rem;
+  --tl-text-label: .875rem;
+  --tl-text-small: .75rem;
+
+  --tl-leading-body: 1.5rem;
+  --tl-tracking: .0313rem;
+}
+
+body {
+  font-family: var(--tl-font);
+  font-size: var(--tl-text-body);
+  line-height: var(--tl-leading-body);
+  letter-spacing: var(--tl-tracking);
+  color: var(--tl-on-surface);
+  background-color: var(--tl-surface);
+  overflow-x: hidden;
+  margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  /* 🔴 400 不是筆誤，見檔頭第 ① 點 */
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: var(--tl-tracking);
+  margin: 0;
+}
+
+h1 { font-size: var(--tl-text-h1); }
+h2 { font-size: var(--tl-text-h2); }
+h3 { font-size: var(--tl-text-h3); }
+h4 { font-size: var(--tl-text-h4); }
+h5 { font-size: var(--tl-text-h5); }
+h6 { font-size: var(--tl-text-h6); }
+
+/* ---------- 次要文字 ----------
+   ⚠ 用 --tl-on-surface-variant 而不是把 on-surface 調淡透明度。
+     透明度會讓文字在不同色調階的表面上對比不一致。 */
+.tl-muted { color: var(--tl-on-surface-variant); }
+.tl-small { font-size: var(--tl-text-small); }
+
+code, pre, kbd { font-family: var(--tl-font-mono); }

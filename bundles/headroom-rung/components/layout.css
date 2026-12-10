@@ -1,0 +1,207 @@
+/* Headroom Rung — 元件（PatternFly v6 page demo，擷取 2026-11-26）
+   🔴 本檔沒有任何「高度」@media。釘不釘、顯不顯示全部讀 tokens/height.css 的開關；
+      修飾類只決定「讀哪一層的開關」，本身也沒有 @media。
+      寬度 @media 也沒有 —— 寬度差異都在 tokens/scale.css 換 token。 */
+
+/* 🔴 讀開關的中介 token 不繼承：sticky 的 breadcrumb 裡如果再放一個區塊，
+   那個區塊不能因為繼承到 --hd-room: 1 就跟著釘（_hd-claims H9）。
+   未支援 @property 的瀏覽器會退回一般繼承 —— 只有「巢狀區塊」這種少見情況會中。 */
+@property --hd-room     { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --hd-pin      { syntax: "static | sticky"; inherits: false; initial-value: static; }
+@property --hd-edge     { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --hd-at-start { syntax: "<length> | auto"; inherits: false; initial-value: auto; }
+@property --hd-at-end   { syntax: "<length> | auto"; inherits: false; initial-value: auto; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--hd-canvas);
+  color: var(--hd-ink);
+  font: 400 var(--hd-body)/var(--hd-body-lh) var(--hd-font);
+}
+:lang(zh) { font-family: var(--hd-font), var(--hd-font-zh); }
+a { color: var(--hd-link); }
+:focus-visible { outline: 2px solid var(--hd-focus); outline-offset: 2px; }  /* focus-ring width--offset 2px／position--offset 2px */
+h1, h2, h3, p { margin: 0; }
+
+/* ── 頁框：masthead 一列、側欄＋主容器；主容器裡的 .hd-main 是捲動容器（sticky 對它釘，不是對視窗） ── */
+.hd-page {
+  display: grid;
+  grid-template-columns: var(--hd-sidebar-w) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  block-size: 100dvh;
+  background: var(--hd-canvas);
+}
+.hd-masthead {
+  grid-column: 1 / -1;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  padding: var(--hd-masthead-pad);
+  background: var(--hd-canvas);
+}
+.hd-masthead__brand {
+  display: flex; align-items: center; gap: 12px; margin-inline-end: auto;
+  order: var(--hd-brand-order); flex-basis: var(--hd-brand-basis);
+  padding-block-end: var(--hd-brand-pad-end); border-block-end: var(--hd-brand-rule) solid var(--hd-line);
+  font: 600 18px/36px var(--hd-font-display); color: var(--hd-ink); text-decoration: none;
+}
+.hd-masthead__logo { inline-size: 28px; block-size: 28px; border-radius: 50%; background: conic-gradient(var(--hd-brand) 0 25%, var(--hd-ink) 0 50%, var(--hd-brand) 0 75%, var(--hd-ink) 0); }
+.hd-masthead__tools { display: flex; align-items: center; gap: 4px; margin-inline-start: auto; }
+.hd-icon-btn {
+  display: inline-grid; place-items: center;
+  min-inline-size: 37px; min-block-size: 37px; padding: 7px;
+  border: 1px solid transparent; border-radius: var(--hd-radius-sm);  /* 透明框：forced-colors 下變成系統色，按鈕才看得到邊界；內距少 1px 抵掉 */
+  background: transparent; color: var(--hd-icon);
+  font: inherit; cursor: pointer;
+  transition: background-color .1s var(--hd-ease);
+}
+.hd-icon-btn:hover { background: rgba(0, 0, 0, .06); }
+.hd-icon-btn svg { inline-size: 16px; block-size: 16px; fill: currentColor; }
+.hd-toggle {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 15px; border: 1px solid transparent; border-radius: var(--hd-radius-sm);
+  background: var(--hd-surface); color: var(--hd-ink); font: inherit; cursor: pointer;
+}
+.hd-toggle::before { content: ""; position: absolute; inset: 0; border: 1px solid var(--hd-control-line); border-radius: inherit; pointer-events: none; }  /* 原站邊框畫在 ::before */
+.hd-toggle:hover::before { border-color: var(--hd-ink); }
+.hd-avatar { margin-block: -1.5px; inline-size: 24px; block-size: 24px; border-radius: 999px; background: linear-gradient(135deg, #C7C7C7, #8C8C8C); }
+/* 寬窄工具切換放在 .hd-icon-btn／.hd-toggle 之後（同權重靠順序蓋過它們的 display） */
+.hd-tool--wide { display: var(--hd-wide-tool); }
+.hd-tool--narrow { display: var(--hd-narrow-tool); }
+
+.hd-sidebar { grid-column: 1; grid-row: 2; overflow: auto; padding: 0 0 24px; display: var(--hd-sidebar-display); background: var(--hd-canvas); }
+/* 漢堡：≥1200 收起側欄、主容器補左距；< 1200 側欄疊在主容器上（同一個格子，不推擠） */
+.hd-page[data-nav-toggled] { grid-template-columns: 0px minmax(0, 1fr); --hd-mc-start: var(--hd-mc-start-toggled); }
+.hd-page[data-nav-toggled] .hd-sidebar {
+  display: var(--hd-nav-toggled-sidebar);
+  grid-column: 1 / -1; justify-self: start; inline-size: min(290px, 85%); z-index: 400;
+  box-shadow: 6px 0 16px -6px rgba(var(--hd-shadow-rgb), .35);
+}
+/* < 1200 疊上來時把主容器那一格壓暗（≥1200 收起側欄時 --hd-nav-scrim 是 0，等於沒有）。
+   用 .hd-page 的 ::after 當格線項目佔第 2 列 —— 放在主容器裡會被它的 overflow: hidden 裁在 4px 白框內側 */
+.hd-page[data-nav-toggled]::after { content: ""; grid-column: 1 / -1; grid-row: 2; z-index: 350; background: rgba(21, 21, 21, var(--hd-nav-scrim)); pointer-events: none; }
+.hd-main-container { position: relative; z-index: 0; }
+.hd-nav { display: grid; gap: 8px; padding: 16px 12px 0 24px; margin: 0; list-style: none; }
+.hd-nav a {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 16px; border-radius: var(--hd-radius-sm);
+  color: var(--hd-ink-2); text-decoration: none;
+}
+.hd-nav a:hover { background: rgba(255, 255, 255, .6); color: var(--hd-ink); }
+.hd-nav li { position: relative; }
+.hd-nav a[aria-current="page"] { background: var(--hd-current-bg); color: var(--hd-ink); }
+/* 目前項的 3px 品牌色直條（原站 nav__item::before：3px、#0066CC、往起點外推 8px） */
+.hd-nav li:has(> a[aria-current="page"])::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: -8px; inline-size: 3px; border-radius: 6px; background: var(--hd-brand); }
+
+.hd-main-container {
+  grid-column: 2; grid-row: 2;
+  min-block-size: 0;
+  display: flex; flex-direction: column;
+  margin-inline: var(--hd-mc-start) var(--hd-mc-gap);
+  margin-block-end: var(--hd-mc-gap);
+  background: var(--hd-surface);
+  border: 4px solid var(--hd-surface);
+  border-block-end-width: var(--hd-mc-end-border);
+  border-radius: var(--hd-mc-radius);
+  overflow: hidden;
+}
+.hd-main { flex: 1; min-block-size: 0; overflow: auto; display: flex; flex-direction: column; }
+
+/* ── 區塊：讀中介 token。沒掛修飾類 ⇒ --hd-room 0、--hd-pin static（@property 初值）⇒ 一般區塊 ── */
+.hd-section {
+  display: flex; flex-direction: column; flex-shrink: 0; gap: 24px;
+  padding: var(--hd-section-pad);
+  background: var(--hd-surface);
+  position: var(--hd-pin);
+  inset-block-start: var(--hd-at-start);
+  inset-block-end: var(--hd-at-end);
+  z-index: calc(var(--hd-stuck-z) * var(--hd-room));
+  box-shadow: 0 calc(4px * var(--hd-edge)) 6px -4px rgba(var(--hd-shadow-rgb), calc(var(--hd-stuck-shadow-a) * var(--hd-room)));
+}
+.hd-section--fill { flex-grow: 1; }
+/* breadcrumb 列：不釘時下方內距 0，釘住時多 16px（原站 m-sticky-top--PaddingBlockEnd） */
+.hd-section--breadcrumb { padding-block-end: calc(var(--hd-stuck-pad-end) * var(--hd-room)); }
+
+/* ── 修飾類：只挑「讀哪一層」。🔴 沒有 @media —— 門檻在 tokens/height.css 寫一次 ── */
+.hd-m-sticky-top-on-sm-height     { --hd-room: var(--hd-room-sm);  --hd-pin: var(--hd-pin-sm);  --hd-at-start: 0px; --hd-edge: 1; }
+.hd-m-sticky-top-on-md-height     { --hd-room: var(--hd-room-md);  --hd-pin: var(--hd-pin-md);  --hd-at-start: 0px; --hd-edge: 1; }
+.hd-m-sticky-top-on-lg-height     { --hd-room: var(--hd-room-lg);  --hd-pin: var(--hd-pin-lg);  --hd-at-start: 0px; --hd-edge: 1; }
+.hd-m-sticky-top-on-xl-height     { --hd-room: var(--hd-room-xl);  --hd-pin: var(--hd-pin-xl);  --hd-at-start: 0px; --hd-edge: 1; }
+.hd-m-sticky-top-on-2xl-height    { --hd-room: var(--hd-room-2xl); --hd-pin: var(--hd-pin-2xl); --hd-at-start: 0px; --hd-edge: 1; }
+.hd-m-sticky-bottom-on-sm-height  { --hd-room: var(--hd-room-sm);  --hd-pin: var(--hd-pin-sm);  --hd-at-end: 0px; --hd-edge: -1; }
+.hd-m-sticky-bottom-on-md-height  { --hd-room: var(--hd-room-md);  --hd-pin: var(--hd-pin-md);  --hd-at-end: 0px; --hd-edge: -1; }
+.hd-m-sticky-bottom-on-lg-height  { --hd-room: var(--hd-room-lg);  --hd-pin: var(--hd-pin-lg);  --hd-at-end: 0px; --hd-edge: -1; }
+.hd-m-sticky-bottom-on-xl-height  { --hd-room: var(--hd-room-xl);  --hd-pin: var(--hd-pin-xl);  --hd-at-end: 0px; --hd-edge: -1; }
+.hd-m-sticky-bottom-on-2xl-height { --hd-room: var(--hd-room-2xl); --hd-pin: var(--hd-pin-2xl); --hd-at-end: 0px; --hd-edge: -1; }
+
+/* ── breadcrumb ── */
+.hd-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin: 0; padding: 0; list-style: none; }
+.hd-breadcrumb li { display: inline-flex; align-items: center; }
+.hd-breadcrumb li + li::before { content: "›"; display: inline-block; inline-size: 12px; margin-inline: 8px; color: var(--hd-icon); font-size: 12px; line-height: 12px; text-align: center; }
+.hd-breadcrumb a { padding-inline: 8px; color: var(--hd-link); text-decoration: underline; text-underline-offset: 2px; }
+.hd-breadcrumb a:hover { color: var(--hd-brand-hover); }
+.hd-breadcrumb [aria-current="page"] { color: var(--hd-ink); }
+
+/* ── 標題區 ── */
+.hd-title { font: 600 var(--hd-h1)/var(--hd-h1-lh) var(--hd-font-display); }
+.hd-h2 { font: 600 var(--hd-h2)/var(--hd-h2-lh) var(--hd-font-display); }
+.hd-sub { color: var(--hd-ink-2); max-inline-size: 72ch; }
+.hd-title + .hd-sub { margin-block-start: 8px; }
+
+/* ── toolbar ── */
+.hd-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.hd-toolbar__item { display: flex; align-items: center; gap: 8px; }
+.hd-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border: 1px solid var(--hd-line); border-radius: var(--hd-radius-pill); background: var(--hd-surface); color: var(--hd-ink); font-size: var(--hd-small); line-height: 18px; }
+
+/* ── 按鈕 ── */
+.hd-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: calc(8px - 1px) calc(24px - 1px);
+  border: 1px solid transparent; border-radius: var(--hd-radius-pill);  /* 同上：forced-colors 邊界；8px 24px − 1px 框 */
+  background-color: var(--hd-brand); color: var(--hd-on-brand);
+  font: inherit; cursor: pointer; text-decoration: none;
+  /* 點擊漣漪（原站 --pf-v6-c-button--Background--click）：平常放大到 15000% 看不見，按下瞬間縮回 100%、放開再以 .2s 擴散 */
+  background-image: radial-gradient(circle, transparent 1%, color-mix(in srgb, currentColor 15%, transparent) 2%);
+  background-position: center; background-size: 15000% 15000%; background-repeat: no-repeat;
+  transition: background-color .2s var(--hd-ease-btn), background-size .2s var(--hd-ease-btn), color .2s var(--hd-ease-btn);
+}
+.hd-btn:hover { background-color: var(--hd-brand-hover); }
+.hd-btn:active { background-color: var(--hd-brand-clicked); background-size: 100% 100%; transition-duration: 0s; }
+.hd-btn--secondary { background-color: transparent; color: var(--hd-brand); box-shadow: inset 0 0 0 1px var(--hd-brand); }
+.hd-btn--secondary:hover { background-color: transparent; color: var(--hd-brand-hover); box-shadow: inset 0 0 0 1px var(--hd-brand-hover); }
+.hd-btn--link { background-color: transparent; color: var(--hd-link); padding-inline: 8px; }
+.hd-btn--link:hover { background-color: transparent; color: var(--hd-brand-hover); text-decoration: underline; }
+
+/* ── 卡片網格 ── */
+.hd-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--hd-gallery-gap); }
+.hd-card { position: relative; background: var(--hd-surface); border-radius: var(--hd-radius-lg); }
+.hd-card::before { content: ""; position: absolute; inset: 0; border: 1px solid var(--hd-line); border-radius: inherit; pointer-events: none; }  /* 原站邊框畫在 ::before */
+.hd-card__body { padding: var(--hd-card-pad); }
+.hd-card__body h3 { font: 600 var(--hd-body)/var(--hd-body-lh) var(--hd-font); }
+.hd-card__body p { color: var(--hd-ink-2); margin-block-start: 4px; }
+
+/* ── 表（說明尺標用） ── */
+.hd-table-wrap { overflow-x: auto; }
+.hd-table { inline-size: 100%; min-inline-size: 560px; border-collapse: collapse; table-layout: fixed; }
+.hd-table th, .hd-table td { padding: 8px 12px; overflow-wrap: anywhere; text-align: start; border-block-end: 1px solid var(--hd-line); vertical-align: top; }
+.hd-table :is(th, td):first-child { padding-inline-start: 0; }
+.hd-table th { font-weight: 600; }
+.hd-table code, .hd-note code { font: 13px/1.4 "Red Hat Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+.hd-note { color: var(--hd-ink-2); font-size: var(--hd-small); line-height: 18px; max-inline-size: 90ch; }
+
+/* ── 動效降級 ── */
+@media (prefers-reduced-motion: reduce) {
+  .hd-btn, .hd-icon-btn { transition: none; }
+}
+
+/* ── 顯示／隱藏修飾類（放檔尾：要蓋過 .hd-toolbar__item 的 display: flex，同權重靠順序）──
+   原站 toolbar 的 pf-m-visible-on-*-height／pf-m-hidden-on-*-height（它換 --pf-v6-hidden-visible--Display）：
+   visible-on-X＝視窗至少 X 高才出現；hidden-on-X＝視窗至少 X 高就收起來。toolbar 項目是 flex */
+.hd-m-visible-on-md-height  { display: var(--hd-vis-md); }
+.hd-m-visible-on-lg-height  { display: var(--hd-vis-lg); }
+.hd-m-visible-on-xl-height  { display: var(--hd-vis-xl); }
+.hd-m-visible-on-2xl-height { display: var(--hd-vis-2xl); }
+.hd-m-hidden-on-md-height   { display: var(--hd-hid-md); }
+.hd-m-hidden-on-lg-height   { display: var(--hd-hid-lg); }
+.hd-m-hidden-on-xl-height   { display: var(--hd-hid-xl); }
+.hd-m-hidden-on-2xl-height  { display: var(--hd-hid-2xl); }

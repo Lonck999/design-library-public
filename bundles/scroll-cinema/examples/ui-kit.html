@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll Cinema — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .kit-section { padding-block: var(--sc-space-6); border-block-end: 1px solid var(--sc-bg-mute); }
+  .kit-row { display: flex; flex-wrap: wrap; gap: var(--sc-space-4); align-items: center; }
+  .sc-specimen { border-collapse: collapse; inline-size: 100%; font-size: var(--sc-text-sm); }
+  .sc-specimen th, .sc-specimen td {
+    text-align: start; padding: var(--sc-space-2) var(--sc-space-3);
+    border-block-end: 1px solid var(--sc-bg-mute);
+  }
+  .sc-specimen code { font-family: var(--sc-font-mono); color: var(--sc-blue); }
+  .swatch { display: flex; align-items: center; gap: var(--sc-space-3); margin-block-end: var(--sc-space-2); }
+  .swatch__chip {
+    inline-size: 3rem; block-size: 3rem; border-radius: var(--sc-radius-sm);
+    border: 1px solid var(--sc-border-mute);
+  }
+  .swatch__meta { font-size: var(--sc-text-sm); font-family: var(--sc-font-mono); }
+  .support { padding: var(--sc-space-4); border-radius: var(--sc-radius-md); font-size: var(--sc-text-sm); }
+  .support--yes { background: var(--sc-bg-raised); border: var(--sc-border-thin) solid var(--sc-blue); }
+  .support--no  { background: var(--sc-bg-warm);   border: var(--sc-border-thin) solid var(--sc-gold); }
+</style>
+</head>
+<body class="sc-body">
+<div class="sc-container">
+
+  <h1 class="sc-h1">Scroll Cinema — UI Kit</h1>
+  <p class="sc-prose">
+    這一頁刻意<strong>不加任何捲動動畫</strong>。
+    設計約定是：元件在完全靜止時就必須可用、可讀、可操作，
+    動態是加分項不是前提。
+  </p>
+
+  <section class="kit-section">
+    <h2 class="sc-h2">瀏覽器支援</h2>
+    <div id="support"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="sc-h2">按鈕</h2>
+    <div class="kit-row" id="buttons"></div>
+    <p class="sc-prose" style="margin-block-start:var(--sc-space-4)">
+      三種變體都是「淺底 + 同色系深字 + 同色系粗邊框」，沒有實心填色按鈕。
+      <strong>邊框寬度就是層級</strong>：4px 主要、2px 次要。
+    </p>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="sc-h2">色票</h2>
+    <div id="swatches"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="sc-h2">字級</h2>
+    <h1 class="sc-h1">H1 標題 55px / line-height 1</h1>
+    <h2 class="sc-h2">H2 標題 33px</h2>
+    <h3 class="sc-h3">H3 標題 24px</h3>
+    <p>內文 16px，行高 1.5。</p>
+    <p class="sc-prose">
+      ⚠ H1 的 line-height 是 <strong>1</strong>（原站實測 55px 字級對 55px 行高）。
+      那是設計選擇不是量測誤差，複製時不要順手改成 1.2。
+    </p>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="sc-h2">卡片</h2>
+    <p class="sc-prose">
+      🔴 卡片<strong>預設沒有視覺容器</strong> —— 無底色、無邊框、無陰影。
+      滑鼠移上去或鍵盤聚焦時，才以點狀外框浮現。
+      原站 18 張卡片實測全部如此（見 <code>scripts/_sda-sample-probe.mjs</code>）。
+    </p>
+    <div class="sc-grid" id="cards"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="sc-h2">時間軸區間尺標</h2>
+    <p class="sc-prose">
+      一般設計系統用 duration 描述動態（0.25s ease-in-out）。
+      這套系統用 <strong>range</strong> 描述動態 ——
+      每一階都是一段捲動範圍，跟時間無關。
+    </p>
+    <div id="ranges"></div>
+  </section>
+
+  <section class="kit-section">
+    <h2 class="sc-h2">標籤與連結</h2>
+    <div class="kit-row" id="misc"></div>
+  </section>
+
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  var SC = window.ScrollCinema;
+
+  /* ---- 支援度：用 CSS.supports 實測，不用 UA 判斷 ---- */
+  var hasScroll = CSS.supports('animation-timeline', 'scroll()');
+  var hasView = CSS.supports('animation-timeline', 'view()');
+  var hasScope = CSS.supports('timeline-scope', '--x');
+  var all = hasScroll && hasView && hasScope;
+  document.getElementById('support').innerHTML =
+    '<div class="support ' + (all ? 'support--yes' : 'support--no') + '">' +
+    '<strong>' + (all ? '✓ 這個瀏覽器支援完整的捲動驅動動畫' :
+                        '⚠ 這個瀏覽器缺少部分支援 —— 所有元件仍完整可用') + '</strong>' +
+    '<ul>' +
+    '<li>animation-timeline: scroll() → ' + (hasScroll ? '✓' : '✗') + '</li>' +
+    '<li>animation-timeline: view() → ' + (hasView ? '✓' : '✗') + '</li>' +
+    '<li>timeline-scope → ' + (hasScope ? '✓' : '✗') + '</li>' +
+    '</ul></div>';
+
+  /* ---- 按鈕 ---- */
+  document.getElementById('buttons').innerHTML = [
+    SC.Button({ text: 'Primary', variant: 'primary' }),
+    SC.Button({ text: 'Special', variant: 'special' }),
+    SC.Button({ text: 'Default' }),
+    SC.Button({ text: 'Muted', variant: 'muted' }),
+    SC.Button({ text: 'Disabled', disabled: true }),
+    SC.Button({ text: 'As link', href: '#', variant: 'primary' })
+  ].join('');
+
+  /* ---- 色票：直接讀 computed value，不寫死 ---- */
+  var TOKENS = ['--sc-bg-page', '--sc-bg-raised', '--sc-bg-warm', '--sc-bg-mute',
+    '--sc-ink', '--sc-ink-body', '--sc-ink-subtle',
+    '--sc-blue', '--sc-blue-deep', '--sc-gold', '--sc-gold-deep', '--sc-green',
+    '--sc-progress', '--sc-marker-active'];
+  var cs = getComputedStyle(document.documentElement);
+  document.getElementById('swatches').innerHTML = TOKENS.map(function (t) {
+    var v = cs.getPropertyValue(t).trim();
+    return '<div class="swatch">' +
+      '<span class="swatch__chip" style="background:' + v + '"></span>' +
+      '<span class="swatch__meta">' + t + ' &nbsp; ' + v + '</span></div>';
+  }).join('');
+
+  /* ---- 卡片 ---- */
+  document.getElementById('cards').innerHTML = [
+    SC.Card({ title: '兩個動作', body: '預設態完全透明，hover 才浮現點狀外框。',
+              links: [{ text: '主要', variant: 'primary' }, { text: '次要' }] }),
+    SC.Card({ title: '單一動作', body: '只有一個連結時自動切換成三列版型。',
+              links: [{ text: '前往', variant: 'special' }] }),
+    SC.Card({ title: '沒有動作', body: '純資訊卡片也成立。' })
+  ].join('');
+
+  /* ---- range 尺標：讀出實際 token 值 ---- */
+  document.getElementById('ranges').innerHTML = SC.RangeSpecimen();
+  document.querySelectorAll('.sc-specimen__val').forEach(function (td) {
+    var v = cs.getPropertyValue(td.dataset.token).trim();
+    td.textContent = v || '（未定義）';
+  });
+
+  /* ---- 其他 ---- */
+  document.getElementById('misc').innerHTML = [
+    SC.Tag('SCROLL-LINKED'),
+    SC.Tag('NO WEBFONT'),
+    SC.Tag('NO MEDIA QUERY'),
+    SC.Link({ text: '一個連結', href: '#' })
+  ].join('');
+</script>
+</body>
+</html>

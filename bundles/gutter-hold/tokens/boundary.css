@@ -1,0 +1,233 @@
+/* ══════════════════════════════════════════════════════════════
+   Gutter Hold — 邊界行為（🔴 本 bundle 的識別度全在這裡）
+   拆解自 ant.design，擷取 2026-10-16。
+   風格分類 scroll-boundary —— 第 2 份（2/2）
+
+   > 捲軸出現的時候版面不要橫跳、左右滑的時候不要被瀏覽器拿去上一頁 ——
+   > 這兩件事由 CSS 宣告，而且**分軸處理**。
+
+   ── 與第 1 份（chain-brake / heroui.com）的分界 ──────────────────
+   同一個維度，兩份問的是同一件事的**兩個相反端**：
+
+     chain-brake   `overscroll-behavior: contain` 寫在 **11 個彈層元件**上，
+                   **兩軸一起** contain；`scrollbar-gutter` 22 處**全是 auto**，
+                   `stable` 在原站 916KB CSS 裡出現 **0 次**。
+                   ⇒ 它做到「把捲軸外觀收斂成 token」，
+                     **沒有**做到「捲軸出現時版面不要橫跳」。
+
+     gutter-hold   反過來：`scrollbar-gutter: stable` 在原站有 **7 條宣告
+                   / 5 個相異選擇器**，而且是真的（CDP 量到 computed=stable）。
+                   `overscroll-behavior` 則**只在 html 上做橫軸**
+                   （`overscroll-behavior-x: contain`，縱軸刻意留 auto）
+                   ＋ 兩個 toast 容器做兩軸 contain。
+
+   🔴 所以本份補的正是 chain-brake README 最後一節自己記下的空洞：
+      「要找有 `scrollbar-gutter: stable` 真實案例的站」。
+      ⚠️ 它當時指名的候選就是 ant.design，本夜重新實測確認後才用
+      （不是照抄那句話 —— 一年前的候選名單可能已經不成立）。
+
+   ── 原站的做法（逐條實測，可重跑）────────────────────────────────
+     python3 scripts/_gh-rules-2026-10-16.py gutter-hold   # 靜態宣告盤點
+     node   scripts/_gh-live-2026-10-16.mjs                # 開真瀏覽器量 computed
+     node   scripts/_gh-live2-2026-10-16.mjs               # 補量單軸與雙主題
+
+   ① `overscroll-behavior` —— 7 條 / 6 個相異選擇器
+        html                                    overscroll-behavior-x: contain  ← 🔴 單軸
+        .ant-message / .ant-message-list         overscroll-behavior: contain
+        .ant-notification / …-notification-list  overscroll-behavior: contain
+        .dumi-…-search-popover > section         overscroll-behavior: contain
+                                                 （在 @media max-width:767px 內）
+
+      🔴 **`html` 那條是單軸，而我第一輪差點把它記成「沒生效」。**
+         第一輪只印了 `overscroll-behavior-y`，拿到 `auto` ——
+         而「auto」看起來就像宣告被蓋掉或寫錯了。
+         補量兩軸才看到 `ob-x=contain / ob-y=auto`。
+         ⇒ **單軸宣告必須兩軸都印**，否則另一軸的 auto 會被讀成失效。
+
+      ⚠️ 而且這個單軸是**有意義的設計決策**，不是漏寫：
+         橫軸 contain  → 擋掉觸控板左右滑觸發「上一頁」的手勢
+                         （文件站的程式碼區塊常常要橫捲，很容易誤觸）
+         縱軸 auto     → **保留** Android 下拉更新與 macOS 橡皮筋
+         🔴 兩軸一起 contain 會把後者一起關掉，而在桌機上完全看不出差別。
+
+   ② `scrollbar-gutter: stable` —— 7 條 / 5 個相異選擇器（🔴 本份的主角）
+        .markdown .dumi-default-table-content          ← CDP 實測 computed=stable，橫 1135/928 ✅可捲
+        .markdown .dumi-default-source-code > pre.prism-code
+        .dumi-default-source-code-editor …-scroll-container
+        .acss-1p3uiiz .rc-virtual-list .rc-virtual-list-holder
+        .acss-qo92fo …-search-popover > section
+
+      🔴 它**不是全域**開的（`html`/`body` 實測 gutter=auto）——
+         只開在「內容長度會變、捲軸會忽然出現」的容器上：
+         表格、程式碼區塊、虛擬清單、搜尋結果。
+         ⚠️ 代價：內容不滿一格時右邊會留著那條空白。
+            所以**不該是全域預設**，這是原站的判斷，本 bundle 照做。
+
+   ③ 捲軸外觀收斂成 token —— `scrollbar-width` 16 條 / 14 個選擇器
+        thin ×12（html、body、表格、程式碼、時間欄、分割面板…）
+        none ×2（`.ant-message-list`、`.ant-notification-list` ——
+                 🔴 toast 容器刻意藏捲軸，因為它是 `pointer-events:none` 的覆蓋層）
+      `scrollbar-color` 5 條，值全部是 `<thumb> transparent` 這個形狀。
+
+   ── 🔴 本維度的失敗模式（三種，全部靜默）─────────────────────────
+     ① 宣告寫在**不可捲**的元素上 ⇒ 捲動鏈不經過它 ⇒ 完全沒效果，CSS 卻完全正確
+     ② `@import` 順序錯 ⇒ 規則還在 CSSOM 裡（驗證器看得到）但 computed 是 auto（G-121）
+     ③ `scrollbar-gutter` 寫在 `overflow: visible` 的元素上 ⇒ 無效（它只對捲動容器有意義）
+   ⇒ 所以 `scripts/_gh-claims-2026-10-16.mjs` 量的是
+     **computed 值 ＋ 該元素是否真的可捲**，不是「規則存在嗎」。
+
+   🔴 這個檔案必須**最後載入**（見 styles.css）。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 捲軸外觀：所有捲動容器只讀 token，不各自挑值 ─────────────── */
+html {
+  scrollbar-width: var(--gh-scrollbar-width);
+  scrollbar-color: var(--gh-scrollbar-thumb) var(--gh-scrollbar-track);
+
+  /* 🔴 單軸：照原站。橫向截斷、縱向交回瀏覽器。
+        不要寫成 `overscroll-behavior: contain` —— 那會多關掉縱向的
+        下拉更新與橡皮筋，而桌機上看不出差別。 */
+  overscroll-behavior-x: contain;
+}
+
+/* ── ① 捲動鏈截斷：彈層／覆蓋層 ─────────────────────────────────
+   原站只用在 toast 容器與行動版搜尋結果上，**不是所有彈層**。
+   ⚠️ 用在對話框內容時要確認那個元素真的可捲，否則這條宣告沒有任何效果。 */
+.gh-scroll-contain {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* 單軸版：只截橫向，縱向交回祖先（例如可橫捲的表格列） */
+.gh-scroll-contain-x {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  /* 🔴 縱軸必須留 auto —— 驗證器會斷言這一點，
+        否則「單軸」是假的（兩軸都關掉卻叫單軸）。 */
+}
+
+/* toast 覆蓋層：藏捲軸 ＋ 兩軸 contain（原站 .ant-message-list 的做法）
+   🔴 `pointer-events: none` 在容器上、`auto` 在卡片上 ——
+      這是原站的做法，少了它整個畫面會被這層不可見的覆蓋層吃掉點擊。 */
+.gh-toast-layer {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 1010;
+  max-height: 100vh;
+  padding: var(--gh-space-6);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;            /* 原站實測 none */
+  pointer-events: none;
+  list-style: none;
+  margin: 0;
+}
+.gh-toast-layer > * {
+  pointer-events: auto;
+}
+
+/* ── ② 捲軸槽預留：只開在「捲軸會忽然出現」的容器上 ──────────────
+   🔴 預設 auto（與原站一致）。要開就掛 data 屬性，不要改全域預設。 */
+[data-gh-gutter="stable"] {
+  scrollbar-gutter: stable;
+}
+[data-gh-gutter="stable-both"] {
+  /* 兩側都留，版面左右對稱不偏移 —— 代價是右邊固定少一條捲軸寬 */
+  scrollbar-gutter: stable both-edges;
+}
+
+/* 原站的四類真實落點，照它的語意各給一個類別 ──────────────────── */
+
+/* 寬表格：橫向可捲 ＋ 預留槽（原站 .dumi-default-table-content，
+   CDP 實測 computed gutter=stable、橫 1135/928 ✅真的可捲） */
+.gh-table-scroll {
+  overflow: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: var(--gh-scrollbar-width);
+  scrollbar-color: var(--gh-scrollbar-thumb) var(--gh-scrollbar-track);
+  /* 🔴 橫向截斷：文件站的表格橫捲到底很容易誤觸「上一頁」手勢 */
+  overscroll-behavior-x: contain;
+}
+
+/* 程式碼區塊：同上（原站 pre.prism-code） */
+.gh-code-scroll {
+  overflow: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: var(--gh-scrollbar-width);
+  scrollbar-color: var(--gh-scrollbar-thumb) var(--gh-scrollbar-track);
+  overscroll-behavior-x: contain;
+}
+
+/* 虛擬清單 / 下拉選單：高度固定、內容會抽換（原站 .rc-virtual-list-holder）
+   🔴 `min-height: 0` 不可省 —— 在 flex/grid 項目裡它會被內容撐開，
+      於是永遠不捲，而這條宣告看起來完全正確（失敗模式 ③ 的近親）。 */
+.gh-listbox {
+  max-height: 256px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: var(--gh-scrollbar-width);
+  scrollbar-color: var(--gh-scrollbar-thumb) var(--gh-scrollbar-track);
+  overscroll-behavior: contain;
+}
+
+/* ── ③ 裁切邊界：`clip` 不建立捲動容器（`hidden` 會）───────────────
+   🔴 兩者在畫面上看起來一模一樣，差別是 `hidden` 的元素
+      **可以被程式捲動**（`el.scrollTop = 100` 有效），
+      於是會在 focus 跳轉時悄悄位移內容；`clip` 不會。
+   ⚠️ 原站用 `overflow: hidden` 133 處、`clip` 只有 1 處 ——
+      所以 `clip` 這條**不是原站的特徵**，是本 bundle 的增補，標示清楚。 */
+.gh-clip {
+  overflow: clip;
+}
+
+/* ── 落點補償：sticky header 蓋住 anchor 落點的修法 ───────────────
+   原站實測 `[id] { scroll-margin: 80px }` ——
+   🔴 它寫在 **`[id]` 通用選擇器**上，不是逐個元件寫。
+      那是一個很省的做法：任何可被 `#hash` 跳到的元素自動補償。
+   ⚠️ 原站的 `scroll-padding` 是 0 條 —— 它選了 margin 不是 padding。
+      兩者的差別：padding 寫在捲動容器上（一處管全部），
+      margin 寫在目標上（跟著目標走，容器換了也還對）。
+      原站選後者，本 bundle 照做。 */
+[id] {
+  scroll-margin-block-start: var(--gh-anchor-offset, 80px);
+}
+
+/* ── WebKit 舊做法：對照組，不是主要機制 ─────────────────────────
+   原站 `::-webkit-scrollbar` 只有 7 處，而標準屬性有 21 處
+   （16 width ＋ 5 color）⇒ 它主要靠標準屬性。
+   🔴 本 bundle 保留一組最小的 webkit fallback，
+      因為 Safari 到目前仍不支援 `scrollbar-width`／`scrollbar-color`，
+      **但它必須與 token 同源**，不可各自挑值（否則兩套會漂）。 */
+@supports not (scrollbar-width: thin) {
+  .gh-table-scroll::-webkit-scrollbar,
+  .gh-code-scroll::-webkit-scrollbar,
+  .gh-listbox::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .gh-table-scroll::-webkit-scrollbar-thumb,
+  .gh-code-scroll::-webkit-scrollbar-thumb,
+  .gh-listbox::-webkit-scrollbar-thumb {
+    background: var(--gh-scrollbar-thumb);
+    border-radius: var(--gh-radius-pill);
+  }
+  .gh-table-scroll::-webkit-scrollbar-track,
+  .gh-code-scroll::-webkit-scrollbar-track,
+  .gh-listbox::-webkit-scrollbar-track {
+    background: var(--gh-scrollbar-track);
+  }
+  .gh-toast-layer::-webkit-scrollbar {
+    display: none;             /* 對應 scrollbar-width: none */
+  }
+}
+
+/* ── 🔴 `overflow-anchor`：原站 0 處，本份也不假裝有 ─────────────
+   chain-brake 已經誠實記過：全庫 72 份 capture 的有效宣告只有 5 處
+   （patternfly 3、vercel 1、arena 1，全是 `none`）。
+   本站是 **0 處**。
+   ⇒ 這個軸在維度定義裡，但**兩份 bundle 都沒有真實案例** ——
+     它是 G-170 警告的「規格存在、生態還沒開始用」的形狀。
+   ⚠️ 不寫一個假的實作來填格子。要看最小實作去 chain-brake 的
+      `.cb-feed` / `.cb-feed__sentinel`（那裡也明確標了「非原站拆下來的」）。 */

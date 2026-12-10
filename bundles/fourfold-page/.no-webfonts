@@ -1,0 +1,15 @@
+零載入 bundle：原站（oddbird.net）的字體是 Adobe Typekit 託管的
+freight-text-pro / freight-sans-pro（實測 HTML 裡載入 use.typekit.net/slx1xnq.css）。
+
+🔴 那是**授權字體，不可下載內嵌**。Typekit 的授權綁在網域 kit 上，
+把 woff2 抓下來放進本庫等於再散布別人買的字。
+（原站唯一自己內嵌的 @font-face 是 "BaskervilleAmp"，
+  一個只含花體 & 符號的小字檔 —— 單一字符的裝飾字，同樣不抄。）
+
+→ 本 bundle 改用**系統字體堆疊**還原同一組對比關係：
+  內文襯線（Baskerville / Palatino / Cambria / Georgia）＋
+  標題無襯線（Helvetica Neue / Arial / system-ui）。
+  這兩串正是原站自己寫在 font-family 裡的 fallback，不是我另外挑的。
+
+audit-fonts.mjs 不得補 web font，也不得改寫字體堆疊。
+見 KNOWN-ISSUES「audit-fonts.mjs 對『刻意零載入』的 bundle 補錯方向」。

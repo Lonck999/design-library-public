@@ -1,0 +1,102 @@
+/* ══════════════════════════════════════════════════════════════
+   Snap Compass — 色彩 token
+   拆解自 chrome.dev/carousel（horizontal/cards），擷取 2026-10-05
+   風格分類 ua-generated-ui —— 第 2 份（2/2）
+
+   ── 🔴 來源誠實度：這一層幾乎都不是原站的設計決策 ─────────────
+
+   實測（scripts/_uc-openprops-2026-10-05.mjs，拿 unpkg 上的 Open Props
+   正本逐一比對變數名）：
+
+     站上自訂屬性        602 個
+     🔴 Open Props 預設   555 個（92%）
+     ✅ 第一方             47 個（8%）
+
+   意思是：`#212529`、`#343A40`、`#91A7FF` 這些值**不是這個站挑的**，
+   是 Open Props（其 gray 階承自 Open Color）的預設值。
+   accent `#663399` 更直接 —— 那就是 `rebeccapurple`，CSS logo 的顏色。
+
+   🔴 所以本 bundle **不把色票當成這份的識別度**。
+      `valtown` 就是因為「283 個 :root 變數只有 11 個第一方」
+      被判 G-7 來源污染而否決（見 status.mjs 的 note）。
+      本份沒有被否決的理由是：**識別度在機制層而不在色彩層**，
+      而機制層實測 100% 第一方（scroll-button / scroll-marker /
+      scroll-marker-group / anchor-name / position-anchor /
+      target-current / scroll-state 在 Open Props 裡命中 0）。
+
+   ⚠️ extract.mjs 的 signature 欄要求「把 21 組自訂動畫務必寫進特徵 CSS」。
+      **那是污染，本份刻意不照做** —— 25 組 keyframes 有 23 組
+      （fade-in / scale-up / shake-x / slide-in-* …）是 Open Props 的，
+      照抄就會把別人的預設值寫成本站的設計決策（G-7 同型）。
+      真正第一方的只有 2 組：`scale-in-and-out`、`offscreen-inert`，
+      而 `scale-in-and-out` 確實重要（它掛在 ::scroll-marker 上）。
+
+   ── 下面這些值的身分，逐一標清楚 ────────────────────────────
+     [繼承]  = Open Props 預設，照原站實測值收錄，但不是本站決策
+     [第一方] = 站上自己宣告的（47 個之一）
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---------- 版面底色（[繼承] Open Props gray 階）----------
+     實測 html 底色：淺 #F8F9FA(gray-0 階) / 深 #212529(gray-9 階)
+     🔴 用 light-dark() 而不是 @media：挑哪一個是 UA 的事。
+        原站同時有 prefers-color-scheme 與 light-dark()，
+        本份統一走 light-dark()（理由見 README「為什麼不寫兩套規則」）。 */
+  --sc-surface-0: light-dark(#F8F9FA, #212529);   /* 頁面底 */
+  --sc-surface-1: light-dark(#FFFFFF, #1C2024);   /* 凹下去的一層（捲軌） */
+  --sc-surface-2: light-dark(#FFFFFF, #343A40);   /* 卡片 [繼承] */
+  --sc-surface-3: light-dark(#E9ECEF, #3F464D);   /* 邊框／分隔 */
+  --sc-surface-4: light-dark(#DEE2E6, #4A5157);   /* 控件邊框（深色時） */
+
+  /* ---------- 文字（[繼承]）---------- */
+  --sc-ink-1: light-dark(#212529, #F1F3F5);       /* 主文，實測對比 13.87 */
+  --sc-ink-2: light-dark(#495057, #CED4DA);       /* 次要文字 */
+
+  /* ---------- 強調色（[繼承]，但角色是本份定的）----------
+     原站 --link：淺色 color(display-p3 .1 .39 1) / 深色 #91A7FF
+     ⚠️ P3 寫法在不支援的環境會整條失效，所以這裡給 sRGB 近似值當基底，
+        再用 @supports 疊 P3（兩段都保留，不是二選一）。 */
+  --sc-accent:     light-dark(#1A63FF, #91A7FF);
+  --sc-accent-ink: light-dark(#FFFFFF, #1C2024);  /* 疊在 accent 上的字 */
+
+  /* ---------- 🔴 控件層：本份唯一真正重要的顏色 ----------
+     這四個值決定「瀏覽器長出來的控件」長什麼樣。
+     實測自 ::scroll-button() / ::scroll-marker 的 computed style。 */
+  --sc-ctrl-bg:        light-dark(#FFFFFF, #343A40);  /* hover 時才填滿 */
+  --sc-ctrl-bg-idle:   transparent;                   /* 實測 rgba(0,0,0,0) */
+  --sc-ctrl-border:    light-dark(#868E96, #4A5157);  /* 實測 gray-6 / surface-4 */
+  --sc-ctrl-ink:       var(--sc-ink-1);
+  --sc-ctrl-active:    var(--sc-accent);              /* :target-current 的圓點 */
+
+  /* 🔴 disabled 的視覺值 —— 但「什麼時候套用」不是這裡決定的。
+     實測原站 ::scroll-button(*):disabled { opacity:.25; cursor:not-allowed }
+     而 :disabled 由 UA 依「還能不能往那個方向捲」算出來（README 有兩向實測）。 */
+  --sc-ctrl-disabled-opacity: .25;
+}
+
+/* P3 色域（有支援才覆蓋，沒支援留上面的 sRGB） */
+@supports (color: color(display-p3 0 0 0)) {
+  @media (dynamic-range: high) or (color-gamut: p3) {
+    :root {
+      --sc-accent: light-dark(color(display-p3 .1 .39 1), color(display-p3 .57 .65 1));
+    }
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   🔴 forced-colors：控件是偽元素，作者的顏色會被系統色取代
+   原站有兩段 @media (forced-colors: active)，本份保留同樣的處置。
+   ⚠️ 關鍵是 :target-current 的圓點 —— 用系統 `highlight`，
+      否則高對比模式下「現在在第幾張」會完全看不出來
+      （那是這個分類唯一不能丟的資訊）。
+   ══════════════════════════════════════════════════════════════ */
+@media (forced-colors: active) {
+  :root {
+    --sc-ctrl-border: CanvasText;
+    --sc-ctrl-ink: CanvasText;
+    --sc-ctrl-active: Highlight;
+    --sc-accent: LinkText;
+  }
+}

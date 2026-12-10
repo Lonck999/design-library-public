@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Longreads Questionnaire — Longform Editorial</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+</head>
+<body>
+
+<!-- ⚠ header 是 sticky 65px（probe-pages 實測），不是 static -->
+<header class="le-header">
+  <div class="le-container" style="width:100%">
+    <div id="nav"></div>
+  </div>
+</header>
+
+<div id="hero"></div>
+
+<div class="le-container" style="padding-top:56px;padding-bottom:80px">
+
+  <!-- 文章本體 -->
+  <article class="le-measure" style="margin:0 auto">
+
+    <div class="le-card__kicker">INTERVIEW</div>
+    <h1 class="le-h1" style="margin-top:8px">
+      為什麼我們還需要長文
+    </h1>
+    <p class="le-dek" style="margin-top:16px">
+      在一切都被切成三十秒短影片的年代，還有人願意花二十分鐘讀完一篇報導嗎？
+    </p>
+    <p class="le-byline" style="margin-top:12px">by 小笨狗 · 2026 年 8 月 · 閱讀時間 12 分鐘</p>
+
+    <hr class="le-rule">
+
+    <div class="le-prose le-fade">
+      <p>這套系統假設你是來讀東西的，不是來瀏覽的。一般內容網站把「掃描效率」放第一：
+         短段落、小字級、大量卡片、無限捲動。這套系統反過來——內文 20px、行高 1.6、
+         全站襯線字，每一個決定都在說「慢下來，這篇值得你花二十分鐘」。</p>
+
+      <h2>字級是一種態度</h2>
+
+      <p>內文 20px 比一般網站大 25%。配合 1.6 的行高與 40rem 的行寬，一行約 68 個字元
+         ——那是印刷排版累積出來的閱讀舒適區。超過 75 字元，眼睛回行時會找不到位置；
+         少於 45 字元，節奏又太碎。</p>
+
+      <p>很多人會想「這樣一屏塞的字太少了」。但長文讀者不是在數一屏有幾個字，
+         他們在意的是能不能連續讀十分鐘不累。</p>
+    </div>
+
+    <div id="pq"></div>
+
+    <div class="le-prose le-fade">
+      <h2>紅色的份量來自稀有</h2>
+
+      <p>整套系統只有一個彩色：<code style="font-family:var(--font-mono);font-size:16px">#CC0000</code>。
+         其餘全是黑白灰。它用在行動按鈕、連結、logo——那些「要你動手」的地方。</p>
+
+      <p>一旦拿紅色鋪背景，或者做成漸層，這份克制就沒了。整頁只有一顆紅按鈕時，
+         那顆按鈕才有力量。</p>
+
+      <h3>導覽也是襯線</h3>
+
+      <p>這是最容易被忽略的細節。導覽列、按鈕標籤、導讀全部用<em>斜體襯線</em>，
+         換成無襯線立刻變成一般部落格。斜體讓它們跟正文區分開，
+         但仍屬於同一個字體家族。</p>
+    </div>
+
+    <hr class="le-rule">
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap" id="tags"></div>
+
+  </article>
+
+  <!-- 延伸閱讀 -->
+  <section style="margin-top:96px">
+    <h2 class="le-h2" style="margin-bottom:32px">延伸閱讀</h2>
+    <div id="more"></div>
+  </section>
+
+  <!-- 訂閱 -->
+  <section style="margin-top:96px;background:var(--color-surface);padding:56px 40px">
+    <div class="le-measure" style="margin:0 auto;text-align:center">
+      <h2 class="le-h2">每週一封，只寄好文章</h2>
+      <p class="le-dek" style="margin-top:12px">沒有推播、沒有演算法，就是一份編輯選的清單。</p>
+      <div style="display:flex;gap:12px;max-width:420px;margin:28px auto 0">
+        <div style="flex:1" id="emailBox"></div>
+        <div id="subBtn"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="le-footer" style="border-top:1px solid var(--color-border)">
+  <div class="le-container">
+    <p class="le-byline">Longform Editorial — 拆解自 longreads.com</p>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var L = window.LongformEditorial;
+  var $ = function (s) { return document.querySelector(s); };
+
+  $('#nav').innerHTML = L.Nav({
+    brand: 'LONGREADS',
+    links: [
+      { text: "Editors' Picks" }, { text: 'Features' },
+      { text: 'Reading Lists' }, { text: 'Best of' }
+    ],
+    action: { text: 'Support Us' }
+  });
+
+  $('#hero').innerHTML = L.Hero({
+    kicker: 'THIS WEEK',
+    title: 'The Longreads Questionnaire',
+    dek: '關於成長、食物，以及那些難忘的閱讀。',
+    byline: 'by Longreads',
+    action: { text: 'Help Us Fund More Stories' }
+  });
+
+  $('#pq').innerHTML = L.PullQuote(
+    '長文讀者不是在數一屏有幾個字，他們在意的是能不能連續讀十分鐘不累。');
+
+  $('#tags').innerHTML = ['Essays', 'Interviews', 'Design', 'Typography']
+    .map(function (t) { return L.Tag(t); }).join('');
+
+  $('#more').innerHTML = L.Grid([
+    L.Card({ kicker: 'ESSAY', title: 'Bucking Expectations',
+             dek: '一篇關於期待與失落的長文。', meta: 'by 小笨狗 · 20 min' }),
+    L.Card({ kicker: 'FEATURE', title: 'Speaking for the Dead',
+             dek: '法醫人類學家的日常。', meta: 'by Longreads · 28 min' }),
+    L.Card({ kicker: 'LIST', title: 'The Top 5 Longreads of the Week',
+             dek: '本週編輯精選。', meta: 'by Longreads · 8 min' })
+  ]);
+
+  $('#emailBox').innerHTML = L.Input({ type: 'email', placeholder: 'you@example.com' });
+  $('#subBtn').innerHTML = L.Button({ text: 'Subscribe' });
+
+  L.theme.restore();
+  L.initMotion();
+  L.initImages();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Notebook — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* ⚠ G-42：example 頁裡寫死的顏色不會跟著主題走。
+     所以這裡只寫版面，不寫任何顏色 —— 顏色一律取 token。 */
+  .kit { max-inline-size: var(--nn-home-max); margin-inline: auto;
+         padding-inline: var(--nn-inline-gutter); padding-block-end: 5rem; }
+  .kit section { padding-block: 2rem; border-block-start: 1px solid var(--nn-border); }
+  .kit h2 { margin-block-end: 1rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .75rem; }
+  .sw { border-radius: var(--nn-radius-2); border: 1px solid var(--nn-border);
+        padding: .75rem; font-family: var(--nn-font-mono); font-size: var(--nn-text-0); }
+  .sw i { display: block; block-size: 3rem; border-radius: var(--nn-radius-1); margin-block-end: .5rem; }
+</style>
+</head>
+<body class="nn-page no-webfonts">
+
+<nav class="nn-nav nn-head">
+  <a class="nn-link" href="index.html">首頁</a>
+  <a class="nn-link" href="article.html">文章頁</a>
+  <button type="button" class="nn-theme-switch" aria-label="切換主題"><span aria-hidden="true">◑</span></button>
+</nav>
+
+<div class="nn-doc">
+<main class="kit">
+
+  <header style="padding-block:3rem 1rem">
+    <h1 class="nn-h1">UI Kit</h1>
+    <p class="nn-prose">所有元件的預設樣態。切換主題按鈕在右上角 ——
+    🔴 這一頁的每個顏色都來自 token，切過去應該全部跟著變。</p>
+  </header>
+
+  <section>
+    <h2 class="nn-h2">色彩</h2>
+    <div class="swatches" id="swatches"></div>
+  </section>
+
+  <section>
+    <h2 class="nn-h2">排版</h2>
+    <h1 class="nn-h1">H1 標題 900</h1>
+    <h2 class="nn-h2">H2 標題 900</h2>
+    <h3 class="nn-h3">H3 標題 700</h3>
+    <div class="nn-prose">
+      <p>內文 200 字重 + 1px 字距。細字重配正字距是這個站「筆記本」感的來源。
+      這裡放一段夠長的文字，好看出行高 1.5 與 60ch 行寬在實際閱讀時的樣子。</p>
+    </div>
+    <small class="nn-small">小字 · 次要資訊用這一階</small>
+    <blockquote class="nn-quote"><p>引言用 24px 細字重，左側是重點色的實線。</p></blockquote>
+  </section>
+
+  <section>
+    <h2 class="nn-h2">按鈕</h2>
+    <div class="row" id="buttons"></div>
+    <p class="nn-small" style="margin-block-start:1rem">
+      🔴 like 鈕是本份唯一的實心鈕。原站那組字色對比 2.43:1（不合格），
+      這裡翻成深色字 = 5.61:1。圖示鈕一排並列時會自動發不同顏色的光。</p>
+  </section>
+
+  <section>
+    <h2 class="nn-h2">標籤與表單</h2>
+    <div id="tags"></div>
+    <div class="row" style="margin-block-start:1rem">
+      <input class="nn-field" style="max-inline-size:320px" type="text" placeholder="輸入些什麼" aria-label="示範輸入框">
+    </div>
+  </section>
+
+  <section>
+    <h2 class="nn-h2">程式碼</h2>
+    <p class="nn-prose">行內的 <code class="nn-code">animation-timeline: view()</code> 長這樣。</p>
+    <pre class="nn-code"><code>.nn-reveal {
+  animation-name: nn-reveal;
+  animation-timeline: view();
+  animation-range: entry 0% entry 80%;
+  animation-timing-function: linear;
+}</code></pre>
+  </section>
+
+  <section>
+    <h2 class="nn-h2">卡片</h2>
+    <div id="cards" style="display:grid;gap:1rem"></div>
+  </section>
+
+  <section>
+    <h2 class="nn-h2">range token</h2>
+    <p class="nn-small">值由頁面讀 computed style 填入，不在兩個地方各寫一份。</p>
+    <div id="specimen"></div>
+  </section>
+
+</main>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  var NN = window.NeonNotebook;
+
+  /* 色票：讀 token 實際算出來的值，不寫死 */
+  var tokens = ['--nn-bg-page','--nn-bg-raised','--nn-bg-mute','--nn-ink',
+    '--nn-ink-body','--nn-ink-subtle','--nn-link','--nn-accent',
+    '--nn-marker','--nn-progress','--nn-border'];
+  function paintSwatches() {
+    var cs = getComputedStyle(document.documentElement);
+    document.getElementById('swatches').innerHTML = tokens.map(function (t) {
+      var v = cs.getPropertyValue(t).trim();
+      return '<div class="sw"><i style="background:var(' + t + ')"></i>' +
+        t + '<br>' + v + '</div>';
+    }).join('');
+  }
+
+  document.getElementById('buttons').innerHTML =
+    NN.Button({ text: '次要按鈕' }) +
+    NN.LikeButton({ count: 128 }) +
+    NN.IconButton({ label: '分享', glyph: '↗' }) +
+    NN.IconButton({ label: 'RSS', glyph: '◎' }) +
+    NN.IconButton({ label: '信箱', glyph: '✉' }) +
+    NN.IconButton({ label: '回頂端', glyph: '▲' }) +
+    NN.ThemeSwitch({ label: '切換主題（示範）' });
+
+  document.getElementById('tags').innerHTML =
+    NN.Tags(['scroll-linked', 'CSS', '動作設計', 'system-ui']);
+
+  document.getElementById('cards').innerHTML =
+    NN.Card({ kicker: 'KICKER', title: '卡片標題', body: '卡片內文。有底色、圓角 1rem、1px 邊框。', meta: '2026-09-17' }) +
+    NN.PostItem({ title: '貼文項目（預設帶 .nn-reveal）', dek: '進視窗時揭露，往回捲會倒著播。', meta: '2026-09-17 · 5 分鐘', href: '#' });
+
+  /* range 展示表：值由 computed style 填，避免同一個值寫兩份（G-8）*/
+  document.getElementById('specimen').innerHTML = NN.RangeSpecimen();
+  function fillSpecimen() {
+    var cs = getComputedStyle(document.documentElement);
+    document.querySelectorAll('.nn-specimen__val').forEach(function (td) {
+      td.textContent = cs.getPropertyValue(td.dataset.token).trim() || '(未定義)';
+    });
+  }
+
+  paintSwatches(); fillSpecimen();
+
+  document.querySelectorAll('.nn-theme-switch').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.documentElement;
+      el.dataset.theme = el.dataset.theme === 'light' ? 'dark' : 'light';
+      paintSwatches(); fillSpecimen();
+    });
+  });
+</script>
+</body>
+</html>

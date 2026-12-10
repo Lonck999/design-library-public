@@ -1,0 +1,392 @@
+/* ==========================================================
+   Aurora Glass — Components CSS
+
+   核心：每個玻璃元件都是同一組五個屬性的變體。
+
+     background: rgba(255,255,255,α)
+     border: 1px solid rgba(255,255,255,0.3)
+     border-radius: 圓角
+     box-shadow: 0 4px 30px rgba(0,0,0,.1)
+     backdrop-filter: blur(5px)  + -webkit- 前綴
+
+   拿掉任何一個都不再是玻璃。
+   ========================================================== */
+
+/* ==========================================================
+   .ag-glass — 基礎玻璃層
+   所有元件都繼承這組屬性
+
+   🔴 background 是**兩層**，順序不可調換（2026-08-29 重建時修正）
+
+     上層 = --glass       白膜，原站實測 rgba(255,255,255,0.2)
+     下層 = --scrim-glass 深紫暗紗，本 bundle 補的
+
+     為什麼要補下層：白膜會把底色**提亮**，白字反而更難讀。
+     這是 glassmorphism 最反直覺的地方，實測（暗紗後的橘停駐點，白字）：
+
+       裸底                    5.55  ✓
+       + 白膜 .20（原站值）    3.07  ✗  ← 玻璃讓它更糟
+       + 白膜 .40（hover）     2.26  ✗  ← hover 讓它更糟
+       + 白膜 .20 + 暗紗 .25   5.60  ✓  ← 補上暗紗才回得來
+
+     ⚠ 白膜的值**沒有動**，仍然是原站的 .20 / .40。
+       補的是它底下多墊的一層，玻璃的視覺特徵完全保留。
+   ========================================================== */
+.ag-glass,
+.ag-card,
+.ag-panel,
+.ag-btn,
+.ag-input,
+.ag-nav {
+  background-color: transparent;
+  background-image:
+    linear-gradient(var(--glass), var(--glass)),
+    linear-gradient(var(--scrim-glass), var(--scrim-glass));
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));   /* Safari 必須，不可省略 */
+}
+
+/* ==========================================================
+   Panel / Card
+   ========================================================== */
+.ag-panel {
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-glass);
+  padding: var(--space-xl);
+  color: var(--color-ink);
+}
+
+.ag-card {
+  display: block;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-glass);
+  padding: var(--space-lg);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: background var(--motion-normal),
+              transform var(--motion-normal),
+              box-shadow var(--motion-normal);
+}
+
+.ag-card--interactive { cursor: pointer; }
+.ag-card--interactive:hover {
+  background-image:
+    linear-gradient(var(--glass-strong), var(--glass-strong)),
+    linear-gradient(var(--scrim-glass-strong), var(--scrim-glass-strong));
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.ag-card__title {
+  font-size: var(--text-h3);
+  font-weight: var(--text-h3-w);
+  line-height: var(--text-h3-lh);
+  margin: 0 0 var(--space-xs);
+  color: var(--color-ink);
+}
+.ag-card__meta {
+  display: flex; gap: var(--space-xs); align-items: center; flex-wrap: wrap;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-dim);
+  margin-bottom: var(--space-sm);
+}
+.ag-card__body {
+  font-size: var(--text-body-sm);
+  line-height: var(--text-body-sm-lh);
+  color: var(--color-ink-soft);
+  margin: 0;
+}
+
+/* 巢狀玻璃：內層要更淡，否則會糊成一團 */
+.ag-glass .ag-glass,
+.ag-panel .ag-card {
+  background-image:
+    linear-gradient(var(--glass-subtle), var(--glass-subtle)),
+    linear-gradient(var(--scrim-glass), var(--scrim-glass));
+}
+
+/* ==========================================================
+   Button
+   ⚠ hover 只加不透明度，不做位移 —— 玻璃是「浮著」不是「彈跳」
+   ========================================================== */
+.ag-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  font-weight: var(--text-ui-w);
+  line-height: var(--text-ui-lh);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;      /* 原站實測 */
+
+  padding: var(--space-md) var(--space-lg);
+  min-height: 44px;               /* 觸控目標 */
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background var(--motion-fast), border-color var(--motion-fast);
+}
+
+.ag-btn:hover {
+  background-image:
+    linear-gradient(var(--glass-strong), var(--glass-strong)),
+    linear-gradient(var(--scrim-glass-strong), var(--scrim-glass-strong));
+}
+.ag-btn:active {
+  background-image:
+    linear-gradient(var(--glass), var(--glass)),
+    linear-gradient(var(--scrim-glass), var(--scrim-glass));
+}
+.ag-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* 主要行動：更實心，確保對比 */
+.ag-btn--primary {
+  /* .60 白膜已經是亮面，不需要暗紗，文字改用深色 inverse。
+     background-color 墊 --surface-solid（白膜疊底色的預算值）：
+       不支援 backdrop-filter 時仍是能讀的面，
+       且稽核工具量得到真底色。實測 ink 對比 8.96（淺）／7.64（暗）。 */
+  background-color: var(--surface-solid);
+  background-image: linear-gradient(var(--glass-solid), var(--glass-solid));
+  border-color: var(--glass-border-strong);
+  color: var(--color-ink-inverse);
+  font-weight: 600;
+}
+.ag-btn--primary:hover {
+  background-color: var(--surface-solid-hover);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75));
+}
+
+/* 幽靈：只有邊框 */
+.ag-btn--ghost {
+  background-image: none;
+  background-color: transparent;
+  border-color: var(--glass-border);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.ag-btn--ghost:hover {
+  background-image:
+    linear-gradient(var(--glass-subtle), var(--glass-subtle)),
+    linear-gradient(var(--scrim-glass), var(--scrim-glass));
+}
+
+.ag-btn--sm {
+  font-size: var(--text-body-sm);
+  padding: var(--space-xs) var(--space-sm);
+  min-height: 32px;
+}
+.ag-btn--block { width: 100%; }
+
+/* ==========================================================
+   Tag
+   ========================================================== */
+.ag-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 var(--space-sm);
+  font-size: var(--text-body-sm);
+  font-weight: 500;
+  line-height: 1;
+  border-radius: var(--radius-pill);
+  background-image:
+    linear-gradient(var(--glass), var(--glass)),
+    linear-gradient(var(--scrim-glass), var(--scrim-glass));
+  border: 1px solid var(--glass-border-subtle);
+  color: var(--color-ink);
+}
+/* 綠色標籤同樣要墊暗紗 —— rgba(42,238,98,.2) 一樣是「提亮的膜」。
+   舊版白字在橘區只有 2.92，補暗紗後 6.74。 */
+.ag-tag--success {
+  background-image:
+    linear-gradient(rgba(42, 238, 98, 0.2), rgba(42, 238, 98, 0.2)),
+    linear-gradient(var(--scrim-glass), var(--scrim-glass));
+  border-color: rgba(42, 238, 98, 0.4);
+}
+.ag-tag--solid {
+  background-color: var(--surface-solid);
+  background-image: linear-gradient(var(--glass-solid), var(--glass-solid));
+  color: var(--color-ink-inverse);
+}
+
+/* ==========================================================
+   Avatar
+   ========================================================== */
+.ag-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  border-radius: var(--radius-pill);
+  background-image:
+    linear-gradient(var(--glass), var(--glass)),
+    linear-gradient(var(--scrim-glass), var(--scrim-glass));
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  color: var(--color-ink);
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  object-fit: cover;
+  overflow: hidden;
+}
+.ag-avatar--lg { width: 56px; height: 56px; font-size: var(--text-body); }
+
+/* ==========================================================
+   Input
+   ========================================================== */
+.ag-input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  color: var(--color-ink);
+  border-radius: var(--radius-md);
+  transition: background var(--motion-fast), box-shadow var(--motion-fast);
+}
+.ag-input::placeholder { color: var(--color-ink-dim); }
+.ag-input:hover {
+  background-image:
+    linear-gradient(var(--glass-strong), var(--glass-strong)),
+    linear-gradient(var(--scrim-glass-strong), var(--scrim-glass-strong));
+}
+.ag-input:focus {
+  outline: none;
+  background-image:
+    linear-gradient(var(--glass-strong), var(--glass-strong)),
+    linear-gradient(var(--scrim-glass-strong), var(--scrim-glass-strong));
+  border-color: var(--color-success);
+  box-shadow: var(--shadow-glow);
+}
+
+.ag-label {
+  display: block;
+  font-size: var(--text-body-sm);
+  font-weight: 500;
+  color: var(--color-ink-soft);
+  margin-bottom: var(--space-2xs);
+}
+
+/* ==========================================================
+   Nav
+   ========================================================== */
+.ag-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-glass);
+}
+.ag-nav a {
+  color: var(--color-ink-soft);
+  text-decoration: none;
+  font-size: var(--text-body-sm);
+  font-weight: 500;
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--radius-sm);
+  transition: color var(--motion-fast), background var(--motion-fast);
+}
+.ag-nav a:hover {
+  color: var(--color-ink);
+  background-image:
+    linear-gradient(var(--glass-subtle), var(--glass-subtle)),
+    linear-gradient(var(--scrim-glass), var(--scrim-glass));
+}
+.ag-nav a[aria-current="page"] {
+  color: var(--color-ink);
+  background-image:
+    linear-gradient(var(--glass), var(--glass)),
+    linear-gradient(var(--scrim-glass), var(--scrim-glass));
+}
+
+/* ==========================================================
+   Breadcrumb
+   ========================================================== */
+.ag-breadcrumb {
+  display: flex; align-items: center; gap: var(--space-xs);
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-dim);
+}
+.ag-breadcrumb ol {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; align-items: center; gap: var(--space-xs); flex-wrap: wrap;
+}
+.ag-breadcrumb a {
+  color: var(--color-ink-soft);
+  text-decoration: none;
+  transition: color var(--motion-fast);
+}
+.ag-breadcrumb a:hover { color: var(--color-ink); text-decoration: underline; }
+.ag-breadcrumb__sep { color: var(--color-ink-dim); }
+
+/* ==========================================================
+   CodeBlock
+   ⚠ 程式碼區塊要用較實心的底，否則字會和背景糊在一起
+   ========================================================== */
+.ag-code {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-glass);
+  border: 1px solid var(--glass-border);
+  margin: var(--space-xl) 0;
+}
+.ag-code__bar {
+  display: flex; align-items: center; gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  background-image:
+    linear-gradient(var(--glass), var(--glass)),
+    linear-gradient(var(--scrim-glass), var(--scrim-glass));
+  border-bottom: 1px solid var(--glass-border-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-soft);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+}
+.ag-code pre {
+  margin: 0;
+  padding: var(--space-md);
+  /* 深色底，程式碼才讀得到。疊在玻璃層之上，合成後白字對比 8.36~11.49 */
+  background-color: rgba(0, 0, 0, 0.25);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  line-height: var(--text-code-lh);
+  font-weight: var(--text-code-w);
+  color: var(--color-ink);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+}
+/* ⚠ 高亮色是依「合成後的 code 底色」反推的，不是隨手挑的。
+   舊版 keyword 用 #FF9EC4，在最亮的橘區只有 4.36（不到 AA）；
+   改成 #FFBFD8 後 5.46。四個色在四個停駐點上全部 ≥4.5。 */
+.ag-code .k { color: var(--code-keyword); }
+.ag-code .s { color: var(--code-string); }
+.ag-code .n { color: var(--code-number); }
+.ag-code .c { color: var(--color-ink-dim); }
+.ag-code .f { color: var(--code-fn); }
+
+/* ==========================================================
+   ⚠ 效能警告
+
+   backdrop-filter 非常吃 GPU。同一個畫面疊三層以上會明顯掉幀，
+   行動裝置更嚴重。
+
+   建議：
+     - 同一視窗內的玻璃層控制在 3 個以內
+     - 巢狀玻璃最多 2 層
+     - 大面積玻璃（如全頁遮罩）用 --blur-subtle
+   ========================================================== */
+
+@media (max-width: 640px) {
+  .ag-panel { padding: var(--space-lg); border-radius: var(--radius-lg); }
+  .ag-nav { border-radius: var(--radius-lg); }
+}

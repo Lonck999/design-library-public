@@ -1,0 +1,19 @@
+/* ══════════════════════════════════════════════════════════════
+   Spring Ladder — 單一入口
+   拆解自 airbnb.com 首頁（＋搜尋結果頁的地圖標記），擷取 2026-11-12。
+   風格分類 spring-eased —— 第 2 份。
+
+   > 速度與回彈各是一根軸；曲線和時長是同一組彈簧參數算出來的一對。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css       原站 --palette-*（hof／foggy／deco／rausch…）
+   2. tokens/scale.css        系統字堆疊（Airbnb Cereal 不散布，見 .no-webfonts）、圓角、尺寸
+   3. tokens/spring.css       🔴 本份識別度：20 條彈簧取樣 linear()＋成對時長（腳本產生，逐字取自原站）
+   4. components/layout.css   搜尋膠囊、地圖標記、切換開關、頁首（靜態外觀）
+   5. tokens/motion.css       🔴 動作：只讀 spring.css，雙閘門（reduced-motion＋update）（必須最後）
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/spring.css");
+@import url("components/layout.css");
+@import url("tokens/motion.css");

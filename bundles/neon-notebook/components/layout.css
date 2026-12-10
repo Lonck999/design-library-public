@@ -1,0 +1,183 @@
+/* ==========================================================================
+   neon-notebook — 版面
+   拆解自 nerdy.dev，擷取於 2026-09-17 CST。
+
+   原站 probe-responsive 回報 `no-effective-breakpoint`：
+   找到 3 組 @media（767.98 / 768 / 1024）但首屏無可量測變化。
+   實測 390 / 768 / 1440 三個寬度的 main 都是 100% 寬、overflow 0%。
+
+   ⚠ 這不是「沒做 RWD」，是**用容器查詢與流體單位做的**：
+   原站 .BlogDetail 的換欄條件是 `@container cq-document-vi (inline-size >= 1280px)`，
+   不是視窗寬度。所以量視窗斷點當然量不到 —— 那是量錯了東西，不是站有問題。
+   本 bundle 沿用容器查詢。
+   ========================================================================== */
+
+/* --- 文件容器：讓內部的容器查詢有對象 ------------------------------------ */
+.nn-doc {
+  container-type: inline-size;
+  container-name: nn-doc;
+}
+
+/* --- 頁面骨架 ------------------------------------------------------------ */
+.nn-page {
+  background: var(--nn-bg-page);
+  color: var(--nn-ink-body);
+  font-family: var(--nn-font-sans);
+  font-size: var(--nn-text-3);
+  font-weight: var(--nn-weight-thin);
+  line-height: var(--nn-leading-body);
+  letter-spacing: var(--nn-tracking-body);
+  margin: 0;
+  min-block-size: 100%;
+  accent-color: var(--nn-accent);
+  caret-color: var(--nn-accent);
+  scrollbar-color: var(--nn-border-strong) transparent;
+}
+
+/* --- 導覽列（sticky，配合 motion.css 的 .nn-head 收合）------------------- */
+.nn-nav {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--nn-layer-2);
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: var(--nn-space-3);
+  block-size: var(--nn-nav-height);
+  padding-inline: var(--nn-inline-gutter);
+  /* ⚠ 原站設 pointer-events: none 讓導覽列不擋住下面的內容，
+     只有裡面的連結恢復可點。細節但很關鍵 —— 這條 sticky 橫跨整個畫面寬度。 */
+  pointer-events: none;
+}
+.nn-nav > * { pointer-events: auto; }
+
+/* --- 首頁：單欄，內容置中 ------------------------------------------------ */
+.nn-home {
+  max-inline-size: var(--nn-home-max);
+  margin-inline: auto;
+  padding-inline: var(--nn-inline-gutter);
+  padding-block-end: var(--nn-space-fluid-5);
+}
+
+/* --- 文章頁：單欄 → 寬螢幕時三欄（中間內容，右側目錄）-------------------- */
+.nn-article {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--nn-space-8);
+  place-items: start;
+  max-inline-size: var(--nn-content-max);
+  margin-inline: auto;
+  padding-inline: var(--nn-inline-gutter);
+  padding-block-end: var(--nn-space-fluid-4);
+  /* 🔴 捲動驅動的動畫常常會讓元素暫時超出容器（scale(5) 的那個尤其）。
+     overflow-x: clip 擋住橫向捲軸，但**不會**建立新的捲動容器
+     —— 用 hidden 的話會讓 sticky 與 scroll timeline 失效。 */
+  overflow-x: clip;
+}
+
+@container nn-doc (inline-size >= 1280px) {
+  .nn-article {
+    grid-template-columns: var(--nn-measure-1) minmax(0, 45rem) var(--nn-measure-1);
+    max-inline-size: max-content;
+    margin-block-start: var(--nn-space-10);
+  }
+  .nn-article > .nn-toc { grid-column: 3; }
+  .nn-article > :not(.nn-toc) { grid-column: 2; }
+}
+
+/* --- 目錄（sticky 側欄）-------------------------------------------------- */
+.nn-toc {
+  position: sticky;
+  inset-block-start: calc(var(--nn-nav-height) + var(--nn-space-3));
+  align-self: start;
+  display: none;                    /* 窄螢幕不顯示 */
+  font-size: var(--nn-text-1);
+  line-height: var(--nn-leading-tight);
+}
+@container nn-doc (inline-size >= 1280px) {
+  .nn-toc { display: grid; gap: var(--nn-space-2); }
+}
+
+.nn-toc__item {
+  display: flex;
+  align-items: center;
+  opacity: 0.5;
+  padding-inline-start: 2ch;
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.2s var(--nn-ease-3);
+}
+.nn-toc__item:is(:hover, :focus-visible) { opacity: 1; }
+.nn-toc__item--sub { margin-inline-start: var(--nn-space-3); }
+
+/* --- 貼文列表 ------------------------------------------------------------ */
+.nn-list {
+  display: grid;
+  gap: var(--nn-space-7);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* --- 卡片 ---------------------------------------------------------------- */
+.nn-card {
+  display: grid;
+  gap: var(--nn-space-2);
+  padding: var(--nn-space-5);
+  border-radius: var(--nn-radius-3);
+  background: var(--nn-bg-raised);
+  border: 1px solid var(--nn-border);
+}
+
+/* --- 圖文區塊 ------------------------------------------------------------ */
+.nn-figure { margin: 0; display: grid; gap: var(--nn-space-2); }
+.nn-figure img {
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--nn-radius-5);
+  box-shadow: var(--nn-shadow-5);
+}
+.nn-figure figcaption {
+  font-size: var(--nn-text-1);
+  color: var(--nn-ink-subtle);
+}
+
+/* --- 頁尾 ---------------------------------------------------------------- */
+.nn-footer {
+  display: grid;
+  gap: var(--nn-space-5);
+  padding-block: var(--nn-space-9);
+  padding-inline: var(--nn-inline-gutter);
+  max-inline-size: var(--nn-home-max);
+  margin-inline: auto;
+  border-block-start: 1px solid var(--nn-border);
+}
+
+/* --- 橫向時間軸（窄螢幕用 scroll-snap）-----------------------------------
+   ⚠ scroll-snap-type 是 Baseline wide（見 css-support-check），
+   跟上面那些 Chromium-only 的機制不同，不需要 @supports。 */
+.nn-timeline {
+  display: flex;
+  gap: var(--nn-space-6);
+  overflow-x: auto;
+  padding-block: var(--nn-space-2);
+  padding-inline: var(--nn-inline-gutter);
+  scroll-padding-inline: var(--nn-inline-gutter);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  font-variant-numeric: tabular-nums;
+  list-style: none;
+  margin: 0;
+}
+.nn-timeline > * { scroll-snap-align: start; flex: none; }
+
+@container nn-doc (inline-size >= 1280px) {
+  .nn-timeline {
+    display: grid;
+    gap: var(--nn-space-2);
+    overflow-x: hidden;
+    text-align: end;
+    scroll-snap-type: none;
+  }
+}

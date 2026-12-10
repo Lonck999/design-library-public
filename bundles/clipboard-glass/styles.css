@@ -1,0 +1,50 @@
+/**
+ * clipboard-glass / styles.css
+ * ============================
+ * 統一入口
+ */
+
+@import "tokens/fonts.css";
+@import "tokens/colors.css";
+@import "tokens/typography.css";
+@import "tokens/spacing.css";
+@import "tokens/glass-effects.css";
+
+/* Reset baseline */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: var(--line-height-normal);
+  color: var(--color-page-ink);
+  background: var(--color-page-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 標題預設 */
+h1 { @extend .cg-h1; }
+h2 { @extend .cg-h2; }
+h3 { @extend .cg-h3; }
+h4 { @extend .cg-h4; }
+
+/* 連結 */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+/* 選取 */
+::selection {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}

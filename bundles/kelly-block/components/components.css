@@ -1,0 +1,371 @@
+/* ==========================================================
+   Kelly Block — 元件
+
+   命名空間：.kb-*
+   雙寫選擇器（.kb-btn 與 [data-comp="button"]）是為了讓
+   design-library 的驗證探針頁抓得到。
+   ========================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ==========================================================
+   Button
+
+   🔴 這是整套系統最有識別度的元件。
+
+   它的預設狀態**看起來像一段加了底線的文字**：
+   沒有底色、沒有邊框、沒有圓角。
+   hover 時整塊變成螢光綠、文字轉黑 —— 色塊是「長出來」的。
+
+   這個「靜止像文字、觸碰才變色塊」就是這套系統的互動語彙。
+   ========================================================== */
+
+.kb-btn,
+[data-comp="button"] {
+  background: none;
+  border: none;
+  border-radius: 0;              /* 🔴 零圓角，不可改 */
+  box-shadow: none;              /* 🔴 零陰影，不可改 */
+  padding: 0.5rem 0.4375rem;
+  font-family: var(--kb-font-display);
+  font-weight: var(--kb-weight);
+  font-stretch: var(--kb-font-stretch);
+  font-optical-sizing: auto;
+  font-size: var(--kb-size-button);
+  line-height: 1;
+  letter-spacing: var(--kb-ls-body);
+  color: var(--kb-text-color);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--kb-transition);
+}
+
+/* 底線是 ::after 偽元素畫的，左右各內縮 2px。
+   ⚠ 為什麼不用 text-decoration：它縮不進去。
+      這 2px 讓底線比文字短一點點，看起來像手工排的。 */
+.kb-btn .kb-btn__text,
+[data-comp="button"] .kb-btn__text { position: relative; }
+
+.kb-btn .kb-btn__text::after,
+[data-comp="button"] .kb-btn__text::after {
+  content: "";
+  position: absolute;
+  left: 0.125rem;
+  bottom: 0;
+  width: calc(100% - 0.25rem);
+  border-bottom: 1px solid var(--kb-text-color);
+}
+
+/* 🔴 整塊亮起：底色、文字、底線三者同時換 */
+.kb-btn:not([aria-disabled="true"]):hover,
+.kb-btn:not([aria-disabled="true"]):active,
+[data-comp="button"]:not([aria-disabled="true"]):hover,
+[data-comp="button"]:not([aria-disabled="true"]):active {
+  background: var(--kb-active-btn-bg-color);
+  color: var(--kb-active-btn-text-color);
+}
+.kb-btn:not([aria-disabled="true"]):hover .kb-btn__text::after,
+.kb-btn:not([aria-disabled="true"]):active .kb-btn__text::after,
+[data-comp="button"]:not([aria-disabled="true"]):hover .kb-btn__text::after {
+  border-color: var(--kb-active-btn-text-color);
+}
+
+/* 主要按鈕：靜止就是實心色塊。
+   ⚠ 顏色隨所在區塊自動翻轉（黑區塊裡是灰白底黑字，綠區塊裡是黑底灰白字），
+      不需要傳任何參數 —— 它讀的是區塊宣告的變數。 */
+.kb-btn--primary,
+[data-comp="button-primary"] {
+  background: var(--kb-primary-btn-bg-color);
+  color: var(--kb-primary-btn-text-color);
+}
+.kb-btn--primary .kb-btn__text::after,
+[data-comp="button-primary"] .kb-btn__text::after { content: none; }
+
+.kb-btn--secondary,
+[data-comp="button-secondary"] {
+  background: var(--kb-secondary-btn-bg-color);
+  color: var(--kb-secondary-btn-text-color);
+}
+.kb-btn--secondary .kb-btn__text::after,
+[data-comp="button-secondary"] .kb-btn__text::after { content: none; }
+
+.kb-btn[aria-disabled="true"],
+[data-comp="button"][aria-disabled="true"] {
+  background: var(--kb-disabled-btn-bg-color);
+  color: var(--kb-disabled-btn-text-color);
+  cursor: not-allowed;
+}
+.kb-btn[aria-disabled="true"] .kb-btn__text::after { border-color: currentColor; }
+
+/* ==========================================================
+   IconButton —— 全站唯一的圓角
+   ========================================================== */
+
+.kb-icon-btn,
+[data-comp="icon-button"] {
+  appearance: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  margin: 0;
+  background: var(--kb-bg-color);
+  color: var(--kb-text-color);
+  border: 1px solid var(--kb-border-color);
+  border-radius: 50%;            /* ⚠ 整套系統唯一的例外 */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: var(--kb-transition);
+}
+
+/* 🔴 它的 hover 邏輯與一般按鈕**相反**：
+   一般按鈕是「填滿綠色」，圖示按鈕是「描邊變綠、底色不動」。
+   因為它只有 28px，填滿會變成一個看不出是什麼的綠點。 */
+.kb-icon-btn:hover,
+[data-comp="icon-button"]:hover {
+  color: var(--kb-kelly);
+  border-color: var(--kb-kelly);
+}
+
+/* ==========================================================
+   Panel —— 資訊面板
+
+   原站 hero 上那塊黑色面板。它沒有圓角也沒有陰影，
+   純粹靠「黑色壓在螢光綠上」浮出來。
+
+   🔴 Panel 不吃區塊變數，它自己就是一個「反相色塊」。
+
+   為什麼（2026-09-10 截圖驗證後修正）：
+   原本寫 background: var(--kb-bg-color)，於是 Panel 跟它所在的區塊同色，
+   整塊消失在背景裡 —— 而這套系統唯一的分層手段就是換色塊，
+   一個「跟背景同色的面板」等於沒有面板。
+
+   Panel 的職責是「在任何區塊上都要浮出來」，
+   所以它固定用黑底灰白字；只有在黑區塊裡才反過來用白底。
+   ========================================================== */
+
+.kb-panel,
+[data-comp="panel"] {
+  background: #000000;
+  color: #E2E2E2;
+  --kb-text-color: #E2E2E2;
+  --kb-text-color-tinted: #A1A1A1;
+  --kb-border-color: rgba(255, 255, 255, 0.24);
+  --kb-primary-btn-bg-color: #E2E2E2;
+  --kb-primary-btn-text-color: #000000;
+  --kb-bg-color: #000000;
+  --kb-focus-color: #24CB71;
+  border-radius: 0;
+  box-shadow: none;
+  padding: var(--kb-space-lg);
+  max-width: 46rem;
+}
+
+/* 黑區塊裡的 Panel 要反過來，否則它跟區塊同色又消失了 */
+[data-scheme="black"] .kb-panel,
+[data-scheme="black"] [data-comp="panel"] {
+  background: #FFFFFF;
+  color: #000000;
+  --kb-text-color: #000000;
+  --kb-text-color-tinted: #5C5C5C;
+  --kb-border-color: rgba(0, 0, 0, 0.16);
+  --kb-primary-btn-bg-color: #000000;
+  --kb-primary-btn-text-color: #E2E2E2;
+  --kb-bg-color: #FFFFFF;
+  --kb-focus-color: #000000;
+}
+
+.kb-panel__body {
+  font-size: var(--kb-size-body);
+  line-height: var(--kb-lh-body);
+  letter-spacing: var(--kb-ls-body);
+  margin: 0 0 var(--kb-space-lg);
+}
+
+/* ==========================================================
+   Row —— 面板內的條目列
+
+   ⚠ 這是原站唯一使用邊框的地方，而且只有上邊框（分隔用），
+     不是把東西框起來。整套系統沒有任何「四邊都有框」的元件。
+   ========================================================== */
+
+.kb-row,
+[data-comp="row"] {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--kb-space-lg);
+  padding-block: var(--kb-space-md);
+  border-top: 1px solid var(--kb-border-color);
+  background: var(--kb-bg-color);
+  color: var(--kb-text-color);
+  border-radius: 0;
+  text-decoration: none;
+  transition: var(--kb-transition);
+}
+
+.kb-row__title {
+  font-family: var(--kb-font-display);
+  font-size: var(--kb-size-button);
+  font-stretch: var(--kb-font-stretch);
+  font-weight: var(--kb-weight);
+  line-height: 1;
+  letter-spacing: var(--kb-ls-body);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.kb-row__meta {
+  font-size: var(--kb-size-caption);
+  line-height: var(--kb-lh-tight);
+  letter-spacing: var(--kb-ls-caption);
+  color: var(--kb-text-color-tinted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+a.kb-row:hover,
+a[data-comp="row"]:hover {
+  color: var(--kb-kelly);
+}
+
+/* ==========================================================
+   Tag
+   ========================================================== */
+
+.kb-tag,
+[data-comp="tag"] {
+  display: inline-block;
+  background: var(--kb-kelly);
+  color: #000000;                /* 🔴 綠底一律黑字，寫死不吃變數 */
+  border-radius: 0;
+  padding: var(--kb-space-xs) var(--kb-space-sm);
+  font-size: var(--kb-size-caption);
+  line-height: var(--kb-lh-tight);
+  letter-spacing: var(--kb-ls-caption);
+  text-transform: uppercase;
+}
+
+.kb-tag--outline {
+  background: transparent;
+  color: var(--kb-text-color);
+  box-shadow: inset 0 0 0 1px var(--kb-border-color);
+}
+
+/* ==========================================================
+   Field —— 表單
+   ========================================================== */
+
+.kb-field, [data-comp="field"] { display: block; margin-bottom: var(--kb-space-lg); }
+
+.kb-field__label {
+  display: block;
+  font-size: var(--kb-size-caption);
+  line-height: var(--kb-lh-tight);
+  letter-spacing: var(--kb-ls-caption);
+  text-transform: uppercase;
+  margin-bottom: var(--kb-space-sm);
+}
+
+.kb-field__input {
+  width: 100%;
+  background: var(--kb-form-input-bg-color);
+  color: var(--kb-text-color);
+  border: none;
+  border-bottom: 1px solid var(--kb-border-color);
+  border-radius: 0;
+  padding: var(--kb-space-md);
+  font-family: var(--kb-font-body);
+  font-size: var(--kb-size-body);
+  font-stretch: var(--kb-font-stretch);
+  letter-spacing: var(--kb-ls-body);
+  transition: var(--kb-transition);
+}
+.kb-field__input::placeholder { color: var(--kb-text-color-tinted); }
+.kb-field__input:focus {
+  outline: none;
+  border-bottom-color: var(--kb-kelly);
+}
+.kb-field__error {
+  display: block;
+  margin-top: var(--kb-space-sm);
+  font-size: var(--kb-size-caption);
+  color: var(--kb-danger-color);
+}
+
+/* ==========================================================
+   Marquee —— 跑馬燈條
+
+   ⚠ 原站沒有這個元件。補的理由：這套系統靠色塊分層，
+     區塊與區塊之間缺少一個「窄的、有節奏的」過渡元素，
+     全部都是滿屏色塊時會顯得單調。
+
+   ⚠ 它是這個 bundle 裡唯一有持續動畫的東西 ——
+     所以 prefers-reduced-motion 時必須完全停止（見下方），
+     而不是加速播完。
+   ========================================================== */
+
+.kb-marquee, [data-comp="marquee"] {
+  background: var(--kb-kelly);
+  color: #000000;
+  overflow: hidden;
+  white-space: nowrap;
+  padding-block: var(--kb-space-sm);
+  border-radius: 0;
+}
+.kb-marquee__track {
+  display: inline-block;
+  animation: kb-marquee-scroll 24s linear infinite;
+}
+.kb-marquee__track > span { padding-inline: var(--kb-space-lg); }
+
+@keyframes kb-marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-marquee__track { animation: none; }
+  /* 停下來時內容仍在畫面內（transform 是 0），不會消失 */
+}
+
+/* ==========================================================
+   焦點樣式
+
+   ⚠ 綠色焦點框在綠色區塊上會消失 —— 原站沒處理這個情況。
+     這裡靠 --kb-focus-color 解決：綠區塊裡它是黑色（見 colors.css）。
+   ========================================================== */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+.kb-btn:focus-visible,
+.kb-icon-btn:focus-visible,
+[data-comp="button"]:focus-visible {
+  outline: 2px solid var(--kb-focus-color);
+  outline-offset: 0.125rem;
+}
+
+/* ==========================================================
+   Skip link（可及性）
+   ========================================================== */
+
+.kb-skip-link {
+  position: absolute;
+  left: -9999px;
+  background: #000000;
+  color: #E2E2E2;
+  padding: var(--kb-space-md);
+  z-index: 100;
+}
+.kb-skip-link:focus {
+  left: var(--kb-space-md);
+  top: var(--kb-space-md);
+}

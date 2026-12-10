@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Quest — 課程首頁</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+</head>
+<body>
+
+<div id="top"></div>
+<div id="hero"></div>
+
+<!-- 學習進度：登入後的儀表板區塊 -->
+<section class="pq-section--tight">
+  <div class="pq-container">
+    <div class="pq-panel pq-rise">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px">
+          <div class="pq-label">CURRENT QUEST</div>
+          <h3 class="pq-h3" style="margin-top:6px">Python 入門 · 第 7 天</h3>
+          <div style="margin-top:12px" id="prog"></div>
+        </div>
+        <div class="kit-row" id="stats" style="display:flex;gap:12px;flex-wrap:wrap"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 課程列表 -->
+<section class="pq-section">
+  <div class="pq-container">
+    <h2 class="pq-h2">CHOOSE YOUR PATH</h2>
+    <div style="margin-top:20px" id="chips"></div>
+    <div style="margin-top:24px" id="grid"></div>
+  </div>
+</section>
+
+<!-- 特色說明 -->
+<section class="pq-section" style="background:var(--color-surface)">
+  <div class="pq-container">
+    <div class="pq-grid pq-stagger" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+      <div>
+        <span class="pq-dot"></span>
+        <h3 class="pq-h3" style="margin-top:12px">每天一題</h3>
+        <p class="pq-text" style="margin-top:8px">
+          不用排出整個下午。一題 15 分鐘，重點是不要斷。
+        </p>
+      </div>
+      <div>
+        <span class="pq-dot"></span>
+        <h3 class="pq-h3" style="margin-top:12px">寫得出來才算</h3>
+        <p class="pq-text" style="margin-top:8px">
+          沒有選擇題。每一關都要真的把程式跑起來。
+        </p>
+      </div>
+      <div>
+        <span class="pq-dot"></span>
+        <h3 class="pq-h3" style="margin-top:12px">看得到進度</h3>
+        <p class="pq-text" style="margin-top:8px">
+          連續天數、經驗值、徽章——知道自己走到哪裡了。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 註冊 -->
+<section class="pq-section">
+  <div class="pq-container" style="text-align:center">
+    <span class="pq-rainbow pq-h2">READY PLAYER ONE?</span>
+    <p class="pq-text" style="margin:16px auto 0;max-width:36rem">
+      免費開始，不用信用卡。第一關永遠是免費的。
+    </p>
+    <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <div style="max-width:280px;flex:1;min-width:220px" id="email"></div>
+      <span id="cta"></span>
+    </div>
+  </div>
+</section>
+
+<footer style="border-top:1px solid var(--color-border);padding:32px 0">
+  <div class="pq-container"
+       style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <span class="pq-label">PIXEL QUEST</span>
+    <span class="pq-small">拆解自 codedex.io</span>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var P = window.PixelQuest;
+  var $ = function (s) { return document.querySelector(s); };
+
+  $('#top').innerHTML = P.Topbar({
+    brand: 'PIXEL QUEST',
+    links: [{ text: 'Courses' }, { text: 'Projects' }, { text: 'Community' }],
+    action: { text: 'Sign Up' }
+  });
+
+  /* ⚠ sky 版 hero：用 CSS 漸層做出色階分明的天空，
+     不需要圖片也有像素風的味道 */
+  $('#hero').innerHTML = P.Hero({
+    sky: true,
+    kicker: 'LEARN TO CODE',
+    title: 'START YOUR ADVENTURE',
+    text: '每天一題，30 天寫出第一個程式。不用先讀完一本書。',
+    action: { text: 'START FREE', variant: 'gold' }
+  });
+
+  $('#prog').innerHTML = P.Progress({ value: 7, total: 30 });
+
+  $('#stats').innerHTML =
+      P.Stat({ value: '1,240', label: 'XP' })
+    + P.Stat({ value: '7', label: 'Day Streak' })
+    + P.Stat({ value: '3', label: 'Badges' });
+
+  $('#chips').innerHTML = P.Chips([
+    { text: 'All', selected: true }, { text: 'Python' },
+    { text: 'JavaScript' }, { text: 'Web' }, { text: 'Data' }
+  ]);
+
+  $('#grid').innerHTML = P.Grid([
+    P.Card({ title: 'Python 入門', desc: '從變數到函式，30 天打好基礎。',
+             level: 'Beginner', meta: '30 EXERCISES' }),
+    P.Card({ title: 'JavaScript 30 天', desc: '每天一個小專案，做完就會了。',
+             level: 'Intermediate', meta: '30 PROJECTS' }),
+    P.Card({ title: 'Git 版本控制', desc: '分支、合併、衝突處理，一次搞懂。',
+             level: 'Beginner', meta: '12 LESSONS' }),
+    P.Card({ title: '演算法基礎', desc: '排序、搜尋、複雜度分析。',
+             level: 'Advanced', meta: '24 LESSONS' }),
+    P.Card({ title: 'HTML & CSS', desc: '做出第一個能上線的網頁。',
+             level: 'Beginner', meta: '20 LESSONS' }),
+    P.Card({ title: 'SQL 查詢', desc: '從資料庫問出你想知道的事。',
+             level: 'Intermediate', meta: '18 LESSONS' })
+  ]);
+
+  $('#email').innerHTML = P.Input({ type: 'email', placeholder: 'your@email.com' });
+  $('#cta').innerHTML = P.Button({ text: 'JOIN', variant: 'gold' });
+
+  P.theme.restore();
+  P.initChips();
+  P.initMotion();
+})();
+</script>
+</body>
+</html>

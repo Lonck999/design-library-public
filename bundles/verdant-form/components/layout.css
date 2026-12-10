@@ -1,0 +1,227 @@
+/* Verdant Form — 版面
+ * 來源：matcha.mizu.sh 實測（captures/matcha-css/responsive.json，2026-09-27）
+ *
+ * 🔴 斷點實測只有三個，而且**都是 min-width**（原站沒有任何 max-width 查詢）：
+ *      544px  → 導覽由縱向改橫向
+ *      960px  → 側欄出現（容器佔比 95% → 69%）
+ *      1280px → 第二個側欄出現（69% → 59%）
+ *    見 captures/matcha-css/responsive.json 的 effectiveBreakpoints。
+ *
+ * 🔴 這三個斷點的共同特徵：**換的是「有幾欄」，不是「字多大」**。
+ *    字級在三個斷點上完全不變（實測 snapshot 的 h1 在 390 與 1440 同值）。
+ *    → 這套 RWD 的主張是「內容不變，容器讓位」。
+ *    ⚠ 不要「順手」加 clamp() 字級 —— 那是 fluid-intrinsic 分類的題目。
+ */
+
+.vf-container {
+  max-width: var(--vf-content-width);
+  padding: 0 var(--vf-space-xl);
+  margin: 0 auto;
+}
+
+body {
+  max-width: var(--vf-content-width);
+  padding: 0 var(--vf-space-xl);
+  margin: 0 auto;
+  background: var(--vf-bg-default);
+  color: var(--vf-default);
+  font-family: var(--vf-font-ui);
+  font-size: var(--vf-text-body);
+  line-height: var(--vf-lh-body);
+}
+
+header, main { margin: 0 0 var(--vf-space-l); }
+footer { text-align: right; }
+
+section {
+  max-width: var(--vf-content-width);
+  margin: 0 auto var(--vf-space-2xl);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   .vf-layout —— grid-template-areas 版面
+   ────────────────────────────────────────────────────────────── */
+
+/* 🔴 用具名區域而不是 nth-child：
+ *   加一個側欄時只要改 areas 字串，不必重算每個子元素的欄位序號。 */
+.vf-layout {
+  display: grid;
+  max-width: none;
+  padding: 0 var(--vf-space-xl);
+  column-gap: var(--vf-space-xl);
+  grid-template-areas:
+    "header"
+    "aside1"
+    "main"
+    "footer";
+  grid-template-rows: auto 1fr auto;
+}
+
+.vf-layout > header:first-of-type { grid-area: header; }
+.vf-layout > main:only-of-type    { grid-area: main; }
+.vf-layout > footer:last-of-type  { grid-area: footer; overflow: auto; }
+
+.vf-layout > header:first-of-type,
+.vf-layout > footer:last-of-type {
+  display: flex;
+  height: max-content;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--vf-space-s);
+  margin-bottom: 0;
+  background: var(--vf-bg-contrast);
+  color: var(--vf-bg-default);
+}
+
+.vf-layout > header:first-of-type {
+  position: sticky;
+  z-index: 200;
+  top: 0;
+  height: var(--vf-header-height);
+  white-space: nowrap;
+}
+
+.vf-layout > aside {
+  display: none;
+  padding: 0;
+  border-left: none;
+  margin: 0;
+}
+
+.vf-layout > aside > nav:only-child {
+  position: sticky;
+  top: var(--vf-header-height);
+  overflow: auto;
+  max-height: calc(100vh - var(--vf-header-height));
+  box-sizing: border-box;
+  padding: var(--vf-space-s);
+  margin: 0;
+}
+
+/* 544px：導覽由縱向改橫向 */
+@media (min-width: 544px) {
+  .vf-nav-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-bottom: var(--vf-border) solid var(--vf-bd-muted);
+  }
+}
+
+/* 960px：第一個側欄出現 */
+@media (min-width: 960px) {
+  .vf-layout:has(> aside:nth-of-type(1)) {
+    padding-left: 0;
+    grid-template-areas:
+      "header header"
+      "aside1 main"
+      "footer footer";
+    grid-template-columns: minmax(0, 0.4fr) 1fr;
+    grid-template-rows: auto 1fr auto;
+  }
+  .vf-layout > aside:nth-of-type(1) {
+    display: block;
+    grid-area: aside1;
+  }
+}
+
+/* 1280px：第二個側欄出現。
+ * 🔴 注意 960 與 1280 的 grid-template-columns 不是等比放大 ——
+ *   側欄從 0.4fr 收成 0.3fr，因為主欄需要的是「一個舒服的行長」，
+ *   多出來的寬度不該全部給側欄。 */
+@media (min-width: 1280px) {
+  .vf-layout:has(> aside:nth-of-type(1)) {
+    grid-template-areas:
+      "header header header"
+      "aside1 main   ."
+      "footer footer footer";
+    grid-template-columns: minmax(0, 0.3fr) 1fr minmax(0, 0.3fr);
+  }
+  .vf-layout:has(> aside:nth-of-type(2)) {
+    padding-right: 0;
+    grid-template-areas:
+      "header header header"
+      "aside1 main   aside2"
+      "footer footer footer";
+  }
+  .vf-layout > aside:nth-of-type(2) {
+    display: block;
+    grid-area: aside2;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   標題與內文流
+   ────────────────────────────────────────────────────────────── */
+
+h1, h2, h3, h4, h5, h6 {
+  border-bottom: var(--vf-border) solid transparent;
+  margin: 0 0 var(--vf-space-l);
+  line-height: var(--vf-lh-title);
+  font-family: var(--vf-font-ui);
+  font-weight: var(--vf-weight-bold);
+}
+
+h1 { font-size: var(--vf-text-h1); }
+h2 { font-size: var(--vf-text-h2); }
+h3 { font-size: var(--vf-text-h3); }
+h4 { font-size: var(--vf-text-h4); }
+h5 { font-size: var(--vf-text-h5); }
+h6 { font-size: var(--vf-text-h6); color: var(--vf-muted); }
+
+/* 🔴 h1/h2 的底線是「章節分隔」而不是裝飾，所以
+ *   當它是 header/article 的第一個子元素時要拿掉
+ *   （那時它是標題列，上面已經有容器的邊界了）。 */
+:not(:is(dialog, article, body) > header:first-child) > :is(h1, h2) {
+  border-color: var(--vf-bd-muted);
+}
+:is(h1, h2, h3, h4, h5, h6):last-child { margin-bottom: 0; }
+
+p, pre { margin: 0 auto var(--vf-space-l); }
+:is(p, pre):last-child { margin-bottom: 0; }
+
+pre {
+  position: relative;
+  overflow: auto;
+  padding: var(--vf-space-l);
+  border-radius: var(--vf-radius);
+  background: var(--vf-bg-muted);
+  font-family: var(--vf-font-mono);
+  font-size: 0.85rem;
+  line-height: var(--vf-lh-code);
+}
+pre > code {
+  overflow: visible;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-size: inherit;
+}
+
+dl, ol, ul { padding-left: var(--vf-space-2xl); margin: 0 0 var(--vf-space-l); }
+li > :is(ul, ol, dl) { margin: 0; }
+dt { margin: var(--vf-space-l) 0 0; font-weight: var(--vf-weight-label); }
+dd { padding: 0 var(--vf-space-l); margin: 0 0 var(--vf-space-l); }
+
+hr {
+  overflow: visible;
+  height: 0.25em;
+  box-sizing: content-box;
+  padding: 0;
+  border: 0;
+  margin: 1.5em 0;
+  background: var(--vf-bd-muted);
+}
+
+::selection {
+  background: var(--vf-bg-accent);
+  color: var(--vf-accent);
+}
+
+/* 🔴 長字串斷行：表單的錯誤訊息常常是 API 回傳的長字串，
+ *   沒有這條會把 label 撐爆版面。 */
+abbr, button, code, dd, dt, figcaption,
+h1, h2, h3, h4, h5, h6, legend, li, p, var {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}

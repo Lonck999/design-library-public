@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<title>中文手寫字體實測</title>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@300;400;700&family=Zhi+Mang+Xing&family=Long+Cang&family=Ma+Shan+Zheng&family=Caveat:wght@400;600;700&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body { background:#FDFBF5; color:#2B2622; font-family:system-ui; padding:32px; margin:0; }
+  h2 { font-size:14px; letter-spacing:.06em; color:#8A7F72; margin:34px 0 10px;
+       text-transform:uppercase; }
+  .s { font-size:30px; line-height:1.7; margin:6px 0; }
+  .lab { font-size:11px; color:#8A7F72; }
+  .ref { font-family:system-ui; }
+  .wk  { font-family:'LXGW WenKai TC',cursive; }
+  .zmx { font-family:'Zhi Mang Xing',cursive; }
+  .lc  { font-family:'Long Cang',cursive; }
+  .msz { font-family:'Ma Shan Zheng',cursive; }
+  .cav { font-family:'Caveat',cursive; }
+  .gae { font-family:'Gaegu',cursive; }
+  .box { border:1px solid #E4DED2; padding:14px 18px; margin-bottom:10px; background:#FFFDF7; }
+  .w { display:flex; gap:16px; flex-wrap:wrap; }
+  table { border-collapse:collapse; font-size:13px; margin-top:8px; }
+  td,th { border:1px solid #E4DED2; padding:6px 10px; text-align:left; }
+</style>
+</head>
+<body>
+
+<h2>基準：系統字（用來比對有沒有 fallback）</h2>
+<div class="box"><div class="s ref">繁體中文測試：設計系統與手繪風格</div></div>
+
+<h2>LXGW WenKai TC（霞鶩文楷・繁體專門）</h2>
+<div class="box">
+  <div class="s wk" style="font-weight:300">300 繁體中文測試：設計系統與手繪風格</div>
+  <div class="s wk" style="font-weight:400">400 繁體中文測試：設計系統與手繪風格</div>
+  <div class="s wk" style="font-weight:700">700 繁體中文測試：設計系統與手繪風格</div>
+  <div class="s wk">難字檢查：颱灣鬱鑫龘 齉爨 麤靐</div>
+  <div class="s wk">拉丁混排：Hand-drawn 手繪 2026</div>
+</div>
+
+<h2>Zhi Mang Xing（簡體手寫）</h2>
+<div class="box"><div class="s zmx">繁體中文測試：設計系統與手繪風格</div></div>
+
+<h2>Long Cang（簡體手寫）</h2>
+<div class="box"><div class="s lc">繁體中文測試：設計系統與手繪風格</div></div>
+
+<h2>Ma Shan Zheng（簡體毛筆）</h2>
+<div class="box"><div class="s msz">繁體中文測試：設計系統與手繪風格</div></div>
+
+<h2>拉丁手寫字 + 中文的混排（關鍵情境）</h2>
+<div class="box">
+  <div class="s" style="font-family:'Caveat','LXGW WenKai TC',cursive">
+    Caveat + 文楷：Hand drawn 手繪風格 2026</div>
+  <div class="s" style="font-family:'Gaegu','LXGW WenKai TC',cursive">
+    Gaegu + 文楷：Hand drawn 手繪風格 2026</div>
+  <div class="lab">⚠ 看拉丁與中文的基線、字重、大小是否協調</div>
+</div>
+
+<h2>載入結果（JS 實測，非目視）</h2>
+<div id="probe"></div>
+
+<script>
+document.fonts.ready.then(() => {
+  const tests = [
+    ['LXGW WenKai TC','繁體中文測試'],
+    ['Zhi Mang Xing','繁體中文測試'],
+    ['Long Cang','繁體中文測試'],
+    ['Ma Shan Zheng','繁體中文測試'],
+    ['Caveat','Hand drawn'],
+    ['Gaegu','Hand drawn'],
+  ];
+  const cv = document.createElement('canvas').getContext('2d');
+  const measure = (fam, txt) => { cv.font = `30px "${fam}", __missing__`; return cv.measureText(txt).width; };
+  const base = (txt) => { cv.font = '30px __missing__'; return cv.measureText(txt).width; };
+  let html = '<table><tr><th>字體</th><th>fonts.check</th><th>寬度 vs fallback</th><th>判定</th></tr>';
+  tests.forEach(([fam, txt]) => {
+    const ok = document.fonts.check(`30px "${fam}"`);
+    const w1 = measure(fam, txt), w0 = base(txt);
+    const diff = Math.abs(w1 - w0) > 1;
+    html += `<tr><td>${fam}</td><td>${ok?'✓':'✗'}</td><td>${w1.toFixed(1)} / ${w0.toFixed(1)}</td>`
+         +  `<td>${ok && diff ? '真的生效' : (ok ? '⚠ 寬度相同，可能 fallback' : '✗ 沒載入')}</td></tr>`;
+  });
+  document.getElementById('probe').innerHTML = html + '</table>';
+});
+</script>
+</body>
+</html>

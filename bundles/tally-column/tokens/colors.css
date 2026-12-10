@@ -1,0 +1,19 @@
+/* ══════════════════════════════════════════════════════════════
+   Tally Column — 色票（CNN 首頁 computed，擷取 2026-11-29，淺色）
+   來源：scripts/_sc-orig-2026-11-29.mjs --s4 → captures/standard-count/_sc-orig-s4.json
+        （:root 的 --semantic-* / --primitive-* 讀 getComputedStyle，不是讀樣式表文字 —— KNOWN-ISSUES 11-22 WATCH）
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --tc-bg: #FFFFFF;            /* body */
+  --tc-ink: #0C0C0C;           /* --semantic-color-type-primary：標題、導覽 */
+  --tc-text: #262626;          /* --semantic-color-type-secondary：導言（Noto Serif 14/20） */
+  --tc-muted: #6E6E6E;         /* --semantic-color-type-quartenary：圖說 credit（白底 5.10:1） */
+  --tc-line: #E6E6E6;          /* --semantic-color-border-quartenary：次要新聞之間的 1px 分隔、Sign in 框 */
+  --tc-wash: #F8F8F8;          /* --semantic-color-bg-secondary：自訂 label 底 */
+  --tc-accent: #D50000;        /* --semantic-color-type-accent（red-500）：Live／Breaking 文字 label（白底 5.89:1） */
+  --tc-brand: #CC0000;         /* --primitive-color-brand-primary：logo 方塊 */
+  --tc-brand-deep: #A4001E;    /* --primitive-color-brand-tertiary：breaking 漸層的終點 */
+  --tc-title: #000000;         /* 區塊標題 .container__title-text */
+  --tc-on-brand: #FFFFFF;
+  --tc-focus-ring: #0C0C0C;
+}

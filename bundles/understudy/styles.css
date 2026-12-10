@@ -1,0 +1,21 @@
+/* ══════════════════════════════════════════════════════════════
+   Understudy — 單一入口
+   拆解自 lemonde.fr（Le Monde 首頁），擷取 2026-10-22。
+   風格分類 metric-matched-fallback —— 新分類第 1 份（1/2）
+
+   > 網頁字型還沒到的那一秒，版面不該跳。
+   > 替身不是「下一支系統字」，是被改成跟正式字型一樣大、一樣高的系統字。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/fonts.css          🔴 本份識別度全在這裡：正式字型 ＋ 替身 ＋ 堆疊
+   2. tokens/colors.css         雙主題（html[data-color-mode]，原站沒有 prefers-color-scheme）
+   3. tokens/scale.css          間距、圓角、字級（行高一律固定長度）
+   4. components/layout.css     基礎元素與版面
+   5. components/components.css 卡片、大標、按鈕、直播流、三欄對照（教學元件）
+   ══════════════════════════════════════════════════════════════ */
+
+@import url("tokens/fonts.css");
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("components/components.css");

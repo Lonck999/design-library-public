@@ -1,0 +1,213 @@
+/* ==========================================================
+   Press Ledger — 色彩 token
+   拆解自 patternfly.org（Red Hat PatternFly v6），2026-09-07
+
+   ⚠ 本份的識別度**不在顏色**，在 density.css 的三層間接。
+     顏色這一層的設計要點只有兩個：
+       1. 中性灰是「背景階」不是「文字階」——同一組灰只往一個方向用
+       2. 狀態色分成 text / border / icon 三種用途，**值不同**
+          （因為同一個色在文字上不一定達對比）
+   ========================================================== */
+
+/* 🔴 預設主題是**深色**，不是淺色。
+   理由（實測，非偏好）：用全新的 headless profile（無 localStorage）
+   開啟原站，`<html>` 實得 `class="pf-v6-theme-dark"` ——
+   **深色是新訪客看到的預設**。
+   （服務端 HTML 本身沒有這個 class，是 JS 在 runtime 加上的。）
+
+   淺色仍完整提供，加 `.pl-theme-light` 即可切換。
+   ⚠ 順序是「深色在 :root、淺色在 class」，不要反過來 ——
+     反過來會讓預設與原站不一致。 */
+:root {
+  /* ---------- 原色階（原站 --pf-t--color--*，實測值）----------
+     只在這裡出現一次，下面全部用語意名引用。
+     ⚠ 不要在元件裡直接用這些 —— 它們沒有「用途」的資訊。 */
+  --pl-gray-10: #f2f2f2;
+  --pl-gray-20: #e0e0e0;
+  --pl-gray-30: #c7c7c7;
+  --pl-gray-40: #a3a3a3;
+  --pl-gray-50: #707070;
+  --pl-gray-60: #4d4d4d;
+  --pl-gray-70: #383838;
+  --pl-gray-80: #292929;
+  --pl-gray-90: #1f1f1f;
+  --pl-gray-95: #151515;
+
+  --pl-blue-10: #e0f0ff;
+  --pl-blue-20: #b9dafc;
+  --pl-blue-50: #0066cc;
+  --pl-blue-60: #004d99;
+  --pl-blue-70: #003366;
+
+  --pl-green-50: #63993d;
+  --pl-green-60: #3d7317;
+  --pl-green-70: #204d00;
+
+  --pl-orange-50: #ca6c0f;
+  --pl-orange-60: #9e4a06;
+  --pl-orange-70: #732e00;
+
+  --pl-red-50: #ee0000;
+  --pl-red-60: #a60000;
+
+  --pl-purple-50: #5e40be;
+
+  /* ---------- 背景階 ----------
+     實測原站 --pf-t--global--background--color--100/200/300（深色主題值）。
+     ⚠ 這是「表面往下疊」的階，不是明度梯：
+       surface 是最上層（卡片/表格底），page 是頁面底，raised 是斑馬紋/hover。
+       所以表格列 hover 用 raised 而不是「把 surface 調亮」。 */
+  --pl-bg-surface:   #1f1f1f;
+  --pl-bg-page:      #151515;
+  --pl-bg-raised:    #292929;
+  --pl-bg-inverse:   #f2f2f2;
+
+  /* 表格專用的兩個背景 —— 分開命名是因為它們**不跟著表面階走** */
+  --pl-bg-row-stripe:   #292929;
+  --pl-bg-row-hover:    #383838;
+  --pl-bg-row-selected: #003366;
+
+  /* ---------- 文字階 ----------
+     對比（對 --pl-bg-page #151515）：18.26 / 10.80 */
+  --pl-text:          #ffffff;
+  --pl-text-subtle:   #c7c7c7;
+  --pl-text-inverse:  #151515;
+  --pl-text-disabled: #707070;
+  --pl-text-link:     #92c5f9;   /* 對比 10.07，遠超 AA */
+
+  /* ---------- 邊框 ----------
+     ⚠ 表格的骨架靠邊框不靠陰影（全站 shadows 實測只有 2 種，
+       且都用在浮層），所以邊框分三階是必要的。 */
+  --pl-border:        #383838;  /* 一般分隔線 */
+  --pl-border-strong: #4d4d4d;  /* 表頭下緣、群組界線 */
+  --pl-border-bold:   #707070;  /* 輸入框、可互動控制項 */
+
+  /* ---------- 品牌 ----------
+     ⚠ 深色主題的品牌色往**淺階**走（blue-30），不是原本的 blue-50。
+       #0066CC 在 #151515 上對比只有 2.8，讀不到。 */
+  --pl-brand:         #92c5f9;
+  --pl-brand-hover:   #b9dafc;
+  --pl-brand-clicked: #e0f0ff;
+  --pl-brand-subtle:  #003366;
+  --pl-on-brand:      #003366;  /* 淺色品牌底上的文字 */
+
+  /* ---------- 狀態色：三種用途，值不同 ----------
+     🔴 這是本份唯一「不照抄原站」的地方，理由寫在下面。
+
+     原站淺色主題的 --pf-t--global--text--color--status--warning--default
+     解析後是 #DCA614，實測對 #FFFFFF 的對比只有 **2.21**，
+     不到 WCAG AA 的 4.5。它在原站主要用於**圖示與邊框**
+     （圖示不受 4.5 限制，非文字元件只需 3.0），
+     所以那個值在原站的用法下是成立的。
+
+     但 bundle 會被拿去當「文字顏色」用，
+     直接照抄會產生讀不到的警告文字。
+     處理方式（依 G-8「不要把真實存在的 token 誤刪」）：
+       - 保留原值，命名為 --pl-status-warning-icon（標明用途）
+       - 另給文字用的 --pl-status-warning-text
+     深色主題下原站本來就走 *--250/300 淺階，四色全部達標
+     （對 --pl-bg-surface #1F1F1F：danger 8.79 / success 10.56 /
+       info 7.55 / warning 8.77），所以深色這組是直接照抄的。 */
+
+  --pl-status-danger-text:   #f9a8a8;  /* 對比 8.79 ✓ */
+  --pl-status-success-text:  #afdc8f;  /* 對比 10.56 ✓ */
+  --pl-status-info-text:     #b6a6e9;  /* 對比 7.55 ✓ */
+  --pl-status-warning-text:  #f8ae54;  /* 對比 8.77 ✓ */
+
+  --pl-status-danger-icon:   #f56e6e;
+  --pl-status-success-icon:  #afdc8f;
+  --pl-status-info-icon:     #b6a6e9;
+  --pl-status-warning-icon:  #f8ae54;
+
+  --pl-status-danger-border:  #f56e6e;
+  --pl-status-success-border: #afdc8f;
+  --pl-status-info-border:    #b6a6e9;
+  --pl-status-warning-border: #f8ae54;
+
+  /* 狀態底色（用於整列標記、alert 背景） */
+  --pl-status-danger-bg:   #5f0000;
+  --pl-status-success-bg:  #183301;
+  --pl-status-info-bg:     #1b0d33;
+  --pl-status-warning-bg:  #4d1f00;
+
+  /* ---------- 數值升降（資料密集介面專用）----------
+     實測原站沒有這組（PatternFly 是通用 DS，不管財經語意），
+     這裡沿用它的 green/red 淺階補上，
+     因為表格 bundle 沒有升降色等於不能用。
+     **標明是補的，不是拆到的。** */
+  --pl-num-up:      #afdc8f;   /* 對比 10.56 ✓ */
+  --pl-num-down:    #f9a8a8;   /* 對比 8.79 ✓ */
+  --pl-num-flat:    #c7c7c7;
+
+  /* ---------- 焦點 ----------
+     實測原站 focus 用 2px outline + 1px offset，不是陰影 */
+  --pl-focus-color: #92c5f9;
+  --pl-focus-width: 2px;
+  --pl-focus-offset: 1px;
+}
+
+/* ==========================================================
+   淺色主題
+   ⚠ 原站機制實測（theme-modes.json）：
+     prefersColorScheme = false，attrs = []，
+     **只認 .pf-v6-theme-dark class + localStorage 'theme-preference'**。
+   所以這裡用 class 而不是 @media (prefers-color-scheme)。
+   照抄這個決定 —— 不要「順手」改成 media query，
+   那會讓主題切換在原站的操作方式下失效。
+
+   🔴 方向與原站一致：深色是預設（:root），淺色是加 class。
+   ========================================================== */
+.pl-theme-light {
+  --pl-bg-surface:   #ffffff;   /* --background--color--100 */
+  --pl-bg-page:      #f2f2f2;   /* --background--color--200 */
+  --pl-bg-raised:    #e0e0e0;   /* --background--color--300 */
+  --pl-bg-inverse:   #292929;   /* --background--color--400 */
+
+  --pl-bg-row-stripe:   #f2f2f2;
+  --pl-bg-row-hover:    #e0e0e0;
+  --pl-bg-row-selected: #e0f0ff;
+
+  /* 對比（對 #FFFFFF）：18.26 / 8.45 */
+  --pl-text:          #151515;
+  --pl-text-subtle:   #4d4d4d;
+  --pl-text-inverse:  #ffffff;
+  --pl-text-disabled: #a3a3a3;
+  --pl-text-link:     #0066cc;   /* 對比 5.57 ✓ */
+
+  --pl-border:        #e0e0e0;
+  --pl-border-strong: #c7c7c7;
+  --pl-border-bold:   #a3a3a3;
+
+  --pl-brand:         #0066cc;
+  --pl-brand-hover:   #004d99;
+  --pl-brand-clicked: #003366;
+  --pl-brand-subtle:  #e0f0ff;
+  --pl-on-brand:      #ffffff;   /* 對比 5.57 ✓ */
+
+  /* 🔴 warning 的文字色與圖示色在淺色下**不同**，見上方說明 */
+  --pl-status-danger-text:   #b1380b;  /* 對比 6.10 ✓ */
+  --pl-status-success-text:  #3d7317;  /* 對比 5.73 ✓ */
+  --pl-status-info-text:     #5e40be;  /* 對比 7.11 ✓ */
+  --pl-status-warning-text:  #9e4a06;  /* ⚠ 非原站文字值（原值 #DCA614 對比僅 2.21）*/
+
+  --pl-status-danger-icon:   #b1380b;
+  --pl-status-success-icon:  #3d7317;
+  --pl-status-info-icon:     #5e40be;
+  --pl-status-warning-icon:  #dca614;  /* 原站原值，僅供圖示與邊框 */
+
+  --pl-status-danger-border:  #b1380b;
+  --pl-status-success-border: #3d7317;
+  --pl-status-info-border:    #5e40be;
+  --pl-status-warning-border: #dca614;
+
+  --pl-status-danger-bg:   #fce3e3;
+  --pl-status-success-bg:  #e9f7df;
+  --pl-status-info-bg:     #ece6ff;
+  --pl-status-warning-bg:  #ffe8cc;
+
+  --pl-num-up:   #3d7317;
+  --pl-num-down: #a60000;
+  --pl-num-flat: #4d4d4d;
+
+  --pl-focus-color: #0066cc;
+}

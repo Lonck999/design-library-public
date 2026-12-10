@@ -1,0 +1,139 @@
+/* ============================================================
+   Layer Ladder — 動作層
+   拆解自 webawesome.com（2026-09-19 擷取）
+
+   🔴 原站的動效紀律很值得抄：**動畫是 opt-in 不是 opt-out**
+
+   原站原文（已查證 styles.css，不是推測）：
+     @media (prefers-reduced-motion: no-preference) {
+       … .is-revealing { animation: purchase-reveal … } }
+
+   注意是 `no-preference` 而不是先放動畫、再用 `reduce` 關掉。
+   差別在於：**使用者沒有表態時才播**，
+   而不是「除非使用者反對就播」。
+
+   ⚠ 兩種寫法在「已設定 reduce」的裝置上結果相同，
+   但在**無法表達偏好**的環境（舊瀏覽器、某些嵌入式 WebView）
+   前者靜止、後者會動。前者更保守，本 bundle 照抄這個立場。
+
+   原站只有 3 組自訂 keyframes（extract 實測），
+   全部保留在這裡：
+     · purchase-reveal    進場淡入＋上移
+     · badge-pulse        用 box-shadow 擴散的一次性脈衝
+     · pro-marquee-scroll 無限跑馬燈
+
+   ⚠ purchase-reveal 與 pro-marquee-scroll 原站都只寫了一個
+   關鍵影格（0% 或 100%），另一端靠元素的現值當隱含起點／終點。
+   這是刻意的寫法，不是漏寫 —— 照抄。
+
+   ============================================================
+   🔴 「不載入這一份，版面不變」的承諾
+
+   本檔只寫 transition / animation / @keyframes，
+   **不寫任何影響版面的屬性**（尺寸、位移的靜態值、display）。
+   所以拿掉 motion.css，UI 會變成靜止版但排版完全一樣。
+   verify-motion.mjs 會驗這件事。
+   ============================================================ */
+
+@layer ll.theme {
+  :where(:root) {
+    /* 動作 token（時長與曲線在 scale.css，這裡只組合） */
+    --ll-motion-reveal: var(--ll-transition-slow) var(--ll-transition-easing);
+    --ll-motion-pulse-duration: 1.2s;
+    --ll-motion-marquee-duration: 30s;
+    --ll-marquee-gap: var(--ll-space-l);
+  }
+}
+
+/* ------------------------------------------------------------
+   自訂 keyframes（原站三組，原樣保留）
+   ⚠ @keyframes 不受 @layer 影響（它不是樣式規則，
+     而是全域命名的動畫定義）—— 所以放在層外面，
+     免得讀的人以為層序對它有意義。
+   ------------------------------------------------------------ */
+
+/* 進場：淡入＋從下方上移。只有 0%，終點用元素現值 */
+@keyframes ll-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--ll-space-s));
+  }
+}
+
+/* 脈衝：用 box-shadow 擴散出一圈再消失（不佔版面空間） */
+@keyframes ll-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--ll-color-neutral-fill-loud);
+  }
+  35% {
+    box-shadow: 0 0 0 0.25rem transparent;
+  }
+  50%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* 跑馬燈：只有 100%，起點用元素現值 */
+@keyframes ll-marquee {
+  100% {
+    translate: 0 calc(-50% - var(--ll-marquee-gap) / 2);
+  }
+}
+
+/* ------------------------------------------------------------
+   🔴 動效一律包在 no-preference 裡（opt-in）
+   ------------------------------------------------------------ */
+@layer ll.theme-dimension {
+  @media (prefers-reduced-motion: no-preference) {
+
+    /* 進場：加上 .ll-is-revealing 才播 */
+    .ll-is-revealing {
+      animation: ll-reveal var(--ll-motion-reveal);
+    }
+
+    /* 脈衝：用在需要引起注意的徽章 */
+    .ll-is-pulsing {
+      animation: ll-pulse var(--ll-motion-pulse-duration) var(--ll-transition-easing);
+    }
+
+    /* 跑馬燈 */
+    .ll-marquee-track {
+      animation: ll-marquee var(--ll-motion-marquee-duration) linear infinite;
+    }
+
+    /* hover 的細微回饋 —— 只有在願意看動畫時才給 */
+    .ll-card {
+      transition: box-shadow var(--ll-transition-normal) var(--ll-transition-easing),
+                  border-color var(--ll-transition-normal) var(--ll-transition-easing);
+    }
+
+    .ll-card:hover {
+      box-shadow: var(--ll-shadow-l);
+      border-color: var(--ll-color-neutral-border-normal);
+    }
+  }
+
+  /* 🔴 明確表示 reduce 時的狀態，不依賴「沒有規則所以不會動」。
+     理由：.ll-btn 的 transition 寫在 components.css（非本檔），
+     那是元件的固有樣式；這裡把它在 reduce 下關掉，
+     才真的做到「使用者說不要動就完全不動」。 */
+  @media (prefers-reduced-motion: reduce) {
+    .ll-btn,
+    .ll-card,
+    .ll-input {
+      transition: none;
+    }
+
+    .ll-is-revealing,
+    .ll-is-pulsing,
+    .ll-marquee-track {
+      animation: none;
+    }
+
+    /* active 的位移也拿掉（那是動作不是版面 —— 靜止時本來就是 0） */
+    .ll-btn:active {
+      transform: none;
+    }
+  }
+}

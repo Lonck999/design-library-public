@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-user-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluid Measure — UI Kit</title>
+<link rel="stylesheet" href="../tokens/colors.css">
+<link rel="stylesheet" href="../tokens/scale.css">
+<link rel="stylesheet" href="../components/components.css">
+<link rel="stylesheet" href="../components/layout.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; }
+  .demo-label {
+    font-family: var(--fm-font-mono);
+    font-size: var(--fm-step--2);
+    color: var(--fm-ink-subtle);
+    margin-block-end: var(--fm-space-2xs);
+  }
+  .demo-slot { border: 1px dashed var(--fm-ink-subtle); padding: var(--fm-space-s); }
+  .scale-row { display: flex; align-items: baseline; gap: var(--fm-space-s); }
+  .scale-row code { font-family: var(--fm-font-mono); font-size: var(--fm-step--3); color: var(--fm-ink-subtle); flex: none; inline-size: 9rem; }
+  .sw { display: flex; flex-wrap: wrap; gap: var(--fm-space-s); }
+  .sw div { inline-size: 8rem; }
+  .sw i { display: block; block-size: 3.5rem; border: 1px solid var(--fm-ink-subtle); }
+  .sw code { font-family: var(--fm-font-mono); font-size: var(--fm-step--3); color: var(--fm-ink-subtle); }
+</style>
+</head>
+<body class="fm-root">
+
+<div class="fm-wrapper fm-region fm-flow">
+
+  <header class="fm-flow">
+    <h1 class="fm-h1">Fluid Measure</h1>
+    <p class="fm-prose fm-lede">
+      版面由「元件自己有多寬」決定，不是由「視窗有多寬」決定。
+      把瀏覽器慢慢拉寬 —— 字級與間距是<strong class="fm-mark">連續</strong>變化的，
+      沒有任何一個瞬間會「跳」一下。
+    </p>
+  </header>
+
+  <!-- ============ 色彩 ============ -->
+  <section class="fm-flow">
+    <h2 class="fm-h2">色彩</h2>
+    <p class="fm-subtle">原站全站使用 color(display-p3)，以下為 canvas 取樣後的實際 sRGB 值。</p>
+    <div class="sw">
+      <div><i style="background:var(--fm-bg)"></i><code>--fm-bg #181617</code></div>
+      <div><i style="background:var(--fm-surface)"></i><code>--fm-surface #272426</code></div>
+      <div><i style="background:var(--fm-ink)"></i><code>--fm-ink #edece4</code></div>
+      <div><i style="background:var(--fm-ink-subtle)"></i><code>--fm-ink-subtle #858480</code></div>
+      <div><i style="background:var(--fm-primary)"></i><code>--fm-primary #fdd000</code></div>
+      <div><i style="background:var(--fm-secondary-glare)"></i><code>--fm-secondary-glare #ff4945</code></div>
+    </div>
+  </section>
+
+  <!-- ============ 流體尺標 ============ -->
+  <section class="fm-flow">
+    <h2 class="fm-h2">流體字級尺標</h2>
+    <p class="fm-prose fm-subtle">
+      每一階都是 clamp(最小, 基準 + 斜率×vi, 最大)。改變視窗寬度，這些數字會連續移動。
+    </p>
+    <div class="scale-row"><code>--fm-step-6</code><span style="font-family:var(--fm-font-display);font-size:var(--fm-step-6);font-weight:700;line-height:1">Aa</span></div>
+    <div class="scale-row"><code>--fm-step-4</code><span style="font-family:var(--fm-font-display);font-size:var(--fm-step-4);font-weight:700;line-height:1.1">Aa</span></div>
+    <div class="scale-row"><code>--fm-step-2</code><span style="font-family:var(--fm-font-display);font-size:var(--fm-step-2);font-weight:700;line-height:1.1">Aa</span></div>
+    <div class="scale-row"><code>--fm-step-0</code><span style="font-size:var(--fm-step-0)">Aa 內文基準</span></div>
+    <div class="scale-row"><code>--fm-step--2</code><span style="font-size:var(--fm-step--2)">Aa 註解</span></div>
+  </section>
+
+  <!-- ============ 容器查詢：可拖曳的證據 ============ -->
+  <section class="fm-flow">
+    <h2 class="fm-h2">容器查詢</h2>
+    <p class="fm-prose fm-subtle">
+      下面這個框可以用右下角拉寬拉窄。<strong>視窗完全沒有變</strong>，
+      但內容會在容器寬 30em（480px）處翻轉排列方式。
+    </p>
+    <div id="cq-probe" class="fm-container--advert fm-advert demo-slot"
+         style="resize:horizontal;overflow:auto;inline-size:360px;min-inline-size:240px;max-inline-size:100%">
+      <div class="fm-advert__inner" style="display:flex;gap:var(--fm-space-s)">
+        <span class="fm-badge">容器查詢</span>
+        <p style="margin:0">窄的時候直向堆疊，寬的時候橫向排列。</p>
+        <a class="fm-button--primary" href="#">行動</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 同一份標記、不同槽位 ============ -->
+  <section class="fm-flow">
+    <h2 class="fm-h2">同一份標記，兩個槽位</h2>
+    <p class="fm-prose fm-subtle">
+      兩塊的 HTML 完全相同、沒有任何修飾 class，
+      只因為所在容器寬度不同就長得不一樣。
+    </p>
+    <div class="fm-sidebar">
+      <div data-slot="narrow" class="fm-container--advert fm-advert demo-slot" style="flex-basis:18rem;flex-grow:0">
+        <p class="demo-label">窄槽位</p>
+        <div class="fm-advert__inner" style="display:flex;gap:var(--fm-space-s)">
+          <span class="fm-badge">標籤</span>
+          <p style="margin:0">同一份標記。</p>
+        </div>
+      </div>
+      <div data-slot="wide" class="fm-container--advert fm-advert demo-slot">
+        <p class="demo-label">寬槽位</p>
+        <div class="fm-advert__inner" style="display:flex;gap:var(--fm-space-s)">
+          <span class="fm-badge">標籤</span>
+          <p style="margin:0">同一份標記。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 內在式格線 ============ -->
+  <section class="fm-flow">
+    <h2 class="fm-h2">內在式格線</h2>
+    <p class="fm-prose fm-subtle">auto-fit + minmax：欄數由容器裝得下幾個決定，沒有斷點。</p>
+    <div class="fm-grid">
+      <article class="fm-card">
+        <h3 class="fm-h3">無盒子的卡片</h3>
+        <p class="fm-prose">原站的卡片沒有底色、沒有邊框、沒有陰影 —— 靠 gap 分隔。</p>
+        <a class="fm-link" href="#">閱讀更多</a>
+      </article>
+      <article class="fm-card">
+        <h3 class="fm-h3">留白即分隔</h3>
+        <p class="fm-prose">分層語彙是留白與線條，不是層層堆疊的容器。</p>
+        <a class="fm-link" href="#">閱讀更多</a>
+      </article>
+      <article class="fm-card">
+        <h3 class="fm-h3">行長用 ch</h3>
+        <p class="fm-prose">max-inline-size 用 ch，字級變大時行長自動跟著調整。</p>
+        <a class="fm-link" href="#">閱讀更多</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 元件 ============ -->
+  <section class="fm-flow">
+    <h2 class="fm-h2">元件</h2>
+    <div class="fm-cluster">
+      <button class="fm-button" data-comp="button">預設按鈕</button>
+      <button class="fm-button--primary" data-comp="button-primary">主要按鈕</button>
+      <button class="fm-button--ghost" data-comp="button-secondary">次要按鈕</button>
+      <span class="fm-badge" data-comp="tag">徽章</span>
+    </div>
+
+    <div class="fm-card--filled" data-comp="panel">
+      <h3 class="fm-h3">填色面板</h3>
+      <p class="fm-prose">需要實體邊界時才用 <code class="fm-code">.fm-card--filled</code>。</p>
+    </div>
+
+    <label class="fm-flow" style="display:block">
+      <span class="fm-subtle">輸入欄位</span>
+      <input class="fm-input" data-comp="input" type="text" placeholder="輸入些什麼">
+    </label>
+
+    <div class="fm-post">
+      <h3 class="fm-h3">文章列</h3>
+      <p class="fm-prose">唯一有分隔線的元件 —— 一條 1px 下框線，與原站一致。</p>
+    </div>
+
+    <figure class="fm-figure" data-comp="figure">
+      <div style="block-size:6rem;background:var(--fm-surface)"></div>
+      <figcaption>圖說使用 --fm-step--2 與次要色。</figcaption>
+    </figure>
+
+    <div class="fm-dialogue" data-comp="dialogue">
+      <p style="margin:0">對話框：填色面 ＋ 1px 邊框 ＋ 直角。</p>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

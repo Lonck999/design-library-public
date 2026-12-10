@@ -1,0 +1,112 @@
+/* ══════════════════════════════════════════════════════════════
+   xheight-tie — 元件
+   原站沒有 class 化的按鈕（首頁 0 顆，extract sampleHealth buttons=0，
+   原始碼也找不到按鈕標記）。唯一的按鈕是程式碼區塊右上的「Copy」
+   （.code-block__header button，1382～1405 行），它同時是全站唯一
+   用 text-box-trim 的地方：line-height: 1 ＋ trim 到 cap/alphabetic，
+   padding .25em 1em 就是字面上下的真實留白。
+   ══════════════════════════════════════════════════════════════ */
+
+/* 文章列（原站 .articles） */
+/* 原站 1139 行：間距掛在 li + li 裡的 h3 上（h3 自己的 1.25em），li 本身照 .stack 拿 0.5lh */
+.xt-articles > li + li h3 { margin-block-start: var(--xt-lh-h3); }
+.xt-articles h3 { text-wrap: pretty; }
+.xt-articles h3 a { text-decoration-color: var(--xt-linkline); }
+.xt-summary { margin-block: calc(var(--xt-lh-looser) / 4); }
+
+/* 日期／meta：窄體 sans，85% 寬，字級 step--1 */
+.xt-date, .xt-meta {
+  font-family: var(--xt-font-cond);
+  font-stretch: 85%;
+  font-size: var(--xt-step--1);
+  line-height: var(--xt-lh-looser);
+  color: var(--xt-note);
+}
+.xt-date { margin-block-start: calc(var(--xt-lh-looser) / 4); margin-block-end: 0; }
+.xt-meta { border-block-end: 1px solid var(--xt-line); padding-block-end: .333333em; margin-block-end: var(--xt-lh-body); }
+
+/* 側欄清單 */
+.xt-side li { font-family: var(--xt-font-cond); font-size: var(--xt-step--1); line-height: var(--xt-lh-looser); margin-block-end: calc(var(--xt-lh-looser) / 4); }
+
+/* 引言：懸掛標點，不支援時用 -0.87ch 退路（ch 是「0」的寬，比 em 更貼近引號） */
+.xt-quote { font-style: italic; border-inline-start: 2px solid transparent; padding-inline-start: 1em; }
+.xt-quote p { quotes: "“" "”" "‘" "’"; hanging-punctuation: first last; }
+.xt-quote p:first-of-type::before { content: open-quote; margin-inline-start: -0.87ch; }
+.xt-quote p:last-of-type::after { content: close-quote; }
+@supports (hanging-punctuation: first last) {
+  .xt-quote p:first-of-type::before { margin-inline-start: 0; }
+}
+.xt-quote footer { text-align: end; font-style: normal; font-size: var(--xt-step--1); line-height: var(--xt-lh-sm); margin-block-start: 0.5lh; }
+
+/* 章節分隔 § */
+article section + section::before { content: "§"; display: block; text-align: center; margin-block: var(--xt-lh-body); }
+
+/* 程式碼區塊與它的 Copy 鈕 */
+.xt-code {
+  position: relative;
+  padding: var(--xt-lh-body) var(--xt-flow);
+  background: var(--xt-codeblock);
+  border-radius: calc(var(--xt-lh-body) / 2);
+  overflow-x: auto;
+}
+.xt-code pre { margin: 0; line-height: var(--xt-lh-tighter); }
+.xt-code__btn, .btn, [data-comp="button"] {
+  position: absolute; inset-block-start: 0; inset-inline-end: 0;
+  padding: .25em 1em;
+  border: 0;
+  border-radius: 0 .5em;
+  font-family: var(--xt-font-mono);
+  font-size: var(--xt-step--1);
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 1;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  color: var(--xt-button);
+  background: var(--xt-button-bg);
+  cursor: pointer;
+}
+.btn, [data-comp="button"] { position: static; }
+.xt-code__btn:hover, .xt-code__btn:focus-visible { color: var(--xt-button-bg); background: var(--xt-button); }
+/* forced-colors 會拿掉底色 ⇒ 沒有框的按鈕整顆消失。
+   不用平時就加 transparent 邊框：那會讓高度多 2px，破壞「高度 ＝ 1cap ＋ 上下 padding」（_xt-claims ⑤）*/
+@media (forced-colors: active) {
+  .xt-code__btn, .xt-search button { border: 1px solid ButtonText; }
+}
+
+/* 表格：sans、行高 sm、標題列靠底 */
+.xt-table { font-family: var(--xt-font-sans); margin-inline: auto; border-collapse: collapse; }
+.xt-table tbody { border-block: 2px solid var(--xt-line); }
+.xt-table :is(th, td) { padding: .5em; border-block-end: 1px solid var(--xt-line); text-align: start; line-height: var(--xt-lh-sm); vertical-align: top; }
+.xt-table thead th { vertical-align: bottom; }
+.xt-table caption { caption-side: bottom; font-family: var(--xt-font-cond); font-stretch: 85%; color: var(--xt-note); font-size: var(--xt-step--1); margin-block-start: calc(var(--xt-lh-sm) / 3); }
+
+/* 搜尋框（原站 [type=text]／[type=submit]） */
+.xt-search { display: flex; flex-wrap: wrap; gap: var(--xt-flow); justify-content: center; }
+.xt-search input[type="search"], .xt-search input[type="text"] {
+  font: inherit; font-family: var(--xt-font-sans);
+  background: inherit; color: inherit;
+  inline-size: min(20em, 100%);
+  border: 0; border-block-end: 3px solid var(--xt-spine-bg);
+  padding: var(--xt-flow);
+}
+.xt-search button {
+  font: inherit; font-family: var(--xt-font-sans); font-weight: 600;
+  color: #fff; background: var(--xt-headfoot-bg);
+  border: 0; border-block-end: 3px solid var(--xt-spine-bg);
+  padding: var(--xt-flow) var(--xt-lh-body);
+  cursor: pointer;
+}
+
+/* 主題切換：三顆 radio 疊在 svg 上 */
+.xt-theme { display: flex; gap: .25em; align-items: center; border: 0; margin: 0; padding: 0; color: var(--xt-headfoot-link); }
+.xt-theme legend { position: absolute; inset-inline-start: -100vw; }
+.xt-theme label { position: relative; padding-inline: .125em; translate: 0 var(--xt-icon-nudge); }
+.xt-theme input { opacity: 0; position: absolute; inset: 0; margin: 0; cursor: pointer; }
+.xt-theme svg { inline-size: 1em; block-size: 1em; opacity: .4; transition: opacity .25s ease; }
+.xt-theme label:hover svg, .xt-theme input:focus-visible + svg { opacity: 1; }
+.xt-theme input:checked + svg { opacity: .8; }
+.xt-theme input:focus-visible + svg { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* verify 探針槽位：原站沒有卡片 —— 卡片槽位對應「文章列的一筆」（無底無框，只有上分隔線） */
+.card, [data-comp="card"] { background: transparent; border-block-start: 1px solid var(--xt-line); padding-block: var(--xt-flow); }

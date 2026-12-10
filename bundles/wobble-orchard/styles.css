@@ -1,0 +1,135 @@
+/* ==========================================================
+   Wobble Orchard Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+   <link rel="stylesheet" href="components/components.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → spacing → typography → motion
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/typography.css');
+@import url('./tokens/motion.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body { max-width: 100%; overflow-x: hidden; }
+input, button, textarea, select { font-family: inherit; }
+img, svg, video { max-width: 100%; height: auto; }
+
+/* ==========================================================
+   手繪區塊分隔（這套系統的頁面底不是方塊）
+
+   原站的每個區塊底都是一張手繪 SVG：邊緣是歪的曲線，
+   不是直線也不是規則的波浪。實測 .cmp-container 的
+   background-image 就是一串內嵌 SVG path。
+
+   ⚠ **不要用 border-radius 模擬。** 圓角是「規則的圓」，
+     手繪邊是「不規則的曲線」—— 差別在於後者每一段弧度都不一樣。
+     用圓角做出來會變成「柔和的卡片」，不是「撕下來的紙」。
+
+   這裡用 CSS mask + SVG path 重現，可換色、可縮放、零圖片檔。
+   ========================================================== */
+.ds-blob {
+  position: relative;
+  background-color: var(--color-tint);
+  padding-block: var(--space-16);
+  /* 上下緣各切一條歪斜曲線 —— path 取自原站實測的容器遮罩形狀 */
+  -webkit-mask-image: var(--blob-mask);
+          mask-image: var(--blob-mask);
+  -webkit-mask-size: 100% 100%;
+          mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+}
+
+:root {
+  --blob-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='400' preserveAspectRatio='none' viewBox='0 0 1440 400'%3E%3Cpath fill='%23fff' d='M-191 56.9C522.9-119.5 942.2 182.4 1645.5 56.9V343c-969.8 89.4-1005.9 25.5-1899 25.5Z'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================
+   ⚠ Skip link：未聚焦時也要設好顏色
+
+   🔴 未聚焦時只設 position/left 而**沒有設 color**，
+      會落到瀏覽器預設的連結藍 #0000EE，在多數底色上對比不足。
+      因為它平常在畫面外（left:-9999px），目視截圖與人工瀏覽都看不到，
+      只有 audit-render 逐節點量對比才抓得到。
+      這是 KNOWN-ISSUES `.ce-skip` 那條的復發（2026-08-29 全庫掃補過一次）。
+
+   ⚠⚠ 而且這次**又親眼看到同一個坑的另一半**：
+      擷取 innocent 時，按鈕的 color 量到 rgb(0,0,238) ——
+      正是這個瀏覽器預設藍。原因一樣：<a> 沒被指定 color。
+      「沒設 color 的 <a>」是個會反覆出現的缺陷來源。
+   ========================================================== */
+.ds-skip {
+  position: absolute; left: -9999px;
+  color: var(--color-ink);
+  background: var(--color-bg);
+}
+.ds-skip:focus {
+  left: var(--space-4); top: var(--space-4); z-index: 99;
+  background: var(--color-surface); color: var(--color-ink);
+  border: var(--stroke-w) solid var(--color-line);
+  padding: var(--space-2) var(--space-4);
+  border-radius: 0;
+}
+
+/* ==========================================================
+   全域 focus
+
+   ⚠ 用實線粗框，跟手繪描邊同寬（3px）。
+     光暈或虛線會跟這套系統的「筆畫」語彙打架。
+   ========================================================== */
+:focus-visible {
+  outline: var(--stroke-w) solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+::selection { background: var(--color-primary-surface); color: var(--color-on-primary); }
+
+/* 分隔線：手繪感的虛線，不是 1px 灰線 */
+hr {
+  border: none;
+  border-top: var(--stroke-w-thin) dashed var(--color-line);
+  opacity: .35;
+  margin: var(--space-12) 0;
+}
+
+/* ==========================================================
+   連結
+
+   ⚠ 底線用 wavy —— 原站的連結底線是手繪波浪。
+     這是少數「CSS 剛好有對應功能」的地方，用它就對了。
+
+   🔴 容器級 a 規則一定要排除「自己帶顏色的連結型元件」，
+      否則會蓋掉按鈕與 skip link 的文字色。
+      （KNOWN-ISSUES：carbon-enterprise 的 .ce-skip 就是這樣變成
+       藍底藍字、對比 1 的，而且只有鍵盤使用者看得到。）
+   ========================================================== */
+a:not(.wo-btn):not(.ds-skip):not(.wo-card):not(.wo-brand):not(.wo-nav__link) {
+  color: var(--color-primary);
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: color var(--dur-base) ease;
+}
+a:not(.wo-btn):not(.ds-skip):not(.wo-card):not(.wo-brand):not(.wo-nav__link):hover {
+  color: var(--color-accent);
+}

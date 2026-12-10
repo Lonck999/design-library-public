@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #2F62FF;
+  --color-secondary: #3E63DD;
+  --color-tertiary: #9EB1FF;
+  --color-neutral: #B0B4BA;
+  --color-background: #111113;
+  --color-text: #EEEEEE;
+  --color-ink: #EEEEEE;
+  --color-surface: #18191B;
+  --color-surfaceLift: #212225;
+  --color-surfaceSink: #111113;
+  --color-border: #35373A;
+  --color-borderStrong: #4F5255;
+  --color-onPrimary: #FFFFFF;
+  --color-onSecondary: #FFFFFF;
+  --color-heading: #EEEEEE;
+  --color-muted: #B0B4BA;
+  --color-link: #9EB1FF;
+  --color-visited: #D6E1FF;
+  --color-focus: #9EB1FF;
+  --color-accent: #2F62FF;
+  --color-accentStrong: #9EB1FF;
+  --color-accentHover: #3E63DD;
+  --color-accentActive: #3E63DD;
+  --color-danger: #FF9592;
+  --color-grayA3: rgb(255 255 255 / 0.06);
+  --color-grayA4: rgb(255 255 255 / 0.09);
+  --color-grayA6: rgb(255 255 255 / 0.15);
+  --color-accentA3: rgb(47 98 255 / 0.18);
+  --color-accentA4: rgb(47 98 255 / 0.26);
+  --color-accentA6: rgb(47 98 255 / 0.38);
+  --rounded-none: 0px;
+  --rounded-xs: 3px;
+  --rounded-sm: 4px;
+  --rounded-base: 6px;
+  --rounded-md: 8px;
+  --rounded-lg: 12px;
+  --rounded-full: 9999px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-base: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 40px;
+  --space-xxl: 64px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #111113;
+  color: #EEEEEE;
+  font-family: "-apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: "-apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif", system-ui, sans-serif; font-size: 78px; font-weight: 700; line-height: 0.9; }
+[data-typo="h2"] { font-family: "-apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif", system-ui, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.25; }
+[data-typo="h3"] { font-family: "-apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif", system-ui, sans-serif; font-size: 24px; font-weight: 700; line-height: 1.25; }
+[data-typo="h4"] { font-family: "-apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif", system-ui, sans-serif; font-size: 16px; font-weight: 700; line-height: 1.38; }
+[data-typo="p"] { font-family: "-apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif", system-ui, sans-serif; font-size: 20px; font-weight: 400; line-height: 1.4; }
+[data-typo="a"] { font-family: "-apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif", system-ui, sans-serif; font-size: 14px; font-weight: 500; line-height: 1.43; }
+[data-typo="li"] { font-family: "-apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif", system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 1.6; }
+[data-typo="button"] { font-family: "-apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif", system-ui, sans-serif; font-size: 14px; font-weight: 600; line-height: 1.43; }
+[data-typo="blockquote"] { font-family: "-apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif", system-ui, sans-serif; font-size: 20px; font-weight: 400; line-height: 1.5; }
+[data-typo="small"] { font-family: "-apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif", system-ui, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.5; }
+[data-typo="pre"] { font-family: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", system-ui, sans-serif; font-size: 13.3px; font-weight: 400; line-height: 1.65; }
+[data-typo="body"] { font-family: "-apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif", system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 1.6; }
+
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+:root {
+  /* 命中區最小高度。44px 是 WCAG 2.5.5 的 AAA 目標尺寸 */
+  --ri-hit-min: 44px;
+  --ri-hit-pad-block: 0.75rem;
+  --ri-hit-pad-inline: 1rem;
+
+  /* 🔴 0px ＝「這個裝置上沒有 hover 這個狀態」，不是「位移是 0」 */
+  --ri-hover-lift: 0px;
+  --ri-hover-tint: transparent;
+
+  /* 按壓光暈：粗指標下用 outline 畫在元件內側 */
+  --ri-press-halo-width: 0.5em;
+  --ri-press-halo-offset: 0px;
+
+  --ri-mixed-input: 0;
+  --ri-hover-only-display: none;
+  --ri-transition: 120ms;
+}
+
+@media (hover: hover) {
+  :root {
+    --ri-hover-lift: 1px;
+    --ri-hover-tint: var(--ri-gray-a3);
+    /* 🔴 revert 不是 block —— 讓元件保留自己的 display */
+    --ri-hover-only-display: revert;
+  }
+}
+
+@media (pointer: fine) {
+  :root {
+    --ri-hit-min: 28px;
+    --ri-hit-pad-block: 0.375rem;
+    --ri-hit-pad-inline: 0.75rem;
+  }
+}
+
+@media (pointer: coarse) {
+  :root {
+    --ri-hit-min: 44px;
+    --ri-press-halo-width: 0.5em;
+    --ri-press-halo-offset: 0px;
+  }
+}
+
+
+/* 主要是滑鼠，但「也有」觸控螢幕（筆電接觸控螢幕、二合一平板） */
+@media (any-pointer: coarse) and (pointer: fine) {
+  :root {
+    --ri-mixed-input: 1;
+    --ri-hit-min: 40px;            /* 折衷：比純滑鼠大、比純手指略小 */
+    --ri-hit-pad-block: 0.625rem;
+    --ri-hit-pad-inline: 0.875rem;
+    --ri-press-halo-width: 0.5em;  /* 兩種輸入都給按壓回饋 */
+  }
+}
+
+
+@media (pointer: none) {
+  :root {
+    --ri-hit-min: 44px;            /* 焦點框要夠大才看得清 */
+    --ri-press-halo-width: 0px;    /* 沒有「按壓」這個動作 */
+    --ri-hover-lift: 0px;
+    --ri-focus-ring-width: 3px;    /* 🔴 焦點環現在是唯一的回饋 */
+  }
+}
+
+
+/* 命中區 */
+.ri-hit {
+  min-height: var(--ri-hit-min);
+  padding-block: var(--ri-hit-pad-block);
+  padding-inline: var(--ri-hit-pad-inline);
+  /* 🔴 outline 的位置先定好，讓按壓光暈不需要改變幾何 */
+  outline-color: transparent;
+  outline-style: solid;
+  outline-width: 0;
+  transition: outline-color var(--ri-transition) ease-out,
+              background-color var(--ri-transition) ease-out,
+              translate var(--ri-transition) ease-out;
+}
+
+/* hover 回饋：值為 0 時效果自動不存在，不必在元件裡再寫一次 @media */
+.ri-liftable:hover {
+  translate: 0 calc(-1 * var(--ri-hover-lift));
+  background-color: var(--ri-hover-tint);
+}
+
+/* 🔴 按壓光暈：outline 畫在元件內側（offset 為負或 0），所以不佔版面 */
+.ri-hit:active {
+  outline-width: var(--ri-press-halo-width);
+  outline-offset: var(--ri-press-halo-offset);
+  outline-color: var(--ri-press-halo);
+}
+
+/* 只有能 hover 的裝置才顯示的元件 */
+.ri-hover-only { display: var(--ri-hover-only-display); }
+
+
+/* 水平拖曳區（圖表、時間軸）：允許縱向捲動穿透，只攔橫向。
+   🔴 pan-y ＝「縱向的平移留給瀏覽器」—— 使用者在這個區塊上往下滑
+      仍然能捲動整頁，而橫向手勢給元件自己用。
+      JS preventDefault 做不到這種分軸授權，它只能全攔或全不攔。 */
+.ri-pan-area {
+  touch-action: pan-y;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+/* 內部捲動區：捲到底不要把外層一起帶走 */
+.ri-scroll-area {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ri-gray-8) transparent;
+}
+
+
+html {
+  /* 空間先留好，內容變長時版面不會左右跳動 */
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ri-gray-8) transparent;
+}
+
+
+/* ⚠️ 絕不可寫 :focus { outline: none } ——
+   (pointer: none) 的裝置（遙控器、純鍵盤）會完全失去回饋。 */
+:focus-visible {
+  outline: var(--ri-focus-ring-width) solid var(--ri-focus-ring);
+  outline-offset: var(--ri-focus-ring-offset);
+}
+
+@media (forced-colors: active) {
+  /* 強制色彩下 alpha 光暈會被系統色取代 —— 用 Highlight 當替代訊號 */
+  .ri-hit:active { outline-color: Highlight; }
+  :focus-visible { outline-color: Highlight; }
+}
+
+
+/* 預設寫「否」，能力查詢命中才改寫 —— 純 CSS，沒有 JavaScript */
+.ri-cap-hover .ri-capability__val::after { content: "none（不能 hover）"; }
+.ri-cap-point .ri-capability__val::after { content: "coarse（粗指標）"; }
+.ri-cap-hit   .ri-capability__val::after { content: "44px"; }
+
+@media (hover: hover) {
+  .ri-cap-hover .ri-capability__val::after { content: "hover（可以 hover）"; }
+}
+@media (pointer: fine) {
+  .ri-cap-point .ri-capability__val::after { content: "fine（細指標）"; }
+  .ri-cap-hit   .ri-capability__val::after { content: "28px"; }
+}
+@media (pointer: none) {
+  .ri-cap-point .ri-capability__val::after { content: "none（無指標裝置）"; }
+}
+@media (any-pointer: coarse) and (pointer: fine) {
+  .ri-cap-any .ri-capability__val::after { content: "混合（滑鼠＋觸控）"; }
+  .ri-cap-hit .ri-capability__val::after { content: "40px（折衷）"; }
+}
+
+
+:root {
+  /* 原站實測（count=10，全站最常見的那一組）：
+     oklab(0.55714 -0.00704223 -0.0170579 / 0.391176) 0px 0px 0px 1px inset
+     本份改寫成 rgb() 讓下游工具都讀得懂（視覺上 sRGB 下是同一個灰）。 */
+  --ri-ring-inset: inset 0 0 0 1px rgb(128 131 135 / 0.39);
+  --ri-ring-inset-accent: inset 0 0 0 1px rgb(91 129 254 / 0.675);
+  --ri-ring-inset-subtle: inset 0 0 0 1px rgb(217 237 255 / 0.25);
+
+  /* 外陰影：實測卡片是三層疊（inset 邊框 ＋ 兩層散射） */
+  --ri-shadow-1: 0 1px 3px rgb(0 0 0 / 0.1),
+                 0 2px 4px -1px rgb(0 0 0 / 0.05);
+  --ri-shadow-2: var(--ri-ring-inset),
+                 0 8px 40px rgb(0 0 0 / 0.15),
+                 0 12px 32px -16px rgb(0 0 0 / 0.3);
+  --ri-shadow-3: var(--ri-ring-inset),
+                 0 12px 48px rgb(0 0 0 / 0.22),
+                 0 16px 40px -16px rgb(0 0 0 / 0.38);
+}
+
+/* 🔴 G-2：選擇器**雙寫** —— bundle 的 class ＋ 探針頁的 data-comp 屬性。
+   verify.mjs 的探針頁用 `<span class="card chip" data-comp="card">` 渲染元件，
+   只寫 `.ri-card` 的話它會報「特徵 CSS 有寫但在探針頁沒生效」（G-44 同形）。
+
+   ⚠️ 屬性選擇器不可加元素限定（不可寫成 span[data-comp="card"]）：
+      探針頁用 span、真實 bundle 用 div/a，寫死標籤必然有一邊不中。
+
+   🔴 本區塊的註解必須避開 scripts/verify.mjs 的 cssBlocks 三個過濾字串
+      （它們的作用是把反例示範排除在注入之外）。詳細清單寫在
+      bundles/radix-input/README.md 的「verify 注入的三個陷阱」一節 ——
+      刻意不寫在這裡，因為光是「提到」那些字串就會觸發過濾。
+
+      第一版我連踩三次，而**三次的錯誤訊息完全一樣**：
+      「有寫但在探針頁沒生效——選擇器可能對不上」。
+      ⚠️ 那個訊息三次都指向錯的方向（G-15／G-21：同一則訊息可能疊著多個原因，
+         而且修掉第一個之後錯誤數不會變少，容易讓人以為沒修對）。
+      🔴 判準：報「沒生效」時先讀 probe.html 確認區塊有沒有被注入，
+         再去看選擇器。 */
+.ri-card,
+[data-comp="card"],
+[data-comp="panel"],
+[data-comp="figure"],
+[data-comp="dialogue"] {
+  background: var(--ri-surface-bg);
+  border: 0;                          /* 🔴 不是 1px solid transparent */
+  box-shadow: var(--ri-ring-inset);
+  border-radius: var(--ri-radius-5);
+}
+
+.ri-btn--outline,
+[data-comp="button"] {
+  background: transparent;
+  border: 0;
+  box-shadow: var(--ri-ring-inset);
+}
+
+[data-comp="button-primary"] {
+  background: var(--ri-solid-bg);
+  color: var(--ri-solid-text);
+  border: 0;
+  box-shadow: var(--ri-ring-inset-accent), var(--ri-shadow-1);
+}
+
+.ri-input, .ri-select, .ri-textarea,
+[data-comp="input"] {
+  border: 0;
+  box-shadow: var(--ri-ring-inset);
+}
+
+[data-comp="link"] {
+  color: var(--ri-link);
+  text-underline-offset: 0.18em;
+}
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#2F62FF"></i><b>primary</b><code>#2F62FF</code></div>
+<div class="sw"><i style="background:#3E63DD"></i><b>secondary</b><code>#3E63DD</code></div>
+<div class="sw"><i style="background:#9EB1FF"></i><b>tertiary</b><code>#9EB1FF</code></div>
+<div class="sw"><i style="background:#B0B4BA"></i><b>neutral</b><code>#B0B4BA</code></div>
+<div class="sw"><i style="background:#111113"></i><b>background</b><code>#111113</code></div>
+<div class="sw"><i style="background:#EEEEEE"></i><b>text</b><code>#EEEEEE</code></div>
+<div class="sw"><i style="background:#EEEEEE"></i><b>ink</b><code>#EEEEEE</code></div>
+<div class="sw"><i style="background:#18191B"></i><b>surface</b><code>#18191B</code></div>
+<div class="sw"><i style="background:#212225"></i><b>surfaceLift</b><code>#212225</code></div>
+<div class="sw"><i style="background:#111113"></i><b>surfaceSink</b><code>#111113</code></div>
+<div class="sw"><i style="background:#35373A"></i><b>border</b><code>#35373A</code></div>
+<div class="sw"><i style="background:#4F5255"></i><b>borderStrong</b><code>#4F5255</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>onPrimary</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>onSecondary</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#EEEEEE"></i><b>heading</b><code>#EEEEEE</code></div>
+<div class="sw"><i style="background:#B0B4BA"></i><b>muted</b><code>#B0B4BA</code></div>
+<div class="sw"><i style="background:#9EB1FF"></i><b>link</b><code>#9EB1FF</code></div>
+<div class="sw"><i style="background:#D6E1FF"></i><b>visited</b><code>#D6E1FF</code></div>
+<div class="sw"><i style="background:#9EB1FF"></i><b>focus</b><code>#9EB1FF</code></div>
+<div class="sw"><i style="background:#2F62FF"></i><b>accent</b><code>#2F62FF</code></div>
+<div class="sw"><i style="background:#9EB1FF"></i><b>accentStrong</b><code>#9EB1FF</code></div>
+<div class="sw"><i style="background:#3E63DD"></i><b>accentHover</b><code>#3E63DD</code></div>
+<div class="sw"><i style="background:#3E63DD"></i><b>accentActive</b><code>#3E63DD</code></div>
+<div class="sw"><i style="background:#FF9592"></i><b>danger</b><code>#FF9592</code></div>
+<div class="sw"><i style="background:rgb(255 255 255 / 0.06)"></i><b>grayA3</b><code>rgb(255 255 255 / 0.06)</code></div>
+<div class="sw"><i style="background:rgb(255 255 255 / 0.09)"></i><b>grayA4</b><code>rgb(255 255 255 / 0.09)</code></div>
+<div class="sw"><i style="background:rgb(255 255 255 / 0.15)"></i><b>grayA6</b><code>rgb(255 255 255 / 0.15)</code></div>
+<div class="sw"><i style="background:rgb(47 98 255 / 0.18)"></i><b>accentA3</b><code>rgb(47 98 255 / 0.18)</code></div>
+<div class="sw"><i style="background:rgb(47 98 255 / 0.26)"></i><b>accentA4</b><code>rgb(47 98 255 / 0.26)</code></div>
+<div class="sw"><i style="background:rgb(47 98 255 / 0.38)"></i><b>accentA6</b><code>rgb(47 98 255 / 0.38)</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h4</span><span data-typo="h4">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">p</span><span data-typo="p">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">a</span><span data-typo="a">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">li</span><span data-typo="li">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">button</span><span data-typo="button">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">blockquote</span><span data-typo="blockquote">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">small</span><span data-typo="small">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">pre</span><span data-typo="pre">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

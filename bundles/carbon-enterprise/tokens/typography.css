@@ -1,0 +1,161 @@
+/* ==========================================================
+   Carbon Enterprise — Typography
+
+   ⚠ 最容易做錯的一件事：h1 是 font-weight 300。
+
+     53px 的巨大標題配細體，是 Carbon 的排版簽名。
+     改成 600 會立刻變成另一家公司 —— 這比配色錯還明顯。
+
+   ⚠ 介面小字的字距是「正的」：letter-spacing: 0.16px。
+
+     不是負字距。這是 Carbon 為 14px 小字可讀性做的精密調整，
+     不是排版漂移。拿掉的話按鈕文字會擠在一起。
+   ========================================================== */
+
+:root {
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* ---------- 字級 ----------
+     原站實測值。53.6469px 這種小數是 fluid type 算出來的，
+     這裡取整成 3.35rem（53.6px）方便使用。 */
+  --text-display:    3.35rem;   /* 53.6px — h1 */
+  --text-display-lh: 1.17;
+  --text-display-w:  300;       /* ⚠ 細體，這是簽名 */
+
+  --text-h2:    2rem;           /* 32px */
+  --text-h2-lh: 1.25;
+  --text-h2-w:  400;
+
+  --text-h3:    1.375rem;       /* 22px */
+  --text-h3-lh: 1.4;
+  --text-h3-w:  400;
+
+  --text-h4:    1.125rem;       /* 18px */
+  --text-h4-lh: 1.4;
+  --text-h4-w:  600;
+
+  --text-lead:    1.375rem;     /* 21.88px — 導言段 */
+  --text-lead-lh: 1.4;
+
+  --text-body:    1rem;         /* 16px */
+  --text-body-lh: 1.5;
+
+  --text-ui:      0.875rem;     /* 14px — 按鈕、標籤、表單 */
+  --text-ui-lh:   1.2857;
+  --text-ui-ls:   0.16px;       /* ⚠ 正字距，不可省略 */
+
+  --text-caption:    0.75rem;   /* 12px */
+  --text-caption-lh: 1.34;
+  --text-caption-ls: 0.32px;    /* 越小的字，字距越開 */
+}
+
+/* ==========================================================
+   語意排版類別
+   ========================================================== */
+.ce-display {
+  font-family: var(--font-sans);
+  font-size: var(--text-display);
+  font-weight: var(--text-display-w);
+  line-height: var(--text-display-lh);
+  letter-spacing: normal;        /* ⚠ 大字不加負字距，Carbon 不做這件事 */
+  color: var(--color-ink);
+  margin: 0 0 var(--space-xl);
+}
+
+.ce-h2 {
+  font-size: var(--text-h2);
+  font-weight: var(--text-h2-w);
+  line-height: var(--text-h2-lh);
+  color: var(--color-ink);
+  margin: 0 0 var(--space-lg);
+}
+
+.ce-h3 {
+  font-size: var(--text-h3);
+  font-weight: var(--text-h3-w);
+  line-height: var(--text-h3-lh);
+  color: var(--color-accent);    /* ⚠ 原站 h3 是藍色的，不是墨色 */
+  margin: 0 0 var(--space-md);
+}
+
+.ce-h4 {
+  font-size: var(--text-h4);
+  font-weight: var(--text-h4-w);
+  line-height: var(--text-h4-lh);
+  color: var(--color-ink);
+  margin: 0 0 var(--space-sm);
+}
+
+.ce-lead {
+  font-size: var(--text-lead);
+  line-height: var(--text-lead-lh);
+  color: var(--color-ink);
+  margin: 0 0 var(--space-lg);
+  max-width: 60ch;
+}
+
+.ce-body {
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  color: var(--color-ink);
+  max-width: 70ch;
+}
+
+.ce-muted {
+  color: var(--color-ink-muted);   /* #525252，對比 7.81 */
+}
+
+.ce-ui {
+  font-size: var(--text-ui);
+  line-height: var(--text-ui-lh);
+  letter-spacing: var(--text-ui-ls);
+}
+
+.ce-caption {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  letter-spacing: var(--text-caption-ls);
+  color: var(--color-ink-muted);
+}
+
+/* ---------- 區塊小標 ----------
+   Carbon 常見手法：14px + 600 + 上方一條髮絲線。
+   不用 text-transform: uppercase —— Carbon 不做全大寫。 */
+.ce-eyebrow {
+  font-size: var(--text-ui);
+  font-weight: 600;
+  letter-spacing: var(--text-ui-ls);
+  color: var(--color-ink);
+  border-block-start: var(--border-hairline) solid var(--color-border);
+  padding-block-start: var(--space-md);
+  margin: 0 0 var(--space-md);
+  display: block;
+}
+
+/* ---------- 連結 ----------
+   ⚠ 容器選擇器碰到元件時一定要排除，否則元件自己的顏色會被蓋掉
+     （KNOWN-ISSUES #13：.et-nav a 蓋掉 CTA 文字色，對比掉到 4.0）。
+
+   ⚠ 這條規則的特異性是 0,4,0，會贏過任何單一 class 的元件。
+     2026-08-27 渲染稽核實測抓到：漏掉 .ce-skip 的話，
+     跳過連結變成「藍底藍字，對比 1」—— 而它平常在畫面外，
+     只有鍵盤使用者按 Tab 才看得到，目視完全發現不了。
+     **新增任何「自己帶底色的連結型元件」時，都要加進這串 :not()。** */
+a:not(.ce-btn):not(.ce-tile):not(.ce-skip):not(.ce-header__brand) {
+  color: var(--color-accent);
+  text-decoration: none;
+  border-block-end: var(--border-hairline) solid transparent;
+  transition: border-color 70ms var(--ease-productive, ease);
+}
+a:not(.ce-btn):not(.ce-tile):not(.ce-skip):not(.ce-header__brand):hover {
+  border-block-end-color: currentColor;   /* hover 才長出底線 */
+}
+
+@media (max-width: 671px) {
+  :root {
+    --text-display: 2.5rem;   /* 40px */
+    --text-h2:      1.75rem;  /* 28px */
+    --text-lead:    1.125rem; /* 18px */
+  }
+}

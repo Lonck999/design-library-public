@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typeset Flow — 首頁</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 只給這一頁的版面骨架，不是 bundle 的一部分 */
+  .site-head {
+    border-bottom: 2px solid var(--tf-ink);
+    margin-bottom: var(--tf-space-l);
+    padding-bottom: var(--tf-space-2xs);
+  }
+  .site-nav {
+    font-family: var(--tf-font-sans);
+    font-variant-caps: small-caps;
+    letter-spacing: 0.06em;
+    font-size: var(--tf-size-small);
+    display: flex;
+    gap: var(--tf-space-s);
+    flex-wrap: wrap;
+  }
+  .site-nav a { text-decoration: none; }
+  .site-nav a:hover { text-decoration: underline; }
+  .site-foot {
+    margin-top: var(--tf-space-2xl);
+    padding-top: var(--tf-space-xs);
+    border-top: var(--tf-rule-width) solid var(--tf-rule);
+  }
+</style>
+</head>
+<body>
+
+<a class="tf-skip-link" href="#main">跳至主內容</a>
+
+<div class="tf-page">
+
+  <header class="site-head">
+    <h1>論排版的沉默失效</h1>
+    <nav class="site-nav">
+      <a href="#main">首頁</a>
+      <a href="ui-kit.html">元件庫</a>
+      <a href="#bib">參考書目</a>
+      <a href="#notes">註解</a>
+    </nav>
+  </header>
+
+  <main id="main" class="tf-prose tf-clear">
+
+    <aside class="tf-sidenote">
+      本頁所有數字都用舊體數字（oldstyle）排。對照右邊表格裡的
+      等寬數字 —— 同一個字型、同一個字級，只差一個
+      <code>font-variant-numeric</code>。
+    </aside>
+
+    <p class="tf-dropcap tf-intro">排版的失敗通常是安靜的。一個顏色寫錯了，
+    打開頁面就看得到；一個字型特性沒生效，頁面看起來完全正常 ——
+    只是數字長得比較普通、大寫字母比較突兀、段落之間的節奏比較鬆散。
+    沒有錯誤訊息，沒有紅字，沒有任何東西告訴你少了什麼。</p>
+
+    <p>這份設計系統在 2026 年 9 月 20 日建立時，第一版的字型從 Google Fonts
+    取得，共 41 個 subset 檔案。檔案存在、大小正常、載入成功、驗證通過。
+    但實際檢查字型內部的 GSUB 表之後發現，舊體數字（onum）與小型大寫（smcp）
+    兩個特性被整個移除了 —— 而那正是這套系統識別度的來源。</p>
+
+    <p>修正方式是直接取用 Adobe 與 IBM 的上游原版，自行切出拉丁子集，
+    並在切割時明確保留那些排版特性；切完之後再驗證一次，因為切割本身
+    也會靜默移除特性。</p>
+
+    <h2>三種數字，三種用途</h2>
+
+    <aside class="tf-sidenote">
+      等寬數字（tabular）讓每個數字佔一樣寬，所以欄位會對齊。
+      比例數字（proportional）讓 <span class="tf-nums-oldstyle">1</span> 比
+      <span class="tf-nums-oldstyle">8</span> 窄，讀起來比較順。
+    </aside>
+
+    <p>印刷排版把數字分成兩個維度：高度（舊體／等高）與寬度（比例／等寬）。
+    四種組合各有用途，混用會讓文件看起來不專業。</p>
+
+    <table>
+      <caption>同一組數字，四種型態。注意第一欄的數字高度參差、其餘欄等高。</caption>
+      <thead>
+        <tr>
+          <th>用途</th>
+          <th class="tf-num-col">舊體比例</th>
+          <th class="tf-num-col">等高比例</th>
+          <th class="tf-num-col">等高等寬</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>正文年份</td>
+          <td class="tf-num-col tf-nums-oldstyle">1436</td>
+          <td class="tf-num-col tf-nums-lining">1436</td>
+          <td class="tf-num-col tf-nums-tabular">1436</td>
+        </tr>
+        <tr>
+          <td>金額</td>
+          <td class="tf-num-col tf-nums-oldstyle">1,048,576</td>
+          <td class="tf-num-col tf-nums-lining">1,048,576</td>
+          <td class="tf-num-col tf-nums-tabular">1,048,576</td>
+        </tr>
+        <tr>
+          <td>小數</td>
+          <td class="tf-num-col tf-nums-oldstyle">3.14159</td>
+          <td class="tf-num-col tf-nums-lining">3.14159</td>
+          <td class="tf-num-col tf-nums-tabular">3.14159</td>
+        </tr>
+        <tr>
+          <td>編號</td>
+          <td class="tf-num-col tf-nums-oldstyle">9007199</td>
+          <td class="tf-num-col tf-nums-lining">9007199</td>
+          <td class="tf-num-col tf-nums-tabular">9007199</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>上表的第四欄是等寬數字，所以每一列的數字都垂直對齊；
+    前兩欄是比例數字，寬度隨字形變化，對不齊但讀起來順。
+    表格用第四欄，正文用第一欄 —— 這是本系統的預設行為。</p>
+
+    <h2>段落的節奏</h2>
+
+    <p>本頁的段落之間沒有空行，改用首行縮排區分。這是書籍的做法，
+    與網頁常見的「段落之間空一行」是兩套互斥的系統 ——
+    同時使用會變成又空行又縮排，是排版上的典型錯誤。</p>
+
+    <p>每個區塊的第一段不縮排，因為它前面已經有標題或分隔線在做區分了。
+    這個規則不需要額外標記，由相鄰選擇器自動處理。</p>
+
+    <blockquote>
+      <p>排版的目的是讓讀者忘記排版的存在。當讀者開始注意到字型，
+      通常表示有什麼地方出錯了。</p>
+      <p>這句話常被歸給 Beatrice Warde，但她實際的說法是關於
+      「水晶高腳杯」的比喻 —— 杯子的價值在於讓人看見酒，不是看見杯子。</p>
+    </blockquote>
+
+    <h2>行長與側註</h2>
+
+    <aside class="tf-sidenote tf-sidenote--left">
+      左側註。版心放不下的時候（視窗小於
+      <span class="tf-nums-tabular">1180px</span>），
+      它會自動變回正文裡的區塊。
+    </aside>
+
+    <p>正文的最大寬度是 <span class="tf-nums-tabular">70ch</span>，
+    不是像素也不是百分比。<code>ch</code> 是「0」這個字元的寬度，
+    所以不管換字型或改字級，每一行的<em>字數</em>都維持在同一個範圍。
+    這是以內容為錨點的版面，不是以裝置為錨點的版面。</p>
+
+    <p>側註用 <code>float</code> 推到版心之外。這是 float 在現在仍然
+    不可替代的用途 —— 因為正文需要繞著它流，而 grid 做不到這件事。</p>
+
+    <h2>小型大寫與首字下沉</h2>
+
+    <p><span class="tf-smallcaps">小型大寫</span>用的是字型內建的字符，
+    不是把大寫字母縮小。縮小的大寫字筆畫會變細，跟正文的粗細對不上；
+    真正的小型大寫是獨立設計的字形，筆畫粗細與小寫字母一致。</p>
+
+    <p>本頁第一段的首字用了 <code>initial-letter</code> 下沉三行。
+    瀏覽器會自己算字級與行高的關係，不必手動湊數字。
+    Firefox 尚未支援，會自動退回 float 的舊做法。</p>
+
+    <h2>詩與懸掛縮排</h2>
+
+    <div class="tf-verse">
+      <p>Let me not to the marriage of true minds</p>
+      <p>Admit impediments. Love is not love</p>
+      <p>Which alters when it alteration finds,</p>
+      <p>Or bends with the remover to remove.</p>
+    </div>
+
+    <p>詩的每一行都是獨立的句子，太長時折返的部分要縮進去，
+    才不會跟下一行混淆。這用負的 <code>text-indent</code>
+    配同值的 <code>padding-left</code> 達成。</p>
+
+    <p class="tf-hanging">這一段用了懸掛縮排：第一行凸出，其餘行縮進去。
+    用在對話、術語解釋、或任何「第一個詞是標籤」的場合。⚠️ 注意它與
+    上面的詩共用同一個機制，差別只在詩逐行套用、這裡整段套用。</p>
+
+    <hr class="tf-asterism">
+
+    <h2 id="bib">參考書目</h2>
+
+    <ul class="tf-bibliography">
+      <li>Bringhurst, Robert. <em>The Elements of Typographic Style</em>.
+        Hartley &amp; Marks, 1992. 懸掛縮排的標準用途 —— 第一行凸出，
+        其餘行縮進，讓作者姓氏在視覺上排成一欄。</li>
+      <li>Tschichold, Jan. <em>The Form of the Book</em>.
+        Hartley &amp; Marks, 1991.</li>
+      <li>Warde, Beatrice. <em>The Crystal Goblet</em>.
+        Sylvan Press, 1955.</li>
+    </ul>
+
+    <h2 id="notes">註解</h2>
+
+    <p>正文裡的註解編號<a class="tf-footnote-ref" href="#fn1">1</a>
+    用等高數字，因為它需要在上標位置保持清晰。</p>
+
+    <section class="tf-footnotes">
+      <ol>
+        <li>腳註的編號用等寬數字，這樣
+          <span class="tf-nums-tabular">1</span>、
+          <span class="tf-nums-tabular">10</span>、
+          <span class="tf-nums-tabular">100</span>
+          的文字起點會對齊。</li>
+        <li>本頁使用的三套字型皆為 SIL OFL 1.1 授權。</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <p class="tf-meta">Typeset Flow · 拆解自 gwern.net · 擷取於 2026-09-20 ·
+      字型 Source Serif 4 / Source Sans 3 / IBM Plex Mono（SIL OFL 1.1）</p>
+  </footer>
+
+</div>
+
+</body>
+</html>

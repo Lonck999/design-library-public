@@ -1,0 +1,70 @@
+/* ==========================================================
+   Doodle Frame — Typography
+   實測自 getpapercss.com
+
+   🔴 兩件事跟一般系統相反，都要保留：
+
+   1. 標題 font-weight 全部 400，不是 700。
+      手寫字體本來就有筆壓，再加粗會糊成一團。
+      層級靠**字級**拉開（80/60/40/30/24/20），不靠字重。
+
+   2. 行高 1.15 —— 非常緊。
+      實測 h1 80px/92px、body 20px/23px，全部是 1.15。
+      因為手寫字體的字身比一般字體小（上下留白已經內建在字身裡），
+      套 1.5 會鬆散得像投影片。
+   ========================================================== */
+
+:root {
+  --df-font-heading: 'Patrick Hand SC', 'Bradley Hand', Chalkboard, cursive, sans-serif;
+  --df-font-body:    'Neucha', 'Comic Sans MS', cursive, sans-serif;
+  --df-font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 實測字級尺標 */
+  --df-text-h1: 5rem;      /* 80px */
+  --df-text-h2: 3.75rem;   /* 60px */
+  --df-text-h3: 2.5rem;    /* 40px */
+  --df-text-h4: 1.875rem;  /* 30px */
+  --df-text-h5: 1.5rem;    /* 24px */
+  --df-text-h6: 1.25rem;   /* 20px */
+  --df-text-body: 1.25rem; /* 20px —— 內文就是 20px，不是 16px */
+  --df-text-ui: 1rem;      /* 16px　按鈕/表單 */
+  --df-text-sm: 0.75rem;   /* 12px　btn-small */
+  --df-text-lg: 2rem;      /* 32px　btn-large */
+  --df-text-code: 1rem;
+
+  --df-leading-tight: 1.15;
+  --df-leading-code: 1.5;
+  --df-heading-weight: 400;
+  --df-body-weight: 400;
+}
+
+body {
+  font-family: var(--df-font-body);
+  font-size: var(--df-text-body);
+  font-weight: var(--df-body-weight);
+  line-height: var(--df-leading-tight);
+  color: var(--df-ink);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--df-font-heading);
+  font-weight: var(--df-heading-weight);
+  line-height: var(--df-leading-tight);
+  color: var(--df-ink);
+  margin: 0 0 var(--df-space-4);
+}
+
+h1 { font-size: var(--df-text-h1); }
+h2 { font-size: var(--df-text-h2); }
+h3 { font-size: var(--df-text-h3); }
+h4 { font-size: var(--df-text-h4); }
+h5 { font-size: var(--df-text-h5); }
+h6 { font-size: var(--df-text-h6); }
+
+p { margin: 0 0 var(--df-space-4); }
+
+code, pre, kbd, samp {
+  font-family: var(--df-font-mono);
+  font-size: var(--df-text-code);
+  line-height: var(--df-leading-code);
+}

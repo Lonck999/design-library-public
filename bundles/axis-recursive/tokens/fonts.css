@@ -1,0 +1,85 @@
+/* ============================================================
+   axis-recursive — 字型層
+   來源：recursive.design（Recursive Sans & Mono v1.085）
+   授權：SIL Open Font License 1.1（assets/fonts/Recursive/OFL.txt）
+
+   🔴 這個 bundle 的核心：字型不是「載進來然後挑字重」，
+      而是**五個連續軸同時是設計變數**。
+      單一 718KB woff2 檔涵蓋 Sans↔Mono、直立↔手寫、100~1000 字重、
+      0~-15 傾斜 —— 沒有第二個字型檔。
+   ============================================================ */
+
+@font-face {
+  font-family: 'Recursive';
+  src: url('../assets/fonts/Recursive/Recursive_VF_1.085.woff2') format('woff2-variations'),
+       url('../assets/fonts/Recursive/Recursive_VF_1.085.woff2') format('woff2');
+  /* 可變軸區間 —— 瀏覽器據此決定可用範圍 */
+  font-weight: 300 1000;
+  font-stretch: 100%;
+  font-style: oblique 0deg -15deg;
+  font-display: swap;
+}
+
+:root {
+  --ar-font: 'Recursive', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* ---- 五個軸的「目前值」。改這五個變數 = 改整站字體個性 ----
+     MONO 0=比例 1=等寬     CASL 0=直立 1=手寫感
+     wght 300–1000          slnt 0–-15（負值為右斜）
+     CRSV 0=不連筆 1=連筆 0.5=跟隨 CASL                      */
+  --ar-mono: 0;
+  --ar-casl: 0;
+  --ar-wght: 400;
+  --ar-slnt: 0;
+  --ar-crsv: 0.5;
+
+  /* ---- 軸值尺標（原站 --wght: 300…1000 的離散取樣點）----
+     ⚠ 這些是「連續軸上的刻度」，不是字重名稱。
+       中間值（如 425、830）一樣合法，原站就用了 425 與 830。 */
+  --ar-wght-light:    300;
+  --ar-wght-book:     400;
+  --ar-wght-medium:   500;
+  --ar-wght-semi:     600;
+  --ar-wght-bold:     700;
+  --ar-wght-heavy:    800;
+  --ar-wght-black:    900;
+  --ar-wght-max:     1000;
+
+  /* 原站實際用過的非整數刻度 —— 證明尺標是連續的 */
+  --ar-wght-nudge:    425;   /* 內文微強調，比 400 重一點點但不到 500 */
+  --ar-wght-display:  830;   /* 大標，比 800 再緊一點 */
+
+  /* ---- 傾斜刻度（原站 -5 / -12 / -15）---- */
+  --ar-slnt-none:       0;
+  --ar-slnt-subtle:    -5;
+  --ar-slnt-italic:   -12;
+  --ar-slnt-max:      -15;
+}
+
+/* 🔴 全站唯一的字體出口：所有元素的軸值都由這五個變數合成。
+   改軸值不需要換 font-family，也不需要載入第二個檔案。 */
+* {
+  font-variation-settings:
+    'MONO' var(--ar-mono),
+    'CASL' var(--ar-casl),
+    'wght' var(--ar-wght),
+    'slnt' var(--ar-slnt),
+    'CRSV' var(--ar-crsv);
+}
+
+body {
+  font-family: var(--ar-font);
+  font-feature-settings: 'ss01' 1, 'ss02' 1, 'calt' 1;
+  /* opsz 由瀏覽器依字級自動套用（Recursive 無 opsz 軸，此處交給
+     font-optical-sizing 在其他字型 fallback 時生效） */
+  font-optical-sizing: auto;
+}
+
+/* ---- 軸值工具類：把「字體個性」變成可組合的開關 ---- */
+.ar-mono  { --ar-mono: 1; }
+.ar-prop  { --ar-mono: 0; }
+.ar-semi  { --ar-mono: 0.5; }          /* 半等寬 —— 靜態字型做不到的狀態 */
+.ar-casual{ --ar-casl: 1; }
+.ar-linear{ --ar-casl: 0; }
+.ar-slant { --ar-slnt: var(--ar-slnt-italic); }
+.ar-cursive { --ar-casl: 1; --ar-crsv: 1; }

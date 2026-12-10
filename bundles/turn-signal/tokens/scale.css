@@ -1,0 +1,32 @@
+/* Turn Signal — 字族、字級、尺寸（_cd-look-2026-11-24 實測）
+   🔴 字族跟語言走、不跟方向走：原站 `:lang(ar) { --font-family-brand: "Careem Sans", "Inter", "SF Arabic", "Geeza Pro", … }`，
+      英文頁只有 "Careem Sans"／"Careem Sans", Inter。本份同樣掛在 :lang() 上 ——
+      希伯來文 RTL 但不需要阿拉伯文後備，dir 選不出這件事。
+   Careem Sans 是專有字型、不內嵌（.no-webfonts）；Inter 也不內嵌，靠系統（macOS 無 Inter 時落到 SF Arabic／系統 sans）。 */
+:root {
+  --ts-font: "Careem Sans", Inter, system-ui, sans-serif;
+}
+:lang(ar) {
+  --ts-font: "Careem Sans", Inter, "SF Arabic", "Geeza Pro", "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+}
+:lang(en), :lang(zh) {
+  /* 孤島要自己重設：自訂屬性會繼承，lang="en" 的子元素不重設就拿到父層的阿拉伯文串 */
+  --ts-font: "Careem Sans", Inter, system-ui, "PingFang TC", "Noto Sans TC", sans-serif;
+}
+:root {
+  --ts-header-h: 76px;           /* header rect 高 76（含 1px hairline） */
+  --ts-radius: 8px;              /* lozenge-button */
+  --ts-radius-card: 16px;        /* 服務卡 rounded-2xl */
+  --ts-container: 1240px;        /* .container 最大寬 */
+  --ts-gutter: 48px;             /* lg:[--container-gutter:48px] */
+  --ts-fs-h2: 40px;  --ts-lh-h2: 48px;   /* typography--headline-large 700 */
+  --ts-fs-h3: 20px;  --ts-lh-h3: 28px;   /* title-large 600 */
+  --ts-fs-body: 16px; --ts-lh-body: 24px;
+  --ts-fs-sm: 14px;  --ts-lh-sm: 20px;   /* title-small／label-medium 600、body-medium 300 */
+  --ts-fs-xs: 12px;  --ts-lh-xs: 16px;
+}
+/* 🔴 只改 --ts-font 不夠：body 的 font 簡寫在 body 那層就把 var() 算成字串，子孫繼承的是「算好的字族」，
+   lang 換了也不會重算（_tsg-claims T10 第一輪：zh 說明區拿到阿拉伯文字族串）。
+   ⇒ 每個帶 lang 的元素自己再套一次。原站沒踩到，因為它每個文字元素都有 .typography 類、各自讀 var(--font-family-brand)。 */
+:root, [lang] { font-family: var(--ts-font); }
+@media (max-width: 640px) { :root { --ts-gutter: 16px; } }

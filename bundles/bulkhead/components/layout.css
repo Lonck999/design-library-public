@@ -1,0 +1,90 @@
+/* ══════════════════════════════════════════════════════════════
+   Bulkhead — 版面
+   原站 body 本身就是 grid：窄時四列單欄（sidebar 在最上面當 sticky 導覽列），
+   ≥60rem 時兩欄 auto | 200px，header 與 footer 跨欄。
+   🔴 「auto 欄」正是 strip 艙要 inline-size containment 的理由：
+      auto 欄的寬度看內容，一條 3000px 的影格會把整欄撐開（負向控制 stripnoinline）。
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scrollbar-gutter: stable; scroll-padding-top: 4rem; }
+
+::selection { color: var(--bh-select-ink); background-color: var(--bh-select-bg); }
+
+/* body 也塗底色：.bh-page 只有最大寬那一欄，寬螢幕兩側是 body／canvas。
+   不塗的話 body 透明，深淺兩輪量 body 底色會一樣（audit-render 第一輪就這樣報）。 */
+body { margin: 0; background-color: var(--bh-bg); -webkit-tap-highlight-color: transparent; }
+
+.bh-page {
+  background-color: var(--bh-bg);
+  color: var(--bh-text);
+  font-family: var(--bh-font-body);
+  line-height: var(--bh-lh);
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: auto;
+  grid-template-areas: "sidebar" "header" "content" "footer";
+  max-inline-size: var(--bh-measure);
+  margin: 0;
+  min-block-size: 100vh;
+}
+@media (width >= 35rem) { .bh-page { margin-inline: auto; } }
+
+.bh-page > header { grid-area: header; text-align: center; }
+.bh-page > main {
+  grid-area: content;
+  margin-inline: var(--bh-gutter);
+  font-size: var(--bh-body);
+  font-weight: 350;
+  /* 🔴 刻意不寫 min-inline-size: 0（原站也沒寫）：寫了，auto 欄就不會被寬內容撐開，
+     strip 艙的 inline-size containment 變成多餘 —— 負向控制 stripnoinline 會量不出差別。
+     不寫，防線就只有一道：艙。這正是本份要示範的。 */
+}
+.bh-page > footer {
+  grid-area: footer;
+  text-align: center;
+  margin-block: 1rem 2rem;
+  font-size: var(--bh-smaller);
+  color: var(--bh-mid);
+}
+
+.bh-sidebar {
+  grid-area: sidebar;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  background-color: var(--bh-bg);
+  border-block-end: 1px solid var(--bh-mid);
+}
+.bh-sidebar__inner { display: flex; flex-direction: column; inline-size: 100%; }
+.bh-sidebar section, .bh-sidebar details { display: none; }
+
+@media (width >= 60rem) {
+  .bh-page {
+    max-inline-size: calc(var(--bh-wide) - var(--bh-gutter));
+    grid-template-columns: auto var(--bh-sidebar);
+    grid-template-areas: "header header" "content sidebar" "footer footer";
+  }
+  .bh-sidebar { position: static; border-block-end: none; }
+  .bh-sidebar__inner {
+    position: sticky;
+    inset-block-start: var(--bh-flow);
+    padding-inline-start: var(--bh-flow);
+    view-transition-name: sidebar;
+  }
+  .bh-sidebar section, .bh-sidebar details { display: block; margin-block-end: var(--bh-flow); }
+  .bh-sidebar .bh-nav { display: block; margin-block-end: var(--bh-flow); }
+  .bh-sidebar .bh-nav ul { display: block; }
+}
+
+/* skip link：原站逐字（translateY(-100%) 收起、focus 時落下）*/
+.bh-skip {
+  position: absolute; inset-inline: 0; inset-block-start: 0;
+  block-size: 3rem; padding: 1rem; text-align: center;
+  font-size: var(--bh-smaller);
+  background: var(--bh-quote-bg); color: var(--bh-glare);
+  transform: translateY(-100%);
+  transition: transform var(--bh-dur);
+  z-index: 20;
+}
+.bh-skip:focus { transform: translateY(0); outline: none; }

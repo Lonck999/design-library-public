@@ -1,0 +1,85 @@
+{
+  "rules": [
+    {
+      "selector": "#my-target-fallback, #my-target-fallback-2",
+      "props": [
+        {
+          "prop": "width",
+          "value": "anchor-size(width)"
+        }
+      ],
+      "matches": 2
+    },
+    {
+      "selector": "#my-target-size",
+      "props": [
+        {
+          "prop": "width",
+          "value": "anchor-size(--my-anchor width)"
+        }
+      ],
+      "matches": 1
+    },
+    {
+      "selector": "#my-target-anchor-size-extended",
+      "props": [
+        {
+          "prop": "right",
+          "value": "anchor-size(width)"
+        },
+        {
+          "prop": "margin-top",
+          "value": "anchor-size(height)"
+        },
+        {
+          "prop": "margin-right",
+          "value": "anchor-size(height)"
+        },
+        {
+          "prop": "margin-bottom",
+          "value": "anchor-size(height)"
+        },
+        {
+          "prop": "margin-left",
+          "value": "anchor-size(height)"
+        }
+      ],
+      "matches": 1
+    }
+  ],
+  "toggle": {
+    "anchorChanged": [
+      {
+        "id": "my-anchor-update",
+        "w": 100
+      }
+    ],
+    "changedTargets": [
+      {
+        "id": "my-target-update",
+        "wBefore": 77.6,
+        "wAfter": 77.6,
+        "rightBefore": "30px",
+        "rightAfter": "340.406px",
+        "marginBefore": "0px",
+        "marginAfter": "0px"
+      }
+    ],
+    "totalTargets": 45
+  },
+  "support": {
+    "native": {
+      "anchorName": true,
+      "anchorSize": true,
+      "positionVisibility": true,
+      "positionTryOrder": true
+    },
+    "supportsRules": 1,
+    "samples": [
+      "(color: lch(from white l c h)) → --brand-pink-light: lch(from var(--brand-pink) calc(l + 8) c h); --brand-pink-dark: lch(from var(--brand-pink) calc(l - "
+    ],
+    "polyfillScript": true,
+    "applyBtnDisabled": true,
+    "applyBtnText": "No Polyfill Needed"
+  }
+}

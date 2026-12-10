@@ -1,0 +1,223 @@
+/* ══════════════════════════════════════════════════════════════
+   Contrast Yield — 色彩 token
+   拆解自 designsystem.digital.gov（USWDS），擷取 2026-09-29
+   風格分類 preference-adaptive —— 新增的第 25 類，這是第 1 份（1/2）
+
+   主張：**顏色是借來的，不是自己的。**
+         forced-colors: active 一開，作者設的每一個顏色都會被
+         作業系統的色盤接管 —— 不是變暗、不是變灰，是**整組換掉**。
+
+   實測（node scripts/_cy-live-2026-09-29.mjs，CDP 強制模擬）：
+   原站 19 個取樣欄位裡 **16 個變了**，包括
+     body 底色  #FCFCFC → 純黑
+     連結顏色   白      → linktext（黃）
+     按鈕底色   #2672DE → 純黑
+   所以這一份的每一條規則都要能回答：
+   **「當我的顏色被拿走時，這個意思還在嗎？」**
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ---------- 頁面 ----------
+     實測 body 底 #FCFCFC / 文字 #1B1B1B。
+     ⚠ extract 報的 pageInk #000000 是 h1 的顏色，不是 body 的；
+       兩個值都在原站，這裡收根層 body 那個。 */
+  --cy-page:            #FCFCFC;
+  --cy-ink:             #1B1B1B;
+
+  /* ---------- 表面三階 ----------
+     實測 topBackgrounds 前三名：#F0F0F0 / #E6E6E6 / #FFFFFF
+     ⚠ 這三階在 forced-colors 下會**全部塌成同一個 Canvas** ——
+       那正是為什麼下面每個表面都額外有一條邊框。 */
+  --cy-surface:         #FFFFFF;
+  --cy-surface-lift:    #F0F0F0;
+  --cy-surface-sink:    #E6E6E6;
+
+  /* ---------- 深色帶（banner / footer）----------
+     實測 .usa-banner 底 rgb(27,27,27)、identifier 區 #252F3E / #13171F */
+  --cy-band:            #1B1B1B;
+  --cy-band-ink:        #FFFFFF;
+  --cy-band-alt:        #252F3E;
+  --cy-band-alt-deep:   #13171F;
+
+  /* ---------- 語意色（USWDS 實測值）----------
+     🔴 每一個語意角色在 forced-colors 下都會失去顏色，
+        所以下面每一個都配一個**非顏色的第二通道**（見 components.css）：
+          info    → 左側粗邊 + ⓘ 形狀
+          success → 左側粗邊 + ✓ 形狀
+          warning → 左側粗邊 + ！形狀
+          error   → 左側粗邊 + ✕ 形狀 + 粗體
+        這不是「加強視覺」，是**唯一還活著的那條通道**。 */
+  --cy-accent:          #005EA2;   /* 實測 .usa-link 色 */
+  --cy-accent-strong:   #0050D8;   /* 實測按鈕底 */
+  --cy-accent-hover:    #1A4480;   /* 實測 .usa-button--hover rgb(26,68,128) */
+  --cy-accent-active:   #162E51;   /* 實測 .usa-button--active rgb(22,46,81) */
+  --cy-visited:         #54278F;   /* 實測 :visited rgb(84,39,143) */
+
+  --cy-info:            #00BDE3;
+  --cy-info-bg:         #E7F6F8;
+  --cy-success:         #00A91C;
+  --cy-success-bg:      #ECF3EC;
+  --cy-warning:         #FFBE2E;
+  --cy-warning-bg:      #FAF3D1;
+  --cy-error:           #D83933;   /* 實測 palette */
+  --cy-error-bg:        #F4E3DB;
+  --cy-emergency:       #9C3D10;
+
+  /* ---------- 邊界 ----------
+     🔴 邊框在這一份不是裝飾，是**結構的最後防線**。
+        forced-colors 下底色全塌，只有邊框還畫得出區塊的界線
+        （因為邊框色會被換成 CanvasText，而不是消失）。 */
+  --cy-border:          #C9C9C9;
+  --cy-border-strong:   #5C5C5C;
+  --cy-border-ink:      #1B1B1B;
+
+  --cy-muted:           #565C65;   /* USWDS gray-cool-60 */
+  --cy-disabled:        #ADADAD;   /* ⚠ 只准當停用態，不得當一般文字 */
+
+  /* ---------- 焦點環 ----------
+     實測原站 outline 為 0.25rem solid #2491FF。
+     🔴 焦點環用 outline 不用 box-shadow：
+        box-shadow 在 forced-colors 下**會被整個移除**（規格要求），
+        outline 則會被換成系統色並保留。
+        這是「哪個屬性活得下來」的差別，不是風格偏好。 */
+  --cy-focus:           #2491FF;
+  --cy-focus-width:     0.25rem;
+  --cy-focus-offset:    0px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   forced-colors: active —— 把顏色交還給使用者
+   ══════════════════════════════════════════════════════════════
+   ⚠ 這一段不是「高對比版的配色」。
+     在 forced-colors 下瀏覽器**已經**把所有顏色換掉了，
+     這裡要做的是相反的事：
+     ① 把 token 指向系統色關鍵字，讓自訂屬性不再攜帶死掉的色碼
+     ② 把「原本靠顏色區分」的東西改成靠形狀 / 粗細 / 邊框區分
+
+   系統色關鍵字對照（實測原站使用量）：
+     graytext   48 次 → 停用態
+     buttontext 44 次 → 圖示與按鈕文字
+     highlight   7 次 → 選取
+     linktext    2 次 → 連結
+     canvastext  1 次 → 一般文字
+   🔴 原站 graytext 用最多，因為**停用態是最容易在高對比下消失的狀態** ——
+      它原本靠「顏色比較淡」表達，而淡是相對的，換色盤後就沒了。
+   ══════════════════════════════════════════════════════════════ */
+@media (forced-colors: active) {
+  :root {
+    --cy-page:          Canvas;
+    --cy-ink:           CanvasText;
+
+    --cy-surface:       Canvas;
+    --cy-surface-lift:  Canvas;
+    --cy-surface-sink:  Canvas;
+
+    --cy-band:          Canvas;
+    --cy-band-ink:      CanvasText;
+    --cy-band-alt:      Canvas;
+    --cy-band-alt-deep: Canvas;
+
+    --cy-accent:        LinkText;
+    --cy-accent-strong: ButtonText;
+    --cy-accent-hover:  LinkText;
+    --cy-accent-active: LinkText;
+    --cy-visited:       VisitedText;
+
+    /* 🔴 四個語意色全部塌成 CanvasText —— 這是**故意的**，
+       不是還沒做完。系統高對比色盤只有兩三個顏色，
+       硬要區分只會得到「看起來一樣但不是同一個色」的假區分。
+       語意改由 components.css 的形狀與邊框承擔。 */
+    --cy-info:          CanvasText;
+    --cy-success:       CanvasText;
+    --cy-warning:       CanvasText;
+    --cy-error:         CanvasText;
+    --cy-emergency:     CanvasText;
+
+    --cy-info-bg:       Canvas;
+    --cy-success-bg:    Canvas;
+    --cy-warning-bg:    Canvas;
+    --cy-error-bg:      Canvas;
+
+    --cy-border:        CanvasText;
+    --cy-border-strong: CanvasText;
+    --cy-border-ink:    CanvasText;
+
+    --cy-muted:         CanvasText;
+    --cy-disabled:      GrayText;
+
+    --cy-focus:         Highlight;
+    /* 焦點環加粗：系統色盤裡 Highlight 與 CanvasText 可能很接近，
+       粗細是這時唯一穩定的差異。 */
+    --cy-focus-width:   0.3125rem;
+    --cy-focus-offset:  2px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   prefers-contrast —— 🔴 這一段是本 bundle 的擴充，原站沒有
+   ══════════════════════════════════════════════════════════════
+   實測（_cy-live-2026-09-29.mjs 第 5 輪）：
+   USWDS 在 prefers-contrast: more 下 **19 個欄位 0 個改變**，
+   CSS 裡 prefers-contrast 出現 0 次。掃過的 30 個站裡只有
+   tetralogical.com 有 4 次。
+
+   ⚠ 所以這一段**不能宣稱是「從原站拆出來的」** —— 它是推導：
+     原站已經證明了「把顏色的決定權讓給使用者」這個立場，
+     forced-colors 是那個立場的極端版（全部讓出），
+     prefers-contrast 是中間版（使用者要更高對比但仍看得到顏色）。
+
+   做法：不換色相，只壓明度 / 提彩度，並把「靠底色區分」改成
+        「靠邊框區分」—— 與 forced-colors 同一套結構，
+        所以兩者不會互相打架。
+   🔴 所有數值由 scripts/_cy-contrast.mjs 實算，不是估的。
+   ══════════════════════════════════════════════════════════════ */
+@media (prefers-contrast: more) {
+  :root {
+    --cy-page:          #FFFFFF;
+    --cy-ink:           #000000;
+
+    --cy-surface:       #FFFFFF;
+    --cy-surface-lift:  #FFFFFF;
+    --cy-surface-sink:  #FFFFFF;
+
+    /* 同色相壓明度（h 保持不變，只降 l）*/
+    --cy-accent:        #00375E;
+    --cy-accent-strong: #002D5C;
+    --cy-accent-hover:  #000E1A;
+    --cy-accent-active: #000000;
+    --cy-visited:       #3A1A63;
+
+    --cy-info:          #12363E;
+    --cy-success:       #0B3D14;
+    --cy-warning:       #4D3300;
+    --cy-error:         #6B1410;
+
+    --cy-info-bg:       #FFFFFF;
+    --cy-success-bg:    #FFFFFF;
+    --cy-warning-bg:    #FFFFFF;
+    --cy-error-bg:      #FFFFFF;
+
+    --cy-border:        #000000;
+    --cy-border-strong: #000000;
+    --cy-border-ink:    #000000;
+
+    --cy-muted:         #3D4551;
+    --cy-disabled:      #565C65;
+
+    --cy-focus:         #000000;
+    --cy-focus-width:   0.3125rem;
+  }
+}
+
+/* prefers-contrast: less —— 使用者明確要求降低對比。
+   🔴 不是「把字變灰」（那只是變難讀），是把**分隔線**變柔，
+      文字本身維持 AA。分隔才是對比感的主要來源。 */
+@media (prefers-contrast: less) {
+  :root {
+    --cy-ink:           #2E2E2E;
+    --cy-border:        #E6E6E6;
+    --cy-border-strong: #C9C9C9;
+    --cy-surface-lift:  #F7F7F7;
+    --cy-surface-sink:  #F0F0F0;
+  }
+}

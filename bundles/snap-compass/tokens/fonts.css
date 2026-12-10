@@ -1,0 +1,100 @@
+/* ══════════════════════════════════════════════════════════════
+   Snap Compass — 字型
+   拆解自 chrome.dev/carousel，擷取 2026-10-05
+
+   🔴🔴 本檔曾經壞過，而且是靜默壞的 —— 讀下去之前先看這段 🔴🔴
+
+   2026-10-05 初版在長註解裡用「巢狀註解」標字碼
+   （在一段註解中間又開一組註解來寫『▸ 小三角』）。
+
+   CSS 的註解不能巢狀：內層的結束符號會把外層的註解一起關掉，
+   於是後面整段說明文字全部變成**生效的 CSS** ——
+   其中還包含一個「若你想要原站外觀」的 @font-face 範例
+   與一行把圖示改回 arrow_forward 的宣告。
+
+   實際後果（`verify-snap-compass-live.mjs` 抓到的）：
+     ① `:root` 的 `--sc-icon-*` 整組讀不到（解析器在錯誤回復時吃掉了那個區塊）
+     ② `.sc-reel` 被那段範例覆寫 ⇒ 右鍵的 content 變成 "arrow_forward"
+        —— 而字型沒載入，畫面上就是一串英文字，**正是本檔在反對的那個壞法**
+     ③ 截圖看起來「有東西」，check-bundles 全綠，console 0 錯誤
+
+   ⇒ 🔴 **本檔之後一律不用巢狀註解。** 要標字碼就寫在獨立的註解行裡。
+   ══════════════════════════════════════════════════════════════
+
+   ── 文字層：零 web font（實測結論，不是偷懶）─────────────────
+
+   實測 computed，全站 58 處 font-family 只有一種堆疊：
+     system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu,
+     Cantarell, "Noto Sans", sans-serif
+   （Open Props 的 --font-sans。原站沒有載任何文字用的 web font。）
+
+   ⇒ 本 bundle 有 `.no-webfonts` 標記，verify-fonts.mjs 會據此放行。
+     🔴 這不是「字型抓不到」，是原站真的沒有。
+
+   ── 圖示層：原站用 3.2MB 的 Material Symbols，本份不照抄 ──────
+
+   原站的方向鍵用 content 放字面文字（arrow_forward 之類），
+   靠 Material Symbols 的 ligature 才變成箭頭圖形，
+   搭配一個 3,246,900 bytes 的 woff2，而只用到六個字符。
+
+   🔴 它有一個不報錯的壞法：字型沒載到時，
+      44x44 的圓圈裡會出現「arrow_forward」這串英文字。
+      而原站用 font-display: block，載入期間先隱形 ——
+      所以本機快網路測不出來，只在慢速網路或會擋外部資源的
+      匯入環境才現形（Claude Design 正是會擋的那種）。
+
+   ✅ 本份改用 Unicode 幾何箭頭（Geometric Shapes 區塊），零字型依賴，
+      壞法被移除而不是被容忍。字碼對照見下方 :root 裡的註解行。
+
+   ⚠️ 無障礙名稱一定要保留（content 的斜線之後那段）：
+      幾何箭頭對螢幕閱讀器是沒有意義的符號，後半段才是按鈕的名字。
+      實作在 components/components.css。
+
+   ── 若使用者真的要原站的圖示外觀 ─────────────────────────────
+   做法與代價寫在 .no-webfonts 裡（刻意不放在這裡，
+   因為那段含 @font-face 與 content 值，一旦註解邊界出錯就會生效 ——
+   上面那次就是這樣壞的）。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* 實測唯一的堆疊（Open Props --font-sans） */
+  --sc-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu,
+                  Cantarell, "Noto Sans", sans-serif;
+  --sc-font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo,
+                  Consolas, "DejaVu Sans Mono", monospace;
+
+  /* ---------- 字級（實測 computed）----------
+     h1 24px/30px w900 · h2 40px/50px w900（lineHeightRatio 1.25）
+     🔴 900 字重是實測值。system-ui 多半沒有真正的 900，
+        瀏覽器會合成 —— 原站就是這樣，照收不修。 */
+  --sc-text-2xs: 12px;
+  --sc-text-xs:  14px;
+  --sc-text-s:   16px;
+  --sc-text-m:   20px;
+  --sc-text-l:   24px;
+  --sc-text-xl:  40px;
+
+  --sc-leading-tight: 1.25;
+  --sc-leading-body: 1.6;
+
+  --sc-weight-regular: 400;
+  --sc-weight-black: 900;
+
+  /* ---------- 圖示：Unicode 幾何箭頭，零字型依賴 ----------
+     字碼對照（寫成獨立註解行，不用巢狀註解）：
+       U+25B8  小實心右三角
+       U+25C2  小實心左三角
+       U+25BE  小實心下三角
+       U+25B4  小實心上三角 */
+  --sc-icon-next: "\25B8";
+  --sc-icon-prev: "\25C2";
+  --sc-icon-down: "\25BE";
+  --sc-icon-up:   "\25B4";
+}
+
+/* 原站有 text-box 的字身修正，實測只套在標題上。
+   保留，因為它與本份的 44px 對齊有關：
+   控件是 44px 的方塊，標題若帶 half-leading 會看起來沒對齊。 */
+@supports (text-box: cap alphabetic) {
+  .sc-h1, .sc-h2, .sc-h3 { text-box: cap alphabetic; }
+}

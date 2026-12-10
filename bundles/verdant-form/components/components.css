@@ -1,0 +1,234 @@
+/* Verdant Form — 訊息與非表單元件
+ * 來源：matcha.mizu.sh 實測（captures/matcha-css/，擷取 2026-09-27）
+ *
+ * 這一檔是襯托，識別在 forms.css。放在這裡的是
+ * 「表單周邊一定會用到，而且原站有的」東西。
+ */
+
+/* ──────────────────────────────────────────────────────────────
+   .vf-flash —— 訊息框：七個語意角色共用一個結構
+   ────────────────────────────────────────────────────────────── */
+
+/* 🔴 這是「角色色成對」設計的收成點：一個 class 決定三件事
+ *   （文字色、底色、邊框色），而三者來自同一個角色。
+ *   對照常見做法 `.alert-danger { color:#721c24; background:#f8d7da;
+ *   border-color:#f5c6cb }` —— 三個手寫的十六進位值，
+ *   要新增一個角色就得再手配三個色。 */
+.vf-flash {
+  padding: var(--vf-space-l);
+  border: var(--vf-border) solid transparent;
+  border-radius: var(--vf-radius);
+  margin: var(--vf-space-l) 0;
+  color: var(--vf-default);
+}
+
+.vf-flash.default   { color: var(--vf-default);   background-color: var(--vf-bg-default);   border-color: var(--vf-default); }
+.vf-flash.muted     { color: var(--vf-muted);     background-color: var(--vf-bg-muted);     border-color: var(--vf-muted); }
+.vf-flash.accent    { color: var(--vf-accent);    background-color: var(--vf-bg-accent);    border-color: var(--vf-accent); }
+.vf-flash.active    { color: var(--vf-active);    background-color: var(--vf-bg-active);    border-color: var(--vf-active); }
+.vf-flash.variant   { color: var(--vf-variant);   background-color: var(--vf-bg-variant);   border-color: var(--vf-variant); }
+.vf-flash.success   { color: var(--vf-success);   background-color: var(--vf-bg-success);   border-color: var(--vf-success); }
+.vf-flash.attention { color: var(--vf-attention); background-color: var(--vf-bg-attention); border-color: var(--vf-attention); }
+.vf-flash.severe    { color: var(--vf-severe);    background-color: var(--vf-bg-severe);    border-color: var(--vf-severe); }
+.vf-flash.danger    { color: var(--vf-danger);    background-color: var(--vf-bg-danger);    border-color: var(--vf-danger); }
+
+/* 🔴 14 組（7 角色 × 2 主題）的前景／底色對比實測全部 ≥ 4.52，
+ *   最低的是 light attention 的 4.52。可重跑：node scripts/_vf-contrast.mjs
+ *   ⚠ 初稿我在 tokens/colors.css 寫了「其中兩組只有 3.71 / 3.42 所以我調亮了」
+ *     —— 那兩個數字是編的，驗算腳本一跑就現形。留在這裡當提醒：
+ *     **註解裡的數字跟量出來的數字長得一模一樣。** */
+
+/* 實心版：角色色當底，文字用 --vf-on-role（那個值是解出來的，見 colors.css）*/
+.vf-flash.solid.accent    { background-color: var(--vf-accent);    color: var(--vf-on-role); border-color: transparent; }
+.vf-flash.solid.success   { background-color: var(--vf-success);   color: var(--vf-on-role); border-color: transparent; }
+.vf-flash.solid.attention { background-color: var(--vf-attention); color: var(--vf-on-role); border-color: transparent; }
+.vf-flash.solid.severe    { background-color: var(--vf-severe);    color: var(--vf-on-role); border-color: transparent; }
+.vf-flash.solid.danger    { background-color: var(--vf-danger);    color: var(--vf-on-role); border-color: transparent; }
+
+/* ──────────────────────────────────────────────────────────────
+   卡片 / 面板
+   ────────────────────────────────────────────────────────────── */
+
+/* 實測 captures/matcha-css/computed.json 的 cards：
+ *   10 個樣本，boxShadow 全部 none、borderRadius 6px 或 0px、
+ *   backgroundColor 多半是 rgba(0,0,0,0)（透明）。
+ * 🔴 所以「卡片感」來自**邊框**，不是陰影也不是底色。
+ *   全站只量到 2 組 box-shadow，而且都不在卡片上（見 styles.css 的說明）。 */
+.vf-card,
+[data-comp="card"] {
+  padding: var(--vf-space-l);
+  border: var(--vf-border) solid var(--vf-bd-muted);
+  border-radius: var(--vf-radius);
+  background: transparent;
+  box-shadow: none;
+}
+
+.vf-panel,
+[data-comp="panel"] {
+  padding: var(--vf-space-l);
+  border: var(--vf-border) solid var(--vf-bd-muted);
+  border-radius: var(--vf-radius);
+  background: var(--vf-bg-muted);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   details / summary —— 摺疊區
+   ────────────────────────────────────────────────────────────── */
+
+.vf-details,
+details {
+  display: block;
+  padding: var(--vf-space-l);
+  border: var(--vf-border) solid var(--vf-bd-muted);
+  border-radius: var(--vf-radius);
+  margin: 0 0 var(--vf-space-l);
+}
+
+.vf-details > summary,
+details > summary {
+  display: list-item;
+  /* 🔴 上緣圓角要減 1px（--vf-radius-inner）：
+   *   summary 的底色貼著外框的內側，用同樣的 6px 會在轉角露出一線底色。
+   *   ⚠ 這不是像素潔癖 —— 邊框越粗越明顯，2px 框上會是一條可見的縫。 */
+  border-radius: var(--vf-radius-inner) var(--vf-radius-inner) 0 0;
+  color: var(--vf-accent);
+  cursor: pointer;
+  user-select: none;
+}
+
+.vf-details[open] > summary,
+details[open] > summary {
+  padding: var(--vf-space-l);
+  border-bottom: var(--vf-border) solid var(--vf-bd-muted);
+  margin: calc(-1 * var(--vf-space-l)) calc(-1 * var(--vf-space-l)) var(--vf-space-l);
+  background: var(--vf-bg-muted);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   dialog
+   ────────────────────────────────────────────────────────────── */
+
+.vf-dialogue,
+[data-comp="dialogue"],
+dialog {
+  max-width: min(calc(100% - 4rem), 640px);
+  height: fit-content;
+  max-height: calc(100% - 4rem);
+  padding: var(--vf-space-l);
+  border: none;
+  border-radius: var(--vf-radius-dialog);
+  background: var(--vf-bg-default);
+  /* 🔴 全站唯二的 box-shadow 之一就在這裡（實測 capture shadows[1]）。
+   *   三層合成：1px 實色描邊 + 兩層不同模糊半徑的投影。
+   *   第一層的 spread 1px 讓 dialog 在深色底上仍有輪廓 ——
+   *   純投影在深色主題下幾乎看不見。 */
+  box-shadow:
+    0 0 0 1px var(--vf-bg-subtle),
+    0 6px 12px -3px var(--vf-backdrop),
+    0 6px 18px 0 var(--vf-backdrop);
+  color: inherit;
+}
+
+dialog::backdrop { background: var(--vf-backdrop); }
+
+/* ──────────────────────────────────────────────────────────────
+   表格（表單常伴隨資料）
+   ────────────────────────────────────────────────────────────── */
+
+.vf-table,
+table {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto var(--vf-space-l);
+  border-collapse: collapse;
+  border-spacing: 0;
+  inline-size: fit-content;
+  overflow-x: auto;
+}
+
+.vf-table td, .vf-table th,
+td, th {
+  padding: var(--vf-space-xs) 0.8125rem;
+  border: var(--vf-border) solid var(--vf-bd-muted);
+}
+
+th {
+  border-color: var(--vf-bg-contrast);
+  background: var(--vf-bg-subtle);
+  font-weight: var(--vf-weight-bold);
+}
+
+/* 斑馬紋用 :nth-child 而不是在 HTML 上加 class */
+tbody > tr:nth-child(2n) { background: var(--vf-bg-muted); }
+
+caption {
+  margin-top: var(--vf-space-s);
+  caption-side: bottom;
+  color: var(--vf-muted);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   內文標記
+   ────────────────────────────────────────────────────────────── */
+
+.vf-figure,
+[data-comp="figure"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  border-radius: var(--vf-radius);
+}
+
+.vf-link,
+[data-comp="link"],
+a {
+  color: var(--vf-accent);
+  text-decoration: inherit;
+}
+a:hover, summary:hover { text-decoration: underline; }
+a:active:hover { color: var(--vf-active); }
+
+/* 🔴 ins/del 帶語意色：新增是綠的、刪除是紅的，
+ *   而且**同時有底色與刪除線** —— 只靠顏色的話色覺障礙者讀不出來。 */
+ins {
+  padding: 0 var(--vf-space-2xs);
+  background: var(--vf-bg-success);
+  color: var(--vf-success);
+  text-decoration: underline;
+}
+del {
+  padding: 0 var(--vf-space-2xs);
+  background: var(--vf-bg-danger);
+  color: var(--vf-danger);
+  text-decoration: line-through;
+}
+mark {
+  padding: 0 var(--vf-space-2xs);
+  background: var(--vf-bg-active);
+  color: var(--vf-active);
+}
+
+code, kbd, samp, var {
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--vf-radius);
+  background: var(--vf-bg-muted);
+  font-family: var(--vf-font-mono);
+  font-size: var(--vf-text-code);
+  white-space: break-spaces;
+}
+kbd, samp { border: var(--vf-border) solid var(--vf-bd-muted); }
+kbd { border-color: var(--vf-bg-muted); background: var(--vf-bg-subtle); }
+var { background: var(--vf-bg-accent); color: var(--vf-accent); }
+
+abbr[title] {
+  color: var(--vf-accent);
+  cursor: help;
+  text-decoration: underline dotted;
+}
+
+blockquote {
+  padding: var(--vf-space-2xs) var(--vf-space-l);
+  border-left: 0.25rem solid var(--vf-bd-muted);
+  margin: 0 0 var(--vf-space-l);
+  color: var(--vf-muted);
+}

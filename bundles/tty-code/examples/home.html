@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terminal Coffee — 用終端機買咖啡</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a href="#main" class="tc-skip">跳至主要內容</a>
+
+  <!-- 導覽列 -->
+  <div id="nav"></div>
+
+  <!-- 主要內容 -->
+  <main id="main" class="tc-terminal">
+    <div class="tc-container">
+      <div id="terminal-content"></div>
+    </div>
+  </main>
+
+  <script src="../components/components.bundle.js"></script>
+  <script>
+    // 還原主題
+    TTYCode.theme.restore();
+
+    // 導覽列
+    document.getElementById('nav').innerHTML = TTYCode.Nav({
+      brand: 'terminal',
+      brandHref: '/',
+      links: [
+        { text: 'cron', href: '#' },
+        { text: 'api', href: '#' },
+        { text: 'readme', href: '#' },
+        { text: 'faq', href: '#' }
+      ]
+    });
+
+    // 終端機內容
+    document.getElementById('terminal-content').innerHTML = [
+      TTYCode.Line({ number: 1, text: '# 用下面的指令訂購你的美味咖啡豆', type: 'comment' }),
+      TTYCode.Line({ number: 2, text: 'ssh terminal.shop', type: 'command' }),
+      TTYCode.Line({ number: 3, text: '' }),
+      TTYCode.Line({ number: 4, text: 'cat ~/.ssh/known_hosts', type: 'command' }),
+      TTYCode.Line({ number: 5, text: 'terminal.shop ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEzsOgEiuiTQEUZnMORRmhMHDSAo8VBU1/g55Ec6ZaKM', type: 'output' }),
+      TTYCode.Line({ number: 6, text: '' }),
+      TTYCode.Line({ number: 7, text: '# 註冊更新通知，在下方輸入你的 email...', type: 'comment' }),
+      TTYCode.Line({ number: 8, text: '', current: true })
+    ].join('') + '<div style="padding-left: calc(var(--line-number-width) + var(--space-4)); margin-top: var(--space-2);">' + 
+    TTYCode.Input({ placeholder: 'your@email.com', showCursor: true }) + '</div>';
+
+    // 在最後一行加入游標
+    var lastLine = document.querySelector('.tc-line--current .tc-line-content');
+    if (lastLine) {
+      lastLine.innerHTML = '<span class="tc-cursor"></span>';
+    }
+  </script>
+</body>
+</html>

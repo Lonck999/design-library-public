@@ -1,0 +1,47 @@
+/* ══════════════════════════════════════════════════════════════
+   Stroke Ink — 字型與尺標
+   draft.json：間距基數 4（信心 0.86，樣本 12）、尺標 2/4/6/8/12/16/20/24/32/64；
+             圓角 0/6/8/11/12/20/32＋pill（基數 8，信心 0.97）
+
+   字型：Inter（SIL OFL 1.1，可再散布）—— 原站自帶 inter-roman-latin.woff2（variable 100–900），
+         本份只收 latin 子集一個檔（67KB），OFL.txt 同目錄。
+   ══════════════════════════════════════════════════════════════ */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/Inter/inter-roman-latin.woff2") format("woff2");
+  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --si-font: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --si-font-mono: ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* 字級（原站 VPHero：.name/.text 32→48→56、tagline 18→20→24；按鈕 14/600/38）*/
+  --si-text: 16px;
+  --si-leading: 1.5;
+  --si-hero: clamp(32px, 2.4rem + 2.2vw, 56px);
+  --si-hero-leading: 1.15;
+  --si-tagline: clamp(18px, 1rem + .6vw, 24px);
+  --si-h2: 20px;
+  --si-h3: 16px;
+  --si-small: 14px;
+
+  --si-space-1: 4px;
+  --si-space-2: 8px;
+  --si-space-3: 12px;
+  --si-space-4: 16px;
+  --si-space-5: 24px;
+  --si-space-6: 32px;
+  --si-space-7: 64px;
+
+  --si-radius-icon: 6px;    /* icon-button、特色卡的圖示方塊、版本 badge */
+  --si-radius-input: 8px;   /* 搜尋框 */
+  --si-radius-card: 12px;   /* VPFeature、customizer 卡 */
+  --si-radius-pill: 20px;   /* VPButton.medium（高 40 ⇒ 等於膠囊）*/
+
+  --si-ease: .25s;          /* 原站 transition: color .25s, border-color .25s, background-color .25s */
+  --si-ease-fast: .1s;      /* icon-button */
+}

@@ -1,0 +1,87 @@
+/* ══════════════════════════════════════════════════════════════
+   Ebb Numeral — 記號（全 bundle 唯一寫 list-style／::marker／counter 的檔；不進 layer）
+   原站 lea.verou.me：
+     .subtle-markers li::marker { color: var(--color-gray-60) }
+     .subtle-markers[reversed] li::marker { color: hsl(var(--gray) 50% / calc(1 - var(--index) * .05)) }
+     :nth-child(1) { --index: 1 } … :nth-child(n + 20) { --index: 20 }   ← 20 條、選擇器是「頁上每一個元素」
+   首頁「最新文章」是 <ol class="subtle-markers" reversed start="246">（數字＝文章總數往下數），30 項。
+   實測（scripts/_lo-orig-2026-12-09.mjs）：第 1 項 alpha .95 ⇒ 對比 3.82（淺）／3.80（深）；
+     第 19 項 .05、第 20～30 項 0 ⇒ 30 篇裡 12 篇的編號畫不出來（像素：記號區 0 個墨水點）。
+   本份的做法：
+     ① 記號色有自己的角色 token（不跟字色）：近端 --en-marker-near、遠端 --en-marker-far、靜態 --en-marker-ink
+     ② 淡出是「近端 → 遠端」的混色，不是透明度：遠端本身 ≥ 4.5:1，所以最舊的那篇也讀得到（地板）
+     ③ 位置用 sibling-index() 算一次、註冊成整數 --en-i，只掛在要淡出的清單的 li 上（不對整頁每個元素宣告）
+     ④ 不支援 sibling-index() 的瀏覽器：整串用靜態 --en-marker-ink（也是 ≥ 4.5:1），只少了淡出
+     ⑤ 數字用等寬數字（tabular-nums），三位數的編號一樣寬、右緣對齊
+   ══════════════════════════════════════════════════════════════ */
+@property --en-i {
+  syntax: "<integer>";
+  inherits: true;          /* ::marker 從 li 繼承 */
+  initial-value: 1;
+}
+:root {
+  --en-marker-near: light-dark(hsl(var(--en-gray) 30%), hsl(var(--en-gray) 80%));   /* 淺 8.77、深 10.54（對 --en-page）*/
+  --en-marker-far:  light-dark(hsl(var(--en-gray) 45%), hsl(var(--en-gray) 55%));   /* 淺 4.98、深 4.87 —— 地板 */
+  --en-marker-ink:  var(--en-marker-far);    /* subtle 清單、不支援 sibling-index() 時 */
+  --en-marker-prose: currentColor;           /* 正文清單：記號＝字色（原站 /blog/ 67 個 li 全是）*/
+  --en-marker-num: tabular-nums;
+  --en-fade-steps: 10;                       /* 第 1 項最深、第 11 項起停在地板 */
+  --en-num-hang: 2.09em;                     /* 「246. 」在 Vollkorn tabular-nums 的寬 2.086em（headless Chrome 量；三位數都一樣寬）往上取 —— 換字型要重量（主張 H1）*/
+  --en-note-col: .4em;                       /* 註腳編號欄與內文的間距（原站 column-gap .4em）*/
+}
+
+/* ── 正文清單：記號跟字 ── */
+.en-prose :is(ul, ol):not([data-markers]) > li::marker { color: var(--en-marker-prose); }
+
+/* ── subtle：記號用自己的角色色（靜態）── */
+[data-markers~="subtle"] > li::marker {
+  color: var(--en-marker-ink);
+  font-variant-numeric: var(--en-marker-num);
+}
+ol[data-markers~="subtle"] { padding-inline-start: var(--en-num-hang); }
+
+/* ── fade：越舊越淡，但停在地板 ──
+   min() 封頂在 Chrome 158 是冗餘的：計算值時 color-mix 的 calc() 百分比本來就被夾到 0～100%（負向控制 no-floor 量過，拿掉照樣全綠）。
+   保留它是為了讓「第 11 項起停在地板」寫在字面上，不靠瀏覽器的夾值行為。 */
+@supports (order: sibling-index()) {
+  [data-markers~="fade"] > li { --en-i: sibling-index(); }
+  [data-markers~="fade"] > li::marker {
+    color: color-mix(in oklab,
+      var(--en-marker-far) calc(min(var(--en-i) - 1, var(--en-fade-steps)) / var(--en-fade-steps) * 100%),
+      var(--en-marker-near));
+  }
+}
+
+/* ── 去記號（導覽）：空字串＋HTML role="list" ── */
+[data-markers="none"] { list-style-type: ""; padding-inline-start: 0; }
+
+/* ── 註腳：編號自己一欄、靠右（原站 .footnotes：grid ＋ subgrid、li 不再是 list-item ⇒ 自己數）── */
+.en-notes ol {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--en-note-col);
+  padding-inline-start: 0;
+  list-style-type: "";
+  counter-reset: en-note;
+}
+.en-notes li {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: span 2;
+  counter-increment: en-note;
+}
+.en-notes li > * { grid-column: 2; }
+.en-notes li::before {
+  content: counter(en-note);
+  grid-area: 1 / 1;
+  justify-self: end;
+  align-self: start;
+  font-size: 75%;
+  color: var(--en-marker-ink);
+  font-variant-numeric: var(--en-marker-num);
+}
+
+/* ── 寬視窗：文章清單的編號懸進左側留白（原站 .posts.compact @media (width > 800px) padding-inline-start: 0）── */
+@media (width > 800px) {
+  ol[data-markers~="hang"] { padding-inline-start: 0; }
+}

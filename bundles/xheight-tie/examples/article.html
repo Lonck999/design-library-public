@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xheight-tie — Article</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="xt-global">
+  <div class="xt-masthead">
+    <div class="xt-logo"><a href="home.html">Halfpoint</a></div>
+    <nav>
+      <a href="#">Talks</a> <span aria-hidden="true">·</span>
+      <a href="#">Archive</a> <span aria-hidden="true">·</span>
+      <a href="#" class="xt-icon xt-searchlink" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6" stroke-linecap="round"/></svg><span>Search</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="xt-main">
+<div class="xt-page">
+<article class="xt-stack xt-center">
+  <h1>Why x-height, not font-size, is the number readers see</h1>
+  <p class="xt-meta">2nd October 2026 · <a href="#">Typography</a>, <a href="#">CSS</a></p>
+
+  <section class="xt-stack">
+    <p>Set Georgia and Times New Roman side by side at 18px and they will not look the same size. The em box is identical; what differs is how much of it the lowercase letters fill. Readers don’t see the em box. They see the <strong>x-height</strong>.</p>
+
+    <div class="xt-aside-group">
+      <p>That ratio — x-height divided by font-size — is a property of the typeface, and it varies more than most people expect: around 0.42 for Courier New, 0.44 for Times, 0.49 for Georgia, 0.52 for Arial.</p>
+      <aside><p>Measured in Chrome 156 with a 1ex block inside each paragraph. Your system fonts may differ slightly.</p></aside>
+    </div>
+
+    <p><code>font-size-adjust</code> takes that ratio as its value. Whatever face actually renders, the browser scales it so that its x-height is exactly <code>ratio × font-size</code>.</p>
+
+    <h2>One ratio per weight</h2>
+    <p>Here is where it gets interesting. The same family looks larger in bold than in regular, because the counters close up and the stems thicken. So I don’t use one ratio — I use three.</p>
+
+    <div class="xt-code" role="region" aria-label="Code example" tabindex="0">
+      <button class="xt-code__btn" type="button">Copy</button>
+<pre><code>body              { font-size-adjust: 0.507; }  /* 450 */
+h2, h3, strong, b { font-size-adjust: 0.514; }  /* 630–700 */
+h1                { font-size-adjust: 0.521; }  /* 900 */</code></pre>
+    </div>
+
+    <p>The heavier the weight, the <em>higher</em> the ratio. That sounds backwards until you remember what the property does: it fixes the measured x-height, and the heavier weight is the one we want to read as the same height, not taller.</p>
+
+    <table class="xt-table">
+      <caption>ex ÷ font-size, measured in the body paragraph</caption>
+      <thead><tr><th scope="col">Face</th><th scope="col">Without adjust</th><th scope="col">With 0.507</th></tr></thead>
+      <tbody>
+        <tr><td>Georgia</td><td>0.489</td><td>0.507</td></tr>
+        <tr><td>Times New Roman</td><td>0.441</td><td>0.507</td></tr>
+        <tr><td>Arial</td><td>0.518</td><td>0.507</td></tr>
+        <tr><td>Courier New</td><td>0.423</td><td>0.507</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="xt-stack">
+    <h2>Spacing that asks the line</h2>
+    <p>Paragraph spacing is <code>0.5lh</code>: half of <em>this</em> element’s line height. Make a caption smaller and its spacing shrinks with it, without a second token.</p>
+
+    <blockquote class="xt-quote">
+      <p>Typography exists to honour content.</p>
+      <footer>— Robert Bringhurst</footer>
+    </blockquote>
+
+    <h3>Icons on the lowercase midline</h3>
+    <p>Icons sit next to text, and text has no single middle. I size them at <code>1.25cap</code> and move them by <code>0.5ex − 0.5cap</code>, which lands their centre on the middle of the lowercase letters rather than the middle of the line box.</p>
+  </section>
+</article>
+</div>
+</main>
+
+<footer class="xt-global xt-footer"><p>Written and set by Mara Ellison.</p></footer>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

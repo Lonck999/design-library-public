@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Bulletin — 首頁範例</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  /* 版面：probe-pages 實測 主欄 65% + 側欄，768px 以下併成單欄 */
+  .home-grid {
+    display: grid;
+    grid-template-columns: 65% 1fr;
+    gap: var(--space-3xl) var(--gutter);
+    align-items: start;
+  }
+  @media (max-width: 47.999rem) {
+    .home-grid { grid-template-columns: 1fr; gap: var(--space-2xl); }
+  }
+  .home-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: var(--gutter);
+    padding: var(--space-md) 0;
+    position: sticky; top: 0;
+    background: var(--color-bg);
+    z-index: 10;
+  }
+  .home-nav { display: flex; gap: var(--gutter); flex-wrap: wrap; }
+  .home-nav a {
+    font-family: var(--font-sans); font-size: var(--text-ui);
+    text-transform: uppercase; letter-spacing: var(--tracking-heading);
+    text-decoration: none;
+  }
+  .home-nav a:hover { text-decoration: underline; }
+  .home-display {
+    font-family: var(--heading-display-font);
+    font-size: var(--heading-display-size);
+    line-height: var(--text-xl-lh);
+    font-weight: var(--heading-display-weight);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin: var(--space-2xl) 0;
+  }
+  .home-foot {
+    margin-top: var(--space-3xl);
+    padding: var(--space-xl) var(--gutter);
+    background: var(--color-surface);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+  }
+  .home-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-xs); }
+  @media (max-width: 47.999rem) { .home-cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="cb-skip" href="#main">跳至主要內容</a>
+
+<div id="marqueeSlot"></div>
+
+<div class="cb-page">
+  <header class="home-head">
+    <strong style="font-family:var(--font-sans);text-transform:uppercase;letter-spacing:var(--tracking-heading);font-weight:400">Campus Bulletin</strong>
+    <nav class="home-nav">
+      <a href="#">About</a><a href="#">Programs</a><a href="#">Events</a>
+      <a href="#">Apply</a><a href="#">Directory</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <p class="home-display">A school<br>is a bulletin<br>board.</p>
+
+    <div class="home-grid">
+      <div>
+        <h2>Latest</h2>
+        <div id="listSlot"></div>
+
+        <h2 style="margin-top:var(--space-3xl)">Notices</h2>
+        <div class="home-cols" id="noticeSlot"></div>
+      </div>
+
+      <aside>
+        <h2>Today</h2>
+        <div id="todaySlot"></div>
+
+        <h2 style="margin-top:var(--space-2xl)">Search</h2>
+        <div id="searchSlot"></div>
+
+        <h2 style="margin-top:var(--space-2xl)">Hours</h2>
+        <table>
+          <tbody>
+            <tr><td>Library</td><td>09–22</td></tr>
+            <tr><td>Studios</td><td>24h</td></tr>
+            <tr><td>Gallery</td><td>11–18</td></tr>
+          </tbody>
+        </table>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<footer class="home-foot">
+  <div class="cb-page" style="padding:0 var(--gutter)">
+    <p style="max-width:var(--measure);margin:0">
+      這個版面示範的是「顏色即分類、層級靠大寫與字距」的公佈欄邏輯。
+      沒有陰影、沒有圓角、沒有粗體 —— 全部是原站實測值。
+    </p>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  var CB = window.CampusBulletin;
+
+  document.getElementById('marqueeSlot').innerHTML = CB.Marquee({
+    items: ['天氣 — 局部晴 27°', '交通 — Chapel St 施工改道',
+            '圖書館開放至 22:00', '選課系統今晚維護 01:00–03:00']
+  });
+
+  document.getElementById('listSlot').innerHTML = CB.BulletinList({
+    items: [
+      { title: 'Open Studios 開放工作室', meta: 'Sculpture Building・11/14 18:00', href: '#' },
+      { title: 'Visiting Artist Lecture — Cao Fei', meta: 'Green Hall Auditorium・11/19 17:30', href: '#' },
+      { title: 'MFA Thesis Exhibition 第一輪', meta: '32 Edgewood Gallery・12/02–12/14', href: '#' },
+      { title: 'Print Shop 安全講習（必修）', meta: 'Room 204・11/21 10:00', href: '#' }
+    ]
+  });
+
+  document.getElementById('noticeSlot').innerHTML =
+    CB.Card({ kind: 'notice', title: '選課', meta: '公告', body: '春季班選課 11/25 開放。' }) +
+    CB.Card({ kind: 'urgent', title: '閉館', meta: '緊急', body: '今日 Gallery 提前於 16:00 閉館。' }) +
+    CB.Card({ title: '獎助', meta: '2026-09-08', body: 'Travel Grant 申請截止 10/15。' }) +
+    CB.Card({ kind: 'strong', title: '維護', meta: '2026-09-07', body: '三樓暗房設備更新中。' });
+
+  document.getElementById('todaySlot').innerHTML =
+    CB.Card({ title: 'Critique — Painting', meta: '14:00・Room 301' }) +
+    '<div style="height:var(--space-xs)"></div>' +
+    CB.Card({ title: 'Woodshop Orientation', meta: '16:30・Basement' });
+
+  document.getElementById('searchSlot').innerHTML =
+    CB.Field({ label: 'Search', placeholder: '輸入關鍵字' }) +
+    '<div style="height:var(--space-sm)"></div>' +
+    CB.Button({ text: '送出', variant: 'primary' });
+</script>
+</body>
+</html>

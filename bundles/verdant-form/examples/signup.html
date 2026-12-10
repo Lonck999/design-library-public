@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdant Form — 註冊表單</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header>
+  <h1>建立帳號</h1>
+  <p>
+    這一頁沒有任何一行 JavaScript 在控制驗證外觀。
+    <strong>把游標移進欄位、輸入、再離開</strong>，邊框會自己變色 ——
+    那是 <code>:user-invalid</code> 與 <code>:user-valid</code> 在做事。
+  </p>
+</header>
+
+<main>
+
+<div class="vf-flash accent">
+  <strong>怎麼試：</strong>
+  ① 在 email 欄輸入 <code>abc</code> 然後按 Tab 離開 → 紅框。
+  ② 改成 <code>abc@example.com</code> → 綠框。
+  ③ <strong>重新整理頁面</strong> → 所有必填欄位都是空的，但
+  <strong>沒有任何一個是紅的</strong>。那就是 <code>:user-invalid</code>
+  與 <code>:invalid</code> 的差別：它只在使用者真的碰過之後才判定。
+</div>
+
+<form class="vf-form" novalidate>
+
+  <fieldset class="vf-fieldset">
+    <legend>帳號</legend>
+
+    <label class="vf-label">
+      電子郵件
+      <input class="vf-input" type="email" name="email"
+             placeholder="you@example.com" required>
+      <small>必填。格式不對時離開欄位就會標紅。</small>
+    </label>
+
+    <label class="vf-label">
+      使用者名稱
+      <input class="vf-input" type="text" name="username"
+             pattern="[a-z0-9_]{3,16}" placeholder="lowercase_only" required>
+      <small>3–16 個字元，只能用小寫英數與底線。</small>
+    </label>
+
+    <label class="vf-label">
+      密碼
+      <input class="vf-input" type="password" name="password"
+             minlength="8" placeholder="至少 8 個字元" required>
+      <small>至少 8 個字元。</small>
+    </label>
+
+    <label class="vf-label">
+      個人網站
+      <input class="vf-input" type="url" name="site"
+             placeholder="https://example.com">
+      <small>選填 —— 注意這一個<strong>沒有星號</strong>，
+      星號是從 <code>required</code> 屬性推導的，不是手打的。</small>
+    </label>
+  </fieldset>
+
+  <fieldset class="vf-fieldset">
+    <legend>唯讀與停用</legend>
+
+    <label class="vf-label">
+      方案（已鎖定）
+      <input class="vf-input" type="text" value="Pro — 年繳" readonly>
+      <small>readonly：值可以選取複製，但改不了。</small>
+    </label>
+
+    <label class="vf-label">
+      推薦人（需先驗證 email）
+      <input class="vf-input" type="text" value="" disabled>
+      <small>🔴 注意<strong>整個標籤</strong>都變灰了，不只是輸入框 ——
+      那是 <code>.vf-label:has(&gt; input:disabled)</code> 做的。</small>
+    </label>
+  </fieldset>
+
+  <fieldset class="vf-fieldset">
+    <legend>偏好</legend>
+
+    <label class="vf-label">
+      <input class="vf-input" type="checkbox" name="news" checked>
+      訂閱產品更新
+    </label>
+
+    <label class="vf-label">
+      <input class="vf-input" type="checkbox" name="beta" indeterminate>
+      參加 Beta（部分子項已選）
+    </label>
+
+    <label class="vf-label">
+      <input class="vf-input" type="checkbox" name="locked" disabled>
+      企業版功能（方案不含）
+    </label>
+
+    <p>帳單週期</p>
+    <label class="vf-label">
+      <input class="vf-input" type="radio" name="cycle" value="m" checked>
+      每月
+    </label>
+    <label class="vf-label">
+      <input class="vf-input" type="radio" name="cycle" value="y">
+      每年（省 20%）
+    </label>
+    <small>🔴 radio 選中是<strong>邊框長厚</strong>不是換底色 ——
+    所以在 Windows 高對比模式下仍然分得出來。</small>
+
+    <label class="vf-label">
+      每月預算上限
+      <input class="vf-input" type="range" name="budget"
+             min="0" max="500" value="120" step="10">
+      <small>用 <code>accent-color</code> 一行上色，沒有自刻 thumb。</small>
+    </label>
+
+    <label class="vf-label">
+      頭像
+      <input class="vf-input" type="file" name="avatar" accept="image/*">
+      <small><code>::file-selector-button</code> —— 全庫唯一一份改它的。</small>
+    </label>
+
+    <label class="vf-label">
+      自我介紹
+      <textarea class="vf-textarea" name="bio" rows="4"
+                minlength="10" placeholder="至少寫 10 個字"></textarea>
+    </label>
+
+    <label class="vf-label">
+      時區
+      <select class="vf-select" name="tz" required>
+        <option value="">請選擇…</option>
+        <option>Asia/Taipei</option>
+        <option>Asia/Tokyo</option>
+        <option>Europe/Berlin</option>
+      </select>
+    </label>
+  </fieldset>
+
+  <fieldset class="vf-fieldset success">
+    <legend>額度</legend>
+    <p>
+      本月 API 用量
+      <meter class="vf-meter" min="0" max="100" low="60" high="85"
+             optimum="20" value="34">34%</meter>
+      <output class="vf-output">34 / 100</output>
+    </p>
+    <p>
+      儲存空間
+      <meter class="vf-meter" min="0" max="100" low="60" high="85"
+             optimum="20" value="72">72%</meter>
+      <output class="vf-output">72 / 100</output>
+    </p>
+    <p>
+      團隊席次
+      <meter class="vf-meter" min="0" max="100" low="60" high="85"
+             optimum="20" value="94">94%</meter>
+      <output class="vf-output">94 / 100</output>
+    </p>
+    <small>🔴 三條 meter 的 CSS <strong>完全一樣</strong>，
+    綠／黃／紅是瀏覽器依 <code>low</code> / <code>high</code> /
+    <code>optimum</code> 自己判定的。用 div + width% 做不到這件事。</small>
+    <p>
+      上傳進度
+      <progress class="vf-progress" max="100" value="62">62%</progress>
+    </p>
+  </fieldset>
+
+  <div>
+    <button class="vf-button accent" type="submit">建立帳號</button>
+    <button class="vf-button" type="reset">清除</button>
+    <button class="vf-button" type="button" disabled>稍後再說</button>
+  </div>
+</form>
+
+<h2>訊息框：七個語意角色</h2>
+<p>每一個角色有自己的<strong>色相</strong>，不是同一個色的深淺 ——
+所以「驗證失敗」與「額度偏高」一眼分得開。</p>
+
+<div class="vf-flash default">default —— 一般說明</div>
+<div class="vf-flash accent">accent —— 提示與連結</div>
+<div class="vf-flash active">active —— 進行中</div>
+<div class="vf-flash variant">variant —— 次要標記</div>
+<div class="vf-flash success">success —— 成功</div>
+<div class="vf-flash attention">attention —— 需要注意</div>
+<div class="vf-flash severe">severe —— 嚴重</div>
+<div class="vf-flash danger">danger —— 失敗</div>
+
+</main>
+
+<footer>
+  <p><small>拆解自 <a href="https://api.example.com/">matcha.mizu.sh</a>（MIT）。</small></p>
+</footer>
+
+<script>
+  /* 🔴 全頁唯一的 JS，而且它<strong>不</strong>參與任何樣式判斷。
+     indeterminate 是 DOM 的屬性、不是 HTML 屬性，只能用 JS 設 ——
+     設完之後樣式仍然由 CSS 的 :indeterminate 決定。 */
+  document.querySelector('[name="beta"]').indeterminate = true;
+</script>
+</body>
+</html>

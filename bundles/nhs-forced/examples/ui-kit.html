@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NHS Forced — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="nf-skip" href="#main">跳至主要內容</a>
+
+<div class="nf-band">
+  <div class="nf-container">
+    <strong>NHS Forced</strong> — 同一個形狀，換一支筆畫
+  </div>
+</div>
+
+<div class="nf-container">
+
+  <main id="main">
+
+    <section class="nf-section">
+      <h1 class="nf-h1">顏色被拿走之後，那條厚度還在嗎？</h1>
+      <p class="nf-prose">
+        NHS 的按鈕有一條 4px 的厚度，一般模式用 <code>box-shadow</code> 畫。
+        但 <code>box-shadow</code> 在 <code>forced-colors: active</code> 下
+        <strong>會被整個移除</strong>（規格要求，陰影屬裝飾性顏色）——
+        厚度會消失，按鈕塌成一塊平面。
+      </p>
+      <p class="nf-prose">
+        NHS 的解法不是「高對比時改用另一套視覺語言」，而是
+        <strong>一般模式下就先把幾何建好、只是不上色</strong>：
+        每顆按鈕都預先有 <code>::before</code> 與 <code>::after</code>，
+        邊框寬 2px 但顏色是 <code>transparent</code>。
+        高對比模式一開，那條邊框變成 <code>ButtonBorder</code> ——
+        <strong>幾何完全沒動，只是換了一支筆。</strong>
+      </p>
+      <p class="nf-prose">
+        要親眼看到差別：macOS「輔助使用 → 顯示器 → 增加對比」、
+        Windows「設定 → 協助工具 → 對比佈景主題」，
+        或在 DevTools 的 Rendering 面板模擬 <code>forced-colors</code>。
+      </p>
+    </section>
+
+    <!-- ══════════════ 偏好狀態 ══════════════ -->
+    <section class="nf-section">
+      <h2 class="nf-h2">此刻生效的偏好</h2>
+      <p class="nf-prose">
+        這個面板讀的是瀏覽器實際回答的值。
+        <strong>「不支援」與「沒有偏好」是兩件事</strong> ——
+        前者代表我們寫的規則根本不會生效，但畫面看起來跟後者一模一樣，
+        所以這裡把它們分開標示。
+      </p>
+      <div id="prefs"></div>
+    </section>
+
+    <!-- ══════════════ 按鈕 ══════════════ -->
+    <section class="nf-section">
+      <h2 class="nf-h2">按鈕 —— 厚度的兩種畫法</h2>
+      <p class="nf-prose">
+        五種變體在一般模式下靠顏色區分。
+        <strong>在 forced-colors 下它們會長得一模一樣</strong> ——
+        那是對的：系統色盤裡沒有「綠色按鈕」這個概念。
+        所以角色差異必須由<strong>文字內容</strong>承擔，
+        這也是為什麼下面每顆按鈕的文字都是完整動作
+        （「儲存並繼續」而不是「確定」）。
+      </p>
+      <div class="nf-stack" id="buttons"></div>
+
+      <h3 class="nf-h3">按下去會發生什麼</h3>
+      <p class="nf-prose">
+        <code>:active</code> 是 <code>top: 4px</code> 的<strong>真位移</strong>
+        加上收掉厚度，不是換一個顏色。
+        位移是幾何，<code>forced-colors</code> 不會動它 ——
+        這是本份少數「顏色被拿走後仍然完整成立」的互動。
+      </p>
+
+      <h3 class="nf-h3">焦點環為什麼用 outline</h3>
+      <p class="nf-prose">
+        用 Tab 鍵走過上面的按鈕。一般模式下焦點是黃底加黑色厚度；
+        高對比模式下換成 <code>4px solid Highlight</code> 的 outline。
+        <strong>如果焦點環只用 <code>box-shadow</code> 畫，
+        高對比模式下會完全消失</strong> ——
+        而那是鍵盤使用者唯一的定位訊號，且一般模式下完全看不出來。
+      </p>
+    </section>
+
+    <!-- ══════════════ 卡片與面板 ══════════════ -->
+    <section class="nf-section">
+      <h2 class="nf-h2">卡片 —— 邊界是誰畫的</h2>
+      <p class="nf-prose">
+        一般模式下卡片的邊界由<strong>背景色落差</strong>畫出來：
+        淺灰頁面 <code>#F0F4F5</code> 上的白卡片 <code>#FFFFFF</code>。
+        高對比模式下兩個背景都會塌成同一個 <code>Canvas</code> ——
+        <strong>卡片會完全消失</strong>，而一般模式下看不出這個風險。
+        所以每張卡片都有一條 <code>1px solid transparent</code> 的隱形邊框。
+      </p>
+      <div class="nf-grid" id="cards"></div>
+    </section>
+
+    <!-- ══════════════ 警示 ══════════════ -->
+    <section class="nf-section">
+      <h2 class="nf-h2">警示 —— 角色的第二通道</h2>
+      <p class="nf-prose">
+        四種角色（資訊／成功／警告／錯誤）在一般模式下靠顏色區分，
+        高對比下顏色全部塌成 <code>CanvasText</code>。
+        所以左邊框用<strong>線型</strong>分角色
+        （實線／雙線／虛線／點線）—— 線型不會被系統色盤接管。
+        另外每一則都帶 <code>role</code> 與 <code>aria-live</code>，
+        那是顏色與形狀都拿不走的第三通道。
+      </p>
+      <div class="nf-stack" id="alerts"></div>
+    </section>
+
+    <!-- ══════════════ 表單 ══════════════ -->
+    <section class="nf-section">
+      <h2 class="nf-h2">輸入框與連結</h2>
+      <div class="nf-stack" id="form"></div>
+      <p class="nf-prose">
+        連結的底線厚度是 <code>max(3px, 0.1875rem, 0.12em)</code> ——
+        NHS 用的是實測值，比多數系統粗。
+        <strong>底線是形狀不是顏色</strong>，所以它在任何偏好模式下都活著。
+      </p>
+    </section>
+
+    <!-- ══════════════ 色票 ══════════════ -->
+    <section class="nf-section">
+      <h2 class="nf-h2">色票</h2>
+      <p class="nf-prose">
+        下面每一格的顏色<strong>在 forced-colors 下都會被換掉</strong>。
+        列出來的目的不是「這些是我們的顏色」，
+        而是提醒：這一整段在高對比模式下會變成同一種顏色 ——
+        任何只靠這些色表達的意思，都必須另外有通道。
+      </p>
+      <div class="nf-grid nf-grid--3" id="swatches"></div>
+    </section>
+
+  </main>
+</div>
+
+<div class="nf-band nf-band--dark">
+  <div class="nf-container">
+    <p class="nf-p">
+      拆解自 nhsuk.github.io/nhsuk-frontend（2026-09-30）。
+      這條深色帶有一條與底色同色的隱形邊框 ——
+      高對比模式下它會變成 <code>CanvasText</code>，
+      否則「深色帶」這個概念本身就消失了。
+    </p>
+  </div>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var N = window.NHSForced;
+
+  document.getElementById('prefs').innerHTML = N.PrefPanel({ title: '目前生效的偏好' });
+
+  document.getElementById('buttons').innerHTML = [
+    N.Button({ text: '儲存並繼續' }),
+    N.Button({ text: '尋找我的位置', variant: 'secondary' }),
+    N.Button({ text: '登出', variant: 'reverse' }),
+    N.Button({ text: '刪除這筆疫苗紀錄', variant: 'warning' }),
+    N.Button({ text: '使用 NHS 帳號登入', variant: 'login' }),
+    N.Button({ text: '小尺寸按鈕', small: true }),
+    N.Button({ text: '停用中的按鈕', disabled: true })
+  ].join(' ');
+
+  document.getElementById('cards').innerHTML = [
+    N.Card({ title: '預約看診', body: '線上預約一般科門診，不需要打電話。', href: '#' }),
+    N.Card({ title: '查詢處方', body: '查看目前的重複處方與領藥紀錄。', href: '#' }),
+    N.Card({ title: '健康紀錄', body: '檢視你的 GP 健康紀錄與檢驗結果。', href: '#' })
+  ].join('');
+
+  document.getElementById('alerts').innerHTML = [
+    N.Alert({ kind: 'info',    text: '你的預約已排入候補名單。' }),
+    N.Alert({ kind: 'success', text: '資料已儲存。' }),
+    N.Alert({ kind: 'warning', text: '這項服務在週日不提供。' }),
+    N.Alert({ kind: 'error',   text: '出生日期格式不正確，請用 DD MM YYYY。' })
+  ].join('');
+
+  document.getElementById('form').innerHTML =
+    N.Input({ id: 'nhs-number', label: 'NHS 號碼', placeholder: '485 777 3456' }) +
+    '<p class="nf-p">' + N.Link({ text: '我不知道我的 NHS 號碼', href: '#' }) + '</p>';
+
+  /* 色票：🔴 這裡用 CSS 變數名稱而非硬寫色碼 ——
+     硬寫的話，forced-colors 下這些方塊不會跟著換色（JS 行內顏色的破洞）。
+     所以改成掛 class，顏色一律由 components.css 決定。 */
+  var SW = [
+    ['--nf-brand',   'NHS Blue'],
+    ['--nf-success', 'Green（主按鈕）'],
+    ['--nf-error',   'Red（警告按鈕）'],
+    ['--nf-ink',     '文字'],
+    ['--nf-grey-1',  '次要文字'],
+    ['--nf-focus',   '焦點黃']
+  ];
+  document.getElementById('swatches').innerHTML = SW.map(function (s) {
+    return '<div class="nf-card"><h3 class="nf-h3">' + s[1] + '</h3>' +
+      '<p class="nf-p"><code>var(' + s[0] + ')</code></p>' +
+      '<p class="nf-p">高對比模式下會被系統色接管。</p></div>';
+  }).join('');
+
+  /* 🔴 紅線檢查：這兩個會 throw 而不是 warn。
+     兩個錯誤在一般模式下都看不出來，所以必須讓它整頁壞掉才會被發現。 */
+  try {
+    N.assertNoInlineColor(document.body);
+    N.assertPseudoHost(document.body);
+  } catch (e) {
+    var box = document.createElement('div');
+    box.className = 'nf-alert nf-alert--error';
+    box.setAttribute('role', 'alert');
+    box.textContent = '紅線檢查失敗：' + e.message;
+    document.getElementById('main').prepend(box);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+/* ══════════════════════════════════════════════════════════════
+   Tail Cast — 版面與元件（浮層裡裝的東西）
+   原站 Popover 的內容是 spectrum-Menu；觸發點是 spectrum-ActionButton。
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--tc-bg);
+  color: var(--tc-ink);
+  font: 400 var(--tc-text)/var(--tc-leading) var(--tc-font);
+  -webkit-text-size-adjust: 100%;
+}
+
+.tc-container { max-inline-size: 1000px; margin-inline: auto; padding-inline: var(--tc-space-400); }
+
+h1, h2, h3 { color: var(--tc-heading); font-weight: 700; line-height: 1.3; margin: 0; }
+h1 { font-size: 28px; }
+h2 { font-size: var(--tc-heading-size); }
+h3 { font-size: var(--tc-text-lg); }
+
+.tc-link { color: var(--tc-accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+.tc-link:hover { color: var(--tc-blue-1000); }
+.tc-link:focus-visible { outline: 2px solid var(--tc-focus); outline-offset: 2px; border-radius: 2px; }
+
+.tc-skip { position: absolute; inset-inline-start: var(--tc-space-300); inset-block-start: -40px; padding: var(--tc-space-100) var(--tc-space-200); background: var(--tc-gray-800); color: var(--tc-gray-50); border-radius: var(--tc-radius); }
+.tc-skip:focus { inset-block-start: var(--tc-space-300); outline: 2px solid var(--tc-focus); outline-offset: 2px; }
+
+/* ── 觸發點：ActionButton（原站 gray-100 底、gray-800 字、8px、32 高；選中時反白成 gray-800 底）── */
+.tc-action {
+  display: inline-flex; align-items: center; gap: var(--tc-space-75);
+  min-block-size: var(--tc-control-h);
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: var(--tc-radius);
+  background: var(--tc-gray-100);
+  color: var(--tc-gray-800);
+  font: 400 14px/1 var(--tc-font);
+  cursor: pointer;
+  transition: border-color var(--tc-duration) ease-in-out, background-color var(--tc-duration) ease-in-out;
+}
+.tc-action:hover { background: var(--tc-gray-200); color: var(--tc-gray-900); }
+.tc-action[aria-pressed="true"], .tc-action[aria-expanded="true"] { background: var(--tc-gray-800); color: var(--tc-gray-50); }
+.tc-action:focus-visible { outline: 2px solid var(--tc-focus); outline-offset: 2px; }
+
+/* ── 選單（原站 spectrum-Menu：item 32 高、6/12/9 padding、8px、hover 12% 黑）── */
+.tc-menu { list-style: none; margin: 0; padding: 0; min-inline-size: 9rem; }
+.tc-menu__item {
+  display: flex; align-items: center; gap: var(--tc-space-100);
+  min-block-size: var(--tc-control-h);
+  margin: 0 var(--tc-space-75);
+  padding: 6px var(--tc-space-200) 9px;
+  border-radius: var(--tc-radius);
+  color: var(--tc-gray-800);
+  text-decoration: none;
+  cursor: pointer;
+}
+.tc-menu__item svg { inline-size: 18px; block-size: 18px; flex: none; fill: currentColor; }
+.tc-menu__item:hover, .tc-menu__item:focus-visible { background-color: var(--tc-hover-wash); color: var(--tc-gray-900); }
+.tc-menu__item:focus-visible { outline: 2px solid var(--tc-focus); outline-offset: -2px; }
+.tc-menu__item[aria-disabled="true"] { color: var(--tc-gray-600); cursor: default; background: none; }
+.tc-menu__sep { block-size: 1px; margin: var(--tc-space-75) var(--tc-space-200); background: var(--tc-gray-200); }
+
+/* ── 文字型浮層（說明框）── */
+.tc-pop__body { padding: var(--tc-space-100) var(--tc-space-300) calc(var(--tc-space-100) + 2px); max-inline-size: 18rem; }
+.tc-pop__body h3 { margin-block-end: var(--tc-space-75); font-size: 15px; }
+.tc-pop__body p { margin: 0; color: var(--tc-subdued); }
+
+/* ── 例頁的舞台：觸發點＋浮層並排擺 ── */
+.tc-stage {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 56px 32px; align-items: start; justify-items: center;
+  padding: 48px var(--tc-space-400);
+  background: var(--tc-bg-layer-1);
+  border-radius: var(--tc-radius);
+}
+.tc-anchor { display: inline-flex; flex-direction: column; align-items: center; gap: 0; }
+.tc-anchor--row { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+/* 左右方位時 figcaption 也是 flex 子項 —— 不強制換行就會跟浮層並排、被浮層蓋住（Claude 看預覽圖抓到）*/
+.tc-anchor--row > figcaption { flex-basis: 100%; text-align: center; }
+.tc-anchor > figcaption { margin-block-start: var(--tc-space-200); font: 400 12px/1.3 var(--tc-font-mono); color: var(--tc-subdued); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-action { transition: none; }
+}

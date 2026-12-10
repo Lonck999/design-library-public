@@ -1,0 +1,18 @@
+本 bundle 刻意不內嵌字型，用系統字體作為退路。
+
+原站（zachleat.com，擷取 2026-10-21）的字族實測：
+
+  --z-font-webfont: Lato, Numero, system-ui, sans-serif     ← 內文（draft 計 271 處）
+  "Hex Franklin Tight", system-ui, sans-serif               ← h1/h2（7 處，uppercase 900）
+  Numero                                                    ← 只有 unicode-range U+2116（№ 一個字）
+
+不內嵌的理由：
+  🔴 Hex Franklin Tight（v0.2 變動字型 subset）：本次查不到授權條款
+     （原站 woff2 回 200，但沒有找到可讀的 LICENSE 原文）⇒ 授權不明不放進會推上 GitHub 的 repo。
+  ⚠️ Lato 是 OFL-1.1 可內嵌，但只放 Lato 會讓標題退回 system-ui、內文卻是 Lato，
+     兩層字型的對比關係跟原站不一樣 ⇒ 整組不載，保持一致。
+  ⚠️ 堆疊完整保留（"Hex Franklin Tight", Lato…），有授權的環境照樣命中。
+
+🔴 本份的識別度完全不在字型上 —— 它在「空的時候怎麼處置」（:empty / :has(:empty) / :not(:empty)::before）。
+
+⇒ verify-fonts.mjs 看到「0 個 woff2」時應放行：有這個標記 ＝ 刻意用系統字體，不是字型 404。

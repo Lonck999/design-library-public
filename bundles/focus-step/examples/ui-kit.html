@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus Step — UI kit</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="fs-skip" href="#main">Skip to content</a>
+<p class="fs-announce fs-caps">Free click &amp; collect · <a href="#">Stores</a></p>
+<header class="fs-header fs-wrap">
+  <nav class="fs-nav" aria-label="Primary"><ul><li><a href="#">Women</a></li><li><a href="#">Men</a></li><li><a href="#">Kids</a></li><li><a href="#">Journal</a></li></ul></nav>
+  <details class="fs-menu"><summary>Menu</summary><ul><li><a href="#">Women</a></li><li><a href="#">Men</a></li><li><a href="#">Kids</a></li><li><a href="#">Journal</a></li><li><a href="#">Stores</a></li></ul></details>
+  <a class="fs-logo" href="#">Ashgrove</a>
+  <div class="fs-actions"><a href="#">Search</a><a href="#">Bag (0)</a></div>
+</header>
+
+<main id="main">
+  <!-- Hero：背景圖，焦點 50/15（原站 nova-focal-x-50 nova-focal-y-15）。網址、焦點都是 class，沒有 style -->
+  <section class="fs-hero fs-backdrop fs-photo-h1 fs-fx-50 fs-fy-15" aria-labelledby="hero-title" data-demo="hero" data-scene="H1">
+    <div class="fs-hero__content">
+      <p class="fs-caps">Autumn / winter</p>
+      <h1 class="fs-display" id="hero-title">Made to be lived in.</h1>
+      <p>Proper wool, heavy cotton and denim that gets better every time you wear it.</p>
+      <div class="fs-cta-row"><a class="fs-btn fs-btn--pill fs-btn--pale" href="#">Shop women</a><a class="fs-btn fs-btn--pill fs-btn--light" href="#">Shop men</a></div>
+    </div>
+  </section>
+
+  <!-- 商品卡：框 4:5，去背平拍不設焦點 ⇒ 50% 50% -->
+  <section class="fs-section fs-wrap" aria-labelledby="women-title">
+    <div class="fs-section__head"><h2 class="fs-display" id="women-title">Women</h2><a href="#">Shop all women</a></div>
+    <ul class="fs-products" data-demo="products">
+      <li class="fs-product"><figure class="fs-product__media"><img class="fs-crop" src="../assets/scenes/P1.svg" alt="Chunky cable-knit jumper, flat lay" width="800" height="1000"></figure><div class="fs-product__meta"><h3><a href="#">Chunky cable-knit jumper</a></h3><p class="fs-price">£65.00<s>£89.00</s></p></div></li>
+      <li class="fs-product"><figure class="fs-product__media"><img class="fs-crop" src="../assets/scenes/P2.svg" alt="High-rise straight jeans, flat lay" width="800" height="1000"></figure><div class="fs-product__meta"><h3><a href="#">High-rise straight jeans</a></h3><p class="fs-price">£55.00</p></div></li>
+      <li class="fs-product"><figure class="fs-product__media"><img class="fs-crop" src="../assets/scenes/P3.svg" alt="Suede Chelsea boots" width="800" height="1000" loading="lazy"></figure><div class="fs-product__meta"><h3><a href="#">Suede Chelsea boots</a></h3><p class="fs-price">£95.00</p></div></li>
+      <li class="fs-product"><figure class="fs-product__media"><img class="fs-crop" src="../assets/scenes/P4.svg" alt="Single-breasted wool overcoat" width="800" height="1000" loading="lazy"></figure><div class="fs-product__meta"><h3><a href="#">Single-breasted wool overcoat</a></h3><p class="fs-price">£180.00</p></div></li>
+    </ul>
+  </section>
+
+  <!-- 同一張圖、四種框：同一對 class（fs-fx-70 fs-fy-10），只換框 -->
+  <section class="fs-section fs-wrap" aria-labelledby="frames-title">
+    <div class="fs-section__head"><h2 class="fs-display" id="frames-title">One photo, four frames</h2><p class="fs-note" lang="zh-Hant">同一個檔、同一對 <code>fs-fx-70 fs-fy-10</code>：4:5 → 1:1 → 16:9 → 3:1。白點是焦點（5% 格線）</p></div>
+    <div class="fs-frames" data-demo="frames">
+      <figure><div class="fs-frame fs-frame--portrait" data-frame="portrait"><img class="fs-crop fs-fx-70 fs-fy-10" src="../assets/scenes/C1.svg" alt="Knitwear, portrait crop" width="1500" height="1000" loading="lazy" data-scene="C1"><span class="fs-grid" aria-hidden="true"></span></div><figcaption class="fs-note">portrait · 4 / 5</figcaption></figure>
+      <figure><div class="fs-frame fs-frame--square" data-frame="square"><img class="fs-crop fs-fx-70 fs-fy-10" src="../assets/scenes/C1.svg" alt="Knitwear, square crop" width="1500" height="1000" loading="lazy" data-scene="C1"><span class="fs-grid" aria-hidden="true"></span></div><figcaption class="fs-note">square · 1 / 1</figcaption></figure>
+      <figure><div class="fs-frame fs-frame--story" data-frame="story"><img class="fs-crop fs-fx-70 fs-fy-10" src="../assets/scenes/C1.svg" alt="Knitwear, story crop" width="1500" height="1000" loading="lazy" data-scene="C1"><span class="fs-grid" aria-hidden="true"></span></div><figcaption class="fs-note">story · 16 / 9</figcaption></figure>
+      <figure><div class="fs-frame fs-frame--strip fs-fx-70 fs-fy-10" data-frame="strip"><img class="fs-crop fs-fx-70 fs-fy-10" src="../assets/scenes/C1.svg" alt="Knitwear, strip crop" width="1500" height="1000" loading="lazy" data-scene="C1"><span class="fs-grid" aria-hidden="true"></span><span class="fs-pin" aria-hidden="true"></span></div><figcaption class="fs-note" lang="zh-Hant">strip · 3 / 1 —— 白點是 <code>.fs-pin</code>：它自己寫 <code>--fs-fx: inherit</code> 才讀得到外框的焦點（註冊成不繼承）</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 兩條規則：class 放在畫圖的元素上；只寫一軸，另一軸是 50% -->
+  <section class="fs-section fs-wrap" aria-labelledby="rules-title">
+    <div class="fs-section__head"><h2 class="fs-display" id="rules-title">Where the class goes</h2></div>
+    <div class="fs-rules" data-demo="rules">
+      <figure class="fs-rule"><div class="fs-frame fs-frame--story fs-fx-75 fs-fy-10" data-frame="wrapper"><img class="fs-crop" src="../assets/scenes/C3.svg" alt="Rain jacket, focal class on the wrapper" width="1500" height="1000" loading="lazy" data-scene="C3"></div><figcaption lang="zh-Hant"><strong>❌ class 放在外框</strong>：<code>--fs-fx</code> 註冊成不繼承 ⇒ 裡面的圖仍是 50% 50%，頭被切掉 —— 錯得看得見，不會半對半錯</figcaption></figure>
+      <figure class="fs-rule"><div class="fs-frame fs-frame--story" data-frame="self"><img class="fs-crop fs-fx-75 fs-fy-10" src="../assets/scenes/C3.svg" alt="Rain jacket, focal class on the image" width="1500" height="1000" loading="lazy" data-scene="C3"></div><figcaption lang="zh-Hant"><strong>✅ class 放在 &lt;img&gt;</strong>（畫圖的那個元素）：<code>fs-fx-75 fs-fy-10</code></figcaption></figure>
+      <figure class="fs-rule"><div class="fs-frame fs-frame--story" data-frame="y-only"><img class="fs-crop fs-fy-10" src="../assets/scenes/C3.svg" alt="Rain jacket, only the vertical focal set" width="1500" height="1000" loading="lazy" data-scene="C3"></div><figcaption lang="zh-Hant"><strong>只寫一軸</strong> <code>fs-fy-10</code>：x 是註冊的初始值 50% —— 16:9 框比原圖扁，只裁上下，x 本來就不起作用</figcaption></figure>
+      <figure class="fs-rule"><div class="fs-frame fs-frame--story" data-frame="none"><img class="fs-crop" src="../assets/scenes/C3.svg" alt="Rain jacket, no focal" width="1500" height="1000" loading="lazy" data-scene="C3"></div><figcaption lang="zh-Hant"><strong>沒寫焦點</strong>：50% 50% —— 跟 ❌ 那格同一個結果（原站沒設焦點的圖也是這樣）</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Band：背景圖焦點 50/30（原站 x-50 y-30），文字壓左 -->
+  <section class="fs-band fs-backdrop fs-photo-h2 fs-fx-50 fs-fy-30" aria-labelledby="band-title" data-demo="band" data-scene="H2">
+    <div class="fs-band__content">
+      <span class="fs-band__rule" aria-hidden="true"></span>
+      <p class="fs-caps">Lookbook</p>
+      <h2 class="fs-display" id="band-title">The autumn lookbook</h2>
+      <p>Ways to wear the season, and everything in them.</p>
+      <a class="fs-btn fs-btn--pill fs-btn--pale" href="#">Shop the looks</a>
+    </div>
+  </section>
+
+  <!-- 輪播：滿版，框＝視窗寬 × 620（≤768px 300）；三張各自的焦點 class（原站值）-->
+  <section class="fs-section" aria-labelledby="carousel-title">
+    <div class="fs-section__head fs-wrap"><h2 class="fs-display" id="carousel-title">This week</h2><p class="fs-note" lang="zh-Hant">框 1440×620 是 2.32:1、768×300 是 2.56:1、390×300 是 1.3:1 —— 焦點那一點都落在框的 (70%, 10%)</p></div>
+    <div class="fs-carousel" role="region" aria-roledescription="carousel" aria-label="This week" data-demo="carousel">
+      <figure class="fs-slide" aria-hidden="false"><img class="fs-crop fs-fx-70 fs-fy-10" src="../assets/scenes/C1.svg" alt="Model in a cable-knit jumper by a window" width="1500" height="1000" data-scene="C1"><figcaption class="fs-slide__caption"><h3 class="fs-display">Knitwear, properly</h3><p>Lambswool and merino, made to last ten winters. <a href="#">Shop knitwear</a></p></figcaption></figure>
+      <figure class="fs-slide" aria-hidden="true"><img class="fs-crop fs-fx-70 fs-fy-10" src="../assets/scenes/C2.svg" alt="Man in a striped top leaning on a canal wall" width="1500" height="1000" loading="lazy" data-scene="C2"><figcaption class="fs-slide__caption"><h3 class="fs-display">Denim that fits</h3><p>Three leg lengths for women, L30 to L34 for men. <a href="#">Shop denim</a></p></figcaption></figure>
+      <figure class="fs-slide" aria-hidden="true"><img class="fs-crop fs-fx-75 fs-fy-10" src="../assets/scenes/C3.svg" alt="Woman in a rain jacket on a bridge" width="1500" height="1000" loading="lazy" data-scene="C3"><figcaption class="fs-slide__caption"><h3 class="fs-display">Built for rain</h3><p>Taped seams and a hood that stays up. <a href="#">Shop outerwear</a></p></figcaption></figure>
+      <button class="fs-ctl fs-ctl--prev" type="button" aria-label="Previous slide">‹</button>
+      <button class="fs-ctl fs-ctl--next" type="button" aria-label="Next slide">›</button>
+      <ul class="fs-dots"><li><button type="button" aria-label="Slide 1" aria-current="true"></button></li><li><button type="button" aria-label="Slide 2"></button></li><li><button type="button" aria-label="Slide 3"></button></li></ul>
+    </div>
+  </section>
+
+  <!-- Journal：16:9；兩張設焦點（原站值）、靜物那張不設 -->
+  <section class="fs-section fs-wrap" aria-labelledby="journal-title">
+    <div class="fs-section__head"><h2 class="fs-display" id="journal-title">From the Journal</h2></div>
+    <ul class="fs-stories" data-demo="stories">
+      <li class="fs-story"><figure class="fs-story__media"><img class="fs-crop fs-fx-75 fs-fy-10" src="../assets/scenes/J1.svg" alt="Woman in a trench coat walking by a river" width="1500" height="1000" loading="lazy" data-scene="J1"></figure><h3 class="fs-display"><a href="#">Three coats for a British winter</a></h3><p>A trench for the in-between weeks, wool for the cold ones, and a parka for the rest.</p><time datetime="2026-11-04">4 Nov 2026</time></li>
+      <li class="fs-story"><figure class="fs-story__media"><img class="fs-crop fs-fx-75 fs-fy-15" src="../assets/scenes/J2.svg" alt="Two friends at an outdoor table" width="1500" height="1000" loading="lazy" data-scene="J2"></figure><h3 class="fs-display"><a href="#">The wrap dress, three ways</a></h3><p>With boots, with trainers, and with a cardigan over the top.</p><time datetime="2026-10-31">31 Oct 2026</time></li>
+      <li class="fs-story"><figure class="fs-story__media"><img class="fs-crop" src="../assets/scenes/J3.svg" alt="Folded knitwear stacked under a rust beanie" width="1500" height="1000" loading="lazy" data-scene="J3"></figure><h3 class="fs-display"><a href="#">Our knitwear, and how to make it last ten winters</a></h3><p>Wash less, dry flat, and fold — never hang.</p><time datetime="2026-10-28">28 Oct 2026</time></li>
+    </ul>
+    <div class="fs-center"><a class="fs-btn fs-btn--glaze" href="#">Read the Journal</a></div>
+  </section>
+</main>
+
+<footer class="fs-footer">
+  <div class="fs-footer__main fs-wrap">
+    <div><h2 class="fs-caps">Shop</h2><ul><li><a href="#">Women</a></li><li><a href="#">Men</a></li><li><a href="#">Kids</a></li></ul></div>
+    <div><h2 class="fs-caps">Help</h2><ul><li><a href="#">Delivery &amp; returns</a></li><li><a href="#">Stores</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <p class="fs-footer__big" aria-hidden="true">Ashgrove</p>
+  <div class="fs-footer__base"><p class="fs-wrap">© 2026 Ashgrove. A demo shop powered by Badger Commerce — reinterpreted as the Focus Step kit.</p></div>
+</footer>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

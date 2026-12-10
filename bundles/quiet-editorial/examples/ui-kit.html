@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiet Editorial — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit-sec { padding: 60px 0; border-bottom: 1px solid var(--color-border); }
+  .kit-sec:last-child { border-bottom: 0; }
+  .kit-h { font-family: var(--font-ui); font-size: 11px; letter-spacing: .1em;
+           text-transform: uppercase; color: var(--color-ink-dim); margin: 0 0 24px; }
+  .kit-note { font-family: var(--font-body); font-size: 13px;
+              color: var(--color-ink-muted); margin: 0 0 20px; max-width: 42rem; }
+  .kit-row { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .kit-sw { width: 84px; }
+  .kit-chip { height: 56px; border: 1px solid var(--color-border); margin-bottom: 6px; }
+  .kit-code { font-family: var(--font-mono); font-size: 10px; color: var(--color-ink-dim); }
+</style>
+</head>
+<body>
+
+<div class="qe-container">
+
+  <header style="padding:40px 0 0">
+    <div class="kit-h">Quiet Editorial</div>
+    <h1 class="qe-h1">減法美學</h1>
+    <p class="kit-note" style="margin-top:16px">
+      四套襯線字撐起整個階層，留白比內容多。全站字重 400，沒有一個粗體字。
+    </p>
+    <div style="margin-top:24px">
+      <button class="qe-btn" id="themeBtn">切換深色模式</button>
+    </div>
+  </header>
+
+  <section class="kit-sec">
+    <div class="kit-h">Nav</div>
+    <div id="navBox"></div>
+  </section>
+
+  <section class="kit-sec">
+    <div class="kit-h">Colors</div>
+    <p class="kit-note">
+      ⚠ #DBDED5 是唯一有彩度的顏色，跟白底對比只有 1.36 ——
+      只夠讓人感覺到「這是另一個區塊」。不要提高飽和度。
+    </p>
+    <div class="kit-row" id="colorBox"></div>
+  </section>
+
+  <section class="kit-sec">
+    <div class="kit-h">Typography</div>
+    <p class="kit-note">
+      ⚠ 反直覺：字級越大，行高比值越小。50px 用 1.04，15px 用 1.33。
+    </p>
+    <div class="qe-display">Display 50px</div>
+    <div class="qe-h1" style="margin-top:24px">Heading 1 — 40px</div>
+    <div class="qe-h2" style="margin-top:20px">Heading 2 — 32px</div>
+    <div class="qe-h3" style="margin-top:16px">Heading 3 — 24px</div>
+    <div class="qe-text" style="margin-top:24px">
+      <p>內文 15px。這是原站的數字，只適合圖說與短介紹。
+         The quick brown fox jumps over the lazy dog.</p>
+    </div>
+    <div class="qe-text qe-longform" style="margin-top:20px">
+      <p><em>加上 .qe-longform 之後</em>：17px / 行高 1.6 / 38rem，
+         適合連續閱讀三分鐘以上的長文。</p>
+    </div>
+    <div class="qe-label" style="margin-top:24px">介面標籤 — Inter 11px 全大寫</div>
+  </section>
+
+  <section class="kit-sec">
+    <div class="kit-h">Button</div>
+    <p class="kit-note">描邊不填色，hover 只降透明度，過場 0.5s（比一般網站慢一倍）</p>
+    <div class="kit-row" id="btnBox"></div>
+    <div class="qe-dark" style="margin-top:24px;padding:30px">
+      <div class="kit-row" id="btnInvBox"></div>
+    </div>
+  </section>
+
+  <section class="kit-sec">
+    <div class="kit-h">Input</div>
+    <p class="kit-note">只有底線，沒有框</p>
+    <div style="max-width:340px" id="inputBox"></div>
+  </section>
+
+  <section class="kit-sec">
+    <div class="kit-h">Tag</div>
+    <p class="kit-note">純文字，沒有膠囊</p>
+    <div id="tagBox"></div>
+  </section>
+
+  <section class="kit-sec">
+    <div class="kit-h">Quote</div>
+    <div id="quoteBox"></div>
+  </section>
+
+  <section class="kit-sec">
+    <div class="kit-h">Card</div>
+    <p class="kit-note">沒有邊框、沒有陰影、沒有背景。直式圖片是雜誌感的來源。</p>
+    <div id="cardBox"></div>
+  </section>
+
+  <section class="kit-sec">
+    <div class="kit-h">Figure</div>
+    <div id="figBox"></div>
+  </section>
+
+  <section class="kit-sec">
+    <div class="kit-h">Drawer / NavPanel</div>
+    <p class="kit-note">
+      這套系統唯一的浮層語彙：純色矩形、零圓角、零陰影、靠 transform 滑入。
+      抽屜 516px 從右推入（實測 .MiniCart），導覽面板 #F2F2F2 從上滑入
+      （實測 .SiteNav__background）。z-index 三階：遮罩 30 &lt; 抽屜 50 &lt; 導覽 99。
+    </p>
+    <div class="kit-row">
+      <button class="qe-btn" id="drawerBtn">開啟抽屜</button>
+      <button class="qe-btn" id="panelBtn">開啟導覽面板</button>
+    </div>
+  </section>
+
+</div>
+
+<div id="drawerBox"></div>
+<div id="panelBox"></div>
+
+<!-- 底色區塊：分層的唯一手段 -->
+<section class="qe-tint qe-section">
+  <div class="qe-container">
+    <div class="kit-h">Tint Section</div>
+    <p class="kit-note" style="margin:0">
+      區塊分層靠底色差異（白 vs #DBDED5），不用陰影也不用邊框。上下留白 80px。
+    </p>
+  </div>
+</section>
+
+<section class="qe-dark qe-section">
+  <div class="qe-container">
+    <div class="qe-h2">反白區塊</div>
+    <p class="qe-text" style="margin-top:16px;color:inherit;opacity:.7">
+      整套系統唯一的高對比手法。
+    </p>
+  </div>
+</section>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var Q = window.QuietEditorial;
+  var $ = function (s) { return document.querySelector(s); };
+
+  $('#navBox').innerHTML = Q.Nav({
+    brand: 'KINFOLK',
+    links: [{ text: 'Magazine' }, { text: 'Books' }, { text: 'Shop' }, { text: 'Subscribe' }]
+  });
+
+  var colors = [
+    ['bg', 'var(--color-bg)'], ['surface', 'var(--color-surface)'],
+    ['surface-2', 'var(--color-surface-2)'], ['ink', 'var(--color-ink)'],
+    ['ink-muted', 'var(--color-ink-muted)'], ['ink-dim', 'var(--color-ink-dim)'],
+    ['border', 'var(--color-border)']
+  ];
+  $('#colorBox').innerHTML = colors.map(function (c) {
+    return '<div class="kit-sw"><div class="kit-chip" style="background:' + c[1] + '"></div>'
+      + '<div class="kit-code">' + c[0] + '</div></div>';
+  }).join('');
+
+  $('#btnBox').innerHTML = Q.Button({ text: 'Subscribe' })
+    + Q.Button({ text: 'Read More', variant: 'solid' });
+  $('#btnInvBox').innerHTML = Q.Button({ text: 'Subscribe', variant: 'invert' });
+
+  $('#inputBox').innerHTML = Q.Input({ type: 'email', placeholder: 'Email address' });
+
+  $('#tagBox').innerHTML = Q.Tags(['Design', 'Travel', 'Food', 'Interiors']);
+
+  $('#quoteBox').innerHTML = Q.Quote(
+    '留白不是剩下的地方，是這套系統的主要材料。',
+    'Quiet Editorial');
+
+  $('#cardBox').innerHTML = Q.Grid([
+    Q.Card({ kicker: 'Issue 52', title: 'The Slow Issue', meta: 'Autumn 2026' }),
+    Q.Card({ kicker: 'Interiors', title: 'A House in Kyoto', meta: 'Photography' }),
+    Q.Card({ kicker: 'Essay', title: 'On Doing Less', meta: '12 min read' }),
+    Q.Card({ kicker: 'Travel', title: 'Northern Light', meta: 'Iceland' })
+  ]);
+
+  $('#figBox').innerHTML = Q.Figure({
+    caption: '圖說用 EB Garamond 13px，顏色比正文淡一階。'
+  });
+
+  /* Drawer / NavPanel —— 浮層語彙 */
+  $('#drawerBox').innerHTML = Q.Drawer({
+    title: 'Your Cart (0)',
+    html: '<div class="qe-text"><p>純色矩形、零圓角、零陰影。'
+        + '收起時整片推出畫面外，不是淡出。</p></div>'
+  });
+  $('#panelBox').innerHTML = Q.NavPanel({
+    links: [{ text: 'Magazine' }, { text: 'Books' }, { text: 'Shop' },
+            { text: 'Subscribe' }, { text: 'About' }]
+  });
+
+  function toggleClass(sel, on) {
+    [].slice.call(document.querySelectorAll(sel)).forEach(function (el) {
+      el.classList.toggle('is-open', on);
+    });
+  }
+  var drawerOpen = false, panelOpen = false;
+  $('#drawerBtn').addEventListener('click', function () {
+    drawerOpen = !drawerOpen;
+    toggleClass('.qe-drawer, .qe-drawer-overlay', drawerOpen);
+  });
+  $('#panelBtn').addEventListener('click', function () {
+    panelOpen = !panelOpen;
+    toggleClass('.qe-navpanel', panelOpen);
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('qe-drawer-overlay')) {
+      drawerOpen = false;
+      toggleClass('.qe-drawer, .qe-drawer-overlay', false);
+    }
+    if (e.target.classList.contains('qe-navpanel')) {
+      panelOpen = false;
+      toggleClass('.qe-navpanel', false);
+    }
+  });
+
+  Q.theme.restore();
+  $('#themeBtn').addEventListener('click', function () { Q.theme.toggle(); });
+  Q.initMotion();
+})();
+</script>
+</body>
+</html>

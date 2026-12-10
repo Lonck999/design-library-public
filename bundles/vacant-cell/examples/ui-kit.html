@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vacant Cell — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 示範頁自己的輔助樣式（不屬於 bundle） */
+  .demo-note { font-size: .9375rem; margin: 0 0 12px; }
+  .demo-section { margin-block: 40px; }
+  .demo-box { outline: 1px dashed #888; padding: 8px; }
+  .demo-side { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 767px) { .demo-side { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="vc-skip" href="#main">跳到主要內容</a>
+
+<header class="vc-header vc-wrap">
+  <strong>Vacant&nbsp;Cell</strong>
+  <nav aria-label="主選單">
+    <a href="home.html">文章</a>
+    <a href="ui-kit.html" aria-current="page">UI Kit</a>
+  </nav>
+  <button type="button" class="vc-btn" id="theme-btn">切換深／淺</button>
+</header>
+
+<main id="main" class="vc-wrap">
+  <h1>UI Kit</h1>
+  <p class="demo-note">同一個「空」，三種處置。虛線框是示範頁畫的，讓你看見元件的邊界。</p>
+
+  <!-- ══ ① 換外觀 ══ -->
+  <section class="demo-section">
+    <h2 id="np-h">① 換外觀 <code>dd:empty</code></h2>
+    <p class="demo-note">左：兩篇都有。右：最新一篇沒有 Newer —— 格子還在，換成停用樣式（滑鼠移上去是 not-allowed）。</p>
+    <div class="demo-side">
+      <div class="demo-box" id="np-full"><dl class="vc-nextprev"><dt class="vc-np-next"><span>&lt; Older</span></dt><dd class="vc-np-next"><a href="#"><span class="vc-np-card">較舊那篇</span></a></dd><dt class="vc-np-prev"><span>Newer &gt;</span></dt><dd class="vc-np-prev"><a href="#"><span class="vc-np-card">較新那篇</span></a></dd></dl></div>
+      <div class="demo-box" id="np-empty"><dl class="vc-nextprev"><dt class="vc-np-next"><span>&lt; Older</span></dt><dd class="vc-np-next"><a href="#"><span class="vc-np-card">較舊那篇</span></a></dd><dt class="vc-np-prev"><span>Newer &gt;</span></dt><dd class="vc-np-prev"></dd></dl></div>
+    </div>
+  </section>
+
+  <!-- ══ ② 父層看子層 ══ -->
+  <section class="demo-section">
+    <h2 id="toc-h">② 收掉整塊 <code>:has(.title:last-child, ol:empty) &gt; *</code></h2>
+    <p class="demo-note">三個目錄：有標題的頁、沒有標題的頁（ol 空）、元件還沒升級（只有 SSR 標題、沒有 ol）。後兩個連標題一起消失。</p>
+    <div class="demo-side" style="grid-template-columns:repeat(3,1fr)">
+      <div class="demo-box"><nav class="vc-toc" id="toc-full" aria-labelledby="t1"><div class="vc-toc__title" id="t1">On this Page</div><ol><li><a href="#np-h">換外觀</a></li><li><a href="#toc-h">收掉整塊</a></li></ol></nav></div>
+      <div class="demo-box"><nav class="vc-toc" id="toc-empty" aria-labelledby="t2"><div class="vc-toc__title" id="t2">On this Page</div><ol></ol></nav></div>
+      <div class="demo-box"><nav class="vc-toc" id="toc-ssr" aria-labelledby="t3"><div class="vc-toc__title" id="t3">On this Page</div></nav></div>
+    </div>
+  </section>
+
+  <!-- ══ ③ 只拿掉跟內容綁定的間距 ══ -->
+  <section class="demo-section">
+    <h2 id="tags-h">③ 間距跟著內容 <code>.tags:not(:empty)::before</code></h2>
+    <p class="demo-note">寬版：沒標籤的列點線照樣拉到底，只少了點線與標籤之間的 0.5em。窄於 45em：空槽 display:none。</p>
+    <div class="demo-box" id="posts-demo"><ul class="vc-posts"><li class="vc-post"><a class="vc-post__link" href="#">有兩個標籤</a><span class="vc-tags"><a class="vc-tag vc-tag--fire" href="#">#3</a><a class="vc-tag" href="#">23 replies</a></span></li><li class="vc-post"><a class="vc-post__link" href="#">沒有標籤</a><span class="vc-tags"></span></li><li class="vc-post"><a class="vc-post__link" href="#">一個標籤</a><span class="vc-tags"><a class="vc-tag" href="#">draft</a></span></li></ul></div>
+  </section>
+
+  <!-- ══ ④ 空白字元坑 ══ -->
+  <section class="demo-section">
+    <h2 id="ws-h">④ 🔴 空白字元不算 <code>:empty</code></h2>
+    <p class="demo-note">左邊的空格裡有一個換行（模板縮排）—— 停用外觀不見了，看起來像版面壞了一格。<code>auditWhitespaceSlots()</code> 抓得到它。</p>
+    <div class="demo-side">
+      <div class="demo-box" id="ws-bad"><dl class="vc-nextprev"><dt class="vc-np-next"><span>&lt; Older</span></dt><dd class="vc-np-next"><a href="#"><span class="vc-np-card">較舊那篇</span></a></dd><dt class="vc-np-prev"><span>Newer &gt;</span></dt><dd class="vc-np-prev">
+      </dd></dl></div>
+      <div class="demo-box" id="ws-good"><dl class="vc-nextprev"><dt class="vc-np-next"><span>&lt; Older</span></dt><dd class="vc-np-next"><a href="#"><span class="vc-np-card">較舊那篇</span></a></dd><dt class="vc-np-prev"><span>Newer &gt;</span></dt><dd class="vc-np-prev"></dd></dl></div>
+    </div>
+    <p class="demo-note" id="ws-report" role="status"></p>
+  </section>
+
+  <!-- ══ ⑤ 按鈕 ══ -->
+  <section class="demo-section">
+    <h2>⑤ 按鈕</h2>
+    <p><button type="button" class="vc-btn">一般</button> <button type="button" class="vc-btn" disabled>停用</button></p>
+  </section>
+</main>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  var n = VacantCell.auditWhitespaceSlots(document.getElementById('ws-bad')).length;
+  document.getElementById('ws-report').textContent = '稽核：左邊找到 ' + n + ' 個只有空白字元的槽。';
+  document.getElementById('theme-btn').addEventListener('click', function () {
+    var r = document.documentElement;
+    var dark = r.getAttribute('data-theme') === 'dark' || (!r.hasAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    r.setAttribute('data-theme', dark ? 'light' : 'dark');
+  });
+</script>
+</body>
+</html>

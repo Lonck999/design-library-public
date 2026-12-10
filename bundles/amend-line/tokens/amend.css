@@ -1,0 +1,126 @@
+/* ══════════════════════════════════════════════════════════════
+   Amend Line — ★ 修訂記號（strike-voided 第 2 份）
+   一對線說一件事：「這段文字正在被修訂」。
+     del  被刪除的文字 —— 線穿過字（line-through）、紅
+     ins  被加入的文字 —— 線在字下（underline）、綠
+   修訂的「狀態」只寫在包住它的修訂區塊上（[data-amend-status]），
+   一個屬性同時決定 ① 線的樣式 ② 念出來的那個字。
+
+   原站 www.w3.org/TR/webrtc/（W3C Recommendation，含 candidate amendments），2026-12-07 實測（_wa-orig）：
+     base.css   del { color: var(--del-text) #AA0000; line-through }
+                ins { color: var(--ins-text) #006100; underline dashed }
+                .amendment del, .correction del, .addition del, del[cite] { text-decoration-style: dotted }
+                .… .proposed del … { text-decoration-style: double }
+     webrtc.css ins { background: green; color: white; text-decoration: none }   ← 先載入、同權重，被 base.css 蓋掉（459 個全是 base.css 的樣子）
+   ⇒ 狀態樣式寫在「祖先是 .correction」上，但原站的 .candidate.correction 標記框是
+     修訂內容的**兄弟**（標記框 → fieldset → 內容），不是祖先：459 個 del／ins，有 .correction 祖先的 0 個、帶 cite 的 0 個
+     ⇒ dotted／double 從沒套到任何一個記號。全文件 41 個 candidate amendment，記號一律長成「編輯修訂」的樣子。
+   ⇒ del／ins 在無障礙樹是 deletion／insertion，name 都是空字串（_wa-orig E）—— 線與顏色之外沒有任何文字。
+   ⇒ 三選一檢視（Show Current and Future／Current／Future）切成單一版本時，留下來的那一邊
+     仍是綠字虛底線（_wa-orig D：futureInsLook = rgb(0,97,0) underline dashed）——
+     base.css 明明有 `.diff-inactive { all: unset }` 為這件事預留，diff.js 沒用它，改設 hidden。
+
+   本份：
+   1. del／ins 是全 bundle 唯一宣告 line-through／underline 記號的地方（components/ 0 處）。
+   2. 狀態是區塊的 token：[data-amend-status] 設 --al-del-style／--al-ins-style ＋ --al-status-word，
+      記號只讀不寫 —— 狀態從祖先繼承，不靠記號自己帶 class 或 cite。
+   3. 意思從記號本身生成：::before／::after 的 content 由 token 組成（"[" status kind "start]"），
+      看不見但進無障礙樹 —— 459 個機器產生的 del／ins 不可能每個手寫一段隱藏文字（void-mark 是手寫的，這裡不行）。
+   4. 線只在「比較」時存在：區塊切成 current／future 時，被拿掉的一邊 display: none，
+      留下的一邊**變回普通文字**（沒有色、沒有線、不念 deletion/insertion）—— 那時它就是現行條文，不是修訂。
+   5. 顏色在讀取端：del／ins 讀 --al-del-ink／--al-ins-ink，子孫（code、var、連結）一律 inherit。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --al-del-ink: #AA0000;               /* 原站 --del-text */
+  --al-ins-ink: #006100;               /* 原站 --ins-text */
+  --al-mark-line: max(1px, .0625em);   /* 線寬；em 跟著被畫線的字級（16px → 1px、35.2px → 2.2px）*/
+
+  /* 狀態 → 線樣式。預設＝已套用的編輯修訂（原站 base.css 的 del solid／ins dashed）*/
+  --al-del-style: solid;
+  --al-ins-style: dashed;
+  --al-status-word: "";
+
+  /* 念出來的字：status 由區塊給，kind 寫死在這裡 */
+  --al-say-open: "[";
+  --al-say-close: "]";
+}
+
+/* ── 狀態只寫在區塊上 ─────────────────────────────────────── */
+[data-amend-status="candidate"] {
+  --al-del-style: dotted;              /* 原站 .correction del { dotted } —— 寫了但從沒套到 */
+  --al-ins-style: dotted;
+  --al-status-word: "candidate ";
+}
+[data-amend-status="proposed"] {
+  --al-del-style: double;              /* 原站 .proposed del { double }（webrtc 本文 0 個 proposed，規則來自 base.css）*/
+  --al-ins-style: double;
+  --al-status-word: "proposed ";
+}
+
+/* ── 唯一一處宣告記號 ─────────────────────────────────────── */
+del, ins {
+  position: relative;                  /* 隱藏文字（absolute）的包含塊 —— 不讓它逃出捲動框撐寬整頁（G-234③）*/
+  background: transparent;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: var(--al-mark-line);
+}
+del {
+  color: var(--al-del-ink);
+  text-decoration-line: line-through;
+  text-decoration-style: var(--al-del-style);
+}
+ins {
+  color: var(--al-ins-ink);
+  text-decoration-line: underline;
+  text-decoration-style: var(--al-ins-style);
+}
+/* 原站 ins:not(#dontusethisid) * { color: inherit } —— 連結、code、var 跟著記號的色 */
+del *, ins * { color: inherit; }
+/* 記號裡的連結：底線讓給記號（ins 的虛底線跟連結的實底線在同一個位置，會互相蓋住），
+   連結改用框線 —— 原站 a.internalDFN 本來就是用 border-bottom 標連結 */
+:is(del, ins) a[href] {
+  text-decoration-line: none;
+  border-bottom: 1px solid var(--al-link-underline, #707070);
+}
+
+/* ── 意思寫成文字（看不見、進無障礙樹）─────────────────────── */
+del::before { content: " " var(--al-say-open) var(--al-status-word) "deletion start" var(--al-say-close) " "; }
+del::after  { content: " " var(--al-say-open) var(--al-status-word) "deletion end" var(--al-say-close) " "; }
+ins::before { content: " " var(--al-say-open) var(--al-status-word) "insertion start" var(--al-say-close) " "; }
+ins::after  { content: " " var(--al-say-open) var(--al-status-word) "insertion end" var(--al-say-close) " "; }
+del::before, del::after, ins::before, ins::after {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── 線只在比較時存在 ─────────────────────────────────────── */
+[data-amend-view="current"] ins,
+[data-amend-view="future"] del { display: none; }
+
+[data-amend-view="current"] del,
+[data-amend-view="future"] ins {
+  color: inherit;
+  text-decoration-line: none;
+}
+[data-amend-view="current"] del::before, [data-amend-view="current"] del::after,
+[data-amend-view="future"] ins::before, [data-amend-view="future"] ins::after { content: none; }
+/* 變回普通文字時，裡面的連結也變回普通連結 */
+[data-amend-view="current"] del a[href],
+[data-amend-view="future"] ins a[href] {
+  color: var(--al-link, #034575);
+  text-decoration-line: underline;
+  border-bottom: 0;
+}
+
+/* ── 高對比模式 ───────────────────────────────────────────── */
+/* 不需要任何規則：紅綠會被拉回系統色，線由記號自己畫、用的是被強制後的字色。
+   剩下的線索是「線在哪」（穿過 vs 底下）、「線的樣式」（狀態）、隱藏文字 —— 三個都不靠顏色（主張 F1、P2 量像素）。
+   ⚠ 第一版這裡寫了 `del, ins { text-decoration-color: CanvasText }`：拿掉後 computed 線色回報 #AA0000，
+     但截圖逐點看兩種寫法畫出來一樣（0 個彩色像素）—— computed 不是畫出來的值，那條是冗餘的（G-235）。
+   🔴 不要在記號上寫 forced-color-adjust: none（負向控制 fc-keep-red）。*/

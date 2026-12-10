@@ -1,0 +1,19 @@
+/* ══════════════════════════════════════════════════════════════
+   Quorum Grid — 單一入口
+   拆解自 IKEA us/en 首頁（www.ikea.com/us/en/），擷取 2026-11-27（只做淺色）。
+   風格分類 count-adaptive —— 第 1 份（新分類）。capture slug bento-count。
+
+   > 版面看「有幾個」決定，不看 class。bento 容器用 :has(> :nth-child(N):last-child) 認出剛好 N 張，
+   > 分支只換模板／列高／每格位置與比例的 token；6 張以上也有預先設計的樣子（領頭 2×2、其餘方格）。
+   > 輪播只有一張就收掉導航（:only-child）、麵包屑窄層只留上一層（:nth-last-child(2)）、超過 4 層中間收成「…」。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css     IKEA 淺色 computed 色票
+   2. tokens/scale.css      字級、間距、寬度層（56.25em）
+   3. tokens/count.css      🔴 本份識別度：數量 → token（全 bundle 唯一有數量偽類的檔）
+   4. components/layout.css 頁框、bento、磚、輪播、麵包屑、按鈕（只讀 token）
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/count.css");
+@import url("components/layout.css");

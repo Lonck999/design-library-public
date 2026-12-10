@@ -1,0 +1,4 @@
+零載入 bundle：字型刻意不內嵌。
+原站 getbootstrap.com/docs/6.0 的文件站用 Geist（OFL），但 Bootstrap 框架本身的 --bs-body-font-family 是系統字堆疊
+（-apple-system → BlinkMacSystemFont → "Segoe UI" → Roboto → "Helvetica Neue" → "Noto Sans" → …）。
+本 bundle 照框架的堆疊走，不帶文件站的 Geist。本份的識別度在疊層序，不在字型。見 tokens/scale.css 開頭。

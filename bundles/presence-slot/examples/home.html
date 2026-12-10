@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presence Slot — 首頁範例</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="ps-skip" href="#main">跳到主要內容</a>
+
+<header class="ps-header ps-wrap">
+  <strong>Presence&nbsp;Slot</strong>
+  <nav aria-label="主選單">
+    <a href="home.html" aria-current="page">演講</a>
+    <a href="ui-kit.html">UI Kit</a>
+  </nav>
+</header>
+
+<main id="main" class="ps-main ps-wrap">
+  <h1>演講與工作坊</h1>
+  <p>
+    每張卡的模板都輸出<b>兩個標籤槽</b>（類型、工作坊）。
+    沒有工作坊的那張，第二個槽就是空的 —— 由 CSS 的
+    <code>:not(:empty)</code> 決定誰長成 pill，模板裡沒有任何 <code>if</code>。
+  </p>
+  <!-- 🔴 下面這個 <p></p> 是 CMS 常吐出來的空段落；p:empty 讓它不留一行空白 -->
+  <p></p>
+
+  <h2>2026 年</h2>
+  <div class="ps-grid">
+    <article class="ps-event">
+      <h3 class="ps-event__name">CSS Day</h3>
+      <p class="ps-event__meta">阿姆斯特丹 · 6 月</p>
+      <p class="ps-tags"><span>talk</span><span></span></p>
+    </article>
+    <article class="ps-event">
+      <h3 class="ps-event__name">Smashing Conf</h3>
+      <p class="ps-event__meta">紐約 · 10 月</p>
+      <p class="ps-tags"><span>keynote</span><span>workshop</span></p>
+    </article>
+    <article class="ps-event">
+      <h3 class="ps-event__name">Practical Accessibility</h3>
+      <p class="ps-event__meta">線上 · 每季</p>
+      <p class="ps-tags"><span>Live Webinar</span><span></span></p>
+    </article>
+    <article class="ps-event">
+      <h3 class="ps-event__name">Generate Conf</h3>
+      <p class="ps-event__meta">倫敦 · 9 月</p>
+      <p class="ps-tags"><span>MC</span><span></span></p>
+    </article>
+    <article class="ps-event">
+      <h3 class="ps-event__name">An Event Apart</h3>
+      <p class="ps-event__meta">西雅圖 · 4 月</p>
+      <p class="ps-tags"><span>talk</span><span>workshop</span></p>
+    </article>
+    <article class="ps-event">
+      <h3 class="ps-event__name">Frontend United</h3>
+      <p class="ps-event__meta">烏特勒支 · 5 月</p>
+      <p class="ps-tags"><span>talk</span><span></span></p>
+    </article>
+  </div>
+
+  <h2 id="newsletter">訂閱電子報</h2>
+  <!-- 🔴 兩個 region 預先放在 DOM 裡、平時是空的 ⇒ 盒高 0。
+       螢幕閱讀器只播報「已存在的 region 內容變動」，所以不能等到要顯示時才建。 -->
+  <div role="status" id="ok-msg"></div>
+  <div role="alert" id="err-msg"></div>
+  <form class="ps-form" id="sub-form" novalidate>
+    <div class="ps-field">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required>
+    </div>
+    <div>
+      <button type="submit" class="ps-btn">訂閱</button>
+      <button type="button" class="ps-btn ps-btn--ghost" id="btn-clear">清除訊息</button>
+    </div>
+  </form>
+</main>
+
+<footer class="ps-footer ps-wrap">
+  拆解自 sarasoueidan.com（擷取 2026-10-20）。presence-driven 第 1 份。
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  (function () {
+    var ok = document.getElementById("ok-msg"), err = document.getElementById("err-msg");
+    var input = document.getElementById("email");
+    document.getElementById("sub-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (input.validity.valid) { PresenceSlot.clear(err); PresenceSlot.announce(ok, "已送出，請到信箱收確認信。"); }
+      else { PresenceSlot.clear(ok); PresenceSlot.announce(err, "請輸入有效的 Email。"); }
+    });
+    document.getElementById("btn-clear").addEventListener("click", function () {
+      PresenceSlot.clear(ok); PresenceSlot.clear(err);
+    });
+  })();
+</script>
+</body>
+</html>

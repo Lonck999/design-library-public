@@ -1,0 +1,157 @@
+/* ==========================================================
+   Marginalia — Colors
+
+   ⚠ 這套系統沒有純黑，也沒有純白。
+
+     真實的紙不是 #FFFFFF，真實的墨不是 #000000。
+     用純黑白會讓所有手繪技法（歪邊、抖動、紙紋）
+     瞬間看起來像「數位模擬手繪」而不是手繪。
+
+     紙 #FDFBF5 偏暖黃，墨 #2B2622 偏暖褐 —— 差別很小，
+     但這是整套系統「有溫度」的來源。
+   ========================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- 紙 ---------- */
+  --color-bg:         #FDFBF5;   /* 主紙面，暖白 */
+  --color-surface:    #FFFDF7;   /* 卡片，比紙面再亮一點 */
+  --color-surface-hi: #F6F1E4;   /* 懸停／次要區塊 */
+  --color-surface-alt:#F2EADA;   /* 米色底，用於強調段落 */
+
+  /* ---------- 墨 ---------- */
+  --color-ink:     #2B2622;   /* 主墨色，暖褐黑（不是 #000） */
+  --color-ink-2:   #5C544B;   /* 次要文字，對比 7.18 */
+  /* ⚠ ink-3 原本是 #8A7F72，對比只有 3.79 不過 AA。
+     手繪風很容易把「淡淡的註記」做到讀不到 —— 淡是風格，
+     但 4.5 是底線。加深到 #766B5D（5.03）後視覺上幾乎沒差別。 */
+  --color-ink-3:   #766B5D;   /* 標籤、註記、metadata，對比 5.03 */
+  --color-line:    #2B2622;   /* 描邊用色，跟主墨同色 */
+  --color-line-soft: #C9BFAE;  /* 淺分隔線 */
+
+  /* ---------- 彩色墨水 ----------
+     ⚠ 四色都是「加了灰的」飽和度，不是螢光色。
+        手繪風用純飽和色會變成兒童插畫，失去質感。 */
+  --color-terracotta: #E07A5F;   /* 主強調：紅陶土 */
+  --color-sage:       #81A684;   /* 次強調：鼠尾草綠 */
+  --color-mustard:    #E9C46A;   /* 標記筆：芥末黃 */
+  --color-dusty:      #7A9CC6;   /* 資訊：霧藍 */
+
+  /* ⚠ 彩色墨水「當底色」和「當文字色」必須是兩組值。
+
+     #E07A5F 陶土色當文字放在紙面上，對比只有 2.85 —— 讀不到。
+     但它當按鈕底色配深墨字是 5.07，完全可用。
+
+     所以：--color-accent 給底色用，--color-*-ink 給文字用。
+     旁批、連結、強調文字一律用 -ink 版本。 */
+  --color-accent:       var(--color-terracotta);
+  --color-accent-ink:   #B84E34;   /* 文字用，對比 4.86 */
+  --color-sage-ink:     #54785A;   /* 文字用，對比 4.82 */
+  /* ⚠ hover 要「更亮」不是更暗。按鈕文字是深墨，底色壓暗
+     反而會讓對比下降（#C9634A 只剩 3.83）。 */
+  --color-accent-hover: #EE9478;
+  --color-on-accent:    #2B2622;   /* ⚠ 深墨字，不是白字（白字只有 2.90） */
+
+  /* ---------- 螢光筆（半透明，會疊色） ---------- */
+  --hl-yellow: rgba(233, 196, 106, .45);
+  --hl-green:  rgba(129, 166, 132, .35);
+  --hl-pink:   rgba(224, 122, 95, .28);
+
+  /* ---------- 狀態 ---------- */
+  --color-ok:    #6E9B72;
+  --color-warn:  #C99A3A;
+  --color-error: #C4553C;
+
+  /* ---------- 紙紋強度 ---------- */
+  --paper-noise-opacity: .055;
+}
+
+/* ==========================================================
+   深色模式 = 黑板，不是「反轉的紙」
+
+   ⚠⚠ 這是這套系統最需要想清楚的地方。
+
+     手繪風的深色版如果只是把紙變黑、墨變白，會非常難看 ——
+     因為「白色的線畫在黑底上」在現實裡對應的不是筆記本，
+     是**黑板與粉筆**。
+
+     所以深色版換的是整個隱喻：
+       淺色 = 米色紙 + 褐色墨水 + 螢光筆
+       深色 = 深綠黑板 + 粉筆 + 彩色粉筆
+
+     連帶要調整的：粉筆線比墨水線**粗一點也淡一點**（粉筆會掉粉），
+     紙紋要換成更粗的顆粒（黑板表面比紙粗糙）。
+   ========================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg:         #2A2E29;   /* 黑板綠黑 */
+  --color-surface:    #333833;   /* 貼在黑板上的卡片 */
+  --color-surface-hi: #3C423B;
+  --color-surface-alt:#31382F;
+
+  --color-ink:     #F2EDE3;   /* 粉筆白（帶黃，不是純白） */
+  --color-ink-2:   #C7C0B2;   /* 對比 7.63 */
+  /* ⚠ 原本 #948D80 在黑板上是 4.19、在卡片上只有 3.64。
+     深色模式要拿「最亮的表面」當基準算對比，不是頁面底色。 */
+  --color-ink-3:   #ABA294;   /* 黑板 5.47 / 卡片 4.75，兩者都過 */
+  --color-line:    #E8E2D5;   /* 粉筆線 */
+  --color-line-soft: #4E544C;
+
+  /* 彩色粉筆：比墨水更淡更粉，飽和度降低 */
+  --color-terracotta: #F0A88F;
+  --color-sage:       #A8C9AA;
+  --color-mustard:    #F2D89A;
+  --color-dusty:      #A3BEDC;
+
+  --color-accent:       var(--color-terracotta);
+  /* 深色版的彩色粉筆本身就夠亮，當文字色直接可用（7.04） */
+  --color-accent-ink:   #F0A88F;
+  --color-sage-ink:     #A8C9AA;
+  --color-accent-hover: #F7C0AC;
+  --color-on-accent:    #2A2E29;
+
+  /* 粉筆螢光：黑板上要更透明，否則會糊掉 */
+  --hl-yellow: rgba(242, 216, 154, .28);
+  --hl-green:  rgba(168, 201, 170, .24);
+  --hl-pink:   rgba(240, 168, 143, .22);
+
+  --color-ok:    #A8C9AA;
+  --color-warn:  #F2D89A;
+  --color-error: #EC9A85;
+
+  /* 黑板表面比紙粗糙 */
+  --paper-noise-opacity: .085;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg:         #2A2E29;
+    --color-surface:    #333833;
+    --color-surface-hi: #3C423B;
+    --color-surface-alt:#31382F;
+    --color-ink:     #F2EDE3;
+    --color-ink-2:   #C7C0B2;
+    --color-ink-3:   #ABA294;
+    --color-line:    #E8E2D5;
+    --color-line-soft: #4E544C;
+    --color-terracotta: #F0A88F;
+    --color-sage:       #A8C9AA;
+    --color-mustard:    #F2D89A;
+    --color-dusty:      #A3BEDC;
+    --color-accent:       #F0A88F;
+    --color-accent-ink:   #F0A88F;
+    --color-sage-ink:     #A8C9AA;
+    --color-accent-hover: #F7C0AC;
+    --color-on-accent:    #2A2E29;
+    --hl-yellow: rgba(242, 216, 154, .28);
+    --hl-green:  rgba(168, 201, 170, .24);
+    --hl-pink:   rgba(240, 168, 143, .22);
+    --color-ok:    #A8C9AA;
+    --color-warn:  #F2D89A;
+    --color-error: #EC9A85;
+    --paper-noise-opacity: .085;
+  }
+}

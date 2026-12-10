@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #000000;
+  --color-secondary: #DBDED5;
+  --color-tertiary: #6F6F6F;
+  --color-neutral: #F7F7F7;
+  --color-background: #FFFFFF;
+  --color-surface: #DBDED5;
+  --color-text: #000000;
+  --color-textMuted: #6E6E6E;
+  --color-border: #E3E3E3;
+  --color-onPrimary: #FFFFFF;
+  --rounded-none: 0px;
+  --rounded-sm: 2px;
+  --rounded-full: 9999px;
+  --space-base: 5;
+  --space-scale: [5, 10, 15, 20, 25, 30, 40, 60, 80, 110];
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #FFFFFF;
+  color: #000000;
+  font-family: "'EB Garamond', Georgia, serif", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.33;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="display"] { font-family: "'Cormorant Garamond', 'Times New Roman', serif", system-ui, sans-serif; font-size: 50px; font-weight: 400; line-height: 1.04; }
+[data-typo="h1"] { font-family: "'Cormorant Garamond', 'Times New Roman', serif", system-ui, sans-serif; font-size: 40px; font-weight: 400; line-height: 1.1; }
+[data-typo="h2"] { font-family: "'Cormorant Garamond', 'Times New Roman', serif", system-ui, sans-serif; font-size: 32px; font-weight: 400; line-height: 1.19; }
+[data-typo="h3"] { font-family: "'Cormorant Garamond', 'Times New Roman', serif", system-ui, sans-serif; font-size: 24px; font-weight: 400; line-height: 1.25; }
+[data-typo="body"] { font-family: "'EB Garamond', Georgia, serif", system-ui, sans-serif; font-size: 15px; font-weight: 400; line-height: 1.33; }
+[data-typo="small"] { font-family: "'EB Garamond', Georgia, serif", system-ui, sans-serif; font-size: 13px; font-weight: 400; line-height: 1.4; }
+[data-typo="body-xs"] { font-family: "'EB Garamond', Georgia, serif", system-ui, sans-serif; font-size: 11px; font-weight: 400; line-height: 1.4; }
+
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+:root {
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body:    'EB Garamond', Georgia, serif;
+  --font-ui:      'Inter', system-ui, sans-serif;
+}
+
+/* ⚠ 全站字重 400，沒有粗體 —— 這是硬規則 */
+.qe-display, [data-comp="heading"] {
+  font-family: var(--font-display);
+  font-size: 50px;
+  font-weight: 400;
+  line-height: 1.04;               /* 大字行高壓到接近 1 */
+  letter-spacing: -0.01em;
+}
+.qe-deck {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.19;
+}
+.qe-text, .qe-prose, [data-comp="panel"] {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.33;
+}
+.qe-label, .qe-nav a, [data-comp="nav-link"] {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;          /* 小字拉開字距才讀得清楚 */
+  text-transform: uppercase;
+}
+
+
+.qe-btn, .btn, [data-comp="button"] {
+  display: inline-block;
+  background: transparent;
+  color: #000000;
+  border: 1px solid #000000;
+  border-radius: 0;                /* ← 實測 0px，不是 2px */
+  padding: 9px 30px 7px 30px;      /* ← 實測值，上下不對稱（9 上 / 7 下）*/
+  font-family: var(--font-ui);
+  font-size: 15px;                 /* ← 實測，不是 13px */
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: opacity .5s cubic-bezier(.25, 1, .5, 1);
+}
+.qe-btn:hover { opacity: .6; }     /* ← hover 只降透明度，不換色 */
+
+/* 深色區塊上的反白版本 */
+.qe-btn--invert {
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+/* 實心版本：整套系統唯一「會換色」的元件 */
+.qe-btn--solid {
+  background: #000000;
+  color: #FFFFFF;
+  transition: background-color .4s ease, color .4s ease, opacity .4s ease;
+}
+
+/* bar 上的小型訂閱鈕：全站唯一用到 2px 圓角的地方 */
+.qe-btn--bar {
+  padding: 4px 8px;
+  border-radius: 2px;
+  letter-spacing: 0.15px;
+}
+
+
+.qe-section--tint, [data-comp="card"] {
+  background: #DBDED5;
+  padding: 80px 0;                 /* ← 上下留白 80px 是常態 */
+}
+.qe-rule {
+  border: 0;
+  border-top: 1px solid #E3E3E3;   /* 需要線的時候只用 1px 淡灰 */
+  margin: 40px 0;
+}
+
+
+@keyframes qe-fade-in {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+.qe-fade { animation: qe-fade-in .8s ease both; }   /* .8s，慢 */
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#000000"></i><b>primary</b><code>#000000</code></div>
+<div class="sw"><i style="background:#DBDED5"></i><b>secondary</b><code>#DBDED5</code></div>
+<div class="sw"><i style="background:#6F6F6F"></i><b>tertiary</b><code>#6F6F6F</code></div>
+<div class="sw"><i style="background:#F7F7F7"></i><b>neutral</b><code>#F7F7F7</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>background</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#DBDED5"></i><b>surface</b><code>#DBDED5</code></div>
+<div class="sw"><i style="background:#000000"></i><b>text</b><code>#000000</code></div>
+<div class="sw"><i style="background:#6E6E6E"></i><b>textMuted</b><code>#6E6E6E</code></div>
+<div class="sw"><i style="background:#E3E3E3"></i><b>border</b><code>#E3E3E3</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>onPrimary</b><code>#FFFFFF</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">display</span><span data-typo="display">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">small</span><span data-typo="small">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body-xs</span><span data-typo="body-xs">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

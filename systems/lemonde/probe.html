@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #2A303C;
+  --color-secondary: #FFC700;
+  --color-tertiary: #016ED3;
+  --color-neutral: #565E70;
+  --color-background: #FFFFFF;
+  --color-text: #2A303C;
+  --color-ink: #2A303C;
+  --color-muted: #565E70;
+  --color-surface: #F5F6F8;
+  --color-surfaceDark: #181A1E;
+  --color-infoSurface: #E9F3FB;
+  --color-border: #BDC1C8;
+  --color-onSecondary: #140F00;
+  --color-focus: #016ED3;
+  --color-live: #C72929;
+  --color-carouselButton: #2E2E2E;
+  --rounded-none: 0px;
+  --rounded-s: 3px;
+  --rounded-m: 6px;
+  --rounded-l: 9px;
+  --rounded-full: 9999px;
+  --space-base: 4px;
+  --space-s1: 4px;
+  --space-s2: 8px;
+  --space-s3: 12px;
+  --space-s4: 16px;
+  --space-s5: 20px;
+  --space-s6: 24px;
+  --space-card-bottom: 40px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #FFFFFF;
+  color: #2A303C;
+  font-family: ""Marr Sans", "Marr Sans Fallback", Roboto, sans-serif", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 16px;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h2"] { font-family: ""The Antiqua B Bold", "The Antiqua B Bold Fallback", Georgia, "Times Roman", serif", system-ui, sans-serif; font-size: 18px; font-weight: 700; line-height: 21px; }
+[data-typo="h3"] { font-family: ""The Antiqua B Bold", "The Antiqua B Bold Fallback", Georgia, "Times Roman", serif", system-ui, sans-serif; font-size: 18px; font-weight: 700; line-height: 21px; }
+[data-typo="h4"] { font-family: ""Marr Sans Condensed Semibold", "Marr Sans Condensed Semibold Fallback", "Roboto Condensed", sans-serif", system-ui, sans-serif; font-size: 17px; font-weight: 700; line-height: 22px; letter-spacing: 0.2px; }
+[data-typo="p"] { font-family: ""Marr Sans", "Marr Sans Fallback", Roboto, sans-serif", system-ui, sans-serif; font-size: 15px; font-weight: 400; line-height: 21px; }
+[data-typo="a"] { font-family: ""Marr Sans", "Marr Sans Fallback", Roboto, sans-serif", system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 16px; }
+[data-typo="li"] { font-family: ""Marr Sans", "Marr Sans Fallback", Roboto, sans-serif", system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 16px; }
+[data-typo="body"] { font-family: ""Marr Sans", "Marr Sans Fallback", Roboto, sans-serif", system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 16px; }
+[data-comp="button-subscribe"] { background-color: #FFC700; color: #140F00; border-radius: 3px; padding: 8px 16px; }
+[data-comp="card-info"] { background-color: #E9F3FB; color: #2A303C; border-radius: 9px; padding: 16px; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+/* 正式字型：照常下載，font-display: swap */
+@font-face { font-display: swap; font-family: "The Antiqua B Bold"; font-weight: 700;
+  src: url("/bucket/…/TheAntiquaB-LeMonde.woff2") format("woff2-variations"); }
+
+/* 替身：只准 local()，四個描述子把 Georgia 改成 Antiqua 的大小 */
+@font-face { font-family: The Antiqua B Bold Fallback; src: local(Georgia), local("Georgia");
+  size-adjust: 104%; ascent-override: 94%; descent-override: 21%; line-gap-override: 9%; }
+
+/* 堆疊：替身緊接在正式字型後面 */
+:root { --font-antiqua-b-bold: "The Antiqua B Bold","The Antiqua B Bold Fallback","Georgia","Times Roman",serif; }
+
+
+@font-face { font-family: "Understudy Serif Fallback"; font-weight: 600;
+  src: local("Georgia Bold"), local("Georgia-Bold");
+  size-adjust: 82.19%; ascent-override: 108.77%; descent-override: 29.93%; line-gap-override: 0%; }
+@font-face { font-family: "Understudy Sans Fallback"; font-weight: 400;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 94.04%; ascent-override: 106.34%; descent-override: 34.67%; line-gap-override: 0%; }
+
+/* 探針槽位：訂閱鈕（原站 .ds-btn--yellow.ds-btn--primary）*/
+.us-btn--subscribe, .btn, [data-comp="button"] {
+  background: var(--us-sub-bg, #ffc700); color: var(--us-sub-ink, #140f00);
+  border: 0; border-radius: 3px; padding: 8px 16px; transition: background-color .15s ease-in-out; }
+.us-btn--subscribe:hover, .btn:hover, [data-comp="button"]:hover { background: var(--us-sub-bg-hover, #eab002); }
+/* 探針槽位：資訊卡（原站卡片底 #E9F3FB、9px）*/
+.us-card--info, .card, [data-comp="card"] { background: var(--us-info-bg, #e9f3fb); border-radius: 9px; padding: 16px; }
+/* 探針槽位：新聞卡（原站卡片實測 border 1px solid rgb(232,234,238)、padding 24px 0 40px —— 只有上框線）*/
+.us-card, .panel, [data-comp="panel"] { border-top: 1px solid var(--us-line-soft, #e8eaee); padding: 24px 0 40px; }
+/* 焦點：原站 outline .2rem solid blue-bg-cta、offset 往內 */
+:focus-visible { outline: 2px solid var(--us-focus, #016ed3); outline-offset: -2px; }
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#2A303C"></i><b>primary</b><code>#2A303C</code></div>
+<div class="sw"><i style="background:#FFC700"></i><b>secondary</b><code>#FFC700</code></div>
+<div class="sw"><i style="background:#016ED3"></i><b>tertiary</b><code>#016ED3</code></div>
+<div class="sw"><i style="background:#565E70"></i><b>neutral</b><code>#565E70</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>background</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#2A303C"></i><b>text</b><code>#2A303C</code></div>
+<div class="sw"><i style="background:#2A303C"></i><b>ink</b><code>#2A303C</code></div>
+<div class="sw"><i style="background:#565E70"></i><b>muted</b><code>#565E70</code></div>
+<div class="sw"><i style="background:#F5F6F8"></i><b>surface</b><code>#F5F6F8</code></div>
+<div class="sw"><i style="background:#181A1E"></i><b>surfaceDark</b><code>#181A1E</code></div>
+<div class="sw"><i style="background:#E9F3FB"></i><b>infoSurface</b><code>#E9F3FB</code></div>
+<div class="sw"><i style="background:#BDC1C8"></i><b>border</b><code>#BDC1C8</code></div>
+<div class="sw"><i style="background:#140F00"></i><b>onSecondary</b><code>#140F00</code></div>
+<div class="sw"><i style="background:#016ED3"></i><b>focus</b><code>#016ED3</code></div>
+<div class="sw"><i style="background:#C72929"></i><b>live</b><code>#C72929</code></div>
+<div class="sw"><i style="background:#2E2E2E"></i><b>carouselButton</b><code>#2E2E2E</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h4</span><span data-typo="h4">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">p</span><span data-typo="p">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">a</span><span data-typo="a">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">li</span><span data-typo="li">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button-subscribe</span><span data-comp="button-subscribe" class="chip">button-subscribe</span></div>
+<div class="row"><span class="label">card-info</span><span data-comp="card-info" class="chip">card-info</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

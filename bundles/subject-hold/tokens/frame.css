@@ -1,0 +1,59 @@
+/* ══════════════════════════════════════════════════════════════
+   Subject Hold — 🔴 取景（本份的識別度全在這支）
+   拆解自 theme-ritual-demo.myshopify.com（Shopify Horizon 家族，Ritual 預設），擷取 2026-11-30。
+
+   ── 一句話 ─────────────────────────────────────────────────────
+   取景 ＝ 框的比例（版面的事）× 這張圖的焦點（這張圖的事）。
+   兩件事分開存：框比例是 token、焦點是每張圖自己帶的資料（--focal），
+   全 bundle 只有下面這一條規則把焦點交給 object-position。
+
+   ── 為什麼一條就夠 ─────────────────────────────────────────────
+   object-position 的百分比定義是「圖上的 p% 對齊框上的 p%」，不是「把圖移 p%」。
+   所以焦點 (66.5%, 40.4%) 不管框是 2.27:1（1440 寬 layered）還是 1.22:1（390 寬），
+   都落在框的 (66.5%, 40.4%) —— 永遠在框內，元件不必知道框現在長怎樣。
+   原站第 3 張焦點 (64.9%, 0.5%)：改成置中時 1440 寬會落在框的 y = −100%（整個主體被裁掉），
+   _rf-orig 五個寬度都量到 < 0（scripts/_rf-orig-2026-11-30.mjs）。
+
+   ── 原站 → 本份 ────────────────────────────────────────────────
+   原站焦點有三條通道：
+     ① inline style="object-position: X% Y%"（hero、layered、resource card；伺服器端輸出在 <img> 上）
+     ② inline style="--focal-point: X% Y%" ＋ .product-media__image { object-position: var(--focal-point, center center) }
+     ③ swatch 的 background-position: var(--swatch-focal-point, center)
+   而 12 條元件規則各自寫死 object-position: center center（grep captures/ritual-focal/styles.css），①靠 inline 的特異度蓋過它們 ——
+   沒拿到 inline 的元件（例：media-block__media）就安靜地退回置中，沒有任何訊號。
+   本份：一個 token（--focal）、一條規則、元件 CSS 0 處 object-position（主張 F3 從原始碼數）。
+
+   框比例：原站 .product-media { aspect-ratio: var(--gallery-aspect-ratio, var(--ratio)) } ——
+   商家在主題設定選「卡片比例」就用那個，沒選（adapt）就退回圖自己的比例（--ratio 由 Liquid 寫在 inline）。
+   本份照做：--sh-frame 沒給就退回 --ratio。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  /* 框比例 token（元件只挑「用哪一個」，不寫數字）*/
+  --sh-ar-card: 2 / 3;        /* 原站商品卡 --gallery-aspect-ratio 0.6668（設定「直式」）*/
+  --sh-ar-resource: 4 / 5;    /* 原站 resource-card__image aspect-ratio 4 / 5 */
+  --sh-ar-square: 1 / 1;
+  --sh-ar-banner: 21 / 9;     /* 原站 .section-product-hotspots__content 的預設 var(--ratio, 21 / 9) */
+}
+
+/* 框：比例＝元件挑的 token，沒挑就退回這張圖自己的比例。
+   圖一律絕對定位填滿框 ⇒ 框的大小只由「比例 token」或「外面給的高」決定，圖的固有尺寸不參與排版
+   （所以 --ratio 退路有實際作用：影片在 metadata 回來前、圖還沒到時，框照樣佔好位置）。 */
+.sh-frame {
+  position: relative;
+  aspect-ratio: var(--sh-frame, var(--ratio, auto));
+  overflow: hidden;
+  background-color: var(--sh-mist);   /* 圖還沒來時的底（原站 placeholder 同色系）*/
+  margin: 0;
+}
+/* 🔴 全 bundle 唯一一條 object-position。焦點沒給＝ 50% 50%（跟沒設焦點的原站圖一樣）*/
+.sh-frame > :is(img, video) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--focal, 50% 50%);
+}
+/* 框的高度由外面給（layered 面板）時，不用比例 */
+.sh-frame--fill { aspect-ratio: auto; block-size: 100%; }

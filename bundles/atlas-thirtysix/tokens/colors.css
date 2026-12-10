@@ -1,0 +1,203 @@
+/* ==========================================================
+   Atlas Thirtysix — 色票
+
+   拆解自 retool.com，擷取 2026-09-12。
+
+   🔴 本檔的組織方式跟其他 bundle 不同：
+   原站是 **原色階（raw）→ 語意別名（semantic）** 兩層，
+   深淺主題只換第二層的指向，第一層完全不動。
+   這裡原封不動保留那個結構，因為它就是「同一顆按鈕、
+   同一組 class，在深區淺區各自正確」的機制本身。
+
+   ⚠ 不要把 raw 層直接拿去用在元件上 ——
+   那會讓元件在 .light 區塊裡壞掉。
+   ========================================================== */
+
+:root {
+  /* ---------- 第一層：原色階（不隨主題變） ---------- */
+
+  /* 中性暗階　實測 --raw-neutral-dark-black-0..5 */
+  --at36-black-0: #000000;
+  --at36-black-1: #0e0e0e;
+  --at36-black-2: #151515;   /* primary：深色模式的頁面底 */
+  --at36-black-3: #242424;   /* 卡片底 */
+  --at36-black-4: #2e2f2d;   /* hover 抬升 */
+  --at36-black-5: #3f403d;
+
+  /* 中性亮階　實測 --raw-neutral-light-white-0..5
+     🔴 white-2 (#e9ebdf) 才是 primary，不是純白。
+     HSL 70° / 23% / 90% —— 帶綠的米白，整站不「刺」的原因。 */
+  --at36-white-0: #ffffff;
+  --at36-white-1: #f7f8f4;
+  --at36-white-2: #e9ebdf;   /* primary：內文色、主按鈕底 */
+  --at36-white-3: #cbccc4;   /* 次要文字 */
+  --at36-white-4: #b6b8af;
+  --at36-white-5: #94958e;
+
+  /* 中性灰（邊框用）　實測 --raw-gray-* */
+  --at36-gray-darkest:  #282522;
+  --at36-gray-darkened: #433e38;
+  --at36-gray-primary:  #8b867f;
+  --at36-gray-lightened:#ded9d3;
+
+  /* 強調色系　各 3–7 階，實測 --raw-{hue}-*
+     ⚠ 這些在首頁幾乎不出現（藍只量到 2 次），
+     它們是「整套系統有」，不是「這個畫面在用」。
+     用它們做狀態色（成功/警示/資訊）是對的，
+     拿來當品牌主色是錯的 —— 這個站的品牌色就是黑白。 */
+  --at36-blue-darkest:  #101e2d;
+  --at36-blue-darker:   #1b2e44;
+  --at36-blue-dark:     #2d4c71;
+  --at36-blue-primary:  #518dd2;
+  --at36-blue-light:    #71a2da;
+  --at36-blue-lighter:  #b0ccea;
+  --at36-blue-lightest: #d8e6f3;
+
+  --at36-green-darkest:  #081e19;
+  --at36-green-darker:   #0e352c;
+  --at36-green-dark:     #185849;
+  --at36-green-primary:  #4d9987;
+  --at36-green-light:    #6eac9c;
+  --at36-green-lighter:  #afd1c6;
+  --at36-green-lightest: #d7e9e0;
+
+  --at36-orange-darkest:  #2b1713;
+  --at36-orange-darker:   #491f16;
+  --at36-orange-dark:     #793325;
+  --at36-orange-primary:  #e8765e;
+  --at36-orange-light:    #ec8f7a;
+  --at36-orange-lighter:  #f5c2b2;
+  --at36-orange-lightest: #fae1d6;
+
+  --at36-lime-darkest:  #272502;
+  --at36-lime-darker:   #56521e;
+  --at36-lime-dark:     #8d8737;
+  --at36-lime-primary:  #e0d643;
+  --at36-lime-light:    #f9ec75;
+  --at36-lime-lighter:  #f7eda9;
+  --at36-lime-lightest: #fcf8de;
+
+  --at36-pink-darkest:  #280d28;
+  --at36-pink-darker:   #3d163d;
+  --at36-pink-dark:     #652466;
+  --at36-pink-primary:  #cc64ce;
+  --at36-pink-light:    #d581d7;
+  --at36-pink-lighter:  #e8bae8;
+  --at36-pink-lightest: #f4ddf2;
+
+  /* alpha 階　實測 --raw-{dark,light}-*-alpha-{0,6,12,20,24,40,60,80}
+     🔴 這一整套的存在理由：分隔線與淺底**永遠是主色的透明版**，
+     不是另外挑一個灰。所以同一條線在任何底色上都自然。
+     ⚠ 不要用 #433e38 這種實色去畫線，除非你要的是不透明的那種。 */
+  --at36-dark-a6:   rgba(21, 21, 21, .063);
+  --at36-dark-a12:  rgba(21, 21, 21, .12);
+  --at36-dark-a24:  rgba(21, 21, 21, .24);
+  --at36-dark-a40:  rgba(21, 21, 21, .40);
+  --at36-dark-a60:  rgba(21, 21, 21, .60);
+  --at36-dark-a80:  rgba(0, 0, 0, .80);
+
+  --at36-light-a6:  rgba(233, 235, 223, .063);
+  --at36-light-a12: rgba(233, 235, 223, .12);
+  --at36-light-a20: rgba(233, 235, 223, .20);
+  --at36-light-a40: rgba(233, 235, 223, .40);
+  --at36-light-a60: rgba(233, 235, 223, .60);
+  --at36-light-a80: rgba(233, 235, 223, .80);
+}
+
+/* ==========================================================
+   第二層：語意別名
+
+   🔴 深淺主題只換這一層的**指向**，不換值。
+   原站實測：.dark 與 .light 兩個 class block 裡，
+   --btn-primary-default-background 一個指向 white-2、
+   一個指向 black-2 —— 元件端從頭到尾只寫
+   var(--at36-btn-primary-bg)，不知道自己在哪個主題裡。
+   ========================================================== */
+
+:root,
+.at36-dark,
+[data-scheme="dark"] {
+  color-scheme: dark;
+
+  --at36-bg:         var(--at36-black-2);
+  --at36-bg-raised:  var(--at36-black-3);
+  --at36-bg-deep:    var(--at36-black-0);
+  --at36-bg-hover:   var(--at36-black-4);
+
+  --at36-ink:        var(--at36-white-2);
+  --at36-ink-subtle: var(--at36-white-3);
+  --at36-ink-muted:  var(--at36-white-4);
+  --at36-ink-faint:  var(--at36-white-5);
+
+  --at36-line:        var(--at36-light-a12);
+  --at36-line-strong: var(--at36-gray-primary);
+  --at36-scrim:       var(--at36-dark-a80);
+
+  --at36-btn-primary-bg:        var(--at36-white-2);
+  --at36-btn-primary-text:      var(--at36-black-2);
+  --at36-btn-primary-hover-bg:  var(--at36-white-0);
+  --at36-btn-primary-active-bg: var(--at36-white-0);
+
+  --at36-btn-secondary-text:   var(--at36-white-2);
+  --at36-btn-secondary-stroke: var(--at36-gray-primary);
+  --at36-btn-secondary-hover-stroke: var(--at36-white-2);
+
+  --at36-focus: var(--at36-gray-primary);
+}
+
+.at36-light,
+[data-scheme="light"] {
+  color-scheme: light;
+
+  --at36-bg:         var(--at36-white-2);
+  --at36-bg-raised:  var(--at36-white-1);
+  --at36-bg-deep:    var(--at36-white-0);
+  --at36-bg-hover:   var(--at36-white-1);
+
+  --at36-ink:        var(--at36-black-2);
+  --at36-ink-subtle: var(--at36-black-3);
+  --at36-ink-muted:  var(--at36-gray-darkest);
+  /* 🔴 淺色模式的最弱文字必須用 gray-darkened (#433e38)，
+     不可沿用深色模式的 gray-primary (#8b867f) ——
+     後者在 #e9ebdf 上只有 **2.99**，低於 AA 4.5。
+     2026-09-12 由 audit-render 抓到（11 個 caption 中標）。
+     ⚠ 深淺兩邊的「最弱一階」不是同一個色，因為底色換了，
+     對比不會自己跟著鏡像。改任何一邊都要把另一邊重算一次。
+     實測：#433e38 / #e9ebdf = 8.77 ✓　#94958e / #151515 = 6.04 ✓ */
+  --at36-ink-faint:  var(--at36-gray-darkened);
+
+  --at36-line:        var(--at36-dark-a12);
+  --at36-line-strong: var(--at36-gray-primary);
+  --at36-scrim:       rgba(247, 248, 244, .90);
+
+  --at36-btn-primary-bg:        var(--at36-black-2);
+  --at36-btn-primary-text:      var(--at36-white-2);
+  --at36-btn-primary-hover-bg:  var(--at36-black-4);
+  --at36-btn-primary-active-bg: var(--at36-black-4);
+
+  --at36-btn-secondary-text:   var(--at36-black-2);
+  --at36-btn-secondary-stroke: var(--at36-gray-primary);
+  --at36-btn-secondary-hover-stroke: var(--at36-black-2);
+
+  --at36-focus: var(--at36-gray-primary);
+}
+
+/* ==========================================================
+   對比實測（可重跑，見 README）
+
+   #E9EBDF / #151515   15.14  AAA   內文
+   #CBCCC4 / #151515   11.28  AAA   次要文字
+   #B6B8AF / #151515    9.10  AAA   更弱文字
+   #E9EBDF / #242424   12.87  AAA   卡片上的文字
+   #94958E / #151515    6.04  AA    最弱的還是過 AA
+   #8B867F / #151515    5.06  AA    次要按鈕邊框（非文字用途）
+
+   🔴 整套中性色**沒有一階掉到 AA 以下**。
+   這不是巧合 —— 六階亮色全部落在 L* 70 以上。
+   要加新的灰階時先算對比再加。
+   ========================================================== */
+
+::selection {
+  background-color: var(--at36-ink);
+  color: var(--at36-bg);
+}

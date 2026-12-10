@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Void Mark — UI kit（strike-voided）</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="vm-scheme-1">
+<div class="vm-announce">Free shipping available on all orders! Every struck value below also has a hidden label that says what the line means.</div>
+<div class="vm-page-width">
+  <header class="vm-header">
+    <a class="vm-logo" href="#">Void Mark</a>
+    <nav class="vm-nav" aria-label="Primary">
+      <a href="#featured">Bags</a><a href="#product">Shoes</a><a href="#rules">Lookbook</a>
+    </nav>
+    <div class="vm-header__icons">
+      <a class="vm-header__icon" href="#featured" aria-label="Search"><svg class="vm-icon" viewBox="0 0 18 19" aria-hidden="true" focusable="false"><circle cx="7.5" cy="7.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12.3 12.6 17 17.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+      <a class="vm-header__icon" href="#product" aria-label="Cart"><svg class="vm-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M15.75 11.8h-3.16l-.77 11.6a5 5 0 0 0 4.99 5.34h7.38a5 5 0 0 0 4.99-5.33L28.4 11.8h-3.18m-9.47 0V11a4.75 4.75 0 1 1 9.5 0v.8m-9.5 0h9.47" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </header>
+</div>
+
+<main id="main">
+  <!-- ① 商品卡：舊價被取代（superseded）、售完徽章 -->
+  <section class="vm-section" id="featured" aria-labelledby="featured-h">
+    <div class="vm-page-width">
+      <div class="vm-section__head">
+        <h2 id="featured-h">Featured</h2>
+        <p class="vm-lede">A struck price is a value that no longer applies. The line is for the eye; the words <em>Regular price</em> / <em>Sale price</em> are for everyone.</p>
+      </div>
+      <ul class="vm-grid">
+        <li class="vm-card" data-fixture="card">
+          <div class="vm-card__media vm-scheme-2"><span class="vm-card__shape"></span>
+            <span class="vm-card__badge vm-badge vm-scheme-accent-2">Sale</span></div>
+          <div class="vm-card__info">
+            <h3 class="vm-card__heading"><a href="#product">Small Convertible Flex Bag</a></h3>
+            <div class="vm-price">
+              <span class="vm-vh">Regular price</span><s class="vm-price__was vm-void vm-void--superseded" data-void="superseded">$395.00 CAD</s>
+              <span class="vm-vh">Sale price</span><span class="vm-price__now">From $320.00 CAD</span>
+            </div>
+          </div>
+        </li>
+        <li class="vm-card" data-fixture="card">
+          <div class="vm-card__media vm-scheme-2"><span class="vm-card__shape"></span>
+            <span class="vm-card__badge vm-badge vm-scheme-inverse">Sold out</span></div>
+          <div class="vm-card__info">
+            <h3 class="vm-card__heading"><a href="#product">Studio Bag</a></h3>
+            <div class="vm-price">
+              <span class="vm-vh">Regular price</span><s class="vm-price__was vm-void vm-void--superseded" data-void="superseded">$430.00 CAD</s>
+              <span class="vm-vh">Sale price</span><span class="vm-price__now">$375.00 CAD</span>
+            </div>
+          </div>
+        </li>
+        <li class="vm-card" data-fixture="card">
+          <div class="vm-card__media vm-scheme-2"><span class="vm-card__shape"></span></div>
+          <div class="vm-card__info">
+            <h3 class="vm-card__heading"><a href="#product">Helix</a></h3>
+            <div class="vm-price">
+              <span class="vm-vh">Regular price</span><span class="vm-price__now">$465.00 CAD</span>
+            </div>
+          </div>
+        </li>
+        <li class="vm-card" data-fixture="card">
+          <div class="vm-card__media vm-scheme-2"><span class="vm-card__shape"></span>
+            <span class="vm-card__badge vm-badge vm-scheme-accent-2">Sale</span></div>
+          <div class="vm-card__info">
+            <h3 class="vm-card__heading"><a href="#product">Louise Slide Sandal</a></h3>
+            <div class="vm-price">
+              <span class="vm-vh">Regular price</span><s class="vm-price__was vm-void vm-void--superseded" data-void="superseded">$315.00 CAD</s>
+              <span class="vm-vh">Sale price</span><span class="vm-price__now">$299.00 CAD</span>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ② 商品頁：售完的規格（unavailable）仍然選得到 —— 選了才知道它售完 -->
+  <section class="vm-section" id="product" aria-labelledby="product-h">
+    <div class="vm-page-width vm-product">
+      <div class="vm-product__media vm-scheme-2"><span class="vm-card__shape"></span></div>
+      <form class="vm-product__info" data-variant-form data-fixture="form-light" onsubmit="return false">
+        <h1 id="product-h">Small Convertible Flex Bag</h1>
+        <div class="vm-price vm-price--lg">
+          <span class="vm-vh">Regular price</span><s class="vm-price__was vm-void vm-void--superseded" data-void="superseded">$395.00 CAD</s>
+          <span class="vm-vh">Sale price</span><span class="vm-price__now">$320.00 CAD</span>
+          <span class="vm-badge vm-scheme-inverse" data-soldout-badge>Sold out</span>
+        </div>
+        <fieldset class="vm-picker">
+          <legend class="vm-picker__label">Color: <output data-picked>Cappuccino</output></legend>
+          <input class="vm-pill-input" type="radio" name="color-a" id="ca-1" value="Cappuccino" data-available="false" checked>
+          <label class="vm-pill vm-void vm-void--unavailable" data-void="unavailable" for="ca-1">Cappuccino<span class="vm-vh">Variant sold out or unavailable</span></label>
+          <input class="vm-pill-input" type="radio" name="color-a" id="ca-2" value="Clay" data-available="false">
+          <label class="vm-pill vm-void vm-void--unavailable" data-void="unavailable" for="ca-2">Clay<span class="vm-vh">Variant sold out or unavailable</span></label>
+          <input class="vm-pill-input" type="radio" name="color-a" id="ca-3" value="Denim" data-available="true">
+          <label class="vm-pill" for="ca-3">Denim</label>
+          <input class="vm-pill-input" type="radio" name="color-a" id="ca-4" value="Harvest" data-available="true">
+          <label class="vm-pill" for="ca-4">Harvest</label>
+        </fieldset>
+        <button class="vm-button vm-button--secondary" type="submit" data-submit disabled>Sold out</button>
+        <p class="vm-status" role="status" data-status></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ③ 巢狀在深色方案：同一段 markup，作廢色自己換（透明度在讀取端組）-->
+  <section class="vm-section vm-scheme-inverse" aria-labelledby="inverse-h" data-fixture="scheme-inverse">
+    <div class="vm-page-width vm-product">
+      <div>
+        <h2 id="inverse-h">Back in stock</h2>
+        <p class="vm-lede">Same markup, inverse scheme. The struck price and the sold-out size read white at the scheme's alpha — nothing on the component changed.</p>
+      </div>
+      <form class="vm-product__info" data-variant-form onsubmit="return false">
+        <div class="vm-price vm-price--lg">
+          <span class="vm-vh">Regular price</span><s class="vm-price__was vm-void vm-void--superseded" data-void="superseded">$470.00 CAD</s>
+          <span class="vm-vh">Sale price</span><span class="vm-price__now">$390.00 CAD</span>
+          <span class="vm-badge vm-scheme-inverse" data-soldout-badge hidden>Sold out</span>
+        </div>
+        <fieldset class="vm-picker">
+          <legend class="vm-picker__label">Size: <output data-picked>39</output></legend>
+          <input class="vm-pill-input" type="radio" name="size-b" id="sb-1" value="38" data-available="false">
+          <label class="vm-pill vm-void vm-void--unavailable" data-void="unavailable" for="sb-1">38<span class="vm-vh">Variant sold out or unavailable</span></label>
+          <input class="vm-pill-input" type="radio" name="size-b" id="sb-2" value="39" data-available="true" checked>
+          <label class="vm-pill" for="sb-2">39</label>
+          <input class="vm-pill-input" type="radio" name="size-b" id="sb-3" value="40" data-available="false">
+          <label class="vm-pill vm-void vm-void--unavailable" data-void="unavailable" for="sb-3">40<span class="vm-vh">Variant sold out or unavailable</span></label>
+          <input class="vm-pill-input" type="radio" name="size-b" id="sb-4" value="41" data-available="true">
+          <label class="vm-pill" for="sb-4">41</label>
+        </fieldset>
+        <button class="vm-button" type="submit" data-submit>Add to cart</button>
+        <p class="vm-status" role="status" data-status></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ④ 中明度底（accent-2 #334FB4）：方案自己把「售完」的透明度拉高 -->
+  <section class="vm-section vm-scheme-accent-2" aria-labelledby="accent-h" data-fixture="scheme-accent-2">
+    <div class="vm-page-width vm-product">
+      <div>
+        <h2 id="accent-h">Last sizes</h2>
+        <p class="vm-lede">On a mid-tone ground, the stock .6 alpha drops white text to 3.69:1 (and 2.90:1 on a selected pill). This scheme raises its own <code>--vm-void-unavailable-alpha</code>; the void rule is untouched.</p>
+      </div>
+      <form class="vm-product__info" data-variant-form onsubmit="return false">
+        <div class="vm-price vm-price--lg">
+          <span class="vm-vh">Regular price</span><s class="vm-price__was vm-void vm-void--superseded" data-void="superseded">$495.00 CAD</s>
+          <span class="vm-vh">Sale price</span><span class="vm-price__now">$385.00 CAD</span>
+          <span class="vm-badge vm-scheme-inverse" data-soldout-badge>Sold out</span>
+        </div>
+        <fieldset class="vm-picker">
+          <legend class="vm-picker__label">Size: <output data-picked>S</output></legend>
+          <input class="vm-pill-input" type="radio" name="size-c" id="sc-1" value="S" data-available="false" checked>
+          <label class="vm-pill vm-void vm-void--unavailable" data-void="unavailable" for="sc-1">S<span class="vm-vh">Variant sold out or unavailable</span></label>
+          <input class="vm-pill-input" type="radio" name="size-c" id="sc-2" value="M" data-available="false">
+          <label class="vm-pill vm-void vm-void--unavailable" data-void="unavailable" for="sc-2">M<span class="vm-vh">Variant sold out or unavailable</span></label>
+          <input class="vm-pill-input" type="radio" name="size-c" id="sc-3" value="L" data-available="true">
+          <label class="vm-pill" for="sc-3">L</label>
+        </fieldset>
+        <button class="vm-button vm-button--secondary" type="submit" data-submit disabled>Sold out</button>
+        <p class="vm-status" role="status" data-status></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ⑤ 規則表 -->
+  <section class="vm-section" id="rules" aria-labelledby="rules-h">
+    <div class="vm-page-width">
+      <div class="vm-section__head"><h2 id="rules-h">One line, one meaning</h2></div>
+      <div class="vm-scroll">
+        <table class="vm-table">
+          <thead><tr><th scope="col">Kind</th><th scope="col">Element</th><th scope="col">Alpha token</th><th scope="col">Hidden label</th><th scope="col">Example</th></tr></thead>
+          <tbody>
+            <tr><td>Superseded</td><td><code>&lt;s class="vm-void vm-void--superseded"&gt;</code></td><td><code>--vm-void-superseded-alpha: .75</code></td><td>Regular price</td><td><span class="vm-vh">Regular price</span><s class="vm-void vm-void--superseded" data-void="superseded">$395.00</s></td></tr>
+            <tr><td>Unavailable</td><td><code>&lt;label class="vm-pill vm-void vm-void--unavailable"&gt;</code></td><td><code>--vm-void-unavailable-alpha: .6</code> (accent-2: .85)</td><td>Variant sold out or unavailable</td><td><span class="vm-void vm-void--unavailable" data-void="unavailable">Clay<span class="vm-vh">Variant sold out or unavailable</span></span></td></tr>
+            <tr><td>Not voided</td><td>The <em>Sold out</em> button</td><td>—</td><td>its own text</td><td>A disabled action is not a voided value: no line.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="vm-footer">
+  <div class="vm-page-width">Void Mark · strike-voided · source: Shopify Dawn demo store (theme-dawn-demo.myshopify.com), captured 2026-12-06.</div>
+</footer>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

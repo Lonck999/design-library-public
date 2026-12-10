@@ -1,0 +1,309 @@
+/* ==========================================================
+   Section Broadsheet — Components
+
+   元件都建立在同一組原則上：
+     直角（radii 實測 625 個 0px）、1px 細線、**零陰影**、
+     0.3s cubic-bezier(0.4,0,0.2,1) 過場、
+     主色一律讀 var(--color-section) 而非寫死顏色。
+
+   🔴 最後那一條是關鍵：任何元件都不該出現十六進位色碼，
+      否則掛上 .section-* 時它不會跟著換色，系統就破了。
+   ========================================================== */
+
+/* ---------- Button ----------
+   實測自原站 Subscribe 鈕：
+     background rgb(157,29,32)、color #FFF、border-radius 0px、
+     padding 12px 20px、font-size 16px、letter-spacing 0.4px、
+     min-width 128px（min-w-32）、
+     transition color/background-color/border-color 0.15s cubic-bezier(0.4,0,0.2,1)
+
+   ⚠ 原站高度固定 48px。這裡改用 min-height，
+     否則按鈕文字換行時會被裁切。 */
+.sb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 48px;
+  min-width: 128px;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-section);
+  color: var(--color-section-ink);
+  border: var(--border-width) solid var(--color-section);
+  border-radius: var(--radius-none);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--text-body-lh);
+  letter-spacing: var(--text-btn-ls);
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--motion-fast);
+}
+/* hover：原站實測是加深。這裡用色彩混合，
+   讓五個分類色都能自動得到「更深一階」而不必各寫一組。 */
+.sb-btn:hover {
+  background: color-mix(in srgb, var(--color-section) 85%, #000);
+  border-color: color-mix(in srgb, var(--color-section) 85%, #000);
+}
+.sb-btn:active {
+  background: color-mix(in srgb, var(--color-section) 75%, #000);
+}
+.sb-btn:disabled,
+.sb-btn[aria-disabled="true"] {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* 次要鈕 —— 實測自「MORE」：
+     background rgb(236,236,236)、color rgb(102,102,102)、
+     mono 12px、letter-spacing 1.2px、padding 12px 24px、
+     border-radius 0px、transition 0.2s
+   🔴 這顆鈕用等寬字，因為它是「操作／後設」而非內容。
+   對比實算：#666666 on #ECECEC = 4.86，達 WCAG AA。 */
+.sb-btn--secondary {
+  min-height: 36px;
+  min-width: 0;
+  padding: var(--space-md) var(--space-xl);
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+  border-color: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: var(--text-meta-ls);
+}
+.sb-btn--secondary:hover {
+  background: color-mix(in srgb, var(--color-surface) 90%, #000);
+  border-color: color-mix(in srgb, var(--color-surface) 90%, #000);
+  color: var(--color-ink);
+}
+
+/* 幽靈鈕：透明底 + 分類色細框。原站未實測到，本 bundle 補的。 */
+.sb-btn--ghost {
+  background: transparent;
+  color: var(--color-section-text);
+  border-color: var(--color-section);
+}
+.sb-btn--ghost:hover {
+  background: var(--color-section);
+  color: var(--color-section-ink);
+}
+
+.sb-btn--block { display: flex; width: 100%; }
+
+/* ---------- Card ----------
+   ⚠ 無框、無底色、無陰影、無圓角 —— 忠於原站（卡片樣本實測 0 個，
+      已查證原站真的沒有盒子型卡片）。 */
+.sb-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-none);
+  box-shadow: none;   /* shadows 實測是空陣列，明確宣告以防被外部樣式污染 */
+  padding: 0;
+  position: relative;
+}
+
+/* 有分隔線的變體：零陰影系統裡唯一的分層手法。 */
+.sb-card--ruled {
+  padding-top: var(--space-lg);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.sb-card__media {
+  overflow: hidden;
+  margin-bottom: var(--space-xs);
+}
+/* 實測原站主視覺 aspect-5/2。 */
+.sb-card__media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 2;
+  object-fit: cover;
+  transition: var(--motion-base);
+}
+.sb-card:hover .sb-card__media img { transform: scale(1.03); }
+
+.sb-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: baseline;
+}
+
+.sb-card__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-h3);
+  line-height: var(--text-h3-lh);
+  font-weight: var(--weight-semi);
+  margin: 0;
+}
+.sb-card__body {
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+
+/* 標題連結 + ::after 擴大點擊區到整張卡。
+   ⚠ 原站用「絕對定位的空 <a>」蓋住整塊 —— 那個連結沒有可讀文字，
+     對螢幕閱讀器等於一個無名連結。本 bundle 改成這個做法：
+     視覺與點擊範圍相同，但連結文字是真的標題。 */
+.sb-card__link {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.sb-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.sb-card__link:hover { color: var(--color-section-text); }
+
+/* ---------- Meta ----------
+   🔴 等寬 + 1.2px 字距，本系統的識別特徵。 */
+.sb-metarow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: baseline;
+}
+
+/* ---------- Tag ---------- */
+.sb-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-none);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: var(--text-meta-ls);
+}
+/* pill：原站實測只有 10 個全圓角元件（頭像、圓形標籤）。 */
+.sb-tag--pill { border-radius: var(--radius-pill); }
+.sb-tag--section {
+  border-color: var(--color-section);
+  color: var(--color-section-text);
+}
+
+/* ---------- Field ---------- */
+.sb-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+.sb-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: var(--text-meta-ls);
+  color: var(--color-ink);
+}
+.sb-hint {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm-lh);
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+.sb-input {
+  min-height: 48px;
+  padding: var(--space-md);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-none);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  transition: var(--motion-fast);
+}
+.sb-input:focus {
+  border-color: var(--color-section);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+.sb-input::placeholder { color: var(--color-ink-muted); }
+.sb-input:disabled {
+  background: var(--color-surface);
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+/* ---------- Checkbox ---------- */
+.sb-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  font-size: var(--text-body);
+}
+.sb-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-section);
+  cursor: pointer;
+}
+.sb-check input:disabled { cursor: not-allowed; }
+
+/* ---------- Nav ----------
+   ⚠ 不是 sticky —— page-patterns 實測 header 為 static。 */
+.sb-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xl);
+  align-items: center;
+}
+.sb-nav a {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: var(--text-meta-ls);
+  color: var(--color-ink);
+  text-decoration: none;
+  padding-bottom: var(--space-2xs);
+  border-bottom: 2px solid transparent;
+  transition: var(--motion-fast);
+}
+.sb-nav a:hover { color: var(--color-section-text); }
+.sb-nav a[aria-current="page"] {
+  color: var(--color-section-text);
+  border-bottom-color: var(--color-section);
+}
+
+/* 導覽列上各分類直接顯示自己的色 ——
+   原站導覽就是五個分類，每個帶自己的顏色。
+   ⚠ culture 用加深版：原色當字在白底上只有 3.81，未達 AA。
+     （2026-08-31 audit-render 實測抓到的真 bug，見 README） */
+.sb-nav__link--society    { color: var(--color-aeon-society) !important; }
+.sb-nav__link--psychology { color: var(--color-aeon-psychology) !important; }
+.sb-nav__link--philosophy { color: var(--color-aeon-philosophy) !important; }
+.sb-nav__link--science    { color: var(--color-aeon-science) !important; }
+.sb-nav__link--culture    { color: var(--color-aeon-culture-text) !important; }
+
+/* ---------- Grid ----------
+   實測 360px 720px 360px（0.5fr 1fr 0.5fr），<960px 單欄。 */
+.sb-grid {
+  display: grid;
+  gap: var(--space-xl);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 960px) {
+  .sb-grid { grid-template-columns: repeat(3, 1fr); }
+  .sb-col-2 { grid-column: span 2; }
+  .sb-col-3 { grid-column: span 3; }
+}
+
+/* ---------- 分類色區塊 ----------
+   實測 bg-section 在原站出現 58 次 —— 這是最常用的工具類。 */
+.sb-band {
+  background: var(--color-section);
+  color: var(--color-section-ink);
+  padding: var(--space-3xl) var(--space-lg);
+}
+.sb-band a,
+.sb-band .sb-meta { color: var(--color-section-ink); }
+/* 分類色底上的標題不再重複著色 —— 直接繼承 --color-section-ink。 */
+.sb-band h1, .sb-band h2, .sb-band h3 { color: inherit; }

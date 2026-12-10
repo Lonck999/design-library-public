@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月報 — Plot Cell</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 報表頁：只有版面，不碰圖表 */
+  .rp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: var(--pc-s4); }
+  .rp-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--pc-s4); margin-block-end: var(--pc-s5); }
+  .rp-main { max-inline-size: 72rem; margin-inline: auto; }
+  .pc-chart--bar { --pc-label-inline: 5.5rem; }
+  .pc-card .pc-chart--pie { --pc-pie-size: 11rem; }
+</style>
+</head>
+<body>
+<header class="pc-header">
+  <a class="pc-brand" href="#"><span class="pc-brand__mark" aria-hidden="true"><i style="--value:2;--c:var(--pc-series-1)"></i><i style="--value:3;--c:var(--pc-series-3)"></i><i style="--value:4;--c:var(--pc-series-5)"></i></span>Plot Cell</a>
+  <nav class="pc-nav" aria-label="主選單"><a href="#">總覽</a><a href="#" aria-current="page">月報</a><a href="#">設定</a></nav>
+</header>
+<main class="pc-main">
+  <div class="rp-main">
+    <h1>2026 年 9 月營運月報</h1>
+    <p>每張圖都是一張 &lt;table&gt;：把 CSS 關掉、用螢幕閱讀器、或直接複製，拿到的都是同一份數字。</p>
+
+    <div class="rp-kpis">
+      <article class="pc-card pc-kpi"><span class="pc-kpi__label">營收</span><span class="pc-kpi__value">NT$ 1,284 萬</span></article>
+      <article class="pc-card pc-kpi"><span class="pc-kpi__label">訂單</span><span class="pc-kpi__value">8,412</span></article>
+      <article class="pc-card pc-kpi"><span class="pc-kpi__label">客單價</span><span class="pc-kpi__value">NT$ 1,526</span></article>
+    </div>
+
+    <div class="rp-grid">
+      <article class="pc-card">
+        <div class="pc-controls">
+          <label for="rp-month">月份</label>
+          <select id="rp-month">
+            <option value="sep">9 月</option>
+            <option value="aug">8 月</option>
+          </select>
+          <button class="pc-btn pc-btn--ghost" type="button" id="rp-swap">套用</button>
+        </div>
+        <table class="pc-chart pc-chart--bar" id="rp-region" style="--max:420">
+          <caption>各區營收（萬元）</caption>
+          <thead><tr><th scope="col">地區</th><th scope="col">營收（萬元）</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">台北市</th><td style="--value:420">420</td></tr>
+            <tr><th scope="row">新北市</th><td style="--value:318">318</td></tr>
+            <tr><th scope="row">桃園市</th><td style="--value:176">176</td></tr>
+            <tr><th scope="row">台中市</th><td style="--value:205">205</td></tr>
+            <tr><th scope="row">高雄市</th><td style="--value:165">165</td></tr>
+          </tbody>
+        </table>
+        <p class="pc-source">資料：示範用虛構數字</p>
+      </article>
+
+      <article class="pc-card">
+        <table class="pc-chart pc-chart--pie">
+          <caption>付款方式占比</caption>
+          <thead><tr><th scope="col">方式</th><th scope="col">占比</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">信用卡</th><td style="--start:0;--end:0.48">48%</td></tr>
+            <tr><th scope="row">行動支付</th><td style="--start:0.48;--end:0.79">31%</td></tr>
+            <tr><th scope="row">超商取貨付款</th><td style="--start:0.79;--end:0.93">14%</td></tr>
+            <tr><th scope="row">轉帳</th><td style="--start:0.93;--end:1">7%</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="pc-card">
+        <table class="pc-chart pc-chart--column pc-chart--mono" style="--max:2600">
+          <caption>每週訂單數</caption>
+          <thead><tr><th scope="col">週次</th><th scope="col">訂單</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">第 1 週</th><td style="--value:1820">1,820</td></tr>
+            <tr><th scope="row">第 2 週</th><td style="--value:2104">2,104</td></tr>
+            <tr><th scope="row">第 3 週</th><td style="--value:1966">1,966</td></tr>
+            <tr><th scope="row">第 4 週</th><td style="--value:2522">2,522</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="pc-card">
+        <table class="pc-chart pc-chart--area" style="--max:600">
+          <caption>每日活躍使用者（百人）</caption>
+          <thead><tr><th scope="col">日期</th><th scope="col">活躍（百人）</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">9/05</th><td style="--from:310;--value:340">340</td></tr>
+            <tr><th scope="row">9/10</th><td style="--from:340;--value:420">420</td></tr>
+            <tr><th scope="row">9/15</th><td style="--from:420;--value:395">395</td></tr>
+            <tr><th scope="row">9/20</th><td style="--from:395;--value:510">510</td></tr>
+            <tr><th scope="row">9/25</th><td style="--from:510;--value:560">560</td></tr>
+            <tr><th scope="row">9/30</th><td style="--from:560;--value:490">490</td></tr>
+          </tbody>
+        </table>
+      </article>
+    </div>
+  </div>
+</main>
+<script src="../components/components.bundle.js"></script>
+<script>
+  /* 換資料只改 --value，不重畫：@property 註冊過，長度會補間 */
+  var DATA = { sep: [420, 318, 176, 205, 165], aug: [365, 342, 150, 228, 190] };
+  document.getElementById("rp-swap").addEventListener("click", function () {
+    PlotCell.update(document.getElementById("rp-region"), DATA[document.getElementById("rp-month").value]);
+  });
+</script>
+</body>
+</html>

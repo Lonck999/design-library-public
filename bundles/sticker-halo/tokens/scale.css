@@ -1,0 +1,22 @@
+/* ══════════════════════════════════════════════════════════════
+   Sticker Halo — 字型與尺寸
+   原站：標題 "Anchor Web" 700、內文 "Mori Variable Web"（商用字型，不收；見 .no-webfonts）。
+   根字級照原站斷點（styles.css 529–537 行）：預設 18px、≤820 17px、≤320 16px、≥2100 22px。
+   🔴 光暈寬是 em —— 根字級一換、標題字級跟著換、光暈跟著換，比值不變（原站 390／768／1280 三寬實測 0.210 不變）。
+   ══════════════════════════════════════════════════════════════ */
+:root { font-size: 18px; }
+@media screen and (width <= 820px) { :root { font-size: 17px; } }
+@media screen and (width <= 320px) { :root { font-size: 16px; } }
+@media screen and (width >= 2100px) { :root { font-size: 22px; } }
+:root {
+  --sh-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", sans-serif;
+  --sh-font-display: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, "PingFang TC", sans-serif;
+  --sh-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sh-text: 1.125rem;      /* 原站 body 20.25px @18 根 */
+  --sh-text-lh: 1.25;
+  --sh-h2: 3.75rem;         /* 原站 h2 67.5px／lh 1／字距 -1.6875px */
+  --sh-puffy: 3.125rem;     /* h3.puffy span：font 700 3.125rem（56.25px @18）*/
+  --sh-puff:  3.75rem;      /* h3[data-puff]：67.5px @18 */
+  --sh-radius-card: .625rem;
+  --sh-radius-btn: 1.25ex;  /* 原站按鈕 border-radius: 1.25ex */
+}

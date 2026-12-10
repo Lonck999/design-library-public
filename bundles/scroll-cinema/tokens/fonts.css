@@ -1,0 +1,37 @@
+/* ============================================================
+   Scroll Cinema — 字體 token
+
+   🔴 這套系統**零網路字型**，完全用系統字（見同層 `.no-webfonts`）。
+   這不是省事，是原站的實際選擇：`captures/.../computed.json` 的
+   `allStacks` 四組全部是系統字堆疊，沒有任何 @font-face。
+
+   理由講得通：捲動驅動動畫是**每一幀都在重算版面**的東西
+   （font-size、grid-template-columns、clip-path 都在動），
+   字型如果還在網路上路上，前幾百毫秒的版面量測全是錯的，
+   動畫會從錯的位置開始跑。系統字 0ms 就位。
+   ============================================================ */
+
+:root {
+  /* 內文與 UI：原站實測 84 個元素在用 */
+  --sc-font-sans:
+    -apple-system, system-ui, "avenir next", avenir, "segoe ui",
+    "helvetica neue", helvetica, Cantarell, Ubuntu, roboto, noto,
+    arial, sans-serif;
+
+  /* 標題：原站實測 18 個元素在用（h1/h2/h3 全部走這組）*/
+  --sc-font-serif:
+    "Iowan Old Style", "Apple Garamond", Baskerville, "Times New Roman",
+    "Droid Serif", Times, "Source Serif Pro", serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+
+  /* 程式碼片段 */
+  --sc-font-mono:
+    ui-monospace, Menlo, Consolas, Monaco, "Liberation Mono",
+    "Lucida Console", monospace;
+}
+
+/* ⚠ 要換中文標題時，serif 那組在 macOS 會落到「宋體-繁」，
+   在 Windows 多半落到新細明體 —— 兩者觀感差很多。
+   中文情境建議改成明確指定，例如：
+   --sc-font-serif: "Noto Serif TC", "Songti TC", serif;
+   （本 bundle 不預設塞進去：那會變成一個沒被量測過的假設。） */

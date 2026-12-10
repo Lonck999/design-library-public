@@ -1,0 +1,23 @@
+/* ==========================================================================
+   CJK Measure — 入口
+   拆解自 https://api.example.com/（ICS MEDIA，擷取 2026-10-05，報告日 2026-10-06）
+   風格分類 cjk-line-breaking —— 新增的第 27 類，這是第 1 份（1/2）
+
+   > 一句話：**斷行的位置不是作者排的，是瀏覽器用語言知識算的。**
+
+   🔴 本 bundle 刻意不內嵌字型（帶 .no-webfonts 標記）——
+      因為主張本身就是「換字型後留白與斷行要自己對」。
+      verify-fonts.mjs 認 .no-webfonts，不會報字型 404。
+   ========================================================================== */
+
+@import url("tokens/colors.css");
+@import url("tokens/fonts.css");
+@import url("components/layout.css");
+@import url("components/components.css");
+
+/* 🔴 零載入 bundle 的標記方式有兩個（audit-fonts.mjs:162 讀這兩個）：
+      ① bundle 根目錄放一個名為 .no-webfonts 的檔案
+      ② tokens/fonts.css 開頭放一行 @no-webfonts 的區塊註解
+      ⚠ 它**不是** CSS class —— 初稿我寫成一條 .no-webfonts { … } 規則，
+        那完全沒有作用，而且畫面不壞、不報錯，
+        只是 audit-fonts 會繼續要求補字型。本 bundle 兩個都放。 */

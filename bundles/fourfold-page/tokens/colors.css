@@ -1,0 +1,91 @@
+/* ==========================================================
+   Fourfold Page — Colors
+   來源：captures/oddbird/{computed.json, theme-modes.json, styles.css}
+
+   ── 這個系統的配色決定 ──────────────────────────────────
+   兩個彩色，色相相差 135°，但**飽和度與明度完全相同**
+   （實測 HSL：#94CBDE = 195/52.9/72.5，#DE94B9 = 330/52.9/72.5）。
+
+   ⚠ 那不是巧合，是刻意的：兩個 accent 一冷一暖、
+     權重相等，誰都不是「主色」。原站用 --action（冷）標
+     可點擊的東西，用 --accent / --highlight（暖）標「這裡值得看」，
+     角色分離而非層級高低。所以本 bundle 不設 primary/secondary，
+     只設 action / accent。
+
+   ── 深淺主題 ────────────────────────────────────────────
+   原站實測 dualTheme: true，機制是 prefers-color-scheme
+   ＋ [data-theme="dark"] 手動覆蓋（theme-modes.json 的 mechanism）。
+   實測底色：light #F1F3F4 / dark #0B0D0E，文字互換。
+
+   🔴 本 bundle 的 :root 預設值 = **淺色**，而不是抄 capture 的深色。
+      capture 抓到的是 dark（因為無頭 Chrome 預設深色偏好），
+      但 `:root` 是「使用者第一次打開、什麼都沒設」的狀態 ——
+      那正是 KNOWN-ISSUES 2026-09-10 那條（audit-render 從不稽核
+      default 輪）付出代價才換到的教訓：預設值要自己是對的，
+      不能靠覆蓋值補。這裡 :root 寫淺色、[data-theme="dark"] 覆蓋深色，
+      兩組**分別**都通過對比檢查。
+   ========================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---------- 底與字 ---------- */
+  --bg:        #F1F3F4;  /* 原站 light.bg，實測 */
+  --bg-raised: #FFFFFF;  /* backgrounds 權重第 1（166896），卡片與浮層底 */
+  --bg-sunken: #D6E4E8;  /* light.topBackgrounds[0]，區塊底色 */
+  --text:      #0B0D0E;  /* 對 --bg 對比 17.5 */
+
+  /* ---------- 兩個對等的彩色 ---------- */
+  /* ⚠ 原站的 #94CBDE / #DE94B9 是**為深底調的**：
+       在深底上對比 11.0 / 8.39（優秀），
+       在淺底上只有 1.59 / 2.09（完全不可讀）。
+     所以淺色模式必須用同色相的深版本，不能沿用同一個 hex。
+     下面兩個值是本 bundle 由原站色相 + 飽和度推出來的
+     （保持 H/S，只降 L 到剛好 ≥4.5:1），**不是原站量到的值**。 */
+  --action: #2C758E;  /* H195 同色相，對 --bg 對比 4.67 ✓AA */
+  --accent: #BD3A7C;  /* H330 同色相，對 --bg 對比 4.65 ✓AA */
+
+  --highlight: var(--accent);
+  --active:    var(--accent);
+
+  /* ---------- 線與陰影 ---------- */
+  --border:      #73868C;  /* borders 權重第 2，實測 */
+  --border-fade: rgba(115, 134, 140, 0.75);  /* 實測就是這個 rgba */
+  --shadow:      rgba(11, 13, 14, 0.4);
+
+  --on-action: #FFFFFF;
+  --on-accent: #FFFFFF;
+}
+
+[data-theme="dark"] {
+  --bg:        #0B0D0E;  /* 原站 dark.bg，實測 */
+  --bg-raised: #172429;  /* dark.topBackgrounds[0]，卡片底（card-bg 角色） */
+  --bg-sunken: #15252B;  /* dark.topBackgrounds[4] */
+  --text:      #F1F3F4;  /* 對比 17.5 */
+
+  /* 深底才用得起原站的原始值 */
+  --action: #94CBDE;  /* 對比 11.0 ✓AAA — 原站實測值 */
+  --accent: #DE94B9;  /* 對比 8.39 ✓AAA — 原站實測值 */
+
+  --border:      #73868C;  /* 對比 5.12，深底上仍達標 */
+  --border-fade: rgba(115, 134, 140, 0.75);
+  --shadow:      rgba(241, 243, 244, 0.4);  /* 實測 signature：淺色光暈而非黑影 */
+
+  --on-action: #0B0D0E;
+  --on-accent: #0B0D0E;
+}
+
+/* 沒有手動指定時，跟隨系統偏好 —— 原站的 method 就是 prefers-color-scheme */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #0B0D0E;
+    --bg-raised: #172429;
+    --bg-sunken: #15252B;
+    --text:      #F1F3F4;
+    --action:    #94CBDE;
+    --accent:    #DE94B9;
+    --shadow:    rgba(241, 243, 244, 0.4);
+    --on-action: #0B0D0E;
+    --on-accent: #0B0D0E;
+  }
+}

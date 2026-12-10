@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paint Budget — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="pb-band pb-band--highlight">
+  <div class="pb-container">
+    <strong>Paint&nbsp;Budget</strong> UI Kit
+    <span class="pb-tag pb-tag--accent">render-contained 1/2</span>
+    <a href="home.html">← 回首頁示範</a>
+  </div>
+</header>
+
+<div class="pb-container">
+<main class="pb-band">
+
+  <h1>UI Kit</h1>
+
+  <section>
+    <h2>表面三階</h2>
+    <p class="pb-card__meta">
+      🔴 任何文字色都必須在三階裡<strong>最暗的 tint</strong> 上達標 ——
+      只拿 page 當判準的話，同一個顏色搬到 tint 區塊就掉到 4.38。
+    </p>
+    <div class="pb-grid pb-grid--thirds">
+      <div class="pb-panel" style="background:var(--pb-highlight)">
+        <h3 class="pb-card__title">highlight #FFFFFF</h3>
+        <p class="pb-card__meta">浮起來的卡片／程式碼區</p>
+      </div>
+      <div class="pb-panel" style="background:var(--pb-page)">
+        <h3 class="pb-card__title">page #F9F9F9</h3>
+        <p class="pb-card__meta">頁面底</p>
+      </div>
+      <div class="pb-panel" style="background:var(--pb-tint)">
+        <h3 class="pb-card__title">tint #F2F2F2</h3>
+        <p class="pb-card__meta">下沉的區塊帶</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>按鈕</h2>
+    <p class="pb-card__meta">
+      🔴 原站四顆按鈕的文字對比<strong>全部不過 AA，而且是真的不是誤報</strong>
+      （逐筆實算：3.88／3.68／3.64／3.68，字級 16/16/16/12px 字重 600
+      ⇒ 不符大字豁免）。本份保持色相只壓明度 ——
+      品牌紅 <code>#F43059 → #DB0C37</code>、綠 <code>#3F990F → #347D0C</code>。
+    </p>
+    <p>
+      <a class="pb-btn" href="#">外框</a>
+      <a class="pb-btn pb-btn--primary" href="#">主要</a>
+      <a class="pb-btn pb-btn--positive" href="#">正向</a>
+      <button class="pb-btn pb-btn--small">小</button>
+      <button class="pb-btn" disabled>停用</button>
+    </p>
+    <p><a class="pb-btn pb-btn--full pb-btn--primary" href="#">整寬</a></p>
+    <p class="pb-card__meta">
+      ⚠️ 靜止態一律透明底 —— 底色留給「這顆是主要動作」用。
+      靜止就有底色的話，primary 只能再深一階，於是「有底色」
+      同時代表兩件事，狀態語言就糊了。
+    </p>
+  </section>
+
+  <section>
+    <h2>標籤（語意靠線型不只靠顏色）</h2>
+    <p>
+      <span class="pb-tag pb-tag--accent">accent / solid</span>
+      <span class="pb-tag pb-tag--positive">positive / double</span>
+      <span class="pb-tag pb-tag--negative">negative / dashed</span>
+      <span class="pb-tag pb-tag--muted">muted / dotted</span>
+    </p>
+    <p class="pb-card__meta">
+      🔴 <code>forced-colors: active</code> 下顏色會被系統色盤整組換掉，
+      四個標籤會變得一模一樣 —— 所以語意同時也編碼在線型上。
+    </p>
+  </section>
+
+  <section>
+    <h2>卡片（零塗裝，忠實還原）</h2>
+    <p class="pb-card__meta">
+      🔴 <code>sampleHealth</code> 報 <code>cards: 0</code>，
+      而那是<strong>有效結果不是抓取失敗</strong> ——
+      候選階段命中 45／10／5／4 個，但它們的
+      <code>background-color</code> 是 <code>rgba(0,0,0,0)</code>、
+      <code>border</code> 0px、<code>box-shadow</code> none，
+      被塗裝濾網擋掉，而<strong>濾網的判斷是對的</strong>。
+      ⚠️ 所以本份的卡片真的沒有底色與陰影，不是漏做 ——
+      不可因為「卡片通常有底色」就補一個。
+    </p>
+    <ul class="pb-grid pb-grid--halves">
+      <li class="pb-card">
+        <h3 class="pb-card__title">零塗裝卡片</h3>
+        <p class="pb-card__meta">2026-10-13</p>
+        <p class="pb-card__body">靠一條上邊框與間距界定，不靠底色。</p>
+      </li>
+      <li class="pb-card">
+        <h3 class="pb-card__title">另一張</h3>
+        <p class="pb-card__meta">2026-10-13</p>
+        <p class="pb-card__body">原站唯一的陰影是 inset 的，用在 panel 上。</p>
+      </li>
+    </ul>
+    <div class="pb-panel">
+      <h3 class="pb-card__title">panel（唯一用 inset 陰影的地方）</h3>
+      <p class="pb-card__body">
+        <code>rgba(0,0,0,.1) 0 0 10px inset</code> ——
+        🔴 不要補一組外陰影讓它「看起來現代」，這個站用邊框與三階底色分層。
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>排版</h2>
+    <h1>h1 72px / 300</h1>
+    <h3>h3 24px / 300</h3>
+    <h2>h2 22px / 300</h2>
+    <h4>h4 20px / 300</h4>
+    <p class="pb-card__meta">
+      ⚠️ h2（22px）<strong>比 h3（24px）小</strong>，這是實測值不是抓錯：
+      原站 h2 是區塊小標、h3 是文章標題，層級由位置與上下留白決定。
+      🔴 忠實保留，不硬拉開一階。
+    </p>
+    <p>內文 16px / 400，行高 24px。<a href="#">這是一個連結</a>，
+      hover 才加底線 —— 顏色是唯一區分時色盲使用者分不出連結與內文。</p>
+    <p>行內程式碼 <code>content-visibility: auto</code>，色值
+      <code>#5C6B00</code>（原站 <code>#859900</code> 疊白只有 3.20，不過 AA）。</p>
+    <p>標記文字 <mark>被 highlight 的段落</mark>。</p>
+    <blockquote>引言 32px / 300，左側一條 6px 品牌紅。</blockquote>
+    <pre><code>.pb-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px var(--pb-budget-band);
+}</code></pre>
+  </section>
+
+  <section>
+    <h2>表單</h2>
+    <p class="pb-card__meta">
+      🔴 本區塊是<strong>本份的補寫，不是原站實測值</strong>
+      （原站首頁只有一個搜尋框與一個電子報 input）——
+      驗證腳本不對它做任何主張。要看表單狀態的維度是
+      <code>form-stateful</code>。
+    </p>
+    <label class="pb-field">
+      <span class="pb-field__label">電子郵件</span>
+      <input class="pb-input" type="email" placeholder="you@example.com">
+    </label>
+    <label class="pb-field">
+      <span class="pb-field__label">留言</span>
+      <textarea class="pb-input" rows="3"></textarea>
+    </label>
+  </section>
+
+  <section>
+    <h2>間距尺標</h2>
+    <p class="pb-card__meta">
+      🔴 原站寫著四個具名變數（6／12／24／48），是 <strong>6 的倍數</strong>。
+      extract 推的 <code>base: 4</code> 信心 0.94 是因為 12/24/48 都能被 4 整除
+      —— <strong>能被整除不等於尺標的基數是它</strong>。
+      ✅ 本份採用原站字面值。
+    </p>
+    <div style="display:flex;gap:4px;align-items:flex-end">
+      <div style="width:var(--pb-space-tiny);height:24px;background:var(--pb-brand)"></div>
+      <div style="width:var(--pb-space-small);height:36px;background:var(--pb-brand)"></div>
+      <div style="width:var(--pb-space);height:48px;background:var(--pb-brand)"></div>
+      <div style="width:var(--pb-space-large);height:60px;background:var(--pb-brand)"></div>
+    </div>
+    <p class="pb-card__meta">tiny 6 / small 12 / unit 24 / large 48</p>
+  </section>
+
+  <section>
+    <h2>圓角</h2>
+    <p class="pb-card__meta">
+      實測只有 0 與 3px 兩階，<code>hasPill: false</code> ——
+      🔴 不可因為「現代站通常有 pill」就補一階。
+    </p>
+  </section>
+
+  <section>
+    <h2>🔴 渲染預算 token</h2>
+    <table>
+      <thead><tr><th>token</th><th>值</th><th>原站用在哪</th></tr></thead>
+      <tbody>
+        <tr><td><code>--pb-budget-band</code></td><td>1000px</td><td><code>.band</code> 整個區塊帶</td></tr>
+        <tr><td><code>--pb-budget-article</code></td><td>1500px</td><td><code>.c-sub-content</code> 文章下半</td></tr>
+        <tr><td><code>--pb-budget-group</code></td><td>250px</td><td>一段段落群</td></tr>
+        <tr><td><code>--pb-budget-pane</code></td><td>240px</td><td>輪播第二頁之後</td></tr>
+        <tr><td><code>--pb-budget-micro</code></td><td>100px</td><td><code>.page-micro</code> 頁尾小字</td></tr>
+      </tbody>
+    </table>
+    <p class="pb-card__meta">
+      🔴 為什麼它必須是 token 而不是各元件自己挑：猜太小 →
+      捲軸在內容進場時抽動；猜太大 → 捲軸一開始太長然後縮回去。
+      兩種都是版面跳動，而且<strong>只在長頁面＋快速捲動時才看得出來</strong>。
+    </p>
+  </section>
+
+</main>
+</div>
+
+<footer class="pb-band pb-band--tint">
+  <div class="pb-container">
+    <p class="pb-card__meta">Paint Budget — 拆解自 csswizardry.com，擷取 2026-10-13。</p>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

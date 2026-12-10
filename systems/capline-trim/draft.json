@@ -1,0 +1,799 @@
+{
+  "slug": "capline-trim",
+  "source": {
+    "url": "https://api.example.com/",
+    "title": "Glyphs",
+    "capturedAt": "2026-10-03T19:14:48.728Z",
+    "style": "metric-derived-spacing",
+    "note": "metric-derived-spacing 第 1 份。垂直留白由字型度量算出而非作者挑數字：* 選擇器 text-box-trim:trim-both + text-box-edge 砍 half-leading、margin-block-end:calc(.0333em+(1cap-1lh)/2) 用 cap 與 lh 的差算外距、.25lh/1lh 做段距、18ch/24ch 做行寬。217KB 全第一方。缺席維度實測見 scripts/_gap-metric-2026-10-04.sh，候選實測見 scripts/_cand-metric-2026-10-04.mjs"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-10-03T19:20:51.735Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "dark",
+    "pageBackground": "#000000",
+    "pageBackgroundFrom": "body",
+    "pageBackgroundImage": "none",
+    "pageInk": "#FFFFFF",
+    "bodyContrast": 21
+  },
+  "palette": [
+    {
+      "hex": "#F66A06",
+      "hsl": {
+        "h": 25,
+        "s": 95.2,
+        "l": 49.4
+      },
+      "usedAs": [
+        "text",
+        "border",
+        "button-bg",
+        "button-text",
+        "card-bg"
+      ],
+      "weight": 1825,
+      "contrastOnPageBg": 6.98,
+      "isNeutral": false
+    },
+    {
+      "hex": "#303030",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 18.8
+      },
+      "usedAs": [
+        "card-bg"
+      ],
+      "weight": 1050,
+      "contrastOnPageBg": 1.59,
+      "isNeutral": true
+    },
+    {
+      "hex": "#42242E",
+      "hsl": {
+        "h": 340,
+        "s": 29.4,
+        "l": 20
+      },
+      "usedAs": [
+        "text",
+        "border",
+        "button-text",
+        "button-bg"
+      ],
+      "weight": 755,
+      "contrastOnPageBg": 1.52,
+      "isNeutral": false
+    },
+    {
+      "hex": "#9AFF00",
+      "hsl": {
+        "h": 84,
+        "s": 100,
+        "l": 50
+      },
+      "usedAs": [
+        "background",
+        "border",
+        "button-bg",
+        "card-bg"
+      ],
+      "weight": 466,
+      "contrastOnPageBg": 16.68,
+      "isNeutral": false
+    },
+    {
+      "hex": "#4D2F1A",
+      "hsl": {
+        "h": 25,
+        "s": 49.5,
+        "l": 20.2
+      },
+      "usedAs": [
+        "text",
+        "border",
+        "button-bg"
+      ],
+      "weight": 435,
+      "contrastOnPageBg": 1.74,
+      "isNeutral": false
+    },
+    {
+      "hex": "#F7EEF1",
+      "hsl": {
+        "h": 340,
+        "s": 36,
+        "l": 95.1
+      },
+      "usedAs": [
+        "text",
+        "border",
+        "button-text"
+      ],
+      "weight": 360,
+      "contrastOnPageBg": 18.45,
+      "isNeutral": false
+    },
+    {
+      "hex": "#F2AD0D",
+      "hsl": {
+        "h": 42,
+        "s": 89.8,
+        "l": 50
+      },
+      "usedAs": [
+        "text",
+        "border",
+        "button-text"
+      ],
+      "weight": 330,
+      "contrastOnPageBg": 10.76,
+      "isNeutral": false
+    },
+    {
+      "hex": "#1E3219",
+      "hsl": {
+        "h": 108,
+        "s": 33.3,
+        "l": 14.7
+      },
+      "usedAs": [
+        "text",
+        "border",
+        "button-text"
+      ],
+      "weight": 325,
+      "contrastOnPageBg": 1.53,
+      "isNeutral": false
+    },
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 250,
+      "contrastOnPageBg": 21,
+      "isNeutral": true
+    },
+    {
+      "hex": "#000000",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 145,
+      "contrastOnPageBg": 1,
+      "isNeutral": true
+    },
+    {
+      "hex": "#EEF5F6",
+      "hsl": {
+        "h": 187,
+        "s": 30.8,
+        "l": 94.9
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 140,
+      "contrastOnPageBg": 19.03,
+      "isNeutral": false
+    },
+    {
+      "hex": "#E9F3EB",
+      "hsl": {
+        "h": 132,
+        "s": 29.4,
+        "l": 93.3
+      },
+      "usedAs": [
+        "text",
+        "border"
+      ],
+      "weight": 55,
+      "contrastOnPageBg": 18.48,
+      "isNeutral": false
+    },
+    {
+      "hex": "#BFBFBF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 74.9
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 10,
+      "contrastOnPageBg": 11.42,
+      "isNeutral": true
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#9AFF00",
+      "hsl": {
+        "h": 84,
+        "s": 100,
+        "l": 50
+      },
+      "usedAs": [
+        "background",
+        "border",
+        "button-bg",
+        "card-bg"
+      ]
+    },
+    {
+      "hex": "#F66A06",
+      "hsl": {
+        "h": 25,
+        "s": 95.2,
+        "l": 49.4
+      },
+      "usedAs": [
+        "text",
+        "border",
+        "button-bg",
+        "button-text",
+        "card-bg"
+      ]
+    },
+    {
+      "hex": "#42242E",
+      "hsl": {
+        "h": 340,
+        "s": 29.4,
+        "l": 20
+      },
+      "usedAs": [
+        "text",
+        "border",
+        "button-text",
+        "button-bg"
+      ]
+    },
+    {
+      "hex": "#4D2F1A",
+      "hsl": {
+        "h": 25,
+        "s": 49.5,
+        "l": 20.2
+      },
+      "usedAs": [
+        "text",
+        "border",
+        "button-bg"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "\"Symbol Helper\", \"ABC Arizona Serif\", serif",
+    "monoStack": null,
+    "allStacks": [
+      {
+        "stack": "\"Symbol Helper\", \"ABC Arizona Serif\", serif",
+        "count": 192
+      }
+    ],
+    "elements": {
+      "h1": {
+        "fontFamily": "\"Symbol Helper\", \"ABC Arizona Serif\", serif",
+        "fontSize": "80px",
+        "fontWeight": "800",
+        "lineHeight": "92px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.15
+      },
+      "h2": {
+        "fontFamily": "\"Symbol Helper\", \"ABC Arizona Serif\", serif",
+        "fontSize": "80px",
+        "fontWeight": "800",
+        "lineHeight": "92px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.15
+      },
+      "h3": {
+        "fontFamily": "\"Symbol Helper\", \"ABC Arizona Serif\", serif",
+        "fontSize": "20px",
+        "fontWeight": "800",
+        "lineHeight": "28.75px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.44
+      },
+      "p": {
+        "fontFamily": "\"Symbol Helper\", \"ABC Arizona Serif\", serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "16.1px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.15
+      },
+      "a": {
+        "fontFamily": "\"Symbol Helper\", \"ABC Arizona Serif\", serif",
+        "fontSize": "20px",
+        "fontWeight": "400",
+        "lineHeight": "28.75px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.44
+      },
+      "button": {
+        "fontFamily": "\"Symbol Helper\", \"ABC Arizona Serif\", serif",
+        "fontSize": "14px",
+        "fontWeight": "800",
+        "lineHeight": "23.023px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.64
+      },
+      "blockquote": {
+        "fontFamily": "\"Symbol Helper\", \"ABC Arizona Serif\", serif",
+        "fontSize": "49.968px",
+        "fontWeight": "300",
+        "lineHeight": "63.2132px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.27
+      },
+      "small": {
+        "fontFamily": "\"Symbol Helper\", \"ABC Arizona Serif\", serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "23.023px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.64
+      },
+      "li": {
+        "fontFamily": "\"Symbol Helper\", \"ABC Arizona Serif\", serif",
+        "fontSize": "20px",
+        "fontWeight": "400",
+        "lineHeight": "28.75px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.44
+      },
+      "body": {
+        "fontFamily": "\"Symbol Helper\", \"ABC Arizona Serif\", serif",
+        "fontSize": "20px",
+        "fontWeight": "400",
+        "lineHeight": "28.75px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.44
+      }
+    }
+  },
+  "spacing": {
+    "base": 4,
+    "baseConfidence": 0.64,
+    "steps": [
+      9,
+      10,
+      18,
+      20,
+      22.77,
+      36,
+      40,
+      49.968,
+      60,
+      80
+    ],
+    "sampleCount": 12,
+    "sampleWeight": 254,
+    "measured": true,
+    "containerMaxWidth": 1240
+  },
+  "radius": {
+    "base": 5,
+    "baseConfidence": 1,
+    "steps": [
+      0,
+      5,
+      10
+    ],
+    "sampleCount": 3,
+    "sampleWeight": 726,
+    "measured": true,
+    "hasPill": false,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "获取 Glyphs",
+        "backgroundColor": "#9AFF00",
+        "backgroundImage": null,
+        "textColor": "#1E3219",
+        "borderRadius": "0px",
+        "padding": "3.5px 3.5px 3.5px 3.5px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(154, 255, 0)",
+        "boxShadow": null,
+        "transition": "color 0.166s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.166s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-",
+        "contrast": 10.93,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "获取 Glyphs4",
+        "backgroundColor": "#F66A06",
+        "backgroundImage": null,
+        "textColor": "#42242E",
+        "borderRadius": "5px",
+        "padding": "18px 18px 18px 18px",
+        "fontSize": "18px",
+        "fontWeight": "800",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(246, 106, 6)",
+        "boxShadow": null,
+        "transition": "color 0.166s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.166s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-",
+        "contrast": 4.58,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "TODO",
+        "backgroundColor": "#42242E",
+        "backgroundImage": null,
+        "textColor": "#F66A06",
+        "borderRadius": "5px",
+        "padding": "18px 18px 18px 18px",
+        "fontSize": "18px",
+        "fontWeight": "800",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(66, 36, 46)",
+        "boxShadow": null,
+        "transition": "color 0.166s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.166s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-",
+        "contrast": 4.58,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "TODO",
+        "backgroundColor": "#4D2F1A",
+        "backgroundImage": null,
+        "textColor": "#F2AD0D",
+        "borderRadius": "5px",
+        "padding": "18px 18px 18px 18px",
+        "fontSize": "18px",
+        "fontWeight": "800",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(77, 47, 26)",
+        "boxShadow": null,
+        "transition": "color 0.166s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.166s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-",
+        "contrast": 6.19,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "切换到深色模式\n    切换到浅色模式",
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "textColor": "#F7EEF1",
+        "borderRadius": "5px",
+        "padding": "4.62px 9.24px 4.62px 9.24px",
+        "fontSize": "14px",
+        "fontWeight": "800",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(247, 238, 241)",
+        "boxShadow": null,
+        "transition": "color 0.166s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.166s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-",
+        "contrast": 18.45,
+        "contrastBasis": "page-background"
+      }
+    ],
+    "cards": [
+      {
+        "backgroundColor": "#303030",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#303030",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#303030",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#303030",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#303030",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#303030",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#303030",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#9AFF00",
+        "backgroundImage": null,
+        "borderRadius": "10px 10px 0px 0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "60px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#F66A06",
+        "backgroundImage": null,
+        "borderRadius": "10px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "36px 99.896px 40px 40px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "borderRadius": "10px",
+        "border": "1px solid rgb(246, 106, 6)",
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      }
+    ]
+  },
+  "signature": {
+    "notes": [
+      "使用 inset 陰影做內凹/立體邊框，這是 DESIGN.md schema 表達不了的",
+      "原站有 1 組自訂 CSS 動畫（RandomGroup-reveal）——可完整複製，務必寫進特徵 CSS",
+      "⚠ 頁面含 canvas/video（5/2）——那是程式繪圖或影片，不是設計系統的一部分"
+    ],
+    "css": {
+      "shadows": [
+        "color(srgb 0 0 0 / 0.4) 0px 2px 0px 0px inset, color(srgb 0 0 0 / 0.15) 0px 0px 20px 0px inset"
+      ],
+      "transitions": [
+        "all | 0.5s | ease-out",
+        "opacity | 0.166s | cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+        "color, background-color, border-color | 0.166s, 0.166s, 0.166s | cubic-bezier(0.25, 0.46, 0.45, 0.94), cubic-bezier(0.25, 0.46, 0.45, 0.94), cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+        "opacity | 0.4s | cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+      ],
+      "interactionStates": [
+        {
+          "selector": ".Apps-links a:is(:hover, :focus-visible)",
+          "declarations": {
+            "text-decoration-line": "underline",
+            "text-decoration-color": "currentcolor",
+            "text-decoration-thickness": "max(var(--underline-thickness, 0.05em),1px)"
+          }
+        },
+        {
+          "selector": ".Article-main a:is(:hover, :focus-visible)",
+          "declarations": {
+            "color": "var(--secondary-border)",
+            "text-decoration-color": "currentcolor"
+          }
+        },
+        {
+          "selector": ".ArticleCard-link:is(:hover, :focus-visible)",
+          "declarations": {
+            "text-decoration-line": "underline",
+            "text-decoration-color": "currentcolor",
+            "text-decoration-thickness": "max(var(--underline-thickness, 0.05em),1px)"
+          }
+        },
+        {
+          "selector": ".Bookmarks-item a:is(:hover, :focus-visible)",
+          "declarations": {
+            "text-decoration-line": "underline",
+            "text-decoration-color": "currentcolor",
+            "text-decoration-thickness": "max(var(--underline-thickness, 0.05em),1px)"
+          }
+        },
+        {
+          "selector": ".Bookmarks-item button:is(:hover, :focus-visible)",
+          "declarations": {
+            "color": "var(--secondary-content-accent)"
+          }
+        },
+        {
+          "selector": ".Bookmarks-empty a:is(:hover, :focus-visible), .Bookmarks-warning a:is(:hover, :focus-visible)",
+          "declarations": {
+            "color": "var(--secondary-content-inverse)",
+            "text-decoration-color": "currentcolor"
+          }
+        },
+        {
+          "selector": ".Book:has(.Book-link:is(:hover, :focus-visible)) .Book-image",
+          "declarations": {
+            "opacity": "0.5"
+          }
+        },
+        {
+          "selector": ".Book:has(.Book-link:is(:hover, :focus-visible)) .Book-title",
+          "declarations": {
+            "text-decoration-line": "underline",
+            "text-decoration-color": "currentcolor",
+            "text-decoration-thickness": "max(var(--underline-thickness, 0.05em),1px)"
+          }
+        },
+        {
+          "selector": ".Book-link:is(:hover, :focus-visible)",
+          "declarations": {
+            "text-decoration-line": "underline",
+            "text-decoration-color": "currentcolor",
+            "text-decoration-thickness": "max(var(--underline-thickness, 0.05em),1px)"
+          }
+        },
+        {
+          "selector": ".Book-description a:is(:hover, :focus-visible)",
+          "declarations": {
+            "color": "var(--secondary-content-inverse)",
+            "text-decoration-color": "currentcolor"
+          }
+        },
+        {
+          "selector": ".Button:is(:hover, :focus-visible)",
+          "declarations": {
+            "color": "var(--button-hover-color)",
+            "background-color": "var(--button-hover-background)",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": ""
+          }
+        },
+        {
+          "selector": ".Code:has(button:is(:hover, :focus-visible)) glyphs-overflow-shadow pre",
+          "declarations": {
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": ""
+          }
+        },
+        {
+          "selector": ".Code[copied] button, .Code button:is(:hover, :focus-visible)",
+          "declarations": {
+            "color": "var(--secondary-content-accent)"
+          }
+        },
+        {
+          "selector": ".Code[copied] button span, .Code button:is(:hover, :focus-visible) span",
+          "declarations": {
+            "opacity": "1"
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "RandomGroup-reveal",
+          "css": "@keyframes RandomGroup-reveal { \n  0% { opacity: 0; }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": ".js glyphs-random-group[ready] .RandomGroup-variant[data-active]",
+          "animation": "0.4s ease 0s 1 normal none running RandomGroup-reveal"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 1,
+      "frameworkKeyframes": 0,
+      "jsLibs": [],
+      "svgCount": 16,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 106,
+    "colorVars": {
+      "--_tone-page-surface": "#000000",
+      "--_tone-page-content": "#ffffff",
+      "--_tone-green-subtle": "#1e3219",
+      "--_tone-green-strong": "#e9f3eb",
+      "--_tone-yellow-subtle": "#604900",
+      "--_tone-yellow-strong": "#f9f5ec",
+      "--_tone-orange-subtle": "#4d2f1a",
+      "--_tone-orange-strong": "#f5f0ed",
+      "--_tone-cyan-subtle": "#243f42",
+      "--_tone-cyan-strong": "#eef5f6",
+      "--_tone-cherry-subtle": "#442222",
+      "--_tone-cherry-strong": "#f7eef1",
+      "--_tone-neutral-subtle": "#303030",
+      "--_tone-neutral-muted": "#bfbfbf",
+      "--_tone-neutral-strong": "#eeeeee",
+      "--_tone-primary-surface": "#e9f3eb",
+      "--_tone-primary-surface-inverse": "#9aff00",
+      "--_tone-primary-content": "#9aff00",
+      "--_tone-primary-content-inverse": "#e9f3eb",
+      "--page-surface": "#000000",
+      "--page-content": "#ffffff",
+      "--surface-neutral-subtle": "#303030",
+      "--content-neutral": "#eeeeee",
+      "--content-muted": "#bfbfbf",
+      "--border-neutral": "#bfbfbf",
+      "--selection-surface": "#e9318d",
+      "--selection-content": "#000000",
+      "--list-marker-surface": "#e9f3eb",
+      "--list-marker-content": "#000000",
+      "--list-marker-subtle-surface": "#1e3219",
+      "--list-marker-subtle-content": "#e9f3eb",
+      "--table-highlight-surface": "#4d2f1a",
+      "--status-error-content": "#e9318d",
+      "--primary-surface": "#e9f3eb",
+      "--primary-surface-inverse": "#9aff00",
+      "--primary-surface-subtle": "#1e3219",
+      "--primary-content": "#9aff00",
+      "--primary-content-inverse": "#e9f3eb",
+      "--primary-content-accent": "#9aff00",
+      "--primary-border": "#e9f3eb"
+    }
+  },
+  "warnings": [
+    "間距基數 4px 信心偏低（0.64，樣本 12 個 / 加權 254），尺標可能不規則"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

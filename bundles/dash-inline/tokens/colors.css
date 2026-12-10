@@ -1,0 +1,33 @@
+/* ══════════════════════════════════════════════════════════════
+   Dash Inline — 色彩
+   值來自 Red Hat Design System 樣式表的 var() 退路值（captures/rhds-links/styles.css、原站 HTML 內 Lit 元件樣式），
+   與 _rl-orig-2026-11-19.mjs 量到的 computed（captures/rhds-links/_rl-orig.json），擷取 2026-11-19。
+
+   原站用 light-dark() ＋ color-scheme 切主題（theme-modes：light 底 #FFFFFF／dark 底 #1F1F1F）。本份同：
+   token 一律寫成 light-dark(淺, 深)，在「用到的那個元素」上依它的 color-scheme 解析 ——
+   容器掛 data-scheme="dark" 就整塊切深色，例頁兩主題並排。
+   ⚠ 讀這些 token 的顏色不可用 getPropertyValue（回的是未解析的 light-dark 字串，G-205②），要讀元素的 computed color。
+
+   🔴 本份識別度的色彩部分：底線色與字色是兩個 token。
+      --di-ul-quiet 是比字色低一階的灰（淺 gray-50 #707070／深 gray-40 #a3a3a3）——預設底線「在場但退後」；
+      hover／focus 時底線色改成 currentColor，跟著字色一起變深（RHDS 文件說的「solidify」實際就是這一步，線型沒變，見 README）。
+   ══════════════════════════════════════════════════════════════ */
+:root,
+[data-scheme="light"] { color-scheme: light; }
+[data-scheme="dark"]  { color-scheme: dark; }
+
+:root {
+  --di-page:        light-dark(#ffffff, #1f1f1f);   /* body 底（theme-modes light／dark bg）；深色 = --rh-color-surface-darker */
+  --di-surface-alt: light-dark(#f2f2f2, #383838);   /* --rh-color-surface-lighter／surface-dark */
+  --di-text:        light-dark(#151515, #ffffff);   /* --rh-color-text-primary */
+  --di-text-2:      light-dark(#4d4d4d, #c7c7c7);   /* --rh-color-text-secondary */
+  --di-line:        light-dark(#c7c7c7, #707070);   /* 卡片／側欄框線（palette #C7C7C7）；深色取 gray-50 */
+
+  --di-link:               light-dark(#0066cc, #92c5f9);   /* --rh-color-interactive-primary-default */
+  --di-link-hover:         light-dark(#003366, #b9dafc);   /* --rh-color-interactive-primary-hover（focus 同值）*/
+  --di-link-visited:       light-dark(#5e40be, #b6a6e9);   /* --rh-color-interactive-primary-visited-default */
+  --di-link-visited-hover: light-dark(#21134d, #ece6ff);   /* --rh-color-interactive-primary-visited-hover */
+
+  --di-ul-quiet:    light-dark(#707070, #a3a3a3);   /* 🔴 預設底線色：--rh-color-gray-50／gray-40（_rl-orig lightDefault.dcol／dark.dcol）*/
+  --di-focus:       light-dark(#0066cc, #92c5f9);   /* --rh-color-border-interactive */
+}

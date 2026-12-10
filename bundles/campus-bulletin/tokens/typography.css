@@ -1,0 +1,203 @@
+/* ==========================================================
+   Campus Bulletin — Typography
+
+   來源：Yale School of Art（captures/yale-art/）
+
+   🔴 **這套系統的招牌：根字級隨視窗放大，而且只在大尺寸放大。**
+
+   原站實測（captures/yale-art/styles.css）：
+
+     body, html { font-size: 18px; line-height: 24px; }   ← 預設
+     @media (min-width: 1536px) { 21px / 28px }
+     @media (min-width: 1920px) { 24px / 32px }
+     @media (min-width: 2400px) { 27px / 36px }
+
+   全站尺寸都是 `rem`，所以根字級一動，**整個版面等比長大**。
+
+   ⚠ 注意這與一般 RWD 相反：多數網站在**小**螢幕縮小字級，
+     這裡在小螢幕維持 18px 不動，改在**大**螢幕放大。
+     理由是這是資訊密集的公佈欄型版面 —— 24 吋螢幕上 18px 太小，
+     但手機上 18px 已經很舒服，沒必要縮。
+
+   🔴 **probe-responsive 沒有量到這三個斷點。**
+     它取樣 390 / 768 / 1440 三個寬度，
+     而根字級的第一個斷點是 1536px —— **全部落在取樣範圍之外**。
+     probe 回報的唯一有效斷點是 768（容器佔比 96%→63%、欄數 2→1）。
+     這不是 probe 壞了，是取樣點沒涵蓋到。
+     **這條規則是從原站 CSS 直接讀出來的，不是量出來的。**（G-60）
+
+   ── 字級尺標（rem，基準 18px）──────────────────────
+
+   原站的 --text-* 變數（第一方，直接照抄）：
+
+     --text-xs:  0.75rem   = 13.5px   lh 1.33333
+     --text-sm:  0.778rem  = 14.0px   lh 1.42857
+     --text-md:  1.333rem  = 24.0px   lh 1.333em   （<768px：22px / 1.275em）
+     --text-lg:  2.667rem  = 48.0px   lh 1.25em    （<768px：2.1rem / 1.2em）
+     --text-xl:  5.333rem  = 96.0px   lh 1em       （<768px：3.333rem = 60px）
+
+   ⚠ 只有五級，而且跳得很開（14 → 24 → 48 → 96，接近倍增）。
+     這是刻意的：公佈欄靠**尺寸落差**建立層級，不靠七八級的細微差異。
+   ========================================================== */
+
+:root {
+  /* ---------- 根字級（隨視窗放大，見下方 media query） ---------- */
+  --base-font-size: 18px;
+  --base-leading:   24px;
+  --line-height:    1.33333;   /* 原站 --line-height，全站共用 */
+
+  /* ---------- 字級尺標 ---------- */
+  --text-xs:    0.75rem;
+  --text-xs-lh: 1.33333;
+
+  --text-sm:    0.778rem;
+  --text-sm-lh: 1.42857;
+
+  --text-md:    1.333rem;
+  --text-md-lh: 1.333em;
+
+  --text-lg:    2.667rem;
+  --text-lg-lh: 1.25em;
+
+  --text-xl:    5.333rem;
+  --text-xl-lh: 1em;
+
+  /* ---------- UI 標籤字級 ----------
+     🔴 **不要用 --text-sm 當導覽／按鈕標籤的字級。**
+
+     初版我把 UI 標籤定成 0.778rem（--text-sm），verify.mjs 當場抓出
+     字級差 -22.2%。查 responsive.json 實測導覽字級：
+       390px → 17px，768px → 18px，1440px → 18px
+     **UI 標籤是 18px，跟內文一樣大。**
+
+     而且 `.text-sm` / `.text-xs` 這兩個工具類在 page.html 裡
+     **出現 0 次** —— 它們是系統定義了但首頁沒用到的級距。
+
+     根因：拿「系統定義的最小級」當 UI 字級，那是想當然不是量出來的。
+     這套系統的克制正在於此：導覽不縮小，它跟內文一樣重要。 */
+  --text-ui:    1rem;        /* 18px */
+  --text-ui-lh: 1.33333;
+
+  /* ---------- 標題字距 ----------
+     🔴 原站 --tracking-heading: .15em —— **非常寬**。
+        capture 實測 h2 的 letterSpacing 是 2.7px，
+        而 2.7 ÷ 18 = 0.15em ✓ 兩邊對得上。
+
+     ⚠ 0.15em 大約是一般標題字距（0 ~ 0.02em）的 7 倍以上。
+       這是這套系統辨識度最高的排版特徵之一：
+       **全大寫 + 極寬字距 + 小字級**，讀起來像印刷品的欄標，
+       不像網頁標題。拿掉它整個味道就沒了。 */
+  --tracking-heading: 0.15em;
+
+  /* 內文與連結的細微字距，實測 0.36px ÷ 18 = 0.02em */
+  --tracking-body: 0.02em;
+
+  /* ---------- 行寬 ----------
+     probe-pages 實測 5 個頁面**全部**是 measure: 626px，
+     主欄寬 935px（佔 1440px 視窗的 65%）。
+     五頁一致代表這是版面規則，不是巧合。 */
+  --measure: 626px;
+  --container-max: 1410px;   /* capture 的 containerMaxWidth */
+  --main-ratio: 65%;         /* 主欄佔比，五頁一致 */
+}
+
+/* ==========================================================
+   根字級的三個放大斷點 —— 原站 CSS 直讀
+
+   ⚠ 這裡照抄原站的 px 值，不換算成 rem ——
+     根字級本身不能用 rem 定義（會遞迴）。
+   ========================================================== */
+@media (min-width: 1536px) {
+  :root { --base-font-size: 21px; --base-leading: 28px; }
+}
+@media (min-width: 1920px) {
+  :root { --base-font-size: 24px; --base-leading: 32px; }
+}
+@media (min-width: 2400px) {
+  :root { --base-font-size: 27px; --base-leading: 36px; }
+}
+
+/* ==========================================================
+   768px 以下：兩級字縮小
+
+   原站 `@media not all and (min-width: 48rem)` 內：
+     --text-lg: 2.1rem     （48px → 37.8px）
+     --text-md: 22px       （24px → 22px，⚠ 原站這裡用 px 不用 rem）
+   ========================================================== */
+@media (max-width: 47.999rem) {
+  :root {
+    --text-lg:    2.1rem;
+    --text-lg-lh: 1.2em;
+    --text-md:    22px;
+    --text-md-lh: 1.275em;
+    --text-xl:    3.333rem;   /* 原站 --text-xl-mobile */
+    --text-xl-lh: 1em;
+  }
+}
+
+/* ==========================================================
+   標題階層 —— 🔴 這裡有個反直覺的地方
+
+   probe-pages 五頁實測的標題尺寸：
+
+     h1  18px   （= 內文大小！）
+     h2  18px
+     h3  24px   ← **比 h1/h2 大**
+     h4  18px
+
+   **h3 比 h1 大，這不是資料錯誤。**
+
+   原站的邏輯是：
+     h1 / h2 / h4 → Yale New 襯線，18px，全大寫 + 0.15em 字距
+                    → 它們是「欄位標籤」，靠大寫與字距辨識，不靠字級
+     h3           → Univers 無襯線，24px
+                    → 它是「條目標題」（每則公告的抬頭），要能掃讀
+
+   capture 也對得上：
+     h2  fontFamily "Yale New", serif   / 18px / uppercase / ls 2.7px
+     h3  fontFamily Univers, sans-serif / 24px / uppercase / ls 0.48px
+
+   ⚠ **所以「標題越上層越大」在這套系統裡不成立。**
+     照搬一般的 h1>h2>h3 字級遞減，會做出一個看起來很像
+     但完全沒有公佈欄感的東西。
+   ========================================================== */
+:root {
+  /* 欄位標籤型標題（h1 / h2 / h4） */
+  --heading-label-size:   1rem;             /* 18px */
+  --heading-label-font:   var(--font-serif);
+  --heading-label-ls:     var(--tracking-heading);
+  --heading-label-case:   uppercase;
+  --heading-label-weight: 400;              /* ⚠ 實測 400，不是粗體 */
+
+  /* 條目標題（h3） */
+  --heading-item-size:   var(--text-md);    /* 24px */
+  --heading-item-font:   var(--font-sans);
+  --heading-item-ls:     var(--tracking-body);
+  --heading-item-case:   uppercase;
+  --heading-item-weight: 400;
+
+  /* 展示型大標（原站首屏的巨大字，用 --text-xl） */
+  --heading-display-size:   var(--text-xl);
+  --heading-display-font:   var(--font-sans);
+  --heading-display-weight: 400;
+
+  /* ---------- 內文 ----------
+     實測 p：Yale New 襯線 / 18px / lh 24px / ls 0.36px */
+  --text-body:        1rem;
+  --text-body-lh:     var(--line-height);
+  --text-body-font:   var(--font-serif);
+  --text-body-weight: 400;
+}
+
+/* ==========================================================
+   🔴 字重全部是 400
+
+   capture 實測所有排版元素（h2 / h3 / p / a / li / button / body）
+   的 fontWeight **一律 400** —— 整站沒有粗體標題。
+
+   層級靠三件事建立：**大寫、字距、襯線／無襯線的切換**。
+
+   ⚠ 這是最容易被「順手改掉」的地方。
+     把標題加粗看起來會「比較有層次」，
+     但那會讓它退回成一般網站，失去印刷品的克制感。
+   ========================================================== */

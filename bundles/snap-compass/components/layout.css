@@ -1,0 +1,159 @@
+/* ══════════════════════════════════════════════════════════════
+   Snap Compass — 版面
+   拆解自 chrome.dev/carousel，擷取 2026-10-05
+
+   實測版面事實（probe-pages / probe-responsive）：
+     5 個頁面樣式、containerMaxWidth 1138px
+     **唯一有效斷點 1024px**（變化：nav 隱藏 → 顯示）
+     390px 時 nav 變成 grid 的側拉面板（dialog）
+
+   🔴 原站的側欄在 <1024px 時用 `<dialog>` ＋ `closedby="any"`，
+      那是 UA 管的關閉行為（點背景或按 Esc 都關）——
+      與本份主張同源，所以保留。
+      ⚠️ 但它需要 JS 呼叫 showModal()，那是 CSS 做不到的事
+         （不是狀態複製，是「開啟」這個動作本身）。
+   ══════════════════════════════════════════════════════════════ */
+
+.sc-shell {
+  display: grid;
+  min-block-size: 100dvh;
+  grid-template-columns: 1fr;
+}
+
+/* ≥1024px：側欄常駐 */
+@media (width >= 1024px) {
+  .sc-shell {
+    grid-template-columns: 300px 1fr;   /* 實測 nav 寬 301px */
+  }
+  .sc-sidebar {
+    display: block;
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100dvh;
+    overflow-y: auto;
+    border-inline-end: 1px solid var(--sc-surface-3);
+    padding: var(--sc-space-m);
+  }
+  .sc-menu-btn { display: none; }
+}
+
+/* <1024px：側欄收進 dialog */
+@media (width < 1024px) {
+  .sc-sidebar { display: none; }
+  .sc-menu-btn {
+    display: inline-grid;
+    place-items: center;
+    position: fixed;
+    inset-block-start: var(--sc-space-s);
+    inset-inline-start: var(--sc-space-s);
+    inline-size: var(--sc-ctrl-size);
+    block-size: var(--sc-ctrl-size);
+    border-radius: var(--sc-radius-round);
+    border: 1px solid var(--sc-ctrl-border);
+    background: var(--sc-surface-2);
+    color: var(--sc-ink-1);
+    cursor: pointer;
+    z-index: 5;
+  }
+
+  .sc-dialog {
+    border: 0;
+    padding: 0;
+    background: none;
+    block-size: 100dvh;
+    max-block-size: 100%;
+    inline-size: min(420px, 80vw);
+    margin: 0;
+    margin-inline-end: auto;
+    overflow-y: hidden;
+    /* allow-discrete 讓 display 也能參與過場 */
+    transition: display .4s allow-discrete, overlay .4s allow-discrete;
+  }
+  .sc-dialog::backdrop {
+    background-color: light-dark(rgb(0 0 0 / .2), rgb(0 0 0 / .53));
+    opacity: 0;
+    transition: opacity .4s var(--sc-ease);
+  }
+  .sc-dialog[open]::backdrop { opacity: 1; }
+
+  .sc-dialog > aside {
+    position: relative;
+    block-size: calc(100% - var(--sc-space-m) * 2);
+    margin-block: var(--sc-space-m);
+    margin-inline-start: var(--sc-space-m);
+    border-radius: var(--sc-radius-3);
+    background: var(--sc-surface-2);
+    border: 1px solid var(--sc-surface-3);
+    padding: var(--sc-space-m);
+    overflow-y: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sc-dialog > aside {
+      transition: translate .4s var(--sc-ease);
+      translate: calc((100% + var(--sc-space-m)) * -1) 0;
+    }
+    .sc-dialog[open] > aside { translate: 0 0; }
+    @starting-style {
+      .sc-dialog[open] > aside { translate: calc((100% + var(--sc-space-m)) * -1) 0; }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sc-dialog > aside { transition: opacity .4s var(--sc-ease); opacity: 0; }
+    .sc-dialog[open] > aside { opacity: 1; }
+  }
+}
+
+.sc-main {
+  min-inline-size: 0;      /* 🔴 否則捲動容器會把 grid 欄撐爆 */
+  padding-block: var(--sc-space-xl);
+}
+
+.sc-sidebar nav { display: grid; gap: var(--sc-space-3xs); }
+.sc-sidebar nav a {
+  padding: var(--sc-space-3xs) var(--sc-space-2xs);
+  border-radius: var(--sc-radius-1);
+  text-decoration: none;
+  color: var(--sc-ink-2);
+}
+.sc-sidebar nav a:hover { background: var(--sc-surface-1); color: var(--sc-ink-1); }
+
+.sc-sidebar h2 {
+  font-size: var(--sc-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--sc-ink-2);
+  margin-block: var(--sc-space-s) var(--sc-space-3xs);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   🔴 機制⑤：目錄的作用中項目由 :target-current 判定
+
+   實測原站在側欄用 scroll-target-group ＋ :target-current
+   （CSS 裡 target-current 命中 2 次）。
+   ⚠️ 這與圓點的 :target-current 是**同一個機制用在兩個地方**：
+      一個是捲動標記、一個是章節目錄。
+   ══════════════════════════════════════════════════════════════ */
+.sc-toc {
+  scroll-target-group: auto;
+  display: grid;
+  gap: var(--sc-space-3xs);
+}
+.sc-toc a {
+  padding: var(--sc-space-3xs) var(--sc-space-2xs);
+  border-inline-start: 2px solid transparent;
+  text-decoration: none;
+  color: var(--sc-ink-2);
+}
+/* 沒有 JS、沒有 IntersectionObserver —— UA 回答「現在讀到哪一節」 */
+.sc-toc a:target-current {
+  border-inline-start-color: var(--sc-accent);
+  color: var(--sc-ink-1);
+  font-weight: 600;
+}
+@media (forced-colors: active) {
+  .sc-toc a:target-current { border-inline-start-color: Highlight; }
+}
+
+/* 區塊之間留出捲動對位空間，讓 :target-current 的判定符合直覺 */
+.sc-section { scroll-margin-block-start: var(--sc-space-m); }

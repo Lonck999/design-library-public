@@ -1,0 +1,96 @@
+/* ══════════════════════════════════════════════════════════════
+   Hard Copy — 紙上版本（本份的識別度全在這支）
+
+   > 螢幕版是一個網站；紙上版是一份**文件**。
+   > 換的不是「藏掉幾個按鈕」，是整套排版：字級單位、字族分工、連結的意義、出處。
+
+   原站 en.wikipedia.org（MediaWiki core mediawiki.skinning ＋ Vector 2022 ＋ Cite）的 @media print，
+   69 條相異規則。實測 node scripts/_hc-origin-2026-10-25.mjs 48/48（兩頁 ISO_216／Paper_size）：
+     ① 字級改用 pt：p 12pt／16pt 左右對齊、h2 18pt／24pt、h3 14pt／20pt
+     ② 字族分工反轉：螢幕「大標襯線、內文無襯線」→ 紙上「正文襯線、小標無襯線」
+     ③ 只有外部連結印網址（17/17、97/97）；內部 wiki 連結（62、257 個）與註腳上標一個都不印
+     ④ .printfooter「Retrieved from …&oldid=…」—— 紙上印出**固定版本**的出處
+     ⑤ navbox／hatnote／[edit]／↑回連／<nav> 全部消失；Vector 頁尾也整個藏掉
+     ⑥ 表格、圖 break-inside: avoid；標題 break-after: avoid；p orphans／widows 3
+     ⑦ token 整組包在 @media screen ⇒ 深色模式不會上紙（tokens/colors.css）
+
+   與 print-adaptive 第 1 份 paper-trail（vic.gov.au）的分工：
+     paper-trail：互動元件在紙上變成什麼（摺疊攤開、捲動攤平、按鈕印網址）—— 規則綁元件
+     hard-copy  ：**文件本身換一套排版**（pt、字族反轉、連結分內外、固定版本出處、主題不上紙）
+   ══════════════════════════════════════════════════════════════ */
+
+/* 🔴 補：原站沒有 @page（全檔 0 處 —— 邊界交給瀏覽器預設） */
+@page { size: A4; margin: 20mm 18mm 22mm; }
+
+@media print {
+
+  /* ── ⑤ 紙上消失：只有螢幕上有意義的東西 ─────────────────────────────
+     原站分三處寫（core、Vector、各模板 TemplateStyles）。本份收斂成一份清單 ＋ 一個工具類。
+     🔴 .hc-noprint 用 !important：原站 `.noprint { display: none }` 沒加，
+        在 Paper_size 頁輸給模板自己的 `.mw-parser-output .portalbox { display: table }`（特異度 0,2,0 > 0,1,0），
+        結果「Contents portal」框**印上紙**（實測 8 個 .noprint 有 1 個漏網）。
+        「不印」是一個開關，不該跟元件自己的版面規則比特異度。 */
+  .hc-noprint,
+  .hc-toolbar, .hc-theme-switch, .hc-navbox, .hc-hatnote, .hc-editsection,
+  .hc-backlink, .hc-collapsible__toggle, .hc-footer, nav { display: none !important; }
+
+  /* ── ① ② 排版換成紙：pt 單位、正文襯線、小標無襯線 ───────────────────
+     原站 `.toc, body { font-family: "Linux Libertine", … }` 再把
+     `figure, table, ol, dl, ul, h3～h6, .printfooter` 拉回 sans-serif ——
+     **h1、h2 不在那張清單裡**（實測 h2 紙上仍是襯線、24px）。 */
+  body { font-family: var(--hc-serif, "Linux Libertine", Georgia, Times, serif); background: #fff; color: #000; }
+  .hc-page { max-width: none; padding: 0; }
+  .hc-body p { font-size: 12pt; line-height: 16pt; margin: 5px 0 1em; text-align: justify; orphans: 3; widows: 3; }
+  .hc-h1 { font-size: 25pt; line-height: 28pt; margin-bottom: 20px; padding: 0 0 5px; border-bottom: 2px solid #000; color: #000; }
+  .hc-h2 { font-size: 18pt; line-height: 24pt; margin-bottom: .25em; padding: 0; border-bottom: 2px solid #000; color: #000; }
+  .hc-h3 { font-size: 14pt; line-height: 20pt; margin: 30px 0 0; color: #000; }
+  .hc-h3, figure, table, ul, ol, dl, .hc-printfooter { font-family: var(--hc-sans, sans-serif); }
+  .hc-h1, .hc-h2, .hc-h3 { break-after: avoid; }
+  ul { list-style-type: square; }
+  li { font-size: 12pt; }
+  table li { font-size: inherit; }
+
+  /* ── ③ 連結：只有外部連結印網址 ─────────────────────────────────────
+     原站：`.mw-parser-output a.external.text::after { content: ' (' attr(href) ')' }`
+     內部 wiki 連結**不印**：它指向同一部百科的另一條目，紙上讀者要的是「這是什麼」不是「去哪」——
+     而條目名本來就寫在連結文字裡。
+     a.external.free（連結文字就是網址）原站選擇器刻意不含 —— 不重印一次。 */
+  a, .hc-wikilink, .hc-ext { color: inherit !important; text-decoration: inherit !important; background: none !important; padding: 0 !important; }
+  .hc-body a:not(.hc-ref a) { border-bottom: 1px solid #aaa; }   /* 原站 .mw-body a:not(.image) —— 紙上用細底線標出「這裡有連結」 */
+  .hc-ext:not(.hc-ext--free)::after {
+    content: " (" attr(href) ")";
+    font-family: var(--hc-sans, sans-serif); font-size: 9pt; color: #444;
+    word-break: break-all; overflow-wrap: break-word;   /* 原站逐字 —— 長網址不撐破版心 */
+  }
+  /* 原站：`a.external.text[href^="//"]::after { content: ' (https:' attr(href) ')' }`
+     —— 協定相對網址在紙上沒有「目前的協定」可以繼承，補上 https:。 */
+  .hc-ext[href^="//"]:not(.hc-ext--free)::after { content: " (https:" attr(href) ")"; }
+  /* 原站 .nourlexpansion：作者明說「這個連結不要展開」 */
+  .hc-nourl .hc-ext::after { content: none; }
+
+  /* 註腳上標：紙上留著（要對到文末的參考資料），但不加底線、不印網址 */
+  .hc-ref a { border-bottom: 0; }
+
+  /* ── ④ 出處：Retrieved from "…&oldid=…" ───────────────────────────────
+     原站 .printfooter：螢幕上 display:none（包在 @media screen，見 components.css），紙上自然出現。
+     🔴 重點是 oldid —— 紙上印的是**那一版**的永久網址，不是會被改掉的條目網址。
+        原站 Vector 2022 把 #footer（含「最後編輯於」）整個藏掉，紙上的出處**只剩這一行**（實測）。 */
+  .hc-printfooter { clear: both; margin-top: 10px; padding-top: 10px; border-top: 3px solid #000; font-size: 10pt; }
+  .hc-printfooter a { border-bottom: 0; word-break: break-all; }
+
+  /* ── ⑥ 分頁與墨水：表格、圖不切；底色拿掉、框改 pt ────────────────── */
+  .hc-table { background: #fff; border: 1pt solid #aaa; font-size: 10pt; break-inside: avoid; }
+  .hc-table th, .hc-table td { border: 1pt solid #aaa; padding: .4em .6em; background: #fff !important; color: #000 !important; }
+  .hc-table caption { padding: 5px; font-size: 10pt; }
+  .hc-table-scroll { overflow: visible; }
+  .hc-figure { background: #fff; border: 1pt solid #ddd; break-inside: avoid; }
+  .hc-figure svg { border-color: #ddd; }
+  .hc-figure figcaption { font-size: 10pt; color: #666; }
+  .hc-pre { background: #fff; color: #000; border: 1pt dashed #000; font-size: 8pt; }
+  blockquote { border-left: 2px solid #000; padding-left: 20px; }
+
+  /* ── 摺疊：紙上展開 ───────────────────────────────────────────────
+     原站 `.mw-parser-output .mw-collapsed … { display: revert !important }`
+     —— 用 revert 不用 block：被收起的可能是 <tr>、<li>、<table>，寫死 block 會把表格列拆成區塊。 */
+  .hc-collapsible[data-collapsed] .hc-collapsible__content { display: revert !important; }
+}

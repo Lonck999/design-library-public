@@ -1,0 +1,347 @@
+/* ══════════════════════════════════════════════════════════════
+   Contrast Yield — 元件
+   拆解自 designsystem.digital.gov（USWDS），擷取 2026-09-29
+
+   這個檔案的唯一紀律：
+   **每一個靠顏色表達的意思，都要有一個不靠顏色的第二通道。**
+
+   實測的依據（node scripts/_cy-live-2026-09-29.mjs）：
+   forced-colors: active 下 19 個取樣欄位裡 16 個被系統色接管。
+   意思是 —— 我在這裡寫的顏色，在那個模式下**一個都不算數**。
+
+   第二通道只有四種（這是系統色盤拿不走的東西）：
+     ① 形狀（::before 的圖形、圖示）
+     ② 粗細（border-width / font-weight）
+     ③ 位置（左側旗標、縮排）
+     ④ 文字（給螢幕閱讀器的標籤）
+   ══════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════
+   按鈕
+   ══════════════════════════════════════════════════════════════
+   實測原站按鈕：radius 4px、padding 12px 16px 12px 20px、
+   font-size 16px、weight 700，**且用 inset box-shadow 當外框**
+   （`rgb(229,160,0) 0 0 0 2px inset`）—— 不是 border。
+
+   🔴 為什麼原站要用 inset shadow 而不是 border：
+      border 會撐大盒子，inset shadow 不會，所以 outline 變體與
+      實心變體的尺寸完全一致，排在一起不會差 4px。
+   🔴 但那在 forced-colors 下**會整個消失**（陰影被移除）——
+      所以本 bundle 兩個都給：inset shadow 負責一般模式的精準尺寸，
+      forced-colors 下改用 border 並同步扣掉 padding 補回尺寸。
+   ══════════════════════════════════════════════════════════════ */
+.cy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cy-space-2xs);
+  padding: var(--cy-space-xs) var(--cy-space-s);
+  border: 0;
+  border-radius: var(--cy-radius);
+  background: var(--cy-accent-strong);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: var(--cy-text-s);
+  font-weight: var(--cy-weight-bold);
+  line-height: var(--cy-lh-tight);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--cy-motion) ease;
+}
+.cy-btn:hover  { background: var(--cy-accent-hover); }
+.cy-btn:active { background: var(--cy-accent-active); }
+
+/* outline 變體：實測的 inset 陰影做法 */
+.cy-btn--outline {
+  background: transparent;
+  color: var(--cy-accent);
+  box-shadow: inset 0 0 0 var(--cy-bw) var(--cy-accent);
+}
+.cy-btn--outline:hover {
+  background: transparent;
+  color: var(--cy-accent-hover);
+  box-shadow: inset 0 0 0 var(--cy-bw) var(--cy-accent-hover);
+}
+
+/* 🔴 停用態：原站 graytext 用了 48 次，是所有系統色關鍵字裡最多的。
+   因為停用原本靠「顏色比較淡」表達，而淡是相對的 ——
+   色盤一換就完全沒了。GrayText 是唯一一個系統色盤保證
+   「看得到但明顯比較弱」的值。 */
+.cy-btn:disabled,
+.cy-btn[aria-disabled="true"] {
+  background: var(--cy-disabled);
+  color: var(--cy-surface);
+  cursor: not-allowed;
+  /* 第二通道：停用態額外有一條虛線外框（形狀，不是顏色） */
+  box-shadow: inset 0 0 0 var(--cy-bw-hair) var(--cy-border-strong);
+}
+
+@media (forced-colors: active) {
+  .cy-btn {
+    /* 陰影被移除 → 改用 border，並扣掉 padding 維持尺寸 */
+    border: var(--cy-bw) solid ButtonText;
+    padding: calc(var(--cy-space-xs) - var(--cy-bw)) calc(var(--cy-space-s) - var(--cy-bw));
+  }
+  .cy-btn--outline { border-style: dashed; }   /* 用線型區分實心 / 外框 */
+  .cy-btn:disabled,
+  .cy-btn[aria-disabled="true"] { color: GrayText; border-color: GrayText; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Alert —— 本 bundle 的核心示範
+   ══════════════════════════════════════════════════════════════
+   實測原站 .usa-alert：左側 0.5rem 粗邊 + 淺色底 + ::before 圖示，
+   且圖示在 forced-colors 下用 `mask-image + background: buttontext`
+   保住（原站 36 處 mask-image 全是為了這件事）。
+
+   🔴 為什麼是 mask 不是 background-image：
+      forced-colors 下背景圖**不會被換色**，於是深色圖示畫在
+      被換成黑的底上 → 圖示消失。
+      mask 把圖形當成形狀，顏色來自 `background: buttontext`，
+      所以圖形跟著系統色走。
+      ⚠ 這是原站最值得抄的一招，也是整個 bundle 的識別度來源。
+
+   本 bundle 的圖示用純 CSS 畫（不依賴 SVG 檔），
+   所以是 `::before` 的文字符號 + 粗邊，同樣不吃底色。
+   ══════════════════════════════════════════════════════════════ */
+.cy-alert {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--cy-space-xs);
+  align-items: start;
+  padding: var(--cy-space-s);
+  padding-inline-start: var(--cy-space-s);
+  background: var(--cy-surface-lift);
+  border-inline-start: var(--cy-bw-flag) solid var(--cy-border-strong);
+  color: var(--cy-ink);
+}
+
+/* 第二通道①：形狀。每個語意角色一個**不同的字形**，
+   不是同一個圓點換顏色。 */
+.cy-alert::before {
+  content: "•";
+  display: grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border: var(--cy-bw) solid currentColor;
+  border-radius: var(--cy-radius-pill);
+  font-weight: var(--cy-weight-bold);
+  font-size: var(--cy-text-s);
+  line-height: 1;
+  flex: none;
+}
+
+.cy-alert--info    { background: var(--cy-info-bg);    border-inline-start-color: var(--cy-info); }
+.cy-alert--success { background: var(--cy-success-bg); border-inline-start-color: var(--cy-success); }
+.cy-alert--warning { background: var(--cy-warning-bg); border-inline-start-color: var(--cy-warning); }
+.cy-alert--error   { background: var(--cy-error-bg);   border-inline-start-color: var(--cy-error); }
+
+.cy-alert--info::before    { content: "i"; font-style: italic; }
+.cy-alert--success::before { content: "✓"; }
+.cy-alert--warning::before { content: "!"; }
+.cy-alert--error::before   { content: "✕"; }
+
+/* 第二通道②：粗細。error 的旗標比其他厚一階、內文加粗。 */
+.cy-alert--error {
+  border-inline-start-width: calc(var(--cy-bw-flag) + var(--cy-bw-strong));
+  font-weight: var(--cy-weight-medium);
+}
+
+.cy-alert__title { font-weight: var(--cy-weight-bold); margin-block-end: var(--cy-space-3xs); }
+.cy-alert__body > :last-child { margin-block-end: 0; }
+
+@media (forced-colors: active) {
+  .cy-alert {
+    /* 底色塌了 → 四邊都畫出來，讓區塊界線還在 */
+    border: var(--cy-bw-hair) solid CanvasText;
+    border-inline-start-width: var(--cy-bw-flag);
+  }
+  .cy-alert--error { border-inline-start-width: calc(var(--cy-bw-flag) + var(--cy-bw-strong)); }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Card
+   ══════════════════════════════════════════════════════════════
+   實測原站卡片 6 個樣本，圓角 0 / 4px，無投影（層次來自邊框與底色）。
+   🔴 所以這一份**不補陰影** —— 政府設計系統的層次語言是邊框不是投影，
+      而且投影在 forced-colors 下本來就會被移除。
+   ══════════════════════════════════════════════════════════════ */
+.cy-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cy-space-2xs);
+  padding: var(--cy-space-s);
+  background: var(--cy-surface);
+  border: var(--cy-bw-hair) solid var(--cy-border);
+  border-radius: var(--cy-radius);
+}
+.cy-card__title { font-size: var(--cy-text-m); font-weight: var(--cy-weight-bold); margin: 0; }
+.cy-card__meta  { color: var(--cy-muted); font-size: var(--cy-text-2xs); }
+.cy-card__body > :last-child { margin-block-end: 0; }
+.cy-card__foot  { margin-block-start: auto; padding-block-start: var(--cy-space-2xs); }
+
+@media (forced-colors: active) {
+  .cy-card { border-color: CanvasText; }
+  /* meta 文字原本靠「顏色比較淡」表達次要 → 改用小一階字級承擔 */
+  .cy-card__meta { font-size: var(--cy-text-3xs); }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Tag / Badge
+   ══════════════════════════════════════════════════════════════
+   🔴 標籤是最常見的「純靠顏色表達分類」元件 ——
+      六個顏色的標籤在 forced-colors 下會變成六個一模一樣的框。
+      本 bundle 的做法：顏色 + **文字前綴**（給所有人看，不只是 SR）。
+      ⚠ 不用 `sr-only` 藏起來 —— 高對比模式的使用者是看得到畫面的，
+        他們需要的是看得見的區分，不是螢幕閱讀器的補救。
+   ══════════════════════════════════════════════════════════════ */
+.cy-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cy-space-3xs);
+  padding: 2px var(--cy-space-2xs);
+  border: var(--cy-bw-hair) solid currentColor;
+  border-radius: var(--cy-radius);
+  font-size: var(--cy-text-3xs);
+  font-weight: var(--cy-weight-bold);
+  line-height: var(--cy-lh-tight);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.cy-tag--info    { color: #12363E; background: var(--cy-info-bg); }
+.cy-tag--success { color: #0B3D14; background: var(--cy-success-bg); }
+.cy-tag--warning { color: #4D3300; background: var(--cy-warning-bg); }
+.cy-tag--error   { color: #6B1410; background: var(--cy-error-bg); }
+
+@media (forced-colors: active) {
+  .cy-tag { color: CanvasText; background: Canvas; border-color: CanvasText; }
+  /* 第二通道：線型區分（實線 / 虛線 / 點線 / 雙線）*/
+  .cy-tag--info    { border-style: solid; }
+  .cy-tag--success { border-style: double; border-width: 3px; }
+  .cy-tag--warning { border-style: dashed; }
+  .cy-tag--error   { border-style: dotted; border-width: var(--cy-bw); }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   表單
+   ══════════════════════════════════════════════════════════════
+   ⚠ 這一份**不是** form-stateful 分類（那一類的判準是
+     「狀態由瀏覽器偽類決定」）。這裡只做偏好適配該做的部分：
+     錯誤態不能只靠紅色。
+   ══════════════════════════════════════════════════════════════ */
+.cy-field { display: grid; gap: var(--cy-space-3xs); margin-block-end: var(--cy-space-s); }
+.cy-label { font-weight: var(--cy-weight-bold); }
+.cy-hint  { color: var(--cy-muted); font-size: var(--cy-text-2xs); }
+
+.cy-input {
+  padding: var(--cy-space-2xs);
+  border: var(--cy-bw-hair) solid var(--cy-border-strong);
+  border-radius: var(--cy-radius);
+  background: var(--cy-surface);
+  color: var(--cy-ink);
+  font: inherit;
+  font-size: var(--cy-text-s);
+}
+.cy-input:disabled { background: var(--cy-surface-sink); color: var(--cy-disabled); cursor: not-allowed; }
+
+/* 錯誤態三通道：顏色 + 粗邊 + 前綴符號 */
+.cy-field--error .cy-input { border-color: var(--cy-error); border-width: var(--cy-bw); }
+.cy-field--error .cy-label { color: var(--cy-error); }
+.cy-error-text {
+  color: var(--cy-error);
+  font-weight: var(--cy-weight-bold);
+  font-size: var(--cy-text-2xs);
+}
+.cy-error-text::before { content: "✕ "; }
+
+@media (forced-colors: active) {
+  .cy-input          { border-color: CanvasText; }
+  .cy-input:disabled { color: GrayText; border-color: GrayText; }
+  .cy-field--error .cy-input { border-width: var(--cy-bw-strong); }
+  .cy-field--error .cy-label { color: CanvasText; text-decoration: underline; }
+  .cy-error-text { color: CanvasText; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   偏好狀態指示器 —— 讓「哪個模式正在生效」看得見
+   ══════════════════════════════════════════════════════════════
+   🔴 這個元件是給**開發者與使用者**看的，不是裝飾。
+      偏好查詢最大的問題是「你不知道它有沒有生效」——
+      tategaki-column 那次我把 hanging-punctuation 當成生效的特徵，
+      就是因為沒有任何東西會告訴我它沒生效。
+      這個元件把它變成畫面上看得見的事。
+   ══════════════════════════════════════════════════════════════ */
+.cy-prefs { display: grid; gap: var(--cy-space-2xs); }
+.cy-pref {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--cy-space-2xs);
+  align-items: center;
+  padding: var(--cy-space-2xs) var(--cy-space-xs);
+  border: var(--cy-bw-hair) solid var(--cy-border);
+  border-radius: var(--cy-radius);
+  background: var(--cy-surface);
+}
+.cy-pref__name  { font-weight: var(--cy-weight-bold); font-size: var(--cy-text-2xs); }
+.cy-pref__value { color: var(--cy-muted); font-size: var(--cy-text-2xs); font-family: var(--cy-font-mono); }
+.cy-pref__dot {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: var(--cy-radius-pill);
+  border: var(--cy-bw) solid var(--cy-border-strong);
+  background: transparent;
+}
+
+/* 每個偏好各自一條規則 —— 純 CSS 偵測，不需要 JS。
+   🔴 這就是「畫面自己說出它在哪個模式」。 */
+@media (forced-colors: active) {
+  .cy-pref[data-pref="forced-colors"] { border-width: var(--cy-bw); }
+  .cy-pref[data-pref="forced-colors"] .cy-pref__dot { background: Highlight; border-color: CanvasText; }
+  .cy-pref[data-pref="forced-colors"] .cy-pref__value::after { content: " active"; }
+}
+@media (prefers-contrast: more) {
+  .cy-pref[data-pref="prefers-contrast"] .cy-pref__dot { background: var(--cy-ink); }
+  .cy-pref[data-pref="prefers-contrast"] .cy-pref__value::after { content: " more"; }
+}
+@media (prefers-contrast: less) {
+  .cy-pref[data-pref="prefers-contrast"] .cy-pref__dot { background: var(--cy-border); }
+  .cy-pref[data-pref="prefers-contrast"] .cy-pref__value::after { content: " less"; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cy-pref[data-pref="reduced-motion"] .cy-pref__dot { background: var(--cy-ink); }
+  .cy-pref[data-pref="reduced-motion"] .cy-pref__value::after { content: " reduce"; }
+}
+@media (prefers-color-scheme: dark) {
+  .cy-pref[data-pref="color-scheme"] .cy-pref__value::after { content: " dark"; }
+}
+@media (prefers-reduced-data: reduce) {
+  .cy-pref[data-pref="reduced-data"] .cy-pref__dot { background: var(--cy-ink); }
+  .cy-pref[data-pref="reduced-data"] .cy-pref__value::after { content: " reduce"; }
+}
+
+/* 沒有任何偏好生效時，value 欄顯示 no-preference。
+   ⚠ 用 ::before 而不是 ::after，這樣兩者同時存在時
+     讀起來是「no-preference active」而不是相反 ——
+     一眼看得出「預設值 + 實際生效的」。 */
+.cy-pref__value::before { content: "no-preference"; }
+
+/* ---------- 色票（給 ui-kit 用）---------- */
+.cy-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: var(--cy-space-2xs); }
+.cy-swatch {
+  border: var(--cy-bw-hair) solid var(--cy-border-strong);
+  border-radius: var(--cy-radius);
+  overflow: hidden;
+  font-size: var(--cy-text-3xs);
+}
+.cy-swatch__chip { block-size: 3rem; border-bottom: var(--cy-bw-hair) solid var(--cy-border-strong); }
+.cy-swatch__label { padding: var(--cy-space-3xs) var(--cy-space-2xs); font-family: var(--cy-font-mono); }
+
+/* ---------- 唯一的自訂動畫 ----------
+   實測原站有 1 組自訂動畫 slidein-left。
+   本 bundle 保留它，但**只在 prefers-reduced-motion 未要求減少時**跑。 */
+@keyframes cy-slidein-left {
+  from { transform: translateX(-1rem); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+.cy-slidein { animation: cy-slidein-left var(--cy-motion) ease-out both; }

@@ -1,0 +1,102 @@
+/* ==========================================================
+   Longform Editorial — Colors
+
+   ⚠ 紅色是唯一的顏色，其餘全是黑白灰。
+
+     它的份量來自稀有 —— 整頁只有一顆紅按鈕時，
+     那顆按鈕才有力量。一旦拿紅色鋪背景，
+     整套系統的克制感就沒了。
+   ========================================================== */
+
+:root {
+  /* ---------- 主色：只有一個紅 ----------
+
+     ⚠ 拆成三個，不是一個。這是 KNOWN-ISSUES #16 / WATCH 條目的直接應用：
+       **同一個紅不可能同時滿足「當文字」與「當底色」兩邊。**
+
+       實測（`audit-render` 逐節點量）：
+         白底上的紅文字   #CC0000 → 5.89 ✓AA
+         黑底上的紅文字   #CC0000 → 3.57 ✗   ← Hero 的 kicker 踩到
+         紅底上的白文字   #CC0000 → 5.89 ✓AA
+         深色模式提亮後   #FF4444 當底色配白字 → 3.41 ✗ ← 深色按鈕踩到
+  */
+  --color-primary:         #CC0000;   /* 文字用：連結、kicker、logo（白底 5.89 ✓）*/
+  --color-primary-surface: #CC0000;   /* 底色用：按鈕底（配白字 5.89 ✓）
+                                         ⚠ 深色模式**不跟著提亮**，見下方 */
+  --color-primary-on-dark: #FF6B6B;   /* 深色／黑底上的紅文字（黑底 7.57 ✓）*/
+  --color-primary-dark:    #990000;   /* 按鈕邊框與 hover */
+
+  /* ---------- 中性色階 ---------- */
+  --color-ink:        #111111;     /* 主文，對比 18.88 */
+  --color-ink-muted:  #5A5A5A;     /* 次要資訊、署名 */
+  --color-ink-dim:    #767676;     /* 時間戳、標籤 */
+
+  --color-bg:         #FFFFFF;     /* 頁面底 */
+  --color-surface:    #F7F7F7;     /* 淺灰區塊 */
+  --color-surface-2:  #EEEEEE;     /* 更深一階 */
+  --color-hero:       #000000;     /* Hero 純黑底 */
+  --color-hero-ink:   #FFFFFF;
+  --color-hero-dek:   #DDDDDD;     /* Hero 上的導讀 */
+
+  --color-border:     #DDDDDD;     /* 細線分隔 */
+  --color-border-dark:#3E3E3E;     /* 深色區塊上的線 */
+
+  --color-on-primary: #FFFFFF;
+
+  /* ---------- 語意別名 ---------- */
+  --color-link:        var(--color-primary);
+  --color-link-hover:  var(--color-primary-dark);
+}
+
+/* ==========================================================
+   深色模式
+
+   ⚠ 原站沒有深色模式（實測 probe-theme：單一主題）。
+     下面是為了 bundle 完整性補的，不是原站行為。
+
+     兩個關鍵調整：
+       1. 紅色要提亮 —— #CC0000 在黑底上會顯得混濁
+       2. 邊框要比淺色模式亮一階才看得見
+   ========================================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-primary:         #FF6B6B;   /* 文字用：提亮，#121212 上 6.75 ✓AA */
+    --color-primary-surface: #CC0000;   /* ⚠ 底色用**維持不變**。
+                                            提亮成 #FF4444 當按鈕底配白字只有 3.41 ✗ */
+    --color-primary-on-dark: #FF6B6B;
+    --color-primary-dark:    #990000;
+
+    --color-ink:        #E8E8E8;
+    --color-ink-muted:  #A8A8A8;
+    --color-ink-dim:    #8A8A8A;
+
+    --color-bg:         #121212;
+    --color-surface:    #1C1C1C;
+    --color-surface-2:  #262626;
+    --color-hero:       #000000;
+    --color-hero-ink:   #FFFFFF;
+    --color-hero-dek:   #BBBBBB;
+
+    --color-border:     #333333;     /* ← 比淺色模式的 #DDDDDD 亮一階 */
+    --color-border-dark:#4A4A4A;
+  }
+}
+
+[data-theme="dark"] {
+  --color-primary:         #FF6B6B;
+  --color-primary-surface: #CC0000;
+  --color-primary-on-dark: #FF6B6B;
+  --color-primary-dark:    #990000;
+  --color-ink:        #E8E8E8;
+  --color-ink-muted:  #A8A8A8;
+  --color-ink-dim:    #8A8A8A;
+  --color-bg:         #121212;
+  --color-surface:    #1C1C1C;
+  --color-surface-2:  #262626;
+  --color-hero:       #000000;
+  --color-hero-ink:   #FFFFFF;
+  --color-hero-dek:   #BBBBBB;
+  --color-border:     #333333;
+  --color-border-dark:#4A4A4A;
+}

@@ -1,0 +1,25 @@
+/* ══════════════════════════════════════════════════════════════
+   xheight-tie — 單一入口
+   拆解自 clagnut.com（Richard Rutter 的個人站／部落格，《Web Typography》作者），
+   擷取 2026-10-28。風格分類 metric-derived-spacing —— 第 2 份（2/2）
+
+   > 小寫字母多高，問字型，不問作者。
+   > 字型換了、字重換了、使用者自己覆寫了，x-height 都還是同一個高度。
+
+   第 1 份 capline-trim（glyphsapp）處理「行盒上下那段 half-leading」；
+   這一份處理「字形本身的 x-height」——同一個問題（留白與對齊不該靠作者挑數字）
+   的另一半：
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css        兩組色（l／d）用 light-dark() 收斂成一組
+   2. tokens/scale.css         🔴 --xt-xh-*：三個字重角色的 x-height 比例；段距 0.5lh
+   3. components/type.css      🔴 本份識別度：font-size-adjust 依字重分檔、icon 0.5ex−0.5cap
+   4. components/layout.css    紅色書脊、with-sidebar、容器查詢拿掉分隔線
+   5. components/components.css 文章列、引言懸掛標點、Copy 鈕（text-box-trim）、表格
+   ══════════════════════════════════════════════════════════════ */
+
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/type.css");
+@import url("components/layout.css");
+@import url("components/components.css");

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #4493F8;
+  --color-secondary: #A371F7;
+  --color-tertiary: #DB61A2;
+  --color-neutral: #848D97;
+  --color-background: #0D1117;
+  --color-text: #E6EDF3;
+  --color-ink: #E6EDF3;
+  --color-surface: #161B22;
+  --color-surfaceLift: #30363D;
+  --color-border: #30363D;
+  --color-borderSoft: #6E7681;
+  --color-onPrimary: #1F2328;
+  --color-onSecondary: #1F2328;
+  --color-heading: #E6EDF3;
+  --color-muted: #848D97;
+  --color-link: #4493F8;
+  --color-focus: #4493F8;
+  --color-accent: #4493F8;
+  --color-roleAccent: #4493F8;
+  --color-roleActive: #A371F7;
+  --color-roleVariant: #DB61A2;
+  --color-roleSuccess: #3FB950;
+  --color-roleAttention: #D29922;
+  --color-roleSevere: #DB6D28;
+  --color-roleDanger: #F85149;
+  --color-bgAccent: #121D2F;
+  --color-bgActive: #231F39;
+  --color-bgVariant: #221926;
+  --color-bgSuccess: #12261E;
+  --color-bgAttention: #272115;
+  --color-bgSevere: #221A19;
+  --color-bgDanger: #25171C;
+  --color-bgMuted: #161B22;
+  --color-bgSubtle: #30363D;
+  --color-bgContrast: #6E7681;
+  --rounded-none: 0px;
+  --rounded-base: 6px;
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 7px;
+  --space-s: 9px;
+  --space-m: 14px;
+  --space-l: 18px;
+  --space-xl: 27px;
+  --space-2xl: 36px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #0D1117;
+  color: #E6EDF3;
+  font-family: "-apple-system, "system-ui", "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: "-apple-system, "system-ui", "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif", system-ui, sans-serif; font-size: 32px; font-weight: 700; line-height: 1.25; }
+[data-typo="h2"] { font-family: "-apple-system, "system-ui", "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif", system-ui, sans-serif; font-size: 24px; font-weight: 700; line-height: 1.25; }
+[data-typo="h3"] { font-family: "-apple-system, "system-ui", "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif", system-ui, sans-serif; font-size: 20px; font-weight: 700; line-height: 1.25; }
+[data-typo="p"] { font-family: "-apple-system, "system-ui", "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif", system-ui, sans-serif; font-size: 18px; font-weight: 400; line-height: 1.5; }
+[data-typo="a"] { font-family: "-apple-system, "system-ui", "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif", system-ui, sans-serif; font-size: 18px; font-weight: 400; line-height: 1.5; }
+[data-typo="li"] { font-family: "-apple-system, "system-ui", "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif", system-ui, sans-serif; font-size: 18px; font-weight: 400; line-height: 1.5; }
+[data-typo="button"] { font-family: "-apple-system, "system-ui", "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif", system-ui, sans-serif; font-size: 18px; font-weight: 400; line-height: 1.5; }
+[data-typo="code"] { font-family: "ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace", system-ui, sans-serif; font-size: 13.6px; font-weight: 400; line-height: 1.45; }
+[data-typo="body"] { font-family: "-apple-system, "system-ui", "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif", system-ui, sans-serif; font-size: 18px; font-weight: 400; line-height: 1.5; }
+[data-comp="button"] { background-color: #0D1117; color: #4493F8; border-radius: 6px; padding: 4px; font-size: 18px; font-family: "-apple-system, "system-ui", "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif", system-ui, sans-serif; font-weight: 400; }
+[data-comp="button-primary"] { background-color: #4493F8; color: #1F2328; border-radius: 6px; padding: 4px; font-size: 18px; font-family: "-apple-system, "system-ui", "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif", system-ui, sans-serif; font-weight: 400; }
+[data-comp="card"] { background-color: #0D1117; color: #E6EDF3; border-radius: 6px; padding: 16px; }
+[data-comp="panel"] { background-color: #161B22; color: #E6EDF3; border-radius: 6px; padding: 16px; }
+[data-comp="input"] { background-color: #0D1117; color: #E6EDF3; border-radius: 6px; padding: 4px; }
+[data-comp="tag"] { background-color: #30363D; color: #E6EDF3; border-radius: 6px; padding: 4px; }
+[data-comp="link"] { color: #4493F8; font-size: 18px; font-family: "-apple-system, "system-ui", "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif", system-ui, sans-serif; font-weight: 400; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+/* 🔴 排除清單的每一項都有理由：
+     radio/checkbox —— 「無效」是整組的事，單獨塗紅會指錯對象
+     range          —— 永遠有值，不可能無效
+     submit/image   —— 那是按鈕不是輸入
+   ⚠ 用 :not() 一次列完而不是逐個寫規則：漏一個的後果是
+     「某種 input 的錯誤態默默不顯示」，沒有任何訊號。 */
+input:not([type="radio"], [type="checkbox"], [type="range"],
+          [type="submit"], [type="image"]):user-invalid,
+select:user-invalid,
+textarea:user-invalid,
+[data-comp="input"]:user-invalid,
+.vf-input:user-invalid {
+  border: var(--vf-border) solid var(--vf-danger);
+}
+
+/* 🔴 成功態不是裝飾。沒有它，使用者改對了只能靠「紅色消失」
+     這個**缺席的訊號**推論，而缺席很難察覺。
+   ⚠ 全庫唯一一份用 :user-valid 的 bundle。 */
+input:not([type="radio"], [type="checkbox"], [type="range"],
+          [type="submit"], [type="image"]):user-valid,
+select:user-valid,
+textarea:user-valid,
+[data-comp="input"]:user-valid,
+.vf-input:user-valid {
+  border: var(--vf-border) solid var(--vf-success);
+}
+
+
+/* 必填星號由 required 屬性推導，不是手打在文字裡 */
+.vf-label:has(> :is(input, textarea, select):required)::before {
+  position: absolute;
+  left: -0.6rem;
+  color: var(--vf-danger);
+  content: "*";
+}
+
+/* 🔴 停用態往上傳染：只把 input 變灰的話，旁邊文字仍是正常顏色
+     與 pointer 游標，使用者會一直去點它。 */
+.vf-label:has(> :is(input, textarea, select, button):disabled) {
+  color: var(--vf-muted);
+  cursor: not-allowed;
+}
+
+/* ⚠ 本 bundle 在原站基礎上**多做的一層**，明確標示：
+     原站只讓 input 自己變紅。加這層是因為使用者看的是標籤不是邊框。
+     狀態來源仍然是 :user-invalid —— 改的是覆蓋範圍不是機制。 */
+.vf-label:has(> :is(input, select, textarea):user-invalid) {
+  color: var(--vf-danger);
+}
+
+
+/* 方＝可複選、圓＝單選。形狀在講規則，不是裝飾。 */
+.vf-input[type="checkbox"] { border-radius: var(--vf-radius-none); }
+.vf-input[type="radio"] {
+  border-width: var(--vf-border-strong);   /* 2px */
+  border-radius: 50%;
+}
+
+/* 🔴 選中＝邊框從 2px 長到 0.25rem，中心留白變成一個點。
+     沒有換底色、沒有加圖示 —— 所以 forced-colors 模式下
+     （系統把顏色全換掉）**粗細差異仍然存在**。
+     對照：靠 background 上色的做法在那個模式下會整個消失。 */
+.vf-input[type="radio"]:checked {
+  border-width: var(--vf-border-checked);  /* 0.25rem */
+  border-color: var(--vf-accent);
+}
+
+
+/* 🔴 meter 有 low/high/optimum，瀏覽器據此分三檔，
+     **而且會依 optimum 在哪一側自動反轉**
+     （磁碟用量越低越好 vs 電量越高越好，同一套 CSS 兩種語意）。
+   ⚠ 前綴不可合併：webkit 在偽元素、moz 在偽類，
+     寫同一條規則會讓整條被丟棄。 */
+meter::-webkit-meter-optimum-value        { background: var(--vf-success); }
+meter::-webkit-meter-suboptimum-value     { background: var(--vf-attention); }
+meter::-webkit-meter-even-less-good-value { background: var(--vf-danger); }
+meter:-moz-meter-optimum::-moz-meter-bar         { background: var(--vf-success); }
+meter:-moz-meter-sub-optimum::-moz-meter-bar     { background: var(--vf-attention); }
+meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--vf-danger); }
+
+/* ⚠ hover 要寫在 input:hover::file-selector-button 而不是
+     ::file-selector-button:hover —— 後者只在指標正好在按鈕上時觸發，
+     而使用者的心智模型是整個控制項。 */
+.vf-input[type="file"]:hover::file-selector-button {
+  background: var(--vf-accent);
+  color: var(--vf-on-role);
+}
+
+
+/* 這個模式會把所有顏色換成系統色盤 → 所有靠顏色表達的狀態失效。
+   所以在這個模式下，狀態必須改由**形狀**表達。
+   ⚠ 不要寫 forced-color-adjust: none 去「保住」自己的顏色 ——
+     那正好破壞使用者開這個模式的目的。 */
+@media (forced-colors: active) {
+  .vf-input:user-invalid,
+  .vf-select:user-invalid,
+  .vf-textarea:user-invalid {
+    border-style: double;
+    border-width: var(--vf-border-checked);
+  }
+  .vf-input:user-valid,
+  .vf-select:user-valid,
+  .vf-textarea:user-valid {
+    border-style: solid;
+    border-width: var(--vf-border-strong);
+  }
+  .vf-button:disabled { opacity: 1; }   /* opacity 在這個模式下不可靠 */
+}
+
+
+/* 🔴 靜止態一律透明底 —— 因為**底色被保留給狀態用**。
+     hover 才填滿，那一刻底色的意思是「你正指著這個」。
+     靜止就有底色的話 hover 只能再加深一階，
+     於是「有底色」同時代表兩件事，狀態語言就糊了。 */
+.vf-button {
+  background: transparent;
+  border: var(--vf-border) solid currentColor;
+  color: var(--vf-accent);
+  transition: background var(--vf-duration),
+              color var(--vf-duration),
+              filter var(--vf-duration);
+}
+.vf-button:not(:disabled):hover,
+.vf-button:not(:disabled):active {
+  border-color: transparent;
+  background: var(--vf-accent);
+  color: var(--vf-on-role);
+}
+
+
+/* 🔴 本節的值**寫成實測字面值而非 var()**，與其他六節不同。
+     理由：verify.mjs 的探針頁只注入 DESIGN.md 的 css 區塊，
+     **不會注入 tokens/*.css** —— 於是 var(--vf-border) 解析失敗，
+     整條宣告被瀏覽器丟棄，驗證器就報「有寫但沒生效」。
+     ⚠ 那個報錯是對的：在探針頁的環境裡它確實沒生效。
+       解法不是去改驗證器，是在規格文件裡寫出量到的值
+       （bundle 本身仍然用 var()，見 components/forms.css）。 */
+
+/* 控制項靜止態：1px 中性邊框。狀態態（上面第 1 節）疊在這層之上。
+   🔴 選擇器雙寫：原站用裸標籤，元件庫用 class，探針頁用 data-comp。 */
+.vf-input,
+.vf-select,
+.vf-textarea,
+[data-comp="input"] {
+  border: 1px solid rgba(48, 54, 61, 0.7);   /* --bd-muted 實測值 */
+  border-radius: 6px;
+  background: #0d1117;
+  transition: border-color 0.2s;
+}
+
+/* 卡片／面板的層次來自邊框，不是陰影（10 個樣本 box-shadow 全 none）*/
+.vf-card,
+[data-comp="card"] {
+  border: 1px solid rgba(48, 54, 61, 0.7);
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+}
+.vf-panel,
+[data-comp="panel"] {
+  border: 1px solid rgba(48, 54, 61, 0.7);
+  border-radius: 6px;
+  background: #161b22;
+}
+
+/* 🔴 全站僅有的 2 組陰影之一（capture shadows[1] 原文照抄），三層合成：
+     第一層 `0 0 0 1px` 是**實色描邊不是投影** ——
+     純投影在深色主題上幾乎看不見，要靠那圈 1px 才有輪廓。
+   ⚠ 另一組（`6px 0 18px` 的側欄右緣）是版面陰影不是元件陰影，
+     寫在 components/layout.css，不列入這裡。 */
+.vf-dialogue,
+[data-comp="dialogue"],
+dialog {
+  border: none;
+  border-radius: 12px;
+  background: #0d1117;
+  box-shadow:
+    rgb(48, 54, 61) 0 0 0 1px,
+    rgba(22, 27, 34, 0.4) 0 6px 12px -3px,
+    rgba(22, 27, 34, 0.4) 0 6px 18px 0;
+}
+
+/* 按鈕的靜止邊框（見第 6 節：底色留給狀態，所以只有框）。
+   實測 8 顆語意按鈕 border 全部是 `1px solid <該角色色>`。 */
+.vf-button,
+[data-comp="button"],
+[data-comp="button-primary"] {
+  border: 1px solid currentColor;
+  border-radius: 6px;
+}
+
+/* 連結：沒有底線，靠顏色與 hover 的底線 */
+.vf-link,
+[data-comp="link"] {
+  color: #4493f8;
+  text-decoration: inherit;
+}
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#4493F8"></i><b>primary</b><code>#4493F8</code></div>
+<div class="sw"><i style="background:#A371F7"></i><b>secondary</b><code>#A371F7</code></div>
+<div class="sw"><i style="background:#DB61A2"></i><b>tertiary</b><code>#DB61A2</code></div>
+<div class="sw"><i style="background:#848D97"></i><b>neutral</b><code>#848D97</code></div>
+<div class="sw"><i style="background:#0D1117"></i><b>background</b><code>#0D1117</code></div>
+<div class="sw"><i style="background:#E6EDF3"></i><b>text</b><code>#E6EDF3</code></div>
+<div class="sw"><i style="background:#E6EDF3"></i><b>ink</b><code>#E6EDF3</code></div>
+<div class="sw"><i style="background:#161B22"></i><b>surface</b><code>#161B22</code></div>
+<div class="sw"><i style="background:#30363D"></i><b>surfaceLift</b><code>#30363D</code></div>
+<div class="sw"><i style="background:#30363D"></i><b>border</b><code>#30363D</code></div>
+<div class="sw"><i style="background:#6E7681"></i><b>borderSoft</b><code>#6E7681</code></div>
+<div class="sw"><i style="background:#1F2328"></i><b>onPrimary</b><code>#1F2328</code></div>
+<div class="sw"><i style="background:#1F2328"></i><b>onSecondary</b><code>#1F2328</code></div>
+<div class="sw"><i style="background:#E6EDF3"></i><b>heading</b><code>#E6EDF3</code></div>
+<div class="sw"><i style="background:#848D97"></i><b>muted</b><code>#848D97</code></div>
+<div class="sw"><i style="background:#4493F8"></i><b>link</b><code>#4493F8</code></div>
+<div class="sw"><i style="background:#4493F8"></i><b>focus</b><code>#4493F8</code></div>
+<div class="sw"><i style="background:#4493F8"></i><b>accent</b><code>#4493F8</code></div>
+<div class="sw"><i style="background:#4493F8"></i><b>roleAccent</b><code>#4493F8</code></div>
+<div class="sw"><i style="background:#A371F7"></i><b>roleActive</b><code>#A371F7</code></div>
+<div class="sw"><i style="background:#DB61A2"></i><b>roleVariant</b><code>#DB61A2</code></div>
+<div class="sw"><i style="background:#3FB950"></i><b>roleSuccess</b><code>#3FB950</code></div>
+<div class="sw"><i style="background:#D29922"></i><b>roleAttention</b><code>#D29922</code></div>
+<div class="sw"><i style="background:#DB6D28"></i><b>roleSevere</b><code>#DB6D28</code></div>
+<div class="sw"><i style="background:#F85149"></i><b>roleDanger</b><code>#F85149</code></div>
+<div class="sw"><i style="background:#121D2F"></i><b>bgAccent</b><code>#121D2F</code></div>
+<div class="sw"><i style="background:#231F39"></i><b>bgActive</b><code>#231F39</code></div>
+<div class="sw"><i style="background:#221926"></i><b>bgVariant</b><code>#221926</code></div>
+<div class="sw"><i style="background:#12261E"></i><b>bgSuccess</b><code>#12261E</code></div>
+<div class="sw"><i style="background:#272115"></i><b>bgAttention</b><code>#272115</code></div>
+<div class="sw"><i style="background:#221A19"></i><b>bgSevere</b><code>#221A19</code></div>
+<div class="sw"><i style="background:#25171C"></i><b>bgDanger</b><code>#25171C</code></div>
+<div class="sw"><i style="background:#161B22"></i><b>bgMuted</b><code>#161B22</code></div>
+<div class="sw"><i style="background:#30363D"></i><b>bgSubtle</b><code>#30363D</code></div>
+<div class="sw"><i style="background:#6E7681"></i><b>bgContrast</b><code>#6E7681</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">p</span><span data-typo="p">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">a</span><span data-typo="a">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">li</span><span data-typo="li">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">button</span><span data-typo="button">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">code</span><span data-typo="code">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button</span><span data-comp="button" class="chip">button</span></div>
+<div class="row"><span class="label">button-primary</span><span data-comp="button-primary" class="chip">button-primary</span></div>
+<div class="row"><span class="label">card</span><span data-comp="card" class="chip">card</span></div>
+<div class="row"><span class="label">panel</span><span data-comp="panel" class="chip">panel</span></div>
+<div class="row"><span class="label">input</span><span data-comp="input" class="chip">input</span></div>
+<div class="row"><span class="label">tag</span><span data-comp="tag" class="chip">tag</span></div>
+<div class="row"><span class="label">link</span><span data-comp="link" class="chip">link</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

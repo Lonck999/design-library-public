@@ -1,0 +1,150 @@
+/* ==========================================================
+   Doodle Frame Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → spacing → typography
+     （typography 用到 spacing 的 --df-space-* 與 colors 的 --df-ink）
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/typography.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { max-width: 100%; }
+
+body {
+  margin: 0;
+  background-color: var(--df-paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- 連結 ----------
+   實測 a 是 #0B74D5，非繼承色。手繪風保留了「連結是藍的」這個
+   最原始的網頁慣例 —— 這跟整體「不正式」的調性是一致的。
+
+   🔴 底線是「畫出來的」，不是 text-decoration。
+
+   原站把 text-decoration 關掉，改用**四道不同角度的 linear-gradient**
+   疊在一起，再用 background-size: 4px 3px + repeat-x 平鋪：
+
+     5deg / 165deg / 165deg / 15deg —— 四道斜線的角度與停駐點都不同，
+     疊起來就是一條「上下抖動、粗細不均」的手畫線。
+     平鋪單位只有 4px 寬，所以每 4px 就重複一次抖動，
+     肉眼看到的是連續但不規則的筆跡。
+
+   background-position: 0 90% 把它壓在文字底部。
+
+   ⚠️ 換成 text-decoration: underline 或 border-bottom 會得到
+      一條完美的直線 —— 那是這套風格最容易露餡的地方，
+      因為連結在頁面上出現的次數遠多於按鈕。 */
+a {
+  color: var(--df-secondary);
+  text-decoration: none;
+  background-image:
+    linear-gradient(5deg,   transparent 65%, var(--df-secondary) 80%, transparent 90%),
+    linear-gradient(165deg, transparent 5%,  var(--df-secondary) 15%, transparent 25%),
+    linear-gradient(165deg, transparent 45%, var(--df-secondary) 55%, transparent 65%),
+    linear-gradient(15deg,  transparent 25%, var(--df-secondary) 35%, transparent 50%);
+  background-position: 0 90%;
+  background-repeat: repeat-x;
+  background-size: 4px 3px;
+  transition: var(--df-transition);
+}
+a:hover { color: var(--df-secondary-text); }
+
+/* ---------- 焦點 ----------
+   🔴 原站 :focus 只換 border-color 成藍色，沒有 outline。
+      那對鍵盤使用者太弱（框色變化在手繪歪邊上很難察覺），
+      本 bundle 在保留原站藍框的同時補上 outline。
+      這是刻意的偏離，不是拆解失誤。 */
+:focus-visible {
+  outline: var(--df-border-width) solid var(--df-secondary);
+  outline-offset: 3px;
+}
+
+/* ---------- 版面 ---------- */
+.df-container {
+  width: 100%;
+  max-width: var(--df-container-max);
+  margin-inline: auto;
+  padding-inline: var(--df-space-4);
+}
+
+/* ---------- 柵格 ----------
+   實測原站是 flex-wrap，斷點 992px 從 1 欄變 3 欄（見 responsive.json）。
+   只有一個有效斷點 —— 手繪風的站通常內容單純，不需要多層響應。 */
+.df-row {
+  display: flex;
+  flex-flow: row wrap;
+  margin-inline: auto;
+  margin-bottom: var(--df-space-4);
+}
+.df-row.df-row--center { justify-content: center; }
+.df-row.df-row--right  { justify-content: flex-end; }
+
+.df-col {
+  flex: 0 0 100%;
+  max-width: 100%;
+  padding: var(--df-space-4);
+}
+.df-col--fill { flex: 1 1 0; width: auto; max-width: none; }
+
+@media (min-width: 992px) {
+  .df-col--2 { flex: 0 0 50%;     max-width: 50%; }
+  .df-col--3 { flex: 0 0 33.3333%; max-width: 33.3333%; }
+  .df-col--4 { flex: 0 0 25%;     max-width: 25%; }
+}
+
+/* ---------- 紙 ----------
+   .df-paper 是「攤在桌上的一張紙」：直角、1px 淡框、大範圍柔影。
+   🔴 它刻意**不用** wobble —— 紙的邊是裁切出來的直邊，
+      歪的是「畫在紙上的東西」。混用會讓層次消失。
+
+   ⚠️ 紙紋是刻意的替代品，不是原站的複製。
+      原站的紙紋是外部圖檔 `img/geometry2.png`
+      （實測 pageBackgroundImage）。bundle 不打包來源站的圖片資產
+      （授權不明、且會讓 bundle 依賴外部檔案），
+      所以改用兩道極淡的 repeating-linear-gradient 交叉出纖維感，
+      純 CSS、零資產。
+      alpha 只有 0.02 —— 紙紋要「看不太出來但感覺得到」，
+      調高會變成方格筆記本，那是另一種風格。 */
+.df-paper {
+  background-color: var(--df-paper);
+  background-image:
+    repeating-linear-gradient(45deg,  rgba(0,0,0,.02) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.02) 0 1px, transparent 1px 7px);
+  border: 1px solid var(--df-paper-edge);
+  box-shadow: var(--df-shadow-sheet);
+  padding: var(--df-space-8);
+  margin-block: var(--df-space-4);
+}
+
+/* ---------- 歪邊工具類 ----------
+   .df-wobble-1 ~ -6 可直接套在任何元素上。 */
+.df-wobble-1 { border-radius: var(--df-wobble-1); }
+.df-wobble-2 { border-radius: var(--df-wobble-2); }
+.df-wobble-3 { border-radius: var(--df-wobble-3); }
+.df-wobble-4 { border-radius: var(--df-wobble-4); }
+.df-wobble-5 { border-radius: var(--df-wobble-5); }
+.df-wobble-6 { border-radius: var(--df-wobble-6); }
+
+/* 🔴 讓一組同類元件自動輪替歪邊 —— 這是原站 .child-borders 的做法。
+   六個一循環，所以相鄰的元件永遠不會歪成同一個樣子。 */
+.df-hand-drawn > :nth-child(6n+1) { border-radius: var(--df-wobble-1); }
+.df-hand-drawn > :nth-child(6n+2) { border-radius: var(--df-wobble-2); }
+.df-hand-drawn > :nth-child(6n+3) { border-radius: var(--df-wobble-3); }
+.df-hand-drawn > :nth-child(6n+4) { border-radius: var(--df-wobble-4); }
+.df-hand-drawn > :nth-child(6n+5) { border-radius: var(--df-wobble-5); }
+.df-hand-drawn > :nth-child(6n+6) { border-radius: var(--df-wobble-6); }
+
+/* ---------- 動態偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; }
+}

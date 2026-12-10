@@ -1,0 +1,401 @@
+{
+  "slug": "retool",
+  "verifiedAt": "2026-10-07T20:13:36.181Z",
+  "source": "Build internal software better, with AI. | Retool",
+  "baseline": {
+    "frozen": false,
+    "capturedAt": "2026-09-11T19:03:45.320Z",
+    "ageDays": 26,
+    "updateCount": 0
+  },
+  "scores": {
+    "色彩基準": "2/2",
+    "原站主色覆蓋": "4/4（1 項為第三方元件，不適用）",
+    "排版": "9/9（1 項原站無對應樣本，無法驗證）",
+    "圓角": "通過",
+    "特徵CSS": "5/5"
+  },
+  "issues": [],
+  "detail": {
+    "colorChecks": [
+      {
+        "item": "頁面底色",
+        "original": "#151515",
+        "reproduced": "#151515",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "item": "頁面文字色",
+        "original": "#E9EBDF",
+        "reproduced": "#E9EBDF",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "originalColorCoverage": [
+      {
+        "originalColor": "#151515",
+        "nearestToken": "background",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#000000",
+        "rawValue": "rgba(0, 0, 0, 0.45)",
+        "matchedVia": "raw",
+        "note": "原值 rgba(0, 0, 0, 0.45)，以底色本身（不含 alpha）比對",
+        "nearestToken": "bgDeep",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#E9EBDF",
+        "nearestToken": "primary",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#D9D9D9",
+        "nearestToken": null,
+        "deltaE": null,
+        "grade": "不適用",
+        "ok": null,
+        "excluded": true,
+        "note": "DESIGN.md 聲明 excludeColors —— #D9D9D9 是首頁 hero 那個「產品示範畫布」裡的 UI 底色（實測所屬元素 class 為 PromptBox-module__* / CursorBox-module__*，是模擬 Retool 編輯器畫面的產品截圖式元件），不是網站設計系統的色票。原站 111 個第一方 CSS 變數裡沒有任何一個等於 #D9D9D9，色階系統的中性色是 --raw-neutral-light-white-0..5（#fff/#f7f8f4/#e9ebdf/#cbccc4/#b6b8af/#94958e）與 --raw-neutral-dark-black-0..5。把示範畫布的色收進 token 會重演 G-88（第三方/嵌入元件的樣式冒充設計系統特徵）。"
+      },
+      {
+        "originalColor": "#000000",
+        "rawValue": "rgba(0, 0, 0, 0.8)",
+        "matchedVia": "raw",
+        "note": "原值 rgba(0, 0, 0, 0.8)，以底色本身（不含 alpha）比對",
+        "nearestToken": "bgDeep",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "typography": [
+      {
+        "item": "h1",
+        "matchedAgainst": "h1",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "72px",
+          "fontWeight": "300",
+          "lineHeight": 1.05
+        },
+        "reproduced": {
+          "fontSize": "72px",
+          "fontWeight": "300",
+          "lineHeight": 1.05
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h2",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "18px",
+          "fontWeight": "300",
+          "lineHeight": 1.5
+        },
+        "reproduced": {
+          "fontSize": "18px",
+          "fontWeight": "300",
+          "lineHeight": 1.5
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h3",
+        "matchedAgainst": "h3",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "24px",
+          "fontWeight": "380",
+          "lineHeight": 1.2
+        },
+        "reproduced": {
+          "fontSize": "24px",
+          "fontWeight": "380",
+          "lineHeight": 1.2
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h4",
+        "matchedAgainst": "h4",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "24px",
+          "fontWeight": "380",
+          "lineHeight": 1.2
+        },
+        "reproduced": {
+          "fontSize": "24px",
+          "fontWeight": "380",
+          "lineHeight": 1.2
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "p",
+        "matchedAgainst": "p",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "300",
+          "lineHeight": 1.5
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "300",
+          "lineHeight": 1.5
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "body",
+        "matchedAgainst": "body",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.5
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.5
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "a",
+        "matchedAgainst": "a",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.5
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.5
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "button",
+        "matchedAgainst": "button",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.2
+        },
+        "reproduced": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.2
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "ui-label",
+        "matchedAgainst": "button",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.2
+        },
+        "reproduced": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.2
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "small",
+        "matchedAgainst": "button",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對跨語意族（caption → interactive）：原站沒有這個階層的樣本，比對基準不成立",
+        "original": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.2
+        },
+        "reproduced": {
+          "fontSize": "14px",
+          "fontWeight": "300",
+          "lineHeight": 1.5
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0.3,
+        "weightMatch": false,
+        "ok": null
+      }
+    ],
+    "radius": {
+      "originalDominant": [
+        "0px",
+        "4px",
+        "5px",
+        "pill/full"
+      ],
+      "reproduced": [
+        "9999px",
+        "0px",
+        "8px",
+        "20px"
+      ],
+      "originalAllZero": false,
+      "reproducedAllZero": false,
+      "svgShapedCount": 0,
+      "ok": true,
+      "note": null
+    },
+    "components": [
+      {
+        "item": "button",
+        "reproducedBg": "#E9EBDF",
+        "nearestOriginalBg": "#E9EBDF",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "9999px"
+      },
+      {
+        "item": "button-primary",
+        "reproducedBg": "#E9EBDF",
+        "nearestOriginalBg": "#E9EBDF",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "9999px"
+      },
+      {
+        "item": "button-secondary",
+        "reproducedBg": "#000000",
+        "nearestOriginalBg": "#000000",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "9999px"
+      }
+    ],
+    "signatureCSS": [
+      {
+        "feature": "box-shadow",
+        "present": true,
+        "applied": true,
+        "ok": true
+      },
+      {
+        "feature": "hover/focus 狀態",
+        "present": true,
+        "applied": null,
+        "ok": true
+      },
+      {
+        "feature": "互動位移 transform",
+        "present": true,
+        "applied": null,
+        "ok": true
+      },
+      {
+        "feature": "漸層",
+        "present": true,
+        "applied": true,
+        "ok": true
+      },
+      {
+        "feature": "元件邊框",
+        "present": true,
+        "applied": true,
+        "ok": true
+      }
+    ]
+  },
+  "files": {
+    "probe": "probe.html",
+    "probeScreenshot": "probe.png",
+    "originalScreenshot": "../../captures/retool/viewport.png"
+  }
+}

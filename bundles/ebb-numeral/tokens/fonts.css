@@ -1,0 +1,25 @@
+/* ══════════════════════════════════════════════════════════════
+   Ebb Numeral — 字型
+   原站 lea.verou.me 自架 Vollkorn（內文、清單、記號數字）與 Inter（標題、按鈕、文章資訊），兩支都是 SIL OFL 1.1。
+   本份用 Fontsource 5.3.1 的 latin 可變字重子集（cdn.jsdelivr.net/fontsource/fonts/{vollkorn,inter}:vf），檔案原封不動；
+   授權全文 assets/fonts/vollkorn/OFL-Vollkorn.txt、assets/fonts/inter/OFL-Inter.txt。
+   記號數字繼承 li 的字型（Vollkorn）—— ::marker 的字型不另設，只設數字樣式（tokens/marker.css 的 --en-marker-num）。
+   ══════════════════════════════════════════════════════════════ */
+@font-face {
+  font-family: "Vollkorn";
+  src: url("../assets/fonts/vollkorn/vollkorn-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --en-font-serif: Vollkorn, "Hoefler Text", Garamond, "Times New Roman", serif;
+  --en-font-sans: Inter, system-ui, -apple-system, "Helvetica Neue", Helvetica, sans-serif;
+}

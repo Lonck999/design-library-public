@@ -1,0 +1,32 @@
+{
+  "_說明": "記錄哪些 bundle 已用新版擷取資料重建過。夜間 cron 每晚重建一個，靠這份決定下一個做誰。",
+  "_背景": "2026-08-28～29 修了三個擷取根因（shadow DOM 穿透、子元素疊層按鈕、第三方 widget 排除），probe-interactive 也大幅強化（全頁捲動、多層互動、hover 觸發、移除擋點擊的覆蓋層）。原 16 個 bundle 全部建立在舊資料上，已於 2026-08-29 一次性全部重建完成。",
+  "_判準": "重建 = 用 captures/<slug>/ 的最新資料，且四份 probe 資料（page-patterns / interactive / responsive / theme-modes）都有被用進 bundle。",
+  "_作業標準": "REBUILD-BRIEF.md（2026-08-29 建立）。四個 probe 段落標題固定、對照表必寫（無矛盾也要寫已核對項目）、上游 systems/<slug>/DESIGN.md 同步。",
+  "total": 16,
+  "rebuilt": [
+    { "name": "aurora-glass", "date": "2026-08-29", "summary": "底色改用 effectiveBackground（漸層畫在第 4 層 div，非 body）；半透明卡片改 alpha 合成後算對比；深色模式從註解落實成真 CSS。sampleHealth 按鈕 1/卡片 2 已查證為小站本質並寫進已知限制。" },
+    { "name": "brutalist-raw", "date": "2026-08-29", "summary": "🔴 發現並修正 bundle 自相矛盾：README 宣稱「系統字體零載入」但實際內嵌 4.2MB / 105 個 Noto Sans TC woff2。改回原站實測堆疊（Helvetica 29 次、Calisto MT 9 次），assets 歸零。按鈕 0 個已查證為「真的沒有」非「抓不到」。" },
+    { "name": "carbon-enterprise", "date": "2026-08-29", "summary": "8/28 已修三處來源污染，本次補上當時完全缺席的四份 probe 資料。probe-interactive 在 ibm 為 0 個（已知工具限制，非站上沒有），README 誠實標明未假裝。" },
+    { "name": "cli-native", "date": "2026-08-29", "summary": "複驗 93 元素/0 按鈕/0 卡片仍成立（風格本質非資料缺漏）；淺色模式從註解落實成真 CSS，用「印表機報表紙 #FAFAF8」隱喻而非黑白對調。" },
+    { "name": "conference-vivid", "date": "2026-08-29", "summary": "確認 .motion-ready 進場動畫修法未回歸（backwards+paused 會永久藏內容）；雙主題實測 dualTheme:true（#FFFFFF/#171717 ↔ #020517/#FAFAFA），非補的。" },
+    { "name": "emerald-terminal", "date": "2026-08-29", "summary": "釐清 supabase 有 dark/light class 與 data-theme 屬性但實測切不動（宣告≠有雙主題）；互動元件依 looksReal/rejectReasons 分級採用，存疑的沒當確定事實寫。" },
+    { "name": "gds-civic", "date": "2026-08-29", "summary": "probe-pages 最大收穫：行寬 630px 跨四頁一致但主容器寬不一致（--measure 舊值 38rem/608px 是估的，已改 630px）；首頁 h1 64px 但內頁一律 48px，新增 .ds-h1--page；內頁 h2 主力 24px 共 52 個、36px 一個都沒有。" },
+    { "name": "geist-precision", "date": "2026-08-29", "summary": "四份 probe 全數補進；確認切換機制是 .dark-theme 而非 .dark；sampleHealth 按鈕 4/卡片 3 已標明。" },
+    { "name": "longform-editorial", "date": "2026-08-29", "summary": "確認 effectiveBackground 未誤抓黑色 hero 區塊、pageInk 未誤判成 #CC0000；Hero 元件字串串接維持陣列 join 未回歸 NaN。" },
+    { "name": "marginalia", "date": "2026-08-29", "summary": "合成 bundle，無來源站故四份 probe 不適用，README 誠實標明原因（手繪風載體是圖片/SVG/自訂字體，非 CSS token）。改為驗自身完整性：雙主題真的可切換、無寫死 data-theme、restore() 未硬套預設值。" },
+    { "name": "midnight-precision", "date": "2026-08-29", "summary": "🔴 改正已知錯誤：舊 README 寫 Linear「沒有淺色模式」，probe-theme 實測 dualTheme:true（[data-theme=\"light\"]、淺 #FFFFFF/#282A30、深 #08090A/#F7F8F8）。同一份 bundle 裡兩句話互相矛盾＝兩句都不是量出來的。" },
+    { "name": "oat-punk", "date": "2026-08-29", "summary": "動效段落改正：keyframe 名為 slide-in-from-top-squiggle/-jagged（波浪、鋸齒）但實際只是 translateY 位移，手繪感全在 SVG 形狀裡——不被名字騙。sampleHealth 健康無警告。" },
+    { "name": "pixel-quest", "date": "2026-08-29", "summary": "擷取器修復的直接受益者：舊版按鈕 0 個（像素風按鈕三層 span、外殼永遠透明），新版 5 個。按鈕值逐項改用實測；.nes-btn 的 hover/focus/active inset 階梯逐字取自原站並落實成 CSS，同時誠實標明該規則在首頁無元素套用。" },
+    { "name": "quiet-editorial", "date": "2026-08-29", "summary": "確認 effectiveBackground 未誤抓 MiniCart--overlay 購物車遮罩；內文 15px 照原站保留、意見留在「適用邊界」段落（不為了更好偷改原站數字）。" },
+    { "name": "sfc-console", "date": "2026-08-29", "summary": "來源已還原（原始檔遭刪，從 captures/snes-devlog/page.html 救回 sources/variant-B-snes.html，G-13）。對比修正 7 條：淺色 ink-dim 2.96→4.92、淺色金拆文字用/底色用兩支（文字 2.27→達標）、標籤改獨立貼紙色（3.2~4.37→7+）、syntax-comment 4.28→5.19。28 個新 CSS 變數經腳本比對 28/28 已命中，未揭露漏掉色階。" },
+    { "name": "soft-relief", "date": "2026-08-29", "summary": "按鈕樣本 4→7，值逐項改用新實測；新擬態的雙向陰影（亮面+暗面 inset/outset）完整搬進特徵 CSS；深色模式從註解落實成真 CSS。" }
+  ],
+  "pending": [],
+  "notes": {
+    "全部完成": "2026-08-29 21:00-22:30 一次性任務完成 16/16。每份都含四個 probe 段落（標題固定）＋舊版對照表＋上游 DESIGN.md 同步。",
+    "驗證結果": "check-bundles 16/16 通過、verify-fonts 16/16 通過（無外部請求、無 404、字型確實生效）、audit-fonts 的 4 份「無解」皆為系統字體 fallback 名稱（Consolas/Monaco/PingFang TC 等）非缺檔。第三方污染掃描（mkto/geo-/onetrust/truste_/intercom）在 tokens 與 components 中為零。",
+    "本次新增工具": "scripts/make-dossier.mjs —— 把 captures/<slug>/ 的六個 JSON 濃縮成重建卷宗，避免重建者直接讀原始 JSON 爆量。"
+  },
+  "_排程": "16 個已全部重建完畢，pending 為空。夜間 cron 之後只負責新主題。"
+}

@@ -1,0 +1,204 @@
+/* ══════════════════════════════════════════════════════════════
+   Agent Reel — 色彩 token
+   拆解自 utilitybend.com（Brecht De Ruyte 個人站），擷取 2026-10-02
+   風格分類 ua-generated-ui —— 新分類第 1 份（1/2）
+
+   主張：**控件不是寫出來的，是溢出的東西長出來的。**
+
+   ── 🔴 這一份的顏色層特別重要，因為「顏色由誰決定」就是主張本身 ──
+
+   原站 `prefers-color-scheme` 用 **0 次**。
+   深色主題全靠 `color-scheme: light dark` ＋ **109 處 `light-dark()`**。
+
+   意思是：CSS 裡**兩個值永遠同時存在**，挑哪一個是 UA 的事。
+   作者沒有寫兩套規則，也沒有 `.dark` 的 token 覆寫區
+   （`.dark` 在原站只出現在 prism 程式碼高亮與三處陰影，那是例外不是機制）。
+
+   ⚠ probe-theme.mjs 報 `dualTheme: false` / `prefersColorScheme: false`
+     —— **那是驗證器誤判，不是來源問題**。它只找 `prefers-color-scheme`。
+     已另寫 scripts/_ub-theme-2026-10-02.mjs 用 CDP 切 prefers-color-scheme
+     兩輪量 computed：13 個欄位 **8 個真的變**。已記 KNOWN-ISSUES。
+
+   ── 原站的三層 token（本份照搬這個分層）──────────────────
+     --p-*  184 個　原始值（oklch 寫死的顏色，不給人用）
+     --s-*  166 個　語意層（light-dark() 住在這裡，是唯一該引用的一層）
+     --c-*   73 個　元件層（只在需要偏離語意層時才存在）
+
+   🔴 本 bundle 只對外公開 --ar-* 的語意層與元件層，
+      原始值藏在 light-dark() 的兩個引數裡 ——
+      因為「挑哪一個」不該是使用者的工作。
+
+   ── 實測值的來源 ──────────────────────────────────────
+   `node scripts/_ub-tokens-2026-10-02.mjs` 在兩種 prefers-color-scheme
+   下各量 37 個 token 的**解析值**。
+
+   ⚠ 第一版的 toHex 用 regex 抓 `oklab(...)` 的數字當 rgb，
+     算出 `#010014B` 這種七位數垃圾，而**它看起來像顏色**。
+     改成畫到 canvas 讀像素（那是瀏覽器自己的轉換）才對，
+     且 `fillRect` 前必須 `clearRect` —— 否則半透明色會疊到前一次的殘留像素
+     （G-128 同型，第二次踩到）。
+
+   ⚠ capture 抓到的是 **dark** 那一套（bodyBg #161420）。
+     **不是我挑的，也不是原站預設** —— 是 headless Chrome 的系統偏好決定的。
+     🔴 那正是本份的主張，所以不「修正」它。
+     DESIGN.md 的 YAML token 用 dark 的解析值（要對得上 computed.json），
+     但本檔兩套都給。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* 🔴 這一行是整份 bundle 的開關。
+     拿掉它，下面所有 light-dark() 一律解析成第一個引數（淺色），
+     而且**不會有任何錯誤訊息** —— 深色主題就這樣安靜地消失。 */
+  color-scheme: light dark;
+
+  /* ---------- 版面底色與文字 ----------
+     實測：light #F8F2EB / dark #161420（body），對比 14.37（dark） */
+  --ar-page:          light-dark(#F8F2EB, #161420);
+  --ar-ink:           light-dark(#4B443D, #E8E4DF);
+  --ar-ink-light:     light-dark(#645D56, #C8C3BC);
+  --ar-ink-muted:     light-dark(#6B645D, #F5F0EB);
+  --ar-ink-inverse:   light-dark(#2A2622, #F5F0EB);
+
+  /* 🔴 --ar-on-accent **不隨模式翻轉**，而 --ar-ink-inverse 會。
+     這是修 audit-render 抓到的真 bug（實算，不是調深一點）：
+       ❌ ink-inverse on accent-strong  light 2.00 / dark 5.54
+       ✅ on-accent   on accent-strong  light 6.64 / dark 5.54
+     ⚠ 根因是**角色放錯不是顏色不夠深**：
+       「inverse」的意思是「相對於頁面底色反過來」，
+       而 accent-strong 在**兩種模式下都是深色**（#95188D / #AA18A0）。
+       深色底上的文字要淺色，兩種模式一樣 ⇒ 不該用會翻轉的 token。
+     可重跑：python3 scripts/_ar-contrast2-2026-10-02.py */
+  --ar-on-accent:     #F5F0EB;
+
+  /* ---------- 表面階 ----------
+     ⚠ 淺色是「越上層越亮」，深色是「越上層越亮但起點更暗」——
+       兩套的階不是互為反相，是各自調過的（實測 surface-2
+       淺色 #FCF7F0 比 surface-0 #F8F2EB 更亮，深色 #2D2439 也更亮）。 */
+  --ar-surface-0:     light-dark(#F8F2EB, #161420);
+  --ar-surface-1:     light-dark(#F2EBE2, #221C2B);
+  --ar-surface-2:     light-dark(#FCF7F0, #2D2439);
+  --ar-surface-border: light-dark(#CDC2B7, #4E4B5799);
+  --ar-surface-contrast: light-dark(#FAF7F2, #161420);
+
+  /* 卡片是半透明的（實測 a=0.6 / 0.702）—— 它疊在版面底色上 */
+  --ar-surface-card:  light-dark(#FAF7F299, #15141FB3);
+  --ar-surface-card-solid: light-dark(#F9F6F2B3, #16142080);
+
+  /* ---------- 品牌色階 ----------
+     實測是洋紅系（oklch 色相 ~330）。
+     ⚠ 深色那一套不是「同一個顏色調亮」，原站用的是另一組 vivid 值
+       （--p-color-primary-*-vivid），彩度更高 —— 深色底下需要更飽和
+       才看得出是同一個顏色。不可用 color-mix 從淺色推導。 */
+  --ar-accent:          light-dark(#DE35D3, #EB47E0);
+  --ar-accent-light:    light-dark(#F1A7EC, #F6ACF1);
+  --ar-accent-muted:    light-dark(#E561DC, #EF6CE6);
+  --ar-accent-strong:   light-dark(#95188D, #AA18A0);
+  --ar-accent-darkest:  light-dark(#420B3E, #491246);
+
+  --ar-secondary:       light-dark(#FFEADB, #1E0A28);
+  --ar-support:         light-dark(#126D61, #12A18E);
+
+  /* ---------- 連結 ----------
+     三態都有自己的值，visited 不是「link 調暗」
+     🔴 文字型的強調**一律用這組，不要用 --ar-accent**。
+        實算：accent on surface-0 = light 3.40 / dark 5.64 ⇒ light 不及格。
+        --ar-accent 是**強調色**（填色、邊框、指示條）不是文字色。
+        link token 實算 light 8.23 / dark 7.04，兩邊都過。 */
+  --ar-link:          light-dark(#722C6D, #D685D1);
+  --ar-link-hover:    light-dark(#663399, #E3A0DF);
+  --ar-link-visited:  light-dark(#5D2D5A, #C87EC3);
+
+  /* 🔴 導覽連結色必須是**兩個不同的階**，不是同一階。
+     實測原站的 --c-nav-desktop-link-color 就是
+       light-dark(brand-primary-dark, brand-primary-light)
+     ⚠ 我第一版兩邊都抄 accent-strong，而它在 dark 是**更暗**的
+       #AA18A0（原站的 primary-darker-vivid）⇒ 深色底下對比只有 2.59。
+     改成 light-dark(strong, light) 後：light 6.48 / dark 9.35。 */
+  --ar-nav-ink:       light-dark(#95188D, #F6ACF1);
+  --ar-nav-ink-hover: light-dark(#722C6D, #F1A7EC);
+
+  /* ---------- 中性階（帶透明度，疊在任何底色上都成立）----------
+     🔴 實測是「同一個中性色改透明度」而不是一串灰：
+        淺色 #3A342A + alpha、深色 #E8E4DF + alpha。
+        所以它在半透明卡片上疊起來不會變濁。 */
+  --ar-gray-100:      light-dark(#3A342A14, #E8E4DF14);
+  --ar-gray-200:      light-dark(#3C362826, #EBE4DD26);
+  --ar-gray-300:      light-dark(#3C342C40, #E7E3DF40);
+  --ar-gray-400:      light-dark(#3A342A59, #E8E4DF59);
+  --ar-gray-500:      light-dark(#3A342A7A, #E8E4DF7A);
+  --ar-gray-600:      light-dark(#3A342A99, #E8E4DF99);
+  --ar-gray-700:      light-dark(#3A3529B3, #E8E4E0B3);
+  --ar-gray-800:      light-dark(#3A342ACC, #E8E4DFCC);
+  --ar-gray-900:      light-dark(#3A342AE6, #E8E4DFE6);
+
+  --ar-divider:       light-dark(#CDC2B7, #EBE4DD26);
+  --ar-header-bg:     light-dark(#F6ECE9, #211E30);
+  --ar-footer-bg:     light-dark(#F2E8F2, #E3D9E8);
+
+  /* ---------- 錨定膠囊／目錄高亮條 ----------
+     🔴 這兩個是「②③ 機制」的顏色。它們**必須半透明** ——
+        膠囊疊在作用中的導覽項下面，不透明會蓋掉文字。
+        （實測 a=0.102 / 0.149，非常淡，因為文字就在它上面。） */
+  --ar-highlight:        light-dark(#9327891A, #C36BA826);
+  --ar-highlight-strong: light-dark(#94288D26, #BF6DAD38);
+  --ar-accent-subtle:    light-dark(#97889A47, #B19BD073);
+
+  /* ---------- 🔴 捲動控件自己的色階（機制 ①）----------
+     ⚠ 不可用「把 accent 調暗」代替 —— 原站給了獨立 token
+       （--c-carousel-arrow-bg / -border / --c-carousel-fade），
+       實測值與任何既有的表面階都不相同。
+     ⚠ fade 必須等於**容器的底色**（不是版面底色）——
+       它是一條漸層遮罩，要跟底色無縫接上才像「淡出」而不像「蓋一塊」。 */
+  --ar-control-bg:     light-dark(#F8F2EB, #221C2B);
+  --ar-control-border: light-dark(#3C342C40, #E7E3DF40);
+  --ar-control-ink:    light-dark(#555555, #E8E4DF);
+  --ar-control-fade:   light-dark(#F8F2EB, #151420BF);
+
+  /* ---------- 按鈕 ----------
+     實測按鈕底是**漸層**不是單色（兩個 stop ＋ 一個角度），
+     而且三者都是 @property 宣告過的可動畫自訂屬性（見 components.css）。 */
+  --ar-btn-ink:        light-dark(#95188D, #F5F0EB);
+  --ar-btn-border:     light-dark(#D6ABC3, #FFFFFF38);
+  --ar-btn-stop-1:     light-dark(#FAE1EE, #39233F);
+  --ar-btn-stop-2:     light-dark(#F2DCE3, #713674);
+  --ar-btn-hover-stop-1: light-dark(#F7D4E8, #4A2B52);
+  --ar-btn-hover-stop-2: light-dark(#EDD0DA, #83408A);
+
+  /* ---------- 狀態色 ----------
+     ⚠ success / warning / error 是**本份補寫的**，不是原站實測值：
+       原站首頁沒有警示元件（.alert 類在 CSS 裡有定義但首頁未渲染）。
+       值取自原站的 --p-color-alert-* 那一組（CSS 裡確實存在），
+       所以不是我編的顏色，但「用在哪」是本份的安排。 */
+  --ar-success:       light-dark(#126D61, #12A18E);
+  --ar-warning:       light-dark(#8C6A1F, #F6ACF1);
+  --ar-error:         light-dark(#A32A3C, #EF6CE6);
+  --ar-disabled:      light-dark(#CDC2B7, #4E4B57);
+
+  /* ---------- 焦點 ----------
+     🔴 焦點環用 outline 不用 box-shadow。
+        原站實測是雙層 box-shadow（#161420 2px ＋ accent 4px），
+        那在 forced-colors 下會被整個移除。
+        本份改用 outline ＋ outline-offset 做出同樣的雙層視覺，
+        ⚠ 這是**偏離原站的刻意選擇**，不是實測值 ——
+          理由寫在 components.css 的 focus 區塊。 */
+  --ar-focus:         light-dark(#DE35D3, #EB47E0);
+  --ar-focus-offset:  2px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ⚠ 為什麼沒有 `@media (prefers-color-scheme: dark)` 區塊
+   ══════════════════════════════════════════════════════════════
+   因為那會把「挑哪一個值」這件事搬回 CSS 作者手上 ——
+   正好是本 bundle 在反對的事。
+
+   🔴 如果你要加一個「手動切換」的按鈕（原站有，`.switch-theme`），
+      正確做法是改 `color-scheme` 而不是覆寫每一個 token：
+
+        :root[data-theme="light"] { color-scheme: light only; }
+        :root[data-theme="dark"]  { color-scheme: dark only;  }
+
+      實測原站就是這樣做的（_ub-theme 量到 usedColorScheme
+      從 `light dark` 變成 `dark only`）。
+      ⚠ 用 `light only` / `dark only` 而不是 `light` / `dark`，
+        否則 UA 仍可能依系統偏好挑另一個。
+   ══════════════════════════════════════════════════════════════ */

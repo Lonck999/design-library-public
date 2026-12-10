@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clamp Shelf — Home</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="cs-skip" href="#main">Skip to content</a>
+
+<header class="cs-header">
+  <div class="cs-container cs-header__inner">
+    <a class="cs-logo" href="/"><span class="cs-logo__mark" aria-hidden="true"></span>Clamp Shelf</a>
+    <nav class="cs-header__nav" aria-label="Main">
+      <a href="/features">Features</a>
+      <a href="/templates">Templates</a>
+      <a href="/integrations">Integrations</a>
+    </nav>
+  </div>
+</header>
+
+<section class="cs-hero">
+  <div class="cs-container">
+    <h1>Organize your work and life, finally.</h1>
+    <p>Content lengths are not a design decision. What happens when they do not fit is — who gives way, by how much, and how readers get the full text back.</p>
+    <div class="cs-hero__actions">
+      <a class="cs-btn" href="/signup">Start for free</a>
+      <a class="cs-btn cs-btn--ghost" href="/demo">Watch the demo</a>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+  <!-- ① 單行：圖示卡（原站 /integrations ._iconCard）——名稱與說明都 1 行，文字欄是 flex 子項 -->
+  <section class="cs-section">
+    <div class="cs-container">
+      <div class="cs-section__head"><h2>Integrations</h2><span class="cs-eyebrow">label · 1 line</span></div>
+      <div class="cs-grid">
+        <a class="cs-icard" href="/integrations/google-calendar"><span class="cs-icard__icon" aria-hidden="true">G</span><span class="cs-icard__body"><span class="cs-icard__name cs-ellipsis">Google Calendar</span><span class="cs-icard__desc cs-ellipsis">Two-way sync between your tasks and your calendar events, with time blocking</span></span></a>
+        <a class="cs-icard" href="/integrations/slack"><span class="cs-icard__icon" aria-hidden="true">S</span><span class="cs-icard__body"><span class="cs-icard__name cs-ellipsis">Slack</span><span class="cs-icard__desc cs-ellipsis">Turn messages into tasks</span></span></a>
+        <a class="cs-icard" href="/integrations/zapier"><span class="cs-icard__icon" aria-hidden="true">Z</span><span class="cs-icard__body"><span class="cs-icard__name cs-ellipsis">Zapier for Teams and Enterprise Automation Workflows</span><span class="cs-icard__desc cs-ellipsis">Connect to 6,000+ apps and automate the repetitive parts of your week without writing code</span></span></a>
+        <a class="cs-icard" href="/integrations/github"><span class="cs-icard__icon" aria-hidden="true">GH</span><span class="cs-icard__body"><span class="cs-icard__name cs-ellipsis">GitHub</span><span class="cs-icard__desc cs-ellipsis">Link issues and pull requests to tasks</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 多行：blurb（2 行）—— 原站 blog-card-paragraph、._description_av8di -->
+  <section class="cs-section">
+    <div class="cs-container">
+      <div class="cs-section__head"><h2>From the blog</h2><span class="cs-eyebrow">blurb · 2 lines</span></div>
+      <div class="cs-grid">
+        <article class="cs-card cs-card--blurb"><p class="cs-card__meta">Productivity methods</p><h3 class="cs-card__title cs-ellipsis"><a class="cs-card__link" href="/blog/eisenhower">The Eisenhower Matrix</a></h3><p class="cs-card__body cs-clamp cs-clamp--reserve">Sort tasks by urgency and importance so the things that matter stop getting buried under the things that are merely loud. Four quadrants, one decision per task, and a weekly review that keeps the grid honest.</p></article>
+        <article class="cs-card cs-card--blurb"><p class="cs-card__meta">Habits</p><h3 class="cs-card__title cs-ellipsis"><a class="cs-card__link" href="/blog/eat-the-frog">Eat the frog</a></h3><p class="cs-card__body cs-clamp cs-clamp--reserve">Do the hardest thing first.</p></article>
+        <article class="cs-card cs-card--blurb"><p class="cs-card__meta">Planning</p><h3 class="cs-card__title cs-ellipsis"><a class="cs-card__link" href="/blog/time-blocking">Time blocking: a complete guide to scheduling every minute of your working day</a></h3><p class="cs-card__body cs-clamp cs-clamp--reserve">Give every task a slot on the calendar. When the slot ends, the task ends — or it moves, deliberately, instead of silently eating the afternoon.</p></article>
+        <article class="cs-card cs-card--blurb"><p class="cs-card__meta">Teams</p><h3 class="cs-card__title cs-ellipsis"><a class="cs-card__link" href="/blog/async">Async by default</a></h3><p class="cs-card__body cs-clamp cs-clamp--reserve">Write it down, share the link, let people answer when they can. Meetings become the exception you schedule on purpose.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 多行：feature（4 行，原站 --line-clamp-count: 4）與 summary（3 行）並排 -->
+  <section class="cs-section">
+    <div class="cs-container">
+      <div class="cs-section__head"><h2>Features</h2><span class="cs-eyebrow">feature · 4 lines / summary · 3 lines</span></div>
+      <div class="cs-grid cs-grid--wide">
+        <article class="cs-card cs-card--feature cs-card--mint"><h3 class="cs-card__title cs-ellipsis">Natural language dates</h3><p class="cs-card__body cs-clamp cs-clamp--reserve">Type “every other Tuesday at 4pm starting next month” and the date parser does the rest. Recurring tasks, relative dates, deadlines and reminders all come from the same sentence you would have said out loud. Edit the sentence later and the schedule follows.</p></article>
+        <article class="cs-card cs-card--feature cs-card--mint"><h3 class="cs-card__title cs-ellipsis">Filters</h3><p class="cs-card__body cs-clamp cs-clamp--reserve">Save any view you build as a filter.</p></article>
+        <article class="cs-card cs-card--summary cs-card--soft"><h3 class="cs-card__title cs-ellipsis">Weekly review template</h3><p class="cs-card__body cs-clamp cs-clamp--reserve">A Friday checklist for clearing the inbox, closing loops from the week, and picking the three outcomes that would make next week a good one. Comes with sections for wins, blockers and a parking lot for ideas that are not ready yet.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

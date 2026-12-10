@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wobble Orchard — 首頁範例</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .hero {
+    padding-block: var(--space-24) var(--space-20);
+    background-color: var(--color-tint);
+  }
+  .hero__inner { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    line-height: var(--lh-display);
+    font-weight: var(--weight-strong);
+    margin: 0 0 var(--space-5);
+    max-width: 16ch;
+    color: var(--color-on-tint);
+  }
+  .hero p {
+    font-family: var(--font-body); font-weight: var(--weight-body);
+    font-size: var(--text-lg); line-height: var(--lh-body);
+    max-width: 46ch; margin: 0 0 var(--space-8);
+    color: var(--color-on-tint);
+  }
+  .section-head { margin-bottom: var(--space-8); }
+  .section-head h2 {
+    font-family: var(--font-display); font-size: var(--text-h2);
+    line-height: var(--lh-heading); font-weight: var(--weight-strong);
+    margin: 0 0 var(--space-3); color: var(--color-ink);
+  }
+  .section-head p {
+    font-family: var(--font-body); font-weight: var(--weight-body);
+    max-width: var(--container-text); margin: 0; color: var(--color-ink);
+    line-height: var(--lh-body);
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-6); }
+  .band {
+    padding-block: var(--space-16);
+    background-color: var(--surface-grass);
+  }
+  .band__inner { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+  .band h2 {
+    font-family: var(--font-display); font-size: var(--text-h2);
+    line-height: var(--lh-heading); font-weight: var(--weight-strong);
+    margin: 0 0 var(--space-4); color: #FFFFFF;
+  }
+  .band p {
+    font-family: var(--font-body); font-weight: var(--weight-body);
+    line-height: var(--lh-body); max-width: 52ch;
+    margin: 0 0 var(--space-6); color: #FFFFFF;
+  }
+  @media (max-width: 768px) {
+    .hero h1 { font-size: var(--text-h1); }
+  }
+</style>
+</head>
+<body>
+<a class="ds-skip" href="#main">跳至主要內容</a>
+
+<header class="wo-topbar">
+  <div class="wo-topbar__inner">
+    <a class="wo-brand" href="#">wobble orchard</a>
+    <nav class="wo-nav">
+      <a class="wo-nav__link" href="#drinks">our drinks</a>
+      <a class="wo-nav__link" href="#about">about us</a>
+      <button class="wo-btn wo-btn--outline wo-btn--sm" data-wo-theme-toggle="1" type="button">day / night</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="hero__inner">
+      <h1>we make drinks out of fruit</h1>
+      <p>沒有濃縮還原，沒有加糖，也沒有那些你唸不出來的東西。就是水果，打碎，裝進瓶子裡。</p>
+      <div style="display:flex;gap:var(--space-4);flex-wrap:wrap">
+        <a class="wo-btn wo-btn--primary" href="#drinks">the full story</a>
+        <a class="wo-btn wo-btn--outline" href="#about">get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-section" id="drinks">
+    <div class="ds-container">
+      <div class="section-head">
+        <h2>things we make</h2>
+        <p>每一支產品有自己的顏色 —— 這是這套系統的核心：色票是「水果」，不是「主色／次色」。</p>
+      </div>
+      <div class="grid">
+        <article class="wo-card wo-card--interactive">
+          <span class="wo-tag wo-tag--mango">mango</span>
+          <h3 class="wo-card__title">芒果百香果</h3>
+          <p class="wo-card__body">兩顆芒果、一點百香果，還有一些我們沒說的東西（其實就是蘋果汁）。</p>
+        </article>
+        <article class="wo-card wo-card--interactive">
+          <span class="wo-tag wo-tag--sky">berry</span>
+          <h3 class="wo-card__title">莓果綜合</h3>
+          <p class="wo-card__body">草莓、藍莓、覆盆莓。顏色很深，喝起來很酸，我們覺得這樣才對。</p>
+        </article>
+        <article class="wo-card wo-card--interactive">
+          <span class="wo-tag">bud</span>
+          <h3 class="wo-card__title">綠色的那支</h3>
+          <p class="wo-card__body">裡面有菠菜。真的有。但你嘗不出來，我們保證。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="about">
+    <div class="band__inner">
+      <h2>a bit about us</h2>
+      <p>我們從 1999 年開始賣果汁，一開始在一個音樂節擺攤，放了兩個桶子問大家「我們該不該辭職來做這個」。答案是該。</p>
+      <a class="wo-btn wo-btn--light" href="#">read more</a>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <div class="ds-container">
+      <div class="section-head">
+        <h2>keep in touch</h2>
+        <p>有問題、有意見、或只是想跟我們說今天天氣不錯，都可以。</p>
+      </div>
+      <div style="max-width:420px">
+        <div class="wo-field">
+          <label class="wo-label" for="h-email">你的 email</label>
+          <input class="wo-input" id="h-email" type="email" placeholder="you@example.com">
+        </div>
+        <button class="wo-btn wo-btn--accent" type="button">送出</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wo-footer">
+  <div class="ds-container">
+    <p class="ds-body">Wobble Orchard · 拆解自 innocentdrinks.co.uk（2026-08-30）</p>
+    <p class="ds-small">這是設計系統的示範頁，不是真的產品網站。</p>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

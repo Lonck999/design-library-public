@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!-- 🔴 刻意不寫 data-theme：寫死它會讓 prefers-color-scheme 整個失效。
+     切換鈕會在使用者點擊時才設這個屬性（手動覆寫 OS 偏好）。 -->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pico Native — 設定頁</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .demo-note {
+    padding: 1rem;
+    margin-block-end: 1.5rem;
+    border-inline-start: 0.25rem solid var(--pn-primary);
+    background-color: var(--pn-card-bg);
+    border-radius: var(--pn-radius);
+    font-size: 0.9375rem;
+  }
+  .demo-note strong { color: var(--pn-h2); }
+  .layout { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 1024px) {
+    .layout { grid-template-columns: 13rem 1fr; align-items: start; }
+    .side { position: sticky; inset-block-start: 6rem; }
+  }
+  .side ul { list-style: none; padding: 0; margin: 0; }
+  .side li { margin-block-end: 0.25rem; }
+  .side a { display: block; padding: 0.5rem 0.75rem; border-radius: var(--pn-radius); text-decoration: none; }
+  .side a[aria-current="page"] { background-color: var(--pn-card-bg); color: var(--pn-h2); }
+</style>
+</head>
+<body>
+<a href="#content" class="pn-skip">跳到主要內容</a>
+
+<header class="pn-container pn-header-sticky">
+  <nav>
+    <ul><li><strong>Pico Native</strong> <small>設定</small></li></ul>
+    <ul>
+      <li><a href="states.html">狀態光譜</a></li>
+      <li><a href="ui-kit.html">UI Kit</a></li>
+      <li>
+        <button type="button" id="theme" class="pn-btn outline" aria-pressed="true">
+          切換主題
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="content" class="pn-container">
+
+<h1>設定</h1>
+
+<div class="demo-note">
+  <strong>這一頁要看的事：</strong>三個斷點換的是「有幾欄」，不是「字多大」。
+  <br><br>
+  實測自 <code>page-patterns.json</code>：原站的
+  <strong>首頁沒有 aside、內頁才有</strong>（<code>/docs/*</code> 的
+  aside 寬 210px、header 是 <code>sticky</code>，而首頁 header 是
+  <code>relative</code>）—— 所以 sticky header 只掛在
+  <code>.pn-header-sticky</code> 上，不是全站都黏。
+</div>
+
+<div class="layout">
+
+  <aside class="side">
+    <nav>
+      <ul>
+        <li><a href="#account" aria-current="page">帳號</a></li>
+        <li><a href="#notify">通知</a></li>
+        <li><a href="#danger">危險操作</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div>
+
+    <article id="account">
+      <h2>帳號</h2>
+
+      <form novalidate id="account-form">
+        <fieldset>
+          <legend>基本資料</legend>
+
+          <label class="pn-label">
+            <span>顯示名稱</span>
+            <input class="pn-field" name="nick" type="text" value="小笨狗" required>
+            <small class="pn-help">公開可見</small>
+          </label>
+
+          <label class="pn-label">
+            <span>電子郵件</span>
+            <input class="pn-field" name="mail" type="email"
+                   value="lonck@example.com" aria-invalid="false">
+            <small class="pn-help">已驗證</small>
+          </label>
+
+          <label class="pn-label">
+            <span>備用信箱</span>
+            <input class="pn-field" name="alt" type="email"
+                   value="not-an-email" aria-invalid="true"
+                   aria-describedby="alt-err">
+            <small class="pn-help" id="alt-err">格式不對</small>
+          </label>
+
+          <label class="pn-label">
+            <span>生日</span>
+            <input class="pn-field" type="date" value="1990-01-01">
+            <small class="pn-help">↑ 深色主題下那個日曆圖示有被翻亮</small>
+          </label>
+
+          <label class="pn-label">
+            <span>自我介紹</span>
+            <textarea class="pn-field" name="bio" rows="3">偏好低摩擦方案。</textarea>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>頭像</legend>
+          <label class="pn-label">
+            <span>上傳圖片</span>
+            <input class="pn-field" type="file" accept="image/*">
+          </label>
+        </fieldset>
+
+        <button type="submit" class="pn-btn">儲存</button>
+        <button type="reset" class="pn-btn outline">重設</button>
+      </form>
+    </article>
+
+    <article id="notify">
+      <h2>通知</h2>
+
+      <fieldset>
+        <legend>推播時間</legend>
+        <label class="pn-check"><input type="checkbox" checked> 09:30</label>
+        <label class="pn-check"><input type="checkbox" checked> 13:15</label>
+        <label class="pn-check"><input type="checkbox"> 19:30</label>
+        <label class="pn-check">
+          <input type="checkbox" id="partial"> 全選（部分選取態）
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>摘要頻率</legend>
+        <label class="pn-check"><input type="radio" name="freq" checked> 每天</label>
+        <label class="pn-check"><input type="radio" name="freq"> 每週</label>
+        <label class="pn-check"><input type="radio" name="freq"> 不要</label>
+      </fieldset>
+
+      <label class="pn-label">
+        <span>提醒音量</span>
+        <input class="pn-range" type="range" min="0" max="100" value="35">
+      </label>
+
+      <h3>同步狀態</h3>
+      <p><small class="pn-help">正在跑，不知道還要多久（不定態）</small></p>
+      <progress class="pn-progress"></progress>
+
+      <h3>搜尋既有通知</h3>
+      <div class="pn-group">
+        <input class="pn-field" type="search" placeholder="關鍵字…" aria-label="搜尋通知">
+        <button type="button" class="pn-btn">搜尋</button>
+      </div>
+    </article>
+
+    <article id="danger">
+      <h2>危險操作</h2>
+
+      <details class="pn-details">
+        <summary>刪除帳號</summary>
+        <p>這個動作不可復原。輸入帳號名稱確認：</p>
+        <div class="pn-group">
+          <input class="pn-field" type="text" placeholder="小笨狗"
+                 aria-label="確認帳號名稱" aria-invalid="true">
+          <button type="button" class="pn-btn secondary">刪除</button>
+        </div>
+        <small class="pn-help">↑ 容器讀到子元素 aria-invalid="true"，紅框畫在整組上</small>
+      </details>
+
+      <details class="pn-details">
+        <summary>匯出資料</summary>
+        <p>會產生一個 zip 檔。</p>
+        <button type="button" class="pn-btn outline">開始匯出</button>
+      </details>
+    </article>
+
+    <div class="demo-note">
+      把視窗從寬拉到窄，看三件事：
+      <br>① 側欄在 &lt;1024px 時收到上面（grid 從兩欄變一欄）
+      <br>② 表單欄位一直是滿寬 —— <strong>欄位寬度不隨螢幕變</strong>，
+         變的是它外面的容器
+      <br>③ 容器的 max-width 走五個階梯（510 / 700 / 950 / 1200 / 1450px），
+         實測自原站
+    </div>
+
+  </div>
+</div>
+
+</main>
+
+<footer class="pn-container">
+  <p>Pico Native — 拆解自 picocss.com（Pico CSS v2，MIT），擷取 2026-10-14。</p>
+</footer>
+
+<script>
+  document.getElementById('theme').addEventListener('click', (e) => {
+    const root = document.documentElement;
+    const dark = root.getAttribute('data-theme') !== 'light';
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    e.currentTarget.setAttribute('aria-pressed', String(!dark));
+  });
+  document.getElementById('partial').indeterminate = true;
+
+  document.getElementById('account-form').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const f = ev.currentTarget;
+    f.elements.nick.setAttribute('aria-invalid', String(!f.elements.nick.value.trim()));
+    const ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.elements.alt.value);
+    f.elements.alt.setAttribute('aria-invalid', String(!ok));
+    document.getElementById('alt-err').textContent = ok ? '可以用' : '格式不對';
+  });
+</script>
+</body>
+</html>

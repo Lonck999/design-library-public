@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umbra Ladder — 首頁範例</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 8px 16px; min-height: 56px;
+    background: var(--ul-surface-container); position: sticky; top: 0; z-index: 10;
+  }
+  .topbar nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  .hero {
+    background: var(--ul-primary-container);
+    color: var(--ul-on-primary-container);
+    border-radius: var(--ul-corner-xl);
+    padding: 48px 32px;
+    margin: 32px 0 48px;
+  }
+  .hero p { max-width: 56ch; }
+  footer {
+    margin-top: 64px; padding: 32px 0;
+    border-top: 1px solid var(--ul-outline-variant);
+    color: var(--ul-on-surface-variant);
+  }
+  section { margin-bottom: 48px; }
+</style>
+</head>
+<body>
+
+<!-- 頂欄用 surface-container（色調梯第二階），不是換色 -->
+<header class="topbar">
+  <strong class="ul-title-md">Umbra Ladder</strong>
+  <nav>
+    <a class="ul-btn ul-btn--text" href="#features">特色</a>
+    <a class="ul-btn ul-btn--text" href="#levels">層級</a>
+    <a class="ul-btn ul-btn--filled" href="#start">開始使用</a>
+  </nav>
+</header>
+
+<div class="ul-container">
+
+  <div class="hero">
+    <div class="ul-label-lg" style="text-transform:uppercase">Material 3</div>
+    <h1 style="margin-top:8px">層級不是把影子加深</h1>
+    <p class="ul-body-lg">
+      而是讓它變大、變散。六階陰影裡，三道疊層的不透明度
+      （<code>.20</code> / <code>.14</code> / <code>.12</code>）永遠不變。
+    </p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+      <button class="ul-btn ul-btn--filled">開始使用</button>
+      <button class="ul-btn ul-btn--outlined">看文件</button>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>三個特色</h2>
+    <div class="ul-grid">
+      <div class="ul-card ul-card--elevated">
+        <h3 class="ul-card__title ul-title-lg">六階三層陰影</h3>
+        <p class="ul-card__dek ul-body-md">
+          umbra / penumbra / ambient 三道疊成一階，六階完整。
+          level0 是零值陰影而非 none，為的是能做過渡動畫。
+        </p>
+      </div>
+      <div class="ul-card ul-card--elevated">
+        <h3 class="ul-card__title ul-title-lg">七階色調梯</h3>
+        <p class="ul-card__dek ul-body-md">
+          階距僅 1–3% 明度。色調負責分層，不負責對比——
+          想做強調請用 primary-container。
+        </p>
+      </div>
+      <div class="ul-card ul-card--elevated">
+        <h3 class="ul-card__title ul-title-lg">方向性圓角</h3>
+        <p class="ul-card__dek ul-body-md">
+          <code>16px 0 0 16px</code> 這類完整速記值，
+          給 bottom sheet 與 segmented control 用。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="levels">
+    <h2>層級一覽</h2>
+    <p style="color:var(--ul-on-surface-variant);max-width:62ch">
+      階數是語意，不是強度旋鈕。level4/5 留給浮層，一般內容用 0–2 就夠。
+    </p>
+    <div class="ul-elev-scale" style="background:var(--ul-surface-container-low);border-radius:var(--ul-corner-lg)">
+      <div class="ul-elev-scale__item ul-level-0 ul-surface-0"><span class="ul-label-md">卡片</span></div>
+      <div class="ul-elev-scale__item ul-level-1 ul-surface-0"><span class="ul-label-md">可點</span></div>
+      <div class="ul-elev-scale__item ul-level-2 ul-surface-0"><span class="ul-label-md">選單</span></div>
+      <div class="ul-elev-scale__item ul-level-3 ul-surface-0"><span class="ul-label-md">FAB</span></div>
+      <div class="ul-elev-scale__item ul-level-4 ul-surface-0"><span class="ul-label-md">抽屜</span></div>
+      <div class="ul-elev-scale__item ul-level-5 ul-surface-0"><span class="ul-label-md">對話框</span></div>
+    </div>
+  </section>
+
+  <section id="start">
+    <h2>訂閱更新</h2>
+    <div class="ul-card" style="max-width:460px">
+      <div class="ul-field">
+        <label class="ul-field__label ul-label-md" for="email">電子郵件</label>
+        <input class="ul-input" id="email" type="email" placeholder="you@example.com">
+        <div class="ul-field__hint ul-body-sm">每月一封，隨時可退訂。</div>
+      </div>
+      <div class="ul-card__actions">
+        <button class="ul-btn ul-btn--text">稍後再說</button>
+        <button class="ul-btn ul-btn--filled">訂閱</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="ul-body-sm" style="margin:0">
+      拆解自 material.angular.dev · Design Library / material-tonal ·
+      本頁不載入任何 webfont
+    </p>
+  </footer>
+
+</div>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

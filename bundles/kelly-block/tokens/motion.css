@@ -1,0 +1,51 @@
+/* ==========================================================
+   Kelly Block — 動態
+
+   🔴 這套系統的動態只有一件事：hover 時 150ms 換色。
+
+   沒有捲動進場動畫、沒有位移、沒有淡入、沒有視差。
+   一個元件從靜止到被觸碰之間，只發生「顏色變了」。
+
+   ⚠ 原站抓到 22 組 @keyframes，但**全部是 react-toastify 套件自帶的**
+     （Toastify__bounceInRight、Toastify__zoomIn…）。
+     那是 npm 元件庫的通知動畫，跟 Figma 的視覺語言無關。
+     擷取器第一版把它們報成「原站自訂動畫，務必寫進特徵 CSS」，
+     照做就會把別人的套件當成設計識別度抄進來。
+     已在 extract.mjs 加 VENDOR_KF 過濾，重跑後正確歸零。
+
+   所以這支檔案很短，而那是正確的 —— 不要為了「動效豐富」加東西進來，
+   加了就不是這套系統了。
+   ========================================================== */
+
+:root {
+  /* 🔴 這條曲線是原站唯一的緩動：cubic-bezier(.6, 0, .4, 1)
+     前段慢、中段快、後段慢，兩頭都很陡 ——
+     所以換色看起來是「啪」地切換，不是「漸漸地」變。
+     換成 ease 或 linear 會讓互動變得軟綿綿，失去這套系統的硬度。 */
+  --kb-ease: cubic-bezier(.6, 0, .4, 1);
+  --kb-duration: 150ms;
+
+  /* ⚠ 轉場屬性只有這四個，全部跟顏色有關。
+     刻意不含 transform / opacity / box-shadow ——
+     這套系統的元件不會動、不會淡、不會浮起來。 */
+  --kb-transition:
+    color var(--kb-duration) var(--kb-ease),
+    background-color var(--kb-duration) var(--kb-ease),
+    text-decoration-color var(--kb-duration) var(--kb-ease),
+    border-color var(--kb-duration) var(--kb-ease);
+}
+
+/* ---------- prefers-reduced-motion ----------
+   原站本來就有支援，照樣保留。
+   ⚠ 這套系統的動態本來就只有換色，關掉幾乎無感 ——
+     但仍然要寫，因為使用者可能在它之上加自己的動畫。 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

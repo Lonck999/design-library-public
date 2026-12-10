@@ -1,0 +1,103 @@
+/* ==========================================================
+   Console Grid — 排版 token
+   拆解自 cloudscape.design，擷取日期：2026-09-08
+
+   ⚠ 字級與行高**不隨密度改變**。
+     密度只動間距，不動字體 —— 縮字級會直接傷害可讀性，
+     而間距縮小只是讓資訊靠近。這是本套的明確分工。
+   ========================================================== */
+
+:root {
+  /* ---------- 字族 ----------
+     原站用 Open Sans，這裡以系統字疊代（本 bundle 不內嵌字型，
+     見 .no-webfonts）。Open Sans 的 x-height 偏高，
+     在 14px 這種小字級下仍讀得清楚 —— 這是它被選中的原因。 */
+  --cg-font: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+             Roboto, "Helvetica Neue", Arial, "Noto Sans TC",
+             "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --cg-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+                  "Courier New", monospace;
+
+  /* ---------- 字級 ----------
+     🔴 內文是 14px 不是 16px。
+       一屏要塞 200 列時，16px 只能塞下 14px 的 87%。
+       但 12px 以下掃描時容易跳行 —— 14/20 是這套的核心比例。 */
+  --cg-fs-body:    14px;   --cg-lh-body:    20px;   /* 1.4286 */
+  --cg-fs-small:   12px;   --cg-lh-small:   16px;   /* 1.3333 */
+  --cg-fs-h3:      16px;   --cg-lh-h3:      20px;
+  --cg-fs-h2:      18px;   --cg-lh-h2:      22px;
+  --cg-fs-h1:      24px;   --cg-lh-h1:      30px;
+
+  --cg-fw-normal: 400;
+  --cg-fw-bold:   700;
+}
+
+/* ---------- 基礎元素（G-18：最容易漏的是出現次數最多的那個）----------
+   先掃基礎元素再掃元件。表格裡出現最多的不是按鈕，是文字與連結。 */
+
+body {
+  font-family: var(--cg-font);
+  font-size: var(--cg-fs-body);
+  line-height: var(--cg-lh-body);
+  font-weight: var(--cg-fw-normal);
+  color: var(--cg-text);
+  background: var(--cg-bg-page);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--cg-font);
+  font-weight: var(--cg-fw-bold);
+  color: var(--cg-text);
+  margin: 0;
+}
+
+h1 { font-size: var(--cg-fs-h1); line-height: var(--cg-lh-h1); letter-spacing: -0.02em; }
+h2 { font-size: var(--cg-fs-h2); line-height: var(--cg-lh-h2); letter-spacing: -0.01em; }
+h3 { font-size: var(--cg-fs-h3); line-height: var(--cg-lh-h3); }
+h4, h5, h6 { font-size: var(--cg-fs-body); line-height: var(--cg-lh-body); }
+
+p { margin: 0 0 var(--cg-space-scaled-s) 0; }
+p:last-child { margin-bottom: 0; }
+
+/* ---------- 連結：無底線靠顏色 ----------
+   ⚠ 這與 press-ledger 相反（那份是有底線），而且兩者都是對的。
+
+   press-ledger 是深色主題：連結 #92C5F9 與內文 #FFFFFF 都是淺色，
+   只差在色相飽和度 —— 只靠顏色分辨太吃力，所以需要底線。
+
+   本份是淺色主題：連結 #006CE0（藍）與內文 #0F141A（近黑）
+   色相差極大，顏色本身就夠分辨。
+
+   > 同一個問題（表格裡的連結怎麼分辨）有兩種解法，
+   > 選哪一種取決於底色與內文色的距離。 */
+a {
+  color: var(--cg-link);
+  text-decoration: none;
+  transition: color var(--cg-motion-fast) var(--cg-motion-ease);
+}
+a:hover { color: var(--cg-link-hover); text-decoration: underline; }
+
+small { font-size: var(--cg-fs-small); line-height: var(--cg-lh-small); }
+
+code, kbd, samp, pre {
+  font-family: var(--cg-font-mono);
+  font-size: var(--cg-fs-small);
+  line-height: var(--cg-lh-small);
+}
+
+/* ---------- 數字對齊 ----------
+   資料密集介面最常忘的一條：金額與數量欄若用比例字寬，
+   上下兩列的位數不會對齊，掃描時無法一眼比大小。 */
+.cg-num, td.cg-num, .cg-tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  text-align: end;
+}
+
+hr {
+  border: none;
+  border-block-start: var(--cg-border-divider-width) solid var(--cg-border-subtle);
+  margin-block: var(--cg-space-scaled-m);
+}

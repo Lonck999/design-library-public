@@ -1,0 +1,211 @@
+/* ==========================================================
+   CLI Native — Colors
+
+   終端機配色。純黑底，帶極淡藍調的白，一個橘色游標。
+
+   ⚠ 次要文字用「不透明度」而不是換一個更暗的顏色。
+     這是終端機配色的慣例 —— 終端機只有一組前景色，
+     層級靠 dim/bright 屬性表現，不是靠色階。
+
+   ⚠ 2026-08-29 重建：所有色值已對回 captures/terminal-shop/。
+     游標橘從 #FF6B1A 改為原站實測的 #FF5E00（見 README 對照表）。
+   ========================================================== */
+
+:root {
+  /* ---------- 底色 ----------
+     ⚠ 必須是純黑 #000000，不是深灰。
+        用 #1A1A1A 會立刻失去終端機感。
+        原站實測 effectiveBackground = rgb(0,0,0)（div.font-mono，depth 2）。 */
+  --color-bg:        #000000;
+  --color-surface:   #151719;   /* 分頁列、面板。原站背景色第 2 名 rgb(21,23,25) */
+  --color-surface-hi: #1E2124;  /* 最上層（選單、彈出）。本 bundle 補的，原站無此層 */
+
+  /* ---------- 文字 ----------
+     主文字是帶極淡藍調的白，不是純白 */
+  --color-ink:        #E5F2FF;
+  --color-ink-bright: #FFFFFF;   /* 原站實測 a 的 color = rgb(255,255,255) */
+
+  /* 次要文字 = 主文字 + opacity（終端機慣例）
+     ⚠ 0.47 是原站實測值：h1 的 color 就是 rgba(229,242,255,0.47)
+
+     🔴 但 0.47 未達 WCAG AA（2026-09-09 實算）：
+          on bg #0D0F11      4.40
+          on surface #151719 4.37
+          on surface-hi      4.22   ← 三種底全部低於 4.5
+        原站自己就不合格，這是它的無障礙缺陷，本 bundle 不照抄。
+
+        ⚠ 這個缺陷過去驗不出來，因為 audit-render 的前景色解析丟掉 alpha
+          （同日修正，見 AGENT-LESSONS G-37）——
+          rgba(...,0.47) 被讀成不透明，對比被算成 12 以上。
+
+     判準：**承載可讀資訊的用 -dim，純裝飾的才用 -dimmer / -faint。** */
+  --color-ink-dim:    rgba(229, 242, 255, 0.60);   /* 4.16→6.50/6.33/5.98，三底皆過 AA */
+  --color-ink-dimmer: rgba(229, 242, 255, 0.28);   /* 2.30 —— 純裝飾，不可承載資訊 */
+  --color-ink-faint:  rgba(229, 242, 255, 0.16);   /* 分隔線、格線 */
+
+  /* 原站實測值保留備查：不刪，因為要重現原站外觀時仍需要它。
+     ⚠ 用它就等於接受不合格對比，只用在「刻意還原原站」的場景。 */
+  --color-ink-dim-asis: rgba(229, 242, 255, 0.47);
+
+  /* ---------- 邊界 ---------- */
+  --color-border:      #22262A;
+  --color-border-soft: rgba(229, 242, 255, 0.10);
+  --color-border-strong: #E5F2FF;
+
+  /* ---------- 游標橘 ----------
+     ⚠ 整站唯一的彩色。用在游標、當前行、活動指示。
+        多加一個顏色就不是這個風格了。
+
+     原站實測（captures/terminal-shop/styles.css）：
+       .text-orange / .bg-orange / .border-orange → rgb(255, 94, 0) = #FF5E00
+       .focus:ring-[#FF5C00]                      → focus 環，同一支橘的微調
+       .text-[#FF6600]                            → 單點使用
+     三個值都是同一支橘，主值取出現最多次的 #FF5E00。
+
+     ⚠ 拆成「文字用 / 底色用」兩組（KNOWN-ISSUES #16 的通則）——
+       深色模式兩者同值，淺色模式必須分開，見下方。 */
+  --color-cursor:               #FF5E00;   /* 文字用：對比 6.85 on #000 */
+  --color-cursor-surface:       #FF5E00;   /* 底色用：黑字對比 6.85 */
+  --color-cursor-surface-hover: #FF7F3A;   /* 底色 hover：黑字對比 8.35 */
+  --color-cursor-ring:          #FF5C00;   /* focus 環，原站 .focus:ring-[#FF5C00] */
+  --color-accent:               #FF5E00;   /* --color-cursor 的別名，供外部取用 */
+
+  /* ---------- 語法高亮 ----------
+     只用於程式碼區塊內，不外流到介面。
+     ⚠ 原站沒有程式碼區塊，這五個值是本 bundle 補的（終端機配色慣例）。 */
+  --syntax-keyword: #C792EA;
+  --syntax-string:  #C3E88D;
+  --syntax-number:  #F78C6C;
+  /* 🔴 0.35 對 --code-bg #0A0C0E 只有 2.92，未達 AA（2026-09-09 實算）。
+     0.48 剛好 4.53 —— 但邊界值不安全（不同 code-bg 就會掉下去），
+     取 0.55 = 5.63 留餘裕。
+     ⚠ 註解是「可讀資訊」：讀者要靠它理解程式碼在做什麼。
+       用淡色表示次要層級沒問題，但不能淡到讀不出來。 */
+  --syntax-comment: rgba(229, 242, 255, 0.55);
+  --syntax-func:    #82AAFF;
+
+  /* ---------- 狀態 ----------
+     終端機的四色慣例。⚠ 原站沒有狀態色，這四個是補的。 */
+  --color-ok:    #7EE787;
+  --color-warn:  #E3B341;
+  --color-error: #FF6B6B;
+  --color-info:  #79C0FF;
+
+  /* 程式碼區塊底色（KNOWN-ISSUES #12：不可寫死 var(--color-bg)） */
+  --code-bg: #0A0C0E;
+}
+
+/* ==========================================================
+   淺色模式：「紙本終端機」
+
+   ⚠ 原站沒有淺色模式。
+     probe-theme 實測 dualTheme = false，
+     切換機制全空（prefersColorScheme:false／attrs:[]／classes:[]／
+     storageKeys:[]），單一主題 bg #000000 / ink #E5F2FF / isDark true。
+     **以下整段都是補的，不是原站資料。**
+
+   終端機的預設就是深色 —— 做一個「白底終端機」在技術上可行，
+   但一不小心就看起來像沒設定好的 Notepad。
+
+   所以這裡不是把顏色反轉，是換一個隱喻：
+   **從「螢光幕」變成「印表機報表紙」**。
+
+     底色用 #FAFAF8（微黃的紙白），不是純白 —— 純白配等寬字太刺眼
+     游標橘拆兩組：文字用壓暗到 #B34400（對比 5.37），
+                   底色用維持原站 #FF5E00（黑字對比 6.85）
+     所有 dim 文字改用不透明度，維持「終端機只有一組前景色」的原則
+
+   ⚠ 深色專用的字面色值（語法高亮、faint、border-soft、code-bg）
+     **一定要在這裡各給一組**，否則它們會原封不動漏進淺色模式 ——
+     這就是 KNOWN-ISSUES #12。2026-08-29 的算繪稽核實際量到
+     11～12 個低對比節點，全部來自這個漏洞。
+   ========================================================== */
+
+/* 兩套主題共用的淺色定義，[data-theme] 與 media query 各引用一次 */
+[data-theme="light"] {
+  --color-bg:        #FAFAF8;   /* 紙白，不是純白 */
+  --color-bg-alt:    #F2F1EC;
+  --color-surface:   #EDECE6;
+  --color-surface-hi: #E3E1D9;  /* ← 深色版遺漏過，淺色一定要補 */
+
+  --color-ink:        #1A1A1A;
+  --color-ink-bright: #000000;
+  /* 🔴 每一階都要對「所有可能疊到的底」各算一次，不是只算頁面底色。
+     2026-09-09 實算（bg #FAFAF8 / surface #EDECE6 / surface-hi #E3E1D9）：
+       0.62 → 4.80 / 4.59 / 4.41   ← surface-hi 上不過，原值只驗了頁面底
+       0.65 → 5.30 / 5.04 / 4.83   ← 三底皆過
+       0.45 → 2.86 / 2.79 / 2.73   ← 純裝飾等級 */
+  --color-ink-dim:    rgba(26, 26, 26, 0.65);   /* 三底皆過 AA */
+  --color-ink-dimmer: rgba(26, 26, 26, 0.45);   /* 2.86 —— 純裝飾，不可承載資訊 */
+  --color-ink-faint:  rgba(26, 26, 26, 0.18);
+  --color-ink-dim-asis: rgba(26, 26, 26, 0.62);
+
+  --color-border:  #D6D4CC;
+  --color-border-soft: rgba(26, 26, 26, 0.10);
+  --color-border-strong: #1A1A1A;
+
+  /* 游標橘：文字用壓暗，底色用維持原站值 */
+  --color-cursor:               #B34400;   /* 對比 5.37 on #FAFAF8 */
+  --color-cursor-surface:       #FF5E00;   /* 黑字對比 6.85，維持原站橘 */
+  --color-cursor-surface-hover: #FF7F3A;
+  --color-cursor-ring:          #B34400;
+  --color-accent:               #B34400;
+
+  /* 語法高亮：紙面版，全部 ≥ 4.5 */
+  --syntax-keyword: #6B3FA0;   /* 7.07 */
+  --syntax-string:  #2F6B2A;   /* 6.17 */
+  --syntax-number:  #A33A00;   /* 6.35 */
+  --syntax-comment: rgba(26, 26, 26, 0.62);  /* 4.81 */
+  --syntax-func:    #0B5394;   /* 7.50 */
+
+  --color-ok:    #1F7A32;
+  --color-warn:  #8A6100;
+  --color-error: #C2261F;
+  --color-info:  #0A4FA0;
+
+  --code-bg: #F1F0EA;   /* 紙面壓暗一階，不是 var(--color-bg) */
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --color-bg:        #FAFAF8;
+    --color-bg-alt:    #F2F1EC;
+    --color-surface:   #EDECE6;
+    --color-surface-hi: #E3E1D9;
+
+    --color-ink:        #1A1A1A;
+    --color-ink-bright: #000000;
+    /* ⚠ 這一組必須與上面 [data-theme="light"] 那組逐字一致 ——
+       兩處分別供「手動切換」與「跟隨系統偏好」使用。
+       2026-09-09 實際踩到：只改了上面那組，這裡留著舊的 0.62，
+       於是「沒設定過偏好的使用者」拿到的仍是不合格的對比，
+       而手動切到 light 的人拿到修好的版本 —— 兩種人看到不同結果。 */
+    --color-ink-dim:    rgba(26, 26, 26, 0.65);
+    --color-ink-dimmer: rgba(26, 26, 26, 0.45);
+    --color-ink-faint:  rgba(26, 26, 26, 0.18);
+    --color-ink-dim-asis: rgba(26, 26, 26, 0.62);
+
+    --color-border:  #D6D4CC;
+    --color-border-soft: rgba(26, 26, 26, 0.10);
+    --color-border-strong: #1A1A1A;
+
+    --color-cursor:               #B34400;
+    --color-cursor-surface:       #FF5E00;
+    --color-cursor-surface-hover: #FF7F3A;
+    --color-cursor-ring:          #B34400;
+    --color-accent:               #B34400;
+
+    --syntax-keyword: #6B3FA0;
+    --syntax-string:  #2F6B2A;
+    --syntax-number:  #A33A00;
+    --syntax-comment: rgba(26, 26, 26, 0.62);
+    --syntax-func:    #0B5394;
+
+    --color-ok:    #1F7A32;
+    --color-warn:  #8A6100;
+    --color-error: #C2261F;
+    --color-info:  #0A4FA0;
+
+    --code-bg: #F1F0EA;
+  }
+}

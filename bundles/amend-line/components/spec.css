@@ -1,0 +1,148 @@
+/* ══════════════════════════════════════════════════════════════
+   Amend Line — 文件元件（@layer components）
+   版面、目錄側欄、標題、連結、提示框、修訂標頭、檢視切換 fieldset、規則表。
+   🔴 本檔 0 處 line-through、0 處選取 del／ins、0 處讀 --al-del-／--al-ins- 開頭的 token：記號只在 tokens/amend.css。
+   ══════════════════════════════════════════════════════════════ */
+
+html { background: var(--al-page); }
+body {
+  margin: 0 auto;
+  max-width: var(--al-measure);
+  padding: 1.6em 1.5em 2em 1.5em;
+  background: var(--al-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='140'%3E%3Crect width='26' height='140' fill='%23005A9C'/%3E%3Ctext x='-70' y='18' transform='rotate(-90)' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EAMENDED%3C/text%3E%3C/svg%3E") no-repeat top left fixed;
+  color: var(--al-text);
+  font: 400 1em/1.5 var(--al-sans);
+  counter-reset: example;
+}
+
+/* ── 標題 ─────────────────────────────────────────────────── */
+h1, h2, h3, h4 { color: var(--al-heading); line-height: 1.2; }
+h1 { font-size: var(--al-fs-h1); font-weight: 700; margin: 0 0 .1em; }
+h2 { font-size: var(--al-fs-h2); font-weight: 400; margin: 3em 0 .83em; }
+h3 { font-size: var(--al-fs-h3); font-weight: 400; margin: 2.5em 0 1em; }
+h4 { font-size: 1em; font-weight: 700; margin: 2em 0 1em; }
+.al-subtitle { color: var(--al-heading); font-size: var(--al-fs-h3); margin: 0 0 1.5em; }
+
+/* ── 連結 ─────────────────────────────────────────────────── */
+a[href] {
+  color: var(--al-link);
+  text-decoration-line: underline;
+  text-decoration-color: var(--al-link-underline);
+  text-decoration-skip-ink: none;
+}
+a[href]:hover { background: var(--al-link-hover-bg); }
+a[href]:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--al-link);
+  outline-offset: 2px;
+}
+a.al-dfn {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--al-dfn-underline);
+}
+
+code, var, pre { font-family: var(--al-mono); font-size: .9em; }
+var { font-style: italic; }
+pre { margin: 1em 0 1em 2em; white-space: pre-wrap; }
+
+/* ── 目錄側欄 ─────────────────────────────────────────────── */
+.al-toc {
+  background: var(--al-toc-bg);
+  padding: 0 1em 1em 42px;
+  margin: 0 0 2em;
+}
+.al-toc h2 { margin: 0; padding: 1em 0 .5em; font-size: 1.1em; color: var(--al-heading); }
+.al-toc ol { list-style: none; margin: 0; padding: 0; }
+.al-toc li { margin: .25em 0; }
+.al-toc a[href] { color: var(--al-text); text-decoration-color: #3980B5; }
+
+.al-toc-toggle {
+  display: none;
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  margin: 0 0 -.15em;
+  padding: .1em .3em 2em;
+  border: 0;
+  border-radius: 0 1.33em 0 0;
+  background: var(--al-bg);
+  color: var(--al-toc-muted);
+  font: inherit;
+  font-size: 1.5em;
+  box-shadow: 0 0 2px var(--al-toc-muted);
+  cursor: pointer;
+}
+.al-toc-toggle:hover { color: var(--al-text); box-shadow: 0 0 2px var(--al-text); }
+/* 原站的鈕只靠 box-shadow 當邊界 —— forced-colors 下陰影被拿掉，鈕就沒有邊界（verify-forced-colors 第一輪 0/1）。明寫系統色框 */
+@media (forced-colors: active) {
+  .al-toc-toggle { border: 1px solid ButtonText; }
+}
+
+@media (min-width: 78em) {        /* 原站斷點 1248px：側欄固定在左 */
+  body { padding-left: 29em; max-width: var(--al-measure); margin: 0 0 0 0; }
+  body:has(.al-toc[data-collapsed]) { padding-left: 1.5em; margin: 0 auto; }
+  .al-toc {
+    position: fixed;
+    top: 0; bottom: 0; left: 0;
+    width: 23.5em;
+    overflow: auto;
+    margin: 0;
+    box-shadow: -.1em 0 .25em var(--al-toc-shadow) inset;
+  }
+  .al-toc[data-collapsed] { display: none; }
+  .al-toc-toggle { display: block; }
+}
+
+/* ── 提示框（note／issue／example）與修訂標頭共用骨架 ───────── */
+.al-box {
+  padding: .5em;
+  border: 1px solid currentColor;
+  border-left-width: var(--al-box-rule);
+  margin: 1em auto;
+  break-inside: avoid;
+}
+.al-box > :first-child { margin-top: 0; }
+.al-box > :last-child { margin-bottom: 0; }
+.al-box__label { display: block; font-weight: 700; padding-right: 1em; }
+.al-note    { border-color: var(--al-note-border);    background: var(--al-note-bg);    padding: .5em 2em; }
+.al-note .al-box__label { color: var(--al-note-heading); }
+.al-issue   { border-color: var(--al-issue-border);   background: var(--al-issue-bg); }
+.al-issue .al-box__label { color: var(--al-issue-heading); }
+.al-example { border-color: var(--al-example-border); background: var(--al-example-bg); }
+.al-example .al-box__label { color: var(--al-example-heading); }
+
+/* ── 修訂區塊 ─────────────────────────────────────────────── */
+/* .al-amend 是**整個**修訂（標頭＋檢視切換＋被修訂的內容）——狀態屬性寫在這裡，記號從這裡繼承。
+   原站把標記框放在內容的兄弟位置，狀態從沒傳到記號上。*/
+.al-amend { margin: 1em 0; }
+.al-amend__head {
+  border-color: var(--al-amend-border);
+  background: var(--al-amend-bg);
+}
+.al-amend__marker { color: var(--al-amend-heading); padding-right: 1em; }
+[data-amend-status="proposed"] > .al-amend__head { border-top-width: .25em; border-bottom-width: .25em; }
+.al-amend__body > :first-child { margin-top: 0; }
+
+/* 檢視切換：原站是瀏覽器預設 fieldset（2px groove #EFEFEF、padding .35em .75em .625em、margin 0 2px）——照抄，
+   本份補上群組名稱（aria-labelledby 指向標記）。*/
+.al-views {
+  margin: 0 2px;
+  padding: .35em .75em .625em;
+  border: 2px groove #EFEFEF;
+}
+.al-views label { margin-right: 1em; white-space: nowrap; }
+.al-views input { margin: 0 .3em 0 0; vertical-align: -.1em; accent-color: var(--al-heading); }
+
+/* ── 規則表 ───────────────────────────────────────────────── */
+.al-scroll { position: relative; overflow-x: auto; }   /* relative：表內記號的隱藏文字不准逃出捲動框 */
+table.al-table { border-collapse: collapse; margin: 1em 0; min-width: 34em; }
+.al-table th, .al-table td { border: 1px solid #C0C0C0; padding: .2em .5em; text-align: left; vertical-align: top; }
+.al-table thead th { border-bottom: 2px solid var(--al-text); }
+
+p.al-copyright { font-size: 13px; margin: 3em 0 1em; }
+
+@media (max-width: 30em) {         /* 原站 max-width 480 */
+  body { padding: 1em .75em; }
+  .al-toc { padding-left: 1em; }
+  pre { margin-left: 0; }
+}

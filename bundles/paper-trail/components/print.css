@@ -1,0 +1,121 @@
+/* ══════════════════════════════════════════════════════════════
+   Paper Trail — 紙上版本（本份的識別度全在這支）
+
+   > 紙沒有滑鼠、沒有捲軸、沒有點擊。
+   > 螢幕上「藏起來等你點」的東西，在紙上要變成「攤開讓你讀」。
+
+   原站 vic.gov.au（Ripple）的做法：**不做列印版頁面，同一份 DOM 在 @media print 裡換規則**。
+   實測（node scripts/_vg-origin-2026-10-24.mjs，14/14）：
+     ① 摺疊 13/13 在紙上展開（screen 下 0/13 可見）
+     ② 表格捲動容器 overflow-x: auto → visible
+     ③ 非錨點連結 5/5 ＋ 文件連結 20/20 印出網址；錨點 6/6 不印
+     ④ screen-only 22 → 0 可見；print-only 0 → 1 可見（換一張印得出來的 logo）
+
+   規則的組織方式（照原站）：**每條規則綁在元件上**，不是一條 `a[href]::after` 通殺。
+   ⇒ 哪個元件在紙上變成什麼，是那個元件自己的事；要新增元件就在這裡加一段。
+   ══════════════════════════════════════════════════════════════ */
+
+@page { margin: 18mm 16mm; }   /* 🔴 補：原站沒有 @page（全檔 0 處）——瀏覽器預設邊界每家不同 */
+
+@media print {
+
+  /* ── ④ 螢幕專屬／列印專屬：一對工具類，整頁唯一的開關 ──────────────
+     原站 23 個 screen-only：頁首背景、側欄垂直導覽、麵包屑、頁尾、內容評分、回到頂端、
+     「全部展開」按鈕、摺疊箭頭圖示 —— 全部是「只有能點才有意義」的東西。 */
+  .pt-screen-only { display: none !important; }
+  .pt-print-only  { display: block !important; }
+  img.pt-print-only, span.pt-print-only { display: inline-block !important; }
+
+  /* ── 墨水：底色、陰影、漸層拿掉；字轉黑 ─────────────────────────────
+     原站是逐元件改（.rpl-callout { background-color: transparent }、.rpl-related-links …），
+     本份同樣逐元件，不用 `* { background: none !important }`（那會連你想印的色塊一起吃掉）。 */
+  body { background: #fff; color: #000; font-size: 11pt; line-height: 1.45; }
+  h1 { font-size: 22pt; line-height: 1.15; }
+  h2 { font-size: 16pt; line-height: 1.25; }
+  h3 { font-size: 13pt; line-height: 1.3; }
+  .pt-hero { background: none; color: #000; padding-block: 0 6mm; border-bottom: 1.5pt solid #000; }
+  .pt-hero::after { content: none; }
+  .pt-hero h1, .pt-hero p { color: #000; }
+  .pt-card, .pt-card:hover { box-shadow: none; border-color: #999; }
+  .pt-callout { background: none; border-left-color: #000; }
+  .pt-table thead th { background: none; border-bottom: 1.5pt solid #000; }
+  .pt-btn, .pt-btn--elevated { box-shadow: none; }
+  .pt-toc { border-image: none; border-left: 2pt solid #000; }
+  .pt-link, .pt-link:visited, .pt-doc, .pt-card__title a { color: #000; }
+  .pt-layout { display: block; padding-block: 0; }
+  .pt-container { max-width: none; padding-inline: 0; }
+
+  /* ── ① 摺疊：紙上全部展開 ──────────────────────────────────────────
+     原站 `.rpl-expandable { display: block !important; height: auto !important }`
+     —— 原站面板在螢幕上是 JS 寫 inline style="display:none"，只有 !important 蓋得過 inline。
+     本份的面板改用 hidden 屬性：UA 樣式表的 [hidden]{display:none} 在 cascade 裡
+     輸給作者的一般宣告，**不需要 !important**（負向控制實測：拿掉 !important 仍 3/3 展開）。
+     🔴 這正是本份不讓 JS 寫 inline style 的理由 —— 紙上規則要能不靠 !important 就贏。 */
+  .pt-accordion__panel[hidden] { display: block; }
+  .pt-accordion__toggle { padding-block: 4mm 1mm; cursor: auto; }
+  .pt-accordion__icon, .pt-accordion__bar { display: none; }   /* 箭頭與「全部展開」在紙上沒意義 */
+  .pt-accordion__item { break-inside: avoid-page; }
+
+  /* ── ②b 原生 <details>（🔴 補：原站沒有）─────────────────────────
+     closed 的 details，內容不是 display:none，是**沒被 slot 進去** ——
+     上面那條 [hidden] 規則對它完全無效，`details > * { display: block }` 也無效。
+     Chrome 131+ 的 ::details-content 才管得到；不支援的瀏覽器維持收起（不會壞，只是沒展開）。 */
+  .pt-disclosure::details-content { content-visibility: visible; display: block; }
+  .pt-disclosure > summary { list-style: none; color: #000; }
+  .pt-disclosure > summary::-webkit-details-marker { display: none; }
+
+  /* ── ② 捲動容器：紙上不能捲，攤平 ───────────────────────────────────
+     原站 `.rpl-table__scroll-container { overflow-x: visible }`。
+     🔴 只攤平不夠：表格 min-inline-size: 720px 會超出 A4 版心（約 178mm ≈ 673px）被切掉 ——
+        原站自己沒處理（它的表格欄少剛好塞得下），本份補上 min-inline-size: 0。 */
+  .pt-table-scroll { overflow: visible; border: 0; }
+  .pt-table { min-inline-size: 0; font-size: 9.5pt; }
+  .pt-table thead { display: table-header-group; }   /* 跨頁時每頁重印表頭 */
+  .pt-table tr { break-inside: avoid; }
+
+  /* ── ③ 連結印網址：綁在元件上，不是全站 a[href] ─────────────────────
+     原站三個元件各一條：.rpl-text-link／.rpl-document__link／a.rpl-button，
+     形狀一致：content: " <" attr(href) "> "（尖括號，不是 H5BP 樣板的圓括號）。
+
+     🔴 原站印出來的是相對路徑（實測 "</victorian-government>"、
+        "</sites/default/files/2026-01/EPA-2024-25-Annual-Report.pdf>"）——
+        紙上看不出是哪個網站。本份補：站內路徑前面接 --pt-print-host。 */
+  .pt-link::after,
+  a.pt-btn::after,
+  .pt-doc::after {
+    content: " <" attr(href) ">";
+    font-size: 8.5pt; font-weight: 400; color: #444;
+    overflow-wrap: anywhere;   /* 長網址不要撐破版心 */
+  }
+  .pt-link[href^="/"]::after,
+  a.pt-btn[href^="/"]::after,
+  .pt-doc[href^="/"]::after {
+    content: " <" var(--pt-print-host) attr(href) ">";
+  }
+  /* 文件連結：網址另起一行（原站 .rpl-document__link:after { display:block }） */
+  .pt-doc { flex-wrap: wrap; }
+  .pt-doc::after { display: block; flex-basis: 100%; }   /* 🔴 第一版留了 48px 縮排對齊圖示，但圖示在紙上已隱藏 ⇒ 看起來像跑版（claude 看圖抓出） */
+  .pt-doc__icon { display: none; }
+
+  /* 🔴 錨點不印 —— 原站的排除點在**元件**：
+       `.rpl-in-page-navigation .rpl-list__link:after { display: none }`
+     （實測 6 個錨點的 ::after content 裡其實有 "#2026-term-dates"，是 display 把它藏掉的）。
+     本份兩層都寫：元件那層照原站，另加 href 那層防「正文裡的錨點」漏網。 */
+  .pt-toc .pt-link::after,
+  .pt-link[href^="#"]::after,
+  .pt-link[href^="javascript:"]::after { content: none; }
+  /* 卡片整張可點的那層 ::before 在紙上沒意義，而且會蓋住網址 */
+  .pt-card__title a::before { content: none; }
+  .pt-card__title a::after { content: " <" var(--pt-print-host) attr(href) ">"; display: block; font-size: 8.5pt; font-weight: 400; color: #444; }
+
+  /* 按鈕在紙上變回文字連結（原站 a.rpl-button { background: transparent; border: none }） */
+  a.pt-btn { min-block-size: 0; padding: 0; border: 0; background: none; color: #000; text-decoration: underline; }
+  button.pt-btn { display: none; }   /* <button> 沒有目的地可印 ⇒ 紙上沒有等價物 */
+
+  /* ── 分頁：不讓卡片、提示框、文件項目被切成兩半 ───────────────────── */
+  .pt-card, .pt-callout, .pt-doc, figure { break-inside: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .pt-cards { display: block; }
+  .pt-card { margin-bottom: 4mm; padding: 3mm 4mm; }
+}

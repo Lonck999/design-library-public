@@ -1,0 +1,97 @@
+/* ==========================================================
+   Marginalia Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+   <link rel="stylesheet" href="components/components.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → spacing → typography → motion
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/typography.css');
+@import url('./tokens/motion.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* ==========================================================
+   紙張紋理
+
+   ⚠ 這是 SVG feTurbulence **即時生成**的，不是貼圖。
+     檔案大小 0、可無限縮放、換色不用重出圖。
+
+   ⚠ 一定要 pointer-events: none，否則整頁點不到東西。
+   ========================================================== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--paper-noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body > * { position: relative; z-index: 2; }
+
+html, body { max-width: 100%; overflow-x: hidden; }
+input, button, textarea, select { font-family: inherit; }
+img, svg, video { max-width: 100%; height: auto; }
+
+/* 🔴 未聚焦時只設 position/left 而**沒有設 color**，
+      會落到瀏覽器預設的連結藍 #0000EE，在多數底色上對比不足。
+      因為它平常在畫面外（left:-9999px），目視截圖與人工瀏覽都看不到，
+      只有 audit-render 逐節點量對比才抓得到。
+      這是 KNOWN-ISSUES `.ce-skip` 那條 WATCH 的復發（2026-08-29 全庫掃補）。
+   通則：任何「平常在畫面外」的元件，未聚焦狀態也要把顏色設好。 */
+.ds-skip { position: absolute; left: -9999px;
+  color: var(--color-ink);
+  background: var(--color-bg);
+}
+.ds-skip:focus {
+  left: var(--space-md); top: var(--space-md); z-index: 99;
+  background: var(--color-accent); color: var(--color-on-accent);
+  border-radius: var(--wob-sm);
+  padding: var(--space-xs) var(--space-md);
+}
+
+/* ==========================================================
+   全域 focus
+
+   ⚠ 手繪風的 focus 環不要用標準的 2px 實線 —— 太數位。
+      用虛線 + 歪邊，像是用筆圈起來的。
+   ========================================================== */
+:focus-visible {
+  outline: var(--line-base) dashed var(--color-accent-ink);
+  outline-offset: 3px;
+  border-radius: var(--wob-sm);
+}
+
+::selection { background: var(--hl-yellow); color: var(--color-ink); }
+
+hr {
+  border: none;
+  height: 10px;
+  margin: var(--space-xl) 0;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  /* 手繪波浪分隔線，SVG path 直接內嵌 */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 10' preserveAspectRatio='none'%3E%3Cpath d='M2,6 C40,2 70,9 105,5 S170,2 200,7 S260,3 298,6' stroke='%23C9BFAE' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] hr {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 10' preserveAspectRatio='none'%3E%3Cpath d='M2,6 C40,2 70,9 105,5 S170,2 200,7 S260,3 298,6' stroke='%234E544C' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}

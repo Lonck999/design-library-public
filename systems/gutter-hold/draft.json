@@ -1,0 +1,953 @@
+{
+  "slug": "gutter-hold",
+  "source": {
+    "url": "https://ant.design/",
+    "title": "Ant Design - The world's second most popular React UI framework",
+    "capturedAt": "2026-10-15T19:03:28.063Z",
+    "style": "scroll-boundary",
+    "note": "scroll-boundary 第 2 份。scrollbar-gutter 4/4 全 stable（chain-brake 空洞二），overscroll-behavior 7 處 6 選擇器含 .ant-message/.ant-notification"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-10-15T19:07:44.405Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "dark",
+    "pageBackground": "#141414",
+    "pageBackgroundFrom": "body",
+    "pageBackgroundImage": "none",
+    "pageInk": "#FFFFFF",
+    "bodyContrast": 13.43
+  },
+  "palette": [
+    {
+      "hex": "#141414",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 7.8
+      },
+      "usedAs": [
+        "button-bg",
+        "card-bg",
+        "background",
+        "text",
+        "border"
+      ],
+      "weight": 4298,
+      "contrastOnPageBg": 1,
+      "isNeutral": true
+    },
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "button-text",
+        "text",
+        "border",
+        "background",
+        "button-bg"
+      ],
+      "weight": 4225,
+      "contrastOnPageBg": 18.42,
+      "isNeutral": true
+    },
+    {
+      "hex": "#1668DC",
+      "hsl": {
+        "h": 215,
+        "s": 81.8,
+        "l": 47.5
+      },
+      "usedAs": [
+        "button-bg",
+        "background",
+        "text",
+        "border"
+      ],
+      "weight": 946,
+      "contrastOnPageBg": 3.55,
+      "isNeutral": false
+    },
+    {
+      "hex": "#000000",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+      },
+      "usedAs": [
+        "text",
+        "border",
+        "button-text",
+        "button-bg"
+      ],
+      "weight": 530,
+      "contrastOnPageBg": 1.14,
+      "isNeutral": true
+    },
+    {
+      "hex": "#DC4446",
+      "hsl": {
+        "h": 359,
+        "s": 68.5,
+        "l": 56.5
+      },
+      "usedAs": [
+        "button-text",
+        "text",
+        "border"
+      ],
+      "weight": 440,
+      "contrastOnPageBg": 4.35,
+      "isNeutral": false
+    },
+    {
+      "hex": "#5939DC",
+      "hsl": {
+        "h": 252,
+        "s": 70,
+        "l": 54.3
+      },
+      "usedAs": [
+        "background",
+        "card-bg"
+      ],
+      "weight": 258,
+      "contrastOnPageBg": 2.67,
+      "isNeutral": false
+    },
+    {
+      "hex": "#EE35F1",
+      "hsl": {
+        "h": 299,
+        "s": 87,
+        "l": 57.6
+      },
+      "usedAs": [
+        "background",
+        "card-bg"
+      ],
+      "weight": 204,
+      "contrastOnPageBg": 5.63,
+      "isNeutral": false
+    },
+    {
+      "hex": "#00D6FF",
+      "hsl": {
+        "h": 190,
+        "s": 100,
+        "l": 50
+      },
+      "usedAs": [
+        "background",
+        "card-bg"
+      ],
+      "weight": 186,
+      "contrastOnPageBg": 10.58,
+      "isNeutral": false
+    },
+    {
+      "hex": "#242424",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 14.1
+      },
+      "usedAs": [
+        "card-bg"
+      ],
+      "weight": 150,
+      "contrastOnPageBg": 1.19,
+      "isNeutral": true
+    },
+    {
+      "hex": "#424242",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 25.9
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 140,
+      "contrastOnPageBg": 1.83,
+      "isNeutral": true
+    },
+    {
+      "hex": "#303030",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 18.8
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 90,
+      "contrastOnPageBg": 1.4,
+      "isNeutral": true
+    },
+    {
+      "hex": "#D89614",
+      "hsl": {
+        "h": 40,
+        "s": 83.1,
+        "l": 46.3
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 30,
+      "contrastOnPageBg": 7.27,
+      "isNeutral": false
+    },
+    {
+      "hex": "#D32029",
+      "hsl": {
+        "h": 357,
+        "s": 73.7,
+        "l": 47.6
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 1,
+      "contrastOnPageBg": 3.52,
+      "isNeutral": false
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#1668DC",
+      "hsl": {
+        "h": 215,
+        "s": 81.8,
+        "l": 47.5
+      },
+      "usedAs": [
+        "button-bg",
+        "background",
+        "text",
+        "border"
+      ]
+    },
+    {
+      "hex": "#DC4446",
+      "hsl": {
+        "h": 359,
+        "s": 68.5,
+        "l": 56.5
+      },
+      "usedAs": [
+        "button-text",
+        "text",
+        "border"
+      ]
+    },
+    {
+      "hex": "#5939DC",
+      "hsl": {
+        "h": 252,
+        "s": 70,
+        "l": 54.3
+      },
+      "usedAs": [
+        "background",
+        "card-bg"
+      ]
+    },
+    {
+      "hex": "#EE35F1",
+      "hsl": {
+        "h": 299,
+        "s": 87,
+        "l": 57.6
+      },
+      "usedAs": [
+        "background",
+        "card-bg"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "monoStack": null,
+    "allStacks": [
+      {
+        "stack": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "count": 90
+      },
+      {
+        "stack": "AlibabaSans, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "count": 89
+      },
+      {
+        "stack": "Avenir, AlibabaSans, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\", sans-serif",
+        "count": 6
+      },
+      {
+        "stack": "sans-serif",
+        "count": 1
+      }
+    ],
+    "elements": {
+      "h1": {
+        "fontFamily": "AlibabaSans, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "fontSize": "38px",
+        "fontWeight": "900",
+        "lineHeight": "46px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.21
+      },
+      "h2": {
+        "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "h4": {
+        "fontFamily": "AlibabaSans, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "fontSize": "20px",
+        "fontWeight": "600",
+        "lineHeight": "28px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.4
+      },
+      "p": {
+        "fontFamily": "AlibabaSans, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "fontSize": "24px",
+        "fontWeight": "400",
+        "lineHeight": "37.7143px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.57
+      },
+      "a": {
+        "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "22px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.57
+      },
+      "button": {
+        "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "25.1429px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.57
+      },
+      "li": {
+        "fontFamily": "Avenir, AlibabaSans, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\", sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "64px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 4.57
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "22px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.57
+      }
+    }
+  },
+  "spacing": {
+    "base": 4,
+    "baseConfidence": 0.69,
+    "steps": [
+      2,
+      4,
+      6,
+      7,
+      8,
+      12,
+      16,
+      20,
+      24,
+      32
+    ],
+    "sampleCount": 11,
+    "sampleWeight": 428,
+    "measured": true,
+    "containerMaxWidth": 1320
+  },
+  "radius": {
+    "base": 4,
+    "baseConfidence": 0.97,
+    "steps": [
+      0,
+      4,
+      6,
+      8,
+      12
+    ],
+    "sampleCount": 5,
+    "sampleWeight": 993,
+    "measured": true,
+    "hasPill": true,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "Getting Started",
+        "backgroundColor": "#1668DC",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "8px",
+        "padding": "0px 15px 0px 15px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "boxShadow": "rgba(23, 117, 249, 0.31) 0px 2px 0px 0px",
+        "transition": "0.2s cubic-bezier(0.645, 0.045, 0.355, 1)",
+        "contrast": 5.19,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Design Language",
+        "backgroundColor": "#141414",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "8px",
+        "padding": "0px 15px 0px 15px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(66, 66, 66)",
+        "boxShadow": "rgba(255, 255, 255, 0.04) 0px 2px 0px 0px",
+        "transition": "0.2s cubic-bezier(0.645, 0.045, 0.355, 1)",
+        "contrast": 13.43,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "ComponentsDashboard",
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "textColor": "#000000",
+        "borderRadius": "100px",
+        "padding": "3px 3px 3px 3px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": "rgba(255, 255, 255, 0.16) 0px 0px 0px 1px inset",
+        "transition": "0.2s",
+        "contrast": 1.65,
+        "contrastBasis": "own-background(合成後)"
+      },
+      {
+        "sample": "Dropdown",
+        "backgroundColor": "#141414",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "6px 0px 0px 6px",
+        "padding": "0px 15px 0px 15px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(66, 66, 66)",
+        "boxShadow": "rgba(255, 255, 255, 0.04) 0px 2px 0px 0px",
+        "transition": "0.2s cubic-bezier(0.645, 0.045, 0.355, 1)",
+        "contrast": 13.43,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Cancel",
+        "backgroundColor": "#141414",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "4px",
+        "padding": "0px 7px 0px 7px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(66, 66, 66)",
+        "boxShadow": "rgba(255, 255, 255, 0.04) 0px 2px 0px 0px",
+        "transition": "0.2s cubic-bezier(0.645, 0.045, 0.355, 1)",
+        "contrast": 13.43,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "OK",
+        "backgroundColor": "#1668DC",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "4px",
+        "padding": "0px 7px 0px 7px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "boxShadow": "rgba(23, 117, 249, 0.31) 0px 2px 0px 0px",
+        "transition": "0.2s cubic-bezier(0.645, 0.045, 0.355, 1)",
+        "contrast": 5.19,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "1D7D1M1YAll",
+        "backgroundColor": "#000000",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "6px",
+        "padding": "2px 2px 2px 2px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "0.2s",
+        "contrast": 14.88,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Primary button",
+        "backgroundColor": "#1668DC",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "6px",
+        "padding": "0px 15px 0px 15px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "boxShadow": "rgba(23, 117, 249, 0.31) 0px 2px 0px 0px",
+        "transition": "0.2s cubic-bezier(0.645, 0.045, 0.355, 1)",
+        "contrast": 5.19,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Danger button",
+        "backgroundColor": "#141414",
+        "backgroundImage": null,
+        "textColor": "#DC4446",
+        "borderRadius": "6px",
+        "padding": "0px 15px 0px 15px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(220, 68, 70)",
+        "boxShadow": "rgba(238, 38, 56, 0.11) 0px 2px 0px 0px",
+        "transition": "0.2s cubic-bezier(0.645, 0.045, 0.355, 1)",
+        "contrast": 4.35,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Outlined button",
+        "backgroundColor": "#141414",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "32px",
+        "padding": "0px 15px 0px 15px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px dashed rgb(66, 66, 66)",
+        "boxShadow": "rgba(255, 255, 255, 0.04) 0px 2px 0px 0px",
+        "transition": "0.2s cubic-bezier(0.645, 0.045, 0.355, 1)",
+        "contrast": 13.43,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Round button",
+        "backgroundColor": "#141414",
+        "backgroundImage": null,
+        "textColor": "#DC4446",
+        "borderRadius": "32px",
+        "padding": "0px 15px 0px 15px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(220, 68, 70)",
+        "boxShadow": "rgba(238, 38, 56, 0.11) 0px 2px 0px 0px",
+        "transition": "0.2s cubic-bezier(0.645, 0.045, 0.355, 1)",
+        "contrast": 4.35,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Cancel",
+        "backgroundColor": "#141414",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "6px",
+        "padding": "0px 15px 0px 15px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(66, 66, 66)",
+        "boxShadow": "rgba(255, 255, 255, 0.04) 0px 2px 0px 0px",
+        "transition": "cubic-bezier(0.645, 0.045, 0.355, 1)",
+        "contrast": 13.43,
+        "contrastBasis": "own-background"
+      }
+    ],
+    "cards": [
+      {
+        "backgroundColor": "#EE35F1",
+        "backgroundImage": null,
+        "borderRadius": "pill/full",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#5939DC",
+        "backgroundImage": null,
+        "borderRadius": "pill/full",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#00D6FF",
+        "backgroundImage": null,
+        "borderRadius": "pill/full",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#141414",
+        "backgroundImage": null,
+        "borderRadius": "8px",
+        "border": "1px solid rgb(48, 48, 48)",
+        "boxShadow": null,
+        "padding": "20px 24px 20px 24px",
+        "backdropFilter": "blur(8px)"
+      },
+      {
+        "backgroundColor": "#141414",
+        "backgroundImage": null,
+        "borderRadius": "8px",
+        "border": "1px solid rgb(48, 48, 48)",
+        "boxShadow": null,
+        "padding": "20px 24px 20px 24px",
+        "backdropFilter": "blur(8px)"
+      },
+      {
+        "backgroundColor": "#141414",
+        "backgroundImage": null,
+        "borderRadius": "8px",
+        "border": "1px solid rgb(48, 48, 48)",
+        "boxShadow": null,
+        "padding": "20px 24px 20px 24px",
+        "backdropFilter": "blur(8px)"
+      },
+      {
+        "backgroundColor": "#242424",
+        "backgroundImage": null,
+        "borderRadius": "16px",
+        "border": "1px solid rgb(48, 48, 48)",
+        "boxShadow": "rgba(0, 0, 0, 0.08) 0px 4px 12px 0px, rgba(0, 0, 0, 0.08) 0px 12px 32px 0px",
+        "padding": "32px 32px 32px 32px",
+        "backdropFilter": "blur(12px)"
+      },
+      {
+        "backgroundColor": "#141414",
+        "backgroundImage": null,
+        "borderRadius": "8px",
+        "border": null,
+        "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 2px 0px, rgba(255, 255, 255, 0.008) 0px 1px 6px -1px, rgba(255, 255, 255, 0.008) 0px 2px 4px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#141414",
+        "backgroundImage": null,
+        "borderRadius": "8px",
+        "border": null,
+        "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 2px 0px, rgba(255, 255, 255, 0.008) 0px 1px 6px -1px, rgba(255, 255, 255, 0.008) 0px 2px 4px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#141414",
+        "backgroundImage": null,
+        "borderRadius": "8px",
+        "border": null,
+        "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 2px 0px, rgba(255, 255, 255, 0.008) 0px 1px 6px -1px, rgba(255, 255, 255, 0.008) 0px 2px 4px 0px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      }
+    ]
+  },
+  "signature": {
+    "notes": [
+      "使用 inset 陰影做內凹/立體邊框，這是 DESIGN.md schema 表達不了的",
+      "玻璃擬態：卡片使用 backdrop-filter",
+      "原站有 25 組自訂 CSS 動畫（antZoomIn, antBadgeLoadingCircle, antStatusProcessing, antZoomBadgeIn, antZoomBadgeOut, antNoWrapperZoomBadgeIn, antNoWrapperZoomBadgeOut, antBorderBeamMove, antImageInkFlow1, antImageInkFlow2, antImageInkFlow3, antImageProgressActive, antZoomOut, antZoomBigIn, antZoomBigOut, antProgressLTRActive, antRotate, antSpinMove, antSlideLeftIn, antSlideRightIn, antSlideLeftOut, antSlideRightOut, antSlideUpIn, antSlideDownIn, antSlideUpOut）——可完整複製，務必寫進特徵 CSS",
+      "SVG 路徑描繪動畫（stroke-dashoffset）——純 CSS，可複製",
+      "⚠ 頁面含 canvas/video（1/0）——那是程式繪圖或影片，不是設計系統的一部分",
+      "存在全圓角（pill）元件"
+    ],
+    "css": {
+      "shadows": [
+        "rgba(0, 0, 0, 0.15) 0px 4px 8px 0px",
+        "rgba(255, 255, 255, 0.04) 0px 2px 0px 0px",
+        "rgba(255, 255, 255, 0.01) 0px 1px 2px 0px, rgba(255, 255, 255, 0.008) 0px 1px 6px -1px, rgba(255, 255, 255, 0.008) 0px 2",
+        "rgba(255, 255, 255, 0.016) 0px 6px 16px 0px, rgba(255, 255, 255, 0.024) 0px 3px 6px -4px, rgba(255, 255, 255, 0.01) 0px ",
+        "rgba(23, 117, 249, 0.31) 0px 2px 0px 0px"
+      ],
+      "backdropFilter": [
+        "blur(8px)",
+        "blur(12px)"
+      ],
+      "transitions": [
+        "all | 0.3s | ease",
+        "all | 0.2s | ease",
+        "color | 0.3s | ease",
+        "all | 0.2s | cubic-bezier(0.645, 0.045, 0.355, 1)"
+      ],
+      "interactionStates": [
+        {
+          "selector": ".dumi-default-search-bar-input:focus",
+          "declarations": {
+            "background-color": "rgb(255, 255, 255)",
+            "border-top-color": "rgba(22, 119, 255, 0.5)",
+            "border-right-color": "rgba(22, 119, 255, 0.5)",
+            "border-bottom-color": "rgba(22, 119, 255, 0.5)",
+            "border-left-color": "rgba(22, 119, 255, 0.5)",
+            "box-shadow": "rgba(22, 119, 255, 0.1) 0px 0px 0px 3px"
+          }
+        },
+        {
+          "selector": "[data-prefers-color=\"dark\"] .dumi-default-search-bar-input:focus",
+          "declarations": {
+            "background-color": "rgb(5, 7, 9)",
+            "border-top-color": "rgba(0, 83, 200, 0.5)",
+            "border-right-color": "rgba(0, 83, 200, 0.5)",
+            "border-bottom-color": "rgba(0, 83, 200, 0.5)",
+            "border-left-color": "rgba(0, 83, 200, 0.5)",
+            "box-shadow": "rgba(0, 83, 200, 0.1) 0px 0px 0px 3px"
+          }
+        },
+        {
+          "selector": ".dumi-default-search-bar-input:focus ~ .dumi-default-search-shortcut, .dumi-default-search-bar-input:not(:plac",
+          "declarations": {
+            "opacity": "0"
+          }
+        },
+        {
+          "selector": ".rc-footer a:hover",
+          "declarations": {
+            "color": "rgb(64, 169, 255)"
+          }
+        },
+        {
+          "selector": ".dumi-default-tabs-tab-btn:hover",
+          "declarations": {
+            "color": "rgb(48, 54, 63)"
+          }
+        },
+        {
+          "selector": "[data-prefers-color=\"dark\"] .dumi-default-tabs-tab-btn:hover",
+          "declarations": {
+            "color": "rgb(198, 201, 205)"
+          }
+        },
+        {
+          "selector": "div.code-toolbar > .toolbar.toolbar > .toolbar-item > button:hover, div.code-toolbar > .toolbar.toolbar > .too",
+          "declarations": {
+            "color": "rgb(56, 58, 66)",
+            "background-image": "initial",
+            "background-position-x": "initial",
+            "background-position-y": "initial",
+            "background-size": "initial",
+            "background-repeat": "initial",
+            "background-attachment": "initial",
+            "background-origin": "initial",
+            "background-clip": "initial",
+            "background-color": "rgb(198, 199, 199)"
+          }
+        },
+        {
+          "selector": "pre[id].linkable-line-numbers.linkable-line-numbers span.line-numbers-rows > span:hover::before",
+          "declarations": {
+            "background-color": "rgba(56, 58, 66, 0.05)"
+          }
+        },
+        {
+          "selector": "[data-prefers-color=\"dark\"] .dumi-default-source-code-editor-textarea:focus::selection",
+          "declarations": {
+            "background-color": "rgba(0, 83, 200, 0.3)"
+          }
+        },
+        {
+          "selector": ".react-flow__node.selectable:focus, .react-flow__node.selectable:focus-visible",
+          "declarations": {
+            "outline-color": "initial",
+            "outline-style": "none",
+            "outline-width": "initial"
+          }
+        },
+        {
+          "selector": ".react-flow__node-input.selectable:hover, .react-flow__node-default.selectable:hover, .react-flow__node-output",
+          "declarations": {
+            "box-shadow": "var(--xy-node-boxshadow-hover,var(--xy-node-boxshadow-hover-default))"
+          }
+        },
+        {
+          "selector": ".react-flow__node-input.selectable.selected, .react-flow__node-input.selectable:focus, .react-flow__node-input",
+          "declarations": {
+            "box-shadow": "var(--xy-node-boxshadow-selected,var(--xy-node-boxshadow-selected-default))"
+          }
+        },
+        {
+          "selector": ".react-flow__controls-button:hover",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "color": "var(--xy-controls-button-color-hover-props,var(--xy-controls-button-color-hover,var(--xy-controls-bu"
+          }
+        },
+        {
+          "selector": ".dumi-default-search-result > dl > dd > a[data-active], .dumi-default-search-result > dl > dd > a:hover",
+          "declarations": {
+            "background-color": "rgb(22, 119, 255)"
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "antZoomIn",
+          "css": "@keyframes antZoomIn { \n  0% { opacity: 0; transform: scale(0.2); }\n  100% { opacity: 1; transform: scale(1); }\n}"
+        },
+        {
+          "name": "antBadgeLoadingCircle",
+          "css": "@keyframes antBadgeLoadingCircle { \n  0% { transform-origin: 50% center; }\n  100% { transform-origin: 50% center; transform: translate(50%, -50%) rotate(360deg); }\n}"
+        },
+        {
+          "name": "antStatusProcessing",
+          "css": "@keyframes antStatusProcessing { \n  0% { opacity: 0.5; transform: scale(0.8); }\n  100% { opacity: 0; transform: scale(2.4); }\n}"
+        },
+        {
+          "name": "antZoomBadgeIn",
+          "css": "@keyframes antZoomBadgeIn { \n  0% { opacity: 0; transform: scale(0) translate(50%, -50%); }\n  100% { transform: scale(1) translate(50%, -50%); }\n}"
+        },
+        {
+          "name": "antZoomBadgeOut",
+          "css": "@keyframes antZoomBadgeOut { \n  0% { transform: scale(1) translate(50%, -50%); }\n  100% { opacity: 0; transform: scale(0) translate(50%, -50%); }\n}"
+        },
+        {
+          "name": "antNoWrapperZoomBadgeIn",
+          "css": "@keyframes antNoWrapperZoomBadgeIn { \n  0% { opacity: 0; transform: scale(0); }\n  100% { transform: scale(1); }\n}"
+        },
+        {
+          "name": "antNoWrapperZoomBadgeOut",
+          "css": "@keyframes antNoWrapperZoomBadgeOut { \n  0% { transform: scale(1); }\n  100% { opacity: 0; transform: scale(0); }\n}"
+        },
+        {
+          "name": "antBorderBeamMove",
+          "css": "@keyframes antBorderBeamMove { \n  0% { offset-distance: 0%; }\n  100% { offset-distance: 100%; }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": ".ant-form-item .ant-form-item-feedback-icon",
+          "animation": "antZoomIn"
+        },
+        {
+          "selector": ".ant-badge .ant-badge-count.anticon-spin, .ant-badge .ant-badge-dot.anticon-spin, .ant-badge .ant-scroll-number-custom-component.anticon-spi",
+          "animation": "antBadgeLoadingCircle"
+        },
+        {
+          "selector": ".ant-badge.ant-badge-status .ant-badge-status-processing::after",
+          "animation": "antStatusProcessing"
+        },
+        {
+          "selector": ".ant-badge .ant-badge-zoom-appear, .ant-badge .ant-badge-zoom-enter",
+          "animation": "antZoomBadgeIn"
+        },
+        {
+          "selector": ".ant-badge .ant-badge-zoom-leave",
+          "animation": "antZoomBadgeOut"
+        },
+        {
+          "selector": ".ant-badge.ant-badge-not-a-wrapper .ant-badge-zoom-appear, .ant-badge.ant-badge-not-a-wrapper .ant-badge-zoom-enter",
+          "animation": "antNoWrapperZoomBadgeIn"
+        },
+        {
+          "selector": ".ant-badge.ant-badge-not-a-wrapper .ant-badge-zoom-leave",
+          "animation": "antNoWrapperZoomBadgeOut"
+        },
+        {
+          "selector": ".ant-border-beam::before",
+          "animation": "antBorderBeamMove"
+        },
+        {
+          "selector": ".ant-image-progress-wrapper .ant-image-progress-ink-1",
+          "animation": "antImageInkFlow1"
+        },
+        {
+          "selector": ".ant-image-progress-wrapper .ant-image-progress-ink-1::before",
+          "animation": "antImageInkFlow2"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 25,
+      "frameworkKeyframes": 5,
+      "jsLibs": [],
+      "svgCount": 65,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 4,
+    "colorVars": {}
+  },
+  "warnings": [
+    "間距基數 4px 信心偏低（0.69，樣本 11 個 / 加權 428），尺標可能不規則",
+    "3 個按鈕文字對比低於 WCAG AA 4.5:1"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

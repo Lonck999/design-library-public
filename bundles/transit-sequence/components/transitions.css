@@ -1,0 +1,221 @@
+/* ==========================================================
+   Transit Sequence — 檢視轉場層
+   這份 bundle 的全部識別度都在這個檔案裡。
+
+   拆解自 chriscoyier.net（擷取 2026-09-25）
+
+   ----------------------------------------------------------
+   🔴 主張：換頁不是「舊畫面消失、新畫面出現」，
+        而是「同一批東西換了位置」。
+
+   一般網站的換頁是兩張圖的淡入淡出（或什麼都沒有，直接白一下）。
+   這個站的做法相反：**先宣告哪些元素在兩個頁面之間是同一個東西**，
+   瀏覽器就會自己算出它們該怎麼從 A 的位置移動到 B 的位置。
+
+   所以這裡沒有任何一行是在寫「動畫」——
+   寫的全是「身分」與「群組」，位移是推導出來的。
+   ----------------------------------------------------------
+
+   三層機制，缺一層就不成立：
+
+   1. `@view-transition { navigation: auto }`
+      跨文件（MPA）開關。🔴 沒有這一行的話，下面全部不會發生 ——
+      而且不會報錯，只是安靜地變回普通換頁。
+
+   2. `view-transition-name`
+      給單一元素一個**跨頁面的身分**。兩個頁面上同名的元素
+      會被配成一對，瀏覽器算出位移。
+      🔴 名字在同一個頁面上必須唯一 —— 撞名的話整個轉場會被放棄
+         （同樣不報錯）。
+
+   3. `view-transition-class`
+      給**一群**元素共用一套轉場設定。它不是身分，是分類。
+      首頁那 16 張卡片全是 `home-grid-cell`，
+      所以翻頁時整片格線是一起重排的，不是各自淡出。
+
+   ----------------------------------------------------------
+   ⚠ 與「捲動驅動動畫」（scroll-linked）那一類的分界：
+     那一類的時間軸是**捲動位置**，可以倒帶；
+     這一類的時間軸是**導覽事件**，只有一次、不可逆。
+     兩者都不是傳統的 `transition:`，但驅動源完全不同。
+   ========================================================== */
+
+/* ---------- 1. 開關 ----------
+ * 🔴 包在 no-preference 裡：使用者要求減少動態時，
+ *   整個跨文件轉場直接不啟用（不是「動得慢一點」）。
+ *   原站就是這樣寫的，照抄。 */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* ---------- 2. 根元素不要當轉場對象 ----------
+ * 預設 `::view-transition-old(root)` 會把整頁當成一張圖交叉淡入。
+ * 一旦我們要讓個別元素飛過去，那張全頁快照會蓋在上面，
+ * 看起來就是「東西在動，但整體在閃」。
+ *
+ * 🔴 `view-transition-name: none` 是在關掉那張全頁快照，
+ *    不是在關掉轉場。這是最容易寫反的一行。 */
+html {
+  view-transition-name: none;
+}
+
+/* 轉場進行中不要吃掉點擊 —— 快照是浮在上面的圖層，
+ * 不擋的話使用者在轉場那 0.45 秒內點什麼都沒反應。 */
+::view-transition {
+  pointer-events: none;
+}
+
+/* ==========================================================
+   3. 具名身分：站名
+   ----------------------------------------------------------
+   站名在首頁是大的（寬度 50%），在內頁是小的（200px）。
+   有了同一個 name，它不會「消失再出現」，而是**縮過去**。
+
+   🔴 `transform-origin: left bottom` 是關鍵：
+      預設從中心縮放，字會先往左飄再回來，看起來會晃。
+      定在左下角的話，文字基線與左緣在整段動畫中都不動。
+   ========================================================== */
+.ts-site-title {
+  view-transition-name: ts-site-title;
+  transform-origin: left bottom;
+  transition: transform var(--ts-dur-tap) var(--ts-ease-inout);
+}
+.ts-site-title:hover,
+.ts-site-title:focus-visible {
+  transform: var(--ts-press-title);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(ts-site-title) {
+    overflow: clip;
+    transform-origin: left bottom;
+    animation-duration: var(--ts-dur-morph);
+    animation-timing-function: var(--ts-ease-ui);
+  }
+  ::view-transition-image-pair(ts-site-title) {
+    isolation: isolate;
+    overflow: clip;
+  }
+  /* 🔴 這一段是整份檔案最反直覺的地方：
+   *   `animation: none` 是把「舊圖淡出、新圖淡入」那組預設動畫關掉。
+   *
+   *   關掉之後兩張快照都維持不透明，各自被拉伸到群組的當前尺寸 ——
+   *   於是看到的不是交叉淡化，是**一個東西在變形**。
+   *   這正是「同一批東西換了位置」與「兩張圖互換」的差別所在。
+   *
+   *   object-fit: fill + object-position: left bottom 讓兩張快照
+   *   在變形過程中始終對齊左下角，文字不會浮動。 */
+  ::view-transition-old(ts-site-title),
+  ::view-transition-new(ts-site-title) {
+    animation: none !important;
+    mix-blend-mode: normal;
+    inset: 0;
+    block-size: 100%;
+    inline-size: 100%;
+    object-fit: fill;
+    object-position: left bottom;
+  }
+}
+
+/* ==========================================================
+   4. 具名身分：分裂按鈕
+   ----------------------------------------------------------
+   頁首那顆按鈕在每一頁都在，位置略有不同。
+   給它身分之後，它會滑過去而不是重畫。
+
+   ⚠ 這裡**保留**預設的交叉淡化（沒有 animation: none）——
+     因為按鈕的內容在不同頁面是一樣的，形變沒有意義，
+     單純位移＋淡化反而更乾淨。
+     🔴 判準：形狀會變的用「變形」，只有位置變的用「位移」。
+   ========================================================== */
+.ts-copy-split {
+  view-transition-name: ts-copy-split;
+}
+
+/* ==========================================================
+   5. 群組身分：格線卡片
+   ----------------------------------------------------------
+   16 張卡片不可能各給一個名字（名字要唯一，而卡片是動態的）。
+   `view-transition-class` 解的就是這件事：
+   給整群一個分類，用 `::view-transition-group(.class)` 一次設定。
+
+   🔴 注意選擇器裡的那個點：`(.home-grid-cell)` 是 class，
+      `(site-title)` 是 name。兩者長得幾乎一樣但不通用 ——
+      寫錯的話規則靜默失效。
+   ========================================================== */
+.ts-grid > *:not(dialog, .ts-pagination) {
+  view-transition-class: ts-grid-cell;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(.ts-grid-cell) {
+    animation-duration: var(--ts-dur-reflow);
+    animation-timing-function: var(--ts-ease-inout);
+  }
+  /* 同上：關掉淡化，讓卡片是「移動」而不是「換掉」。
+   * 🔴 這裡用的是 `animation: none` 而非 `none !important` ——
+   *   留一格特異性給下面的 reduce 分支覆蓋。 */
+  ::view-transition-old(.ts-grid-cell),
+  ::view-transition-new(.ts-grid-cell) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+}
+
+/* ---------- 6. 減少動態：全部停掉 ----------
+ * 🔴 這一段不是「客氣的降級」，是硬停。
+ *   轉場的本質是大範圍位移，對前庭敏感的人沒有「溫和版本」可言。 */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.ts-grid-cell),
+  ::view-transition-old(.ts-grid-cell),
+  ::view-transition-new(.ts-grid-cell),
+  ::view-transition-group(ts-site-title),
+  ::view-transition-old(ts-site-title),
+  ::view-transition-new(ts-site-title),
+  ::view-transition-group(ts-copy-split),
+  ::view-transition-old(ts-copy-split),
+  ::view-transition-new(ts-copy-split) {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================
+   7. 同文件轉場（SPA 式）的掛勾
+   ----------------------------------------------------------
+   跨文件由 @view-transition 自動接管，不需要 JS。
+   但「在同一頁內換掉一段內容」要手動呼叫：
+
+     document.startViewTransition(() => { ...改 DOM... })
+
+   元件庫的 TransitSequence.swap() 就是這件事的封裝，
+   並且**在不支援的瀏覽器上直接執行 DOM 變更**（不是不做）。
+
+   ⚠ 支援度（2026-09-25 查 MDN 原文，不是版本號推測）：
+     - `document.startViewTransition()`（同文件 / SPA）
+       **Baseline 2025 — Newly available，自 2025 年 10 月起**
+       在各家最新版瀏覽器都能用。
+     - `@view-transition`（跨文件 / MPA）
+       **Limited availability —— MDN 明說「not Baseline，
+       因為它在某些最廣泛使用的瀏覽器上還不能運作」。**
+
+     🔴 所以這兩層的支援度是**不一樣的**，不要一起講成「支援了」。
+        本 bundle 的做法是兩層都寫：跨文件那層在不支援的瀏覽器上
+        安靜地變回一般換頁（不是壞掉），同文件那層由元件庫做能力偵測。
+     🔴 未支援時不需要 polyfill，也不該加 —— 降級本身就是可用的狀態。
+
+   ⚠ 跨文件轉場**只在同源之間發生**（MDN：current 與 destination
+     必須 same-origin，且不能有跨源轉址）。
+     導覽型別限 `traverse` / `push` / `replace`，
+     且 push/replace 必須由使用者與頁面內容互動觸發 ——
+     **瀏覽器 UI（網址列、上一頁按鈕以外的操作）觸發的不算**。
+
+   ⚠ 另有一個本 bundle 沒用到的描述符：`types`
+     （`@view-transition { types: ... }` 與
+     `startViewTransition({ types: [...] })`），
+     用來依「這是哪一種轉場」分流套用不同 CSS。
+     原站沒有用，所以這裡不收 —— 但它是這個 API 的一部分，
+     要做「前進／後退方向不同的轉場」時會需要它。
+   ========================================================== */
+

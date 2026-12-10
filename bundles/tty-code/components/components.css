@@ -1,0 +1,254 @@
+/* ========================================
+   TTY Code — 元件樣式
+   ========================================
+   
+   這套系統的元件很少，因為 terminal 介面本來就極簡。
+   核心元件只有：
+   - Line（帶行號的文字行）
+   - Input（輸入框，帶游標）
+   - Output（輸出區塊，可帶語法高亮）
+   - Nav（導覽列）
+   - Link（連結）
+   - Status（狀態指示）
+   - Prompt（命令提示符）
+   
+   沒有按鈕。terminal 介面用連結和 Enter 鍵，不用按鈕。
+   沒有卡片。terminal 介面用邊框字元分隔，不用卡片。
+*/
+
+/* ==========================================
+   Line — 帶行號的文字行
+   ========================================== */
+.tc-line,
+[data-comp="line"] {
+  display: flex;
+  line-height: var(--leading-normal);
+  min-height: 1.6em;
+}
+
+.tc-line-number,
+[data-comp="line-number"] {
+  color: var(--color-line-number);
+  user-select: none;
+  text-align: right;
+  padding-right: var(--space-4);
+  min-width: var(--line-number-width);
+  flex-shrink: 0;
+}
+
+.tc-line-content,
+[data-comp="line-content"] {
+  flex: 1;
+  min-width: 0;
+  word-wrap: break-word;
+}
+
+/* 當前行高亮 */
+.tc-line--current,
+[data-comp="line"].is-current {
+  background: var(--color-surface);
+}
+
+/* ==========================================
+   Input — 輸入區
+   ========================================== */
+.tc-input,
+[data-comp="input"] {
+  display: flex;
+  align-items: center;
+  background: var(--color-surface);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  color: var(--color-ink);
+  width: 100%;
+}
+
+.tc-input:focus-within {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+.tc-input input,
+.tc-input textarea {
+  background: transparent;
+  border: none;
+  outline: none;
+  font: inherit;
+  color: inherit;
+  flex: 1;
+  min-width: 0;
+}
+
+.tc-input::placeholder {
+  color: var(--color-ink-muted);
+}
+
+/* ==========================================
+   Output — 輸出區塊
+   ========================================== */
+.tc-output,
+[data-comp="output"] {
+  font-family: var(--font-mono);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  line-height: var(--leading-code);
+}
+
+/* 語法高亮 */
+.tc-output .comment { color: var(--color-syntax-comment); }
+.tc-output .keyword { color: var(--color-syntax-keyword); }
+.tc-output .string { color: var(--color-syntax-string); }
+.tc-output .function { color: var(--color-syntax-function); }
+.tc-output .number { color: var(--color-syntax-number); }
+.tc-output .variable { color: var(--color-syntax-variable); }
+
+/* ==========================================
+   Nav — 導覽列
+   ========================================== */
+.tc-nav,
+[data-comp="nav"] {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+}
+
+.tc-nav-brand,
+[data-comp="nav-brand"] {
+  font-weight: var(--weight-bold);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.tc-nav-link,
+[data-comp="nav-link"] {
+  color: var(--color-ink);
+  text-decoration: none;
+  padding: var(--space-1) var(--space-2);
+  transition: background var(--duration-fast) ease;
+}
+
+.tc-nav-link:hover,
+[data-comp="nav-link"]:hover {
+  background: var(--color-border);
+}
+
+.tc-nav-link--active,
+[data-comp="nav-link"].is-active {
+  color: var(--color-accent);
+}
+
+/* 分隔符 */
+.tc-nav-sep,
+[data-comp="nav-sep"] {
+  color: var(--color-border);
+  user-select: none;
+}
+
+/* ==========================================
+   Link — 連結
+   ========================================== */
+.tc-link,
+[data-comp="link"] {
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--duration-fast) ease;
+}
+
+.tc-link:hover,
+[data-comp="link"]:hover {
+  border-bottom-color: var(--color-accent);
+}
+
+.tc-link:focus-visible,
+[data-comp="link"]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   Status — 狀態指示
+   ========================================== */
+.tc-status,
+[data-comp="status"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.tc-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-ink-muted);
+}
+
+.tc-status--success .tc-status-dot { background: var(--color-success); }
+.tc-status--error .tc-status-dot { background: var(--color-error); }
+.tc-status--warning .tc-status-dot { background: var(--color-warning); }
+
+/* ==========================================
+   Prompt — 命令提示符
+   ========================================== */
+.tc-prompt,
+[data-comp="prompt"] {
+  color: var(--color-accent);
+  user-select: none;
+  padding-right: var(--space-2);
+}
+
+/* $ 符號樣式 */
+.tc-prompt::before {
+  content: '$';
+}
+
+/* root 用 # */
+.tc-prompt--root::before {
+  content: '#';
+}
+
+/* ==========================================
+   Code — 行內程式碼
+   ========================================== */
+.tc-code,
+[data-comp="code"] {
+  font-family: var(--font-mono);
+  background: var(--color-surface);
+  padding: 0 var(--space-1);
+  border: 1px solid var(--color-border);
+}
+
+/* ==========================================
+   Skip Link — 跳至主要內容
+   ========================================== */
+.tc-skip,
+[data-comp="skip"] {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  z-index: 100;
+}
+
+.tc-skip:focus {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  width: auto;
+  height: auto;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-weight: var(--weight-bold);
+  z-index: 100;
+}

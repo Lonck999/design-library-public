@@ -1,0 +1,89 @@
+/* ==========================================================
+   Marginalia — Spacing / Radius / Shadow
+
+   ⚠ 這套系統的「圓角」不是圓角，是**不對稱的歪邊**。
+
+     border-radius 寫四個值加斜線，讓每個角的水平半徑與
+     垂直半徑不同 —— 瀏覽器畫出來的框就會歪，像手畫的。
+
+     這是整套系統最便宜也最有效的技法：一行 CSS，零成本。
+   ========================================================== */
+
+:root {
+  /* ---------- 間距。基數 4，但刻意用非整數倍製造手感 ---------- */
+  --space-xxs: 4px;
+  --space-xs:  8px;
+  --space-sm:  12px;
+  --space-md:  18px;   /* 不是 16 —— 手繪風不需要精準對齊 */
+  --space-lg:  26px;
+  --space-xl:  40px;
+  --space-xxl: 64px;
+  --space-3xl: 96px;
+
+  --container-max:  1080px;
+  --container-text: 680px;
+
+  /* ==========================================================
+     歪邊 —— 這套系統的招牌
+
+     ⚠ 三組值一定要輪流用。同一個值套在相鄰的卡片上，
+        「歪」會變成「規律的歪」，那就穿幫了。
+        .m-card:nth-child() 已經幫你輪替。
+     ========================================================== */
+  --wob-1: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --wob-2: 15px 225px 15px 255px / 255px 15px 225px 15px;
+  --wob-3: 125px 12px 210px 18px / 18px 200px 14px 130px;
+  --wob-sm: 40px 8px 32px 10px / 10px 30px 8px 38px;   /* 小元件用，歪度收斂 */
+  --wob-pill: 60px 40px 55px 45px / 45px 50px 40px 60px;
+
+  --radius-none: 0;
+
+  /* ---------- 線寬 ----------
+     ⚠ 手繪線不是均勻的。用 2px 當基準，重點元件 2.5px，
+        絕對不要用 1px —— 1px 看起來像 CSS，不像筆。 */
+  --line-thin:  1.5px;
+  --line-base:  2px;
+  --line-bold:  2.5px;
+  --line-heavy: 3.5px;
+
+  /* ---------- 陰影 = 紙張的投影，不是 UI 陰影 ----------
+     偏移大、模糊小、不透明度低 —— 像一張紙墊在另一張紙上。 */
+  --shadow-paper: 3px 4px 0 rgba(43, 38, 34, .12);
+  --shadow-lift:  5px 7px 0 rgba(43, 38, 34, .16);
+  --shadow-pop:   6px 8px 0 rgba(43, 38, 34, .22);
+
+  --touch-min: 42px;
+}
+
+[data-theme="dark"] {
+  /* 黑板上的「陰影」是粉筆灰，不是黑影 */
+  --shadow-paper: 3px 4px 0 rgba(0, 0, 0, .28);
+  --shadow-lift:  5px 7px 0 rgba(0, 0, 0, .34);
+  --shadow-pop:   6px 8px 0 rgba(0, 0, 0, .40);
+}
+
+/* ==========================================================
+   版面
+   ========================================================== */
+.ds-container { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--space-lg); }
+/* ⚠ 要重寫 margin。單獨改 max-width 不會重新置中 ——
+   父層若不是 flex/grid，窄容器會貼左邊（首頁範例實測到）。 */
+.ds-container--text { max-width: var(--container-text); margin-left: auto; margin-right: auto; }
+.ds-stack { display: grid; gap: var(--space-lg); }
+.ds-row { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+
+.ds-cards {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* ⚠ 只設上下 padding，不要用 `padding: X 0` 簡寫。
+   簡寫會把左右內距一併設成 0 —— 同時掛 .ds-section 與 .ds-container
+   的元素，container 的左右內距會被覆蓋，內容直接貼到視窗邊緣。 */
+.ds-section { padding-top: var(--space-3xl); padding-bottom: var(--space-3xl); }
+
+@media (max-width: 640px) {
+  :root { --space-3xl: 56px; --space-xxl: 40px; }
+  .ds-container { padding: 0 var(--space-md); }
+}

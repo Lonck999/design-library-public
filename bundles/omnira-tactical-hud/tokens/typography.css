@@ -1,0 +1,123 @@
+/* ==========================================================
+   Omnira Tactical HUD — Typography
+   實測自 omnira.framer.website，四頁一致
+
+   🔴 兩支字體，分工零重疊 —— 這是本系統最該保留的規則：
+
+     Orbitron      只給標題，一律 uppercase
+     Chakra Petch  內文、按鈕、標籤，全部小寫照常
+
+   實測出現次數（home / about / works / contact）：
+     Chakra Petch  178 / 179 / 81 / 52
+     Orbitron       46 /  37 / 31 / 13
+
+   ⚠ Orbitron 絕不可用於內文。它是幾何方形字，
+     字身極寬、字腔開放，超過三行的可讀性會急速下降。
+   ========================================================== */
+
+:root {
+  /* 兩支皆為 Google Fonts、OFL 授權，可嵌入散布。
+     字型檔已內嵌於 assets/fonts/，不依賴外部 CDN。 */
+  --om-font-display: 'Orbitron', 'Eurostile', 'Michroma', sans-serif;
+  --om-font-body:    'Chakra Petch', 'Rajdhani', system-ui, sans-serif;
+  --om-font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ---------- 字級尺標 ----------
+     實測 page.html 的 font-size 分布：
+       36px x12（h2，最常用）
+       16px x7 （內文）
+       24px x3 （h3）
+       14px x3
+       64px x1 （hero 大標）
+       18px x1、12px x1 */
+  --om-text-hero: 4rem;      /* 64px */
+  --om-text-h2:   2.25rem;   /* 36px */
+  --om-text-h3:   1.5rem;    /* 24px */
+  --om-text-h4:   1.125rem;  /* 18px */
+  --om-text-body: 1rem;      /* 16px */
+  --om-text-sm:   0.875rem;  /* 14px */
+  --om-text-label:0.75rem;   /* 12px */
+
+  /* ---------- 行高 ----------
+     實測 h2 36/44（1.22）、h3 24/32（1.33）、p 16/24（1.5）。
+     標題緊、內文鬆 —— 標題要成塊，內文要好讀。 */
+  --om-leading-display: 1.05;
+  --om-leading-heading: 1.22;
+  --om-leading-h3:      1.33;
+  --om-leading-body:    1.5;
+
+  /* ---------- 字重 ---------- */
+  --om-weight-display: 700;
+  --om-weight-heading: 600;
+  --om-weight-body:    400;
+  --om-weight-label:   500;
+
+  /* ---------- 🔴 字距：實測全部是 0em ----------
+     這點反直覺。科技風的慣例是給大寫標題加寬字距，
+     但 Orbitron 的字身本來就寬、字母之間已經有呼吸感，
+     再加 letter-spacing 會讓標題散掉、失去「一整塊」的重量。
+
+     **不要自作主張加字距。** 實測 styles.css 裡
+     letter-spacing 的值有 11 處是 0em，沒有任何一處是正值。 */
+  --om-tracking: 0em;
+}
+
+/* ---------- 基礎排版 ---------- */
+body {
+  font-family: var(--om-font-body);
+  font-size: var(--om-text-body);
+  line-height: var(--om-leading-body);
+  font-weight: var(--om-weight-body);
+  letter-spacing: var(--om-tracking);
+  color: var(--om-ink-muted);
+  background: var(--om-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 🔴 標題一律大寫 + Orbitron + 白色。
+   大寫不是裝飾，是這套系統的語法：
+   小寫的 Orbitron 看起來像「字體選錯了」，
+   因為它的小寫字母設計本來就不是為了長文閱讀。 */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--om-font-display);
+  font-weight: var(--om-weight-heading);
+  text-transform: uppercase;
+  letter-spacing: var(--om-tracking);
+  color: var(--om-ink);
+  margin: 0 0 var(--om-space-4);
+}
+
+h1 {
+  font-size: var(--om-text-hero);
+  font-weight: var(--om-weight-display);
+  line-height: var(--om-leading-display);
+}
+h2 { font-size: var(--om-text-h2); line-height: var(--om-leading-heading); }
+h3 { font-size: var(--om-text-h3); line-height: var(--om-leading-h3); }
+h4 { font-size: var(--om-text-h4); line-height: var(--om-leading-h3); }
+
+p { margin: 0 0 var(--om-space-4); }
+
+/* ⚠ 連結色不可照抄原站的 typography.elements.a ——
+   實測那組（sans-serif / 12px / rgb(0,0,238)）是
+   Framer「Create a free website」浮水印徽章的預設值，
+   不是這個站的連結樣式。此處為本 bundle 自訂。 */
+a {
+  color: var(--om-ink-muted);
+  text-decoration: none;
+  border-bottom: var(--om-hairline) solid var(--om-border);
+}
+a:hover { color: var(--om-accent); border-bottom-color: var(--om-accent); }
+
+/* ---------- 大寫小標（HUD 的資料標籤）----------
+   12px + 500 + 大寫，是「這是資料不是內文」的訊號。 */
+.om-label {
+  font-family: var(--om-font-body);
+  font-size: var(--om-text-label);
+  font-weight: var(--om-weight-label);
+  text-transform: uppercase;
+  /* 🔴 用 subtle 不用 faint：.om-label 承載可讀資訊（欄位標籤、狀態、數值），
+     faint 的 2.46 不合格。原站這裡用的是 faint，本 bundle 刻意偏離。 */
+  color: var(--om-ink-subtle);
+}

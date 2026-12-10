@@ -1,0 +1,138 @@
+/* ==========================================================
+   Carbon Enterprise — Spacing & Layout
+
+   間距基數 4px（實測信心 0.94）。
+   16 欄網格（不是 12 欄）—— 這讓資訊密集的介面能切出更細的比例。
+
+   ⚠ 原站 CSS 變數裡有 --cds-layout-size-height-max: 999999999px
+     這種哨兵值，那不是間距尺標，不要拿來用。
+   ========================================================== */
+
+:root {
+  /* ---------- 間距尺標（4px 基數） ---------- */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   16px;
+  --space-lg:   24px;
+  --space-xl:   32px;
+  --space-2xl:  48px;
+  --space-3xl:  64px;
+  --space-4xl:  96px;
+
+  /* ---------- 元件高度尺標（Carbon layout sizing） ----------
+     Carbon 用固定高度而不是垂直 padding 來定義元件大小，
+     這是資訊密集介面能對齊的關鍵。 */
+  --size-height-xs:  24px;   /* 圖示按鈕、緊湊列 */
+  --size-height-sm:  32px;   /* 小型輸入 */
+  --size-height-md:  40px;   /* 預設輸入 */
+  --size-height-lg:  48px;   /* 標準 CTA */
+  --size-height-xl:  64px;   /* 導覽列高 */
+  --size-height-2xl: 80px;   /* Hero CTA */
+
+  /* ---------- 密度 ---------- */
+  --density-inline-condensed: 8px;
+  --density-inline-normal:    16px;
+
+  /* ---------- 16 欄網格 ---------- */
+  --grid-columns: 16;
+  --grid-gutter:  32px;
+  --grid-margin:  16px;
+  --container-max: 1408px;
+
+  /* ---------- 斷點 ----------
+     2026-08-29 probe-responsive 實測（captures/ibm/responsive.json）。
+
+     原站 CSS **宣告**了 8 個斷點，依規則數排序：
+       min-672px (489 條)  min-1056px (465)  max-672px (254)
+       min-1584px (225)    min-1312px (214)  max-1056px (120)
+       min-800px  (14)     min-320px  (11)
+     這五個 min 值（320/672/1056/1312/1584）就是 Carbon 官方的
+     sm/md/lg/xlg/max 網格斷點，不是隨手寫的數字。
+
+     ⚠ 但「宣告」不等於「會換版」。實測前後 1px 真的改變版面的只有兩個：
+       800px  → ul.new-basic-links__list 一行 1 欄 → 2 欄
+       1312px → 同一個清單 2 欄 → 3 欄
+     800px 是首頁那個連結清單的區塊自訂斷點（只有 14 條規則），
+     **不是設計系統的斷點**，所以本 bundle 不採用它。
+     本 bundle 的 .ce-grid 換欄用 672 / 1056（規則數最多的兩個，
+     也是 Carbon 定義 16→8→4 欄的地方），與原站的網格系統一致。 */
+  --bp-sm:  320px;
+  --bp-md:  672px;
+  --bp-lg:  1056px;
+  --bp-xlg: 1312px;
+  --bp-max: 1584px;
+
+  /* ---------- 圓角 ----------
+     ⚠ 這裡有兩個值，而且分工是實測出來的，不是風格偏好。
+
+     2026-08-28 重抓實測（captures/ibm/computed.json → radii）：
+       0px  × 403（93%）  ← 版面骨架：區塊、導覽、表格、輸入框
+       4px  ×  13         ← IBM 自己的內容元件
+       2px  ×   4         ← popover
+
+     那 13 個 4px 全部來自 IBM 自己的元件，逐一查證過：
+       c4d-button / c4d-button-group-item        （量到 borderRadius: 4px）
+       ibmcom-tile__wrapper                       × 4
+       cmp-case-study-card-section__card          × 3
+     在 styles.css 裡對應的規則是 `border-radius: 0.25rem`，
+     選擇器全是 `c4d-*::part(container)` 與 `cmp-*`，**沒有一條是第三方的**。
+
+     ⚠ 舊版寫「4px 全部來自第三方嵌入（Marketo、聊天機器人）」是錯的。
+       當時只有 1 個 4px 樣本（Marketo 按鈕），卻據此做了全稱推論，
+       還用「實測」兩個字包裝它。詳見 KNOWN-ISSUES 與 AGENT-LESSONS G-7。
+
+     怎麼分工：
+       --radius-none  骨架層。Carbon 產品 UI（.cds--btn 實測就是 0px）
+       --radius-sm    內容層。ibm.com 行銷頁的按鈕、圖磚、案例卡
+     要做純產品主控台介面，把 --radius-sm 覆寫成 0 即可全站回到直角。 */
+  --radius-none: 0;
+  --radius-sm:   4px;  /* 實測值。IBM 內容元件的圓角 */
+
+  /* ---------- 邊框寬度 ----------
+     全系統只有 1px 一種。2px 以上會變成 brutalism。 */
+  --border-hairline: 1px;
+
+  /* ---------- 流體縱向節奏 ----------
+     原站實測用 clamp + 容器查詢單位。
+     ⚠ cqi 需要祖先有 container-type，沒有時會退回 min 值，
+       所以這裡改用 vw 當降級來源，行為接近但不依賴容器。 */
+  --vertical-spacing:          clamp(2rem, 0.99rem + 3.67vw, 4rem);
+  --vertical-spacing-reduced:  calc(clamp(2rem, 0.99rem + 3.67vw, 4rem) * 0.75);
+  --vertical-spacing-expanded: calc(clamp(2rem, 0.99rem + 3.67vw, 4rem) * 1.5);
+}
+
+/* ==========================================================
+   版面工具
+
+   ⚠ 可組合的 utility class 一律不用 padding 簡寫。
+     `padding: X 0` 會把同時掛在同一元素上的 .ce-container
+     左右內距歸零（KNOWN-ISSUES #17，影響過 5 份 bundle）。
+   ========================================================== */
+.ce-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
+}
+
+.ce-section {
+  padding-block-start: var(--vertical-spacing);
+  padding-block-end:   var(--vertical-spacing);
+}
+
+/* 16 欄網格。子項用 --span 指定跨幾欄。 */
+.ce-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--grid-gutter);
+}
+.ce-grid > * { grid-column: span var(--span, 4); }
+
+@media (max-width: 1055px) {
+  :root { --grid-columns: 8; --grid-gutter: 16px; }
+  .ce-grid > * { grid-column: span var(--span-md, 4); }
+}
+@media (max-width: 671px) {
+  :root { --grid-columns: 4; }
+  .ce-grid > * { grid-column: span var(--span-sm, 4); }
+}

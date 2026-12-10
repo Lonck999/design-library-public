@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-prefers-color="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gutter Hold — 文件站版面</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .doc { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; }
+  @media (max-width: 991px) { .doc { grid-template-columns: 1fr; } }
+  .doc-nav { position: sticky; top: 80px; align-self: start; }
+  .doc-nav a { display: block; padding: 6px 12px; border-radius: 6px;
+               color: var(--gh-ink-secondary); font-size: var(--gh-text-sm); }
+  .doc-nav a:hover { background: var(--gh-bg-sunken); text-decoration: none; }
+  .doc-nav a[aria-current="true"] { background: color-mix(in srgb, var(--gh-primary) 18%, transparent);
+                                    /* 🔴 文字用 --gh-link 不用 --gh-primary：在這個
+                                       18% 混色底上 primary 只有 3.05（audit-render 抓到）。
+                                       與 .gh-option[aria-selected] 完全同型 ——
+                                       color-mix 算出來的底色不在任何 token 清單裡，
+                                       所以手算對比時會漏掉。 */
+                                    color: var(--gh-link); }
+  .lead { font-size: var(--gh-text-lg); line-height: var(--gh-lh-lg);
+          color: var(--gh-ink-secondary); }
+  .note { color: var(--gh-ink-muted); font-size: var(--gh-text-sm); }
+  h2 { margin-block-start: 40px; }
+</style>
+</head>
+<body>
+
+<header class="gh-header">
+  <strong>Gutter&nbsp;Hold</strong>
+  <nav class="gh-row" style="margin-inline-start:auto">
+    <a href="ui-kit.html">UI Kit</a>
+    <button type="button" class="gh-btn gh-btn--sm" data-theme-set="light">淺色</button>
+    <button type="button" class="gh-btn gh-btn--sm" data-theme-set="dark">深色</button>
+  </nav>
+</header>
+
+<div class="gh-container">
+<main class="gh-main doc">
+
+  <nav class="doc-nav" aria-label="章節">
+    <a href="#why" aria-current="true">為什麼要管邊界</a>
+    <a href="#gutter">捲軸槽預留</a>
+    <a href="#axis">分軸處理</a>
+    <a href="#token">捲軸 token</a>
+    <a href="#api">屬性對照</a>
+  </nav>
+
+  <article>
+    <h1 id="why">為什麼要管邊界</h1>
+    <p class="lead">
+      捲軸出現的那一瞬間，版面會往左縮一條捲軸的寬度 ——
+      文字重排、按鈕位移、剛要點的東西跑掉了。
+      橫向捲動到底的時候，觸控板的左右滑會被瀏覽器當成「上一頁」。
+      這兩件事不必寫 JavaScript，CSS 有宣告。
+    </p>
+    <p class="note">
+      本頁的版面是 <a href="https://ant.design/">ant.design</a> 文件站的結構，
+      擷取 2026-10-16。sticky 頁首 ＋ 側邊目錄 ＋ 主內容，
+      anchor 落點有 80px 補償（原站實測 <code>[id] { scroll-margin: 80px }</code>）。
+    </p>
+
+    <h2 id="gutter">捲軸槽預留</h2>
+    <p>
+      Ant Design 在五個地方開了 <code>scrollbar-gutter: stable</code>：
+      寬表格、程式碼區塊、程式碼編輯器、虛擬清單、搜尋結果彈層。
+      它們的共同點是<b>內容長度會變</b> —— 捲軸會忽然出現、忽然消失。
+    </p>
+    <p>
+      🔴 它<b>不是</b>開在 <code>html</code> 或 <code>body</code> 上
+      （實測兩者的 computed 都是 <code>auto</code>）。
+      全域開的代價是：內容不滿一頁時右邊永遠留著一條空白。
+    </p>
+    <div class="gh-table-scroll">
+      <table class="gh-table">
+        <thead><tr><th>原站選擇器</th><th>是什麼</th><th>為什麼要 stable</th></tr></thead>
+        <tbody>
+          <tr><td><code>.dumi-default-table-content</code></td><td>API 表格</td>
+              <td>欄數多，橫向捲軸會出現</td></tr>
+          <tr><td><code>pre.prism-code</code></td><td>程式碼區塊</td>
+              <td>切換語言分頁時行數變</td></tr>
+          <tr><td><code>.rc-virtual-list-holder</code></td><td>虛擬清單</td>
+              <td>選項過濾時高度抽換</td></tr>
+          <tr><td><code>…-search-popover &gt; section</code></td><td>搜尋結果</td>
+              <td>打字時結果數一直變</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="axis">分軸處理</h2>
+    <p>
+      原站的 <code>html</code> 上只寫了一條：<code>overscroll-behavior-x: contain</code>。
+      橫軸截斷、縱軸不碰。
+    </p>
+    <pre class="gh-pre gh-code-scroll">/* 原站 html 的實測 computed */
+overscroll-behavior-x: contain   /* 擋左右滑手勢的「上一頁」 */
+overscroll-behavior-y: auto      /* 🔴 保留下拉更新與橡皮筋 */</pre>
+    <p class="note">
+      🔴 寫成 <code>overscroll-behavior: contain</code> 會把縱軸一起關掉，
+      而那在桌機上完全看不出差別 —— 要在 Android 上下拉、
+      或在 macOS 上用觸控板往下甩才會發現少了東西。
+    </p>
+
+    <h2 id="token">捲軸 token</h2>
+    <p>
+      捲軸的粗細與顏色收斂成三個變數，元件只讀不自己挑。
+      切換主題時捲軸跟著換（上面那兩顆鍵試試）。
+    </p>
+    <pre class="gh-pre gh-code-scroll">--gh-scrollbar-width: thin;
+--gh-scrollbar-thumb: rgba(255, 255, 255, 0.3);   /* 淺色為 rgb(234,234,234) */
+--gh-scrollbar-track: transparent;</pre>
+    <p class="note">
+      原站 <code>scrollbar-width</code> 16 條宣告 / 14 個相異選擇器，
+      其中 <code>none</code> 只有兩處 —— 兩個 toast 容器，
+      因為它們是 <code>pointer-events: none</code> 的覆蓋層，捲軸不該被看見。
+    </p>
+
+    <h2 id="api">屬性對照</h2>
+    <div class="gh-table-scroll">
+      <table class="gh-table">
+        <thead><tr><th>CSS 宣告</th><th>它取代的 JS</th><th>舊做法為什麼不夠</th></tr></thead>
+        <tbody>
+          <tr><td><code>scrollbar-gutter: stable</code></td>
+              <td><code>paddingRight = innerWidth − clientWidth</code></td>
+              <td>overlay scrollbar 的平台量到 0（macOS 預設、行動裝置）</td></tr>
+          <tr><td><code>overscroll-behavior-x: contain</code></td>
+              <td><code>wheel</code> / <code>touchmove</code> 上 <code>preventDefault</code></td>
+              <td>iOS 的 passive listener 下無效，且會卡住鍵盤捲動</td></tr>
+          <tr><td><code>scrollbar-width / -color</code></td>
+              <td><code>::-webkit-scrollbar</code></td>
+              <td>非標準、只有 Blink；原站保留 7 處當 fallback</td></tr>
+          <tr><td><code>scroll-margin</code> 寫在 <code>[id]</code></td>
+              <td>捲動後再手動偏移</td>
+              <td>跟著目標走，容器換了也還對</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin-top:40px"><a href="#why">回頂端</a></p>
+  </article>
+
+</main>
+</div>
+
+<script>
+document.querySelectorAll("[data-theme-set]").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.documentElement.setAttribute("data-prefers-color", b.dataset.themeSet);
+  });
+});
+/* 側邊目錄的 aria-current 跟著捲動位置 */
+const links = [...document.querySelectorAll(".doc-nav a")];
+const io = new IntersectionObserver((es) => {
+  for (const e of es) {
+    if (!e.isIntersecting) continue;
+    for (const a of links) a.setAttribute("aria-current", String(a.hash === "#" + e.target.id));
+  }
+}, { rootMargin: "-80px 0px -70% 0px" });
+for (const a of links) {
+  const el = document.querySelector(a.hash);
+  if (el) io.observe(el);
+}
+</script>
+</body>
+</html>

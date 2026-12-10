@@ -1,0 +1,345 @@
+/* ══════════════════════════════════════════════════════════════
+   Agent Reel — 字型
+   拆解自 utilitybend.com，擷取 2026-10-02
+
+   ⚠ 字型已內嵌 —— 不依賴外部 CDN
+     原本用 @import 抓 Google Fonts，但匯入 Claude Design 這類
+     會擋外部資源的環境時會標示「缺字型」，fallback 到系統字體。
+     症狀不一定明顯：可能只是「字距看起來怪怪的」——
+     因為字距是為原字型的字身寬度調的。
+     字型檔在 assets/fonts/，用 embed-fonts.mjs 產生。
+
+   ── 原站實測字體堆疊（computed，逐元素）─────────────────
+     `"Inter", system-ui, sans-serif`        44 次（正文、按鈕、導覽）
+     `"Young Serif", Georgia, serif`         13 次（h1 / h2 / h3）
+     `"Source Code Pro", monospace`           —  （只在文章頁的程式碼區塊）
+
+   原站自己託管字型檔，不走 Google Fonts CDN：
+     /assets/fonts/inter-latin-variable.woff2
+     /assets/fonts/young-serif-latin-400.woff2
+     /assets/fonts/source-code-pro-v22-latin-regular.woff2
+
+   ── ✅ 授權查證過（不是印象）────────────────────────────
+   從 Google Fonts repo 的 METADATA.pb 直接讀：
+     google/fonts/ofl/inter/METADATA.pb          license: "OFL"
+     google/fonts/ofl/youngserif/METADATA.pb     license: "OFL"
+     google/fonts/ofl/sourcecodepro/METADATA.pb  license: "OFL"
+   SIL Open Font License 允許重新散布與內嵌 → 三者都可以打包。
+
+   🔴 查法是 `curl .../ofl/<family>/METADATA.pb | grep license`，
+      **不是**「Google Fonts 上的應該都是開源」——
+      那個「應該」會出錯（Google Fonts 也收 Apache-2.0 與 UFL 的字型）。
+
+   ── ⚠ 原站與本份的一個差異（刻意的）────────────────────
+   原站的 Inter 是 **latin-only 的單檔 variable**（一個 woff2 蓋 400–700）。
+   embed-fonts.mjs 從 Google Fonts 拿的是**切好 subset 的多檔版本**
+   （latin / latin-ext / greek / cyrillic / vietnamese…）。
+
+   🔴 檔案數與體積會比原站多，那不是壞掉 ——
+      是 unicode-range subset 的正常結果（KNOWN-ISSUES 已釐清：
+      bundle 體積差異來自字型語系，不是健康指標）。
+      多出來的 subset 瀏覽器不會下載，除非頁面真的出現那些字。
+      本份實測：Inter 7 檔 214KB ＋ Young Serif 2 檔 30KB
+                ＋ Source Code Pro 7 檔 98KB ＝ 341KB。
+
+   ── ⚠ 為什麼沒有中文字型 ──────────────────────────────
+   原站是純英文站（latin-only subset，連 latin-ext 都沒有）。
+   本 bundle 的示範頁有中文說明文字，會 fallback 到系統中文字體。
+   🔴 那是刻意的：補一套 CJK 字型會讓 bundle 從 ~340KB 變成 ~8MB，
+      而原站根本沒有這個設計決策可以拆 ——
+      硬補等於我自己發明了一個原站沒有的東西（G-14 同型）。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ---------- Inter ----------
+   7 個 woff2 檔，214KB
+   由 embed-fonts.mjs 從 Google Fonts 下載，路徑已改為本地。
+   ⚠ 不要手動編輯這段，重跑腳本會覆蓋。 */
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7W0Q5n-wU.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7W0Q5n-wU.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7W0Q5n-wU.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7W0Q5n-wU.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7W0Q5n-wU.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Young Serif ----------
+   2 個 woff2 檔，30KB
+   由 embed-fonts.mjs 從 Google Fonts 下載，路徑已改為本地。
+   ⚠ 不要手動編輯這段，重跑腳本會覆蓋。 */
+/* latin-ext */
+@font-face {
+  font-family: 'Young Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/young-serif/3qTpojO2nS2VtkB3KtkQZ1tz3kY6ah7ECjE.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Young Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/young-serif/3qTpojO2nS2VtkB3KtkQZ1t93kY6ah7E.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Source Code Pro ----------
+   7 個 woff2 檔，98KB
+   由 embed-fonts.mjs 從 Google Fonts 下載，路徑已改為本地。
+   ⚠ 不要手動編輯這段，重跑腳本會覆蓋。 */
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/source-code-pro/HI_SiYsKILxRpg3hIP6sJ7fM7PqlMOvWnsUnxlC9.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/source-code-pro/HI_SiYsKILxRpg3hIP6sJ7fM7PqlOevWnsUnxlC9.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/source-code-pro/HI_SiYsKILxRpg3hIP6sJ7fM7PqlMevWnsUnxlC9.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/source-code-pro/HI_SiYsKILxRpg3hIP6sJ7fM7PqlPuvWnsUnxlC9.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/source-code-pro/HI_SiYsKILxRpg3hIP6sJ7fM7PqlMuvWnsUnxlC9.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/source-code-pro/HI_SiYsKILxRpg3hIP6sJ7fM7PqlM-vWnsUnxlC9.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/source-code-pro/HI_SiYsKILxRpg3hIP6sJ7fM7PqlPevWnsUnxg.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../assets/fonts/source-code-pro/HI_SiYsKILxRpg3hIP6sJ7fM7PqlMOvWnsUnxlC9.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../assets/fonts/source-code-pro/HI_SiYsKILxRpg3hIP6sJ7fM7PqlOevWnsUnxlC9.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../assets/fonts/source-code-pro/HI_SiYsKILxRpg3hIP6sJ7fM7PqlMevWnsUnxlC9.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../assets/fonts/source-code-pro/HI_SiYsKILxRpg3hIP6sJ7fM7PqlPuvWnsUnxlC9.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../assets/fonts/source-code-pro/HI_SiYsKILxRpg3hIP6sJ7fM7PqlMuvWnsUnxlC9.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../assets/fonts/source-code-pro/HI_SiYsKILxRpg3hIP6sJ7fM7PqlM-vWnsUnxlC9.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../assets/fonts/source-code-pro/HI_SiYsKILxRpg3hIP6sJ7fM7PqlPevWnsUnxg.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Agent Reel — 字型
+   拆解自 utilitybend.com，擷取 2026-10-02
+
+   原站實測字體堆疊（computed，逐元素）：
+     `"Inter", system-ui, sans-serif`        44 次（正文、按鈕、導覽）
+     `"Young Serif", Georgia, serif`         13 次（h1 / h2 / h3）
+     `"Source Code Pro", monospace`           —  （只在文章頁的程式碼區塊）
+
+   原站自己託管字型檔（不走 Google Fonts CDN）：
+     /assets/fonts/inter-latin-variable.woff2
+     /assets/fonts/young-serif-latin-400.woff2
+     /assets/fonts/source-code-pro-v22-latin-regular.woff2
+
+   ✅ 三者**都可以內嵌**，授權查證過（不是印象）：
+      從 Google Fonts repo 的 METADATA.pb 直接讀 ——
+        google/fonts/ofl/inter/METADATA.pb          license: "OFL"
+        google/fonts/ofl/youngserif/METADATA.pb     license: "OFL"
+        google/fonts/ofl/sourcecodepro/METADATA.pb  license: "OFL"
+      SIL Open Font License 允許重新散布與內嵌。
+      🔴 查法是 `curl .../ofl/<family>/METADATA.pb | grep license`，
+         不是「Google Fonts 上的應該都是開源」—— 那個「應該」會出錯
+         （Google Fonts 也收 Apache-2.0 與 UFL 的字型，而且曾有專有字型）。
+
+   ⚠ 字型檔由 embed-fonts.mjs 從 Google Fonts 下載到 assets/fonts/。
+     本區塊的 @font-face 是腳本產生的，**不要手動編輯**（重跑會覆蓋）。
+
+   ── ⚠ 原站與本份的一個差異（刻意的）────────────────────
+   原站的 Inter 是 **latin-only 的單檔 variable**（一個 woff2 蓋 400–700）。
+   embed-fonts.mjs 從 Google Fonts 拿的是**切好 subset 的多檔版本**
+   （latin / latin-ext / greek / cyrillic / vietnamese…）。
+
+   🔴 檔案數與體積會比原站多，那不是壞掉 ——
+      是 unicode-range subset 的正常結果（KNOWN-ISSUES 已釐清：
+      bundle 體積差異來自字型語系，不是健康指標）。
+      多出來的 subset 瀏覽器不會下載，除非頁面真的出現那些字。
+
+   ── ⚠ 為什麼沒有中文字型 ──────────────────────────────
+   原站是純英文站（latin-only subset，連 latin-ext 都沒有）。
+   本 bundle 的示範頁有中文說明文字，會 fallback 到系統中文字體。
+   🔴 那是刻意的：補一套 CJK 字型會讓 bundle 從 ~300KB 變成 ~8MB，
+      而原站根本沒有這個設計決策可以拆 ——
+      硬補等於我自己發明了一個原站沒有的東西（G-14 同型）。
+   ══════════════════════════════════════════════════════════════ */
+
+
+
+:root {
+  /* 🔴 堆疊完整保留 system-ui 那一層 ——
+     原站寫的是 `"Inter", system-ui, sans-serif`，
+     不是 `"Inter", sans-serif`。system-ui 在 Inter 載入失敗時
+     接的是系統 UI 字體（macOS 的 SF、Windows 的 Segoe），
+     那比泛型 sans-serif 近得多。拿掉它會改掉原站的 fallback 行為。 */
+  --ar-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ⚠ Young Serif 的 fallback 是 Georgia 不是泛型 serif ——
+     Young Serif 是高 x-height 的粗襯線，Georgia 是最接近的系統字體。
+     （原站的選擇，實測值。） */
+  --ar-font-serif: "Young Serif", Georgia, "Times New Roman", serif;
+
+  --ar-font-mono: "Source Code Pro", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* ---------- 字重 ----------
+     實測原站只用三個：500 / 600 / 700。
+     ⚠ 標題用 **400**（Young Serif 只有一個字重，它本身就很粗）——
+       不要對它用 font-weight: 700，那會觸發合成粗體（變形、邊緣糊）。 */
+  --ar-weight-regular:  400;
+  --ar-weight-medium:   500;
+  --ar-weight-semibold: 600;
+  --ar-weight-bold:     700;
+}

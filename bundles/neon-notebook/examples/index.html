@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Notebook — 首頁</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="nn-page no-webfonts">
+
+<div class="nn-progress" role="presentation"></div>
+
+<nav class="nn-nav nn-head">
+  <a class="nn-link" href="article.html">文章頁</a>
+  <a class="nn-link" href="ui-kit.html">UI Kit</a>
+  <button type="button" class="nn-theme-switch" aria-label="切換主題"><span aria-hidden="true">◑</span></button>
+</nav>
+
+<div class="nn-doc">
+  <main class="nn-home">
+
+    <header style="padding-block:4rem 3rem">
+      <h1 class="nn-h1">Neon Notebook</h1>
+      <p class="nn-prose" style="margin-block-start:1rem">
+        捲動驅動動畫用在內容網站的設計語言。動態由「捲到哪裡」決定，
+        不由「過了多久」決定 —— 而且全部可以不存在。
+      </p>
+      <div class="nn-tags" style="margin-block-start:1.5rem">
+        <span class="nn-tag">scroll-linked</span>
+        <span class="nn-tag">system-ui</span>
+        <span class="nn-tag">零 webfont</span>
+      </div>
+    </header>
+
+    <ul class="nn-list" id="feed"></ul>
+
+    <hr class="nn-divider nn-tail">
+
+    <section style="padding-block:2rem">
+      <h2 class="nn-h2">時間軸</h2>
+      <ul class="nn-timeline" id="timeline"></ul>
+    </section>
+
+    <footer class="nn-footer">
+      <div class="nn-prose">
+        <p class="nn-small">示範頁 · 拆解自 nerdy.dev，2026-09-17 CST</p>
+      </div>
+      <div style="display:flex;gap:1rem">
+        <button type="button" class="nn-icon-btn" aria-label="RSS"><span aria-hidden="true">◎</span></button>
+        <button type="button" class="nn-icon-btn" aria-label="分享"><span aria-hidden="true">↗</span></button>
+        <button type="button" class="nn-icon-btn" aria-label="信箱"><span aria-hidden="true">✉</span></button>
+        <button type="button" class="nn-icon-btn" aria-label="回到頂端"><span aria-hidden="true">▲</span></button>
+      </div>
+    </footer>
+
+  </main>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  var NN = window.NeonNotebook;
+
+  /* 用元件產生列表 —— 每一項預設帶 .nn-reveal（進視窗時揭露）。
+     🔴 注意：元件產的是靜態 HTML，捲動效果是 CSS 加的。
+     拿掉 motion.css，這一頁完全不受影響。 */
+  var posts = [
+    { title: '捲動位置就是時間軸', dek: '把推動動畫的東西從時鐘換成捲軸，會發生什麼事。', meta: '2026-09-17 · 8 分鐘', href: 'article.html' },
+    { title: '匿名軸找的是祖先鏈', dek: 'fixed 元素為什麼一定要用具名時間軸。', meta: '2026-09-14 · 4 分鐘', href: 'article.html' },
+    { title: 'range 尺標取代 duration', dek: '沒有時間之後，動作要怎麼描述。', meta: '2026-09-11 · 6 分鐘', href: 'article.html' },
+    { title: '兄弟元素怎麼共用時間軸', dek: 'timeline-scope 與純 CSS 的捲動追蹤目錄。', meta: '2026-09-08 · 7 分鐘', href: 'article.html' },
+    { title: 'opt-in 的降級沒有漏洞', dek: '為什麼不該事後用 reduce 覆寫關掉動畫。', meta: '2026-09-05 · 5 分鐘', href: 'article.html' },
+    { title: '靜默忽略是最貴的失敗', dek: 'CSS 不支援的屬性不會告訴你它沒生效。', meta: '2026-09-02 · 6 分鐘', href: 'article.html' }
+  ];
+  document.getElementById('feed').innerHTML =
+    posts.map(function (p) { return '<li>' + NN.PostItem(p) + '</li>'; }).join('');
+
+  document.getElementById('timeline').innerHTML =
+    NN.Timeline(['2026', '2025', '2024', '2023', '2022', '2021', '2020'])
+      .replace(/^<ul class="nn-timeline">|<\/ul>$/g, '');
+
+  document.querySelector('.nn-theme-switch').addEventListener('click', function () {
+    var el = document.documentElement;
+    el.dataset.theme = el.dataset.theme === 'light' ? 'dark' : 'light';
+  });
+</script>
+</body>
+</html>

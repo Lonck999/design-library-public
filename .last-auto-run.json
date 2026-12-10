@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-10",
+  "startedAt": "2026-12-10T03:07:06+08:00",
+  "status": "completed",
+  "slug": "nes-cursor",
+  "bundle": "pixel-glove",
+  "style": "cursor-drawn",
+  "url": "https://api.example.com/NES.css/",
+  "task": "new",
+  "why": "配額 54 類全滿（G-19）；_gap-2026-12-04 剩 cursor: url( b=0/c=28 ← 開新分類 cursor-drawn。_cd-curl-2026-12-10 文字層 26 站（正向對照 recursive.design 26 條＝capture 側有），NES.css 唯一把游標當系統 token：2 張游標圖、6/7 條帶熱點、7/7 帶退回值；codedex 的 11 條就是抄它（MIT）",
+  "highlights": [
+    "游標是畫出來的系統 token：四個角色（手套／指尖／像素 I 字／禁止牌）四張圖，token＝image-set(1x, 2x 最近鄰)＋從像素算的熱點＋同角色的系統關鍵字；角色只在生成檔 tokens/cursor.css 指派一次",
+    "修原站 NES.css 的洞：只畫兩張（文字框是系統 I 字、disabled 是系統 not-allowed）、29 段落＋35 標題的 I 字被手套蓋掉、手套沒寫熱點（0 0 透明像素）、沒有 2x、不能關",
+    "使用者能關掉（html[data-cursor=system]＋localStorage）、forced-colors 自動退回系統游標；主張 28/28、負向控制 11/11"
+  ],
+  "warnings_handled": [
+    "audit-render dark 輪 2 條假紅：工具把 .pg-box--dark 套到 <html>（KNOWN-ISSUES 12-10 OPEN）",
+    "截圖不含滑鼠游標；游標畫出來的樣子、DPR 2 是否選 2x 都沒量（只量 computed 與 PNG）"
+  ],
+  "verify_status": "passed",
+  "screenshot": "~/AIAgent/design-library/bundles/pixel-glove/assets/preview-cursor-set.png",
+  "stages": [
+    {
+      "stage": "start",
+      "at": "2026-12-10T03:07:06+08:00"
+    },
+    {
+      "stage": "capture",
+      "at": "2026-12-10T03:07:32+08:00"
+    },
+    {
+      "stage": "probe",
+      "at": "2026-12-10T03:10:28+08:00"
+    },
+    {
+      "stage": "extract",
+      "at": "2026-12-10T03:10:28+08:00"
+    },
+    {
+      "stage": "bundle",
+      "at": "2026-12-10T03:25:11+08:00"
+    },
+    {
+      "stage": "push",
+      "at": "2026-12-10T03:37:33+08:00"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-10T03:41:03+08:00"
+    }
+  ],
+  "stage": "done",
+  "stageAt": "2026-12-10T03:41:03+08:00",
+  "updatedAt": "2026-12-10T03:34:56+08:00",
+  "finishedAt": "2026-12-10T03:41:03+08:00"
+}

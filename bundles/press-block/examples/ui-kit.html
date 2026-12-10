@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press Block — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  body { margin: 0; }
+  section { padding-block: var(--space-8); border-bottom: var(--border-width) dashed var(--border); }
+  section:last-of-type { border-bottom: 0; }
+  h2 { font-size: var(--text-h3); margin-bottom: var(--space-6); }
+  .stack { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: center; }
+  .swatch { display: flex; flex-direction: column; gap: var(--space-2); }
+  .swatch__chip {
+    width: 120px; height: 64px;
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-base);
+    box-shadow: var(--shadow);
+  }
+  .swatch__label { font-size: var(--text-h4); font-weight: var(--heading-font-weight); }
+  code { font-size: 14px; }
+</style>
+</head>
+<body>
+
+<nav class="pb-nav">
+  <strong style="font-size:var(--text-h3)">UI KIT</strong>
+  <div style="display:flex;gap:var(--space-3);margin-left:auto">
+    <a href="home.html" class="pb-btn pb-btn--bare">Home</a>
+    <button type="button" class="pb-btn pb-theme-toggle">Toggle theme</button>
+  </div>
+</nav>
+
+<div class="pb-container" style="padding-block:var(--space-8)">
+
+  <section>
+    <h2>Colors</h2>
+    <div class="stack">
+      <div class="swatch">
+        <div class="swatch__chip" style="background:var(--background)"></div>
+        <span class="swatch__label">background</span><code>#DCEBFE</code>
+      </div>
+      <div class="swatch">
+        <div class="swatch__chip" style="background:var(--secondary-background)"></div>
+        <span class="swatch__label">secondary</span><code>#FFFFFF</code>
+      </div>
+      <div class="swatch">
+        <div class="swatch__chip" style="background:var(--main)"></div>
+        <span class="swatch__label">main</span><code>#5294FF</code>
+      </div>
+      <div class="swatch">
+        <div class="swatch__chip" style="background:var(--hex-accent-orange)"></div>
+        <span class="swatch__label">orange</span><code>#FF7A05</code>
+      </div>
+      <div class="swatch">
+        <div class="swatch__chip" style="background:var(--hex-accent-green)"></div>
+        <span class="swatch__label">green</span><code>#05E17A</code>
+      </div>
+      <div class="swatch">
+        <div class="swatch__chip" style="background:var(--hex-accent-purple)"></div>
+        <span class="swatch__label">purple</span><code>#A985FF</code>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Typography</h2>
+    <h1>H1 48px / 700 / lh 72</h1>
+    <h2 style="margin-bottom:var(--space-5)">H2 48px / 700 / lh 48</h2>
+    <h3>H3 18px / 700 / lh 28</h3>
+    <h4>H4 14px / 700 / lh 20</h4>
+    <p>Body 20px / 500 / lh 28 — 內文用 Medium，整站沒有 Regular(400)。</p>
+  </section>
+
+  <section>
+    <h2>Buttons</h2>
+    <div class="stack">
+      <button type="button" class="pb-btn">Default</button>
+      <button type="button" class="pb-btn pb-btn--main">Main</button>
+      <button type="button" class="pb-btn pb-btn--orange">Orange</button>
+      <button type="button" class="pb-btn pb-btn--green">Green</button>
+      <button type="button" class="pb-btn pb-btn--purple">Purple</button>
+      <button type="button" class="pb-btn" disabled>Disabled</button>
+      <button type="button" class="pb-btn pb-btn--bare">Bare</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cards</h2>
+    <div class="pb-grid">
+      <div class="pb-card">
+        <h3 class="pb-card__title">靜態卡片</h3>
+        <p class="pb-card__body">預設不套 hover 位移。</p>
+      </div>
+      <div class="pb-card pb-card--main press">
+        <h3 class="pb-card__title">可點擊卡片</h3>
+        <p class="pb-card__body">加上 .press 才會有按下去的效果。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Press vs Lift</h2>
+    <div class="stack">
+      <div class="pb-card press" style="width:200px">
+        <strong>.press</strong><br>往右下壓進陰影
+      </div>
+      <div class="pb-card press-lift" style="width:200px">
+        <strong>.press-lift</strong><br>往左上浮起、陰影加倍
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Form</h2>
+    <div style="display:flex;flex-direction:column;gap:var(--space-6);max-width:420px">
+      <div class="pb-field">
+        <label class="pb-label" for="k-name">Name</label>
+        <input class="pb-input" id="k-name" type="text" placeholder="Your name">
+      </div>
+      <div class="pb-field">
+        <label class="pb-label" for="k-msg">Message</label>
+        <textarea class="pb-textarea" id="k-msg" placeholder="Say something"></textarea>
+      </div>
+      <div style="display:flex;align-items:center;gap:var(--space-3)">
+        <input class="pb-checkbox" type="checkbox" id="k-cb" checked>
+        <label class="pb-label" for="k-cb" style="font-weight:var(--base-font-weight)">
+          訂閱電子報
+        </label>
+      </div>
+      <button type="button" class="pb-btn pb-btn--main">Submit</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Badges</h2>
+    <div class="stack">
+      <span class="pb-badge">5.3k</span>
+      <span class="pb-badge pb-badge--main">New</span>
+      <span class="pb-badge pb-badge--pill">Pill</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Accordion</h2>
+    <div class="pb-accordion">
+      <div>
+        <button type="button" class="pb-accordion__trigger"
+                aria-expanded="false" aria-controls="k-acc-1">
+          <span>展開我</span><span aria-hidden="true">+</span>
+        </button>
+        <div class="pb-accordion__panel" id="k-acc-1" role="region" hidden>
+          面板只有下方兩角圓角，上緣與觸發器貼齊。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Alert</h2>
+    <div style="display:flex;flex-direction:column;gap:var(--space-6)">
+      <div class="pb-alert"><strong>i</strong><div>一般提示。</div></div>
+      <div class="pb-alert pb-alert--main"><strong>！</strong><div>重點提示。</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Marquee</h2>
+    <div class="pb-marquee">
+      <span>PRESS BLOCK ・ PRESS BLOCK ・&nbsp;</span>
+      <span>PRESS BLOCK ・ PRESS BLOCK ・&nbsp;</span>
+    </div>
+  </section>
+
+</div>
+
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

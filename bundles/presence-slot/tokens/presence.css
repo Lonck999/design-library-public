@@ -1,0 +1,98 @@
+/* ══════════════════════════════════════════════════════════════
+   Presence Slot — 存在驅動（本份的識別度全在這支）
+
+   > 留白、外框、底色、圖示**只在有內容時出現**。
+   > 「這裡要不要渲染」交給 UA 的 :empty 判斷，不交給模板條件或 JS。
+
+   原站四個落點（CDP 實測，scripts/_ps-origin-2026-10-20.mjs 10/10）：
+
+   | 落點 | 原站選擇器 | 空的時候 | 有內容時 |
+   |---|---|---|---|
+   | 活動類型標籤 | `.event__type span:not(:empty)` | 寬 0、無底 | pill：padding 1.792/8.96、#DDD、4px、大寫 300 |
+   | 成功訊息區 | `[role=status]:not(:empty)` | **盒高 0** | padding 16、#D4ECD9、8px |
+   | 錯誤訊息區 | `[role=alert]:not(:empty)` | **盒高 0** | 同上 ＋ #F6D6D7 ＋ ::before 警示圖示 |
+   | 空段落 | `p:empty` | display:none、margin 0 | — |
+
+   🔴 為什麼這是一個「設計決策」而不是 reset：
+      /speaking/ 有 120 個 span，**50 個是空的**（`<span data-workshop></span>`）。
+      模板一律輸出兩個 span，讓 CSS 決定哪個長成 pill ——
+      取代的是 `{% if event.workshop %}<span>…</span>{% endif %}`。
+      而 live region **必須**預先放在 DOM 裡（螢幕閱讀器只播報「已存在的 region
+      內容變動」，動態插入整個 region 常常不會被唸），所以它平時一定是空的 ——
+      `:not(:empty)` 讓它平時零佔位、訊息一注入就長出外框。
+
+   🔴 本檔是 :empty 規則的**唯一來源**。layout.css / components.css 不准出現 :empty
+      （由 scripts/_ps-claims-2026-10-20.mjs 主張群 ⑤ 守著，違反會紅）。
+      ⚠️ 理由：:empty 規則分散在元件裡時，「這個元件空的時候長怎樣」
+         就變成要讀完全部 CSS 才答得出來的問題。
+
+   🔴🔴 最大的坑：**只有空白字元的元素不算 :empty**（Chrome 155 實測：
+        在 role=status 裡塞 "\n  " ⇒ empty=false、長出 32px 高的空框）。
+        Selectors 4 草案曾想改成忽略空白，但**沒有瀏覽器實作**。
+        ⇒ 模板縮排、`<span> </span>`、JSX 的換行都會讓規則靜默失效。
+        components.bundle.js 的 auditWhitespaceSlots() 專抓這個。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── ① 標籤：空的不畫、有字才長成 pill ──
+   原站是「預設不畫，:not(:empty) 才加樣式」，不是「預設畫，:empty 再藏」。
+   差別：前者在不支援 :empty 的環境（沒有）或規則失效時，退化成「看不到 pill」；
+         後者退化成「到處是空 pill」。原站選了安全的那一邊。 */
+.ps-tags { margin-block-end: var(--ps-space-s); }
+.ps-tags > span:not(:empty) {
+  display: inline-block;
+  padding: var(--ps-tag-pad);
+  border-radius: var(--ps-radius);
+  background-color: var(--ps-tag-fill);
+  border: var(--ps-presence-edge, 0);
+  font-weight: 300;
+  text-transform: uppercase;
+  font-size: var(--ps-step--1);
+}
+
+/* ── ② 訊息區：平時零佔位，內容一注入就長出外框 ──
+   🔴 選擇器保留原站的雙寫（aria-live 與 role 兩種都認），
+      因為兩者是同一件事的兩種標記法，作者用哪個都要對。 */
+[aria-live="polite"]:not(:empty),
+[role="status"]:not(:empty) {
+  padding: var(--ps-region-pad);
+  border-radius: var(--ps-radius-region);
+  background: var(--ps-status-fill);
+  border: var(--ps-presence-edge, 0);
+  color: var(--ps-ink);
+}
+[aria-live="assertive"]:not(:empty),
+[role="alert"]:not(:empty) {
+  padding: var(--ps-region-pad);
+  border-radius: var(--ps-radius-region);
+  background: var(--ps-alert-fill);
+  border: var(--ps-presence-edge, 0);
+  color: var(--ps-ink);
+}
+/* 錯誤才有圖示（原站 SVG 原樣，fill #B32221；on alert-fill 4.90） */
+[aria-live="assertive"]:not(:empty)::before,
+[role="alert"]:not(:empty)::before {
+  /* 🔴 SVG 逐字從 captures/sara-speaking/styles.css 複製（不手打路徑） */
+  content: url("data:image/svg+xml,%3Csvg width='1.5em' height='1.5em' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23B32221' d='M12.984 12.984v-6h-1.969v6h1.969zM12.984 17.016v-2.016h-1.969v2.016h1.969zM12 2.016q4.125 0 7.055 2.93t2.93 7.055-2.93 7.055-7.055 2.93-7.055-2.93-2.93-7.055 2.93-7.055 7.055-2.93z'%3E%3C/path%3E%3C/svg%3E");
+  width: 1.5em; height: 1.5em;
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-end: 0.5rem;  /* 原站 margin-right: 0.5rem；改邏輯屬性（RTL 時圖示仍在字前） */
+}
+/* 🔴 status 明確關掉 ::before —— 原站寫了 content:""; display:none
+      而不是「不寫」，因為 [role=status][aria-live=assertive] 同時命中兩組規則，
+      不關掉的話成功訊息會被套上錯誤圖示。 */
+[aria-live="polite"]:not(:empty)::before,
+[role="status"]:not(:empty)::before,
+[role="status"][aria-live="assertive"]:not(:empty)::before {
+  content: "";
+  display: none;
+}
+
+/* ── ③ 空段落：CMS／Markdown 產生的 <p></p> 不留下一行空白 ── */
+p:empty { display: none; margin: 0; }
+
+/* ── ④ （本份新增，非原站）分隔線只在兩邊都有東西時出現 ──
+   🔴 原站沒有這條。加它的理由：README「第 2 份要補什麼」要示範
+      「父層看子層空不空」(:has) 這一軸，而原站四個落點全是「元素看自己」。
+      這裡先放最小實作並**標示非原站**，讓用的人知道它沒有原站背書。 */
+.ps-meta:has(> .ps-meta__extra:empty) > .ps-meta__sep { display: none; }

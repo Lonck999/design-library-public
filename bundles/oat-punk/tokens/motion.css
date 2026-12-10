@@ -1,0 +1,132 @@
+/* ==========================================================
+   Oat Punk — Motion
+
+   ⚠ 這套系統幾乎不用 opacity 淡入。
+
+     東西是「滑進來」「彈進來」「蓋過來」的，不是「浮現」。
+     淡入太溫柔，不符合這個調性。
+
+   🔴 2026-08-29 重建時的重大更正：squiggle / jagged 不是動畫
+
+     舊版寫「原站 11 組 keyframes，其中 squiggle、jagged 這兩個名字
+     聽起來是波浪和鋸齒，實際上只是 translateY 位移」。
+
+     用 2026-08-29 的新擷取資料複驗，發現這個說法**還不夠準確**：
+
+       1. 新擷取的 keyframes 是 **9 組**（不是 11 組），
+          而且 `slide-in-from-top-squiggle` / `-jagged`
+          **在 keyframes 清單裡一個都不存在**，
+          在 styles.css 與 page.html 裡也搜不到這兩個動畫名。
+          9 組全名：VideoPlayer-fadeOut / fadeIn / fadeOut /
+          Counter-maxed-value / BarChart-barBounce /
+          PageTransition-darken / -fillScreen / -shrink / ci-bounce。
+
+       2. `Squiggle` 這個字在原站 CSS 裡出現 **16 次**，
+          **全部都在 `mask-image` 規則上，沒有一次在動畫上**：
+
+          .frames-module_maskTopAndBottomSquiggle1 { mask-image:
+            url("…/image-border-top.svg"), linear-gradient(…),
+            url("…/image-border-bottom.svg");
+            mask-repeat: repeat-x; mask-size: auto 0.5rem, …; }
+
+          四支邊框 SVG（top / bottom / left / right）以 `repeat` 平鋪，
+          把方形圖片的四邊「咬」成手撕紙的波浪邊。
+          全站共 **35 條 `mask-image` 宣告**。
+
+     > 🔴 **結論比舊版更強：手繪感不只「不在動畫裡」，
+     > 它根本不是動畫的一部分 —— 它是 mask-image 的遮罩形狀。**
+     > 舊版說「照抄動畫不會得到手繪感」是對的，
+     > 但它的理由（「動畫實際上只是 translateY」）建立在
+     > **一組已經不存在的動畫名**上。
+     >
+     > 這正是 AGENT-LESSONS 提醒的「不要被 keyframe 名字騙了」——
+     > 而這次連名字本身都要重新查證，不能沿用舊筆記。
+
+     ⚠ 所以下面兩組 op-slide-* 是**本 bundle 自己設計的**位移進場，
+       不是原站動畫的重現。名字保留 squiggle / jagged 只是沿用舊版
+       的識別，**不代表原站有同名動畫**。
+       真的要做波浪邊，用 mask-image（見 components.css 的 .op-torn）。
+
+   ⚠ 原站實測 transition（`motion` 欄位，共 2 種）：
+       translate | 0.3s | ease        ×3
+       color     | 0.4s | ease-in-out ×1
+     原站 CSS 變數也定義了 --transition-duration: 0.3s /
+     --transition-timing-function: ease-in-out。
+     本 bundle 的 --op-fast/.1s、--op-base/.16s **比原站快很多**，
+     這是刻意的：硬陰影的「壓下去」需要即時回饋，0.3s 會有黏滯感。
+     需要原站節奏時用 --op-site（下方）。
+   ========================================================== */
+
+:root {
+  --op-fast: .1s;
+  --op-base: .16s;
+  --op-ease: cubic-bezier(.2, 0, 0, 1);
+
+  /* 原站實測值，供需要對齊原站節奏時使用 */
+  --op-site:      .3s;            /* 原站 --transition-duration */
+  --op-site-ease: ease-in-out;    /* 原站 --transition-timing-function */
+  --op-site-color: .4s;           /* 原站 color transition 實測 */
+}
+
+/* ⚠ 預設不掛動畫。JS 加上 .op-motion-ready 之後才啟用。
+   否則 JS 失敗時元素會永久停在畫面外。 */
+@keyframes op-slide-in-squiggle {
+  0%   { transform: translateY(-4rem); }
+  100% { transform: translateY(0); }
+}
+@keyframes op-slide-in-jagged {
+  0%   { transform: translateY(-100%) translateY(-.8rem); }
+  100% { transform: translateY(0); }
+}
+.op-motion-ready .op-slide  { animation: op-slide-in-squiggle .35s var(--op-ease) both; }
+.op-motion-ready .op-slide:nth-child(2) { animation-delay: .05s; }
+.op-motion-ready .op-slide:nth-child(3) { animation-delay: .1s; }
+.op-motion-ready .op-slide:nth-child(4) { animation-delay: .15s; }
+
+/* 彈跳 —— 原站 `ci-bounce` 的完整重現（實測逐格對得上）：
+     0%, 20%, 50%, 80%, 100% { }        ← 原站這幾格是空的
+     40%  { transform: translateY(-30px); }
+     60%  { transform: translateY(-20px); }
+   ⚠ 原站的停駐格是**空規則**（沒有寫 transform）。
+      這裡補上 translateY(0) 讓它在任何 fill-mode 下都可預期 ——
+      空格在 `both` / `backwards` 下的行為會依瀏覽器而異。 */
+@keyframes op-bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-30px); }
+  60% { transform: translateY(-20px); }
+}
+.op-motion-ready .op-bounce { animation: op-bounce 1.4s var(--op-ease) infinite; }
+
+/* 長條圖呼吸 —— 原站 `BarChart-module_barBounce` 的完整重現。
+   幅度極小（3%），只是讓它看起來活著。
+   ⚠ 原站的計時是 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s **1 次**，
+      不是 infinite —— 它是「長條長出來之後彈一下」的收尾。
+      這裡預設用慢速 infinite 當裝飾，要對齊原站請用 .op-bar--once。 */
+@keyframes op-bar-bounce {
+  0%   { transform: scaleY(1); }
+  40%  { transform: scaleY(1.03); }
+  70%  { transform: scaleY(.97); }
+  100% { transform: scaleY(1); }
+}
+.op-motion-ready .op-bar { animation: op-bar-bounce 2.4s var(--op-ease) infinite;
+  transform-origin: bottom; }
+.op-motion-ready .op-bar--once {
+  /* 原站實測的完整計時 */
+  animation: op-bar-bounce .4s cubic-bezier(.34, 1.56, .64, 1) .2s 1 both;
+  transform-origin: bottom;
+}
+
+/* 載入骨架：不用 shimmer（太柔），用硬切的明暗跳動 */
+@keyframes op-blink {
+  0%, 49%   { background: var(--color-grey); }
+  50%, 100% { background: var(--color-surface); }
+}
+.op-skeleton {
+  border: var(--line-base) solid var(--color-line);
+  animation: op-blink 1s steps(1) infinite;   /* ⚠ steps(1) 硬切，不是漸變 */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .op-slide { transform: none !important; }
+}

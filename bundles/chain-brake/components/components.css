@@ -1,0 +1,353 @@
+/* ══════════════════════════════════════════════════════════════
+   Chain Brake — 元件基線
+   拆解自 heroui.com，擷取 2026-10-10。
+   風格分類 scroll-boundary —— 第 1 份（1/2）
+
+   🔴 這個檔案寫的是「元件長什麼樣」。
+      「元件的捲動邊界怎麼處理」全部在 tokens/boundary.css，
+      本檔只負責套上那些 class。
+
+   ⚠️ 載入順序：本檔必須在 boundary.css **之前** ——
+      boundary.css 寫的是邊界規則，同特異性之下要讓它贏。
+      順序錯了會完全靜默（規則還在 CSSOM 裡，只是不生效，G-121）。
+      styles.css 的 @import 順序有註解說明，不可調換。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 按鈕 ──────────────────────────────────────────────────────
+   原站實測：字級 14px / 行高 20px / 字重 500 / 圓角 8px。
+   transition 用原站的 `color, background-color, box-shadow, opacity | .15s`。*/
+
+.cb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cb-space-15);
+  min-height: 36px;
+  padding: var(--cb-space-2) var(--cb-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--cb-radius);
+  background: var(--cb-surface-2);
+  color: var(--cb-ink);
+  font-family: inherit;
+  font-size: var(--cb-text-sm);
+  line-height: var(--cb-lh-sm);
+  font-weight: var(--cb-weight-medium);
+  cursor: pointer;
+  transition: color var(--cb-dur) var(--cb-ease),
+              background-color var(--cb-dur) var(--cb-ease),
+              box-shadow var(--cb-dur) var(--cb-ease),
+              opacity var(--cb-dur) var(--cb-ease);
+}
+
+.cb-btn:hover { background: color-mix(in oklab, var(--cb-surface-2) 80%, var(--cb-ink)); }
+.cb-btn:active { transform: translateY(1px); }
+
+.cb-btn--primary {
+  background: var(--cb-accent);
+  color: var(--cb-on-accent);
+}
+
+.cb-btn--primary:hover {
+  background: color-mix(in oklab, var(--cb-accent) 88%, var(--cb-ink));
+}
+
+.cb-btn--ghost {
+  background: transparent;
+  border-color: var(--cb-line-strong);
+  color: var(--cb-ink);
+}
+
+.cb-btn--ghost:hover { background: color-mix(in oklab, transparent, var(--cb-ink) 8%); }
+
+.cb-btn--pill { border-radius: var(--cb-radius-pill); }
+
+.cb-btn--danger {
+  background: var(--cb-danger);
+  color: var(--cb-on-accent);
+}
+
+.cb-btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+/* ── 卡片 ────────────────────────────────────────────────────── */
+
+.cb-card {
+  background: var(--cb-surface);
+  border: 1px solid var(--cb-line);
+  border-radius: var(--cb-radius-lg);
+  padding: var(--cb-space-5);
+  display: grid;
+  gap: var(--cb-space-2);
+}
+
+.cb-card__title {
+  font-size: var(--cb-text-base);
+  line-height: var(--cb-lh-base);
+  font-weight: var(--cb-weight-semibold);
+}
+
+.cb-card__body {
+  color: var(--cb-ink-muted);
+  font-size: var(--cb-text-sm);
+  line-height: var(--cb-lh-sm);
+}
+
+/* ── 浮層（popover / dropdown）────────────────────────────────
+   🔴 原站這一類元件**全部**帶 overscroll-behavior: contain
+      （dropdown / select / combo-box / autocomplete /
+        date-picker / date-range-picker / color-picker 七種）。
+
+   ⚠️ 為什麼浮層特別需要它：浮層通常開在頁面中央，
+      裡面的清單捲到底之後如果把手勢傳給祖先，
+      **整個頁面會在浮層還開著的時候往下滑** ——
+      而使用者的意圖是「看清單的下一項」。 */
+
+.cb-popover {
+  background: var(--cb-surface-2);
+  border: 1px solid var(--cb-line-strong);
+  border-radius: var(--cb-radius-md);
+  box-shadow: var(--cb-shadow);
+  padding: var(--cb-space-1);
+  max-height: 240px;
+  /* 邊界行為來自 boundary.css 的 .cb-listbox / .cb-scroll-contain */
+}
+
+.cb-popover__item {
+  display: flex;
+  align-items: center;
+  gap: var(--cb-space-2);
+  padding: var(--cb-space-15) var(--cb-space-2);
+  border-radius: var(--cb-radius-sm);
+  font-size: var(--cb-text-sm);
+  line-height: var(--cb-lh-sm);
+  cursor: pointer;
+}
+
+.cb-popover__item:hover,
+.cb-popover__item[aria-selected="true"] {
+  background: color-mix(in oklab, transparent, var(--cb-ink) 10%);
+}
+
+/* ── 抽屜 / 對話框的內文 ───────────────────────────────────────
+   原站 `.drawer__body` 與 `.alert-dialog__body` 與
+   `.modal__body--scroll-inside` 三者都是
+   `overscroll-behavior: contain` ＋ `scrollbar-gutter: var(--scrollbar-gutter)`。
+
+   🔴 實測那個元素真的可捲（scrollHeight/clientHeight = 2856/665），
+      所以 contain 不是裝飾性宣告。 */
+
+.cb-drawer {
+  background: var(--cb-surface);
+  border: 1px solid var(--cb-line-strong);
+  border-radius: var(--cb-radius-lg);
+  /* 🔴 浮層類才給真陰影 —— 原站實測只有這一類帶 count=2 的那組，
+     卡片的 boxShadow 是 Tailwind 全透明佔位（＝沒有陰影）。 */
+  box-shadow: var(--cb-shadow);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: 420px;
+  overflow: clip;            /* 🔴 clip 不是 hidden，見 boundary.css ⑤ */
+}
+
+.cb-drawer__head,
+.cb-drawer__foot {
+  padding: var(--cb-space-4) var(--cb-space-5);
+  border-bottom: 1px solid var(--cb-line);
+}
+
+.cb-drawer__foot {
+  border-bottom: 0;
+  border-top: 1px solid var(--cb-line);
+  display: flex;
+  gap: var(--cb-space-2);
+  justify-content: flex-end;
+}
+
+/* 🔴 min-height:0 是必要的：grid 項目的預設 min-height 是 auto，
+   不歸零的話它會被內容撐開、永遠不捲 ——
+   於是 overscroll-behavior 寫了也沒效果（不可捲的元素不在捲動鏈上）。
+   ⚠️ 這個坑完全靜默：CSS 都對、宣告都在，就是不捲。 */
+.cb-drawer__body {
+  min-height: 0;
+  padding: var(--cb-space-4) var(--cb-space-5);
+  display: grid;
+  gap: var(--cb-space-3);
+}
+
+/* ── 表格的橫向捲動容器 ────────────────────────────────────────
+   原站 `.table__scroll-container` / `.table__resizable-container`
+   都讀 `--scrollbar-*` token。 */
+
+.cb-table-wrap {
+  border: 1px solid var(--cb-line);
+  border-radius: var(--cb-radius-md);
+  overflow: clip;
+}
+
+.cb-table-scroll {
+  overflow-x: auto;
+}
+
+.cb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--cb-text-sm);
+  line-height: var(--cb-lh-sm);
+  min-width: 640px;
+}
+
+.cb-table th,
+.cb-table td {
+  text-align: start;
+  padding: var(--cb-space-2) var(--cb-space-3);
+  border-bottom: 1px solid var(--cb-line);
+  white-space: nowrap;
+}
+
+.cb-table th {
+  font-weight: var(--cb-weight-semibold);
+  color: var(--cb-ink-muted);
+  position: sticky;
+  top: 0;
+  background: var(--cb-surface);
+}
+
+.cb-table tr:last-child td { border-bottom: 0; }
+
+/* ── 動態列表（示範軸②）──────────────────────────────────────── */
+
+.cb-feed {
+  max-height: 300px;
+  border: 1px solid var(--cb-line);
+  border-radius: var(--cb-radius-md);
+  padding: var(--cb-space-3);
+  display: grid;
+  gap: var(--cb-space-2);
+  align-content: start;
+}
+
+.cb-feed__item {
+  padding: var(--cb-space-2) var(--cb-space-3);
+  background: var(--cb-surface);
+  border-radius: var(--cb-radius-sm);
+  font-size: var(--cb-text-sm);
+  line-height: var(--cb-lh-sm);
+}
+
+.cb-feed__sentinel {
+  padding: var(--cb-space-2);
+  text-align: center;
+  color: var(--cb-ink-muted);
+  font-size: var(--cb-text-xs);
+}
+
+/* ── 標籤 / 徽章 ──────────────────────────────────────────────── */
+
+.cb-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cb-space-1);
+  padding: 2px var(--cb-space-2);
+  border-radius: var(--cb-radius-pill);
+  border: 1px solid var(--cb-line-strong);
+  background: var(--cb-surface);
+  color: var(--cb-ink-muted);
+  font-size: var(--cb-text-xs);
+  line-height: var(--cb-lh-xs);
+}
+
+.cb-tag--accent {
+  border-color: transparent;
+  background: color-mix(in oklab, var(--cb-accent) 18%, transparent);
+  /* 🔴 用 -tint 那一階不是 --cb-accent-ink：底色是疊出來的淡藍，
+     不是頁面底色。沿用前者在淺色模式下只有 4.14，不到 AA。 */
+  color: var(--cb-accent-ink-tint);
+}
+
+/* ── 說明框：用來標示「這是原站的做法」vs「這是本 bundle 的延伸」── */
+
+.cb-note {
+  border-inline-start: 3px solid var(--cb-accent);
+  padding: var(--cb-space-2) var(--cb-space-4);
+  background: color-mix(in oklab, var(--cb-accent) 8%, transparent);
+  border-radius: 0 var(--cb-radius-sm) var(--cb-radius-sm) 0;
+  color: var(--cb-ink);
+  font-size: var(--cb-text-sm);
+  line-height: var(--cb-lh-sm);
+}
+
+.cb-note--warn {
+  border-inline-start-color: var(--cb-danger);
+  background: color-mix(in oklab, var(--cb-danger) 8%, transparent);
+}
+
+/* ── 說明文字的語意色（取代 examples 裡的 inline style）────────────
+   🔴 為什麼要有這幾個 class：`verify-forced-colors.mjs` 會報
+      「行內顏色（JS 設的顏色不會被 forced-colors 接管）」——
+      它抓的是 inline `style="color:…"`。
+   ⚠️ 即使寫的是 `var(--cb-ink-muted)` 也一樣被抓，而那個判準是對的：
+      Windows 高對比模式會接管樣式表裡的顏色，**但 inline style 的
+      優先度高於它的接管機制** ⇒ 使用者設定被忽略。
+   ⇒ examples 一律用 class，不用 inline style 寫顏色。 */
+
+.cb-lead {
+  color: var(--cb-ink-muted);
+  max-width: 60ch;
+}
+
+.cb-text-muted  { color: var(--cb-ink-muted); }
+.cb-text-accent { color: var(--cb-accent-ink); }
+.cb-text-danger { color: var(--cb-danger-ink); }
+
+/* ── 🔴 高對比模式（Windows forced-colors）的邊界防線 ──────────────
+   `verify-forced-colors.mjs` 的判準：forced-colors 下系統會接管所有顏色，
+   **背景落差整個塌掉** ⇒ 只靠底色區分的卡片／浮層會變成一片平的，
+   而本 bundle 的捲動容器正是靠「這裡是一個獨立的區塊」在溝通邊界。
+
+   🔴 這對本維度特別重要：如果使用者看不出「這是一個可捲的容器」，
+      那麼 overscroll-behavior 做得再對也沒有意義 ——
+      他不知道自己正在捲的是容器還是整頁。
+
+   ✅ 做法是在這個模式下補上 1px 邊框（顏色用系統關鍵字，不用自己的 token
+      —— 自己的顏色在這個模式下會被忽略）。
+   ⚠️ 用 `CanvasText` 而不是寫死的黑或白：系統可能是白底黑字也可能相反。 */
+@media (forced-colors: active) {
+  .cb-card,
+  .cb-popover,
+  .cb-drawer,
+  .cb-feed,
+  .cb-table-wrap,
+  .cb-note,
+  .cb-scroll-contain,
+  .cb-scroll-contain-x,
+  .cb-scroll-contain-y,
+  .cb-scroll-shadow {
+    border: 1px solid CanvasText;
+  }
+
+  /* 按鈕也要有邊界（底色塌掉後 primary 與 ghost 分不出來） */
+  .cb-btn,
+  .cb-tag {
+    border: 1px solid ButtonText;
+  }
+
+  /* 🔴 mask 的邊緣淡出在高對比下會讓文字糊掉 —— 直接關掉 */
+  .cb-scroll-shadow {
+    mask-image: none;
+    animation: none;
+  }
+}
+
+/* ── 量測面板（JS 把 computed 值填進來）────────────────────────── */
+
+.cb-readout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--cb-space-1) var(--cb-space-4);
+  margin: 0;
+  font-size: var(--cb-text-xs);
+  line-height: var(--cb-lh-xs);
+  font-family: var(--cb-font-mono);
+}
+
+.cb-readout dt { color: var(--cb-ink-muted); }
+.cb-readout dd { margin: 0; color: var(--cb-ink); }

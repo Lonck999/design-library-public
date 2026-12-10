@@ -1,0 +1,108 @@
+/* ============================================================
+   LaTeX Manuscript — 特徵層（motion）
+   拆解自 https://latex.vercel.app/（2026-09-21 擷取）
+
+   ============================================================
+   🔴 實測結論：這個站沒有任何自訂動畫
+
+   draft.json signature.animationCopyability：
+       cssKeyframes 0 / frameworkKeyframes 0 / jsLibs [] / svgCount 0
+       verdict: "none — 未偵測到自訂動畫"
+
+   唯一的 transition 是按鈕的 `transition: all`（瀏覽器預設樣式帶的）。
+
+   ⚠️ 所以這個檔案**不是**在補動畫 —— 硬加的話會做出一個
+   原站沒有的東西（G-7）。這裡放的是「這套系統的動態約定」，
+   而那個約定本身就是：**紙不會動。**
+
+   ============================================================
+   本 bundle 只允許三種動態，各有明確理由
+
+   ① 狀態回饋：hover / focus 的顏色與底線粗細（120ms linear）
+      → 不是裝飾，是「這東西可以點」的訊號
+
+   ② 側註展開：窄螢幕折疊註的顯示切換
+      → 不做 transition。高度變化的 transition 需要固定高度，
+        而註解長度不定；用 JS 量高度又違反「零相依」。
+        直接顯示，跟翻到頁邊看註解一樣。
+
+   ③ 捲動定位：scroll-behavior: smooth
+      → 點側註編號跳過去時，讓人知道「跳到哪裡了」
+
+   🔴 明確不做的：進場動畫、視差、滾動觸發、載入骨架。
+   文稿的閱讀節奏由讀者決定，不由頁面決定。
+   ============================================================ */
+
+/* ---------- ① 狀態回饋 ---------- */
+
+/* 🔴 只對「顏色與底線」做 transition，不寫 `all`。
+   `transition: all` 會連 layout 屬性一起補間，
+   在側註展開時造成非預期的位移動畫。*/
+.lx-link {
+  transition:
+    text-decoration-thickness 120ms linear,
+    color 120ms linear;
+}
+
+.lx-button {
+  transition:
+    background-color 120ms linear,
+    color 120ms linear,
+    border-color 120ms linear;
+}
+
+.lx-input {
+  transition:
+    border-bottom-color 120ms linear,
+    border-bottom-width 120ms linear;
+}
+
+/* 側註被 :target 命中時的框線 —— 淡入，讓眼睛跟得上 */
+.lx-sidenote {
+  transition: border-color 200ms linear, padding 200ms linear;
+}
+
+/* ---------- ③ 捲動定位 ---------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ============================================================
+   🔴 prefers-reduced-motion：全部關掉
+
+   ⚠️ 注意寫法：原站用的是 `@media (prefers-reduced-motion: no-preference)`
+   來**開啟** smooth scroll。本 bundle 反過來，用
+   `reduce` 來**關閉** —— 兩種寫法的差別在「使用者沒表態時」：
+
+     no-preference 開啟 → 沒表態時不捲動（保守）
+     reduce 關閉       → 沒表態時會捲動（預設體驗完整）
+
+   選後者，因為 smooth scroll 對「點註解跳過去」這件事是
+   功能性的（不然會不知道跳到哪），而不是裝飾。
+   真的敏感的使用者會設 reduce，那時全部關掉。
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .lx-link,
+  .lx-button,
+  .lx-input,
+  .lx-sidenote {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   選取的顏色：紙上的螢光筆
+
+   用 --lx-mark（原站 --sidenote-target-border-color 的那個黃）
+   而不是瀏覽器預設的藍 —— 藍色在米白紙上很突兀。
+   ============================================================ */
+
+::selection {
+  background: var(--lx-mark);
+  color: var(--lx-ink);
+}

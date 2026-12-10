@@ -1,0 +1,400 @@
+/* ==========================================================
+   Doodle Frame — Components
+
+   全部元件共用三條規則：
+     1. 框線一律 2px solid，顏色是語意色的主階
+     2. 圓角一律用 --df-wobble-*（唯一例外：.df-paper 的裁切直邊）
+     3. hover 一律「下沉 2px + 陰影收緊變濃」
+
+   🔴 第 3 條是這套系統的物理隱喻：
+      靜止 = 紙浮在桌面上（大位移大模糊的影）
+      hover = 手指按下去貼近桌面（小位移小模糊、但更濃的影）
+      不是「發光」也不是「彈起」。反過來做會立刻不對勁。
+   ========================================================== */
+
+/* ==========================================================
+   Button
+   實測：border 2px solid #41403E、透明→白底、padding 1rem、
+        font-size 1rem、border-radius wobble-1、shadow 15px 28px 25px -18px
+   ========================================================== */
+.df-btn,
+[data-comp="button"] {
+  display: inline-block;
+  align-self: center;
+  margin: 0 auto var(--df-space-4);
+  padding: var(--df-space-4);
+  font-family: var(--df-font-body);
+  font-size: var(--df-text-ui);
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  color: var(--df-primary);
+  background-color: var(--df-paper);
+  background-image: none;
+  border: var(--df-border-width) solid var(--df-primary);
+  border-radius: var(--df-wobble);
+  box-shadow: var(--df-shadow);
+  transition: var(--df-transition);
+  outline: none;
+}
+
+.df-btn:hover,
+[data-comp="button"]:hover {
+  transform: translate3d(0, var(--df-press-y), 0);
+  box-shadow: var(--df-shadow-press);
+}
+
+/* 🔴 :active 把框線變半透明黑並關掉 transition ——
+   模擬「筆壓到底時線條被壓淡」。transition: none 是必要的：
+   有過場就變成滑順的 UI 動畫，失去手繪的頓挫。 */
+.df-btn:active,
+[data-comp="button"]:active {
+  border-color: rgba(0, 0, 0, 0.2);
+  transition: none;
+}
+
+.df-btn:focus,
+[data-comp="button"]:focus {
+  border-color: var(--df-secondary);
+  box-shadow: var(--df-shadow-focus);
+}
+
+.df-btn[disabled],
+.df-btn.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.df-btn[disabled]:hover,
+.df-btn.is-disabled:hover {
+  transform: none;
+  box-shadow: var(--df-shadow);
+}
+
+/* 尺寸：陰影跟著等比放大／縮小 —— 大的紙離桌面更遠 */
+.df-btn--lg { font-size: var(--df-text-lg); padding: var(--df-space-4); box-shadow: var(--df-shadow-lg); }
+.df-btn--sm { font-size: var(--df-text-sm); padding: var(--df-space-2); box-shadow: var(--df-shadow-sm); }
+.df-btn--block { display: block; width: 100%; }
+
+/* 語意變體
+   🔴 一律「-light 底 + -text 字 + 主階框」三件套。
+      不要改成飽和底＋白字：實測原站沒有任何一顆是那樣，
+      而且 --df-warning #DDCD45 配白字對比只有 1.6，直接不合格。 */
+.df-btn--primary   { color: var(--df-primary-text);   background-color: var(--df-primary-light);   border-color: var(--df-primary); }
+.df-btn--secondary { color: var(--df-secondary-text); background-color: var(--df-secondary-light); border-color: var(--df-secondary); }
+.df-btn--success   { color: var(--df-success-text);   background-color: var(--df-success-light);   border-color: var(--df-success); }
+.df-btn--warning   { color: var(--df-warning-text);   background-color: var(--df-warning-light);   border-color: var(--df-warning); }
+.df-btn--danger    { color: var(--df-danger-text);    background-color: var(--df-danger-light);    border-color: var(--df-danger); }
+.df-btn--muted     { color: var(--df-muted-on-light); background-color: var(--df-muted-light);     border-color: var(--df-muted); }
+
+/* ==========================================================
+   Card
+   ⚠ 原站首頁沒有用到 .card（draft.json 的「沒抓到卡片樣本」由此而來），
+     但 styles.css 完整定義了 .card / -header / -body / -footer。
+     本 bundle 的卡片實測自 CSS 規則，不是猜的。
+   ========================================================== */
+.df-card,
+[data-comp="card"] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: break-word;
+  background-color: var(--df-paper);
+  border: var(--df-border-width) solid var(--df-muted-light);
+  border-radius: var(--df-wobble);
+  box-shadow: var(--df-shadow);
+  transition: var(--df-transition);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.df-card:hover,
+[data-comp="card"]:hover {
+  transform: translate3d(0, var(--df-press-y), 0);
+  box-shadow: var(--df-shadow-press);
+}
+
+.df-card__header,
+.df-card__footer {
+  padding: var(--df-space-3) var(--df-space-5);
+  background-color: var(--df-tint);
+}
+.df-card__header { border-bottom: var(--df-border-width) solid var(--df-muted-light); }
+.df-card__footer { border-top:    var(--df-border-width) solid var(--df-muted-light); }
+.df-card__body   { padding: var(--df-space-5); flex: 1 1 auto; }
+.df-card__title  { font-size: var(--df-text-h4); margin: 0 0 var(--df-space-2); }
+.df-card__subtitle { color: var(--df-muted-text); margin: 0 0 var(--df-space-3); }
+.df-card__text   { margin: 0 0 var(--df-space-3); }
+.df-card__text:last-child { margin-bottom: 0; }
+
+/* ==========================================================
+   Form
+   ========================================================== */
+.df-field { margin-bottom: var(--df-space-4); }
+.df-field__label {
+  display: inline-block;
+  margin-bottom: var(--df-space-2);
+  font-family: var(--df-font-body);
+}
+
+.df-input,
+.df-textarea,
+.df-select,
+[data-comp="input"] {
+  display: block;
+  width: 100%;
+  padding: var(--df-space-2);
+  font-family: var(--df-font-body);
+  font-size: var(--df-text-ui);
+  color: var(--df-primary);
+  background: transparent;
+  border: var(--df-border-width) solid var(--df-primary);
+  border-radius: var(--df-wobble);
+  outline: none;
+  transition: var(--df-transition);
+}
+.df-input:focus,
+.df-textarea:focus,
+.df-select:focus,
+[data-comp="input"]:focus { border-color: var(--df-secondary); }
+
+.df-input[disabled],
+.df-textarea[disabled],
+.df-select[disabled] { cursor: not-allowed; opacity: 0.5; }
+
+.df-select { height: 2.35rem; }
+.df-textarea { min-height: 5rem; }
+
+/* Checkbox / Radio
+   🔴 用 --df-wobble-sm 而不是 --df-wobble：
+      半徑 255px 套在 1rem 的方塊上會被 CSS 縮放成接近正圓，
+      四角的差異全被抹平 —— 歪邊消失。小元件要用小半徑。 */
+.df-check { display: block; margin-bottom: var(--df-space-2); cursor: pointer; }
+.df-check input { position: absolute; opacity: 0; width: 0; height: 0; }
+.df-check span { position: relative; padding-left: 1.75rem; display: inline-block; }
+.df-check span::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: var(--df-border-width) solid var(--df-primary);
+  border-radius: var(--df-wobble-sm);
+  transition: var(--df-transition);
+}
+.df-check--radio span::before { border-radius: 50% 45% 55% 48% / 48% 55% 45% 52%; }
+.df-check input:checked + span::before {
+  background-color: var(--df-secondary-light);
+  border-color: var(--df-secondary);
+}
+.df-check input:focus-visible + span::before {
+  outline: var(--df-border-width) solid var(--df-secondary);
+  outline-offset: 3px;
+}
+
+/* ==========================================================
+   Badge
+   ========================================================== */
+.df-badge,
+[data-comp="badge"] {
+  display: inline-block;
+  padding: 0.25em 0.55em;
+  font-size: 75%;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  color: var(--df-muted-on-light);
+  background-color: var(--df-muted-light);
+  border: var(--df-border-width) solid var(--df-muted);
+  border-radius: var(--df-wobble-1);
+}
+.df-badge--primary   { color: var(--df-primary-text);   background-color: var(--df-primary-light);   border-color: var(--df-primary); }
+.df-badge--muted     { color: var(--df-muted-on-light); background-color: var(--df-muted-light);     border-color: var(--df-muted); }
+.df-badge--secondary { color: var(--df-secondary-text); background-color: var(--df-secondary-light); border-color: var(--df-secondary); }
+.df-badge--success   { color: var(--df-success-text);   background-color: var(--df-success-light);   border-color: var(--df-success); }
+.df-badge--warning   { color: var(--df-warning-text);   background-color: var(--df-warning-light);   border-color: var(--df-warning); }
+.df-badge--danger    { color: var(--df-danger-text);    background-color: var(--df-danger-light);    border-color: var(--df-danger); }
+
+/* ==========================================================
+   Alert
+   ========================================================== */
+.df-alert,
+[data-comp="alert"] {
+  width: 100%;
+  padding: var(--df-space-4);
+  margin-bottom: var(--df-space-5);
+  color: var(--df-primary-text);
+  background-color: var(--df-primary-shaded-70);
+  border: var(--df-border-width) solid var(--df-primary);
+  border-radius: var(--df-wobble-3);
+}
+.df-alert--secondary { color: var(--df-secondary-text); background-color: var(--df-secondary-light); border-color: var(--df-secondary); }
+.df-alert--success   { color: var(--df-success-text);   background-color: var(--df-success-light);   border-color: var(--df-success); }
+.df-alert--warning   { color: var(--df-warning-text);   background-color: var(--df-warning-light);   border-color: var(--df-warning); }
+.df-alert--danger    { color: var(--df-danger-text);    background-color: var(--df-danger-light);    border-color: var(--df-danger); }
+
+.df-alert--dismissible {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--df-space-3);
+}
+.df-alert__close {
+  padding: 0;
+  font-family: var(--df-font-body);
+  font-size: var(--df-text-h6);
+  line-height: 1;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: var(--df-transition);
+}
+.df-alert__close:hover { opacity: 0.6; }
+
+/* ==========================================================
+   Nav
+   ========================================================== */
+.df-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--df-space-4);
+  padding: var(--df-space-4) 0;
+  border-bottom: var(--df-border-width) solid var(--df-primary);
+  border-radius: var(--df-wobble-4);
+}
+.df-nav__brand {
+  font-family: var(--df-font-heading);
+  font-size: var(--df-text-h4);
+  color: var(--df-ink);
+  text-decoration: none;
+}
+.df-nav__links { display: flex; flex-wrap: wrap; gap: var(--df-space-4); margin-left: auto; }
+.df-nav__link { color: var(--df-ink); text-decoration: none; border-bottom: var(--df-border-width) solid transparent; }
+.df-nav__link:hover,
+.df-nav__link[aria-current="page"] {
+  color: var(--df-ink);
+  border-bottom-color: var(--df-primary);
+}
+
+/* ==========================================================
+   Collapsible（手風琴）
+   ⚠ probe-interactive 在原站全頁掃描找不到任何互動觸發器
+     （interactive.json: found: []，note 已寫明），
+     所以摺疊行為**不是**從原站互動觀察來的，
+     而是照 styles.css 裡 .collapsible 的規則還原：
+     max-height 0 → 展開，1px 底線，235ms 過場。
+   ========================================================== */
+.df-collapsible { display: flex; flex-direction: column; }
+.df-collapsible:first-of-type { border-top: 1px solid var(--df-muted-light); }
+.df-collapsible__toggle { position: absolute; opacity: 0; width: 0; height: 0; }
+.df-collapsible__header {
+  display: block;
+  padding: var(--df-space-3);
+  cursor: pointer;
+  border-bottom: 1px solid var(--df-muted-light);
+  transition: var(--df-transition);
+}
+.df-collapsible__header:hover { background-color: var(--df-tint); }
+.df-collapsible__body {
+  max-height: 0;
+  padding: 0 var(--df-space-3);
+  margin: 0;
+  overflow: hidden;
+  opacity: 0;
+  background-color: var(--df-tint);
+  border-bottom: 1px solid var(--df-muted-light);
+  transition: var(--df-transition);
+}
+.df-collapsible__toggle:checked ~ .df-collapsible__body {
+  max-height: 48rem;
+  padding: var(--df-space-3);
+  opacity: 1;
+}
+
+/* ==========================================================
+   Table
+   ========================================================== */
+.df-table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  font-family: var(--df-font-body);
+}
+.df-table th,
+.df-table td {
+  padding: var(--df-space-3);
+  text-align: left;
+  border-bottom: var(--df-border-width) solid var(--df-muted-light);
+}
+.df-table thead th { border-bottom-color: var(--df-primary); }
+.df-table--hover tbody tr:hover { color: var(--df-secondary); }
+.df-table--alternating tbody tr:nth-of-type(2n) { background-color: var(--df-tint); }
+
+/* ==========================================================
+   Progress
+   實測 .progress 用 wobble-5、2px 框、hover 陰影（不是靜止陰影）。
+
+   🔴 .df-progress__bar--striped 的斜紋是 repeating-linear-gradient
+      45 度、0.25rem 一段 —— 是「用色鉛筆來回塗滿」的筆觸，
+      不是一般進度條的動態光澤。所以它**不會動**（原站沒有 animation）。
+   ========================================================== */
+.df-progress {
+  width: 100%;
+  height: 1.2rem;
+  overflow: hidden;
+  border: var(--df-border-width) solid var(--df-primary);
+  border-radius: var(--df-wobble-5);
+  box-shadow: var(--df-shadow-press);
+}
+.df-progress__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 0.7rem;
+  color: var(--df-primary-text);
+  background-color: var(--df-primary-light);
+  border-right: var(--df-border-width) solid var(--df-primary);
+  border-radius: var(--df-wobble-5);
+  transition: var(--df-transition);
+}
+.df-progress__bar--secondary { background-color: var(--df-secondary-light); color: var(--df-secondary-text); }
+.df-progress__bar--success   { background-color: var(--df-success-light);   color: var(--df-success-text); }
+.df-progress__bar--warning   { background-color: var(--df-warning-light);   color: var(--df-warning-text); }
+.df-progress__bar--danger    { background-color: var(--df-danger-light);    color: var(--df-danger-text); }
+
+.df-progress__bar--striped {
+  background: repeating-linear-gradient(45deg,
+    #CDCCCB, #CDCCCB 0.25rem, #B4B3B0 0.25rem, #B4B3B0 0.5rem);
+}
+.df-progress__bar--striped.df-progress__bar--secondary {
+  background: repeating-linear-gradient(45deg,
+    #D8EBFD, #D8EBFD 0.25rem, #A7D3FA 0.25rem, #A7D3FA 0.5rem);
+}
+.df-progress__bar--striped.df-progress__bar--success {
+  background: repeating-linear-gradient(45deg,
+    #D5DFC8, #D5DFC8 0.25rem, #BCCCA8 0.25rem, #BCCCA8 0.5rem);
+}
+.df-progress__bar--striped.df-progress__bar--warning {
+  background: repeating-linear-gradient(45deg,
+    #F5F0C6, #F5F0C6 0.25rem, #EDE49B 0.25rem, #EDE49B 0.5rem);
+}
+.df-progress__bar--striped.df-progress__bar--danger {
+  background: repeating-linear-gradient(45deg,
+    #F0CBC9, #F0CBC9 0.25rem, #E6A5A1 0.25rem, #E6A5A1 0.5rem);
+}
+
+/* ==========================================================
+   Blockquote
+   ========================================================== */
+.df-quote {
+  margin: 0 0 var(--df-space-4);
+  padding: var(--df-space-4);
+  border-left: 4px solid var(--df-primary-light);
+  background-color: var(--df-tint);
+  border-radius: var(--df-wobble-5);
+}

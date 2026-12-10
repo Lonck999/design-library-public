@@ -1,0 +1,205 @@
+/* Relay Passage — 版面
+ *
+ * 來源：una.im 實測（captures/relay-passage/page-patterns.json + responsive.json，
+ *       擷取 2026-09-26）
+ *
+ * 🔴 實測的版面事實（四個內頁都量過）：
+ *      首頁    mainW 1177 / 1440 = 82%   measure 313px
+ *      /blog   mainW 1209 / 1440 = 84%   measure 266px
+ *      /speaking                  84%    measure 554px
+ *      /about                     84%    measure 861px
+ *    header 52px、footer 88px、nav 靠右（x=1074）、**aside 全部為 null**。
+ *    → 這個站沒有側欄。單欄 + 靠右導覽，全站一致。
+ *
+ * 🔴 `twoCol: null` 也是四頁一致 —— 不要幫它加兩欄版面。
+ */
+
+.rp-page {
+  /* 🔴 用 ch 不用 px（見 tokens/scale.css 的說明） */
+  max-inline-size: var(--rp-page-width);
+  margin-inline: auto;
+  padding-inline: var(--rp-space-sm);
+}
+
+/* 文章頁的行長比整頁窄 —— 兩層容器職責不同，不要合併 */
+.rp-post {
+  max-inline-size: var(--rp-post-width);
+  margin-inline: auto;
+  padding-inline: var(--rp-space-sm);
+}
+
+/* ==========================================================
+   頁首：實測 52px 高、flex、space-between、nav 靠右
+   ----------------------------------------------------------
+   ⚠ 550px 以下改直排（原站 `flex-direction: column`）。
+   ========================================================== */
+.rp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rp-space-sm);
+  background: var(--rp-header-bg);
+  padding: var(--rp-space-xs) var(--rp-space-sm);
+}
+.rp-header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--rp-space-xs);
+  margin-right: var(--rp-space-sm);
+}
+.rp-header-right {
+  display: flex;
+  align-items: end;
+  gap: var(--rp-space-sm);
+}
+@media (max-width: 550px) {
+  .rp-header { flex-direction: column; }
+}
+
+/* 頁首品牌字：用 header 字族 */
+.rp-brand {
+  font-family: var(--rp-font-header);
+  font-size: var(--rp-text-h3);
+  text-decoration: none;
+  color: var(--rp-copy);
+}
+
+/* ==========================================================
+   文章卡列表 —— 🔴 這裡是容器查詢的宿主
+   ----------------------------------------------------------
+   實測原站：
+     .blogs { container: blog-section / inline-size }
+     @container (width <= 550px) { .blog { grid-template-columns: 150px 1fr } }
+     @container (width <= 450px) { .blog { grid-template-columns: 1fr }
+                                   .blog figure { display: none } }
+
+   🔴 為什麼是容器查詢而不是媒體查詢：
+      卡片換版的依據是「卡片自己有多寬」，不是「視窗有多寬」。
+      同一張卡片放進窄欄或寬欄，各自換版 —— 媒體查詢做不到這件事。
+      ⚠ responsive.json 量到那筆 `container: true` 的 450px 就是它。
+
+   ⚠ 原站另有 `@supports not (container-type: inline-size)` 的退路：
+      不支援容器查詢時直接單欄 + 隱藏縮圖。照抄。
+   ========================================================== */
+.rp-card-list {
+  background-color: var(--rp-home-card-bg);
+  margin-top: var(--rp-space-xl);
+  display: grid;
+  gap: var(--rp-space-md);
+  padding: var(--rp-space-md);
+  list-style: none;
+}
+
+@supports (container-type: inline-size) {
+  .rp-card-list {
+    container: rp-card-section / inline-size;
+  }
+  @container rp-card-section (width <= 550px) {
+    .rp-card { grid-template-columns: 150px 1fr; }
+    .rp-card-summary { -webkit-line-clamp: 2; line-clamp: 2; }
+  }
+  @container rp-card-section (width <= 450px) {
+    .rp-card { grid-template-columns: 1fr; }
+    .rp-card-figure { display: none; }
+    .rp-card-summary { -webkit-line-clamp: 4; line-clamp: 4; }
+  }
+}
+@supports not (container-type: inline-size) {
+  .rp-card { grid-template-columns: 1fr; }
+  .rp-card-figure { display: none; }
+}
+
+/* ==========================================================
+   內頁：頭圖 + 標題
+   ----------------------------------------------------------
+   實測（/contrast-color）：
+     img  920×360 在 x=260 y=68
+     h1.title 920×290 在 x=260 y=452，字級 88px
+   🔴 這兩個就是首頁那張卡片裡的縮圖與標題 —— 同名配對。
+   ========================================================== */
+.rp-post-figure {
+  margin: 0 0 var(--rp-space-lg);
+  overflow: hidden;
+}
+.rp-post-figure img {
+  inline-size: 100%;
+  aspect-ratio: 23 / 9;   /* 實測 920×360 */
+  object-fit: cover;
+  /* 🔴 內頁**不套**縮圖那組濾鏡：原站只有列表的縮圖有 sepia。
+   *   進到內頁就是原圖 —— 濾鏡的作用是「讓列表看起來成套」。 */
+}
+.rp-post-headline {
+  font-family: var(--rp-font-header);
+  font-size: var(--rp-text-h1-post);
+  line-height: var(--rp-lh-title);
+  margin: 0 0 var(--rp-space-md);
+  text-wrap: balance;
+}
+
+/* ==========================================================
+   頁尾：實測 88px 高、padding 2rem、居中、header 字族
+   ========================================================== */
+.rp-footer {
+  background: var(--rp-footer-bg);
+  padding: var(--rp-space-lg);
+  text-align: center;
+  font-family: var(--rp-font-header);
+  color: var(--rp-copy);
+}
+
+/* ==========================================================
+   一般版面斷點（整頁層，與上面的容器查詢分工）
+   實測：550 / 750 / 850 / 1100px
+   ========================================================== */
+@media (max-width: 1100px) {
+  .rp-section-title { font-size: var(--rp-text-h2-sm); }
+}
+@media (max-width: 850px) {
+  :root { --rp-fig-size: 100px; }
+}
+@media (max-width: 750px) {
+  :root { --rp-fig-size: 120px; }
+  /* 🔴 750px 的縮圖比 850px 的**大** —— 不是寫錯。
+   *   850px 是「還放得下兩欄，所以縮圖讓位」；
+   *   750px 已經是單欄版面，縮圖可以佔多一點。 */
+  .rp-link-bar { display: flex; flex-wrap: wrap; }
+}
+@media (max-width: 550px) {
+  .rp-link-bar {
+    --rp-icon-size: clamp(25px, 6vw, 44px);
+    justify-content: center;
+  }
+}
+
+/* 區塊標題：實測 h2 40px、Gloock、字距 1.2px */
+.rp-section-title {
+  font-family: var(--rp-font-subhead);
+  font-size: var(--rp-text-h2);
+  line-height: var(--rp-lh-title);
+  letter-spacing: var(--rp-ls-h2);
+  margin: 0 0 var(--rp-space-md);
+}
+
+/* 連結列（原站 .link-bar，550px 以下 1→7 欄 —— responsive.json 唯一
+ * 量到有效變化的斷點） */
+.rp-link-bar {
+  display: flex;
+  gap: var(--rp-space-sm);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* 跳至內容 */
+.rp-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--rp-card-bg);
+  color: var(--rp-copy);      /* 🔴 未聚焦也要設色（.ce-skip 那條 WATCH 的教訓） */
+  padding: var(--rp-space-xs);
+  z-index: 10;
+}
+.rp-skip:focus {
+  left: var(--rp-space-xs);
+}

@@ -1,0 +1,61 @@
+/* ══════════════════════════════════════════════════════════════
+   Bulkhead — 色彩
+   拆解自 infrequently.org（Alex Russell），擷取 2026-11-02。
+
+   原站是 OS 驅動的雙主題（@media (prefers-color-scheme: dark) 覆寫同一組變數），
+   已用 CDP 強制兩輪量 computed：淺 body #FFFFFF / #464443、深 #1B1B1B / #D1DBE6
+   （scripts/_bh-orig-2026-11-02.mjs 斷言 9）。值逐字取自 captures/infrequently/styles.css。
+
+   ⚠️ 原站 --color-light 在深色下是 #333（「淺色表面」被翻成深灰），
+      名字跟值相反 —— 本份改名為 --bh-raised（浮起一階的表面），值照抄。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  color-scheme: light dark;
+
+  --bh-bg:          #FFFFFF;
+  --bh-text:        #464443;   /* 本文（原站 --color-text） */
+  --bh-glare:       #151413;   /* 連結與強調（原站 --color-text-glare） */
+  --bh-mid:         #757575;   /* 分隔線、次要字（白底 4.61） */
+  --bh-slate:       #404040;   /* 連結 hover 底線、credit */
+  --bh-raised:      #FFFFFF;   /* 目錄盒（原站 --color-light） */
+  --bh-stroke:      #CCCCCC;
+  --bh-underline:   #0F0E0D1A; /* 連結常態底線：10% 墨 */
+  --bh-quote-bg:    #FFF1E5;
+  --bh-quote-bg-2:  #F2DFCE;
+  --bh-quote-line:  #E1D3C8;
+  --bh-select-ink:  #FFFFFF;
+  --bh-select-bg:   #333333;
+
+  /* 程式碼區（原站 data-syntax-theme="tokyo-night"，light-dark() 一對） */
+  --bh-code-bg:     #E6E7ED;
+  --bh-code-ink:    #343B59;
+  --bh-code-dim:    #64666F;   /* ⚠️ 原站淺色註解 #888B94 疊 #E6E7ED 只有 2.76 ⇒ 保色相只壓明度到 4.63（實算，見 README 偏離）*/
+  --bh-code-key:    #65359D;
+  --bh-code-str:    #385F0D;
+  --bh-code-fn:     #2959AA;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bh-bg:          #1B1B1B;
+    --bh-text:        #D1DBE6;
+    --bh-glare:       #FFFFFF;
+    --bh-mid:         #A7B2C2;
+    --bh-slate:       #A7B2C2;   /* 原站深色 --color-slate: var(--color-mid) */
+    --bh-raised:      #333333;
+    --bh-stroke:      #BFBFCA;
+    --bh-underline:   #FFFFFF33;
+    --bh-quote-bg:    #3C3C4D;
+    --bh-quote-bg-2:  #28282F;
+    --bh-quote-line:  #696969;
+    --bh-select-ink:  #333333;
+    --bh-select-bg:   #FFFFFF;
+
+    --bh-code-bg:     #1A1B26;
+    --bh-code-ink:    #A9B1D6;
+    --bh-code-dim:    #7B83AC;   /* 原站 #565F89 疊 #1A1B26 只有 2.76 ⇒ 只提明度到 4.63（實算）*/
+    --bh-code-key:    #BB9AF7;
+    --bh-code-str:    #9ECE6A;
+    --bh-code-fn:     #7AA2F7;
+  }
+}

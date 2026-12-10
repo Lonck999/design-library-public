@@ -1,0 +1,67 @@
+/* ══════════════════════════════════════════════════════════════
+   Body Double — 基礎元素與版面（不碰 @font-face，不碰替身）
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bd-bg, #060913);
+  color: var(--bd-ink, #f2f6fa);
+  font-family: var(--bd-font-sans, "Body Double Sans", "Body Double Sans Fallback", Arial, sans-serif);
+  font-size: var(--bd-body-size, 1rem);
+  line-height: var(--bd-body-lh, 1.5rem);
+  font-weight: 400;
+}
+
+/* 🔴 展示字：同一個正式字型，換替身 ＋ 拉寬。兩件事要一起寫：
+   只寫 font-stretch 不換堆疊 ⇒ 字型到之前用的是「內文」那組替身（Arial），寬度差 25%。 */
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--bd-font-display, "Body Double Sans", "Body Double Display Fallback", Verdana, sans-serif);
+  font-stretch: var(--bd-display-stretch, 125%);
+  font-weight: 700;
+  color: var(--bd-ink, #f2f6fa);
+  text-wrap: balance;   /* 原站 h1 .text-balance */
+}
+h1 { font-size: var(--bd-h1-size, 1.875rem); line-height: var(--bd-h1-lh, 1.1); }
+h2 { font-size: var(--bd-h2-size, 1.5rem);   line-height: var(--bd-h2-lh, 1.25); }
+h3 { font-size: var(--bd-h3-size, 1.25rem);  line-height: var(--bd-h3-lh, 1.25); }
+p  { margin: 0; }
+/* 原站 .body-large：18px／1.5、wght 200～300，次要字色（補：寫成 class，不寫行內色 —— forced-colors 接管不了行內色） */
+.bd-lead { max-width: 40rem; font-size: var(--bd-lead-size, 1.125rem); line-height: var(--bd-lead-lh, 1.5); font-weight: 300; color: var(--bd-ink-2, #bfc1c9); }
+
+a { color: inherit; text-underline-offset: .2em; }
+
+code, pre, kbd {
+  font-family: var(--bd-font-mono, "Body Double Mono", "Body Double Mono Fallback", "Courier New", monospace);
+  font-size: var(--bd-code-size, .875rem);
+  line-height: var(--bd-code-lh, 1.5);
+}
+
+:focus-visible {
+  outline: 2px solid var(--bd-focus, #00daef);
+  outline-offset: 2px;
+}
+
+.bd-page {
+  max-width: var(--bd-container, 1280px);
+  margin-inline: auto;
+  padding: var(--bd-space-12, 3rem) var(--bd-space-4, 1rem);
+}
+.bd-grid {
+  display: grid;
+  gap: var(--bd-space-4, 1rem);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  h1 { font-size: 2.25rem; }
+  h2 { font-size: 1.875rem; }
+  .bd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .bd-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  h1 { font-size: 3rem; }
+  h2 { font-size: 2.25rem; }
+}

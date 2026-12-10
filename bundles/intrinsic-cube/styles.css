@@ -1,0 +1,58 @@
+/* ==========================================================
+   Intrinsic Cube Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+
+   拆解自 set.studio，風格分類：fluid-intrinsic
+   擷取於 2026-09-11
+
+   ⚠ import 順序不可調換：
+     colors → scale → components → layout
+     （components 用到 colors 的語意別名與 scale 的階值；
+       layout 用到 scale 的 --ic-gutter / --ic-measure / --ic-grid-min）
+
+   🔴 本 bundle 帶 .no-webfonts 標記：
+   原站用 Saans / Haffer（商業授權字型），不得內嵌散布，
+   已改為等價的系統字體堆疊。audit-fonts.mjs 不得補 web font，
+   也不得改寫字體堆疊。
+   ========================================================== */
+
+@import url('./tokens/colors.css');
+@import url('./tokens/scale.css');
+@import url('./components/components.css');
+@import url('./components/layout.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-padding-block-start: var(--ic-space-l);
+  /* 不設 font-size，尊重使用者的瀏覽器字級設定 —— 
+     整套尺標是 rem 基準，改這裡會讓流體尺標整體偏移 */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  background-color: var(--ic-bg);
+  color: var(--ic-ink);
+  font-family: var(--ic-font-base);
+  font-size: var(--ic-text-base);
+  line-height: var(--ic-leading);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+input, button, textarea, select { font: inherit; }
+
+/* 標題預設不繼承 body 的行高 —— 由元件 class 決定 */
+h1, h2, h3, h4, h5, h6 { margin: 0; }
+p { margin: 0; }

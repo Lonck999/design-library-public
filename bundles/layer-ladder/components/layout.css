@@ -1,0 +1,175 @@
+/* ============================================================
+   Layer Ladder — 版面
+   拆解自 webawesome.com（2026-09-19 擷取）
+
+   🔴 這份的 RWD 是**容器查詢為主、視窗查詢為輔**
+
+   實測原站（scripts/probe-responsive.mjs 重跑後的數字）：
+     · @container  36 處  ← 主力
+     · @media      14 處  ← 其中多數是 prefers-reduced-motion / hover
+     · 舊式 min/max-width：只有少數幾處
+
+   而且查詢條件用的是 **range 語法**（`width < 30rem`）
+   而不是 `max-width: 30rem`。
+
+   ⚠ 這兩件事都曾讓本專案的 probe 誤判成「這個站完全沒有 RWD」：
+   probe-responsive.mjs 原本只掃 @media、只認 min/max-width。
+   2026-09-19 已修（見 AGENT-LESSONS G-114）。
+
+   🔴 容器查詢與視窗查詢的差別，在這份 bundle 裡是刻意的：
+   元件庫的元件會被放進側欄、對話框、主欄 —— 尺寸取決於
+   **它被放在哪裡**，不是視窗多寬。所以換版規則綁容器。
+   ============================================================ */
+
+@layer ll.base {
+  /* 🔴 要用容器查詢，得先有人宣告自己是容器。
+     這裡把版面骨幹都設成 inline-size 容器。 */
+  .ll-page,
+  .ll-main,
+  .ll-sidebar,
+  .ll-panel {
+    container-type: inline-size;
+  }
+
+  .ll-page {
+    container-name: ll-page;
+    min-block-size: 100%;
+    background-color: var(--ll-color-surface-default);
+    color: var(--ll-color-text-normal);
+  }
+
+  .ll-main {
+    container-name: ll-main;
+  }
+}
+
+@layer ll.theme {
+  /* ---------- 外框 ---------- */
+  .ll-shell {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--ll-space-l);
+    padding: var(--ll-page-gutter);
+    max-inline-size: 1200px;
+    margin-inline: auto;
+  }
+
+  /* ---------- 堆疊（垂直節奏）---------- */
+  .ll-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ll-space-m);
+  }
+
+  .ll-stack-s { gap: var(--ll-space-xs); }
+  .ll-stack-l { gap: var(--ll-space-xl); }
+
+  /* ---------- 橫排（會自動換行）---------- */
+  .ll-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ll-space-s);
+  }
+
+  /* ---------- 兩端對齊 ---------- */
+  .ll-split {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ll-space-m);
+  }
+
+  /* ---------- 自動網格 ----------
+     不寫斷點，靠 auto-fit + minmax 自己決定幾欄。
+     🔴 這是「不需要查詢的 RWD」，優先於容器查詢使用。 */
+  .ll-grid {
+    display: grid;
+    gap: var(--ll-space-m);
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  }
+
+  /* ---------- 側欄版面 ---------- */
+  .ll-with-sidebar {
+    display: grid;
+    gap: var(--ll-space-l);
+    grid-template-columns: 1fr;
+  }
+
+  .ll-sidebar {
+    container-name: ll-sidebar;
+  }
+
+  /* ---------- 內容量測 ---------- */
+  .ll-prose {
+    max-inline-size: var(--ll-content-measure);
+  }
+
+  .ll-prose > * + * {
+    margin-block-start: var(--ll-space-m);
+  }
+
+  /* ---------- 分隔線 ---------- */
+  .ll-divider {
+    border: 0;
+    border-block-start: var(--ll-border-width-s) var(--ll-border-style)
+                        var(--ll-color-surface-border);
+    margin-block: var(--ll-space-l);
+  }
+}
+
+/* ------------------------------------------------------------
+   容器查詢：換版規則綁「容器有多寬」而不是「視窗有多寬」
+   🔴 全部用 range 語法（width >= X），與原站一致。
+   ------------------------------------------------------------ */
+@layer ll.theme-dimension {
+
+  /* 主欄夠寬 → 側欄版面變兩欄 */
+  @container ll-page (width >= 52rem) {
+    .ll-with-sidebar {
+      grid-template-columns: minmax(0, 1fr) 18rem;
+    }
+  }
+
+  /* 主欄很寬 → 外框留更多邊 */
+  @container ll-page (width >= 75rem) {
+    .ll-shell {
+      --ll-page-gutter: var(--ll-space-2xl);
+    }
+  }
+
+  /* 🔴 同一個元件在窄容器裡自己改版 ——
+     這是容器查詢真正的價值：卡片放進側欄會自動變緊湊，
+     不必在側欄上加 class 或改視窗斷點。 */
+  @container (width < 22rem) {
+    .ll-card {
+      padding: var(--ll-space-m);
+      gap: var(--ll-space-xs);
+    }
+
+    .ll-card .ll-card-title {
+      font-size: var(--ll-font-size-m);
+    }
+
+    .ll-split {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  /* 極窄容器：按鈕改成滿寬 */
+  @container (width < 14rem) {
+    .ll-btn {
+      inline-size: 100%;
+    }
+  }
+
+  /* ---------- 視窗查詢只留給「真的跟視窗有關」的事 ----------
+     🔴 判準：這件事取決於「螢幕」還是「容器」？
+     頁面外邊距取決於螢幕 → 用 @media。 */
+  @media (width < 30rem) {
+    .ll-shell {
+      --ll-page-gutter: var(--ll-space-m);
+    }
+  }
+}

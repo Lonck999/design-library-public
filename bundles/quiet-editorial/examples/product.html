@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issue 60 — Quiet Editorial（內頁版面）</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+</head>
+<!--
+  內頁版面示範（probe-pages 實測）
+
+  ⚠ 這頁的存在理由：原站的內頁跟首頁**不一樣**。
+
+    | | / （首頁） | /product/*（這頁）|
+    |---|---|---|
+    | h1 | 50px × 2 | **32px × 1** |
+    | 二欄 | 有（grid 24 欄）| **無** |
+    | 主容器 / 行寬 | 1440px / 775px | **相同** |
+    | header / nav / footer | 54 / 132 / 72px | **相同** |
+
+  差異只在標題級距與二欄，靠 <body class="qe-page--inner"> 一個 class 切換。
+-->
+<body class="qe-page--inner">
+
+<header class="qe-header" style="background:var(--color-bg);display:flex;align-items:center">
+  <div class="qe-container" style="width:100%">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <a class="qe-nav__brand" href="magazine.html" style="font-size:20px">KINFOLK</a>
+      <button class="qe-label" id="panelBtn"
+              style="background:none;border:0;cursor:pointer">Menu</button>
+    </div>
+  </div>
+</header>
+
+<div id="panelBox"></div>
+
+<!-- header 是 fixed 54px，內容要空出來 -->
+<main style="padding-top:54px">
+
+  <section class="qe-section">
+    <div class="qe-container">
+      <!-- ⚠ 內頁 h1 是 32px，不是首頁的 50px -->
+      <h1 class="qe-display">Issue 60 — History Special</h1>
+      <p class="qe-caption" style="margin-top:12px">An issue for the ages.</p>
+    </div>
+  </section>
+
+  <section class="qe-section--tight">
+    <div class="qe-container">
+      <!-- 行寬 775px：首頁與內頁實測相同 -->
+      <div class="qe-measure-page">
+        <div style="aspect-ratio:3/4;max-width:420px;background:var(--color-surface)"></div>
+
+        <div class="qe-prose" style="margin-top:40px;max-width:none">
+          <p>這一期回頭看那些沒有被時間帶走的東西。一棟房子、一張桌子、
+             一種做事的方法——它們之所以留下來，不是因為堅固，
+             是因為每一代人都還願意用。</p>
+          <p>內頁的標題級距刻意壓低。封面級的 50px 只屬於首頁，
+             走進來之後，字要讓位給內容。</p>
+        </div>
+
+        <hr class="qe-rule">
+
+        <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+          <a class="qe-btn qe-btn--solid" href="#">Add to Cart — €25</a>
+          <button class="qe-btn" id="drawerBtn">View Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 二欄在內頁會退回單欄（.qe-page--inner .qe-grid--2） -->
+  <section class="qe-tint qe-section">
+    <div class="qe-container">
+      <div class="qe-card__kicker">Also in this issue</div>
+      <div class="qe-grid qe-grid--2" style="margin-top:30px" id="grid"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="qe-footer" style="display:flex;align-items:center">
+  <div class="qe-container" style="width:100%">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px">
+      <span class="qe-label">Quiet Editorial</span>
+      <span class="qe-caption">內頁版面 · probe-pages 實測</span>
+    </div>
+  </div>
+</footer>
+
+<div id="drawerBox"></div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var Q = window.QuietEditorial;
+  var $ = function (s) { return document.querySelector(s); };
+
+  $('#grid').innerHTML =
+      Q.Card({ kicker: 'Essay', title: 'On Doing Less', meta: '12 min read' })
+    + Q.Card({ kicker: 'Interiors', title: 'A House in Kyoto', meta: 'Photography' });
+
+  $('#drawerBox').innerHTML = Q.Drawer({
+    title: 'Your Cart (0)',
+    html: '<div class="qe-text"><p>Subtotal 0</p>'
+        + '<p class="qe-caption">Shipping calculated at checkout.</p></div>'
+  });
+  $('#panelBox').innerHTML = Q.NavPanel({
+    links: [{ text: 'Magazine' }, { text: 'Books' }, { text: 'Shop' }, { text: 'Subscribe' }]
+  });
+
+  function toggle(sel, on) {
+    [].slice.call(document.querySelectorAll(sel)).forEach(function (el) {
+      el.classList.toggle('is-open', on);
+    });
+  }
+  var d = false, p = false;
+  $('#drawerBtn').addEventListener('click', function () {
+    d = !d; toggle('.qe-drawer, .qe-drawer-overlay', d);
+  });
+  $('#panelBtn').addEventListener('click', function () {
+    p = !p; toggle('.qe-navpanel', p);
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('qe-drawer-overlay')) {
+      d = false; toggle('.qe-drawer, .qe-drawer-overlay', false);
+    }
+    if (e.target.classList.contains('qe-navpanel')) {
+      p = false; toggle('.qe-navpanel', false);
+    }
+  });
+
+  Q.theme.restore();
+  Q.initMotion();
+})();
+</script>
+</body>
+</html>

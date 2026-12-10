@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>clipboard-glass — UI Kit</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../components/components.css">
+  <style>
+    .kit-page {
+      min-height: 100vh;
+      padding: 120px var(--space-lg) var(--space-xl);
+    }
+
+    .kit-section {
+      max-width: 800px;
+      margin: 0 auto var(--space-xl);
+    }
+
+    .kit-section h2 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--color-neutral-300);
+    }
+
+    .kit-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .kit-swatch {
+      width: 80px;
+      height: 80px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 8px;
+      font-size: 10px;
+      font-family: var(--font-body);
+      border: 1px solid var(--color-neutral-300);
+    }
+
+    .kit-type-sample {
+      margin-bottom: var(--space-sm);
+    }
+
+    .kit-glass-demo {
+      position: relative;
+      padding: var(--space-lg);
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      background: linear-gradient(135deg, #190096 0%, #0080FF 50%, #78D2FF 100%);
+    }
+
+    .kit-glass-card {
+      position: relative;
+      padding: var(--space-md);
+      color: var(--color-neutral-100);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="cg-skip">Skip to main content</a>
+
+  <nav class="cg-nav cg-glass">
+    <a href="home.html" class="cg-nav__link">Home</a>
+    <a href="ui-kit.html" class="cg-nav__link" style="font-weight: 600;">UI Kit</a>
+  </nav>
+
+  <main id="main" class="kit-page">
+
+    <!-- Colors -->
+    <section class="kit-section" data-comp="colors">
+      <h2>Colors</h2>
+      <div class="kit-row">
+        <!-- ⚠ 色票文字色一律用 token：寫死 #000/#fff 在另一個主題會變同色相疊。 -->
+        <div class="kit-swatch" style="background: var(--color-page-bg); color: var(--color-page-ink);">page-bg</div>
+        <div class="kit-swatch" style="background: var(--color-page-ink); color: var(--color-page-bg);">page-ink</div>
+        <div class="kit-swatch" style="background: var(--color-primary); color: #000;">primary</div>
+        <div class="kit-swatch" style="background: var(--color-gradient-start); color: #fff;">gradient-start</div>
+        <div class="kit-swatch" style="background: var(--color-gradient-mid); color: #000;">gradient-mid</div>
+        <div class="kit-swatch" style="background: var(--color-gradient-end); color: #000;">gradient-end</div>
+      </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="kit-section" data-comp="typography">
+      <h2>Typography</h2>
+      <div class="kit-type-sample cg-h2">H2: Your clipboard</div>
+      <div class="kit-type-sample cg-h3">H3: supercharged</div>
+      <div class="kit-type-sample cg-h4">H4: Features</div>
+      <div class="kit-type-sample cg-body">Body: Access your clipboard history instantly. Search, organize, and paste anything.</div>
+      <div class="kit-type-sample cg-body-sm">Body SM: Version 2.0 released</div>
+    </section>
+
+    <!-- Buttons -->
+    <section class="kit-section" data-comp="buttons">
+      <h2>Buttons</h2>
+      <div class="kit-row">
+        <a href="#" class="cg-btn cg-btn--primary">Primary CTA</a>
+        <a href="#" class="cg-btn cg-btn--secondary">Secondary</a>
+        <button class="cg-btn cg-btn--icon">📋</button>
+      </div>
+    </section>
+
+    <!-- Glass Effects -->
+    <section class="kit-section" data-comp="glass">
+      <h2>Glass Effects</h2>
+      <div class="kit-glass-demo">
+        <div class="kit-glass-card cg-glass" style="background: rgba(255,255,255,0.85); color: var(--color-neutral-900);">
+          <h4 style="margin-bottom: 8px; color: inherit;">Glass Panel</h4>
+          <p style="font-size: 14px; color: inherit;">This demonstrates the glassmorphism effect with backdrop-filter blur over a gradient background.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Badge -->
+    <section class="kit-section" data-comp="badge">
+      <h2>Badge</h2>
+      <div class="kit-row">
+        <span class="cg-badge" style="background: var(--color-neutral-200);">Default Badge</span>
+        <span class="cg-badge cg-glass-subtle">✨ Glass Badge (hover me)</span>
+      </div>
+    </section>
+
+    <!-- Spacing -->
+    <section class="kit-section" data-comp="spacing">
+      <h2>Spacing Scale</h2>
+      <div class="kit-row" style="align-items: flex-end;">
+        <div style="width: var(--space-1); height: var(--space-1); background: var(--color-primary);"></div>
+        <div style="width: var(--space-2); height: var(--space-2); background: var(--color-primary);"></div>
+        <div style="width: var(--space-3); height: var(--space-3); background: var(--color-primary);"></div>
+        <div style="width: var(--space-4); height: var(--space-4); background: var(--color-primary);"></div>
+        <div style="width: var(--space-5); height: var(--space-5); background: var(--color-primary);"></div>
+        <div style="width: var(--space-6); height: var(--space-6); background: var(--color-primary);"></div>
+        <div style="width: var(--space-8); height: var(--space-8); background: var(--color-primary);"></div>
+      </div>
+      <p class="cg-body-sm" style="margin-top: var(--space-sm); color: var(--color-neutral-800);">5 / 10 / 15 / 20 / 24 / 28 / 40px</p>
+    </section>
+
+    <!-- Radius -->
+    <section class="kit-section" data-comp="radius">
+      <h2>Border Radius</h2>
+      <div class="kit-row">
+        <div style="width: 60px; height: 60px; background: var(--color-neutral-800); border-radius: var(--radius-sm);"></div>
+        <div style="width: 60px; height: 60px; background: var(--color-neutral-800); border-radius: var(--radius-md);"></div>
+        <div style="width: 60px; height: 60px; background: var(--color-neutral-800); border-radius: var(--radius-lg);"></div>
+        <div style="width: 60px; height: 60px; background: var(--color-neutral-800); border-radius: var(--radius-xl);"></div>
+        <div style="width: 60px; height: 60px; background: var(--color-neutral-800); border-radius: var(--radius-2xl);"></div>
+      </div>
+      <p class="cg-body-sm" style="margin-top: var(--space-sm); color: var(--color-neutral-800);">4 / 8 / 12 / 20 / 30px</p>
+    </section>
+
+  </main>
+
+</body>
+</html>

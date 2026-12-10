@@ -1,0 +1,19 @@
+/* ══════════════════════════════════════════════════════════════
+   Clone Mark — 單一入口
+   拆解自 polypane.app，擷取 2026-11-05。
+   風格分類 fragment-cloned —— 第 1 份（1/2）
+
+   > 換行不是裝飾的終點：每一行都拿到自己完整的底線、底色與漸層。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css      原站實測色
+   2. tokens/fonts.css       Inter 100–900（SIL OFL 1.1，內嵌）
+   3. tokens/scale.css       4px 基數、8px 卡片圓角、40px 膠囊
+   4. components/layout.css  版面、按鈕、卡片
+   5. tokens/fragment.css    🔴 本份識別度：clone／slice（必須最後）
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/fonts.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("tokens/fragment.css");

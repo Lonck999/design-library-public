@@ -1,0 +1,153 @@
+/* Relay Passage — 基底
+ * 拆解自 una.im（Una Kravets 個人站，擷取 2026-09-26）
+ * 主張：清單上的那一則，就是內頁的標題本身。
+ *
+ * 🔴 @layer 的順序照抄原站：`@layer resets, base, utils, blog;`
+ *    原站把整份 CSS 分層，所以後面的元件不需要提高特異性去蓋 reset。
+ *    ⚠ 本 bundle 的 @import 不放進 layer —— 放進去會讓使用者
+ *      無法用自己的 layer 順序覆寫（那是 cascade-layered 分類的題目，
+ *      不是這一份的主張）。
+ */
+@import url("./tokens/colors.css");
+@import url("./tokens/scale.css");
+@import url("./tokens/fonts.css");
+@import url("./components/components.css");
+@import url("./components/layout.css");
+@import url("./components/transitions.css");
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* 🔴 底色畫在 `body` 不是 `html` —— 這是照抄原站（實測原站
+   *   body 的 computed backgroundColor 就是 #FFF6F5，html 是透明的）。
+   *   ⚠ 另一個理由是工具鏈：`audit-render.mjs` 的 `effBg` 走訪
+   *     刻意排除 `documentElement`，底色畫在 html 上會讓整頁文字
+   *     被當成「白底上的白字」而誤報（KNOWN-ISSUES 2026-09-25 OPEN，
+   *     transit-sequence 因此吃到 78 筆假陽性）。
+   *     這裡不是為了繞過檢查才這樣寫 —— 原站本來就畫在 body，
+   *     兩件事剛好一致。 */
+  /* 🔴 原站 `html { container-type: scroll-state }` ——
+   *   這是 2025 年才進 Chrome 的功能，讓 CSS 能查詢
+   *   「現在是不是卡在 sticky 位置」。原站宣告了但沒有實際用到
+   *   任何 `@container scroll-state(...)` 規則。
+   *   ⚠ 照抄宣告但不假裝它有作用 —— 量到的是宣告，不是效果。
+   *   ⚠ 也不要移除：它會影響 containment，移掉可能改變捲動行為。 */
+  container-type: scroll-state;
+}
+
+body {
+  margin: 0;
+  background: var(--rp-page-bg);
+  color: var(--rp-copy);
+  /* 🔴 內文是**等寬字 300 重 14.4px** —— 見 tokens/fonts.css 檔頭。
+   *   這是這個站最容易被「順手改掉」的一項。 */
+  font-family: var(--rp-font-code);
+  font-size: var(--rp-text-body);
+  font-weight: var(--rp-weight-body);
+  line-height: var(--rp-lh-body);
+  overflow-wrap: break-word;
+}
+
+/* ---------- 標題：三個字族各司其職 ----------
+ * 🔴 h1 用 Aboreto（--rp-font-header），h2/h3 用 Gloock（--rp-font-subhead）。
+ *   不是同一個襯線字的不同字級 —— 是兩個不同的字。 */
+h1 {
+  font-family: var(--rp-font-header);
+  font-size: var(--rp-text-h1);
+  line-height: var(--rp-lh-title);
+  margin: 0 0 var(--rp-space-md);
+  text-wrap: balance;
+}
+h2 {
+  font-family: var(--rp-font-subhead);
+  font-size: var(--rp-text-h2);
+  line-height: var(--rp-lh-title);
+  letter-spacing: var(--rp-ls-h2);
+  margin: var(--rp-space-lg) 0 var(--rp-space-md);
+  text-wrap: balance;
+}
+h3, h4, h5, h6 {
+  font-family: var(--rp-font-subhead);
+  font-size: var(--rp-text-h3);
+  line-height: var(--rp-lh-subhead);
+  margin: var(--rp-space-md) 0 var(--rp-space-xs);
+  text-wrap: balance;
+}
+@media (max-width: 1100px) {
+  h2 { font-size: var(--rp-text-h2-sm); }
+}
+
+/* ---------- 內文 ---------- */
+p {
+  margin: 0 0 var(--rp-space-sm);
+  text-wrap: pretty;
+}
+li, dd { text-wrap: pretty; }
+
+a {
+  color: var(--rp-link);
+  text-underline-offset: 2px;
+}
+a:hover, a:focus-visible {
+  color: var(--rp-link-hover);
+}
+a:focus-visible {
+  outline: 2px solid var(--rp-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- 程式碼 ----------
+ * 🔴 原站程式碼用的是 Astro（Shiki）產生的一整組 --astro-code-* 變數。
+ *    那 11 個變數是**建置工具的產物**，不是這個站的設計決策 ——
+ *    所以本 bundle 不收它們（G-7：數字全對，但東西不是這個站的）。
+ *    這裡只保留原站自己定義的 --code-color / --code-border。
+ *    需要語法高亮請自己接一套 —— 但別說它來自 una.im。 */
+pre, code, kbd, samp {
+  font-family: var(--rp-font-code);
+}
+pre {
+  margin: 0 0 var(--rp-space-sm);
+  white-space: pre-wrap;
+  color: var(--rp-code-color);
+  border: 1px solid var(--rp-code-border);
+  padding: var(--rp-space-sm);
+  border-radius: var(--rp-radius-0);
+  overflow-x: auto;
+}
+
+/* ---------- 其他 ---------- */
+img, video, iframe {
+  display: block;
+  max-inline-size: 100%;
+  border-style: none;
+}
+ul, ol, dl { margin: 0; padding: 0; }
+:is(ul, ol) { list-style-position: inside; }
+
+input, select, textarea, button { font: inherit; }
+
+table { caption-side: bottom; border-collapse: collapse; }
+table :is(td, th) {
+  border: 1px solid var(--rp-card-border);
+  padding: var(--rp-space-2xs) var(--rp-space-xs);
+}
+
+:focus-visible { outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* 原站 `.invertable` 在深色主題下整個反轉（用於單色圖示／截圖）。
+ * ⚠ 這不是濾鏡特效，是「同一張黑白圖在兩個主題下都能看」的手法。 */
+@media (prefers-color-scheme: dark) {
+  .rp-invertable { filter: invert(1); }
+}
+:root[data-theme="dark"] .rp-invertable { filter: invert(1); }
+
+.rp-visually-hidden:not(:focus):not(:active) {
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}

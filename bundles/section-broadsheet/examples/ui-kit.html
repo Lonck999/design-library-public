@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section Broadsheet — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  body { padding: var(--space-xl) 0 var(--space-3xl); }
+  .kit-section { margin-bottom: var(--space-3xl); }
+  .kit-section > h2 {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: var(--text-meta-ls);
+    color: var(--color-ink-muted);
+    padding-bottom: var(--space-sm);
+    border-bottom: var(--border-width) solid var(--color-border);
+    margin-bottom: var(--space-xl);
+  }
+  .kit-row { display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: center; margin-bottom: var(--space-lg); }
+  .kit-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-lg); }
+  .kit-swatch__chip { height: 72px; display: flex; align-items: flex-end; padding: var(--space-sm); }
+  .kit-note {
+    font-family: var(--font-mono); font-size: var(--text-meta);
+    letter-spacing: var(--text-meta-ls); color: var(--color-ink-muted);
+    margin-top: var(--space-sm);
+  }
+  .kit-scale > * { margin: 0 0 var(--space-md); }
+</style>
+</head>
+<body>
+<div class="sb-container">
+
+  <div class="sb-metarow" style="margin-bottom:var(--space-xl)">
+    <span class="sb-meta">SECTION BROADSHEET</span>
+    <span class="sb-meta">UI KIT</span>
+    <button class="sb-btn sb-btn--secondary" type="button" id="themeBtn">DARK</button>
+  </div>
+
+  <!-- ---------- 分類色 ---------- -->
+  <section class="kit-section">
+    <h2>SECTION COLOURS — 系統的核心</h2>
+    <div class="kit-swatches" id="swatches"></div>
+    <p class="kit-note">
+      ⚠ culture (#C16E15) 配白字對比僅 3.81，未達 AA →
+      該分類的 --color-section-ink 自動改為黑字（對比 5.51）。
+    </p>
+  </section>
+
+  <!-- ---------- 字級 ---------- -->
+  <section class="kit-section">
+    <h2>TYPE SCALE</h2>
+    <div class="kit-scale">
+      <h1>H1 — 72px / 行高 1.0</h1>
+      <p class="kit-note">🔴 行高剛好 1.0（實測 72px/72px）。多行標題緊成一個字塊，這是雜誌封面手法。&lt;960px 時降為 42px。</p>
+      <h2>H2 — 20px / 1.4，無襯線</h2>
+      <h3>H3 — 24px / 1.2，襯線</h3>
+      <p class="kit-note">⚠ h3 是推算值，原站首頁沒有 h3，非實測。</p>
+      <p>內文 — 16px / 1.5。三種字體分工嚴格：襯線只給標題、無襯線給內文、等寬只給後設資訊。</p>
+      <div class="sb-metarow">
+        <span class="sb-meta">META — 等寬 12px</span>
+        <span class="sb-meta">字距 1.2px</span>
+        <span class="sb-meta sb-meta--section">SECTION 色</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 按鈕 ---------- -->
+  <section class="kit-section">
+    <h2>BUTTONS</h2>
+    <div class="kit-row" id="btns"></div>
+    <p class="kit-note">主要鈕底色 = var(--color-section) → 會跟著分類換色。次要鈕用等寬字，因為它是操作而非內容。</p>
+    <div class="kit-row">
+      <button class="sb-btn" type="button" disabled>Disabled</button>
+      <button class="sb-btn sb-btn--secondary" type="button" disabled>DISABLED</button>
+    </div>
+  </section>
+
+  <!-- ---------- 標籤 ---------- -->
+  <section class="kit-section">
+    <h2>TAGS</h2>
+    <div class="kit-row" id="tags"></div>
+    <p class="kit-note">直角是主旋律（radii 實測 625 個 0px）。pill 只留給頭像與圓形標籤（原站僅 10 個）。</p>
+  </section>
+
+  <!-- ---------- 表單 ---------- -->
+  <section class="kit-section">
+    <h2>FORM</h2>
+    <div style="max-width:var(--measure)" id="form"></div>
+    <div class="kit-row" id="checks"></div>
+  </section>
+
+  <!-- ---------- 卡片 ---------- -->
+  <section class="kit-section">
+    <h2>CARDS — 無框、無底色、無陰影</h2>
+    <div class="sb-grid" id="cards"></div>
+    <p class="kit-note">
+      ⚠ 原站卡片樣本實測 0 個，且已查證是真的沒有：&lt;article&gt; 0 個、shadow-* 工具類 0 個。
+      文章塊全部是「滿版圖 + 透明連結覆蓋層」。這裡忠於原站。
+    </p>
+  </section>
+
+  <!-- ---------- 色帶 ---------- -->
+  <section class="kit-section">
+    <h2>SECTION BAND</h2>
+    <div class="sb-band section-science">
+      <h2>bg-section（science）</h2>
+      <p>原站 bg-section 出現 58 次，是最常用的工具類。</p>
+    </div>
+  </section>
+
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  var SB = window.SectionBroadsheet;
+  var LABEL = {
+    society: '#9C110D 磚紅 · 白字 8.40',
+    psychology: '#930B51 洋紅 · 白字 8.72',
+    philosophy: '#0C796E 松綠 · 白字 5.28',
+    science: '#035A6D 藍青 · 白字 7.81',
+    culture: '#C16E15 赭橙 · 黑字 5.51'
+  };
+  document.getElementById('swatches').innerHTML = SB.sections.map(function (s) {
+    return '<div class="section-' + s + '">' +
+      '<div class="kit-swatch__chip" style="background:var(--color-section);color:var(--color-section-ink)">' +
+      '<span class="sb-meta" style="color:inherit">' + s.toUpperCase() + '</span></div>' +
+      '<p class="kit-note">' + LABEL[s] + '</p></div>';
+  }).join('');
+
+  document.getElementById('btns').innerHTML =
+    SB.Button({ label: 'Subscribe' }) +
+    SB.Button({ label: 'Save essay', variant: 'ghost' }) +
+    SB.Button({ label: 'MORE', variant: 'secondary' }) +
+    SB.Button({ label: 'As a link', href: '#' });
+
+  document.getElementById('tags').innerHTML =
+    SB.Tag('ESSAY') + SB.Tag({ label: 'PHILOSOPHY', section: true }) +
+    SB.Tag({ label: 'PILL', pill: true });
+
+  document.getElementById('form').innerHTML =
+    SB.Field({ label: 'EMAIL', type: 'email', placeholder: 'you@example.com',
+               hint: '每週一封，隨時可退訂。' }) +
+    SB.Field({ label: 'DISABLED', value: '無法編輯', disabled: true });
+
+  document.getElementById('checks').innerHTML =
+    SB.Checkbox({ label: '訂閱每週選文', checked: true }) +
+    SB.Checkbox({ label: '不可勾選', disabled: true });
+
+  document.getElementById('cards').innerHTML = [
+    { section: 'SOCIETY', meta: '2900 words', title: 'Did Singapore go wrong?',
+      body: '一座城市對糧食安全的執念，與它付出的代價。' },
+    { section: 'PSYCHOLOGY', meta: '3400 words', title: 'Listening to desire',
+      body: 'Shere Hite 如何用問卷改變了人們談論身體的方式。' },
+    { section: 'SCIENCE', meta: '4100 words', title: 'What a fungus knows',
+      body: '沒有神經系統，卻能記住事情。' }
+  ].map(function (e) { return SB.Card(Object.assign({ href: '#', ruled: true }, e)); }).join('');
+
+  SB.theme.restore();
+  var tb = document.getElementById('themeBtn');
+  function sync() { tb.textContent = SB.theme.get() === 'dark' ? 'LIGHT' : 'DARK'; }
+  sync();
+  tb.addEventListener('click', function () { SB.theme.toggle(); sync(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* ==========================================================
+   Emerald Terminal — Motion
+
+   ⚠ 這套系統的動效只做「顏色與邊框」，不做位移。
+
+     原站抓到 14 組 keyframes，**14 組全部**來自第三方元件庫
+     （sonner toast 4 組：swipe-out / sonner-fade-in / sonner-fade-out /
+      sonner-spin；vaul drawer 10 組：fadeIn / fadeOut /
+      slideFrom|To-Bottom|Top|Left|Right）——那是套件自帶的，
+     不是設計系統的一部分，不要照抄。
+     （2026-08-29 重抓後逐一比對 captures/supabase/styles.css 的
+      @keyframes 位置確認；舊註解寫「12 組」是低估。）
+
+     真正屬於這個風格的只有轉場曲線與時長。
+
+   ⚠ 沒有滑入、沒有彈跳、沒有視差、沒有卡片浮起。
+     加了就會變成一般的 SaaS 行銷站。
+   ========================================================== */
+
+:root {
+  --et-ease:    cubic-bezier(0, 0, .2, 1);      /* 減速：顏色變化 */
+  --et-ease-io: cubic-bezier(.4, 0, .2, 1);     /* 標準：尺寸、位置 */
+  --et-fast:    .15s;
+  --et-base:    .2s;
+
+  --motion-color: color var(--et-base) var(--et-ease),
+                  background-color var(--et-base) var(--et-ease),
+                  border-color var(--et-base) var(--et-ease);
+  --motion-ui:    all var(--et-fast) var(--et-ease-io);
+}
+
+/* ==========================================================
+   唯一的進場動畫：內容淡入
+
+   ⚠ 預設不掛動畫。用 JS 加上 .et-motion-ready 之後才啟用。
+     否則 JS 沒載入時 opacity: 0 會讓內容整段消失
+     （這個坑在 Conference Vivid 真的踩過）。
+   ========================================================== */
+@keyframes et-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.et-motion-ready .et-fade {
+  animation: et-fade-in .4s var(--et-ease) both;
+}
+.et-motion-ready .et-fade:nth-child(2) { animation-delay: .06s; }
+.et-motion-ready .et-fade:nth-child(3) { animation-delay: .12s; }
+.et-motion-ready .et-fade:nth-child(4) { animation-delay: .18s; }
+
+/* 載入骨架：純亮度變化，不做位移 */
+@keyframes et-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .5; }
+}
+.et-skeleton {
+  background: var(--color-surface-hi);
+  border-radius: var(--radius-md);
+  animation: et-pulse 1.6s var(--et-ease-io) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .et-fade { opacity: 1 !important; }
+}

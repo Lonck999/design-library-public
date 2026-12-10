@@ -1,0 +1,682 @@
+{
+  "slug": "paint-budget",
+  "source": {
+    "url": "https://api.example.com/",
+    "title": "Site-Speed Optimisation – CSS Wizardry",
+    "capturedAt": "2026-10-12T19:12:26.161Z",
+    "style": "render-contained",
+    "note": "渲染工作量的邊界由 CSS 宣告：6 個元件各自 content-visibility:auto 配對 contain-intrinsic-size 佔位值，取代 JS 虛擬捲動。_gap-2026-10-13.sh 量到真空缺（bundle 0/0/0 對 capture 33/22/21），_cand-contain-2026-10-13.mjs 掃 25 站 core=18 居首、43KB 全第一方。"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-10-12T19:18:54.480Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "light",
+    "pageBackground": "#F9F9F9",
+    "pageBackgroundFrom": "html",
+    "pageBackgroundImage": "none",
+    "pageInk": "#333333",
+    "bodyContrast": 12
+  },
+  "palette": [
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "text",
+        "background",
+        "border",
+        "button-bg",
+        "button-text"
+      ],
+      "weight": 1329,
+      "contrastOnPageBg": 1.05,
+      "isNeutral": true
+    },
+    {
+      "hex": "#F43059",
+      "hsl": {
+        "h": 347,
+        "s": 89.9,
+        "l": 57.3
+      },
+      "usedAs": [
+        "button-text",
+        "background",
+        "text",
+        "border"
+      ],
+      "weight": 1082,
+      "contrastOnPageBg": 3.68,
+      "isNeutral": false
+    },
+    {
+      "hex": "#2E2620",
+      "hsl": {
+        "h": 26,
+        "s": 17.9,
+        "l": 15.3
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 691,
+      "contrastOnPageBg": 14.1,
+      "isNeutral": false
+    },
+    {
+      "hex": "#3F990F",
+      "hsl": {
+        "h": 99,
+        "s": 82.1,
+        "l": 32.9
+      },
+      "usedAs": [
+        "background",
+        "border",
+        "button-bg"
+      ],
+      "weight": 317,
+      "contrastOnPageBg": 3.45,
+      "isNeutral": false
+    },
+    {
+      "hex": "#333333",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 20
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 200,
+      "contrastOnPageBg": 12,
+      "isNeutral": true
+    },
+    {
+      "hex": "#999999",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 60
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 110,
+      "contrastOnPageBg": 2.71,
+      "isNeutral": true
+    },
+    {
+      "hex": "#FFFFCC",
+      "hsl": {
+        "h": 60,
+        "s": 100,
+        "l": 90
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 69,
+      "contrastOnPageBg": 1.02,
+      "isNeutral": false
+    },
+    {
+      "hex": "#DDDDDD",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 86.7
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 20,
+      "contrastOnPageBg": 1.29,
+      "isNeutral": true
+    },
+    {
+      "hex": "#36393A",
+      "hsl": {
+        "h": 195,
+        "s": 3.6,
+        "l": 22
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 10,
+      "contrastOnPageBg": 11.06,
+      "isNeutral": true
+    },
+    {
+      "hex": "#767676",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 46.3
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 5,
+      "contrastOnPageBg": 4.31,
+      "isNeutral": true
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#3F990F",
+      "hsl": {
+        "h": 99,
+        "s": 82.1,
+        "l": 32.9
+      },
+      "usedAs": [
+        "background",
+        "border",
+        "button-bg"
+      ]
+    },
+    {
+      "hex": "#F43059",
+      "hsl": {
+        "h": 347,
+        "s": 89.9,
+        "l": 57.3
+      },
+      "usedAs": [
+        "button-text",
+        "background",
+        "text",
+        "border"
+      ]
+    },
+    {
+      "hex": "#2E2620",
+      "hsl": {
+        "h": 26,
+        "s": 17.9,
+        "l": 15.3
+      },
+      "usedAs": [
+        "background"
+      ]
+    },
+    {
+      "hex": "#FFFFCC",
+      "hsl": {
+        "h": 60,
+        "s": 100,
+        "l": 90
+      },
+      "usedAs": [
+        "background"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "system-ui, sans-serif",
+    "monoStack": "\"Operator Mono\", ui-monospace, monospace",
+    "allStacks": [
+      {
+        "stack": "system-ui, sans-serif",
+        "count": 102
+      },
+      {
+        "stack": "\"Operator Mono\", ui-monospace, monospace",
+        "count": 5
+      }
+    ],
+    "elements": {
+      "h1": {
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": "72px",
+        "fontWeight": "300",
+        "lineHeight": "72px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1
+      },
+      "h2": {
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": "22px",
+        "fontWeight": "300",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.09
+      },
+      "h3": {
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "300",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1
+      },
+      "h4": {
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": "20px",
+        "fontWeight": "300",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.2
+      },
+      "p": {
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "a": {
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "code": {
+        "fontFamily": "\"Operator Mono\", ui-monospace, monospace",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "blockquote": {
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": "32px",
+        "fontWeight": "300",
+        "lineHeight": "44.8px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.4
+      },
+      "small": {
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 2
+      },
+      "li": {
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "body": {
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      }
+    }
+  },
+  "spacing": {
+    "base": 4,
+    "baseConfidence": 0.94,
+    "steps": [
+      10,
+      12,
+      24,
+      48
+    ],
+    "sampleCount": 4,
+    "sampleWeight": 246,
+    "measured": true,
+    "containerMaxWidth": 1344
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 0.97,
+    "steps": [
+      0,
+      3
+    ],
+    "sampleCount": 2,
+    "sampleWeight": 454,
+    "measured": true,
+    "hasPill": false,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "CSS Wizardry",
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "textColor": "#F43059",
+        "borderRadius": "svg-shape",
+        "padding": "0px 0px 0px 0px",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 3.88,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Older articles",
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "textColor": "#F43059",
+        "borderRadius": "3px",
+        "padding": "10px 22px 10px 22px",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "2px solid rgb(244, 48, 89)",
+        "boxShadow": null,
+        "transition": "transform 0.2s",
+        "contrast": 3.68,
+        "contrastBasis": "page-background"
+      },
+      {
+        "sample": "Book a Free Call",
+        "backgroundColor": "#3F990F",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "3px",
+        "padding": "10px 22px 10px 22px",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "2px solid rgb(63, 153, 15)",
+        "boxShadow": null,
+        "transition": "transform 0.2s",
+        "contrast": 3.64,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Start a Conversation",
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "textColor": "#F43059",
+        "borderRadius": "3px",
+        "padding": "10px 22px 10px 22px",
+        "fontSize": "12px",
+        "fontWeight": "600",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "2px solid rgb(244, 48, 89)",
+        "boxShadow": null,
+        "transition": "transform 0.2s",
+        "contrast": 3.68,
+        "contrastBasis": "page-background"
+      }
+    ],
+    "cards": []
+  },
+  "signature": {
+    "notes": [
+      "使用 inset 陰影做內凹/立體邊框，這是 DESIGN.md schema 表達不了的",
+      "hover/active 有位移或縮放（實體按壓感）",
+      "原站有 3 組自訂 CSS 動畫（progress, carousel, happy-harry）——可完整複製，務必寫進特徵 CSS",
+      "原站有 prefers-reduced-motion 支援，複製時一併保留"
+    ],
+    "css": {
+      "shadows": [
+        "rgba(0, 0, 0, 0.1) 0px 0px 10px 0px inset"
+      ],
+      "transitions": [
+        "all | 0.2s | ease",
+        "transform | 0.2s | ease",
+        "border-color | 0.2s | ease",
+        "fill | 0.2s | ease"
+      ],
+      "interactionStates": [
+        {
+          "selector": "a:hover code, a:active code, a:focus code, a:hover kbd, a:active kbd, a:focus kbd, a:hover samp, a:active samp",
+          "declarations": {
+            "text-decoration-line": "underline",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": "a:hover, a:active, a:focus",
+          "declarations": {
+            "text-decoration-line": "underline",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".link-secret:hover, .link-secret:active, .link-secret:focus",
+          "declarations": {
+            "color": "var(--color-links)",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".btn, .btn:hover, .btn:active, .btn:focus",
+          "declarations": {
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        {
+          "selector": ".promo__link:hover",
+          "declarations": {
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".site-nav__closer:hover, .site-nav__opener:hover, .site-nav__closer:focus, .site-nav__opener:focus",
+          "declarations": {
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".site-nav__closer.site-nav__closer.site-nav__closer:hover, .site-nav__closer.site-nav__closer.site-nav__closer",
+          "declarations": {
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".site-nav__link:hover, .site-nav__link:active, .site-nav__link:focus",
+          "declarations": {
+            "text-decoration-line": "underline",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        {
+          "selector": ".page-head--masthead .site-nav__link, .page-head--masthead .site-nav__link:hover, .page-head--masthead .site-n",
+          "declarations": {
+            "color": "var(--color-masthead)"
+          }
+        },
+        {
+          "selector": ".page-head--masthead .site-nav__link:hover, .page-head--masthead .site-nav__link:active, .page-head--masthead ",
+          "declarations": {
+            "text-decoration-line": "underline",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".site-nav__sub-link:hover, .site-nav__sub-link:active, .site-nav__sub-link:focus",
+          "declarations": {
+            "text-decoration-line": "underline",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".btn:hover, .btn:active, .btn:focus",
+          "declarations": {
+            "background-color": "hsl(from var(--color-btn) h s calc(l - 10))",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": "",
+            "transform": "translateY(-1px)"
+          }
+        },
+        {
+          "selector": ".btn:hover::before, .btn:active::before, .btn:focus::before",
+          "declarations": {
+            "opacity": "0.1"
+          }
+        },
+        {
+          "selector": ".btn--secondary:hover, .btn--secondary:active, .btn--secondary:focus",
+          "declarations": {
+            "background-image": "none",
+            "background-position-x": "initial",
+            "background-position-y": "initial",
+            "background-size": "initial",
+            "background-repeat": "initial",
+            "background-attachment": "initial",
+            "background-origin": "initial",
+            "background-clip": "initial",
+            "background-color": "initial",
+            "color": "hsl(from var(--color-btn) h s calc(l - 10))"
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "progress",
+          "css": "@keyframes progress { \n  100% { transform: scaleX(1); }\n}"
+        },
+        {
+          "name": "carousel",
+          "css": "@keyframes carousel { \n  0%, 17.5% { transform: translate3d(0px, 0px, 0px); filter: blur(0px); }\n  20.625%, 38.125% { transform: translate3d(-20%, 0px, 0px); filter: blur(0px); }\n  41.25%, 58.75% { transform: translate3d(-40%, 0px, 0px); filter: blur(0px); }\n  61.875%, 79.375% { transform: translate3d(-60%, 0px, 0px); filter: blur(0px); }\n  82.5%, 100% { transform: translate3d(-80%, 0px, 0px); filter: blur(0px); }\n  19.0625%, 39.6875%, 60.3125%, 80.9375% { filter: blur(2px); }\n}"
+        },
+        {
+          "name": "happy-harry",
+          "css": "@keyframes happy-harry { \n  0% { transform: translateY(0px) translateX(0px) rotate(0deg) scale(1); box-shadow: rgba(0, 0, 0, 0.25) 0px 4px 12px; animation-timing-function: cubic-bezier(0.36, 0, 0.08, 1); }\n  12.5% { transform: translateY(-6px) translateX(-2px) rotate(-3deg) scale(1.03); box-shadow: rgba(0, 0, 0, 0.18) 0px 8px 20px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }\n  25% { transform: translateY(0px) translateX(0px) rotate(0deg) scale(1); box-shadow: rgba(0, 0, 0, 0.28) 0px 4px 12px; animation-timing-function: cubic-bezier(0.36, 0, 0.08, 1); }\n  37.5% { transform: translateY(-8px) translateX(2px) rotate(3deg) scale(1.04); box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 22px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }\n  50% { transform: translateY(0px) translateX(0px) rotate(0deg) scale(1); box-shadow: rgba(0, 0, 0, 0.3) 0px 5px 14px; animation-timing-function: cubic-bezier(0.36, 0, 0.08, 1); }\n  62.5% { transform: translateY(-5px) translateX(-1px) rotate(-2deg) scale(1.02); box-shadow: rgba(0, 0, 0, 0.2) 0px 7px 18px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }\n  75% { transform: translateY(0px) translateX(0px) rotate(0deg) scal"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": ".s-post::before",
+          "animation": "progress"
+        },
+        {
+          "selector": ".c-carousel__panes",
+          "animation": "45s cubic-bezier(0.6, 0, 0.14, 1) 0s infinite alternate none running carousel"
+        },
+        {
+          "selector": "html:has(.c-happy-harry-trigger:hover, .c-happy-harry-trigger:active, .c-happy-harry-trigger:focus) .c-happy-harry",
+          "animation": "0.85s ease-in-out 0s infinite normal none running happy-harry"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 3,
+      "frameworkKeyframes": 0,
+      "jsLibs": [],
+      "svgCount": 2,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 58,
+    "colorVars": {
+      "--color-brand": "#f43059",
+      "--color-pink": "#f43059",
+      "--color-bg": "#f9f9f9",
+      "--color-gray": "#333",
+      "--color-gray-light": "#999",
+      "--color-gray-mid": "#666",
+      "--color-gray-ui": "#ddd",
+      "--color-green": "#859900",
+      "--color-highlight": "#fff",
+      "--color-tint": "#f2f2f2",
+      "--color-positive": "#3f990f",
+      "--color-negative": "#9f102e",
+      "--color-hilite": "#ffc",
+      "--color-links": "#f43059",
+      "--color-links-carousel": "#ddd",
+      "--color-code": "#859900",
+      "--color-pre-background": "#333",
+      "--color-pre": "#fff",
+      "--color-btn": "#f43059",
+      "--color-iconic": "#ddd",
+      "--color-masthead": "#fff",
+      "--color-page-head-border": "#f43059",
+      "--color-page-head": "#fff",
+      "--color-page-head-background": "#fff",
+      "--color-site-nav": "#333",
+      "--color-sub-menu-border": "#ddd",
+      "--color-sub-menu-link": "#333",
+      "--color-sub-menu-link-hover": "#f43059",
+      "--color-nav-secondary": "#999",
+      "--color-nav-secondary-text": "#333",
+      "--color-page-foot": "#fff",
+      "--color-page-micro": "#fff",
+      "--color-page-micro-background": "#333",
+      "--color-headings": "#f43059",
+      "--color-heading-sub": "#333",
+      "--color-quote": "#666",
+      "--color-quote--banner": "#333",
+      "--color-box-highlight-background": "#fff",
+      "--color-box-highlight-border": "#ddd",
+      "--color-box-tint-background": "#f2f2f2"
+    }
+  },
+  "warnings": [
+    "沒抓到卡片樣本",
+    "4 個按鈕文字對比低於 WCAG AA 4.5:1"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

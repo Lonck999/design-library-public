@@ -1,0 +1,75 @@
+/* ══════════════════════════════════════════════════════════════
+   Hairline Wrap — light DOM 骨架（版面、按鈕、卡片）
+   原站 joshwcomeau.com 文章頁：hero 天空底、正文白（dark 近黑）、686px 正文欄、
+   Submit 方角黑鈕（dark 亮黃）、深底課程卡
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--hw-bg); }
+body {
+  margin: 0;
+  background: var(--hw-bg);
+  color: var(--hw-ink);
+  font: 400 var(--hw-text) / var(--hw-leading) var(--hw-font);
+}
+.hw-hero { background: var(--hw-hero); padding: var(--hw-space-6) var(--hw-space-3) var(--hw-space-5); }
+.hw-hero > * { max-inline-size: var(--hw-measure); margin-inline: auto; }
+.hw-page { max-inline-size: var(--hw-measure); margin-inline: auto; padding: var(--hw-space-5) var(--hw-space-3) var(--hw-space-6); }
+.hw-h1 { margin: 0 0 var(--hw-space-3); font-size: var(--hw-h1); font-weight: 500; line-height: 1.5; color: var(--hw-ink); }
+.hw-h2 { margin: var(--hw-space-6) 0 var(--hw-space-3); font-size: var(--hw-h2); font-weight: 700; line-height: 1.5; color: var(--hw-h2); }
+.hw-h3 { margin: var(--hw-space-5) 0 var(--hw-space-2); font-size: var(--hw-h3); font-weight: 700; line-height: 1.5; color: var(--hw-h3); }
+.hw-meta { margin: 0; color: var(--hw-muted); font-size: 16px; }
+.hw-prose p, .hw-prose li { margin: 0 0 var(--hw-space-4); }
+.hw-prose ul { padding-inline-start: 1.25em; }
+
+/* Submit：原站 .b1i6gnav —— 圓角 4px、14px 字、light 黑底白字、dark 亮黃底黑字 */
+.hw-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--hw-space-2);
+  min-block-size: 44px;
+  padding: 0 var(--hw-space-4);
+  border: 0; border-radius: var(--hw-radius-btn);
+  background: var(--hw-btn-bg); color: var(--hw-btn-ink);
+  font: 500 16px / 1.5 var(--hw-font);
+  text-decoration: none; cursor: pointer;
+}
+.hw-btn:hover { filter: brightness(1.15); }
+.hw-btn:focus-visible { outline: 2px solid var(--hw-focus); outline-offset: 3px; }
+/* 🔸 disabled 是本份補寫（原站 .b1i6gnav 沒有 disabled 規則）。
+   第一版寫 opacity: .5 —— dark 主題亮黃底半透明疊在近黑頁底上變成暗橄欖色、黑字讀不出來（claude -p 看預覽圖抓到）。
+   改成實心灰底＋muted 字，不靠透明度；_hw-claims ⑩ 量它的對比。 */
+.hw-btn:disabled { cursor: not-allowed; background: var(--hw-rule); color: var(--hw-ink); }
+@media (forced-colors: active) { .hw-btn { border: 1px solid ButtonText; } }
+
+/* skip link：原站 .t1v2vbab —— 平時 1×1 裁掉，focus 時出現（五層柔陰影、12px 圓角）*/
+.hw-skip {
+  position: absolute; top: 32px; left: 32px; z-index: 99;
+  padding: 16px 24px; border-radius: var(--hw-radius-skip);
+  background: var(--hw-bg); color: var(--hw-ink);
+  box-shadow: var(--hw-shadow-lift);
+  clip: rect(1px, 1px, 1px, 1px); block-size: 1px; inline-size: 1px; overflow: hidden;
+}
+.hw-skip:focus { clip: auto; block-size: auto; inline-size: auto; }
+
+/* 課程卡：原站 .cl7u8o0 —— 兩個主題都是深底，8px 圓角，無陰影 */
+.hw-card {
+  background: var(--hw-card-bg); color: var(--hw-card-ink);
+  border-radius: var(--hw-radius-card);
+  padding: var(--hw-space-4);
+  /* 卡片固定深底 ⇒ 裡面的連結底線用 dark 那一階，不跟頁面主題走 */
+  --hw-primary: #809FFF;
+  --hw-code-bg: #1A1F23;
+}
+.hw-card .hw-code, .hw-card code { mix-blend-mode: lighten; }
+.hw-card > :last-child { margin-block-end: 0; }
+.hw-course-title { margin-top: 0; color: inherit; }   /* 不叫 hw-card__title：verify-forced-colors 的 [class*="card"] 會把它當卡片（KNOWN-ISSUES 10-10／10-16）*/
+@media (forced-colors: active) { .hw-card { border: 1px solid CanvasText; } }
+
+.hw-grid { display: grid; gap: var(--hw-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.hw-grid--after-row { margin-top: var(--hw-space-4); }
+.hw-row { display: flex; flex-wrap: wrap; gap: var(--hw-space-3); align-items: center; }
+
+/* 對照用：同一段文字並排兩欄，窄到一定會斷 */
+.hw-compare { display: grid; gap: var(--hw-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.hw-compare > figure { margin: 0; }
+.hw-compare figcaption { margin-block-start: var(--hw-space-2); color: var(--hw-muted); font-size: 14px; }
+.hw-narrow { inline-size: 11rem; max-inline-size: 100%; }
+.hw-slice-demo { -webkit-box-decoration-break: slice !important; box-decoration-break: slice !important; }

@@ -1,0 +1,128 @@
+/* ============================================================
+   Tether Stack — 版面
+   拆解自 https://api.example.com/（2026-10-01 擷取）
+
+   ============================================================
+   🔴 版面是「四欄 grid，但只有第二欄放內容」
+
+   實測 page-patterns.json（三個內頁量到的 grid-template-columns
+   幾乎一致）：
+
+       91.8906px  1011.42px  215.406px  91.8906px      （首頁 @1440）
+       91.8906px  1023.25px  203.578px  91.8906px      （/position-area）
+       91.8906px  1023.25px  203.578px  91.8906px      （/shadow-dom）
+
+   第 1、4 欄是固定的 91.89px 留白，第 2 欄是內容，
+   第 3 欄約 200px 是**給浮層往外飛的空間**。
+
+   🔴 這是錨定版面的一個實務結論：**浮層會超出內容欄**，
+     所以版面要預留一條「溢出走廊」，否則浮層一翻面就被裁掉
+     或撐出水平捲軸。
+
+   ⚠️ 既有 bundle 的做法是給浮層 `overflow: visible` 的父層 +
+     z-index —— 那解決了「看不看得到」，但沒解決「放不放得下」。
+     退路（position-try）只有在真的有空間時才有東西可退。
+
+   ============================================================
+   🔴 @media 只有 1 組，而且首屏量不到變化
+
+   實測 responsive.json：
+       status: no-effective-breakpoint
+       mediaQueries: [{ type: min, px: 480, rules: 3 }]
+       effectiveBreakpoints: []
+
+   三個寬度下 h1 字級 33.6 → 39.0 → 48.7px、
+   nav gap 9.50 → 10.04 → 10.98px ——
+   **全部是流體縮放，不是斷點跳變**。
+
+   🔴 但 390px 下實測 `overflowPct: 52` —— 超過一半的元素溢出。
+     原站在手機上是真的會橫向捲動的（它是技術示範站，不是產品）。
+     → 本 bundle 的 `.ts-page` 補了 `min-width: 0` 與
+       `overflow-x: clip`，不照抄這個缺陷。
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   頁面骨架：四欄，中間放內容，第三欄留給浮層
+   ------------------------------------------------------------ */
+.ts-page {
+  display: grid;
+  grid-template-columns:
+    var(--ts-rail, 5.75rem)
+    minmax(0, var(--ts-measure, 64rem))
+    var(--ts-overflow-lane, 12.5rem)
+    var(--ts-rail, 5.75rem);
+  justify-content: center;
+  /* 🔴 不繼承原站 390px 下 52% 溢出的缺陷 */
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.ts-page > * {
+  grid-column: 2;
+  min-width: 0;
+}
+
+/* 允許某些區塊借用溢出走廊 */
+.ts-page > .ts-bleed-lane {
+  grid-column: 2 / 4;
+}
+
+/* 🔴 窄螢幕時收掉留白與走廊，但**保留走廊的一小段** ——
+   完全收成單欄的話，浮層翻面後仍然沒有地方去。 */
+@media (max-width: 60rem) {
+  .ts-page {
+    grid-template-columns:
+      var(--ts-space-l)
+      minmax(0, 1fr)
+      var(--ts-space-xl)
+      var(--ts-space-l);
+  }
+}
+
+/* ------------------------------------------------------------
+   sticky 頁首（原站實測 position: sticky、高 133~141px）
+   ------------------------------------------------------------ */
+.ts-header {
+  position: sticky;
+  top: 0;
+  grid-column: 1 / -1;
+  background: var(--ts-bg);
+  border-block-end: var(--ts-border-w) solid var(--ts-border);
+  padding: var(--ts-space-l) var(--ts-space-xl);
+}
+
+/* ⚠️ sticky 頁首與錨定浮層的互動是一個真實的坑：
+   浮層 flip-block 翻到上方時可能鑽到 sticky 頁首底下。
+   原站沒有處理（它的浮層都在頁面中段）。
+   要處理的話用 position-visibility 或給浮層一個
+   `inset-block-start: max(anchor(bottom), <頁首高>)` 的下界。
+   🔴 全庫目前 0 個 bundle 用 position-visibility，
+     這裡也不示範未實測的東西 —— 只把坑寫出來。 */
+
+/* ------------------------------------------------------------
+   內容節奏
+   ------------------------------------------------------------ */
+.ts-main {
+  padding-block: var(--ts-space-2xl);
+}
+
+.ts-footer {
+  grid-column: 1 / -1;
+  border-block-start: var(--ts-border-w) solid var(--ts-border);
+  padding: var(--ts-space-xl);
+  color: var(--ts-text);
+}
+
+/* ------------------------------------------------------------
+   錨定示範用的容器
+   🔴 浮層是 position: absolute，所以它需要一個
+      position != static 的祖先當 containing block。
+      忘了這一步的症狀是「浮層飛到頁面左上角」。
+   ------------------------------------------------------------ */
+.ts-demo {
+  position: relative;
+  margin-block: var(--ts-space-2xl);
+  padding: var(--ts-space-xl);
+  border: var(--ts-border-w) dotted var(--ts-border);
+  min-height: 9rem;
+}

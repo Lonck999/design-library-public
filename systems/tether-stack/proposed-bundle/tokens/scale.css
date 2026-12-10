@@ -1,0 +1,95 @@
+/* ============================================================
+   Tether Stack — 尺標 token
+   拆解自 https://api.example.com/（2026-10-01 擷取）
+
+   ============================================================
+   🔴 間距基數【未測得】—— 這一格刻意留空，不是漏填
+
+   extract.mjs 的實測結論（draft.json 原文）：
+
+       base: null
+       measured: false
+       reason: 最佳候選 5 的整除率僅 0.13（< 0.5），
+               這批數值不構成等差尺標
+       steps: [6.66667, 8.82, 9.8, 14.64, 17.64, 19.6, 22.932,
+               30, 30.378, 58.8]
+       sampleCount: 11  sampleWeight: 648
+
+   那些小數（8.82 / 17.64 / 22.932 / 30.378）是 **em 換算後的餘數**，
+   原站用的是相對單位而不是 px 尺標。硬填一個 base 會是推測值。
+
+   🔴 所以下面的 --ts-space-* 是**本 bundle 自己定的**乾淨尺標，
+     不聲稱它是原站量到的。要引用原站數字時看上面那串 steps。
+
+   ⚠️ 但 30px 這個值是真的：它在原站是浮層與錨點的標準偏移量
+     （`top: anchor(bottom)` 之後那道 30px 的視覺間隙，
+      實測 #my-target-inset-shorthand 的 top/left 都是 30px），
+     所以 --ts-gap-anchor 保留原值，不併進尺標。
+
+   ============================================================
+   🔴 圓角只有三個值，而且兩個是「非對稱」的
+
+   extract 量到 radius base 8 / 信心 1.0 / steps [0, 4, 4.9]，
+   但按鈕的實測 borderRadius 是 **`4.9px 9.8px`** —— 兩個值，
+   代表水平與垂直半徑不同（橢圓角），不是一般的單值圓角。
+
+   ⚠️ 照抄時不要「簡化」成 5px：
+     4.9 / 9.8 是 em 換算來的（0.25em / 0.5em @ 19.6px），
+     它會隨字級縮放。寫死 px 就失去這個性質。
+
+   ============================================================
+   🔴 浮層尺寸：這一份**沒有**具名尺標，而且那是重點
+
+   既有的 anchored-overlay（Primer）用 xsmall/small/medium/large
+   一組具名 rem 值決定浮層多大。
+   這一份相反 —— 浮層尺寸用 `anchor-size()` **從錨點算出來**：
+
+       width:  anchor-size(width)              ← 跟錨點同寬
+       width:  anchor-size(--my-anchor width)  ← 跟具名錨點同寬
+       margin: anchor-size(height)             ← 用錨點的高當外距
+
+   實測連動（scripts/_ts-sizelink2-2026-10-01.mjs）：
+       把 #my-anchor-size 的 width 改成 333px
+       → #my-target-size 的 width 由 196px 變成 333px ✅
+
+   🔴 兩種做法是**互斥的設計選擇**，不要混用：
+       具名尺標   = 浮層大小由「它是哪一類浮層」決定
+       anchor-size = 浮層大小由「它貼著誰」決定
+     同一個元件同時吃兩者，會出現「宣告了 medium 卻被錨點拉寬」
+     這種查不出原因的行為。
+   ============================================================ */
+
+:root {
+  /* ---- ① 一般間距（本 bundle 自定，原站未測得等差尺標）---- */
+  --ts-space-2xs: 2px;
+  --ts-space-xs:  4px;
+  --ts-space-s:   8px;
+  --ts-space-m:   12px;
+  --ts-space-l:   16px;
+  --ts-space-xl:  24px;
+  --ts-space-2xl: 32px;
+  --ts-space-3xl: 48px;
+
+  /* ---- ② 錨點偏移（原站實測值，不併進上面的尺標）---- */
+  --ts-gap-anchor: 30px;   /* 浮層與錨點之間的標準間隙 */
+  --ts-gap-tight:  4px;    /* tooltip 類貼得更近時用 */
+
+  /* ---- ③ 圓角（原站實測，保留非對稱與 em 相對性）---- */
+  --ts-radius-none: 0;
+  --ts-radius-s:    0.25em 0.5em;   /* = 4.9px 9.8px @ 19.6px */
+  --ts-radius-m:    0.5em  1em;
+
+  /* ---- ④ 邊框寬度 ----
+     🔴 按鈕是 3px 而且**預設透明**（原站實測
+        `border: 3px solid rgba(0,0,0,0)`）——
+        幾何先佔好位置，focus 時只換顏色不換尺寸，
+        所以按鈕不會在 focus 時跳動。 */
+  --ts-border-w:       1px;
+  --ts-border-w-focus: 3px;
+
+  /* ---- ⑤ 浮層層級 ----
+     🔴 這裡**故意沒有 z-index 尺標**。
+        原站全站 z-index 只出現 1 次（實測）——
+        浮層靠 popover + top layer 排序，不靠 z-index 競賽。
+        要疊層請看 components/top-layer.css。 */
+}

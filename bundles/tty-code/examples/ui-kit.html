@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TTY Code — UI Kit</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    /* 這些是展示頁專用的樣式，不是設計系統的一部分 */
+    .demo-section {
+      margin-top: var(--space-8);
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--color-border);
+    }
+    .demo-section:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+    .demo-title {
+      color: var(--color-accent);
+      font-weight: var(--weight-bold);
+      margin-bottom: var(--space-4);
+    }
+    .demo-title::before {
+      content: '## ';
+      color: var(--color-ink-muted);
+    }
+    .demo-row {
+      display: flex;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-4);
+    }
+    .demo-box {
+      padding: var(--space-4);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+    }
+    .color-swatch {
+      width: 100px;
+      height: 60px;
+      display: flex;
+      align-items: flex-end;
+      padding: var(--space-1);
+      font-size: var(--text-xs);
+    }
+    .theme-toggle {
+      position: fixed;
+      top: var(--space-4);
+      right: var(--space-4);
+      padding: var(--space-2) var(--space-4);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      color: var(--color-ink);
+      font-family: var(--font-mono);
+      cursor: pointer;
+    }
+    .theme-toggle:hover {
+      background: var(--color-accent);
+      color: var(--color-bg);
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="TTYCode.theme.toggle()">切換主題</button>
+  
+  <div class="tc-terminal">
+    <div class="tc-container-wide">
+      <h1 style="font-size: 24px; font-weight: bold; margin-bottom: var(--space-6);">
+        TTY Code — UI Kit
+      </h1>
+      <p style="color: var(--color-ink-muted); margin-bottom: var(--space-8);">
+        # 這是 TTY Code 設計系統的元件一覽。所有元件都用等寬字型。
+      </p>
+
+      <!-- 色票 -->
+      <section class="demo-section">
+        <div class="demo-title">色彩系統</div>
+        <div class="demo-row">
+          <div class="color-swatch" style="background: var(--color-bg); color: var(--color-ink); border: 1px solid var(--color-border);">
+            --color-bg
+          </div>
+          <div class="color-swatch" style="background: var(--color-surface); color: var(--color-ink);">
+            --color-surface
+          </div>
+          <div class="color-swatch" style="background: var(--color-ink); color: var(--color-bg);">
+            --color-ink
+          </div>
+          <div class="color-swatch" style="background: var(--color-accent); color: var(--color-bg);">
+            --color-accent
+          </div>
+        </div>
+        <div class="demo-row">
+          <div class="color-swatch" style="background: var(--color-success); color: #1A1A1A;">
+            --color-success
+          </div>
+          <div class="color-swatch" style="background: var(--color-error); color: var(--color-bg);">
+            --color-error
+          </div>
+          <div class="color-swatch" style="background: var(--color-warning); color: #1A1A1A;">
+            --color-warning
+          </div>
+        </div>
+        <p style="color: var(--color-ink-muted); margin-top: var(--space-4);">
+          # 語法高亮色
+        </p>
+        <div class="demo-row">
+          <span style="color: var(--color-syntax-comment);">comment</span>
+          <span style="color: var(--color-syntax-keyword);">keyword</span>
+          <span style="color: var(--color-syntax-string);">string</span>
+          <span style="color: var(--color-syntax-function);">function</span>
+          <span style="color: var(--color-syntax-number);">number</span>
+          <span style="color: var(--color-syntax-variable);">variable</span>
+        </div>
+      </section>
+
+      <!-- 字型 -->
+      <section class="demo-section">
+        <div class="demo-title">字型與排版</div>
+        <p style="margin-bottom: var(--space-4);">
+          這套系統只用等寬字型：JetBrains Mono，搭配系統等寬字作為 fallback。
+        </p>
+        <div class="demo-box" style="margin-bottom: var(--space-4);">
+          <p style="font-size: var(--text-xs);">--text-xs: 這是極小字 (12px)</p>
+          <p style="font-size: var(--text-sm);">--text-sm: 這是小字 (14px)</p>
+          <p style="font-size: var(--text-base);">--text-base: 這是基礎字級 (16px)</p>
+          <p style="font-weight: var(--weight-medium);">--weight-medium: 中等粗細</p>
+          <p style="font-weight: var(--weight-bold);">--weight-bold: 粗體</p>
+        </div>
+      </section>
+
+      <!-- Line 元件 -->
+      <section class="demo-section">
+        <div class="demo-title">Line 元件</div>
+        <p style="color: var(--color-ink-muted); margin-bottom: var(--space-4);">
+          # 帶行號的文字行，模仿程式碼編輯器
+        </p>
+        <div id="demo-line"></div>
+      </section>
+
+      <!-- Terminal 元件 -->
+      <section class="demo-section">
+        <div class="demo-title">Terminal 元件</div>
+        <p style="color: var(--color-ink-muted); margin-bottom: var(--space-4);">
+          # 完整的終端機介面，包含行號和游標
+        </p>
+        <div id="demo-terminal"></div>
+      </section>
+
+      <!-- Nav 元件 -->
+      <section class="demo-section">
+        <div class="demo-title">Nav 元件</div>
+        <p style="color: var(--color-ink-muted); margin-bottom: var(--space-4);">
+          # 導覽列
+        </p>
+        <div id="demo-nav"></div>
+      </section>
+
+      <!-- Input 元件 -->
+      <section class="demo-section">
+        <div class="demo-title">Input 元件</div>
+        <p style="color: var(--color-ink-muted); margin-bottom: var(--space-4);">
+          # 輸入框
+        </p>
+        <div id="demo-input" style="max-width: 400px;"></div>
+      </section>
+
+      <!-- Status 元件 -->
+      <section class="demo-section">
+        <div class="demo-title">Status 元件</div>
+        <p style="color: var(--color-ink-muted); margin-bottom: var(--space-4);">
+          # 狀態指示器
+        </p>
+        <div class="demo-row" id="demo-status"></div>
+      </section>
+
+      <!-- Link 元件 -->
+      <section class="demo-section">
+        <div class="demo-title">Link 元件</div>
+        <p style="color: var(--color-ink-muted); margin-bottom: var(--space-4);">
+          # 連結，hover 時顯示底線
+        </p>
+        <div class="demo-row" id="demo-link"></div>
+      </section>
+
+      <!-- Prompt 元件 -->
+      <section class="demo-section">
+        <div class="demo-title">Prompt 元件</div>
+        <p style="color: var(--color-ink-muted); margin-bottom: var(--space-4);">
+          # 命令提示符
+        </p>
+        <div class="demo-row" id="demo-prompt"></div>
+      </section>
+
+      <!-- 游標 -->
+      <section class="demo-section">
+        <div class="demo-title">游標動畫</div>
+        <p style="color: var(--color-ink-muted); margin-bottom: var(--space-4);">
+          # 閃爍的橙色游標
+        </p>
+        <div class="demo-row">
+          輸入中... <span class="tc-cursor"></span>
+        </div>
+      </section>
+
+      <!-- Code 元件 -->
+      <section class="demo-section">
+        <div class="demo-title">Code 元件</div>
+        <p style="margin-bottom: var(--space-4);">
+          這是一段包含 <span id="demo-code"></span> 的文字。
+        </p>
+      </section>
+
+      <!-- 分隔線 -->
+      <hr class="tc-divider">
+      
+      <p style="color: var(--color-ink-muted); text-align: center;">
+        # end of ui-kit.html
+      </p>
+
+    </div>
+  </div>
+
+  <script src="../components/components.bundle.js"></script>
+  <script>
+    // 還原主題
+    TTYCode.theme.restore();
+    
+    // Line 元件範例
+    document.getElementById('demo-line').innerHTML = [
+      TTYCode.Line({ number: 1, text: '# 這是註解', type: 'comment' }),
+      TTYCode.Line({ number: 2, text: 'ssh terminal.shop', type: 'command' }),
+      TTYCode.Line({ number: 3, text: 'Connection established.', type: 'output' }),
+      TTYCode.Line({ number: 4, text: '', current: true })
+    ].join('');
+
+    // Terminal 元件範例
+    document.getElementById('demo-terminal').innerHTML = TTYCode.Terminal({
+      lines: [
+        { type: 'comment', text: '# 歡迎使用 TTY Code' },
+        { type: 'command', text: 'npm install tty-code' },
+        { type: 'output', text: 'added 0 packages in 0.001s' },
+        { type: 'comment', text: '# 無外部相依，零打包體積' }
+      ],
+      showCursor: true
+    });
+
+    // Nav 元件範例
+    document.getElementById('demo-nav').innerHTML = TTYCode.Nav({
+      brand: 'terminal',
+      brandHref: '/',
+      links: [
+        { text: 'home', href: '#', active: true },
+        { text: 'about', href: '#' },
+        { text: 'docs', href: '#' },
+        { text: 'api', href: '#' }
+      ]
+    });
+
+    // Input 元件範例
+    document.getElementById('demo-input').innerHTML = TTYCode.Input({
+      placeholder: '輸入你的 email...',
+      showCursor: true
+    });
+
+    // Status 元件範例
+    document.getElementById('demo-status').innerHTML = [
+      TTYCode.Status({ text: 'Online', type: 'success' }),
+      TTYCode.Status({ text: 'Connecting...', type: 'warning' }),
+      TTYCode.Status({ text: 'Offline', type: 'error' })
+    ].join('');
+
+    // Link 元件範例
+    document.getElementById('demo-link').innerHTML = [
+      TTYCode.Link({ text: 'terminal.shop', href: 'https://api.example.com', external: true }),
+      TTYCode.Link({ text: '文件連結', href: '#' }),
+      TTYCode.Link({ text: 'GitHub', href: 'https://github.com', external: true })
+    ].join(' | ');
+
+    // Prompt 元件範例
+    document.getElementById('demo-prompt').innerHTML = [
+      TTYCode.Prompt({}),
+      '<span>一般使用者</span>',
+      '<span style="margin-left: var(--space-6)"></span>',
+      TTYCode.Prompt({ root: true }),
+      '<span>root 使用者</span>',
+      '<span style="margin-left: var(--space-6)"></span>',
+      TTYCode.Prompt({ path: '~/projects' }),
+      '<span>帶路徑</span>'
+    ].join('');
+
+    // Code 元件範例
+    document.getElementById('demo-code').innerHTML = TTYCode.Code({ text: 'inline code' });
+  </script>
+</body>
+</html>

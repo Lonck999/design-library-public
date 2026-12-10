@@ -1,0 +1,127 @@
+/* ============================================================
+   Fluid Measure — 版面（本 bundle 存在的理由）
+   來源：piccalil.li，擷取 2026-09-08
+
+   全庫既有 30 個 bundle 的實測：
+     @container ............ 0 個
+     container-type ........ 0 個
+     grid-template-areas ... 0 個
+     clamp() ............... 只有 4 個 bundle、共 9 處
+     響應式一律靠 @media width（每個 bundle 1–7 條）
+
+   本檔補的就是這個維度：**元件依「自己有多寬」決定樣子，
+   而不是依「視窗有多寬」**。同一個元件放進側欄或主欄會自動長不一樣，
+   不需要為每個位置寫一個修飾 class。
+   ============================================================ */
+
+/* ---------- 容器：宣告「我是可被查詢的容器」 ----------
+   原站實測用兩種寫法：匿名（container-type）與具名（container: name / type）。
+   具名可讓深層子孫指定要查哪一層，避免查到最近的那個。 */
+.fm-container { container-type: inline-size; }
+.fm-container--media { container: fm-media / inline-size; }
+.fm-container--summary { container: fm-summary / inline-size; }
+.fm-container--advert { container: fm-advert / inline-size; }
+
+/* ---------- 容器查詢：依容器寬度切換 ----------
+   ⚠ 門檻用 em：它跟著容器自己的字級走，字放大時斷點一起放大。
+   原站 .banner-advert 用 30em、.author-summary 用 37em，本檔沿用同一組。 */
+
+/* 窄容器：直向堆疊、靠右對齊 */
+@container fm-advert (width < 30em) {
+  .fm-advert__inner {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  /* 原站在窄容器把 badge 的 writing-mode 復原（寬容器時它是直排） */
+  .fm-advert .fm-badge { writing-mode: initial; }
+}
+/* 寬容器：橫向，並補上左右內距 */
+@container fm-advert (width > 30em) {
+  .fm-advert__inner {
+    flex-direction: row;
+    align-items: center;
+    padding-inline: var(--fm-space-l);
+  }
+}
+
+/* 摘要卡：夠寬才把頭像與文字左右分開 */
+@container fm-summary (width > 37em) {
+  .fm-summary__header {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* 媒體容器：窄的時候行長收緊 */
+@container (width < 50vi) {
+  .fm-media__summary { max-inline-size: var(--fm-measure-narrow); }
+}
+/* 容器佔畫面 75% 以上時，裝飾圖是多餘的 —— 直接不顯示。
+   🔴 實測已驗證此規則真的翻轉（scripts/_fm-cq-verify.mjs）：
+      容器 1000px → display:block；1100px → display:none（門檻 75vi=1080px）。 */
+@container (width >= 75vi) {
+  .fm-media__decoration { display: none; }
+}
+
+/* ---------- 內在式格線：不用斷點就會換行 ----------
+   auto-fit + minmax：欄數由「容器裝得下幾個」決定。
+   min() 那層是防呆——容器比 --fm-grid-min 還窄時不要溢出。 */
+.fm-grid {
+  display: grid;
+  gap: var(--fm-gutter);
+  grid-template-columns: repeat(
+    auto-fit, minmax(min(var(--fm-grid-min), 100%), 1fr));
+}
+.fm-grid--thirds { --fm-grid-min: clamp(16rem, 50vw, 33rem); }
+.fm-grid--wide { --fm-grid-min: 24rem; }
+
+/* ---------- 側欄：內容決定寬度，不夠寬就自己換行 ----------
+   Every Layout 的 sidebar pattern：沒有任何 media query。 */
+.fm-sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fm-gutter);
+}
+.fm-sidebar > :first-child {
+  flex-basis: var(--fm-sidebar-width, 20rem);
+  flex-grow: 1;
+}
+.fm-sidebar > :last-child {
+  flex-basis: 0;
+  flex-grow: 999;
+  min-inline-size: var(--fm-sidebar-break, 50%);
+}
+
+/* ---------- 叢集：標籤列，自動換行 ---------- */
+.fm-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fm-space-2xs);
+  align-items: center;
+}
+
+/* ---------- 版心 ---------- */
+.fm-wrapper {
+  max-inline-size: var(--fm-wrapper-width, 76rem);
+  margin-inline: auto;
+  padding-inline: var(--fm-gutter);
+}
+.fm-region { padding-block: var(--fm-region); }
+
+/* ---------- 置中並限制行長 ---------- */
+.fm-center {
+  box-sizing: content-box;
+  max-inline-size: var(--fm-measure);
+  margin-inline: auto;
+}
+
+/* ============================================================
+   ⚠ 本檔刻意只有「一條」media query，而且不是拿來換版面的。
+   版面切換全部交給容器查詢與內在式格線 ——
+   這是與其他 30 個 bundle 最大的差別。
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .fm-button, [data-comp="button"] { transition: none; }
+}

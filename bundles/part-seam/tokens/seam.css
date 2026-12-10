@@ -1,0 +1,140 @@
+/* ══════════════════════════════════════════════════════════════
+   Part Seam — 三條縫（本份識別度，必須最後載入）
+
+   > 元件的內部是封住的。要改它，只有三條縫：
+   >   part 開放的部位、宿主上的參數、升級前的佔位。
+   > 縫以外的地方，選擇器碰不到 —— 那不是限制，是合約。
+
+   原站（captures/redhat/styles.css）三條縫各自的寫法：
+     ① ::part   —— felt 主題 95 條：`&::part(button):hover { background-color: … }`
+     ② 宿主參數 —— `rh-cta[variant="primary"]:not(:defined,…) { --rh-cta-background-color: … }`
+                   variant 只是一組參數值，畫法在 shadow 裡只有一份
+     ③ 佔位     —— `rh-cta[variant="primary"]:not(:defined, [rh-shared-libs-dsd]) { … }`
+                   升級前用 light DOM 規則畫出同樣的紅色藥丸，升級後自動失效
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── ② 宿主參數：variant 只換值，不換畫法 ──────────────────────
+   🔴 這些宣告寫在**宿主**上（light DOM），值經由自訂屬性繼承進 shadow。
+      shadow 內只寫一次 var(--ps-cta-bg, …)。新增 variant ＝ 多一組值，不必碰元件。 */
+ps-cta {
+  --ps-cta-bg: transparent;
+  --ps-cta-border: transparent;
+  --ps-cta-ink: var(--ps-link);
+  --ps-cta-ink-hover: var(--ps-link-hover);
+  --ps-cta-padding: 0;
+  --ps-cta-arrow: inline;
+  --ps-cta-radius: var(--ps-radius-md);
+}
+ps-cta[variant="primary"] {
+  --ps-cta-bg: var(--ps-brand);
+  --ps-cta-bg-hover: var(--ps-brand-hover);
+  --ps-cta-border: var(--ps-brand);
+  --ps-cta-border-hover: var(--ps-brand-hover);
+  --ps-cta-ink: var(--ps-on-brand);
+  --ps-cta-ink-hover: var(--ps-on-brand);
+  --ps-cta-padding: var(--ps-space-lg) var(--ps-space-2xl);
+  --ps-cta-arrow: none;
+  --ps-cta-radius: var(--ps-radius-pill);
+}
+ps-cta[variant="secondary"] {
+  --ps-cta-bg: transparent;
+  --ps-cta-bg-hover: var(--ps-text);        /* 原站：hover 反白成實心（深底區則是白） */
+  --ps-cta-border: var(--ps-border-strong);
+  --ps-cta-ink: var(--ps-text);
+  --ps-cta-ink-hover: var(--ps-surface);
+  --ps-cta-padding: var(--ps-space-lg) var(--ps-space-2xl);
+  --ps-cta-arrow: none;
+  --ps-cta-radius: var(--ps-radius-pill);
+}
+
+/* ── ③ 升級前的佔位（:not(:defined)）─────────────────────────────
+   🔴 原站實測（_wc-parts NOJS=1）：JS 關掉時 primary CTA 宿主本身
+      background #EE0000、1px solid #EE0000、64px 圓角，<a> 帶 16px 24px padding ——
+      **沒有 shadow 也畫得出同一顆紅藥丸**。升級後這些規則因 :defined 成立而整批失效。
+   🔴 量測：升級前後的高度差要 ≤ 2px（_ps-claims ⑧），否則就是版面跳動（CLS）。 */
+ps-cta:not(:defined) {
+  display: inline-flex;
+  vertical-align: middle;
+  box-sizing: border-box;
+  padding: var(--ps-cta-padding);
+  border: var(--ps-border-sm) solid var(--ps-cta-border);
+  border-radius: var(--ps-cta-radius);
+  background-color: var(--ps-cta-bg);
+  color: var(--ps-cta-ink);
+  font-family: var(--ps-font-display);
+  font-size: var(--ps-text-md);
+  font-weight: 700;
+  line-height: 1.5;
+}
+ps-cta:not(:defined) > a { color: inherit; text-decoration: none; }
+/* 🔴 升級後也要：slot 進來的 <a> 不吃 shadow 裡的 ::slotted(a){all:unset} ——
+   外部文件的 `a { color: var(--ps-link) }` 層疊上贏過 ::slotted（同下方卡片那條）。
+   2026-11-03 第一版：升級後紅藥丸裡是藍字 #0066CC／#EE0000（對比 1.4），
+   15 條主張全綠（量的是 [part=container] 的 color，不是使用者看到的 <a>），
+   audit-render lowContrast none（它往 light DOM 祖先找底色，找到 section 白底）。
+   ⇒ 文字顏色改由 --ps-cta-ink 直接寫在 light DOM 的 <a> 上，升級前後同一條。 */
+ps-cta > a, ps-cta > button { color: var(--ps-cta-ink); text-decoration: none; font: inherit; }
+ps-cta:hover > a, ps-cta:hover > button { color: var(--ps-cta-ink-hover, var(--ps-cta-ink)); }
+ps-cta:not([variant]):hover > a { text-decoration: underline; }
+ps-card:not(:defined) {
+  display: grid;
+  gap: var(--ps-space-lg);
+  padding: var(--ps-space-xl);
+  border: var(--ps-border-sm) solid var(--ps-border-subtle);
+  border-radius: var(--ps-radius-lg);
+  background-color: var(--ps-surface);
+  color: var(--ps-text-secondary);
+}
+/* 🔴 字級／行高寫在宿主上、**不限升級前** —— 升級後 [part=footer] 沒設字級，
+   slot 進來的東西繼承的是宿主的值；只寫在 :not(:defined) 會讓升級後跳回 body 的 18px/27（_ps-claims ⑬ 2.5px）*/
+ps-card { font-size: var(--ps-text-md); line-height: 1.5; }
+
+/* 🔴 slot 進卡片的內容：間距與字級一律寫在 light DOM，升級前後同一條規則。
+   2026-11-03 _ps-claims ⑬ 抓到：第一版在 shadow 裡寫 `::slotted(*){margin:0}`，
+   但**外部文件的一般宣告在層疊上贏過 ::slotted**（shadow 樣式的 context 較低）——
+   layout.css 的 `h3 { margin: 0 0 16px }` 照樣生效，升級後卡片比升級前高 21px。
+   ⇒ ::slotted 只能當「外面沒寫時的預設」，要保證的值必須寫在宿主外面。 */
+ps-card > [slot="header"] { margin: 0; font: inherit; color: inherit; }   /* 升級後：繼承 [part=header] ⇒ ::part(header) 改得到 */
+ps-card:not(:defined) > [slot="header"] { font: 500 var(--ps-heading-sm)/1.5 var(--ps-font-display); color: var(--ps-text); }
+ps-card > :not([slot]) { margin: 0; }
+ps-card > :not([slot]) + :not([slot]) { margin-block-start: var(--ps-space-md); }
+ps-tag:not(:defined) {
+  display: inline-flex;
+  padding: var(--ps-space-xs) var(--ps-space-md);
+  border: var(--ps-border-sm) solid currentColor;
+  border-radius: var(--ps-radius-pill);
+  font: var(--ps-text-sm)/1.5 var(--ps-font-text);
+  color: var(--ps-tag-ink);
+}
+ps-tabs:not(:defined) { display: grid; grid-template-columns: minmax(10rem, max-content) 1fr; gap: var(--ps-space-2xl); }
+ps-tabs:not(:defined) > ps-tab { grid-column: 1; display: block; padding: var(--ps-space-md) var(--ps-space-lg); border-inline-start: var(--ps-border-lg) solid var(--ps-border-subtle); }
+ps-tabs:not(:defined) > ps-tab[active] { border-inline-start-color: var(--ps-brand); color: var(--ps-text); }
+ps-tabs:not(:defined) > ps-tab-panel { grid-column: 2; grid-row: 1 / span 99; }
+ps-tabs:not(:defined) > ps-tab-panel[hidden] { display: none; }
+
+/* ── ① ::part —— 消費端能改的，只有元件開放的部位 ────────────────
+   以下是「消費端」示範：某個頁面區塊想讓卡片更緊、標題更大，
+   只能透過 part 名字改。shadow 內的 class（如 tag 的 #container）一律碰不到。 */
+.ps-compact ps-card::part(container) {
+  padding: var(--ps-space-lg);
+  gap: var(--ps-space-md);
+}
+.ps-feature ps-card::part(header) {
+  font-size: var(--ps-heading-md);
+  line-height: var(--ps-line-heading);
+}
+/* hover 時邊框加深 —— 宿主狀態 ＋ part（原站 felt 的 `&::part(button):hover` 同構） */
+ps-card:hover::part(container) {
+  border-color: var(--ps-border-strong);
+}
+
+/* ── 列印：佔位規則就是列印樣式（列印時不一定跑 JS） ─────── */
+@media print {
+  ps-cta, ps-cta[variant] { --ps-cta-bg: transparent; --ps-cta-ink: #000; --ps-cta-border: #000; }
+}
+
+/* ── forced-colors：參數改成系統色，part 內自動吃到 ─────── */
+@media (forced-colors: active) {
+  ps-cta[variant] { --ps-cta-bg: ButtonFace; --ps-cta-ink: ButtonText; --ps-cta-border: ButtonText; --ps-cta-bg-hover: Highlight; --ps-cta-ink-hover: HighlightText; }
+  ps-tab { --ps-tab-active: Highlight; }
+}

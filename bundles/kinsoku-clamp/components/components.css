@@ -1,0 +1,96 @@
+/* ══════════════════════════════════════════════════════════════
+   Kinsoku Clamp — 元件
+   🔴 元件只宣告內容角色（--lines: var(--kc-lines-*)），不寫 line-clamp 數字。
+   原站對照：文章卡 ._0jl3Vq_*、書卡 .TJKRFq_book*、窄卡 .iiLVnq_*、使用者列 ._0jl3Vq_user*。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 文章卡：emoji 方塊 ＋ 內容（原站 ._0jl3Vq_container { display:flex; justify-content:space-between }）── */
+.kc-card {
+  display: flex;
+  gap: var(--kc-space-16, 1rem);
+  min-inline-size: 0;
+}
+.kc-card__emoji {
+  flex: none;
+  display: flex; align-items: center; justify-content: center;
+  inline-size: 5.75rem; block-size: 5.75rem;          /* 原站 92px */
+  border-radius: var(--kc-radius-lg, 14px);            /* 原站 var(--rounded-lg) */
+  background: var(--kc-surface, #fff);
+  font-size: 2.625rem;                                 /* 原站 42px */
+  line-height: 1;
+}
+@media (max-width: 576px) { .kc-card__emoji { inline-size: 4.75rem; block-size: 4.75rem; font-size: 2.3rem; } }  /* 原站 76px／37px */
+/* 🔴 原站 ._0jl3Vq_content { width: calc(100% - 108px) } —— 用寬度算式讓出 emoji 的位置。
+      本份改 flex: 1 ＋ min-inline-size: 0：emoji 尺寸一換（576 斷點 92 → 76）不用跟著改算式。 */
+.kc-card__body { flex: 1; min-inline-size: 0; }
+.kc-card__title {
+  --lines: var(--kc-lines-title);
+  font-size: 1.05rem;   /* 原站逐字 */
+  font-weight: 700;
+  color: var(--kc-ink, #2e2e2e);
+}
+.kc-card__link { color: inherit; display: block; }
+.kc-card__link:hover { text-decoration: none; }
+.kc-card__link:hover .kc-card__title { text-decoration: underline; }
+
+/* 使用者列：頭像不縮、名字讓步、日期與讚數不讓步（原站 ._0jl3Vq_avatar { flex-shrink:0 }、._0jl3Vq_meta { flex-shrink:0 }）*/
+.kc-user { display: flex; align-items: center; gap: var(--kc-space-8, .5rem); margin-block-start: .4rem; min-inline-size: 0; }
+.kc-user__avatar { flex: none; inline-size: 1.625rem; block-size: 1.625rem; border-radius: 50%; background: var(--kc-line, #d6e3ed); }
+.kc-user__info { flex: 1; display: flex; align-items: center; gap: .25rem; min-inline-size: 0; font-size: .78rem; }
+.kc-user__name { flex: 0 1 auto; }                     /* 名字可以讓步 */
+.kc-user__sep { flex: none; color: var(--kc-ink-2, #65717b); }
+.kc-user__pub { flex: 0 1 auto; color: var(--kc-ink-2, #65717b); }  /* 出版物名稱：讓步順位跟名字一樣 */
+.kc-user__meta { flex: none; margin-inline-start: auto; color: var(--kc-ink-2, #65717b); font-size: .72rem; white-space: nowrap; }
+
+/* ── 書卡（原站 .TJKRFq_book：白底、細框、圓角 md）── */
+.kc-book {
+  display: flex; gap: var(--kc-space-12, .75rem); align-items: stretch;
+  background: var(--kc-surface, #fff);
+  border: 1px solid var(--kc-line, #d6e3ed);
+  border-radius: var(--kc-radius-md, 10px);
+  overflow: hidden;
+  min-inline-size: 0;
+}
+.kc-book__cover { flex: none; inline-size: 5rem; background: var(--kc-surface-2, #f1f5f9); display: flex; align-items: center; justify-content: center; padding: 10px; }
+/* 書封本體：原站 .TmrkHG_shadow（-6px 6px 10px -2px）＋ 圓角 5px（draft cards 實測）*/
+.kc-book__cover-img, .card, [data-comp="card"] { display: flex; align-items: center; justify-content: center; inline-size: 3.25rem; block-size: 4.5rem; border-radius: 5px; background: var(--kc-surface, #fff); box-shadow: var(--kc-shadow-cover); font-size: 1.75rem; }
+.kc-book__main { flex: 1; min-inline-size: 0; padding: .8rem 1rem .8rem 0; display: flex; flex-direction: column; justify-content: center; gap: .25rem; }
+.kc-book__title { --lines: var(--kc-lines-book); font-weight: 700; color: var(--kc-ink, #2e2e2e); }
+.kc-book__summary { --lines: var(--kc-lines-summary); font-size: .85rem; color: var(--kc-ink-2, #65717b); }
+.kc-book__price { flex: none; font-size: .8rem; font-weight: 700; color: var(--kc-brand-ink, #0868ce); white-space: nowrap; }
+
+/* ── 窄卡（原站 .iiLVnq_*：emoji 在上、標題在下、白底圓角）── */
+.kc-tile {
+  background: var(--kc-surface, #fff);
+  border: 1px solid var(--kc-line, #d6e3ed);
+  border-radius: var(--kc-radius-md, 10px);
+  overflow: hidden;   /* emoji 區的上圓角交給卡片裁，不各畫各的 */
+  padding-block-end: .8rem;
+  min-inline-size: 0;
+  flex-direction: column;
+  gap: 0;
+}
+.kc-tile .kc-card__emoji { inline-size: 100%; block-size: 6rem; border-radius: 0; background: var(--kc-emoji-bg, #cfe5ff); }
+.kc-tile .kc-card__body { padding: .8rem .9rem 0; }
+.kc-tile .kc-card__title { font-size: 1rem; }
+
+/* ── 節錄（展開）── */
+.kc-excerpt { --lines: var(--kc-lines-excerpt); }
+
+/* ── 白底區塊 ── */
+.kc-panel { background: var(--kc-surface, #fff); border-radius: var(--kc-radius-lg, 14px); padding: var(--kc-space-24, 1.5rem); }
+
+/* ── 按鈕（探針槽位）── */
+.kc-btn, .btn, [data-comp="button"] {
+  border: 1px solid transparent;   /* 原站 .K3wmia_baseStyle { border: 1px solid #0000 } —— 主次按鈕同高 */
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .5rem 1rem;
+  border-radius: var(--kc-radius-full, 99rem);
+  background: var(--kc-brand-ink, #0868ce); color: var(--kc-on-brand, #fff);
+  font: inherit; font-size: .875rem; font-weight: 700;
+  cursor: pointer; text-decoration: none;
+}
+.kc-btn:hover { background: var(--kc-focus, #0656ac); text-decoration: none; }
+/* 次要按鈕：原站 .K3wmia_secondary（「PHP をもっとみる→」）—— 白底、1px --c-gray-500 框、膠囊 */
+.kc-btn--ghost, .btn { background: var(--kc-surface, #fff); color: var(--kc-ink, #2e2e2e); border: 1px solid var(--kc-line, #d6e3ed); }
+.kc-btn--ghost:hover { background: #f5fbff; }  /* --c-button-secondary-hover-bg 逐字 */

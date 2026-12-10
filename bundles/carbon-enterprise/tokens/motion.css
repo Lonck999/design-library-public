@@ -1,0 +1,135 @@
+/* ==========================================================
+   Carbon Enterprise — Motion
+
+   ⚠ 這套系統的動效原則是「快到幾乎沒有感覺」。
+
+     原站實測最常見的時長是 0.07s（70ms）與 0.24s。
+     70ms 是刻意的：企業工具的動效不該讓人等，
+     它只負責告訴你「狀態換了」，不負責表演。
+
+   ⚠ 兩條曲線分工明確，不要混用：
+
+     productive  cubic-bezier(0.2, 0, 0.38, 0.9)   介面操作、狀態切換
+     expressive  cubic-bezier(0.4, 0.14, 0.3, 1)   進場、離場、大面積移動
+   ========================================================== */
+
+:root {
+  --ease-productive: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --ease-expressive: cubic-bezier(0.4, 0.14, 0.3, 1);
+  --ease-entrance:   cubic-bezier(0, 0, 0.38, 0.9);
+  --ease-exit:       cubic-bezier(0.2, 0, 1, 0.9);
+
+  --dur-fast-01: 70ms;    /* 最常用：hover、背景色切換 */
+  --dur-fast-02: 110ms;
+  --dur-mod-01:  150ms;
+  --dur-mod-02:  240ms;   /* 第二常用：展開、面板 */
+  --dur-slow-01: 400ms;
+  --dur-slow-02: 700ms;
+}
+
+/* ==========================================================
+   1. 骨架載入 —— 原站真的在用的動畫
+
+   ⚠ 不是常見的左右掃光。它是「左右來回抹過去」：
+     transform-origin 在 28% 與 83% 兩個時間點換邊，
+     所以刷子回程時是從另一端收回來的。
+     照抄下來就對了，自己重寫幾乎一定做不出同樣的節奏。
+   ========================================================== */
+@keyframes ce-skeleton {
+  0%   { opacity: .3; transform: scaleX(0); transform-origin: left center; }
+  20%  { opacity: 1;  transform: scaleX(1); transform-origin: left center; }
+  28%  { transform: scaleX(1); transform-origin: right center; }
+  51%  { transform: scaleX(0); transform-origin: right center; }
+  58%  { transform: scaleX(0); transform-origin: right center; }
+  82%  { transform: scaleX(1); transform-origin: right center; }
+  83%  { transform: scaleX(1); transform-origin: left center; }
+  96%  { transform: scaleX(0); transform-origin: left center; }
+  100% { opacity: .3; transform: scaleX(0); transform-origin: left center; }
+}
+
+.ce-skeleton {
+  position: relative;
+  background: var(--color-layer);
+  overflow: hidden;
+  min-height: 1rem;
+}
+.ce-skeleton::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-layer-accent);
+  animation: ce-skeleton 3s ease-in-out infinite;
+}
+
+/* ==========================================================
+   2. 展開 / 收合
+
+   原站的 expand / collapse 是動 max-block-size，不是 height。
+   ⚠ 邏輯屬性在直書模式下才會正確 —— Carbon 全面用邏輯屬性，
+     這不是花俏，是為了 IBM 的多語系需求。
+   ========================================================== */
+@keyframes ce-expand {
+  0%   { max-block-size: 0; overflow-y: hidden; }
+  100% { max-block-size: 100vh; }
+}
+@keyframes ce-collapse {
+  0%   { max-block-size: 100vh; }
+  100% { max-block-size: 0; }
+}
+
+.ce-expand   { animation: ce-expand   var(--dur-mod-02) var(--ease-entrance); }
+.ce-collapse { animation: ce-collapse var(--dur-mod-02) var(--ease-exit); }
+
+/* ==========================================================
+   3. 進場
+
+   ⚠ 預設不掛動畫。
+     animation-fill-mode: backwards + paused 會讓元素永久停在
+     opacity: 0（KNOWN-ISSUES #5），所以由 JS 確認環境後
+     才加 .ce-motion-ready，另有 3 秒保險。
+
+   ⚠ 一定要有 fill-mode。缺 both 會在動畫前後露出原始值
+     （KNOWN-ISSUES #6，logo 輪播四個字疊在一起）。
+   ========================================================== */
+@keyframes ce-rise {
+  0%   { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.ce-motion-ready .ce-rise,
+.ce-motion-ready .ce-stagger > * {
+  animation: ce-rise var(--dur-mod-02) var(--ease-expressive) both;
+  animation-play-state: paused;
+}
+.ce-motion-ready .ce-stagger > *:nth-child(2) { animation-delay: 50ms; }
+.ce-motion-ready .ce-stagger > *:nth-child(3) { animation-delay: 100ms; }
+.ce-motion-ready .ce-stagger > *:nth-child(4) { animation-delay: 150ms; }
+.ce-motion-ready .ce-stagger > *:nth-child(5) { animation-delay: 200ms; }
+
+.ce-motion-ready .is-started .ce-rise,
+.ce-motion-ready .is-started.ce-rise,
+.ce-motion-ready .is-started .ce-stagger > *,
+.ce-motion-ready .is-started.ce-stagger > * { animation-play-state: running; }
+
+/* ==========================================================
+   4. 降級
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .ce-skeleton::before,
+  .ce-expand,
+  .ce-collapse { animation: none; }
+
+  .ce-motion-ready .ce-rise,
+  .ce-motion-ready .ce-stagger > * {
+    animation: none; opacity: 1; transform: none;
+  }
+}
+
+/* ==========================================================
+   ⚠ 不要做的事
+
+     ✗ transition: all .3s ease      —— 太慢，而且 all 會連 layout 一起動
+     ✗ 彈跳曲線（cubic-bezier 有超過 1 的 y）—— Carbon 不做彈跳
+     ✗ 對 box-shadow 做動畫          —— 這套系統本來就沒有陰影
+     ✗ 進場位移超過 16px             —— 企業介面不做大幅度移動
+   ========================================================== */

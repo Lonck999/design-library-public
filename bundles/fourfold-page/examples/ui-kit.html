@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fourfold Page — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  /* 這頁自己的排版輔助，不屬於系統 */
+  .kit-section { margin-block: var(--spacer); }
+  .kit-row { display: flex; flex-wrap: wrap; gap: var(--gutter); align-items: center; }
+  .kit-swatch { display: grid; gap: var(--quarter-shim); font-family: var(--font-sans); font-size: var(--xsmall); }
+  .kit-chip { block-size: 4rem; border-radius: var(--radius); border: thin solid var(--border-fade); }
+  .kit-note { font-family: var(--font-sans); font-size: var(--small); opacity: 0.85; }
+</style>
+</head>
+<body>
+<div class="ff-root">
+
+  <header class="ff-banner">
+    <div class="ff-banner__inner">
+      <a class="ff-banner__logo" href="#">Fourfold</a>
+      <div class="ff-banner__menu">
+        <button data-btn="outline xsmall" data-ff-theme-toggle>切換主題</button>
+      </div>
+      <nav class="ff-banner__nav" aria-label="Kit"><a href="home.html">← 範例首頁</a></nav>
+    </div>
+  </header>
+
+  <main class="ff-main ff-page-grid">
+    <div class="ff-block" style="--column: content;">
+      <h1>UI Kit</h1>
+      <p class="kit-note">🔴 這頁的預設狀態是<strong>淺色</strong>（<code>:root</code> 沒有任何 <code>data-theme</code>）。那正是使用者第一次打開頁面看到的樣子，也是最容易被漏驗的一輪。</p>
+
+      <!-- 色彩 -->
+      <section class="kit-section">
+        <h2>色彩</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--gutter);">
+          <div class="kit-swatch"><div class="kit-chip" style="background: var(--bg);"></div><span>--bg</span></div>
+          <div class="kit-swatch"><div class="kit-chip" style="background: var(--bg-raised);"></div><span>--bg-raised</span></div>
+          <div class="kit-swatch"><div class="kit-chip" style="background: var(--bg-sunken);"></div><span>--bg-sunken</span></div>
+          <div class="kit-swatch"><div class="kit-chip" style="background: var(--text);"></div><span>--text</span></div>
+          <div class="kit-swatch"><div class="kit-chip" style="background: var(--action);"></div><span>--action</span></div>
+          <div class="kit-swatch"><div class="kit-chip" style="background: var(--accent);"></div><span>--accent</span></div>
+          <div class="kit-swatch"><div class="kit-chip" style="background: var(--border);"></div><span>--border</span></div>
+        </div>
+        <p class="kit-note">兩個彩色色相差 135°，但飽和度與明度完全相同 —— 誰都不是主色。冷色標「可點」，暖色標「值得看」。</p>
+      </section>
+
+      <hr class="ff-rule">
+
+      <!-- 排版 -->
+      <section class="kit-section">
+        <h2>排版</h2>
+        <h1>H1 標題（無襯線）</h1>
+        <h2>H2 標題（無襯線）</h2>
+        <h3>H3 標題（無襯線）</h3>
+        <h4>H4 標題（無襯線）</h4>
+        <p>內文是襯線體。這個系統跟多數網站相反：標題無襯線、內文襯線，所以它讀起來像文章而不是產品官網。這裡有一個<a href="#">連結</a>，滑過去底線會變粗而不是變色。</p>
+        <blockquote>引言用襯線體 + 左側 accent 實線，字級等同 H3。</blockquote>
+        <p class="ff-small">--small 小字（無襯線）</p>
+        <p class="ff-xsmall">--xsmall 更小的 meta 字</p>
+        <p class="kit-note">字級全是 rem，而根字級本身是 <code>calc(1.25em + .5vw)</code> —— 拉動視窗寬度，整套排版會一起縮放。</p>
+      </section>
+
+      <hr class="ff-rule">
+
+      <!-- 按鈕 -->
+      <section class="kit-section">
+        <h2>按鈕</h2>
+        <div class="kit-row">
+          <button data-btn type="button">預設</button>
+          <button data-btn="cool" type="button">Cool</button>
+          <button data-btn="outline" type="button">Outline</button>
+          <button data-btn="ghost" type="button">Ghost</button>
+          <button data-btn="small" type="button">Small</button>
+          <button data-btn="xsmall" type="button">XSmall</button>
+          <button data-btn="outline small" type="button">Outline + Small</button>
+          <button data-btn type="button" disabled>Disabled</button>
+          <a data-btn="cool small" href="#">連結型</a>
+        </div>
+        <p class="kit-note">修飾子是空白分隔的屬性值（<code>data-btn="outline small"</code>），每個修飾子只覆蓋自己那幾個 <code>--btn-*</code> 變數，不重寫版面。</p>
+      </section>
+
+      <hr class="ff-rule">
+
+      <!-- 表單 -->
+      <section class="kit-section">
+        <h2>表單</h2>
+        <div style="display: grid; gap: var(--gutter); max-inline-size: 26rem;">
+          <div class="ff-field">
+            <label class="ff-field__label" for="kit-name">姓名</label>
+            <input class="ff-field__input" id="kit-name" type="text" placeholder="你的名字">
+          </div>
+          <div class="ff-field">
+            <label class="ff-field__label" for="kit-mail">Email</label>
+            <input class="ff-field__input" id="kit-mail" type="email" placeholder="you@example.com" aria-describedby="kit-mail-hint">
+            <span class="ff-field__hint" id="kit-mail-hint">只用來回信，不會訂閱任何東西。</span>
+          </div>
+          <div class="ff-field">
+            <label class="ff-field__label" for="kit-msg">訊息</label>
+            <textarea class="ff-field__input" id="kit-msg" rows="4" placeholder="想聊什麼？"></textarea>
+          </div>
+          <div><button data-btn type="submit">送出</button></div>
+        </div>
+      </section>
+
+      <hr class="ff-rule">
+
+      <!-- 標籤與卡片 -->
+      <section class="kit-section">
+        <h2>標籤</h2>
+        <div class="kit-row">
+          <span class="ff-tag">預設</span>
+          <span class="ff-tag ff-tag--accent">Accent</span>
+          <span class="ff-tag ff-tag--action">Action</span>
+        </div>
+
+        <h2 style="margin-top: var(--spacer);">卡片</h2>
+        <ul data-grid="cards">
+          <li>
+            <article class="ff-card">
+              <span class="ff-card__flag">文章</span>
+              <div class="ff-card__body">
+                <h3><a href="#">卡片內部也是具名格線</a></h3>
+                <p>角落的標籤用 <code>grid-area: type</code> 落位，不靠 absolute。</p>
+                <p class="ff-xsmall">範例日期 A</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="ff-card">
+              <span class="ff-card__flag">筆記</span>
+              <div class="ff-card__body">
+                <h3><a href="#">hover 是彈一下</a></h3>
+                <p>陰影轉場用回彈曲線 <code>cubic-bezier(.68,-.55,.265,1.55)</code>。</p>
+                <p class="ff-xsmall">範例日期 B</p>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <hr class="ff-rule">
+
+      <!-- 互動 -->
+      <section class="kit-section">
+        <h2>下拉面板</h2>
+        <div class="ff-dropdown-wrap" style="position: relative;">
+          <button data-btn="ghost small" aria-expanded="false" aria-controls="kit-dd" data-ff-dropdown="kit-dd">Services</button>
+          <ul class="ff-dropdown" id="kit-dd" hidden>
+            <li class="ff-dropdown__item"><a href="#">Design</a></li>
+            <li class="ff-dropdown__item"><a href="#">Development</a></li>
+            <li class="ff-dropdown__item"><a href="#">Training</a></li>
+          </ul>
+        </div>
+        <p class="kit-note">實測自原站的互動擷取：3px 實色粉框 + 直角 + 零內距。它是整個系統<strong>唯一</strong>用粗實框的元件，其餘全走光暈。</p>
+      </section>
+
+      <hr class="ff-rule">
+
+      <!-- 特徵 -->
+      <section class="kit-section">
+        <h2>特徵</h2>
+        <div class="kit-row">
+          <div class="ff-glow" style="padding: var(--gutter); border-radius: var(--radius);">.ff-glow 光暈</div>
+          <div class="ff-ring" style="padding: var(--gutter); border-radius: var(--radius);">.ff-ring 內描邊</div>
+          <div class="ff-rotate" style="padding: var(--gutter); background: var(--bg-raised); border-radius: var(--radius);">.ff-rotate</div>
+        </div>
+        <div class="ff-clip-left" style="margin-top: var(--gutter); background: var(--bg-sunken); padding: var(--gutter) var(--clip-space);">
+          .ff-clip-left 斜切角
+        </div>
+        <p class="kit-note">整站沒有一個往下投的黑影 —— 層次靠光暈與內描邊做，因為深底上黑影根本看不見。</p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="ff-footer ff-page-grid" style="padding-block: var(--spacer);">
+    <p style="--column: content;" class="kit-note">Fourfold Page — 拆解自 oddbird.net</p>
+  </footer>
+
+</div>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

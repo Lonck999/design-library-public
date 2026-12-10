@@ -1,0 +1,21 @@
+/* ══════════════════════════════════════════════════════════════
+   Paper Trail — 單一入口
+   拆解自 vic.gov.au（維多利亞州政府，Ripple 設計系統），擷取 2026-10-24。
+   風格分類 print-adaptive —— 第 1 份（1/2）
+
+   > 紙沒有滑鼠、沒有捲軸、沒有點擊。
+   > 螢幕上「藏起來等你點」的東西，在紙上要變成「攤開讓你讀」。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css          原站 --rpl-clr-* 逐字
+   2. tokens/scale.css           間距、圓角、字級、--pt-print-host
+   3. components/layout.css      基礎元素與版面（螢幕）
+   4. components/components.css  元件（螢幕）
+   5. components/print.css       🔴 本份識別度全在這裡：每個元件在紙上變成什麼
+   ══════════════════════════════════════════════════════════════ */
+
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("components/components.css");
+@import url("components/print.css");

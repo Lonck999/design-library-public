@@ -1,0 +1,67 @@
+/* ==========================================================
+   Omnira Tactical HUD — Spacing / Radius / Layout
+
+   🔴 本檔第二段（切角）是這套系統識別度的所在地。
+      色票與字級只是「像科技風」，
+      真正做出 HUD 感的是 --om-chamfer 那組切角。
+   ========================================================== */
+
+:root {
+  /* ---------- 間距 ----------
+     實測基數 4（信心 0.73–0.77，四頁一致），
+     尺標 [4,6,8,10,12,16,20,24,32,64,96]。 */
+  --om-space-1:  4px;
+  --om-space-2:  8px;
+  --om-space-3:  12px;
+  --om-space-4:  16px;
+  --om-space-5:  20px;
+  --om-space-6:  24px;
+  --om-space-8:  32px;
+  --om-space-16: 64px;
+  --om-space-24: 96px;
+
+  /* 實測 containerMaxWidth，四頁皆同 */
+  --om-container-max: 1400px;
+
+  /* ==========================================================
+     ---------- 🔴 切角（chamfer）----------
+
+     這是整套系統的核心。原站按鈕的 borderRadius 實測全部是
+     `svg-shape` —— 外框是一條 SVG path 疊在元件上，不是 CSS。
+
+     「VIEW WORKS」（138x44）的 path 讀出來是四角各斜切 6px；
+     「LET'S TALK」（103x36）切 4px。
+     推得比例：切角尺寸約等於 height / 7.3。
+
+     本 bundle 用 clip-path: polygon() 重現，零 JS、零額外 DOM。
+
+     ⚠ 描邊版本不能直接加 border —— clip-path 會把邊框一起削掉。
+       要用雙層偽元素做假描邊，見 components.css 的 .om-btn--outline。
+     ========================================================== */
+  --om-chamfer:    6px;   /* 高 40px 以上的元件 */
+  --om-chamfer-sm: 4px;   /* 高 36px 以下（標籤、小按鈕）*/
+
+  /* ---------- 圓角 ----------
+     🔴 實測 3792 個 border-radius: 0px，四頁一致
+        （about 2835、works 1222、contact 717）。
+        非零值只有 15 個 pill，全部是頭像與狀態圓點。
+
+        **在這套系統裡加圓角等於破壞識別**，哪怕 2px。 */
+  --om-radius: 0;
+  --om-radius-full: 9999px;   /* 唯一例外：頭像、狀態點 */
+
+  /* ---------- 陰影 ----------
+     🔴 原站實測 shadows 只有兩筆，而且**兩筆都是 Framer 編輯器工具列的**
+        （其中一筆是 `rgb(0,0,0) 0 0 0 1px inset`）。
+        這個站在設計上**沒有任何 box-shadow**。
+
+        層次全部靠透明白 + 1px 細線。
+        在純黑底上打陰影本來也看不見 —— 這是深色系統的物理限制，
+        不是設計偷懶。 */
+  --om-shadow: none;
+
+  /* ---------- 網格 ----------
+     實測 works 頁 grid-template-columns: repeat(3, minmax(50px, 1fr))，
+     斷點降為 2 再降 1。 */
+  --om-grid-gap: var(--om-space-6);
+}

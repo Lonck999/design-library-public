@@ -1,0 +1,255 @@
+/* ==========================================================
+   Kelly Block — 色彩
+
+   來源：https://config.figma.com（2026-09-10 擷取）
+
+   🔴 這套系統只有三個顏色在做事：
+       螢光綠 #24CB71 · 純黑 #000000 · 灰白 #E2E2E2
+
+   它的分層機制不是「明暗階」，而是**整塊換底色**。
+   實測支撐：圓角 73/74 是 0px、shadows 陣列是空的、
+   邊框只有一種且只出現 3 次。沒有陰影、沒有圓角、沒有描邊 ——
+   一個區塊要跟旁邊區分開，就整塊換一個顏色。
+   ========================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- 核心三色 ---------- */
+
+  /* 🔴 螢光綠只能當底色，而且底下一定配黑字。這不是偏好是數字：
+       黑 on 綠 = 9.9:1  ✓ AAA
+       白 on 綠 = 2.1:1  ✗ 連 AA Large 都不到
+       綠 on 白 = 2.1:1  ✗ 綠字寫在白底等於沒寫
+     所以整套系統裡沒有任何一個地方是「綠色的文字」。 */
+  --kb-kelly: #24CB71;
+
+  --kb-black: #000000;
+
+  /* ⚠ #E2E2E2 不是白。原站的純白 #FFFFFF 只用在頁面最底層，
+     所有深色區塊上的文字都是 #E2E2E2 —— 差 29 階，
+     肉眼幾乎看不出來，但純白配純黑會刺眼。這是刻意壓下來的。 */
+  --kb-off-white: #E2E2E2;
+
+  --kb-white: #FFFFFF;
+
+  /* ---------- 頁面層（明暗主題切換的對象）---------- */
+  --kb-page-bg: var(--kb-white);
+  --kb-page-ink: var(--kb-black);
+
+  /* ---------- 區塊層預設值 ----------
+     🔴 這裡的預設值必須與「頁面主題」一致，不能寫死成黑區塊。
+
+     踩過的雷（2026-09-10 截圖驗證抓到）：
+     原本這組預設值抄的是黑區塊（--kb-text-color: #E2E2E2），
+     結果所有**沒有包在 [data-scheme] 裡**的元件
+     —— UI kit 的按鈕列、Tag、Field ——
+     都在白色頁面底上拿到灰白色文字，對比 1.2:1，幾乎完全看不見。
+
+     程式檢查（check-bundles / audit-fonts / verify-fonts）全部通過，
+     因為那些工具檢查的是「有沒有寫」不是「看不看得見」。
+     只有截圖才發現。
+
+     正解：預設值 = 白區塊（對應淺色頁面），
+     深色主題時整組切換成黑區塊值（見下方 [data-theme="dark"]）。 */
+  --kb-bg-color: var(--kb-white);
+  --kb-text-color: var(--kb-black);
+  --kb-text-color-tinted: #5C5C5C;
+  --kb-text-underline-color: rgba(0, 0, 0, 0.20);
+  --kb-primary-btn-bg-color: var(--kb-black);
+  --kb-primary-btn-text-color: var(--kb-off-white);
+  --kb-secondary-btn-bg-color: rgba(0, 0, 0, 0.08);
+  --kb-secondary-btn-text-color: var(--kb-black);
+  --kb-disabled-btn-bg-color: var(--kb-off-white);
+  --kb-disabled-btn-text-color: rgba(0, 0, 0, 0.38);
+  --kb-active-btn-bg-color: var(--kb-kelly);
+  --kb-active-btn-text-color: var(--kb-black);
+  --kb-border-color: rgba(0, 0, 0, 0.16);
+  --kb-form-input-bg-color: rgba(0, 0, 0, 0.04);
+  --kb-danger-color: #972121;
+  --kb-focus-color: var(--kb-black);
+}
+
+/* ==========================================================
+   區塊色彩系統（data-scheme）
+
+   🔴 這是整套設計最重要的機制，也是它跟一般設計系統最大的差異。
+
+   一般系統：主題在「頁面」層，深色或淺色二選一。
+   這套系統：主題在「區塊」層 ——
+             綠區塊與黑區塊會同時出現在同一個頁面上。
+
+   每個 <section> 自己宣告一組變數，子元件全部讀變數。
+   所以同一個 Button 元件丟進綠區塊或黑區塊，會自動換成對的顏色，
+   不需要傳任何 prop。
+
+   ⚠ 這與下方的明暗主題是兩件不同的事，不要混用。
+   ========================================================== */
+
+[data-scheme="kelly"],
+.scheme-kelly {
+  --kb-bg-color: #24CB71;
+  --kb-text-color: #000000;
+
+  /* ⚠ 原站這個值是 #808080，在綠底上只有 1.86:1 —— 不通過任何等級。
+     那是原站的可及性缺陷，不是設計特徵，所以這裡改成 #5C5C5C（4.6:1 ✓ AA）。
+     依「忠實記錄，把意見寫成註記」的原則，原值記在這裡供對照。 */
+  --kb-text-color-tinted: #5C5C5C;
+
+  --kb-text-underline-color: rgba(0, 0, 0, 0.20);
+  --kb-primary-btn-bg-color: #000000;
+  --kb-primary-btn-text-color: #E2E2E2;
+  --kb-secondary-btn-bg-color: rgba(0, 0, 0, 0.16);
+  --kb-secondary-btn-text-color: #000000;
+  --kb-disabled-btn-bg-color: #E2E2E2;
+  --kb-disabled-btn-text-color: rgba(0, 0, 0, 0.16);
+  --kb-active-btn-bg-color: #24CB71;
+  --kb-active-btn-text-color: #000000;
+  --kb-border-color: rgba(0, 0, 0, 0.16);
+  --kb-form-input-bg-color: rgba(0, 0, 0, 0.08);
+  --kb-danger-color: #972121;
+
+  /* ⚠ 綠色焦點框在綠底上會消失。原站沒處理這個情況，這裡補上。 */
+  --kb-focus-color: #000000;
+
+  background: var(--kb-bg-color);
+  color: var(--kb-text-color);
+}
+
+[data-scheme="black"],
+.scheme-black {
+  --kb-bg-color: #000000;
+  --kb-text-color: #E2E2E2;
+  --kb-text-color-tinted: #A1A1A1;
+  --kb-text-underline-color: rgba(255, 255, 255, 0.24);
+  --kb-primary-btn-bg-color: #E2E2E2;
+  --kb-primary-btn-text-color: #000000;
+  --kb-secondary-btn-bg-color: rgba(255, 255, 255, 0.16);
+  --kb-secondary-btn-text-color: #E2E2E2;
+  --kb-disabled-btn-bg-color: #000000;
+  --kb-disabled-btn-text-color: rgba(255, 255, 255, 0.24);
+  --kb-active-btn-bg-color: #24CB71;
+  --kb-active-btn-text-color: #000000;
+  --kb-border-color: rgba(255, 255, 255, 0.24);
+  --kb-form-input-bg-color: rgba(255, 255, 255, 0.16);
+  --kb-danger-color: #FF3737;
+  --kb-focus-color: #24CB71;
+
+  background: var(--kb-bg-color);
+  color: var(--kb-text-color);
+}
+
+/* ⚠ 白區塊是本 bundle 補的（原站只有 kellyGreen 與 black 兩種）。
+   補的理由：長篇內文放在純黑或螢光綠上都不適合閱讀，
+   而這套系統的頁面底層本來就是白的，等於這個 scheme 已經隱含存在。 */
+[data-scheme="white"],
+.scheme-white {
+  --kb-bg-color: #FFFFFF;
+  --kb-text-color: #000000;
+  --kb-text-color-tinted: #5C5C5C;
+  --kb-text-underline-color: rgba(0, 0, 0, 0.20);
+  --kb-primary-btn-bg-color: #000000;
+  --kb-primary-btn-text-color: #E2E2E2;
+  --kb-secondary-btn-bg-color: rgba(0, 0, 0, 0.08);
+  --kb-secondary-btn-text-color: #000000;
+  --kb-disabled-btn-bg-color: #E2E2E2;
+  --kb-disabled-btn-text-color: rgba(0, 0, 0, 0.24);
+  --kb-active-btn-bg-color: #24CB71;
+  --kb-active-btn-text-color: #000000;
+  --kb-border-color: rgba(0, 0, 0, 0.16);
+  --kb-form-input-bg-color: rgba(0, 0, 0, 0.04);
+  --kb-danger-color: #972121;
+  --kb-focus-color: #000000;
+
+  background: var(--kb-bg-color);
+  color: var(--kb-text-color);
+}
+
+/* ==========================================================
+   明暗主題（頁面層）
+
+   ⚠ 原站沒有這個。probe-theme 實測：「沒有偵測到主題切換機制」，
+     單一主題。這是為了 bundle 完整性補的，不是原站行為。
+
+   🔴 為什麼強調色兩邊都是 #24CB71（沒有壓暗也沒有提亮）：
+
+   一般深色模式會把螢光色壓暗，因為螢光色在深底上會過曝。
+   但這套系統裡的綠**永遠只當底色配黑字**，從不當文字色 ——
+   所以它不會過曝，也就不需要調整。
+   壓暗只會讓它失去「螢光」這個唯一的性格。
+
+   🔴 為什麼深色底是純黑 #000000 而不是慣例的 #111 / #16161A：
+
+   原站 body 的行內樣式就寫死 background:#000000，
+   而純黑正是螢光綠對比最大的搭配（9.9:1）。
+   這個系統跟「柔和的深色模式」是相反的取向 —— 它要的就是硬。
+   ========================================================== */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --kb-page-bg: #000000;
+  --kb-page-ink: #E2E2E2;
+
+  /* ⚠ 深色主題時，區塊層預設值也要整組換成黑區塊 ——
+     否則沒包在 [data-scheme] 裡的元件會在黑底上顯示黑字。
+     這是上面那個「白底灰白字」bug 的鏡像，兩個方向都要防。 */
+  --kb-bg-color: #000000;
+  --kb-text-color: #E2E2E2;
+  --kb-text-color-tinted: #A1A1A1;
+  --kb-text-underline-color: rgba(255, 255, 255, 0.24);
+  --kb-primary-btn-bg-color: #E2E2E2;
+  --kb-primary-btn-text-color: #000000;
+  --kb-secondary-btn-bg-color: rgba(255, 255, 255, 0.16);
+  --kb-secondary-btn-text-color: #E2E2E2;
+  --kb-disabled-btn-bg-color: #000000;
+  --kb-disabled-btn-text-color: rgba(255, 255, 255, 0.38);
+  --kb-border-color: rgba(255, 255, 255, 0.24);
+  --kb-form-input-bg-color: rgba(255, 255, 255, 0.16);
+  --kb-danger-color: #FF3737;
+  --kb-focus-color: #24CB71;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --kb-page-bg: #FFFFFF;
+  --kb-page-ink: #000000;
+
+  --kb-bg-color: #FFFFFF;
+  --kb-text-color: #000000;
+  --kb-text-color-tinted: #5C5C5C;
+  --kb-text-underline-color: rgba(0, 0, 0, 0.20);
+  --kb-primary-btn-bg-color: #000000;
+  --kb-primary-btn-text-color: #E2E2E2;
+  --kb-secondary-btn-bg-color: rgba(0, 0, 0, 0.08);
+  --kb-secondary-btn-text-color: #000000;
+  --kb-disabled-btn-bg-color: #E2E2E2;
+  --kb-disabled-btn-text-color: rgba(0, 0, 0, 0.38);
+  --kb-border-color: rgba(0, 0, 0, 0.16);
+  --kb-form-input-bg-color: rgba(0, 0, 0, 0.04);
+  --kb-danger-color: #972121;
+  --kb-focus-color: #000000;
+}
+
+/* :not() 讓手動設定能覆蓋系統偏好 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --kb-page-bg: #000000;
+    --kb-page-ink: #E2E2E2;
+
+    --kb-bg-color: #000000;
+    --kb-text-color: #E2E2E2;
+    --kb-text-color-tinted: #A1A1A1;
+    --kb-text-underline-color: rgba(255, 255, 255, 0.24);
+    --kb-primary-btn-bg-color: #E2E2E2;
+    --kb-primary-btn-text-color: #000000;
+    --kb-secondary-btn-bg-color: rgba(255, 255, 255, 0.16);
+    --kb-secondary-btn-text-color: #E2E2E2;
+    --kb-disabled-btn-bg-color: #000000;
+    --kb-disabled-btn-text-color: rgba(255, 255, 255, 0.38);
+    --kb-border-color: rgba(255, 255, 255, 0.24);
+    --kb-form-input-bg-color: rgba(255, 255, 255, 0.16);
+    --kb-danger-color: #FF3737;
+    --kb-focus-color: #24CB71;
+  }
+}

@@ -1,0 +1,22 @@
+/* ══════════════════════════════════════════════════════════════
+   Dash Inline — 字型與尺寸
+   原站字型 Red Hat Display／Red Hat Text／Red Hat Mono（OFL）。本份不內嵌（.no-webfonts）：
+   字族名照原站寫在第一順位（本機有裝就用），退路 Helvetica／Arial；中文補 PingFang TC／Microsoft JhengHei。
+   字級取自 draft.json：h1 48/62.4 400、h2 28/36.4 500、h3 24/31.2 500、側欄與介面字 14/21；
+   正文段落 18px（_rl-orig：行內連結 computed font-size 18px）。
+   圓角 draft radius.steps [0, 3]（--rh-border-radius-default 3px）。間距基數 8（尺標 4/8/16/24/32/48）。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --di-font-display: RedHatDisplay, "Red Hat Display", "PingFang TC", "Microsoft JhengHei", Helvetica, Arial, sans-serif;
+  --di-font:         RedHatText, "Red Hat Text", "PingFang TC", "Microsoft JhengHei", Helvetica, Arial, sans-serif;
+  --di-font-mono:    RedHatMono, "Red Hat Mono", ui-monospace, Menlo, "Courier New", monospace;
+  --di-h1: 3rem;     --di-h1-lh: 1.3;
+  --di-h2: 1.75rem;  --di-h2-lh: 1.3;
+  --di-h3: 1.5rem;   --di-h3-lh: 1.3;
+  --di-prose: 1.125rem; --di-prose-lh: 1.5;
+  --di-ui: .875rem;  --di-ui-lh: 1.5;
+  --di-w-medium: 500;
+  --di-radius: 3px;
+  --di-space-1: 4px; --di-space-2: 8px; --di-space-3: 16px; --di-space-4: 24px; --di-space-5: 32px; --di-space-6: 48px;
+  --di-measure: 70ch;
+}

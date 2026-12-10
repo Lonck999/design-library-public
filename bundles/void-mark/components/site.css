@@ -1,0 +1,165 @@
+/* ══════════════════════════════════════════════════════════════
+   Void Mark — 元件
+   🔴 本檔 0 處宣告 line-through、0 處寫作廢的透明度；作廢一律掛 .vm-void（tokens/void.css）。
+   數值來自 _ds-orig-2026-12-06.mjs 量原站 computed（1280 寬，首頁＋product 頁），1rem ＝ 10px（原站 html font-size 62.5%）。
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 62.5%; }
+body {
+  margin: 0;
+  font-family: var(--vm-font);
+  font-size: 1.6rem;              /* 原站 body 16px／28.8px／.6px */
+  line-height: 1.8;
+  letter-spacing: .06rem;
+}
+h1, h2, h3 { margin: 0; font-weight: 400; color: rgb(var(--vm-fg)); letter-spacing: .06rem; }
+h1 { font-size: 4rem; line-height: 1.3; }       /* 原站 .product__title h1 40px／52px */
+h2 { font-size: 4rem; line-height: 1.3; }       /* 原站首頁 h2 40px／52px */
+h3 { font-size: 1.3rem; line-height: 1.3; }     /* 原站 .card__heading 13px／16.9px */
+p { margin: 0; }
+a { color: inherit; }
+
+.vm-page-width { max-width: var(--vm-page-width); margin: 0 auto; padding: 0 1.5rem; }
+@media (min-width: 750px) { .vm-page-width { padding: 0 var(--vm-gutter); } }
+
+/* 公告列與頁首 */
+.vm-announce { text-align: center; font-size: 1.3rem; letter-spacing: .1rem; padding: 1rem 0; border-bottom: 1px solid rgb(var(--vm-fg) / var(--vm-line-alpha)); }
+.vm-header { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: 2rem; border-bottom: 1px solid rgb(var(--vm-fg) / var(--vm-line-alpha)); }
+.vm-logo { font-size: 2.4rem; color: rgb(var(--vm-fg)); text-decoration: none; letter-spacing: .1rem; }
+.vm-nav { display: flex; flex-wrap: wrap; gap: 0; }
+.vm-nav a { padding: 1.2rem; font-size: 1.4rem; line-height: 1.3; text-decoration: none; }      /* 原站 .header__menu-item 14px、padding 12px */
+.vm-nav a:hover { text-decoration: underline; text-underline-offset: .3rem; color: rgb(var(--vm-fg)); }
+/* 頁首圖示（原站 .header__icon 44×44；hover 圖示放大 .header__icon:hover .icon { transform: scale(1.07) }）*/
+.vm-header__icons { display: flex; }
+.vm-header__icon { display: grid; place-items: center; width: 4.4rem; height: 4.4rem; color: rgb(var(--vm-fg)); }
+.vm-icon { width: 2rem; height: 2rem; transition: transform .1s ease; }
+.vm-header__icon[aria-label="Cart"] .vm-icon { width: 4rem; height: 4rem; }
+.vm-header__icon:hover .vm-icon { transform: scale(1.07); }
+@media (prefers-reduced-motion: reduce) { .vm-icon { transition: none; } }
+
+.vm-section { padding-block: 3.6rem; }
+.vm-section__head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 3rem; }
+.vm-lede { max-width: 62ch; }
+
+/* 商品卡（原站 .card--standard：圖框 #F3F3F3、0 圓角；徽章貼左下）*/
+.vm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 2.4rem .8rem; list-style: none; margin: 0; padding: 0; }
+.vm-card { position: relative; }
+.vm-card__media { position: relative; aspect-ratio: 1; background-color: rgb(var(--vm-bg)); display: grid; place-items: center; overflow: hidden; }
+.vm-card__shape { width: 46%; aspect-ratio: 1 / 1.1; border-radius: 1.2rem 1.2rem .4rem .4rem; background: rgb(var(--vm-fg) / .12); }
+.vm-card__badge { position: absolute; left: 1rem; bottom: 1rem; }
+.vm-card__info { padding-top: 1.3rem; }
+.vm-card__heading { margin-bottom: .4rem; }
+.vm-card__heading a { text-decoration: none; }
+.vm-card__heading a:hover { text-decoration: underline; text-underline-offset: .3rem; }
+
+/* 徽章（原站 .badge：12px、ls 1px、line-height 1、padding 5 13 6、圓角 40px、1px 框 fg .1）*/
+.vm-badge {
+  display: inline-block;
+  padding: .5rem 1.3rem .6rem;
+  border: 1px solid rgb(var(--vm-badge-fg) / .1);
+  border-radius: var(--vm-radius-pill);
+  background-color: rgb(var(--vm-badge-bg));
+  color: rgb(var(--vm-badge-fg));
+  font-size: 1.2rem;
+  line-height: 1;
+  letter-spacing: .1rem;
+}
+
+/* 價格（原站 .price：卡片內舊價 13px、現價 16px；product 頁舊價 16px、現價 18px，ls 1px／1.3px）*/
+.vm-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1rem; color: rgb(var(--vm-fg)); letter-spacing: .1rem; line-height: 1.5; }
+.vm-price__was { font-size: 1.3rem; }
+.vm-price__now { font-size: 1.6rem; }
+.vm-price--lg { letter-spacing: .13rem; }
+.vm-price--lg .vm-price__was { font-size: 1.6rem; }
+.vm-price--lg .vm-price__now { font-size: 1.8rem; }
+
+/* 商品頁 */
+.vm-product { display: grid; gap: 4rem; grid-template-columns: 1fr; }
+@media (min-width: 750px) { .vm-product { grid-template-columns: 1.5fr 1fr; } }
+.vm-product__media { aspect-ratio: 1; display: grid; place-items: center; }
+.vm-product__info { display: grid; gap: 1.6rem; align-content: start; }
+
+/* 規格選擇（原站 .product-form__input--pill）：input 藏起來、label 是 pill */
+.vm-picker { border: 0; margin: 0; padding: 0; min-width: 0; }
+.vm-picker__label { padding: 0 .2rem 0 0; font-size: 1.3rem; letter-spacing: .04rem; line-height: 1.5; color: rgb(var(--vm-fg) / .75); }
+.vm-picker__label output { color: rgb(var(--vm-fg)); }
+.vm-pill-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.vm-pill {
+  position: relative;
+  display: inline-block;
+  margin: .7rem .5rem .2rem 0;
+  padding: 1rem 2rem;
+  border: 1px solid rgb(var(--vm-fg) / var(--vm-pill-border-alpha));
+  border-radius: var(--vm-radius-pill);
+  background-color: rgb(var(--vm-bg));
+  color: rgb(var(--vm-fg));
+  font-size: 1.4rem;
+  line-height: 1;
+  letter-spacing: .1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .1s ease;
+}
+.vm-pill:hover { border-color: rgb(var(--vm-fg)); }
+.vm-pill-input:checked + .vm-pill { background-color: rgb(var(--vm-fg)); color: rgb(var(--vm-bg)); }
+.vm-pill-input:focus-visible + .vm-pill { box-shadow: 0 0 0 .3rem rgb(var(--vm-bg)), 0 0 0 .5rem rgb(var(--vm-fg) / .55); }   /* 原站同值 */
+
+/* 按鈕（原站 .button：15px、ls 1px、min-height 47、padding 0 30、0 圓角；框用 ::after 的 box-shadow 畫 1px）*/
+.vm-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.7rem;
+  min-width: 12rem;
+  padding: 0 3rem;
+  border: 0;
+  border-radius: 0;
+  background-color: rgb(var(--vm-button));
+  color: rgb(var(--vm-button-text));
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: .1rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+.vm-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgb(var(--vm-button));
+  transition: box-shadow .1s ease;
+}
+.vm-button:hover::after { box-shadow: 0 0 0 2px rgb(var(--vm-button)); }
+.vm-button:focus-visible { outline: 2px solid rgb(var(--vm-fg) / .5); outline-offset: .3rem; box-shadow: 0 0 0 .3rem rgb(var(--vm-bg)), 0 0 .5rem .4rem rgb(var(--vm-fg) / .3); }   /* 原站 --focused-base-outline／box-shadow */
+.vm-button--secondary { background-color: rgb(var(--vm-bg)); color: rgb(var(--vm-fg)); }
+.vm-button--secondary::after { box-shadow: 0 0 0 1px rgb(var(--vm-fg)); }
+/* 售完的「Sold out」鈕：原站是 disabled 的次要鈕（白底黑字、opacity .5），不畫刪除線 —— 按鈕說的是動作做不了，不是值作廢 */
+.vm-button:disabled { cursor: not-allowed; opacity: .5; }
+.vm-button:disabled::after { box-shadow: 0 0 0 1px rgb(var(--vm-fg)); }
+.vm-status { min-height: 2.4rem; font-size: 1.3rem; }
+
+/* 規則表 */
+.vm-table { width: 100%; border-collapse: collapse; font-size: 1.4rem; line-height: 1.5; }
+.vm-table th, .vm-table td { text-align: left; padding: 1rem 1.2rem; border-bottom: 1px solid rgb(var(--vm-fg) / var(--vm-line-alpha)); vertical-align: top; }
+.vm-table th { font-weight: 400; color: rgb(var(--vm-fg)); }
+.vm-table code { font-size: 1.25rem; }
+/* position: relative 不能省：格子裡的 .vm-vh 是 absolute，沒有定位祖先就以整頁為包含塊、逃出捲動框，390 寬把頁面撐到 586（主張 V13 第一輪紅）*/
+.vm-scroll { position: relative; overflow-x: auto; }
+.vm-scroll .vm-table { min-width: 64rem; }
+
+.vm-footer { padding-block: 3.6rem; border-top: 1px solid rgb(var(--vm-fg) / var(--vm-line-alpha)); font-size: 1.3rem; }
+
+/* 高對比：選取用框，不用 text-decoration（避開原站「售完＋已選取」底線被刪除線蓋掉）*/
+@media (forced-colors: active) {
+  .vm-pill { border-color: ButtonText; }
+  .vm-pill-input:checked + .vm-pill { border: 3px solid Highlight; padding: .8rem 1.8rem; }
+  .vm-pill-input:focus-visible + .vm-pill { outline: 2px solid Highlight; outline-offset: 2px; }
+  /* 圖框的 #F3F3F3 底在高對比下塌成 Canvas ⇒ 圖片區沒有邊界；補系統色框（卡片本體沿用原站：沒有框）*/
+  .vm-card__media, .vm-product__media { border: 1px solid CanvasText; }
+  .vm-button::after { box-shadow: none; }
+  .vm-button { border: 1px solid ButtonText; }
+  .vm-button:disabled { border-color: GrayText; color: GrayText; opacity: 1; }
+}

@@ -1,0 +1,39 @@
+/* ══════════════════════════════════════════════════════════════
+   Device Rule — 🔴 本份識別度：線寬的單位是「裝置像素」，不是 CSS px
+   拆解自 linear.app，擷取 2026-11-17。風格分類 device-hairline —— 第 1 份。
+
+   原站（captures/linear-hairline，static.linear.app 的樣式表）：
+     :root { --border-hairline: 1px }
+     @media only screen and ((min-device-pixel-ratio:2) or (min-resolution:192dpi)) { :root { --border-hairline: .5px } }
+     var(--border-hairline) 被引用 92 次；字面 .5px 只剩 3 處漏網。
+
+   ── 為什麼要一個 token，而不是直接寫 .5px ──────────────────────
+   Chrome 157 實測（scripts/_dr-snap-2026-11-17.mjs、_dr-claims-2026-11-17.mjs ②⑤⑥）：
+     · **border-width** 會被進位到整數裝置像素：字面 .5px 在 DPR1 變 1px、DPR3 變 .333px —— 只用在「邊框」時，Chrome 裡寫字面值也對
+     · 🔴 **inset／padding 的 computed 值不進位**，畫的時候盒子邊緣再吸附到像素格 ⇒ 結果跟盒子落在哪個小數位置有關：
+         DPR1：內層底色滑進框線那一排（例頁框線色從 45 變 60）
+         DPR3：框線與內層底色之間露出一排頁底（8,9,10）——看起來像雙線
+         哪幾個小數位置會中跟盒子的絕對座標有關（例頁 DPR1 中 +.25／+.5，_dr-snap 中 +.5／+.75），四個位置量過才算數
+     · 🔴 **box-shadow 的 spread 完全不吸附**：DPR1 下 .5px 畫成半透明糊邊（白環只到 176，1px 是 255）
+   ⇒ 這個 token 真正保護的是「拿線寬去算位置」的那些地方（內層面板 inset、漸層環 padding、頭像 box-shadow 環）；
+     邊框也一律吃 token，是為了「全庫只有一個髮絲線的名字」，不是因為 Chrome 需要。
+   ⚠ 只量了 Chrome。Safari／Firefox 對 <1 裝置像素邊框怎麼處理，本份**沒有量**。
+
+   ── 本份比原站多一階（背離原站，README 註明）───────────────────
+   原站只有 2dppx 一階 ⇒ DPR3 時 inset .5px ＝ 1.5 裝置像素（實測 _dr-orig-3.json：initiativesBox ::before inset 0.5px），
+   就是上面那個「露出一排頁底」的情況。本份加 3dppx 一階 ⇒ 1、2、3 倍螢幕、四個小數位置都是剛好 1 排（_dr-claims ⑤）。
+
+   ── 兩種線重（原站也是兩種：DPR2 下 294 邊是 1 裝置像素、104 邊是 2 裝置像素）──
+     --dr-hairline   1 個裝置像素：卡片、面板、分隔線、控制項外框
+     --dr-rule       1 個 CSS px：頁首底線、區塊分界（DPR 越高越粗，刻意）
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --dr-hairline: 1px;
+  --dr-rule: 1px;
+}
+@media (min-resolution: 2dppx) {
+  :root { --dr-hairline: .5px; }
+}
+@media (min-resolution: 3dppx) {
+  :root { --dr-hairline: calc(1px / 3); }
+}

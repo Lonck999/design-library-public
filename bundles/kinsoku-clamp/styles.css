@@ -1,0 +1,21 @@
+/* ══════════════════════════════════════════════════════════════
+   Kinsoku Clamp — 單一入口
+   拆解自 zenn.dev（Classmethod 的技術分享社群，Next.js ＋ CSS Modules），擷取 2026-10-27。
+   風格分類 overflow-truncated —— 第 2 份（2/2）
+
+   > 中文、日文沒有空白可以斷。
+   > 截在哪由行盒和禁則決定；作者要管的是行數、行高、跟夾在中間的那串英文。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css          淺藍頁底、白卡、文字用的藍改深一階過 AA
+   2. tokens/scale.css           圓角、:lang 字型堆疊、🔴 行數 token（--kc-lines-*）
+   3. components/layout.css      🔴 :lang(ja)／:lang(zh-Hant) 分派行高與字型、line-break: strict
+   4. components/truncate.css    🔴 本份識別度：N×1lh 截斷高度、標題夾英文的斷法、容器查詢加行數
+   5. components/components.css  元件只宣告內容角色（--lines），不寫數字
+   ══════════════════════════════════════════════════════════════ */
+
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("components/truncate.css");
+@import url("components/components.css");

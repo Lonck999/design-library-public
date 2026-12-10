@@ -1,0 +1,205 @@
+/* ============================================================
+   Layer Ladder — 尺度 token
+   拆解自 webawesome.com（2026-09-19 擷取）
+
+   🔴 這一份的識別特徵：**每條尺度只有一個旋鈕**
+
+   間距、字級、圓角、陰影、邊框寬度，每一條都長這樣：
+
+       {軸}-scale        ← 唯一的旋鈕（無單位倍率）
+       {軸}-3xs … 4xl    ← 全部由旋鈕乘出來
+
+   所以整份 UI 的鬆緊、字級大小、圓角程度，
+   各自只要改一個數字，整組跟著等比縮放，
+   **不必動任何一個具體的 rem 值**。
+
+   ⚠ 對比第 1 份 cascade-layered（layer-cascade / daisyui）：
+   那份的旋鈕是 --depth / --noise（控「效果強弱」，0 或 1）；
+   這份的旋鈕是 --*-scale（控「尺寸倍率」，任意正數）。
+   兩者都是「數字旋鈕」，但一個開關效果、一個縮放尺度。
+
+   ============================================================
+   🔴 字級用連乘而不是查表
+
+   原站字級不是列舉出來的，是從 m 開始往兩邊各乘／除 1.125：
+
+       m  = 1rem * scale
+       l  = m * 1.125 * 1.125
+       xl = l * 1.125 * 1.125
+       s  = m / 1.125
+       xs = s / 1.125
+
+   每階是 1.125²（約 1.266 倍），並用 round(…, 1px) 對齊像素。
+   原站原文用了 CSS 的 round() 函式（已查證 themes/default.css），
+   本 bundle 保留，並在 @supports 裡提供不支援時的降級。
+
+   ⚠ 這代表「字級尺標」不是一組值，而是一個等比數列的參數。
+   DESIGN.md 的 schema 只能記結果（16px / 20px / 25px…），
+   記不住「它們是 1.125² 連乘出來的」——這是要看這裡才知道的事。
+   ============================================================ */
+
+@layer ll.theme-dimension {
+  :where(:root) {
+    /* ---- 唯一的五個旋鈕 ----
+       改這五個數字就能整體縮放，不必碰下面任何一階。 */
+    --ll-space-scale: 1;
+    --ll-font-size-scale: 1;
+    --ll-border-radius-scale: 1;
+    --ll-border-width-scale: 1;
+    --ll-shadow-scale: 1;
+
+    /* ---- 間距：0.125rem 起跳的等差＋等比混合階 ---- */
+    --ll-space-3xs: calc(var(--ll-space-scale) * 0.125rem);
+    --ll-space-2xs: calc(var(--ll-space-scale) * 0.25rem);
+    --ll-space-xs:  calc(var(--ll-space-scale) * 0.5rem);
+    --ll-space-s:   calc(var(--ll-space-scale) * 0.75rem);
+    --ll-space-m:   calc(var(--ll-space-scale) * 1rem);
+    --ll-space-l:   calc(var(--ll-space-scale) * 1.5rem);
+    --ll-space-xl:  calc(var(--ll-space-scale) * 2rem);
+    --ll-space-2xl: calc(var(--ll-space-scale) * 2.5rem);
+    --ll-space-3xl: calc(var(--ll-space-scale) * 3rem);
+    --ll-space-4xl: calc(var(--ll-space-scale) * 4rem);
+
+    /* ---- 字級：從 m 往兩邊 1.125² 連乘 ----
+       🔴 注意宣告順序：s 依賴 m、xs 依賴 s，
+       CSS 變數允許先用後定義（解析在使用時才發生），
+       但為了可讀性仍按依賴順序排。 */
+    --ll-font-size-m:  calc(1rem * var(--ll-font-size-scale));
+    --ll-font-size-s:  round(calc(var(--ll-font-size-m) / 1.125), 1px);
+    --ll-font-size-xs: round(calc(var(--ll-font-size-s) / 1.125), 1px);
+    --ll-font-size-2xs: round(calc(var(--ll-font-size-xs) / 1.125), 1px);
+    --ll-font-size-l:  round(calc(var(--ll-font-size-m) * 1.125 * 1.125), 1px);
+    --ll-font-size-xl: round(calc(var(--ll-font-size-l) * 1.125 * 1.125), 1px);
+    --ll-font-size-2xl: round(calc(var(--ll-font-size-xl) * 1.125 * 1.125), 1px);
+    --ll-font-size-3xl: round(calc(var(--ll-font-size-2xl) * 1.125 * 1.125), 1px);
+    --ll-font-size-4xl: round(calc(var(--ll-font-size-3xl) * 1.125 * 1.125), 1px);
+
+    /* 相對於當前字級的微調（用在行內元素） */
+    --ll-font-size-smaller: round(calc(1em / 1.125), 1px);
+    --ll-font-size-larger:  round(calc(1em * 1.125 * 1.125), 1px);
+
+    /* ---- 字重：語意名而非數字 ---- */
+    --ll-font-weight-light: 300;
+    --ll-font-weight-normal: 400;
+    --ll-font-weight-semibold: 500;
+    --ll-font-weight-bold: 600;
+    --ll-font-weight-body: var(--ll-font-weight-normal);
+    --ll-font-weight-heading: var(--ll-font-weight-bold);
+    --ll-font-weight-action: var(--ll-font-weight-semibold);
+
+    /* ---- 行高 ---- */
+    --ll-line-height-condensed: 1.2;
+    --ll-line-height-normal: 1.6;
+    --ll-line-height-expanded: 1.8;
+
+    /* ---- 圓角 ---- */
+    --ll-border-radius-s: calc(var(--ll-border-radius-scale) * 0.1875rem);
+    --ll-border-radius-m: calc(var(--ll-border-radius-scale) * 0.375rem);
+    --ll-border-radius-l: calc(var(--ll-border-radius-scale) * 0.75rem);
+    --ll-border-radius-pill: 9999px;
+    --ll-border-radius-circle: 50%;
+    --ll-border-radius-square: 0px;
+
+    /* ---- 邊框寬度 ---- */
+    --ll-border-width-s: calc(var(--ll-border-width-scale) * 1px);
+    --ll-border-width-m: calc(var(--ll-border-width-scale) * 2px);
+    --ll-border-width-l: calc(var(--ll-border-width-scale) * 3px);
+    --ll-border-style: solid;
+
+    /* ---- 陰影：偏移與模糊各自有旋鈕（原站把 x 軸倍率設 0，
+       所以陰影只往下不往側邊 —— 那是個設計決定，不是疏漏）---- */
+    --ll-shadow-offset-x-scale: 0;
+    --ll-shadow-offset-y-scale: 1;
+    --ll-shadow-blur-scale: 1;
+    --ll-shadow-spread-scale: 1;
+
+    --ll-shadow-offset-x-s: calc(var(--ll-shadow-offset-x-scale) * 0.125rem);
+    --ll-shadow-offset-y-s: calc(var(--ll-shadow-offset-y-scale) * 0.125rem);
+    --ll-shadow-blur-s:     calc(var(--ll-shadow-blur-scale) * 0.125rem);
+    --ll-shadow-spread-s:   calc(var(--ll-shadow-spread-scale) * 0rem);
+
+    --ll-shadow-offset-x-m: calc(var(--ll-shadow-offset-x-scale) * 0.25rem);
+    --ll-shadow-offset-y-m: calc(var(--ll-shadow-offset-y-scale) * 0.25rem);
+    --ll-shadow-blur-m:     calc(var(--ll-shadow-blur-scale) * 0.5rem);
+    --ll-shadow-spread-m:   calc(var(--ll-shadow-spread-scale) * 0rem);
+
+    --ll-shadow-offset-x-l: calc(var(--ll-shadow-offset-x-scale) * 0.5rem);
+    --ll-shadow-offset-y-l: calc(var(--ll-shadow-offset-y-scale) * 0.5rem);
+    --ll-shadow-blur-l:     calc(var(--ll-shadow-blur-scale) * 1rem);
+    --ll-shadow-spread-l:   calc(var(--ll-shadow-spread-scale) * 0rem);
+
+    /* 組裝好的陰影（顏色來自 colors.css 的 --ll-color-shadow） */
+    --ll-shadow-s: var(--ll-shadow-offset-x-s) var(--ll-shadow-offset-y-s)
+                   var(--ll-shadow-blur-s) var(--ll-shadow-spread-s) var(--ll-color-shadow);
+    --ll-shadow-m: var(--ll-shadow-offset-x-m) var(--ll-shadow-offset-y-m)
+                   var(--ll-shadow-blur-m) var(--ll-shadow-spread-m) var(--ll-color-shadow);
+    --ll-shadow-l: var(--ll-shadow-offset-x-l) var(--ll-shadow-offset-y-l)
+                   var(--ll-shadow-blur-l) var(--ll-shadow-spread-l) var(--ll-color-shadow);
+
+    /* ---- 焦點環 ---- */
+    --ll-focus-ring-style: solid;
+    --ll-focus-ring-width: 0.1875rem;
+    --ll-focus-ring-offset: 0.0625rem;
+    --ll-focus-ring: var(--ll-focus-ring-style) var(--ll-focus-ring-width) var(--ll-color-focus);
+
+    /* ---- 轉場 ---- */
+    --ll-transition-fast: 50ms;
+    --ll-transition-normal: 150ms;
+    --ll-transition-slow: 300ms;
+    --ll-transition-easing: ease;
+
+    /* ---- 表單控制項尺寸（高度也吃 space 旋鈕）---- */
+    --ll-form-control-height-s: calc(var(--ll-space-scale) * 1.75rem);
+    --ll-form-control-height-m: calc(var(--ll-space-scale) * 2.25rem);
+    --ll-form-control-height-l: calc(var(--ll-space-scale) * 2.75rem);
+    --ll-form-control-padding-inline: var(--ll-space-s);
+    --ll-form-control-border-radius: var(--ll-border-radius-m);
+    --ll-form-control-border-width: var(--ll-border-width-s);
+
+    /* ---- 版面 ---- */
+    --ll-content-measure: 65ch;
+    --ll-page-gutter: var(--ll-space-l);
+  }
+
+  /* 🔴 round() 是較新的 CSS 函式（Values 4）。
+     不支援時整條字級會失效 → 退回等效的乘除值（不對齊像素但比例相同）。
+     ⚠ 這個降級必須放在 @supports 裡而不是寫在前面當 fallback，
+     因為 var() 的無效值會沿用繼承值而不是退回前一條宣告。 */
+  @supports not (width: round(1.1px, 1px)) {
+    :where(:root) {
+      --ll-font-size-m:  calc(1rem * var(--ll-font-size-scale));
+      --ll-font-size-s:  calc(var(--ll-font-size-m) / 1.125);
+      --ll-font-size-xs: calc(var(--ll-font-size-s) / 1.125);
+      --ll-font-size-2xs: calc(var(--ll-font-size-xs) / 1.125);
+      --ll-font-size-l:  calc(var(--ll-font-size-m) * 1.265625);
+      --ll-font-size-xl: calc(var(--ll-font-size-l) * 1.265625);
+      --ll-font-size-2xl: calc(var(--ll-font-size-xl) * 1.265625);
+      --ll-font-size-3xl: calc(var(--ll-font-size-2xl) * 1.265625);
+      --ll-font-size-4xl: calc(var(--ll-font-size-3xl) * 1.265625);
+      --ll-font-size-smaller: calc(1em / 1.125);
+      --ll-font-size-larger:  calc(1em * 1.265625);
+    }
+  }
+}
+
+/* ------------------------------------------------------------
+   尺度預設（示範旋鈕怎麼用）
+   🔴 這三個 class 各自只改 1~2 個數字，其餘全部自動跟著變。
+   ------------------------------------------------------------ */
+@layer ll.theme-overrides {
+  /* 緊湊：間距縮到 0.75 倍，字級不動 */
+  .ll-compact {
+    --ll-space-scale: 0.75;
+  }
+
+  /* 寬鬆：間距放大，圓角跟著放大 */
+  .ll-comfortable {
+    --ll-space-scale: 1.25;
+    --ll-border-radius-scale: 1.5;
+  }
+
+  /* 方角：把圓角旋鈕歸零，整份 UI 變直角 */
+  .ll-squared {
+    --ll-border-radius-scale: 0;
+  }
+}

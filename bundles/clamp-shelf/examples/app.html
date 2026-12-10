@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clamp Shelf — App</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 頁面骨架（只屬於這張範例頁）：側欄固定寬、主欄 1fr —— 主欄是 grid 子項，所以要 min-inline-size:0 */
+  .app { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: var(--cs-space-32); padding-block: var(--cs-space-32); }
+  .app__main { min-inline-size: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cs-space-32); align-content: start; }
+  /* 🔴 grid-template-columns 不寫時，隱含欄是 auto ⇒ 子項 section 的 min-content 就是整串 nowrap 任務名，
+        主欄被撐到 1573px（1280 寬時）。_cs-claims ① 第一條抓到的。min-inline-size:0 要寫在「每一層」—— 這層的做法是 minmax(0, 1fr)。 */
+  @media (max-width: 720px) { .app { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<a class="cs-skip" href="#main">Skip to content</a>
+
+<header class="cs-header">
+  <div class="cs-container cs-header__inner">
+    <a class="cs-logo" href="/"><span class="cs-logo__mark" aria-hidden="true"></span>Clamp Shelf</a>
+    <nav class="cs-header__nav" aria-label="Main"><a href="/today">Today</a><a href="/upcoming">Upcoming</a></nav>
+  </div>
+</header>
+
+<div class="cs-container app">
+  <!-- ① 單行：側欄選單（原站 ._guideMenu ._heading span）——數字不讓步、名稱讓步 -->
+  <nav aria-label="Projects">
+    <p class="cs-eyebrow" style="margin-block-end:var(--cs-space-8)">Projects</p>
+    <ul class="cs-menu">
+      <li><a href="/p/inbox"><span class="cs-ellipsis">Inbox</span><span class="cs-menu__count">12</span></a></li>
+      <li><a href="/p/home"><span class="cs-ellipsis">Home renovation — kitchen, bathroom and the garden shed</span><span class="cs-menu__count">48</span></a></li>
+      <li><a href="/p/q4"><span class="cs-ellipsis">Q4 planning</span><span class="cs-menu__count">7</span></a></li>
+      <li><a href="/p/reading"><span class="cs-ellipsis">Reading list: books people recommended in 2026</span><span class="cs-menu__count">131</span></a></li>
+    </ul>
+  </nav>
+
+  <main class="app__main" id="main">
+    <!-- ① 單行三段搶寬：任務名讓步、專案標籤讓到 10rem、日期不讓 -->
+    <section>
+      <h2 style="margin-block-end:var(--cs-space-16)">Today</h2>
+      <ul class="cs-tasks" style="list-style:none;margin:0;padding:0">
+        <li class="cs-task"><span class="cs-task__check" aria-hidden="true"></span><span class="cs-task__body"><span class="cs-task__name cs-ellipsis">Call the plumber</span><span class="cs-task__project cs-ellipsis"># Home</span></span><span class="cs-task__date">Today</span></li>
+        <li class="cs-task"><span class="cs-task__check" aria-hidden="true"></span><span class="cs-task__body"><span class="cs-task__name cs-ellipsis">Draft the Q4 roadmap one-pager and share it with design, engineering and the two regional sales leads before Thursday's sync</span><span class="cs-task__project cs-ellipsis"># Q4 planning and quarterly business review</span></span><span class="cs-task__date">Oct 29</span></li>
+        <li class="cs-task"><span class="cs-task__check" aria-hidden="true"></span><span class="cs-task__body"><span class="cs-task__name cs-ellipsis">Renew passport</span></span><span class="cs-task__date">Nov 3</span></li>
+        <li class="cs-task"><span class="cs-task__check" aria-hidden="true"></span><span class="cs-task__body"><span class="cs-task__name cs-ellipsis">Finish “The Design of Everyday Things” — chapters 4 through 7, with notes on affordances and signifiers</span><span class="cs-task__project cs-ellipsis"># Reading list</span></span><span class="cs-task__date">Nov 12</span></li>
+      </ul>
+    </section>
+
+    <!-- ② 多行＋展開：節錄 5 行（原站 ._highlightedExcerpt --lines: 5） -->
+    <section>
+      <h2 style="margin-block-end:var(--cs-space-16)">Task description</h2>
+      <div>
+        <p class="cs-excerpt cs-clamp" id="cs-ex-1">The roadmap one-pager should answer three questions for each initiative: what changes for the customer, how we will know it worked, and what we are explicitly not doing this quarter. Keep each initiative to a single paragraph. Link the longer specs instead of pasting them in. Design wants the onboarding rework listed first because the research findings are strongest there; engineering would rather lead with the sync reliability work because the incident count is what leadership keeps asking about. Put both at the top and let the review decide the order. Sales needs a short appendix on which features are safe to mention to prospects before general availability, and which ones are still behind a flag. Send the draft by Wednesday evening so there is a full day for comments before the Thursday sync.</p>
+        <button type="button" class="cs-more" aria-controls="cs-ex-1" aria-expanded="false" data-more="Show more" data-less="Show less">Show more</button>
+      </div>
+    </section>
+
+    <!-- ③ 斷而不截：網址、雜湊、檔名 -->
+    <section>
+      <h2 style="margin-block-end:var(--cs-space-16)">Attachments</h2>
+      <dl class="cs-ref">
+        <dt>Link</dt><dd class="cs-breakable"><code>https://docs.example.com/roadmaps/2026/q4/one-pager?view=comments&amp;highlight=onboarding-rework-research-findings</code></dd>
+        <dt>Commit</dt><dd class="cs-breakable"><code>9f2c4e1b7a03d5c8e6f19a2b4c7d0e3f5a8b1c6d</code></dd>
+        <dt>File</dt><dd class="cs-breakable"><code>Q4_roadmap_one-pager_FINAL_v7_with-sales-appendix_reviewed.pdf</code></dd>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

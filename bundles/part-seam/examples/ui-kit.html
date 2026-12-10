@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part Seam — UI kit</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="ps-skip" href="#main">Skip to content</a>
+<header class="ps-masthead" data-ps-palette="lightest">
+  <a class="ps-masthead__logo" href="#">Part Seam</a>
+  <nav aria-label="Primary"><a href="#cta">CTA</a><a href="#card">Card</a><a href="#tag">Tag</a><a href="#tabs">Tabs</a><a href="#seams">Seams</a></nav>
+</header>
+<main id="main">
+
+<section class="ps-band ps-hero" data-ps-palette="darkest" aria-labelledby="h-hero">
+  <div class="ps-inner">
+    <ps-tag variant="outline" data-ps-probe="tag-dark">Web Components · part-exposed</ps-tag>
+    <h1 id="h-hero">Three seams, nothing else</h1>
+    <p>The inside of each component is sealed. A consumer can change only what the component opens: parts, host parameters, and the placeholder before upgrade.</p>
+    <div class="ps-actions">
+      <ps-cta variant="primary" data-ps-probe="cta-primary-dark"><a href="#cta">Register for the event</a></ps-cta>
+      <ps-cta variant="secondary" data-ps-probe="cta-secondary-dark"><a href="#seams">See the seams</a></ps-cta>
+      <ps-cta data-ps-probe="cta-link-dark"><a href="#tabs">Read the tabs</a></ps-cta>
+    </div>
+  </div>
+</section>
+
+<section id="cta" class="ps-band" data-ps-palette="lightest" aria-labelledby="h-cta">
+  <div class="ps-inner">
+    <span class="ps-band__eyebrow">ps-cta</span>
+    <h2 id="h-cta">One drawing, three sets of values</h2>
+    <p class="ps-note">The shadow root draws the pill once. <code>variant</code> only swaps the <code>--ps-cta-*</code> values set on the host.</p>
+    <div class="ps-actions">
+      <ps-cta variant="primary" data-ps-probe="cta-primary"><a href="#">Get started</a></ps-cta>
+      <ps-cta variant="secondary" data-ps-probe="cta-secondary"><a href="#">See all topics</a></ps-cta>
+      <ps-cta data-ps-probe="cta-link"><a href="#">See our approach</a></ps-cta>
+    </div>
+  </div>
+</section>
+
+<section id="card" class="ps-band" data-ps-palette="lightest" aria-labelledby="h-card">
+  <div class="ps-inner">
+    <span class="ps-band__eyebrow">ps-card · parts: container / header / body / footer</span>
+    <h2 id="h-card">Cards</h2>
+    <div class="ps-grid">
+      <ps-card data-ps-probe="card-default">
+        <h3 slot="header">Default card</h3>
+        <p>Padding, border and radius come from the card's own parameters.</p>
+        <span slot="footer"><ps-cta><a href="#">Learn more</a></ps-cta></span>
+      </ps-card>
+      <div class="ps-compact">
+        <ps-card data-ps-probe="card-compact">
+          <h3 slot="header">Compact (via ::part)</h3>
+          <p>The surrounding block reaches in through <code>::part(container)</code> — the only door it has.</p>
+        </ps-card>
+      </div>
+      <div class="ps-feature">
+        <ps-card data-ps-probe="card-feature">
+          <h3 slot="header">Featured header</h3>
+          <p>Only <code>::part(header)</code> changed.</p>
+        </ps-card>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ps-band" data-ps-palette="darkest" aria-labelledby="h-card-dark">
+  <div class="ps-inner">
+    <h2 id="h-card-dark">Same cards on a dark band</h2>
+    <p class="ps-note">No dark variant exists. The band sets <code>color-scheme: dark</code>; every <code>light-dark()</code> token flips, and the values inherit into each shadow root.</p>
+    <div class="ps-grid">
+      <ps-card data-ps-probe="card-dark">
+        <h3 slot="header">Red Hat Enterprise Linux</h3>
+        <p>A card inside a dark band. Nothing in the card knows which band it is in.</p>
+        <span slot="footer"><ps-cta variant="secondary"><a href="#">Get product details</a></ps-cta></span>
+      </ps-card>
+      <ps-card>
+        <h3 slot="header">OpenShift</h3>
+        <p>Second card, same component, same parameters.</p>
+        <span slot="footer"><ps-cta><a href="#">Explore</a></ps-cta></span>
+      </ps-card>
+    </div>
+  </div>
+</section>
+
+<section id="tag" class="ps-band" data-ps-palette="lightest" aria-labelledby="h-tag">
+  <div class="ps-inner">
+    <span class="ps-band__eyebrow">ps-tag · <strong>no part on the frame</strong></span>
+    <h2 id="h-tag">Tags</h2>
+    <p>
+      <ps-tag variant="outline" data-ps-probe="tag-outline">November 12, 2026</ps-tag>
+      <ps-tag variant="filled" data-ps-probe="tag-filled">E-book</ps-tag>
+      <ps-tag variant="filled">Blog post</ps-tag>
+    </p>
+    <p class="ps-note">The frame is <code>#container</code> inside the shadow root and is not exposed as a part — exactly as on the source site. <code>ps-tag #container</code> from outside matches nothing.</p>
+  </div>
+</section>
+
+<section id="tabs" class="ps-band" data-ps-palette="lightest" aria-labelledby="h-tabs">
+  <div class="ps-inner ps-tabs-wrap">
+    <span class="ps-band__eyebrow">ps-tabs · ps-tab part: button / text</span>
+    <h2 id="h-tabs">Tech topics worth exploring</h2>
+    <ps-tabs aria-label="Topics" data-ps-probe="tabs">
+      <ps-tab active data-ps-probe="tab-active">AI</ps-tab>
+      <ps-tab>Automation</ps-tab>
+      <ps-tab>Containers</ps-tab>
+      <ps-tab>Security</ps-tab>
+      <ps-tab-panel><h3>AI</h3><p>The active tab's red bar is <code>[part=button]::after</code>, 3px wide, full height, at the inline start.</p></ps-tab-panel>
+      <ps-tab-panel hidden><h3>Automation</h3><p>Arrow keys move between tabs.</p></ps-tab-panel>
+      <ps-tab-panel hidden><h3>Containers</h3><p>Panels are light DOM; only the tab strip lives in shadow.</p></ps-tab-panel>
+      <ps-tab-panel hidden><h3>Security</h3><p>Fourth panel.</p></ps-tab-panel>
+    </ps-tabs>
+  </div>
+</section>
+
+<section id="seams" class="ps-band" data-ps-palette="lightest" aria-labelledby="h-seams">
+  <div class="ps-inner">
+    <h2 id="h-seams">The three seams</h2>
+    <pre class="ps-code">/* ① part — only what the component opens */
+.ps-compact ps-card::part(container) { padding: var(--ps-space-lg); }
+
+/* ② host parameters — a variant is a set of values */
+ps-cta[variant="primary"] { --ps-cta-bg: var(--ps-brand); --ps-cta-radius: var(--ps-radius-pill); }
+
+/* ③ before upgrade — same pill from light DOM */
+ps-cta:not(:defined) { background-color: var(--ps-cta-bg); border-radius: var(--ps-cta-radius); }</pre>
+  </div>
+</section>
+</main>
+
+<footer class="ps-band" data-ps-palette="darkest">
+  <div class="ps-inner"><p class="ps-note">Part Seam — from www.redhat.com, captured 2026-11-03. Fonts: Red Hat Display / Text, SIL OFL 1.1.</p></div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  /* ?nodefine 讓頁面停在「升級前」—— 量 :not(:defined) 佔位用 */
+  if (!/[?&]nodefine\b/.test(location.search)) PartSeam.define();
+</script>
+</body>
+</html>

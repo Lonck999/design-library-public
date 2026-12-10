@@ -1,0 +1,20 @@
+/* ══════════════════════════════════════════════════════════════
+   Amend Line — 單一入口
+   拆解自 www.w3.org/TR/webrtc/（W3C Recommendation「WebRTC: Real-Time Communication in Browsers」，
+   含 candidate amendments 的版本），擷取 2026-12-07（淺色；meta color-scheme: light，theme-modes dualTheme false）。
+   風格分類 strike-voided —— 第 2 份（滿額 2/2）。capture slug webrtc-amend。
+
+   > 一對線說一件事：這段文字正在被修訂。刪除穿過字、加入在字下；
+   > 修訂的狀態（編輯／candidate／proposed）只寫在區塊上，同一個屬性決定線的樣式與念出來的字；
+   > 切成單一版本時，線消失 —— 那時它是條文，不是修訂。
+
+   ── 載入順序與層 ──────────────────────────────────────────────
+   1. tokens/spec.css       文件基底 token（逐字 base.css）             @layer tokens
+   2. components/spec.css   版面、目錄、提示框、修訂標頭、檢視切換、表   @layer components
+   3. tokens/amend.css      ★ 修訂記號 —— 不進任何 layer（元件裡的連結色、標題色都蓋不掉記號色）
+   零載入字型：見 .no-webfonts
+   ══════════════════════════════════════════════════════════════ */
+@layer tokens, components;
+@import url("tokens/spec.css") layer(tokens);
+@import url("components/spec.css") layer(components);
+@import url("tokens/amend.css");

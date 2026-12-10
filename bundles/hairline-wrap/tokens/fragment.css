@@ -1,0 +1,143 @@
+/* ══════════════════════════════════════════════════════════════
+   Hairline Wrap — 本份識別度：用 box-shadow 畫的行內裝飾，跨行時怎麼辦
+   🔴 必須最後載入
+
+   原站 joshwcomeau.com 文章頁有 2 條 box-decoration-break: clone（線上 CSSOM 含 @import 子表實數）：
+     .a1tdgj4y            正文連結 —— 底線是 box-shadow: 0 1.5px 0 var(--color-primary)
+     :not(pre) .i165vvr1  inline code —— 底色＋padding 2px 6px＋圓角 3px
+
+   🔴 實測（scripts/_hw-pixels-2026-11-06.mjs，原站同一元素當場切 slice 截圖）：
+     ① 連結 0 1.5px 0：clone 與 slice 截圖**位元組完全相同** —— 那行 clone 對畫面沒有作用
+     ② code 晶片：不同（slice 時斷行處少了 6px padding、角是直的）
+     ③ 同一顆連結植入 3px 模糊：不同    ④ 植入 4px 左右 padding：不同
+   ⇒ 本份的規則是**判準**，不是「一律 clone」：
+       box-shadow 只有 y 位移、沒有 x 位移／模糊／擴張，元素也沒有左右 padding／圓角／邊框
+         → 每一段的陰影本來就只畫在自己底下，clone 與 slice 一樣（寫了也無害，原站寫了）
+       任何一項不成立（模糊、擴張環、padding、圓角）
+         → 不 clone 時斷行處那一端會被切掉，必須 clone
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── ① 連結：1.5px 陰影當底線，文字色＝正文色 ─────────────────────
+   原站逐字：color: inherit; font-weight: medium; text-decoration: none;
+             box-shadow: 0 1.5px 0 var(--color-primary); transition: box-shadow .2s; clone
+   能認出它是連結的只有那條線 —— 所以 hover 時線消失（原站 box-shadow: transparent 0 0 0）是「指到了」的回饋，
+   而 forced-colors／print 下陰影會被拿掉，必須換回 text-decoration（見最下方）。
+   clone 保留：①量到它目前是空宣告，但只要任何人加了 padding 或模糊它就必要（④③），留著是防呆不是識別度。 */
+.hw-link,
+.hw-prose a:not(.hw-btn):not(.hw-skip) {
+  color: inherit;
+  font-weight: var(--hw-weight-medium, 500);
+  text-decoration: none;
+  box-shadow: 0 1.5px 0 var(--hw-primary, #4242FA);
+  transition: box-shadow var(--hw-ease-link, .2s);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.hw-link:hover,
+.hw-prose a:not(.hw-btn):not(.hw-skip):hover {
+  box-shadow: 0 0 0 transparent;
+}
+.hw-link:focus-visible,
+.hw-prose a:not(.hw-btn):not(.hw-skip):focus-visible {
+  outline: 2px solid var(--hw-focus, #4242FA);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+strong .hw-link, strong a.hw-link { font-weight: inherit; }
+
+/* ── ② inline code 晶片：底色＋padding＋圓角 ⇒ 必須 clone ─────────
+   原站逐字：padding: 2px 6px; margin: 1px -1px; border-radius: 3px; letter-spacing: -.5px; font-size: .9375em
+   mix-blend-mode：light 用 darken、dark 用 lighten —— 晶片疊在 callout 的色底上時，底色會跟背景混而不是蓋掉。 */
+.hw-code,
+.hw-prose code {
+  font-family: var(--hw-font-mono, ui-monospace, monospace);
+  font-size: var(--hw-code-size, .9375em);
+  font-style: normal;
+  letter-spacing: -.5px;
+  padding: 2px 6px;
+  margin: 1px -1px;
+  background: var(--hw-code-bg, #E8F1FC);
+  border-radius: var(--hw-radius-chip, 3px);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  mix-blend-mode: darken;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-color-mode="light"]) .hw-code, :root:not([data-color-mode="light"]) .hw-prose code { mix-blend-mode: lighten; } }
+:root[data-color-mode="dark"] .hw-code, :root[data-color-mode="dark"] .hw-prose code { mix-blend-mode: lighten; }
+
+/* ── ③ 連結裡包著 code：底線從連結移到晶片 ─────────────────────────
+   原站 .a1tdgj4y:has(> code) { box-shadow: transparent } ＋ a .i165vvr1 { border-bottom: 2px solid primary; border-radius: 3px 3px 1px 1px }
+   不移的話，1.5px 線會畫在晶片的 padding 外面、跟晶片底邊之間有一條縫。 */
+.hw-link:has(> code),
+.hw-prose a:not(.hw-btn):not(.hw-skip):has(> code) {
+  box-shadow: 0 0 0 transparent;
+}
+/* 🔴 選擇器必須帶跟主規則一樣的 :not() 鏈：.hw-prose a:has(> code) 是 (0,1,2)，輸給主規則的 (0,3,1)，寫了等於沒寫（_hw-claims ⑥ 抓到）*/
+.hw-link > code,
+.hw-prose a > code {
+  border-bottom: 2px solid var(--hw-primary, #4242FA);
+  padding-bottom: 0;
+  border-radius: 3px 3px 1px 1px;
+}
+
+/* ── ④ callout 只換 --hw-primary，底線自己跟著換色 ─────────────────
+   原站 .i6el1g6.b1btlj5u { --color-primary: var(--color-info-500); --color-background: var(--color-info-100) }
+   連結規則一個字都不用改 —— 顏色是從祖先繼承來的自訂屬性。 */
+.hw-callout {
+  margin: var(--hw-space-5, 32px) 0;
+  padding: 16px 16px 24px 13px;
+  border-left: 3px solid var(--hw-primary);
+  background: var(--hw-bg);
+}
+.hw-callout--info    { --hw-primary: var(--hw-info-accent);    --hw-bg: var(--hw-info-100);    --hw-code-bg: var(--hw-info-200); }
+.hw-callout--warning { --hw-primary: var(--hw-warning-accent); --hw-bg: var(--hw-warning-100); --hw-code-bg: var(--hw-warning-200); }
+.hw-callout--success { --hw-primary: var(--hw-success-accent); --hw-bg: var(--hw-success-100); --hw-code-bg: var(--hw-success-200); }
+.hw-callout > :first-child { margin-top: 0; }
+.hw-callout > :last-child { margin-bottom: 0; }
+
+/* ── ⑤ 🔸 本份補寫：環形命中標記 —— box-shadow 真的需要 clone 的那種 ─
+   原站沒有這個元件。補它的理由：①量到原站唯一的陰影裝飾在 clone／slice 下長得一樣，
+   這份若只收它，「box-shadow 跨行」這格就只示範了「不需要」的那一半。
+   擴張環 0 0 0 2px 會畫在盒子四邊；slice 時斷行處那一端沒有邊 ⇒ 環是開口的。clone 才閉合。 */
+.hw-hit {
+  color: inherit;
+  background: var(--hw-hit-bg, #FBF4D0);
+  box-shadow: 0 0 0 2px var(--hw-hit-ring, #CC7000);
+  border-radius: 2px;
+  padding: 0 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ── ⑥ kbd 是 inline-block：不會被切段，什麼都不寫 ─────────────────
+   原站逐字：display: inline-block; padding: 0 10px; border-bottom: 3px solid; border-radius: 3px 3px 5px 5px */
+.hw-kbd {
+  display: inline-block;
+  font-family: var(--hw-font-mono, ui-monospace, monospace);
+  font-size: var(--hw-code-size, .9375em);
+  padding: 0 10px;
+  margin: 1px -1px;
+  border-bottom: 3px solid var(--hw-kbd-edge, #C8CAD0);
+  border-radius: 3px 3px 5px 5px;
+  background-color: var(--hw-kbd-bg, #E6E8F0);
+  color: var(--hw-ink);
+  cursor: default;
+}
+
+/* ── 降級 ──────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .hw-link, .hw-prose a:not(.hw-btn):not(.hw-skip) { transition: none; }   /* 同 ③：少了 :not() 鏈就輸給主規則（_hw-claims ⑫）*/
+}
+/* 🔴 強制色彩會把 box-shadow 整個拿掉 ⇒ 連結（color: inherit）跟正文完全一樣 ⇒ 換回真的底線 */
+@media (forced-colors: active) {
+  .hw-link, .hw-prose a:not(.hw-btn):not(.hw-skip) { text-decoration: underline; color: LinkText; }
+  .hw-link > code, .hw-prose a > code { border-bottom-color: LinkText; }
+  .hw-hit { outline: 2px solid Highlight; outline-offset: 0; }
+  .hw-code, .hw-prose code { mix-blend-mode: normal; }
+  .hw-callout { border-left-color: CanvasText; }
+}
+/* 列印：紙上沒有 hover，而陰影在列印時會不會畫出來取決於「背景圖形」設定（本份未實測）⇒ 換回 text-decoration 最穩 */
+@media print {
+  .hw-link, .hw-prose a:not(.hw-btn):not(.hw-skip) { box-shadow: none; text-decoration: underline; transition: none; }
+  /* transition: none —— 切到 print 時陰影會從 1.5px 動畫縮到 0，量到的是中途值（_hw-claims ⑬）*/
+}

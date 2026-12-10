@@ -1,0 +1,118 @@
+/* ==========================================================
+   Section Broadsheet Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → spacing → typography
+     （typography 用到 spacing 的 --space-* 與 colors 的 --color-section）
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/typography.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body { max-width: 100%; overflow-x: hidden; }
+
+/* ---------- 連結 ----------
+   實測：a 靜止色 #000000（不是藍），hover 才顯露分類色。 */
+a {
+  color: var(--color-link);
+  line-height: var(--text-link-lh);
+  transition: var(--motion-fast);
+}
+a:hover { color: var(--color-link-hover); }
+
+/* ---------- 焦點 ----------
+   ⚠ 原站未實測到明確 focus 樣式，本 bundle 補上。
+     用 :focus-visible 而非 :focus，滑鼠點擊時不顯示。 */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- 版面 ----------
+   實測 containerMaxWidth 1400px。 */
+.sb-container {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+}
+
+/* 主網格：實測 360px 720px 360px。
+   ⚠ <960px 時塌成單欄 —— 那是唯一的有效斷點。 */
+.sb-grid {
+  display: grid;
+  gap: var(--space-xl);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 960px) {
+  .sb-grid {
+    grid-template-columns: var(--grid-side) var(--grid-center) var(--grid-side);
+  }
+}
+
+/* ---------- 分隔線 ----------
+   零陰影系統裡唯一的分層工具。 */
+.sb-rule {
+  border: 0;
+  border-top: var(--border-width) solid var(--color-border);
+  margin: var(--space-xl) 0;
+}
+
+/* 分類色的粗線 —— 用來標記區塊歸屬。 */
+.sb-rule--section {
+  border-top-width: 3px;
+  border-top-color: var(--color-section);
+}
+
+/* ---------- 動效 ----------
+   ⚠ 原站 prefers-reduced-motion 實測為 false（**沒有處理**）。
+     本 bundle 不照抄這個行為，理由見 README。 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================
+   原站自訂 keyframes —— 三組，實測可完整複製
+   （captures/aeon/computed.json 的 keyframes）
+
+   ⚠ 另外 4 組（spin / bounce / enter / exit）是 Tailwind 內建，
+     不是原站的設計決定，故不收錄。
+   ⚠ 原站另載入 three.js 與 AOS 兩個動畫庫 ——
+     那部分拆解器抓不到，本 bundle 不重現，也不假裝有。
+   ========================================================== */
+@keyframes sb-slideUp {
+  0%   { transform: translateY(100%); }
+  100% { transform: translateY(0); }
+}
+@keyframes sb-reveal {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes sb-progress-bar-stripes {
+  0% { background-position-x: -0.75rem; }
+}
+
+.sb-anim-slide-up { animation: sb-slideUp 0.3s var(--ease) both; }
+.sb-anim-reveal   { animation: sb-reveal 0.3s var(--ease) both; }

@@ -1,0 +1,72 @@
+/* ══════════════════════════════════════════════════════════════
+   Settle Curve — 動作（🔴 本份識別度：每一條 transition 都只讀 tokens/spring.css 的曲線）
+
+   四條紅線（README 有對應的主張與植入）：
+   1. 曲線只能是 --se-ease-*（彈簧取樣的 linear()），元件不准自己寫 cubic-bezier 或 linear(…) 數字
+   2. 回彈（*-bounce、press）只給「使用者造成的位移／縮放」；opacity、filter 一律用無回彈曲線
+      —— opacity 過衝到 1.02 會被夾成 1，看起來是「停住再動」，不是回彈
+   3. 時長跟曲線成對（--se-dur-x 配 --se-ease-x）：彈簧曲線是在那個時長下取樣的，
+      換時長曲線形狀不變、但回彈頻率跟著變，物理就不對了
+   4. 全部包在 prefers-reduced-motion: no-preference 裡 —— reduce 下**沒有 transition**
+      （原站實測：reduce 下 20 個帶 linear() 的元素 transition 全部關閉，不是換成比較短的動畫）
+   ══════════════════════════════════════════════════════════════ */
+
+/* 按壓量用註冊過型別的自訂屬性（原站 @property --prompt-press，逐字），
+   才能讓 transition 跑在一個數字上、再由 scale 讀它 —— 沒註冊的話自訂屬性是離散切換，曲線不會被用到 */
+@property --se-press {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+/* ── 靜止狀態（不管有沒有動畫都成立）── */
+.se-prompt__action { scale: var(--se-press); }
+.se-prompt:active { --se-press: .94; }
+
+.se-prompt__action > span { opacity: 1; filter: blur(0); scale: 1; }
+.se-prompt__action > .se-prompt__done { opacity: 0; filter: blur(2px); scale: .8; }
+.se-prompt[data-copied="true"] .se-prompt__idle { opacity: 0; filter: blur(2px); scale: .8; }
+.se-prompt[data-copied="true"] .se-prompt__done { opacity: 1; filter: blur(0); scale: 1; }
+
+.se-bubbles { --se-spread: 1; }
+.se-bubbles > span { translate: calc(var(--i, 0) * var(--se-bubble-step) * var(--se-spread)); }
+.se-bubbles:hover, .se-bubbles:focus-within, .se-prompt:hover .se-bubbles { --se-spread: 1.35; }
+
+.se-card__icon { scale: 1; }
+.se-card:hover .se-card__icon, .se-card:focus-visible .se-card__icon { scale: 1.12; }
+
+.se-badge { opacity: 1; scale: 1; }
+.se-badge[hidden] { display: inline-flex; opacity: 0; scale: .9; visibility: hidden; }
+
+/* ── 動作：只有使用者沒要求減少動作時才存在 ── */
+@media (prefers-reduced-motion: no-preference) {
+  /* 按壓：回彈（放開時越過 1 一點再落回，原站峰值 1.0098）*/
+  .se-prompt__action { transition: --se-press var(--se-dur-press) var(--se-ease-press); }
+
+  /* 標籤交換：淡入淡出用無回彈；縮放也用同一條（原站 inline 三個屬性共用 fade 曲線）*/
+  .se-prompt__action > span {
+    transition:
+      opacity var(--se-dur-fade) var(--se-ease-fade),
+      filter  var(--se-dur-fade) var(--se-ease-fade),
+      scale   var(--se-dur-fade) var(--se-ease-fade);
+  }
+
+  /* 泡泡散開：位移用輕回彈 */
+  .se-bubbles > span { transition: translate var(--se-dur-std-bounce) var(--se-ease-std-bounce); }
+
+  /* 卡片圖示：hover 時跳一下（原站 group-hover scale_spring(0.12,0.3)_80ms，延遲 80ms 逐字）*/
+  .se-card__icon { transition: scale var(--se-dur-quick-bounce) var(--se-ease-quick-bounce) 80ms; }
+
+  /* 手風琴：高度用慢、無回彈（原站 grid-template-rows_spring(0.3,0)）；箭頭用 std */
+  .se-disc__body { transition: grid-template-rows var(--se-dur-slow) var(--se-ease-slow); }
+  .se-disc__chev { transition: rotate var(--se-dur-std) var(--se-ease-std); }
+
+  /* 小標籤出現：quick（無回彈）；visibility 跟著時長延後關，讓淡出跑得完 */
+  .se-badge {
+    transition:
+      opacity var(--se-dur-quick) var(--se-ease-quick),
+      scale   var(--se-dur-quick) var(--se-ease-quick),
+      visibility 0s linear 0s;
+  }
+  .se-badge[hidden] { transition-delay: 0s, 0s, var(--se-dur-quick); }
+}

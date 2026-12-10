@@ -1,0 +1,86 @@
+/* ══════════════════════════════════════════════════════════════
+   Vacant Cell — 色彩（雙主題）
+   拆解自 zachleat.com（文章頁 /web/firefox-list-all-tabs/ 與 /web/ 列表），擷取 2026-10-21。
+   風格分類 presence-driven —— 第 2 份（2/2）
+
+   🔴 所有值來源：captures/zachleat-post/presence-origin.json 的 themes.light / themes.dark
+      （線上 CDP 切 data-theme 兩輪量 computed）與 captures/zachleat-post/styles.css 的 :root 宣告。
+
+   🔴 為什麼不信 theme-modes.json：它報 changedVars: []、light 那組 vars 也是深色值 ——
+      那是 KNOWN-ISSUES 2026-10-14 OPEN「probe-theme 兩次量測共用同一份 CSSOM」再發
+      （bg／ink 兩欄是對的：#FFFFFF／#1D1D1D）。原站本身沒問題：
+      Emulation.setEmulatedMedia 切 light/dark 兩輪，<html> 都沒有 data-theme 屬性、
+      localStorage.theme 是 null，--z-color-bg 照樣 #fff → #1d1d1d。
+      ⚠️ 我第一版這裡寫「<html> 被 JS 標上 data-theme=dark、media 切不動」—— 那是推測，
+         實測推翻（G-190）。
+      本檔的值另由切 data-theme 兩輪量 computed：11 個 --z-color-* 有 9 個變
+      （primary #3c603c 兩邊相同）。
+
+   機制照原站：淺色是 :root 預設；深色由 ① @media (prefers-color-scheme: dark)
+   且沒有被手動指定 light、或 ② [data-theme="dark"] 套上。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: light dark;
+
+  --zp-bg:             #FFFFFF;  /* --z-color-bg */
+  --zp-bg-alt:         #F4F4F4;  /* --z-color-bg-alt —— 🔴 空格停用外觀用的就是它 */
+  --zp-border:         #DDDDDD;  /* --z-color-border —— 點線引導 */
+  --zp-text:           #525252;  /* --z-color-text */
+  --zp-heading:        #222222;  /* --z-color-text-heading（html color） */
+  --zp-text-secondary: #666666;
+  --zp-text-tertiary:  #6B6B6B;
+  --zp-link:           #304F3E;
+  --zp-link-active:    #2E7D32;  /* :link:hover/:focus */
+  --zp-primary:        #3C603C;
+  --zp-fire-bg:        #FFF8EE;  /* --z-color-badge-fire-bg */
+  --zp-fire-text:      #774700;
+  /* 社群徽章（.tag-social--*，標籤槽裡的另一種內容）—— 原站 :root 逐字 */
+  --zp-boost-bg: #E4F7E4;  --zp-boost-text: #006000;
+  --zp-like-bg:  #FFEDED;  --zp-like-text:  #880808;
+  --zp-view-bg:  #E0F2FE;  --zp-view-text:  #075985;
+  --zp-reply-bg: #F1E8FB;  --zp-reply-text: #5B2A86;
+  /* about 區底：原站 color-mix(in oklab, primary 12%, bg)，深色解出 oklab(0.319…) ≈ #2A372A */
+  --zp-about-bg: color-mix(in oklab, var(--zp-primary) 12%, var(--zp-bg));
+  --zp-chip-bg:        #FFFFFF;  /* dl.nextprev dt span —— 原站寫死 #fff/#000，兩個主題一樣 */
+  --zp-chip-ink:       #000000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --zp-bg:             #1D1D1D;
+    --zp-bg-alt:         #24272A;
+    --zp-border:         #3A3D40;
+    --zp-text:           #C7C9CB;
+    --zp-heading:        #F2F2F2;
+    --zp-text-secondary: #9A9EA1;
+    --zp-text-tertiary:  #8A8D90;
+    --zp-link:           #8FD08F;
+    --zp-link-active:    #6EE06E;
+    --zp-fire-bg:        #4A3216;
+    --zp-fire-text:      #FFB84D;
+    --zp-boost-bg: #1A3D1A;  --zp-boost-text: #6FDB6F;
+    --zp-like-bg:  #3D1414;  --zp-like-text:  #FF8F8F;
+    --zp-view-bg:  #0C2F45;  --zp-view-text:  #7CC8F2;
+    --zp-reply-bg: #2E1F45;  --zp-reply-text: #C9A6F5;
+  }
+}
+:root[data-theme="dark"] {
+  --zp-bg:             #1D1D1D;
+  --zp-bg-alt:         #24272A;
+  --zp-border:         #3A3D40;
+  --zp-text:           #C7C9CB;
+  --zp-heading:        #F2F2F2;
+  --zp-text-secondary: #9A9EA1;
+  --zp-text-tertiary:  #8A8D90;
+  --zp-link:           #8FD08F;
+  --zp-link-active:    #6EE06E;
+  --zp-fire-bg:        #4A3216;
+  --zp-fire-text:      #FFB84D;
+  --zp-boost-bg: #1A3D1A;  --zp-boost-text: #6FDB6F;
+  --zp-like-bg:  #3D1414;  --zp-like-text:  #FF8F8F;
+  --zp-view-bg:  #0C2F45;  --zp-view-text:  #7CC8F2;
+  --zp-reply-bg: #2E1F45;  --zp-reply-text: #C9A6F5;
+}
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"]  { color-scheme: dark; }

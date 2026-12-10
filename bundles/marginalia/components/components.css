@@ -1,0 +1,293 @@
+/* ==========================================================
+   Marginalia — Components CSS
+
+   核心手法四件套：
+     1. 不對稱 border-radius（歪邊）
+     2. SVG feTurbulence 位移（真抖動，重點元件才用）
+     3. 雙層描邊（畫兩次的手感）
+     4. 硬陰影（紙張投影，模糊 0）
+   ========================================================== */
+
+/* ==========================================================
+   Card —— 歪邊 + 紙張投影
+
+   ⚠ nth-child 輪替三組歪邊值。
+      同一個值套在相鄰卡片上，「歪」會變成「規律的歪」，
+      那就穿幫了 —— 這是手繪風最容易露餡的地方。
+   ========================================================== */
+.m-card,
+[data-comp="card"] {
+  display: block;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: var(--line-base) solid var(--color-line);
+  border-radius: var(--wob-1);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-paper);
+  text-decoration: none;
+  transition: transform var(--m-base) var(--m-ease),
+              box-shadow var(--m-base) var(--m-ease);
+}
+.ds-cards > .m-card:nth-child(3n+2) { border-radius: var(--wob-2); }
+.ds-cards > .m-card:nth-child(3n)   { border-radius: var(--wob-3); }
+
+.m-card--interactive { cursor: pointer; }
+.m-card--interactive:hover {
+  /* ⚠ 上浮要「帶一點轉」。純垂直位移看起來像 UI，
+     加 -.6deg 才像紙被拿起來。 */
+  transform: translate(-2px, -3px) rotate(-.6deg);
+  box-shadow: var(--shadow-lift);
+}
+.ds-cards > .m-card:nth-child(even):hover { transform: translate(-2px,-3px) rotate(.6deg); }
+
+.m-card__title { font-family: var(--font-display); font-size: var(--text-h3);
+  font-weight: var(--text-h3-w); line-height: var(--text-h3-lh);
+  color: var(--color-ink); margin: 0 0 var(--space-xs); }
+.m-card__body { font-size: var(--text-body); line-height: var(--text-body-lh);
+  color: var(--color-ink-2); margin: 0; }
+.m-card__meta { display: flex; gap: var(--space-xs); align-items: center;
+  flex-wrap: wrap; font-family: var(--font-hand); font-size: var(--text-sm);
+  color: var(--color-ink-3); margin-bottom: var(--space-xs); }
+
+/* ==========================================================
+   Panel —— 雙層描邊（畫兩次）
+
+   ⚠ 這個效果比較貴（兩個偽元素），只給主角區塊用。
+      量大的列表項用 .m-card 就好。
+   ========================================================== */
+.m-panel,
+[data-comp="panel"],
+[data-comp="figure"] {
+  position: relative;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  padding: var(--space-lg);
+}
+.m-panel::before, .m-panel::after,
+[data-comp="panel"]::before, [data-comp="panel"]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--line-base) solid var(--color-line);
+  border-radius: var(--wob-1);
+  pointer-events: none;
+}
+.m-panel::after,
+[data-comp="panel"]::after {
+  /* 第二條線錯開一點點，就是「描了兩次」的手感 */
+  transform: rotate(-.45deg) translate(1.5px, 1px);
+  border-radius: var(--wob-2);
+  opacity: .5;
+}
+
+/* ==========================================================
+   Button
+
+   ⚠ 主要按鈕用 feTurbulence 做**真的抖動邊線**。
+      次要按鈕只用歪邊 —— 全部都抖會很吵，而且 filter 有效能成本。
+   ========================================================== */
+.m-btn,
+[data-comp="button"] {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--space-xxs);
+  font-family: var(--font-hand);
+  font-size: var(--text-ui);
+  padding: var(--space-xs) var(--space-md);
+  min-height: var(--touch-min);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: var(--line-base) solid var(--color-line);
+  border-radius: var(--wob-sm);
+  box-shadow: var(--shadow-paper);
+  cursor: pointer;
+  transition: transform var(--m-fast) var(--m-ease),
+              box-shadow var(--m-fast) var(--m-ease),
+              background var(--m-fast) var(--m-ease-soft);
+}
+.m-btn:hover,
+[data-comp="button"]:hover {
+  background: var(--color-surface-hi);
+  transform: translate(-1px, -2px);
+  box-shadow: var(--shadow-lift);
+}
+.m-btn:active,
+[data-comp="button"]:active {
+  /* 按下去 = 紙被壓平，陰影消失 */
+  transform: translate(2px, 3px);
+  box-shadow: 0 0 0 rgba(0,0,0,0);
+}
+
+.m-btn--primary,
+[data-comp="button-primary"] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-line);
+  filter: url(#m-wobble);   /* ⚠ 真抖動，只給主要按鈕 */
+}
+.m-btn--primary:hover,
+[data-comp="button-primary"]:hover { background: var(--color-accent-hover); }
+
+.m-btn--ghost { background: transparent; box-shadow: none; border-style: dashed; }
+.m-btn--ghost:hover { background: var(--color-surface-hi); box-shadow: none;
+  transform: none; }
+
+.m-btn--sm { font-size: var(--text-sm); padding: 6px var(--space-sm); min-height: 34px; }
+.m-btn--block { width: 100%; }
+.m-btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
+
+/* ==========================================================
+   Tag —— 不規則色塊（clip-path 四角微歪）
+   ========================================================== */
+/* ⚠ 跟便利貼同一個規則：文字色寫死深墨，不跟主題反轉。
+
+   標籤的四種底色（芥末黃／鼠尾草／霧藍／陶土）在深淺兩個模式下
+   **都是亮色**。用 var(--color-ink) 的話，深色模式會變成
+   粉筆白配亮底 —— 對比 1.19，整顆標籤看不見。
+
+   判準：底色不隨主題反轉的元件，文字色也不能反轉。 */
+.m-tag {
+  display: inline-block;
+  font-family: var(--font-hand);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  padding: 4px var(--space-sm);
+  background: var(--color-mustard);
+  color: #2B2622;   /* ⚠ 寫死深墨 */
+  clip-path: polygon(1% 6%, 99% 0%, 100% 92%, 2% 100%);
+}
+.m-tag--sage  { background: var(--color-sage); }
+.m-tag--dusty { background: var(--color-dusty); }
+.m-tag--terra { background: var(--color-terracotta); }
+/* 相鄰標籤用鏡像切法，避免一整排歪法一致 */
+.m-tag:nth-of-type(even) { clip-path: polygon(0% 2%, 98% 5%, 100% 100%, 1% 94%); }
+
+/* ==========================================================
+   Input —— 只有底線，像在紙上填空
+   ========================================================== */
+.m-input, .m-textarea,
+[data-comp="input"] {
+  width: 100%;
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-ui);
+  padding: var(--space-xs) 4px;
+  border: none;
+  /* ⚠ 只有底線，而且是手繪波浪線 */
+  border-bottom: var(--line-base) solid var(--color-line-soft);
+  border-radius: 0;
+  transition: border-color var(--m-fast) var(--m-ease-soft);
+}
+.m-input::placeholder, .m-textarea::placeholder {
+  color: var(--color-ink-3); font-family: var(--font-hand);
+}
+.m-input:focus, .m-textarea:focus,
+[data-comp="input"]:focus {
+  outline: none;
+  border-bottom-color: var(--color-accent-ink);
+  border-bottom-width: var(--line-bold);
+}
+.m-textarea {
+  min-height: 100px; resize: vertical;
+  border: var(--line-base) solid var(--color-line-soft);
+  border-radius: var(--wob-sm);
+  padding: var(--space-sm);
+}
+.m-field { display: grid; gap: 4px; }
+.m-label { font-family: var(--font-hand); font-size: var(--text-sm);
+  color: var(--color-ink-3); }
+
+/* ==========================================================
+   便利貼 —— 手繪風系統一定要有的東西
+
+   ⚠ 便利貼的文字色不能用 var(--color-ink)。
+
+     深色模式下 --color-ink 是粉筆白，但便利貼的底色
+     （芥末黃 / 鼠尾草綠）在兩個模式下都是**亮色** ——
+     白字配亮底，對比只有 1.4，整張便利貼變成看不見。
+
+     便利貼是「貼在介面上的實體紙」，它有自己的固定配色，
+     不跟隨主題反轉。所以這裡寫死深墨色。
+   ========================================================== */
+.m-sticky {
+  background: var(--color-mustard);
+  color: #2B2622;   /* ⚠ 寫死，不跟主題走 */
+  padding: var(--space-md);
+  font-family: var(--font-hand);
+  font-size: var(--text-hand);
+  box-shadow: var(--shadow-pop);
+  transform: rotate(-1.8deg);
+  /* 右下角捲起來的缺角 */
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 88% 100%, 0 100%);
+  max-width: 260px;
+}
+.m-sticky--sage { background: var(--color-sage); transform: rotate(1.4deg); }
+.m-sticky--pink { background: var(--color-terracotta); transform: rotate(-.9deg); }
+/* 三種便利貼底色都是亮色，文字一律深墨。不要用 --color-on-accent，
+   那個值在深色模式會變成黑板綠，配紅陶土底剛好最難讀。 */
+
+/* ==========================================================
+   引言 —— 左側手繪粗線
+   ========================================================== */
+.m-quote {
+  margin: var(--space-lg) 0;
+  padding: var(--space-sm) var(--space-lg);
+  border-left: var(--line-heavy) solid var(--color-accent);
+  border-radius: 4px 0 0 4px;
+  font-family: var(--font-hand);
+  font-size: var(--text-lg);
+  color: var(--color-ink-2);
+}
+.m-quote p:last-child { margin: 0; }
+
+/* ==========================================================
+   Topbar / Footer
+   ========================================================== */
+.m-topbar {
+  border-bottom: var(--line-base) solid var(--color-line);
+  background: var(--color-bg);
+}
+.m-topbar__inner {
+  max-width: var(--container-max); margin: 0 auto;
+  padding: var(--space-sm) var(--space-lg);
+  display: flex; align-items: center; gap: var(--space-md);
+}
+.m-brand {
+  display: flex; align-items: center; gap: var(--space-xs);
+  font-family: var(--font-display); font-weight: 700; font-size: 30px;
+  color: var(--color-ink); text-decoration: none;
+}
+.m-nav { display: flex; gap: var(--space-md); margin-left: auto;
+  flex-wrap: wrap; align-items: center; }
+/* ⚠ 排除 .m-btn，否則容器選擇器會蓋掉按鈕自己的顏色
+   （特異性 0,2,0 > 0,1,0 —— Emerald Terminal 踩過這個坑） */
+.m-nav a:not(.m-btn):not(.ds-skip) {
+  font-family: var(--font-hand); font-size: var(--text-ui);
+  color: var(--color-ink-2); text-decoration: none;
+}
+.m-nav a:not(.m-btn):not(.ds-skip):hover { color: var(--color-accent-ink); }
+
+.m-footer {
+  border-top: var(--line-base) solid var(--color-line);
+  padding: var(--space-xl) 0;
+  font-family: var(--font-hand);
+  font-size: var(--text-sm);
+  color: var(--color-ink-3);
+}
+
+/* 主題切換鈕：左下角固定。
+
+   ⚠ 右上角是 CTA / 使用者選單的地盤，固定元件擺那一定撞到。
+
+   ⚠ 一定要加 box-shadow 與不透明底色。這顆鈕會浮在內容上方，
+      沒有自己的底就會跟下方的卡片文字疊在一起看不清
+      （全頁截圖時最明顯：它會蓋住剛好捲到那個位置的卡片）。 */
+.m-theme-toggle--fixed {
+  position: fixed; left: var(--space-md); bottom: var(--space-md); z-index: 50;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-pop);
+}
+
+@media (max-width: 640px) {
+  :root { --text-h1: 38px; --text-h2: 30px; --text-h3: 24px; }
+}

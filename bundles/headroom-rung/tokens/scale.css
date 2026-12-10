@@ -1,0 +1,54 @@
+/* Headroom Rung — 字級、間距、圓角、寬度斷點（PatternFly v6 computed，擷取 2026-11-26）
+   字型不內嵌（.no-webfonts）：沿用 press-ledger（同一個設計系統）的處置 —— Red Hat Text／Display 放在堆疊前段，
+   沒裝就退到系統無襯線。 */
+:root {
+  --hd-font: "Red Hat Text", RedHatText, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --hd-font-display: "Red Hat Display", RedHatDisplay, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --hd-font-zh: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+
+  --hd-body: 14px;     --hd-body-lh: 21px;      /* body／連結／按鈕 14/21 */
+  --hd-h1: 24px;       --hd-h1-lh: 31.2px;      /* h1 24px 600 lh 1.3（Red Hat Display） */
+  --hd-h2: 18px;       --hd-h2-lh: 27px;        /* 本份補（原頁沒有 h2）：PF title h3 級距 18px */
+  --hd-small: 12px;
+
+  --hd-space-xs: 4px;  --hd-space-sm: 8px;  --hd-space-md: 16px;  --hd-space-lg: 24px;  --hd-space-xl: 32px;
+  --hd-section-pad: 16px 20px;   /* page__main-section／breadcrumb padding（1440 寬） */
+  --hd-masthead-pad: 16px 24px;
+  --hd-sidebar-w: 290px;
+  --hd-gallery-gap: 16px;
+  --hd-card-pad: 24px;
+
+  --hd-mc-gap: 24px;             /* main-container 右／下外距（1440：x 290 寬 1126、y 69 高 807 ⇒ 右 24、下 24；1024 左右各 24） */
+  --hd-mc-radius: 16px;
+  --hd-mc-end-border: 4px;       /* main-container 下框；< 768 歸 0（原站 xs：border-bottom 0） */
+  --hd-brand-basis: auto;        /* masthead 品牌列：< 768 自佔一列（100%），下方 8px＋1px 分隔線 ⇒ 45px 高 */
+  --hd-brand-pad-end: 0px;
+  --hd-brand-rule: 0px;
+  --hd-sidebar-display: block;   /* 側欄：≥1200 常駐；< 1200 收起，按漢堡才疊上來 */
+  --hd-nav-toggled-sidebar: none; /* 按了漢堡之後側欄的 display：≥1200 收起（none）、< 1200 疊上來（block） */
+  --hd-wide-tool: inline-flex;   /* 設定／說明／使用者選單：< 768 收進 kebab（原站手機只剩通知＋⋮） */
+  --hd-narrow-tool: none;
+  --hd-nav-scrim: 0;             /* 側欄疊上來時主容器的遮罩不透明度：< 1200 才有（.4） */
+  --hd-brand-order: 0;           /* < 768 品牌列排第一（漢堡在第二列左邊） */
+  --hd-mc-start-toggled: 24px;   /* ≥768 收起側欄後主容器左距；< 768 本來就貼齊 */
+  --hd-mc-start: 0px;            /* 有側欄時貼著側欄（x＝290）；沒側欄 24（1024：x 24） */
+  --hd-radius-sm: 6px;           /* 側欄連結、masthead 圖示按鈕、menu toggle */
+  --hd-radius-lg: 16px;          /* main-container、card */
+  --hd-radius-pill: 999px;       /* primary 按鈕（computed 判 pill） */
+  --hd-btn-pad: 8px 24px;
+
+  --hd-ease: cubic-bezier(.4, 0, .2, 1);   /* toggle transition */
+  --hd-ease-btn: cubic-bezier(.4, 0, .7, .2); /* button .2s */
+}
+/* 寬度斷點（與高度斷點是兩組獨立尺標 —— 名字一樣叫 md／lg，數字不一樣）：
+   width：sm 576／md 768／lg 992／xl 1200（側欄常駐）／2xl 1450 ⇐ capture responsive.json
+   height：見 tokens/height.css */
+@media (max-width: 1199px) {
+  :root { --hd-sidebar-w: 0px; --hd-mc-start: 24px; --hd-sidebar-display: none; --hd-nav-toggled-sidebar: block; --hd-nav-scrim: .4; }
+}
+/* < 768（原站 main-container 的 xs 分支 max-width: calc(48rem − 1px)）：主容器貼齊視窗、圓角 0、section 內距 16px 24px
+   ⇐ _rr-dump-390.json（masthead 換成兩列 122px＝16＋品牌 45＋8＋工具 37＋16、mc 0,122 390×778 radius 0 下框 0、section 16px 24px） */
+@media (max-width: 767px) {
+  :root { --hd-section-pad: 16px 24px; --hd-mc-gap: 0px; --hd-mc-start: 0px; --hd-mc-start-toggled: 0px; --hd-mc-radius: 0px;
+          --hd-mc-end-border: 0px; --hd-brand-order: -1; --hd-wide-tool: none; --hd-narrow-tool: inline-flex; --hd-brand-basis: 100%; --hd-brand-pad-end: 8px; --hd-brand-rule: 1px; }
+}

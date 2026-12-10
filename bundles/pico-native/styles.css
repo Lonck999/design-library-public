@@ -1,0 +1,32 @@
+/* ══════════════════════════════════════════════════════════════
+   Pico Native — 單一入口
+   拆解自 picocss.com（Pico CSS v2 官方站，MIT），擷取 2026-10-14。
+   風格分類 form-stateful —— 第 2 份（2/2）
+
+   > 元件的狀態寫在**屬性**上，顏色畫在**瀏覽器自己的零件**上。
+   > CSS 不重造那些零件，只告訴瀏覽器要用什麼顏色畫。
+
+   ── 載入順序（有意義，不可調換）────────────────────────────────
+   1. tokens/colors.css          色彩（含驗證態四個 token、雙主題）
+   2. tokens/scale.css           尺標 / 圓角 / 字體 / 動態
+   3. components/layout.css      基礎元素與版面（不碰狀態）
+   4. components/components.css  元件靜止態（不碰狀態）
+   5. 🔴 tokens/state.css        **狀態行為 —— 必須最後載入**
+
+   🔴 state.css 放最後的理由：它寫的是元件選擇器上的狀態規則
+      （`.pn-field[aria-invalid]`、`.pn-group:has(:focus)`），
+      同特異性之下若被 components.css 蓋掉，
+      **規則還在 CSSOM 裡但不生效** —— 驗證器看得到它、
+      畫面上完全看不出來（與 chain-brake 的 boundary.css 同型）。
+
+   ⚠ 本 bundle 零 web font（見 `.no-webfonts`）：
+     原站的 Figtree 與 Fira Code 都是**文件站疊上去的品牌層**，
+     Pico 框架本身的 `--pico-font-family` 是 `system-ui`。
+     收框架的主張，不收這個站的品牌。
+   ══════════════════════════════════════════════════════════════ */
+
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("components/components.css");
+@import url("tokens/state.css");

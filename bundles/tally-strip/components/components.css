@@ -1,0 +1,61 @@
+/* ══════════════════════════════════════════════════════════════
+   tally-strip — 一般元件
+   原站實測（computed.json buttons）：
+     · 圓角按鈕 button.button-round：底 #272325、1px dashed #FFF6E6、radius 500px、padding 4px 8px、.9rem／800
+     · 區段切換（All／Layout…）：0 圓角、1px dashed、padding 4px 10px、選中底 #314448
+     · 圖例色塊 12×12、1px solid #fff
+   ══════════════════════════════════════════════════════════════ */
+.ts-btn {
+  display: inline-flex; align-items: center; gap: var(--ts-space-1);
+  min-block-size: 32px;
+  padding: 4px 12px;
+  font: 600 0.9rem/1.4 var(--ts-font-body);
+  color: var(--ts-ink);
+  background: var(--ts-bg);
+  border: 1px dashed var(--ts-border);
+  border-radius: var(--ts-radius-pill);
+  cursor: pointer;
+  transition: background-color 0.3s ease-out, border-style 0.3s ease-out;
+}
+.ts-btn:hover { background: var(--ts-surface); border-style: solid; }
+.ts-btn--solid { background: var(--ts-ink); color: var(--ts-bg); border-style: solid; }
+.ts-btn--solid:hover { background: var(--ts-exp-heard); }
+
+/* 區段切換：真的 radio，選中狀態由 :checked 給，不由 class */
+.ts-seg-control { display: flex; flex-wrap: wrap; gap: 0; border: 0; margin: 0; padding: 0; }
+.ts-seg-control legend { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.ts-seg-control label {
+  position: relative;
+  padding: 4px 10px;
+  min-block-size: 32px;
+  display: inline-flex; align-items: center;
+  font-size: 0.8rem; font-weight: 600;
+  border: 1px dashed var(--ts-border);
+  margin-inline-start: -1px;
+  cursor: pointer;
+}
+.ts-seg-control input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.ts-seg-control label:has(:checked) { background: var(--ts-surface); border-style: solid; z-index: 1; }
+.ts-seg-control label:has(:focus-visible) { outline: 2px dashed var(--ts-link); outline-offset: 2px; z-index: 2; }
+
+/* 圖例：色票來自同一組 token（改 token 圖與圖例一起變） */
+.ts-legend { display: flex; flex-wrap: wrap; gap: var(--ts-space-1) var(--ts-space-3); margin: 0; padding: 0; list-style: none; font-size: 0.8rem; }
+.ts-legend li { display: inline-flex; align-items: center; gap: var(--ts-space-1); }
+.ts-legend i { inline-size: 12px; block-size: 12px; border: 1px solid #FFFFFF; background: var(--c); flex: none; }
+.ts-legend--line i { block-size: 6px; }
+
+.ts-pill { display: inline-block; padding: 0 8px; border-radius: 30px; font-size: var(--ts-text-small); font-weight: 600; text-transform: uppercase; background: var(--ts-surface-deep); color: var(--ts-ink); }
+
+.ts-card { background: var(--ts-surface-teal); border-radius: 5px; padding: var(--ts-space-3); }
+.ts-card h3 { margin: 0 0 var(--ts-space-1); font-size: 1rem; font-weight: 600; }
+.ts-card p { margin: 0; }
+
+.ts-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--ts-space-2); margin: 0 0 var(--ts-space-3); }
+.ts-kpi { border: 1px dashed var(--ts-border-alt); padding: var(--ts-space-2) var(--ts-space-3); }
+.ts-kpi__label { display: block; font-size: var(--ts-text-small); color: var(--ts-ink-alt); text-transform: uppercase; }
+.ts-kpi__value { display: block; font-family: var(--ts-font-display); font-size: 40px; line-height: 1.1; letter-spacing: 1px; }
+
+@media (forced-colors: active) {
+  .ts-legend i { forced-color-adjust: none; background: CanvasText; }
+  .ts-card { border: 1px solid CanvasText; }
+}

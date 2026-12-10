@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clone Mark — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 例頁專用排版（不屬於 bundle）*/
+  .kit-swatches { display: flex; flex-wrap: wrap; gap: 12px; }
+  .kit-swatch { inline-size: 9.5rem; font-size: 12px; color: var(--cm-muted); overflow-wrap: anywhere; }
+  .kit-swatch > i { display: block; block-size: 2.5rem; border-radius: 8px; border: 1px solid var(--cm-muted); margin-block-end: 4px; }
+  .kit-two { display: grid; gap: var(--cm-space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; }
+  .kit-two > .cm-prose { max-inline-size: none; }
+  /* 例頁專用：把連結固定在 hover 撐滿的狀態，讓 2px padding 的 clone 差別看得見（平時只有 2px 底線，肉眼分不出）*/
+  .kit-filled { background-size: 100% 100% !important; padding: 2px 6px; margin: -2px -6px; }
+  .kit-c-bg { background: var(--cm-bg); } .kit-c-ink { background: var(--cm-ink); } .kit-c-heading { background: var(--cm-heading); }
+  .kit-c-muted { background: var(--cm-muted); } .kit-c-mark { background: var(--cm-link-mark); }
+  .kit-c-punch { background: linear-gradient(135deg, var(--cm-green-text), var(--cm-blue-text)); }
+  @media (forced-colors: active) { .kit-swatch > i { forced-color-adjust: none; } }  /* 色票本身就是要看原色 */
+  .kit-label { font: 600 12px/1.4 var(--cm-font-mono); color: var(--cm-muted); margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<div class="cm-page">
+
+  <header>
+    <p class="cm-eyebrow">Clone Mark · fragment-cloned</p>
+    <h1 class="cm-h1">Every line keeps its own decoration, <span class="cm-punch" data-cm-probe="punch-h1">even after the sentence wraps</span>.</h1>
+    <p class="cm-lede">Underlines, highlights and gradient type are painted on the inline box. When the box breaks across lines, each fragment gets its own padding, corners and gradient start.</p>
+    <div class="cm-row">
+      <a class="cm-btn" href="#links" data-cm-probe="cta">Start Free Trial</a>
+      <a class="cm-btn cm-btn--ghost" href="#compare">See the difference</a>
+    </div>
+  </header>
+
+  <h2 class="cm-h2" id="compare">Clone vs. slice</h2>
+  <p class="cm-prose">Same markup, same width. The left column uses the bundle as shipped; the right forces <code class="cm-code">slice</code> to show what you would get by default.</p>
+  <div class="cm-compare">
+    <figure>
+      <p class="cm-narrow"><span class="kit-label">clone（本份）</span><br>Inspect <a class="cm-link" href="#" data-cm-probe="link-clone">deep dive into our social media previews</a> today.</p>
+      <p class="cm-narrow">Use <mark class="cm-mark" data-cm-probe="mark-clone">a highlighter that wraps across two lines</mark> without losing its corners.</p>
+      <p class="cm-narrow" style="font-size:24px;line-height:1.2;font-weight:900">Build <span class="cm-punch" data-cm-probe="punch-clone">faster with every viewport</span></p>
+      <p class="cm-narrow">Set <code class="cm-code" data-cm-probe="code-clone">box-decoration-break: clone on inline code</code> too.</p>
+      <p class="cm-narrow"><span class="kit-label">hover（撐滿後）</span><br>Then <a class="cm-link kit-filled" href="#">the underline grows into a full highlight</a> on hover.</p>
+      <figcaption>Every fragment starts fresh.</figcaption>
+    </figure>
+    <figure>
+      <p class="cm-narrow"><span class="kit-label">slice（預設）</span><br>Inspect <a class="cm-link cm-slice-demo" href="#" data-cm-probe="link-slice">deep dive into our social media previews</a> today.</p>
+      <p class="cm-narrow">Use <mark class="cm-mark cm-slice-demo" data-cm-probe="mark-slice">a highlighter that wraps across two lines</mark> without losing its corners.</p>
+      <p class="cm-narrow" style="font-size:24px;line-height:1.2;font-weight:900">Build <span class="cm-punch cm-slice-demo" data-cm-probe="punch-slice">faster with every viewport</span></p>
+      <p class="cm-narrow">Set <code class="cm-code cm-slice-demo" data-cm-probe="code-slice">box-decoration-break: clone on inline code</code> too.</p>
+      <p class="cm-narrow"><span class="kit-label">hover（撐滿後）</span><br>Then <a class="cm-link kit-filled cm-slice-demo" href="#">the underline grows into a full highlight</a> on hover.</p>
+      <figcaption>Square cut at the break, gradient continues.</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="cm-h2" id="links">In running text</h2>
+  <div class="kit-two">
+    <div class="cm-prose">
+      <h4 class="cm-h4">Links grow into highlights</h4>
+      <p>Links have no <code class="cm-code">text-decoration</code>; the underline is a <a href="#" data-cm-probe="link-prose">2px tall background that grows to a full highlight on hover and focus</a>, and because the box clones, the grown highlight is padded on every line.</p>
+      <p>Inline code like <code class="cm-code" data-cm-probe="code">box-decoration-break: clone</code> keeps its padding on both sides of a break too.</p>
+      <p>“The <mark class="cm-mark">communication is drastically better and everyone is on the same page</mark> since we switched.”</p>
+    </div>
+    <div class="cm-prose">
+      <h4 class="cm-h4">When slice is the point</h4>
+      <p>Use <span class="cm-flow" data-cm-probe="flow">a ribbon that flows from green to blue across the whole phrase, even when it wraps</span>. Here the gradient should continue, so slice is written explicitly.</p>
+      <p>Tags are inline-block, so they never fragment and declare nothing:</p>
+      <p><a class="cm-tag" href="#" data-cm-probe="tag">inline-block tag</a> <a class="cm-tag" href="#">never fragments</a> <a class="cm-tag" href="#">declares nothing</a></p>
+    </div>
+  </div>
+
+  <h2 class="cm-h2">Big type</h2>
+  <div class="kit-two">
+    <p class="cm-h2" style="margin:0">Ship with <span class="cm-punch cm-punch--gold">zero clicks in between</span>, then <span class="cm-punch cm-punch--teal">test every pane at once</span>.</p>
+    <article class="cm-card"><h4 class="cm-h4">Docs</h4><div class="cm-prose"><p>Read the <a href="#">device presets docs and the full product tour</a> to see every pane.</p><p>Short words like <a href="#">this</a> never break, so clone costs nothing there.</p></div></article>
+  </div>
+
+  <h2 class="cm-h2">Colour</h2>
+  <div class="kit-swatches">
+    <div class="kit-swatch"><i class="kit-c-bg"></i>bg #F7FAFF</div>
+    <div class="kit-swatch"><i class="kit-c-ink"></i>ink #333338</div>
+    <div class="kit-swatch"><i class="kit-c-heading"></i>heading #0A1530</div>
+    <div class="kit-swatch"><i class="kit-c-muted"></i>muted #506478</div>
+    <div class="kit-swatch"><i class="kit-c-mark"></i>link rgba(16,175,220,.25)</div>
+    <div class="kit-swatch"><i class="kit-c-punch"></i>punch #008300→#0079B1</div>
+  </div>
+
+</div>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

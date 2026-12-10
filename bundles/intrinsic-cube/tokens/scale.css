@@ -1,0 +1,151 @@
+/* ============================================================
+   Intrinsic Cube — 流體尺標與行長尺標（本 bundle 的招牌）
+   來源：set.studio，擷取 2026-09-11
+
+   這一份的核心主張跟其他 bundle 不同：
+   **版面不問「視窗多寬」，只問「我這個盒子多寬」與「一行幾個字」。**
+
+   兩把尺：
+     1. clamp 流體尺 —— 尺寸連續內插，沒有斷點跳階
+     2. ch 行長尺   —— 寬度用「幾個字」量，不用 px 量
+
+   ------------------------------------------------------------
+   🔴 為什麼這裡的值不是從 draft.json 抄來的（KNOWN-ISSUES 2026-09-10）
+
+   extract.mjs 報「間距基數 4，信心 0.1，尺標可能不規則」，
+   量到的是 17.0891 / 25.6843 / 33.7765 / 50.3597 這種數字。
+
+   那不是不規則，是**它在 px 空間找最大公因數**。
+   本站尺標全是 clamp(rem, rem + vw, rem)，
+   在 1440px 視窗下算出來必然帶浮點尾數，GCD 被雜訊拉低。
+
+   驗證：17.0891px 正是 --space-xs 在 1440px 的值
+   （clamp(.875rem, .6663rem + 1.0433vw, 1.6875rem)
+    → .6663×16 + 1.0433×14.4 = 10.66 + 15.02 = 25.68px… 已觸頂夾在 1.6875rem=27px）。
+
+   ⚠ 那條 warning 的殺傷力在於它讀起來像「這個站沒有設計系統」。
+   本站其實有 **210 個第一方 CSS 變數**，尺標完整到不能再完整。
+   所以下面的值**一律取自原站的 custom property 定義**，
+   不取瀏覽器算出來的 px。
+
+   ------------------------------------------------------------
+   ⚠ vw → vi：原站寫 vw，本檔統一改用 vi（inline 軸視窗單位）。
+   vi 跟著書寫方向走，直排／RTL 時仍然正確；水平書寫下兩者等值。
+   這是唯一的機械式改寫，數值一個都沒動。
+   ============================================================ */
+
+:root {
+  /* ---------- 流體間距：9 階，每階都是 clamp ---------- */
+  --ic-space-3xs: clamp(0.3125rem, 0.2483rem + 0.321vi,  0.5625rem);
+  --ic-space-2xs: clamp(0.5625rem, 0.418rem  + 0.7223vi, 1.125rem);
+  --ic-space-xs:  clamp(0.875rem,  0.6663rem + 1.0433vi, 1.6875rem);
+  --ic-space-s:   clamp(1.125rem,  0.8361rem + 1.4446vi, 2.25rem);
+  --ic-space-m:   clamp(1.6875rem, 1.2541rem + 2.1669vi, 3.375rem);
+  --ic-space-l:   clamp(2.25rem,   1.6722rem + 2.8892vi, 4.5rem);
+  --ic-space-xl:  clamp(3.375rem,  2.5082rem + 4.3339vi, 6.75rem);
+  --ic-space-2xl: clamp(4.5rem,    3.3443rem + 5.7785vi, 9rem);
+  --ic-space-3xl: clamp(6.75rem,   5.0165rem + 8.6677vi, 13.5rem);
+
+  /* ---------- 一對一對的「跨階」間距 ----------
+     Utopia 尺標的特色：xs-s 表示「小螢幕是 xs、大螢幕是 s」，
+     斜率比單階更陡，用在需要更戲劇化縮放的地方。
+     這四組是原站實際定義的（不是我補齊的排列組合）。 */
+  --ic-space-xs-s:   clamp(0.875rem,  0.5219rem + 1.7657vi, 2.25rem);
+  --ic-space-s-m:    clamp(1.125rem,  0.5472rem + 2.8892vi, 3.375rem);
+  --ic-space-s-l:    clamp(1.125rem,  0.2582rem + 4.3339vi, 4.5rem);
+  --ic-space-xl-2xl: clamp(3.375rem,  1.9304rem + 7.2231vi, 9rem);
+
+  /* ---------- 版面骨幹 ---------- */
+  --ic-gutter:       var(--ic-space-s-m);   /* clamp(1.125rem … 3.375rem) */
+  --ic-gutter-l:     clamp(6.75rem, 5.0165rem + 8.6677vi, 13.5rem);
+  --ic-region-space: clamp(2.25rem, 1.0943rem + 5.7785vi, 6.75rem);
+  --ic-flow-space:   var(--ic-space-xs);
+  --ic-wrapper-max-width: 1440px;
+  --ic-container-max-width: 57rem;
+
+  /* ---------- 流體字級 ----------
+     注意階數命名跟著語意（heading-1..6 / lede / meta），
+     不是抽象的 step-N —— 原站就是這樣命名的。 */
+  --ic-text-base:      clamp(1.2rem,    1.1349rem + 0.5755vi, 1.5rem);
+  --ic-text-prose:     clamp(1.2rem,    1.1349rem + 0.5755vi, 1.5rem);
+  --ic-text-lede:      clamp(1.3125rem, 1.3273rem + 0.8633vi, 2.06rem);
+  --ic-text-meta:      clamp(1.125rem,  1.0818rem + 0.2158vi, 1.3125rem);
+  --ic-text-small:     0.75em;
+  --ic-text-h6:        clamp(1.5rem,    1.5773rem + 0.8633vi, 2.25rem);
+  --ic-text-h5:        clamp(1.5rem,    1.5773rem + 0.8633vi, 2.25rem);
+  --ic-text-h4:        clamp(1.5rem,    1.5773rem + 0.8633vi, 2.25rem);
+  --ic-text-h3:        clamp(1.75rem,   1.7698rem + 1.1511vi, 2.6rem);
+  --ic-text-h2:        clamp(2rem,      1.7176rem + 2.6619vi, 3.93rem);
+  --ic-text-h1:        clamp(2.375rem,  1.6754rem + 4.7482vi, 5.65rem);
+
+  /* ---------- 行長尺（ch）----------
+     🔴 這是本 bundle 與其他 31 份最大的差異：
+     內容寬度用「一行幾個字元」定義，不是用 px。
+     ch = 當前字體 "0" 的寬度，所以換字體、換字級，
+     行長自動維持在可讀區間 —— px 做不到這件事。 */
+  --ic-measure:    65ch;   /* 內文預設 */
+  --ic-measure-l:  75ch;
+  --ic-measure-m:  50ch;
+  --ic-measure-s:  45ch;
+  --ic-measure-xs: 20ch;
+
+  /* 標題行長比內文短 —— 大字一行擠太多字會讀不動 */
+  --ic-measure-h1: 30ch;
+  --ic-measure-h2: 45ch;
+  --ic-measure-h3: 45ch;
+  --ic-measure-h4: 45ch;
+  --ic-measure-h5: 45ch;
+  --ic-measure-h6: 45ch;
+
+  /* ---------- 行高 ---------- */
+  --ic-leading:       1.45;   /* 內文 */
+  --ic-leading-loose: 1.7;
+  --ic-leading-short: 1.36;
+  --ic-leading-slim:  1.18;
+  --ic-leading-fine:  1.09;
+  --ic-leading-flat:  1;
+  --ic-leading-tight: 0.85;   /* 巨大標題專用，字面會互相咬合 */
+
+  /* ---------- 字距 ----------
+     原站實測 h1 -6.69px（在 272px 字級上）、h2/h3 -1.55px。
+     換算成 em 才能跟著流體字級縮放 —— 寫死 px 在小螢幕會過度收緊。 */
+  --ic-tracking-h1: -0.025em;
+  --ic-tracking-h2: -0.02em;
+  --ic-tracking-h3: -0.02em;
+  --ic-tracking-flat: normal;
+
+  /* ---------- 圓角 ----------
+     用 em 不用 px：圓角跟著自己的字級走。 */
+  --ic-radius-s: 0.25em;
+  --ic-radius:   0.75em;
+  --ic-radius-m: 1em;
+  --ic-radius-l: 2em;
+  /* 按鈕是流體膠囊 —— 半徑本身也是 clamp */
+  --ic-radius-button: clamp(1.6875rem, 1.2541rem + 2.1669vi, 3.375rem);
+  --ic-radius-input:  clamp(0.5625rem, 0.418rem + 0.7223vi, 1.125rem);
+
+  /* ---------- 邊框 ---------- */
+  --ic-border-width: 4px;     /* 原站按鈕實測 4px solid，是識別度的一部分 */
+  --ic-border-hairline: 1px;
+
+  /* ---------- 字體 ----------
+     🔴 原站用 Saans / Haffer（商業授權），不得內嵌散布。
+     本 bundle 帶 .no-webfonts 標記，改用等價的系統字體堆疊：
+     幾何無襯線、字腔開闊、x 高偏大。 */
+  --ic-font-base: "Saans", ui-sans-serif, system-ui, -apple-system,
+                  "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --ic-font-display: "HafferMedium", ui-sans-serif, system-ui, -apple-system,
+                  "Segoe UI Semibold", "Helvetica Neue", Arial, sans-serif;
+  --ic-font-statement: "HafferXH", ui-sans-serif, system-ui, -apple-system,
+                  "Segoe UI Black", "Helvetica Neue", Arial, sans-serif;
+
+  --ic-weight-normal: 400;
+  --ic-weight-medium: 500;
+  --ic-weight-bold:   700;
+  --ic-weight-black:  900;
+
+  /* ---------- 容器查詢的門檻 ----------
+     用 rem 而非 px：使用者放大字級時，換版時機跟著走。 */
+  --ic-cq-narrow: 35rem;
+  --ic-cq-wide:   48rem;
+}

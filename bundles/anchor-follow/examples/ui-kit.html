@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anchor Follow — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 這頁自己的示範版面，不屬於 bundle */
+  .demo { padding: 40px 0 200px; }
+  .demo h2 { margin-top: 48px; border-bottom: var(--af-border) solid var(--af-base-300);
+             padding-bottom: 8px; }
+  .demo__note { color: color-mix(in oklab, var(--af-base-content) 70%, transparent);
+                font-size: var(--af-text-sm); max-width: 74ch; }
+  .demo__stage {
+    display: flex; gap: 40px; flex-wrap: wrap;
+    padding: 56px 32px; margin-block: 24px;
+    background: var(--af-base-100);
+    border: var(--af-border) solid var(--af-base-300);
+    border-radius: var(--af-radius-box);
+    justify-content: center;
+  }
+  .demo__grid { display: grid; gap: 16px;
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  code { font-family: var(--af-font-mono); font-size: 13px;
+         background: var(--af-base-300); padding: 2px 6px;
+         border-radius: var(--af-radius-selector); }
+  .demo__header { display: flex; align-items: center; gap: 12px;
+                  padding: 12px 16px; background: var(--af-base-100);
+                  border-bottom: var(--af-border) solid var(--af-base-300); }
+  .demo__axis { font-family: var(--af-font-mono); font-size: 12px;
+                color: color-mix(in oklab, var(--af-base-content) 60%, transparent); }
+</style>
+</head>
+<body>
+
+<header class="demo__header">
+  <strong>Anchor Follow</strong>
+  <span class="af-badge af-badge-pill">anchored-overlay · 第 2 份</span>
+  <div style="margin-left:auto">
+    <button class="af-btn af-btn-sm" id="theme-toggle" type="button">切換深色</button>
+  </div>
+</header>
+
+<main class="af-container demo">
+
+  <h1>Anchor Follow</h1>
+  <p class="demo__note">
+    浮層位置由 <code>position-area</code> 的<strong>兩個軸變數</strong>算出，
+    而且真的跟著錨點走。拆解自 daisyUI 的 dropdown。
+    <strong>打開任一個浮層後捲動頁面</strong> —— 浮層會跟著按鈕移動，
+    位移完全相等（實測 (0,-120) vs (0,-120)），沒有任何 JavaScript 參與定位。
+  </p>
+
+  <h2>1 · 兩軸格子座標</h2>
+  <p class="demo__note">
+    所有方向都是 <code>--af-anchor-v</code>（垂直）× <code>--af-anchor-h</code>（水平）
+    兩個變數的組合，<strong>只有一條 <code>position-area</code> 宣告</strong>。
+    新增方向就是給這兩個變數值。
+  </p>
+  <div class="demo__stage">
+    <span>
+      <button class="af-btn af-anchor" style="--af-anchor-name: --d1"
+              popovertarget="ov1" type="button">下方 ▾</button>
+      <ul popover id="ov1" class="af-dropdown af-menu"
+          style="--af-anchor-target: --d1">
+        <li class="af-menu-title">block-end × span-inline-end</li>
+        <li><button type="button">重新命名<span></span><kbd class="af-badge">⌘R</kbd></button></li>
+        <li><button type="button">複製連結<span></span><kbd class="af-badge">⌘L</kbd></button></li>
+        <li><button type="button" class="af-menu-active">加入書籤<span></span><kbd class="af-badge">⌘D</kbd></button></li>
+      </ul>
+      <div class="demo__axis">v: block-end<br>h: span-inline-end</div>
+    </span>
+
+    <span>
+      <button class="af-btn af-anchor" style="--af-anchor-name: --d2"
+              popovertarget="ov2" type="button">上方 ▴</button>
+      <ul popover id="ov2" class="af-dropdown af-dropdown-top af-menu"
+          style="--af-anchor-target: --d2">
+        <li class="af-menu-title">block-start × span-inline-end</li>
+        <li><button type="button">往上開的選單</button></li>
+        <li><button type="button">同一條 position-area</button></li>
+      </ul>
+      <div class="demo__axis">v: block-start<br>h: span-inline-end</div>
+    </span>
+
+    <span>
+      <button class="af-btn af-anchor" style="--af-anchor-name: --d3"
+              popovertarget="ov3" type="button">置中 ◆</button>
+      <ul popover id="ov3" class="af-dropdown af-dropdown-center af-menu"
+          style="--af-anchor-target: --d3">
+        <li class="af-menu-title">block-end × center</li>
+        <li><button type="button">水平置中對齊</button></li>
+        <li><button type="button">只改了 --af-anchor-h</button></li>
+      </ul>
+      <div class="demo__axis">v: block-end<br>h: center</div>
+    </span>
+
+    <span>
+      <button class="af-btn af-anchor" style="--af-anchor-name: --d4"
+              popovertarget="ov4" type="button">右側 ▸</button>
+      <ul popover id="ov4" class="af-dropdown af-dropdown-right af-menu"
+          style="--af-anchor-target: --d4">
+        <li class="af-menu-title">span-bottom × right</li>
+        <li><button type="button">往右邊展開</button></li>
+        <li><button type="button">🔴 兩個變數都要給</button></li>
+      </ul>
+      <div class="demo__axis">v: span-bottom<br>h: right</div>
+    </span>
+
+    <span>
+      <button class="af-btn af-anchor" style="--af-anchor-name: --d5"
+              popovertarget="ov5" type="button">左側 ◂</button>
+      <ul popover id="ov5" class="af-dropdown af-dropdown-left af-menu"
+          style="--af-anchor-target: --d5">
+        <li class="af-menu-title">span-bottom × left</li>
+        <li><button type="button">往左邊展開</button></li>
+        <li><button type="button">只改 -h 會卡在左下角</button></li>
+      </ul>
+      <div class="demo__axis">v: span-bottom<br>h: left</div>
+    </span>
+  </div>
+
+  <h2>2 · 退路（🔴 原站沒有，本 bundle 補的）</h2>
+  <p class="demo__note">
+    把視窗縮到很窄，或把按鈕捲到視窗底部再打開 ——
+    浮層會自己翻到另一邊。原站 <code>@position-try</code> 實測是
+    <strong>0 個</strong>（瀏覽器支援，是它沒寫），
+    所以這四個具名退路是本 bundle 加上去的。
+  </p>
+  <div class="demo__stage">
+    <span>
+      <button class="af-btn af-btn-primary af-anchor" style="--af-anchor-name: --f1"
+              popovertarget="ovf" type="button">空間不夠時會翻邊</button>
+      <ul popover id="ovf" class="af-dropdown af-menu"
+          style="--af-anchor-target: --f1">
+        <li class="af-menu-title">flip-inline → flip-block → 具名退路</li>
+        <li><button type="button">縮窄視窗試試</button></li>
+        <li><button type="button">捲到底部試試</button></li>
+        <li><button type="button">翻完還不夠就限高捲動</button></li>
+        <li><button type="button">退路也是宣告的</button></li>
+        <li><button type="button">沒有 JS 參與</button></li>
+      </ul>
+    </span>
+  </div>
+
+  <h2>3 · 三種開法並存</h2>
+  <p class="demo__note">
+    原站同一頁上三種都有：<code>[popover]</code>（進 top layer、z-index 999）、
+    <code>&lt;details&gt;</code>（零 JS、不進 top layer、內容 absolute）、
+    <code>&lt;dialog&gt;</code>。
+    🔴 <strong>details 路徑的內容沒有錨定</strong>（實測 <code>area: none</code>），
+    它靠父層的 <code>position: relative</code> 當定位脈絡 ——
+    兩條路徑的定位機制不同。
+  </p>
+  <div class="demo__stage">
+    <details class="af-dropdown">
+      <summary class="af-btn">details 開法（零 JS）</summary>
+      <ul class="af-dropdown-content af-menu">
+        <li class="af-menu-title">position: absolute（非錨定）</li>
+        <li><button type="button">不需要 popovertarget</button></li>
+        <li><button type="button">不進 top layer</button></li>
+      </ul>
+    </details>
+
+    <span>
+      <button class="af-btn af-anchor" style="--af-anchor-name: --p1"
+              popovertarget="ovp" type="button">popover 開法（top layer）</button>
+      <ul popover id="ovp" class="af-dropdown af-menu"
+          style="--af-anchor-target: --p1">
+        <li class="af-menu-title">position: fixed ＋ 錨定</li>
+        <li><button type="button">有 ::backdrop</button></li>
+        <li><button type="button">Esc 可關、點外面可關</button></li>
+      </ul>
+    </span>
+  </div>
+
+  <h2>4 · 按鈕</h2>
+  <p class="demo__note">
+    陰影是「inset 高光 ＋ 兩層投影」三層疊加 ——
+    第一層 <code>inset</code> 是厚度的來源，拿掉按鈕會變平貼而不報錯。
+    字重實測 6/6 顆都是 <strong>600</strong>，上下 padding 是 <strong>0</strong>（高度靠 min-height）。
+  </p>
+  <div class="demo__stage demo__grid" style="justify-content:stretch">
+    <button class="af-btn" type="button">一般</button>
+    <button class="af-btn af-btn-primary" type="button">主要</button>
+    <button class="af-btn af-btn-ghost" type="button">Ghost</button>
+    <button class="af-btn af-btn-outline" type="button">Outline</button>
+    <button class="af-btn af-btn-sm" type="button">小尺寸</button>
+    <button class="af-btn" type="button" disabled>停用</button>
+  </div>
+
+  <h2>5 · 圓角的三個角色</h2>
+  <p class="demo__note">
+    不是一條尺標，是 <code>--af-radius-selector</code>（徽章）／
+    <code>--af-radius-field</code>（按鈕、選單項）／
+    <code>--af-radius-box</code>（容器）三個<strong>角色</strong>各一個變數。
+    換主題時三者可以各走各的 —— 壓成單一尺標會失去
+    「膠囊徽章 ＋ 小圓角按鈕 ＋ 中圓角浮層」並存的味道。
+  </p>
+  <div class="demo__stage">
+    <span class="af-badge">selector 0.25rem</span>
+    <span class="af-badge af-badge-pill">pill</span>
+    <button class="af-btn" type="button">field 0.25rem</button>
+    <div class="af-surface" style="min-width:160px">box 0.5rem</div>
+  </div>
+
+</main>
+
+<script>
+  /* 🔴 這支 JS 只負責切主題，**不參與任何定位** ——
+     浮層的位置全部由 CSS 的錨定關係算出。 */
+  const btn = document.getElementById("theme-toggle");
+  btn.addEventListener("click", () => {
+    const root = document.documentElement;
+    const dark = root.getAttribute("data-theme") === "dark";
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+    btn.textContent = dark ? "切換深色" : "切換淺色";
+  });
+</script>
+</body>
+</html>

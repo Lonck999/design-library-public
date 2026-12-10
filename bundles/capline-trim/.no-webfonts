@@ -1,0 +1,26 @@
+零載入 bundle：原站 glyphsapp.com 用四套字型，三套是商用授權：
+
+  "ABC Arizona Serif"  — ABC Dinamo（柏林／蘇黎世字體公司）的零售字型，
+                         web font 授權按網域與流量計價
+  Accia                — 商用零售字型（Roman / Italic 兩個 VF）
+  "Symbol Helper"      — Glyphs 自家做的符號字型（⌘ ⌥ ⇧ 三個字碼），
+                         unicode-range U+2318, U+2325, U+21E7
+  Plex (IBM Plex Mono) — OFL-1.1，這一套其實可以內嵌
+
+🔴 但本 bundle 刻意**整組不內嵌**，理由不只是授權：
+
+**這一份的主張是「留白由實際命中的字型算出來」。**
+如果我把原站字型打包進來，`1cap` / `1lh` 會固定成 ABC Arizona 的數字，
+那就變成「我抄了一組數字」—— 恰好是這份 bundle 在反對的事。
+
+不載字型時，`1cap` 的值由使用者機器上實際命中的系統 serif 決定，
+而版面**照樣對齊** —— 那才是這個機制真正要證明的事。
+
+🔴 所以 audit-fonts.mjs 不得補 web font。
+   也不得把 "ABC Arizona Serif" 從堆疊裡拿掉（那會讓有授權的環境也用不到，
+   等於改掉原站資料，G-14 同型）。
+   正確做法是保留完整堆疊，讓有授權的人用 Arizona、沒有的落到系統 serif。
+
+⚠️ 原站的 `../../fonts/*.woff2` 路徑實測全部 404（那是建置後的路徑，
+   線上實際檔名帶 hash），所以就算要內嵌也抓不到 —— 但這不是本份的理由，
+   本份的理由是上面那一條。

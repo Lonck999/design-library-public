@@ -1,0 +1,33 @@
+/* ══════════════════════════════════════════════════════════════
+   Clamp Shelf — 色彩
+   拆解自 todoist.com（Doist 的 marketing 站，Astro ＋ CSS Modules），擷取 2026-10-26。
+   值出處：captures/todoist/styles.css 的 --display-onlight-* 與 systems/todoist/draft.json palette。
+
+   ── 原站只有淺色 ──────────────────────────────────────────────
+   probe-theme 量到的是 marketing 站（app 才有深色）；本份只做一套。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  color-scheme: light;
+  --cs-bg:        #fefdfc;  /* palette 第 3（background，weight 1400）—— 暖白，不是純白 */
+  --cs-surface:   #f9f7f6;  /* card-bg（weight 600）*/
+  --cs-surface-2: #f4fbf7;  /* card-bg 薄荷 —— 原站功能卡的第二種底 */
+  --cs-tint:      #fff6f0;  /* background 桃色（hero 區塊）*/
+  --cs-card:      #ffffff;  /* 有框卡片的底 */
+  --cs-ink:       #25221e;  /* 主文字（對 bg 15.59）*/
+  /* 🔴 原站 --display-onlight-secondary: #1a2d31a3（64% 透明）——疊在暖白上 ≈ #6c787a，對比 4.49 差一點點不到 AA。
+       本份用不透明 #5e6a6c（對 bg 5.51、對 surface 5.24、對薄荷 5.32）。截斷的多半就是這種次要文字，對比不能省 */
+  --cs-ink-2:     #5e6a6c;
+  --cs-line:      rgba(37, 34, 30, .12);  /* 卡片框（draft cards[0] 逐字）*/
+  --cs-line-2:    rgba(37, 34, 30, .18);
+  /* 🔴 原站主按鈕 #e34432 配白字只有 4.09（extract warning「3 個按鈕對比低於 AA」就是它）。
+       按鈕底改 #c83a2a（5.13）；#e34432 只留給不承載文字的裝飾（logo 方塊、勾選圈）*/
+  --cs-brand:      #e34432;
+  --cs-brand-ink:  #c83a2a;
+  --cs-on-brand:   #ffffff;
+  --cs-link:       #0f66ae;  /* --display-onlight-color-blue 的實際值（對 bg 5.85）*/
+  --cs-focus:      #1f60c2;  /* --shadow-focus 的內圈色 */
+  --cs-focus-halo: #dceaff;
+  --cs-shadow-xs:  0 2px 4px #0000000a;      /* --shadow-xs 逐字（FeatureCard）*/
+  --cs-shadow-idle: 0 1px 0 #25221e0a;       /* --shadow-card-idle 逐字（._card_18g3y 靜止態：1px 髮絲底線，computed shadows 第 1 名 ×5）*/
+  --cs-shadow-hover: 0 6px 24px 0 #0000003d; /* --shadow-hover 逐字 */
+}

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="ts-home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transit Sequence — 首頁</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<div class="ts-content">
+
+  <header class="ts-header">
+    <div class="ts-title">
+      <a class="ts-site-title" href="./home.html">Transit&nbsp;Sequence</a>
+      <div class="ts-split ts-copy-split">
+        <button type="button" class="ts-button ts-split__main">訂閱</button>
+        <button type="button" class="ts-button ts-split__toggle"
+                popovertarget="ts-sub-menu" aria-haspopup="menu"
+                aria-label="更多訂閱方式">▾</button>
+        <div popover id="ts-sub-menu" role="menu" class="ts-split__menu">
+          <button class="ts-split__item" role="menuitem" type="button">用 RSS 訂閱</button>
+          <button class="ts-split__item" role="menuitem" type="button">用 Email 訂閱</button>
+          <button class="ts-split__item" role="menuitem" type="button">複製網址</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 🔴 這是整份系統的示範重點：
+       點下面任何一個標題連到 article.html，
+       站名（ts-site-title）與訂閱鈕（ts-copy-split）不會消失再出現，
+       它們會從這裡的位置「移動」到那一頁的位置。
+       首頁站名佔 50% 寬，內頁固定 200px —— 那段縮放就是轉場本身。 -->
+
+  <main class="ts-grid">
+
+    <article class="ts-cell">
+      <p class="ts-meta">這一頁在示範什麼</p>
+      <h2>換頁不是兩張畫面互換</h2>
+      <p>
+        一般網站換頁時，舊畫面整個消失、新畫面整個出現 ——
+        中間那一下白閃，是因為瀏覽器不知道兩個頁面之間有什麼關係。
+      </p>
+      <p>
+        這份系統的做法相反：先宣告哪些元素在兩個頁面之間
+        <strong>是同一個東西</strong>，位移由瀏覽器自己算。
+        所以這裡沒有任何一行在寫動畫，寫的全是「身分」。
+      </p>
+      <p><a href="./article.html">→ 點這裡換頁，看站名怎麼縮過去</a></p>
+    </article>
+
+    <article class="ts-cell">
+      <p class="ts-meta">三層機制</p>
+      <h2>缺一層就安靜地壞掉</h2>
+      <p>
+        <code>@view-transition</code> 是跨文件開關；
+        <code>view-transition-name</code> 給單一元素身分；
+        <code>view-transition-class</code> 給一群元素共用設定。
+      </p>
+      <p>
+        少了第一層，下面全部不會發生 —— 而且不報錯，
+        只是變回普通換頁。這是這個 API 最難 debug 的地方。
+      </p>
+    </article>
+
+    <article class="ts-cell">
+      <p class="ts-meta">最容易踩的坑</p>
+      <h2>名字撞了，整個轉場放棄</h2>
+      <p>
+        <code>view-transition-name</code> 在同一頁必須唯一。
+        兩個元素同名的話，瀏覽器不會挑一個用，
+        而是<strong>整個轉場直接不做</strong>，同樣不報錯。
+      </p>
+      <p>
+        所以元件庫的 <code>TransitSequence.named()</code>
+        會主動檢查重複並在 console 警告。
+      </p>
+    </article>
+
+    <div class="ts-cell-pair">
+      <article class="ts-cell">
+        <p class="ts-meta">時間尺標</p>
+        <h2>0.1s / 0.45s / 0.65s</h2>
+        <p>
+          長短對應<strong>移動距離</strong>，不是重要性。
+        </p>
+      </article>
+      <article class="ts-cell">
+        <p class="ts-meta">降級</p>
+        <h2>不支援＝一般換頁</h2>
+        <p>
+          那是可用的狀態，所以不需要 polyfill。
+        </p>
+      </article>
+    </div>
+
+    <article class="ts-cell">
+      <p class="ts-meta">按鈕</p>
+      <h2>按下去是被壓扁，不是變色</h2>
+      <p>
+        <button class="ts-button">試著按住我</button>
+      </p>
+      <p>
+        hover <code>scaleY(0.9)</code>、active <code>scaleY(0.85)</code>，
+        原點在底部。顏色從頭到尾沒有變過。
+      </p>
+    </article>
+
+    <article class="ts-cell">
+      <p class="ts-meta">搜尋</p>
+      <h2>放大鏡平常藏著</h2>
+      <search class="ts-search">
+        <label class="ts-visually-hidden" for="ts-search-input">搜尋</label>
+        <input class="ts-search__input" id="ts-search-input" type="search"
+               placeholder="點一下看放大鏡彈進來">
+        <button class="ts-search__icon" type="submit" aria-label="搜尋">&#128269;</button>
+      </search>
+      <p>
+        緩動是一條 16 段的 <code>linear()</code>，彈兩下才停。
+      </p>
+    </article>
+
+    <article class="ts-cell">
+      <p class="ts-meta">同文件轉場</p>
+      <h2>在這一頁內換內容</h2>
+      <p>
+        跨文件由 CSS 自動接管；同一頁內換內容要手動呼叫
+        <code>startViewTransition()</code>。
+      </p>
+      <p>
+        <button class="ts-button" id="ts-shuffle">重排下面這排</button>
+      </p>
+      <ul id="ts-shuffle-target" style="list-style:none;padding:0;display:flex;gap:.5rem;flex-wrap:wrap">
+        <li style="view-transition-name:chip-a"><span class="ts-button">一</span></li>
+        <li style="view-transition-name:chip-b"><span class="ts-button">二</span></li>
+        <li style="view-transition-name:chip-c"><span class="ts-button">三</span></li>
+        <li style="view-transition-name:chip-d"><span class="ts-button">四</span></li>
+      </ul>
+    </article>
+
+    <blockquote class="ts-quote">
+      <p>
+        引文用的是等寬字而不是襯線字，而且縮小到 0.8rem ——
+        它在這裡的角色是「原文照錄」，不是「值得放大的金句」。
+      </p>
+      <cite>tokens/fonts.css 的註解</cite>
+    </blockquote>
+
+  </main>
+
+  <footer class="ts-footer">
+    <p>捲到這裡時，頁尾是翻進來的 —— 由捲動位置驅動，不是計時器。</p>
+    <p class="ts-legal">
+      Transit Sequence｜拆解自 chriscoyier.net，擷取 2026-09-25。
+      這是設計語言的重建，不是原站的副本。
+    </p>
+  </footer>
+
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  TransitSequence.enhance();
+
+  // 同文件轉場示範：只改 DOM，位移交給瀏覽器算
+  document.getElementById('ts-shuffle').addEventListener('click', function () {
+    var ul = document.getElementById('ts-shuffle-target');
+    TransitSequence.swap(function () {
+      var kids = Array.prototype.slice.call(ul.children);
+      kids.sort(function () { return Math.random() - 0.5; });
+      kids.forEach(function (k) { ul.appendChild(k); });
+    });
+  });
+</script>
+</body>
+</html>

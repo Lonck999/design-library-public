@@ -1,0 +1,215 @@
+/* ==========================================================
+   Section Broadsheet — Colors
+
+   🔴 本系統的核心：**--color-section**
+
+   Aeon 的每一篇文章屬於五個分類之一，整頁的主色由分類決定。
+   原站 CSS 實測（captures/aeon/styles.css）：
+
+     .section-society    { --color-section: var(--color-aeon-society); }
+     .section-psychology { --color-section: var(--color-aeon-psychology); }
+     .section-philosophy { --color-section: var(--color-aeon-philosophy); }
+     .section-science    { --color-section: var(--color-aeon-science); }
+     .section-culture    { --color-section: var(--color-aeon-culture); }
+
+   ⚠ 這是少數「原站真的用 CSS 變數」的案例 —— 變數名是原站自己的，
+     不是本 bundle 自訂的。因此下面刻意沿用 --color-aeon-* 的命名，
+     方便對照原站原始碼。
+
+   ── 來源 ──────────────────────────────────────────────────
+   色值全部來自 captures/aeon/styles.css 的 :root 定義（原站原文），
+   對比數字為本 bundle 實算（WCAG 2.1 相對亮度）。
+   ========================================================== */
+
+:root {
+  /* ---------- 五個分類色（原站原文，一字未改） ---------- */
+  --color-aeon-society:    #9C110D;  /* 磚紅。白字對比 8.40 */
+  --color-aeon-psychology: #930B51;  /* 洋紅。白字對比 8.72 */
+  --color-aeon-philosophy: #0C796E;  /* 松綠。白字對比 5.28 */
+  --color-aeon-science:    #035A6D;  /* 藍青。白字對比 7.81 */
+  --color-aeon-culture:    #C16E15;  /* 赭橙。白字對比 3.81 ⚠ 見下方 */
+
+  /* 品牌紅：沒有指定分類時的 fallback。
+     原站實測：--color-section: var(--color-section, var(--color-brand-red)) */
+  --color-brand-red: #9D1D20;        /* 白字對比 7.98 */
+
+  /* 🔴 這一行就是整套系統的樞紐。
+     .section-* 類別會覆蓋它，其他所有地方只讀它、不重新指定顏色。 */
+  --color-section: var(--color-brand-red);
+
+  /* 🔴 分類色**當前景字**用在頁面底色上時，讀這一個，不要讀 --color-section。
+     兩者的差別只有 culture 一個分類，但那個差別是必要的：
+
+       --color-section       → 當「底色」用（色帶、按鈕底、邊框）
+       --color-section-text  → 當「字色」用（導覽、標籤、meta、hover）
+
+     culture 的 #C16E15 放在白底上當字只有 3.81，未達 AA
+     （2026-08-31 audit-render 實測抓到，導覽列 CULTURE 連結）。
+     其餘四色當字都 5.28~8.72，直接沿用原值即可。 */
+  --color-section-text: var(--color-section);
+
+  /* culture 專用的加深版。色相不變（橙 33°），只降明度到達標。
+     ⚠ 這是本 bundle 補的值，原站沒有 —— 原站就是不達標。 */
+  --color-aeon-culture-text: #A25C11;   /* 白底對比 5.15 */
+
+  /* ---------- 分類色上的文字 ----------
+     ⚠ culture(#C16E15) 配白字只有 3.81，**未達 WCAG AA 4.5:1**。
+       這是原站的真實數字，不是本 bundle 調出來的。
+       → 做法：不改原站色值，改「配在上面的字色」。
+         culture 用黑字（對比 5.51），其餘四色用白字（5.28~8.72 全數達標）。
+       這樣既不竄改原站的品牌色，也不交付不合格的組合。 */
+  --color-section-ink: #FFFFFF;
+
+  /* ---------- 頁面底層 ----------
+     ⚠ extract.mjs 把本站判成 dark / #930B51，**那是錯的**。
+       根因：body 背景是 rgba(0,0,0,0)，擷取器退而取 backgrounds[0]，
+       抓到的是分類色區塊而非頁面底色。
+       人工驗證：computed.json 的 colorScheme 實測為 "light"、
+       bodyColor 為 #000000；viewport.png 取樣 #FFFFFF 佔 22.3%。
+       詳見 systems/aeon/DESIGN.md 最後一節。 */
+  --color-bg:      #FFFFFF;   /* 實測 backgrounds 含 rgb(255,255,255) */
+  --color-surface: #ECECEC;   /* 原站 --color-grey-light-bg，「MORE」鈕底色 */
+
+  /* ---------- 文字 ---------- */
+  --color-ink:       #000000;  /* texts 第 1 名（weight 138）。白底對比 21 */
+  --color-ink-muted: #666666;  /* 原站 --color-grey-mid。白底對比 5.74，達標 */
+  --color-ink-faint: #999999;  /* 原站 --color-grey-mid-light。
+                                  ⚠ 白底對比僅 2.85 —— **不可用於文字**。
+                                  原站拿它當細線與 disabled 態，本 bundle 同。 */
+
+  /* ---------- 描邊 ----------
+     ⚠ shadows 實測是**空陣列** —— 全站零陰影。
+       層次完全靠這兩條線與留白，這是 editorial 風格的關鍵。 */
+  --color-border:        #CCCCCC;  /* 原站 --color-grey-light。borders 實測值 */
+  --color-border-strong: #000000;  /* borders 實測值 */
+
+  /* ---------- 互動 ----------
+     實測 a 的靜止色是 #000000（不是慣見的藍）——
+     內文連結靠底線區分，不靠顏色。 */
+  --color-link:       #000000;
+  --color-link-hover: var(--color-section-text);   /* hover 時才顯露分類色（用達標的字色版）*/
+
+  /* ---------- 焦點 ----------
+     ⚠ 原站未實測到明確的 focus 樣式。本 bundle 補 2px 分類色外框，
+       深色系分類在白底上對比皆 > 5，看得見。 */
+  --color-focus: var(--color-section);
+}
+
+/* ==========================================================
+   分類類別 —— 原站原文照搬
+
+   用法：把 .section-* 掛在 <main> 上，整頁自動換色。
+
+   🔴 原站最巧的一手：<header> 用 :has(~ main.section-*)
+      反向讀取後面 <main> 的分類，所以**分類只需要寫一次**。
+      下方 header 規則即為此機制的還原。
+   ========================================================== */
+.section-society    { --color-section: var(--color-aeon-society); }
+.section-psychology { --color-section: var(--color-aeon-psychology); }
+.section-philosophy { --color-section: var(--color-aeon-philosophy); }
+.section-science    { --color-section: var(--color-aeon-science); }
+
+/* culture 例外：橙色上放白字不達標，改黑字；
+   且它「當字用」時要換成加深版。 */
+.section-culture {
+  --color-section: var(--color-aeon-culture);
+  --color-section-ink: #000000;
+  --color-section-text: var(--color-aeon-culture-text);
+}
+
+/* header 反向繼承：<header> 在 <main> 前面，用 :has(~) 往後看。 */
+header:has(~ main.section-society)    { --color-section: var(--color-aeon-society); }
+header:has(~ main.section-psychology) { --color-section: var(--color-aeon-psychology); }
+header:has(~ main.section-philosophy) { --color-section: var(--color-aeon-philosophy); }
+header:has(~ main.section-science)    { --color-section: var(--color-aeon-science); }
+header:has(~ main.section-culture) {
+  --color-section: var(--color-aeon-culture);
+  --color-section-ink: #000000;
+  --color-section-text: var(--color-aeon-culture-text);
+}
+
+/* ==========================================================
+   深色模式 —— ⚠ 原站沒有，這是補的
+
+   probe-theme 實測 dualTheme: false，mechanism 四項全空
+   （prefersColorScheme: false、attrs []、classes []、storageKeys []）。
+
+   補的原則：**五個分類色必須維持可辨識的色相差**，
+   否則這套系統的核心（用顏色分辨分類）就失效了。
+   做法是把每個分類色提亮到深底上對比 > 6，色相保持不變。
+   ========================================================== */
+[data-theme="dark"] {
+  --color-aeon-society:    #E4736E;  /* 深底對比 6.22 */
+  --color-aeon-psychology: #E886B4;  /* 7.58 */
+  --color-aeon-philosophy: #5FC7BA;  /* 9.25 */
+  --color-aeon-science:    #5BBBD4;  /* 8.48 */
+  --color-aeon-culture:    #E8A45A;  /* 8.82 */
+  --color-brand-red:       #E87A7C;  /* 6.70 */
+  --color-section: var(--color-brand-red);
+
+  /* 深色模式下五色都是亮色，當字用不必再加深 —— 直接等於底色版。 */
+  --color-section-text: var(--color-section);
+  --color-aeon-culture-text: #E8A45A;   /* 深底對比 8.82 */
+
+  /* 深色模式下分類色已是亮色 → 配黑字，全部達標 */
+  --color-section-ink: #121212;
+
+  --color-bg:      #121212;
+  --color-surface: #1E1E1E;
+
+  --color-ink:       #EDEDED;   /* 對比 16.0 */
+  --color-ink-muted: #A8A8A8;   /* 對比 7.88 */
+  --color-ink-faint: #6E6E6E;   /* 僅供細線與 disabled，不用於文字 */
+
+  --color-border:        #3A3A3A;
+  --color-border-strong: #EDEDED;
+
+  --color-link:       #EDEDED;
+  --color-link-hover: var(--color-section);
+  --color-focus:      var(--color-section);
+}
+
+/* 深色模式下 culture 不需要例外（亮橙配黑字對比很高），
+   但仍要覆寫回黑字，避免繼承到淺色模式設的值。 */
+[data-theme="dark"] .section-culture,
+[data-theme="dark"] header:has(~ main.section-culture) {
+  --color-section: var(--color-aeon-culture);
+  --color-section-ink: #121212;
+  --color-section-text: var(--color-aeon-culture);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-aeon-society:    #E4736E;
+    --color-aeon-psychology: #E886B4;
+    --color-aeon-philosophy: #5FC7BA;
+    --color-aeon-science:    #5BBBD4;
+    --color-aeon-culture:    #E8A45A;
+    --color-brand-red:       #E87A7C;
+    --color-section: var(--color-brand-red);
+    --color-section-text: var(--color-section);
+    --color-aeon-culture-text: #E8A45A;
+    --color-section-ink: #121212;
+
+    --color-bg:      #121212;
+    --color-surface: #1E1E1E;
+
+    --color-ink:       #EDEDED;
+    --color-ink-muted: #A8A8A8;
+    --color-ink-faint: #6E6E6E;
+
+    --color-border:        #3A3A3A;
+    --color-border-strong: #EDEDED;
+
+    --color-link:       #EDEDED;
+    --color-link-hover: var(--color-section);
+    --color-focus:      var(--color-section);
+  }
+
+  :root:not([data-theme="light"]) .section-culture,
+  :root:not([data-theme="light"]) header:has(~ main.section-culture) {
+    --color-section: var(--color-aeon-culture);
+    --color-section-ink: #121212;
+    --color-section-text: var(--color-aeon-culture);
+  }
+}

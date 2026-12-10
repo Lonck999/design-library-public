@@ -1,0 +1,113 @@
+/* ==========================================================
+   Aurora Glass — Motion
+
+   ⚠ 這套系統的動畫刻意極少。
+
+     玻璃擬態的視覺已經很重（模糊、透明、光暈），
+     再加動態會變得吵雜。原站唯一的自訂動畫就是 .1s 的淡入 ——
+     快到幾乎不算動畫。
+
+   ⚠⚠ 絕對不要對 backdrop-filter 做動畫。
+
+     每一幀都要重算整個背景的模糊，會直接掉到個位數 FPS。
+     這是玻璃擬態最貴的操作，而動畫會讓它每秒執行 60 次。
+   ========================================================== */
+
+:root {
+  --ag-ease: ease;
+  --ag-dur-appear: .1s;    /* 原站實測 */
+  --ag-dur-hover:  .15s;
+  --ag-dur-slow:   .25s;
+}
+
+/* ==========================================================
+   1. 出現 —— 原站唯一的自訂動畫
+
+   .1s 快到幾乎不算動畫。這是刻意的。
+   ========================================================== */
+@keyframes ag-appear {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+.ag-appear { animation: ag-appear var(--ag-dur-appear) var(--ag-ease); }
+
+/* ==========================================================
+   2. 進場 —— 只淡入整個元素，模糊值固定
+
+   ⚠ 需要「玻璃逐漸浮現」的效果時，用 opacity 淡入整個元素，
+     backdrop-filter 的值從頭到尾不變。
+
+   ⚠ 預設不掛動畫（backwards + paused 會讓元素永久隱形），
+     由 initMotion() 確認環境後才加 .ag-motion-ready。
+   ========================================================== */
+@keyframes ag-rise {
+  0%   { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.ag-motion-ready .ag-rise,
+.ag-motion-ready .ag-stagger > * {
+  animation: ag-rise .35s var(--ag-ease) backwards;
+  animation-play-state: paused;
+}
+.ag-motion-ready .ag-stagger > *:nth-child(2) { animation-delay: .06s; }
+.ag-motion-ready .ag-stagger > *:nth-child(3) { animation-delay: .12s; }
+.ag-motion-ready .ag-stagger > *:nth-child(4) { animation-delay: .18s; }
+.ag-motion-ready .ag-stagger > *:nth-child(5) { animation-delay: .24s; }
+.ag-motion-ready .is-started .ag-rise,
+.ag-motion-ready .is-started.ag-rise,
+.ag-motion-ready .is-started .ag-stagger > *,
+.ag-motion-ready .is-started.ag-stagger > * { animation-play-state: running; }
+
+/* ==========================================================
+   3. 光暈脈動 —— 狀態提示
+
+   原站唯一的彩色動態，用於複製成功、focus 等短暫回饋。
+   ========================================================== */
+@keyframes ag-glow-pulse {
+  0%, 100% { box-shadow: 0 0 6px  rgba(0, 255, 72, .45); }
+  50%      { box-shadow: 0 0 14px rgba(0, 255, 72, .85); }
+}
+.ag-glow { animation: ag-glow-pulse 1.4s ease-in-out infinite; }
+
+/* ==========================================================
+   4. 底色漸層流動 —— 讓背景本身活起來
+
+   ⚠ 這是唯一「可以慢」的動畫（20s）。
+     背景漸層是玻璃的折射來源，讓它緩慢流動會讓整個介面
+     看起來有生命，而且不吃效能（只是移動 background-position）。
+   ========================================================== */
+@keyframes ag-aurora-drift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+.ag-aurora-animate {
+  background-size: 200% 200%;
+  animation: ag-aurora-drift 20s ease infinite;
+}
+
+/* ==========================================================
+   5. 降級
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .ag-appear,
+  .ag-glow,
+  .ag-aurora-animate { animation: none; }
+
+  .ag-motion-ready .ag-rise,
+  .ag-motion-ready .ag-stagger > * {
+    animation: none; opacity: 1; transform: none;
+  }
+}
+
+/* ==========================================================
+   ⚠ 效能備忘
+
+   backdrop-filter 非常吃 GPU。搭配動畫時的原則：
+
+     ✓ 可以動：opacity、transform、background-position
+     ✗ 不要動：backdrop-filter、filter、box-shadow 的模糊半徑
+
+   同一畫面的玻璃層控制在 3 個以內，
+   行動裝置的 --blur 已在 spacing.css 自動降到 3px。
+   ========================================================== */

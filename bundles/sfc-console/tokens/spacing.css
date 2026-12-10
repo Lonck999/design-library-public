@@ -1,0 +1,133 @@
+/* ==========================================================
+   SFC Console — Spacing, Radius, Shadow, Motion
+
+   ⚠ 圓角一律 0。這是本系統辨識度最高的單一特徵。
+     像素風加圓角會立刻穿幫，因為圓角在低解析度下
+     必然產生反鋸齒的灰邊。
+
+   ⚠ 陰影全部是「硬邊」（blur radius = 0）。
+     深度靠多階色堆疊「畫」出來，不是靠模糊「暈」出來。
+     這是和現代扁平設計最大的差異。
+   ========================================================== */
+
+:root {
+  /* ---------- 間距 ----------
+     以 4px 為基礎單位（對齊像素格線），
+     但允許 2px 級距微調 —— 像素風常需要 2px 對齊，
+     不要強行套用嚴格的 8pt 尺標 */
+  --space-2xs:  2px;
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   12px;
+  --space-lg:   16px;
+  --space-xl:   20px;
+  --space-2xl:  26px;
+  --space-3xl:  40px;
+
+  /* 版面 */
+  --container-max: 1180px;
+  --nav-height:    64px;
+  --grid-unit:     16px;   /* 背景像素格線的間距 */
+
+  /* ---------- 圓角 ---------- */
+  --radius-none: 0px;      /* 唯一合法值 */
+
+  /* ---------- 邊框寬度 ---------- */
+  --border-width:       2px;   /* 標準外框 */
+  --border-width-thick: 3px;   /* h2 底線 */
+  --border-inset:       2px;   /* 內亮/暗邊 */
+
+  /* ---------- 陰影（全部硬邊，無 blur） ---------- */
+
+  /* 面板：內亮邊 + 內暗邊 + 硬邊落影 */
+  --shadow-panel:
+    inset  2px  2px 0 0 var(--color-edge-light),
+    inset -2px -2px 0 0 var(--color-edge-dark),
+    0 4px 0 0 var(--color-drop);
+
+  /* 按鈕：同上，但落影用實色（做出按鍵厚度） */
+  --shadow-button:
+    inset  2px  2px 0 var(--color-edge-light),
+    inset -2px -2px 0 var(--color-edge-dark),
+    0 4px 0 var(--color-edge);
+
+  /* 按鈕按下：亮暗邊對調 = 內凹，厚度歸零 */
+  --shadow-button-active:
+    inset  2px  2px 0 var(--color-edge-dark),
+    inset -2px -2px 0 var(--color-edge-light),
+    0 0 0 var(--color-edge);
+
+  /* 金色按鈕（主要行動） */
+  --shadow-button-gold:
+    inset  2px  2px 0 rgba(255, 255, 255, 0.6),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.3),
+    0 4px 0 var(--color-edge);
+
+  /* RPG 對話框：多一層金色內框 */
+  --shadow-dialogue:
+    inset 0 0 0 2px var(--color-primary-low),
+    inset  2px  2px 0 4px var(--color-edge-light),
+    inset -2px -2px 0 4px var(--color-edge-dark),
+    0 5px 0 var(--color-drop);
+
+  /* 小元件（標籤） */
+  --shadow-chip:
+    inset  1px  1px 0 rgba(255, 255, 255, 0.35),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.3);
+
+  /* ---------- 漸層 ----------
+     三階色一定要成組，單獨用一階會失去立體感 */
+  --gradient-panel: linear-gradient(180deg,
+    var(--color-surface)      0%,
+    var(--color-neutral)     42%,
+    var(--color-surface-low) 100%);
+
+  --gradient-button: linear-gradient(180deg,
+    var(--color-surface),
+    var(--color-neutral)     55%,
+    var(--color-surface-low));
+
+  --gradient-gold: linear-gradient(180deg,
+    var(--color-primary-high),
+    var(--color-primary)     55%,
+    var(--color-primary-low));
+
+  /* 頁面底：像素格線 + 垂直漸層 */
+  --gradient-page:
+    linear-gradient(var(--color-bg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-bg-grid) 1px, transparent 1px),
+    linear-gradient(180deg, var(--color-bg-alt), var(--color-bg) 55%);
+
+  /* ---------- 動效 ----------
+     一律用 steps()，不用平滑曲線。
+     平滑的 ease 會讓它變成現代網頁，失去主機感。 */
+  --motion-press:  transform .06s steps(2), box-shadow .06s steps(2);
+  --motion-hover:  filter .1s;
+  --motion-lift:   transform .08s steps(2), filter .12s;
+  --easing:        steps(2);
+}
+
+/* ==========================================================
+   頁面基礎
+   ========================================================== */
+.ds-page {
+  background-color: var(--color-bg);
+  background-image: var(--gradient-page);
+  background-size: var(--grid-unit) var(--grid-unit),
+                   var(--grid-unit) var(--grid-unit),
+                   100% 100%;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  transition: background-color .18s steps(3), color .18s steps(3);
+}
+
+.ds-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+/* 無障礙：尊重使用者的減少動態偏好 */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

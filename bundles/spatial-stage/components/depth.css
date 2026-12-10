@@ -1,0 +1,210 @@
+/* Spatial Stage — 深度層（本 bundle 的識別所在）
+ *
+ * 🔴 這份檔案是「深度當座標系」與「深度當裝飾」的分界。
+ *
+ * 全庫 46 個 bundle 的做法是：陰影 + z-index 疊圖層（平面的假立體）。
+ * 這份的做法是：父層開一個視域（perspective），子層活在那個座標系裡
+ * （transform-style: preserve-3d），元素真的有 X/Y/Z 三軸的姿態。
+ *
+ * ⚠ 原站的 .atropos-* 是第三方 JS 傾斜函式庫（Atropos），**不在本 bundle**。
+ *   這裡收的是原站第一方 CSS module 裡量到的那套：
+ *     LeaderboardPodium-module__…__scene3d   perspective:600px
+ *     BoxModel-module__…__pizzaContainer     perspective:900px
+ *     BoxModel-module__…__box                perspective:400px
+ *     versus-module__…__roomTile             perspective(800px) rotateY/rotateX
+ *     .count                                 perspective:500px（翻牌計數器）
+ *     div:has(> .yw-target-wrap)             perspective:650px + preserve-3d
+ */
+
+/* ── 1. 舞台：宣告一個視域 ───────────────────────────── */
+
+.ss-stage3d {
+  perspective: var(--ss-depth-scene);
+  transform-style: preserve-3d;
+}
+.ss-stage3d--near { perspective: var(--ss-depth-near); }
+.ss-stage3d--card { perspective: var(--ss-depth-card); }
+.ss-stage3d--far  { perspective: var(--ss-depth-far); }
+
+/* 視點位置：預設在正中，可以移到側邊看出更斜的透視 */
+.ss-stage3d--left  { perspective-origin: 20% 50%; }
+.ss-stage3d--above { perspective-origin: 50% 15%; }
+
+/* ── 2. 磚塊：hover 時真的轉進畫面深處 ──────────────── */
+/* 對應原站 versus roomTile：靜止 rotateY(0)，hover 轉 12deg 並放大 */
+
+.ss-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: var(--ss-space-xl);
+  border: 2px solid var(--ss-edge);
+  border-radius: var(--ss-radius-lg);
+  background: var(--ss-surface);
+  color: var(--ss-ink);
+  text-align: left;
+  transform: perspective(var(--ss-depth-tile)) rotateY(0) rotateX(0) scale(1);
+  transition: transform var(--ss-dur-slow) var(--ss-ease);
+}
+.ss-tile:hover,
+.ss-tile:focus-visible {
+  --ss-rotate-y: var(--ss-tilt-lg);
+  transform: perspective(var(--ss-depth-tile))
+             rotateY(var(--ss-rotate-y))
+             rotateX(var(--ss-tilt-sm))
+             scale(1.1);
+}
+/* 方向性：偶數磚往另一邊轉，排成一列時像翻開的書頁 */
+.ss-tile:nth-child(even):hover,
+.ss-tile:nth-child(even):focus-visible { --ss-rotate-y: calc(var(--ss-tilt-lg) * -1); }
+
+/* 傾角檔位：讓呼叫端從尺標挑，而不是填任意角度（設計約定四）*/
+.ss-tile--tilt-xs:hover,  .ss-tile--tilt-xs:focus-visible  { --ss-rotate-y: var(--ss-tilt-xs); }
+.ss-tile--tilt-sm:hover,  .ss-tile--tilt-sm:focus-visible  { --ss-rotate-y: var(--ss-tilt-sm); }
+.ss-tile--tilt-md:hover,  .ss-tile--tilt-md:focus-visible  { --ss-rotate-y: var(--ss-tilt-md); }
+.ss-tile--tilt-lg:hover,  .ss-tile--tilt-lg:focus-visible  { --ss-rotate-y: var(--ss-tilt-lg); }
+.ss-tile--tilt-xl:hover,  .ss-tile--tilt-xl:focus-visible  { --ss-rotate-y: var(--ss-tilt-xl); }
+.ss-tile--tilt-2xl:hover, .ss-tile--tilt-2xl:focus-visible { --ss-rotate-y: var(--ss-tilt-2xl); }
+.ss-tile--tilt-45:hover,  .ss-tile--tilt-45:focus-visible  { --ss-rotate-y: var(--ss-tilt-45); }
+.ss-tile--tilt-90:hover,  .ss-tile--tilt-90:focus-visible  { --ss-rotate-y: var(--ss-tilt-90); }
+
+/* ── 3. 肖像：靜止就是斜的，hover 才轉正 ────────────── */
+/* 對應原站 .aboutus-avatar —— 這個方向跟一般 hover 效果相反：
+ * 平常歪著、模糊、半透明，滑過去才站正變清楚。 */
+
+.ss-portrait {
+  display: block;
+  border-radius: var(--ss-radius-lg);
+  filter: blur(0.4px);
+  opacity: 0.8;
+  transform: perspective(var(--ss-depth-tile))
+             rotateY(var(--ss-tilt-2xl))
+             rotateX(var(--ss-tilt-md))
+             scale(0.9);
+  transition: all var(--ss-dur-tilt) var(--ss-ease);
+}
+.ss-portrait:hover,
+.ss-portrait:focus-visible {
+  filter: none;
+  opacity: 1;
+  transform: perspective(var(--ss-depth-tile))
+             rotateY(calc(var(--ss-tilt-lg) * -1.25))
+             rotateX(var(--ss-tilt-md))
+             translateY(-50px)
+             scale(1);
+}
+
+/* ── 4. 領獎台：三個台座站在同一個地面上 ─────────────── */
+/* 對應原站 LeaderboardPodium scene3d（perspective:600px）*/
+
+.ss-podium {
+  display: flex;
+  gap: var(--ss-space-2xs);
+  justify-content: center;
+  align-items: flex-end;
+  padding: var(--ss-space-3xl) var(--ss-space-2xl) var(--ss-space-xl);
+  perspective: var(--ss-depth-scene);
+  perspective-origin: 50% 20%;
+  background: var(--ss-stage);
+}
+.ss-podium__block {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--ss-tilt-md));
+  padding: var(--ss-space-lg);
+  border-radius: var(--ss-radius-sm) var(--ss-radius-sm) 0 0;
+  background: var(--ss-surface-lift);
+  box-shadow: var(--ss-shadow-inset-1), var(--ss-shadow-drop);
+  text-align: center;
+  transition: transform var(--ss-dur-base) var(--ss-ease);
+}
+.ss-podium__block--1st { min-height: 180px; background: var(--ss-accent); color: var(--ss-accent-ink); }
+.ss-podium__block--2nd { min-height: 130px; }
+.ss-podium__block--3rd { min-height: 100px; }
+.ss-podium__block:hover { transform: rotateX(0deg) translateZ(20px); }
+
+/* ── 5. 翻牌計數器：兩個面繞同一條軸翻 ───────────────── */
+/* 對應原站 .count（perspective:500px）＋ .current.top / .next.bottom
+ * 實測 computed 為 matrix3d(1,0,0,0, 0,0,-1,0, 0,1,0,0, 0,0,0,1)
+ * ＝ rotateX(90deg)。這是真的翻面，不是換圖。 */
+
+.ss-flip {
+  position: relative;
+  display: inline-block;
+  width: 3.5rem;
+  height: 4.25rem;
+  margin: 0 var(--ss-space-2xs);
+  perspective: var(--ss-depth-card);
+  font-family: var(--ss-font-mono);
+  font-size: 2.5rem;
+  line-height: 4.25rem;
+  text-align: center;
+}
+.ss-flip__face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--ss-radius-xs);
+  background: var(--ss-surface-lift);
+  color: var(--ss-ink-strong);
+  box-shadow: var(--ss-shadow-inset-0);
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+.ss-flip__face--front { transform: rotateX(0deg); }
+.ss-flip__face--back  { transform: rotateX(var(--ss-tilt-90)); }
+
+@keyframes ss-flip-down {
+  0%   { transform: rotateX(0deg); }
+  100% { transform: rotateX(calc(var(--ss-tilt-90) * -1)); }
+}
+.ss-flip[data-flipping="true"] .ss-flip__face--front {
+  animation: ss-flip-down var(--ss-dur-slow) var(--ss-ease) forwards;
+}
+
+/* ── 6. 盒模型示範：最近的鏡頭，最誇張的透視 ─────────── */
+/* 對應原站 BoxModel box（perspective:400px）——
+ * padding/border/margin 三層真的往 Z 軸分開站 */
+
+.ss-boxmodel {
+  perspective: var(--ss-depth-far);
+  padding: var(--ss-space-2xl);
+}
+.ss-boxmodel__box {
+  position: relative;
+  display: inline-block;
+  margin: var(--ss-space-2xl);
+  perspective: var(--ss-depth-near);
+  transform-origin: 50%;
+  transform-style: preserve-3d;
+  background: var(--ss-surface);
+}
+.ss-boxmodel__layer {
+  transform-style: preserve-3d;
+  padding: var(--ss-space-lg);
+  border: 2px solid var(--ss-edge);
+  transition: transform var(--ss-dur-base) var(--ss-ease);
+}
+.ss-boxmodel__layer--content { transform: translateZ(60px); background: var(--ss-accent); color: var(--ss-accent-ink); }
+.ss-boxmodel__layer--padding { transform: translateZ(30px); background: var(--ss-surface-lift); }
+.ss-boxmodel__layer--border  { transform: translateZ(0);    background: var(--ss-surface); }
+
+/* ── 7. 降級：關掉動作時，深度變回平面 ──────────────── */
+/* 🔴 這不只是關動畫 —— 是把 transform 整個拿掉，
+ * 讓版面在零 3D 的情況下仍然讀得懂（verify-motion 的選配承諾）。 */
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-tile,
+  .ss-tile:hover,
+  .ss-tile:focus-visible,
+  .ss-portrait,
+  .ss-portrait:hover,
+  .ss-portrait:focus-visible,
+  .ss-podium__block,
+  .ss-podium__block:hover,
+  .ss-boxmodel__layer {
+    transform: none;
+  }
+  .ss-portrait { filter: none; opacity: 1; }
+  .ss-flip[data-flipping="true"] .ss-flip__face--front { animation: none; }
+  .ss-boxmodel__layer--content,
+  .ss-boxmodel__layer--padding { box-shadow: var(--ss-shadow-amb); }
+}

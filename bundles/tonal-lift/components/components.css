@@ -1,0 +1,396 @@
+/* ==========================================================
+   Tonal Lift — Components
+   拆解自 beercss.com（Beer CSS 5.0.3，capturedAt 2026-09-05）
+
+   🔴 每個容器元件都遵守同一條規則：
+        色調階 + 對應的陰影階 + 尺標上的圓角
+      三者一起決定「這個元件浮多高」。實測對照：
+
+      元件      色調階                       陰影      圓角
+      ────────────────────────────────────────────────────
+      卡片      surface-container-low       elevate1  12px
+      對話框    surface-container-high      elevate2  28px
+      snackbar  inverse-surface（反轉）      elevate2   4px
+
+      ⚠ snackbar 是唯一不走色調梯的——它刻意用 inverse-surface
+        （深底淺字）來跳出頁面，因為它是暫時性的通知。
+   ========================================================== */
+
+/* ==========================================================
+   按鈕
+   ==========================================================
+   M3 的按鈕分五種，差別在「強調程度」不是「顏色好看」：
+
+     filled    最強調 —— 一頁只該有一個（主要動作）
+     tonal     次強調 —— 用 container 色，比 filled 柔和
+     outlined  中性   —— 只有框線
+     text      最弱   —— 無框無底
+     elevated  特例   —— 有陰影，用在需要跟花俏背景分離時
+
+   🔴 實測原站所有按鈕 font-weight 都是 500（不是 400 也不是 700），
+      且圓角是 --tl-shape-full（膠囊）不是小圓角。
+      膠囊形狀是 M3 按鈕最強的識別特徵。
+   ========================================================== */
+
+.tl-btn {
+  /* 結構 */
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tl-space-sm);
+  border: none;
+  font-family: inherit;
+  font-size: var(--tl-text-label);
+  font-weight: 500;               /* 🔴 實測值，不是 400/700 */
+  letter-spacing: var(--tl-tracking);
+  line-height: normal;
+  block-size: 2.5rem;
+  padding: 0 var(--tl-space-lg);
+  border-radius: var(--tl-shape-full);   /* 🔴 膠囊 */
+  transition: box-shadow var(--tl-speed1),
+              background-color var(--tl-speed1);
+  -webkit-user-select: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* filled：主要動作 */
+.tl-btn--filled {
+  background-color: var(--tl-primary);
+  color: var(--tl-on-primary);
+}
+
+/* tonal：次要動作。用 container 對而不是把 primary 調淡 */
+.tl-btn--tonal {
+  background-color: var(--tl-secondary-container);
+  color: var(--tl-on-secondary-container);
+}
+
+/* outlined：⚠ 用 --tl-outline（4.28）不是 outline-variant（1.63），
+   因為框線在這裡是「元件邊界」需要被看見 */
+.tl-btn--outlined {
+  background-color: transparent;
+  color: var(--tl-primary);
+  border: .0625rem solid var(--tl-outline);
+}
+
+.tl-btn--text {
+  background-color: transparent;
+  color: var(--tl-primary);
+  padding: 0 var(--tl-space-md);
+}
+
+/* elevated：唯一預設帶陰影的按鈕 */
+.tl-btn--elevated {
+  background-color: var(--tl-surface-container-low);
+  color: var(--tl-primary);
+  box-shadow: var(--tl-elevate1);
+}
+.tl-btn--elevated:hover { box-shadow: var(--tl-elevate2); }
+
+.tl-btn:disabled,
+.tl-btn[aria-disabled="true"] {
+  opacity: .38;              /* M3 的停用不透明度 */
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ---------- FAB ----------
+   浮動動作按鈕：色調 + elevate3（最高階），圓角走 large 而非 full */
+.tl-fab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tl-space-sm);
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--tl-text-label);
+  font-weight: 500;
+  min-block-size: 3.5rem;
+  min-inline-size: 3.5rem;
+  padding: 0 var(--tl-space-md);
+  border-radius: var(--tl-shape-lg);
+  background-color: var(--tl-primary-container);
+  color: var(--tl-on-primary-container);
+  box-shadow: var(--tl-elevate3);
+  transition: box-shadow var(--tl-speed2);
+}
+
+/* ==========================================================
+   卡片
+   ==========================================================
+   實測原站 article：
+     background-color: var(--surface-container-low)   ← 色調升一階
+     box-shadow: var(--elevate1)                      ← 陰影升一階
+     border-radius: .75rem                            ← 尺標 medium
+     padding: 1rem
+
+   🔴 這三行必須一起存在。只留 box-shadow 會退化成
+      「加了陰影的白卡片」，那是 Bootstrap 不是 M3。
+   ========================================================== */
+.tl-card {
+  display: block;
+  background-color: var(--tl-surface-container-low);
+  color: var(--tl-on-surface);
+  box-shadow: var(--tl-elevate1);
+  border-radius: var(--tl-shape-md);
+  padding: var(--tl-space-md);
+  transition: box-shadow var(--tl-speed3),
+              border-radius var(--tl-speed3);
+}
+
+/* 可點擊的卡片才升層級——不可點的不要加 hover */
+.tl-card--interactive { cursor: pointer; }
+.tl-card--interactive:hover { box-shadow: var(--tl-elevate2); }
+
+/* 描邊卡片：不用陰影，改用 outline-variant 描邊。
+   ⚠ 用在已經有很多陰影的頁面上，避免陰影疊到糊掉 */
+.tl-card--outlined {
+  box-shadow: none;
+  border: .0625rem solid var(--tl-outline-variant);
+  background-color: var(--tl-surface);
+}
+
+.tl-card__title {
+  font-size: var(--tl-text-h6);
+  font-weight: 400;
+  margin: 0 0 var(--tl-space-sm);
+}
+.tl-card__body { margin: 0; color: var(--tl-on-surface-variant); }
+.tl-card__actions {
+  display: flex;
+  gap: var(--tl-space-sm);
+  margin-block-start: var(--tl-space-md);
+}
+
+/* ==========================================================
+   Chip
+   ==========================================================
+   實測：透明底 + outline-variant 框 + on-surface-variant 字，
+   圓角 .5rem、高度 2rem、font-size .875rem、font-weight 500 */
+.tl-chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tl-space-sm);
+  block-size: 2rem;
+  min-inline-size: 2rem;
+  padding: 0 var(--tl-space-md);
+  font-size: var(--tl-text-label);
+  font-weight: 500;
+  font-family: inherit;
+  line-height: normal;
+  background-color: transparent;
+  border: .0625rem solid var(--tl-outline-variant);
+  color: var(--tl-on-surface-variant);
+  border-radius: var(--tl-shape-sm);
+  cursor: pointer;
+  transition: background-color var(--tl-speed3);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 選取狀態：改用 container 配對色，且框線消失 */
+.tl-chip--selected {
+  background-color: var(--tl-secondary-container);
+  color: var(--tl-on-secondary-container);
+  border-color: transparent;
+}
+
+/* ==========================================================
+   輸入框
+   ==========================================================
+   實測 .field 圓角是 .25rem .25rem 0 0（只有上面兩角圓）——
+   這是 M3 filled 輸入框的招牌：底部留直角給那條底線。 */
+.tl-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tl-space-xs);
+  min-block-size: 3rem;
+}
+.tl-field__label {
+  font-size: var(--tl-text-small);
+  color: var(--tl-on-surface-variant);
+  letter-spacing: var(--tl-tracking);
+}
+.tl-field__input {
+  font-family: inherit;
+  font-size: var(--tl-text-body);
+  letter-spacing: var(--tl-tracking);
+  color: var(--tl-on-surface);
+  background-color: var(--tl-surface-container-highest);
+  border: none;
+  border-block-end: .0625rem solid var(--tl-outline);
+  border-radius: var(--tl-shape-xs) var(--tl-shape-xs) 0 0;
+  padding: var(--tl-space-sm) var(--tl-space-md);
+  block-size: 3rem;
+  transition: border-color var(--tl-speed1);
+  inline-size: 100%;
+}
+.tl-field__input:focus {
+  outline: none;
+  border-block-end: .125rem solid var(--tl-primary);
+}
+.tl-field__input::placeholder { color: var(--tl-on-surface-variant); }
+
+.tl-field--error .tl-field__input { border-block-end-color: var(--tl-error); }
+.tl-field__help { font-size: var(--tl-text-small); color: var(--tl-on-surface-variant); }
+.tl-field--error .tl-field__help { color: var(--tl-error); }
+
+/* ==========================================================
+   對話框
+   ==========================================================
+   實測：surface-container-high + elevate2 + 圓角 1.75rem + padding 1.5rem
+   🔴 圓角 28px 是 M3 對話框的固定值，不是可調參數 */
+.tl-dialog {
+  display: block;
+  border: none;
+  background-color: var(--tl-surface-container-high);
+  color: var(--tl-on-surface);
+  box-shadow: var(--tl-elevate2);
+  border-radius: var(--tl-shape-xl);
+  padding: var(--tl-space-lg);
+  min-inline-size: 20rem;
+  max-inline-size: 100%;
+}
+.tl-dialog__title {
+  font-size: var(--tl-text-h6);
+  font-weight: 400;
+  margin: 0 0 var(--tl-space-md);
+}
+.tl-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--tl-space-sm);
+  margin-block-start: var(--tl-space-lg);
+}
+
+/* ==========================================================
+   Snackbar
+   ==========================================================
+   ⚠ 唯一使用反轉色的元件（深底淺字），因為它是暫時性通知，
+     必須跳出頁面的色調層級才會被注意到。 */
+.tl-snackbar {
+  display: flex;
+  align-items: center;
+  gap: var(--tl-space-sm);
+  background-color: var(--tl-inverse-surface);
+  color: var(--tl-inverse-on-surface);
+  box-shadow: var(--tl-elevate2);
+  border-radius: var(--tl-shape-xs);
+  padding: var(--tl-space-md);
+  text-align: start;
+}
+.tl-snackbar__action {
+  margin-inline-start: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: var(--tl-text-label);
+  color: var(--tl-inverse-primary);
+}
+
+/* ==========================================================
+   Badge
+   ==========================================================
+   實測：error 配 on-error、font-size .6875rem、圓角 1rem */
+.tl-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .6875rem;
+  font-family: inherit;
+  line-height: normal;
+  padding: 0 var(--tl-space-xs);
+  min-block-size: 1rem;
+  min-inline-size: 1rem;
+  background-color: var(--tl-error);
+  color: var(--tl-on-error);
+  border-radius: var(--tl-shape-lg);
+}
+
+/* ==========================================================
+   列表
+   ========================================================== */
+.tl-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.tl-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--tl-space-md);
+  padding: var(--tl-space-sm) var(--tl-space-md);
+  min-block-size: 3rem;
+  border-radius: var(--tl-shape-full);
+  color: var(--tl-on-surface);
+  transition: background-color var(--tl-speed1);
+}
+.tl-list__item--active {
+  background-color: var(--tl-secondary-container);
+  color: var(--tl-on-secondary-container);
+}
+.tl-list__supporting {
+  font-size: var(--tl-text-small);
+  color: var(--tl-on-surface-variant);
+}
+
+/* ==========================================================
+   進度條
+   ========================================================== */
+.tl-progress {
+  display: block;
+  inline-size: 100%;
+  block-size: .25rem;
+  background-color: var(--tl-surface-container-highest);
+  border-radius: var(--tl-shape-full);
+  overflow: hidden;
+}
+.tl-progress__bar {
+  display: block;
+  block-size: 100%;
+  background-color: var(--tl-primary);
+  border-radius: inherit;
+  transition: inline-size var(--tl-speed3);
+}
+
+/* ==========================================================
+   分頁標籤
+   ========================================================== */
+.tl-tabs {
+  display: flex;
+  gap: 0;
+  border-block-end: .0625rem solid var(--tl-outline-variant);
+}
+.tl-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--tl-text-label);
+  font-weight: 500;
+  letter-spacing: var(--tl-tracking);
+  color: var(--tl-on-surface-variant);
+  padding: var(--tl-space-md);
+  border-block-end: .125rem solid transparent;
+  transition: color var(--tl-speed1), border-color var(--tl-speed1);
+}
+.tl-tab--active {
+  color: var(--tl-primary);
+  border-block-end-color: var(--tl-primary);
+}
+
+/* ==========================================================
+   版面
+   ========================================================== */
+.tl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--tl-space-md);
+}
+.tl-stack { display: flex; flex-direction: column; gap: var(--tl-space-md); }
+.tl-row { display: flex; align-items: center; gap: var(--tl-space-sm); flex-wrap: wrap; }

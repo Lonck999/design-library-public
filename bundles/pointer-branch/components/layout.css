@@ -1,0 +1,128 @@
+/* ══════════════════════════════════════════════════════════════
+   Pointer Branch — 基礎元素與版面
+   拆解自 base-ui.com，擷取 2026-10-09。
+
+   ⚠️ 本檔只做「不依賴裝置能力」的事。
+      凡與能力有關的（命中區、hover/active 路徑、輸入框字級）
+      一律在 tokens/input.css，不在這裡 ——
+      🔴 分散在兩處會讓「這個站對能力做了什麼」沒有單一答案
+         （而那正是這份 bundle 要回答的問題）。
+   ══════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* 🔴 關掉 tap highlight：原站實測 html 的 -webkit-tap-highlight-color
+        是 rgba(0,0,0,0) —— 因為它自己用 :active 畫回饋。
+     ⚠️ 關掉它**必須**配一個自己的按壓回饋，否則觸控使用者
+        什麼反應都得不到。本份的 :active 分支就是那個回饋
+        （tokens/input.css 分支 ②）。
+        🔴 只關不補是 a11y 退步，不是風格選擇。*/
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background-color: var(--pb-bg);
+  color: var(--pb-ink);
+  font-family: var(--pb-font-sans);
+  font-size: var(--pb-text-body);
+  line-height: var(--pb-lh-body);
+  -webkit-font-smoothing: antialiased;
+  /* touch-action: auto 在 input.css 明寫（反向立場，要能被驗證） */
+}
+
+h1, h2, h3 { margin: 0 0 var(--pb-space-16); font-weight: 700; }
+h1 { font-size: var(--pb-text-h1); line-height: var(--pb-lh-h1); }
+h2 { font-size: var(--pb-text-h2); line-height: var(--pb-lh-h2); }
+h3 { font-size: var(--pb-text-h3); line-height: var(--pb-lh-h3); }
+
+p  { margin: 0 0 var(--pb-space-16); font-size: var(--pb-text-sm); line-height: var(--pb-lh-sm); }
+ul, ol { margin: 0 0 var(--pb-space-16); padding-left: var(--pb-space-24); }
+li { font-size: var(--pb-text-body); line-height: var(--pb-lh-body); }
+
+code, pre, kbd {
+  font-family: var(--pb-font-mono);
+  font-size: var(--pb-text-code);
+  line-height: 20px;
+}
+
+pre {
+  margin: 0 0 var(--pb-space-16);
+  padding: var(--pb-space-12) var(--pb-space-16);
+  background-color: var(--pb-bg-subtle);
+  border: var(--pb-border-w) solid var(--pb-border);
+  border-radius: var(--pb-radius-8);
+  overflow-x: auto;
+}
+
+a { color: var(--pb-link); }
+
+/* 🔴 焦點環用 :focus-visible 不用 :focus ——
+      :focus 會在滑鼠點擊後留著焦點環，而那不是鍵盤使用者要的訊號。
+   ⚠️ 這與能力分支是**獨立的一層**：焦點是「用什麼在導覽」，
+      不是「用什麼在指」。鍵盤使用者在任何 pointer 值下都存在。*/
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--pb-focus);
+  outline-offset: 1px;
+}
+
+.pb-page {
+  max-width: var(--pb-container);
+  margin: 0 auto;
+  padding: var(--pb-space-32) var(--pb-space-24);
+}
+
+.pb-prose { max-width: var(--pb-measure); }
+
+.pb-stack > * + * { margin-top: var(--pb-space-16); }
+
+.pb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pb-space-8);
+}
+
+.pb-grid {
+  display: grid;
+  gap: var(--pb-space-16);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* ── 斷點（實測 effectiveBreakpoints：640 與 1024）──────────
+   🔴 這些是**視窗寬度**的斷點，與能力查詢完全無關。
+      把它們放在這裡（而不是 input.css）是刻意的分層 ——
+      本份的主張就是「這兩件事不是同一件事」，
+      所以它們不該寫在同一個檔案裡。
+   ⚠️ 實測原站 1024 的換版做的是「nav 由隱藏變顯示」，
+      那是版面決定，不是能力決定。*/
+@media (min-width: 640px) {
+  .pb-page { padding-inline: var(--pb-space-32); }
+}
+
+@media (min-width: 1024px) {
+  .pb-shell {
+    display: grid;
+    grid-template-columns: 258px minmax(0, 1fr);
+    gap: var(--pb-space-32);
+  }
+  .pb-shell > nav { display: block; }
+}
+
+/* 行動版：側欄收起（實測原站 nav display: none → block） */
+@media (max-width: 1023px) {
+  .pb-shell > nav { display: none; }
+}
+
+/* ── 可見性工具 ────────────────────────────────────────────── */
+.pb-visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

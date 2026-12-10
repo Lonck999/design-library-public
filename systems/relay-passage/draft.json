@@ -1,0 +1,466 @@
+{
+  "slug": "relay-passage",
+  "source": {
+    "url": "https://api.example.com",
+    "title": "Una Kravets Online",
+    "capturedAt": "2026-09-25T19:15:57.200Z",
+    "style": "view-transitioned",
+    "note": "Una Kravets 個人站（Astro MPA）。跨文件檢視轉場：@view-transition navigation auto，首頁每則文章卡的標題與縮圖各帶 view-transition-name，內頁同名配對 —— 點擊後那則卡片移動成內頁標題，而非消失再出現。"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-09-25T19:20:38.540Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "dark",
+    "pageBackground": "#151C19",
+    "pageBackgroundFrom": "body",
+    "pageBackgroundImage": "none",
+    "pageInk": "#F8F8F2",
+    "bodyContrast": 16.25
+  },
+  "palette": [
+    {
+      "hex": "#2F3834",
+      "hsl": {
+        "h": 153,
+        "s": 8.7,
+        "l": 20.2
+      },
+      "usedAs": [
+        "background",
+        "button-bg",
+        "card-bg"
+      ],
+      "weight": 1412,
+      "contrastOnPageBg": 1.43,
+      "isNeutral": true
+    },
+    {
+      "hex": "#464F4E",
+      "hsl": {
+        "h": 173,
+        "s": 6,
+        "l": 29.2
+      },
+      "usedAs": [
+        "card-bg",
+        "background"
+      ],
+      "weight": 714,
+      "contrastOnPageBg": 2.05,
+      "isNeutral": true
+    },
+    {
+      "hex": "#F8F8F2",
+      "hsl": {
+        "h": 60,
+        "s": 30,
+        "l": 96.1
+      },
+      "usedAs": [
+        "text",
+        "button-text"
+      ],
+      "weight": 590,
+      "contrastOnPageBg": 16.25,
+      "isNeutral": false
+    },
+    {
+      "hex": "#8FB6B0",
+      "hsl": {
+        "h": 171,
+        "s": 21.1,
+        "l": 63.7
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 20,
+      "contrastOnPageBg": 7.83,
+      "isNeutral": false
+    },
+    {
+      "hex": "#DED4CC",
+      "hsl": {
+        "h": 27,
+        "s": 21.4,
+        "l": 83.5
+      },
+      "usedAs": [
+        "text",
+        "border"
+      ],
+      "weight": 15,
+      "contrastOnPageBg": 11.88,
+      "isNeutral": false
+    },
+    {
+      "hex": "#5D755A",
+      "hsl": {
+        "h": 113,
+        "s": 13,
+        "l": 40.6
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 5,
+      "contrastOnPageBg": 3.43,
+      "isNeutral": false
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#DED4CC",
+      "hsl": {
+        "h": 27,
+        "s": 21.4,
+        "l": 83.5
+      },
+      "usedAs": [
+        "text",
+        "border"
+      ]
+    },
+    {
+      "hex": "#5D755A",
+      "hsl": {
+        "h": 113,
+        "s": 13,
+        "l": 40.6
+      },
+      "usedAs": [
+        "border"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "\"Azeret Mono\", monospace",
+    "monoStack": "\"Azeret Mono\", monospace",
+    "allStacks": [
+      {
+        "stack": "\"Azeret Mono\", monospace",
+        "count": 25
+      },
+      {
+        "stack": "Aboreto, serif",
+        "count": 12
+      },
+      {
+        "stack": "Gloock, serif",
+        "count": 5
+      }
+    ],
+    "elements": {
+      "h1": {
+        "fontFamily": "Aboreto, serif",
+        "fontSize": "64px",
+        "fontWeight": "100",
+        "lineHeight": "80px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.25
+      },
+      "h2": {
+        "fontFamily": "Gloock, serif",
+        "fontSize": "40px",
+        "fontWeight": "100",
+        "lineHeight": "40px",
+        "letterSpacing": "1.2px",
+        "textTransform": null,
+        "lineHeightRatio": 1
+      },
+      "h3": {
+        "fontFamily": "Gloock, serif",
+        "fontSize": "20.8px",
+        "fontWeight": "100",
+        "lineHeight": "29.12px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.4
+      },
+      "p": {
+        "fontFamily": "\"Azeret Mono\", monospace",
+        "fontSize": "14.4px",
+        "fontWeight": "400",
+        "lineHeight": "21.6px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "a": {
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "button": {
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "0px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 0
+      },
+      "li": {
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "body": {
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      }
+    }
+  },
+  "spacing": {
+    "base": 8,
+    "baseConfidence": 0.95,
+    "steps": [
+      4,
+      8,
+      16,
+      24,
+      32,
+      64
+    ],
+    "sampleCount": 6,
+    "sampleWeight": 73,
+    "measured": true,
+    "containerMaxWidth": 1433
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 1,
+    "steps": [
+      0
+    ],
+    "sampleCount": 1,
+    "sampleWeight": 146,
+    "measured": true,
+    "hasPill": true,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "Newsletter is currently down!",
+        "backgroundColor": "#2F3834",
+        "backgroundImage": null,
+        "textColor": "#F8F8F2",
+        "borderRadius": "0px",
+        "padding": "8px 8px 8px 8px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "color 0.2s",
+        "contrast": 11.35,
+        "contrastBasis": "own-background"
+      }
+    ],
+    "cards": [
+      {
+        "backgroundColor": "#464F4E",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#464F4E",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#464F4E",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#464F4E",
+        "backgroundImage": null,
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#2F3834",
+        "backgroundImage": "url(\"https://api.example.com/home/marble/layering-marble.webp\"), none",
+        "borderRadius": "0px",
+        "border": null,
+        "boxShadow": null,
+        "padding": "16px 16px 16px 16px",
+        "backdropFilter": null
+      }
+    ]
+  },
+  "signature": {
+    "notes": [
+      "hover/active 有位移或縮放（實體按壓感）",
+      "原站有 3 組自訂 CSS 動畫（rainbow-me, showup, moveforward）——可完整複製，務必寫進特徵 CSS",
+      "存在全圓角（pill）元件",
+      "明顯的字距調整：h2 1.2px"
+    ],
+    "css": {
+      "transitions": [
+        "color | 0.2s | ease",
+        "filter, transform | 0.25s, 0.25s | ease, ease",
+        "filter | 0.2s | ease",
+        "all | 0.5s | ease"
+      ],
+      "interactionStates": [
+        {
+          "selector": ".theme-toggle-btn[data-astro-cid-x3pjskd3]:hover, .theme-toggle-btn[data-astro-cid-x3pjskd3]:focus-within",
+          "declarations": {
+            "filter": "hue-rotate(-40deg)"
+          }
+        },
+        {
+          "selector": "nav[data-astro-cid-3ef6ksr2] a[data-astro-cid-3ef6ksr2]:hover::before, nav[data-astro-cid-3ef6ksr2] a[data-ast",
+          "declarations": {
+            "transform": "scaleX(1)",
+            "transform-origin": "left center"
+          }
+        },
+        {
+          "selector": ".link[data-astro-cid-zklrk7ba]:focus-within .tooltip[data-astro-cid-zklrk7ba], .link[data-astro-cid-zklrk7ba]:",
+          "declarations": {
+            "opacity": "1",
+            "transform": "translate(-50%) translateY(0px)"
+          }
+        },
+        {
+          "selector": ".links-link[data-astro-cid-j7pv25f6] a[data-astro-cid-j7pv25f6]:hover::before, .links-link[data-astro-cid-j7pv",
+          "declarations": {
+            "transform": "scaleX(1)",
+            "transform-origin": "left center"
+          }
+        },
+        {
+          "selector": ".sign-up-btn[data-astro-cid-j7pv25f6]:hover::before, .sign-up-btn[data-astro-cid-j7pv25f6]:focus::before",
+          "declarations": {
+            "transform": "scaleX(1)",
+            "transform-origin": "left center"
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "rainbow-me",
+          "css": "@keyframes rainbow-me { \n  0% { filter: hue-rotate(0deg) brightness(1.1) contrast(1.1) saturate(1.5); }\n  100% { filter: hue-rotate(360deg) brightness(1.1) contrast(1.1) saturate(1.5); }\n}"
+        },
+        {
+          "name": "showup",
+          "css": "@keyframes showup { \n  0% { opacity: 0; translate: -4rem; }\n  100% { opacity: 1; translate: 0px; }\n}"
+        },
+        {
+          "name": "moveforward",
+          "css": "@keyframes moveforward { \n  0% { transform: translate(-90px); }\n  100% { transform: translate(85px); }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": ".header-icon[data-astro-cid-3ef6ksr2]:hover, .header-icon[data-astro-cid-3ef6ksr2]:focus",
+          "animation": "4s linear 0s infinite normal none running rainbow-me"
+        },
+        {
+          "selector": "#page-divide[data-astro-cid-j7pv25f6]",
+          "animation": "10s linear 0s infinite normal none running moveforward"
+        },
+        {
+          "selector": ".links-link[data-astro-cid-j7pv25f6]",
+          "animation": "showup"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 3,
+      "frameworkKeyframes": 0,
+      "jsLibs": [],
+      "svgCount": 3,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 80,
+    "colorVars": {
+      "--khaki": "#D2C8AC",
+      "--offwhite": "#f8f8f2",
+      "--beige": "#DED4CC",
+      "--tan": "#C0AB92",
+      "--lightrose": "#f3e8e5",
+      "--peach": "#ecd2c5",
+      "--peach-bg": "#fff6f5",
+      "--lightbrown": "#9f8a6f",
+      "--midbrown": "#685844",
+      "--gunmetal": "#2f3834",
+      "--darkgunmetal": "#151c19",
+      "--teal": "#8fb6b0",
+      "--forest": "#5d755a",
+      "--darkforest": "#40533e",
+      "--dimgreengray": "#464f4e",
+      "--deeppink": "#c61f72",
+      "--link": "#8fb6b0",
+      "--link-hover": "#c1d9d5",
+      "--copy": "#f8f8f2",
+      "--subcopy": "#f8f8f2",
+      "--page-bg": "#151c19",
+      "--card-bg": "#40533e",
+      "--home-card-bg": "#2f3834",
+      "--card-border": "#5d755a",
+      "--card-over": "#5d755a",
+      "--tag-bg": "#151c19",
+      "--tag-color": "#f8f8f2",
+      "--code-color": "#ecd2c5",
+      "--code-border": "#5d755a",
+      "--resultsBg": "#263034eb",
+      "--astro-code-text": "#f8f8f2",
+      "--astro-code-background": "#23302b",
+      "--astro-code-token-constant": "#8be9fd",
+      "--astro-code-token-string": "#f1fa8c",
+      "--astro-code-token-comment": "#6b9f81",
+      "--astro-code-token-keyword": "#ff79c6",
+      "--astro-code-token-parameter": "#bd93f9",
+      "--astro-code-token-punctuation": "#f8f8f2",
+      "--astro-code-token-string-expression": "#ffb86c",
+      "--astro-code-token-function": "#50fa7b"
+    }
+  },
+  "warnings": [],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

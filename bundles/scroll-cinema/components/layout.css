@@ -1,0 +1,46 @@
+/* ============================================================
+   Scroll Cinema — 版面層
+   ============================================================ */
+
+.sc-container {
+  max-inline-size: var(--sc-container);
+  margin-inline: auto;
+  padding-inline: var(--sc-space-5);
+}
+
+.sc-section {
+  padding-block: var(--sc-space-8);
+}
+
+/* 自動填滿但限制最大欄數的格線（原站做法，保留其變數命名邏輯）*/
+.sc-grid {
+  --sc-gap-x: var(--sc-space-6);
+  --sc-gap-y: var(--sc-space-8);
+  --sc-gap-count: calc(var(--sc-grid-max-cols) - 1);
+  --sc-gap-total: calc(var(--sc-gap-count) * var(--sc-gap-x));
+  --sc-item-max: calc((100% - var(--sc-gap-total)) / var(--sc-grid-max-cols));
+
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(max(var(--sc-grid-min), var(--sc-item-max)), 1fr));
+  gap: var(--sc-gap-y) var(--sc-gap-x);
+}
+
+/* 🔴 原站整份 styles.css **沒有任何 @media width**
+   （probe-responsive.mjs 回報 status: no-media-query）。
+   版面全靠 auto-fill + minmax 自己換行，實測 390px 2 欄 / 768px 2 欄 /
+   1440px 3 欄，overflow 0%。本 bundle 沿用這個做法 ——
+   加斷點反而會破壞它「欄數隨可用空間連續變化」的性質。 */
+
+.sc-stack {
+  display: grid;
+  gap: var(--sc-space-6);
+  padding-block: var(--sc-space-9);
+}
+
+.sc-center {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  min-block-size: 60vh;
+}

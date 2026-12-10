@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quorum Grid — UI kit</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="no-webfonts">
+<main class="qg-page">
+  <section class="qg-section" aria-labelledby="kit-title">
+    <nav aria-label="Breadcrumb"><ol class="qg-crumbs"><li><a href="#">Products</a></li><li><a href="#">Sofas &amp; armchairs</a></li><li><span aria-current="page">Sofas &amp; sectionals</span></li></ol></nav>
+    <div class="qg-section__head"><h1 class="qg-section__title" id="kit-title">Quorum Grid</h1><span class="qg-family">IKEA Family members save in store</span></div>
+    <div class="qg-legend" lang="zh-Hant">
+      <p>同一個 <code>.qg-bento</code>、同一種磚，只差放了幾張。每一區的模板都不是 class 選的：<code>tokens/count.css</code> 看容器裡有幾個子元素，換 <code>--qg-areas</code>／<code>--qg-rows</code>／每一格的位置與比例。</p>
+      <p>寬 ≥ 56.25em 是 4 欄、更窄是 2 欄 —— 寬度只換「讀 -w 還是 -n 那組 token」，數量分支不進 @media。</p>
+    </div>
+    <ul class="qg-chips" aria-label="Filters">
+      <li><button type="button" class="qg-chip" aria-pressed="true">In-store offer only</button></li><li><button type="button" class="qg-chip" aria-pressed="false">IKEA Family offers</button></li><li><button type="button" class="qg-chip" aria-pressed="false">Last chance</button></li><li><button type="button" class="qg-chip" aria-pressed="false">Our lowest price</button></li>
+    </ul>
+  </section>
+
+  <section class="qg-section" aria-labelledby="b1" data-bento="1">
+    <div class="qg-section__head"><h2 class="qg-section__title" id="b1"><span class="qg-count">1</span> tile</h2>
+      <p class="qg-section__note">剛好 1 個 ⇒ <code>:has(&gt; :nth-child(1):last-child)</code></p></div>
+    <div class="qg-bento"><a class="qg-tile qg-tile--promo" data-comp="card" href="#"><div class="qg-tile__body"><h3 class="qg-tile__headline">Save up to $100</h3><p class="qg-tile__text">Spend $100 or more and save $10 for every $100 spent, thru 11/30.</p></div><span class="qg-round" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.3 5.3 12 6.6l4.4 4.4H4v2h12.4L12 17.4l1.3 1.3 6.7-6.7Z"/></svg></span></a></div>
+  </section>
+
+  <section class="qg-section" aria-labelledby="b2" data-bento="2">
+    <div class="qg-section__head"><h2 class="qg-section__title" id="b2"><span class="qg-count">2</span> tiles</h2>
+      <p class="qg-section__note">剛好 2 個 ⇒ <code>:has(&gt; :nth-child(2):last-child)</code></p></div>
+    <div class="qg-bento"><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--shelf" aria-hidden="true"></span><div class="qg-tile__body"><span class="qg-family">IKEA Family price</span><h3 class="qg-tile__title">Save up to $100 on your dream closet</h3></div></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--bed" aria-hidden="true"></span><div class="qg-tile__body"><span class="qg-family">IKEA Family price</span><h3 class="qg-tile__title">Dream big. Save more on beds</h3></div></a></div>
+  </section>
+
+  <section class="qg-section" aria-labelledby="b3" data-bento="3">
+    <div class="qg-section__head"><h2 class="qg-section__title" id="b3"><span class="qg-count">3</span> tiles</h2>
+      <p class="qg-section__note">剛好 3 個 ⇒ <code>:has(&gt; :nth-child(3):last-child)</code></p></div>
+    <div class="qg-bento"><a class="qg-tile qg-tile--promo" data-comp="card" href="#"><div class="qg-tile__body"><h3 class="qg-tile__headline">Black Friday savings</h3><p class="qg-tile__text">Save $10 for every $100 spent in store and online.</p></div><span class="qg-round" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.3 5.3 12 6.6l4.4 4.4H4v2h12.4L12 17.4l1.3 1.3 6.7-6.7Z"/></svg></span></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--shelf" aria-hidden="true"></span><div class="qg-tile__body"><h3 class="qg-tile__title">Save up to $100 on your dream closet</h3></div></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--lamp" aria-hidden="true"></span><div class="qg-tile__body"><h3 class="qg-tile__title">Glow up with holiday lighting</h3></div></a></div>
+  </section>
+
+  <section class="qg-section" aria-labelledby="b4" data-bento="4">
+    <div class="qg-section__head"><h2 class="qg-section__title" id="b4"><span class="qg-count">4</span> tiles</h2>
+      <p class="qg-section__note">剛好 4 個 ⇒ <code>:has(&gt; :nth-child(4):last-child)</code></p></div>
+    <div class="qg-bento"><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--sofa" aria-hidden="true"></span><div class="qg-tile__body"><span class="qg-family">IKEA Family price</span><h3 class="qg-tile__title">Low prices on comfy sofas</h3></div></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--lamp" aria-hidden="true"></span><div class="qg-tile__body"><h3 class="qg-tile__title">Glow up with holiday lighting</h3></div></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--plant" aria-hidden="true"></span><div class="qg-tile__body"><h3 class="qg-tile__title">Guides to great gifts for less</h3></div></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--bed" aria-hidden="true"></span><div class="qg-tile__body"><h3 class="qg-tile__title">Sleep better, save more on a mattress</h3></div></a></div>
+  </section>
+
+  <section class="qg-section" aria-labelledby="b5" data-bento="5">
+    <div class="qg-section__head"><h2 class="qg-section__title" id="b5"><span class="qg-count">5</span> tiles</h2>
+      <p class="qg-section__note">剛好 5 個 ⇒ <code>:has(&gt; :nth-child(5):last-child)</code></p></div>
+    <div class="qg-bento"><a class="qg-tile qg-tile--promo" data-comp="card" href="#"><div class="qg-tile__body"><h3 class="qg-tile__headline">Save up to $100</h3><p class="qg-tile__text">Spend $100 or more and save $10 for every $100 spent, thru 11/30.</p></div><span class="qg-round" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.3 5.3 12 6.6l4.4 4.4H4v2h12.4L12 17.4l1.3 1.3 6.7-6.7Z"/></svg></span></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--plant" aria-hidden="true"></span><div class="qg-tile__body"><h3 class="qg-tile__title">Guides to great gifts for less</h3></div></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--bed" aria-hidden="true"></span><div class="qg-tile__body"><h3 class="qg-tile__title">Sleep better, save more on a mattress</h3></div></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--sofa" aria-hidden="true"></span><div class="qg-tile__body"><span class="qg-family">IKEA Family price</span><h3 class="qg-tile__title">Spend and save on comfy sofas</h3></div></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--bed" aria-hidden="true"></span><div class="qg-tile__body"><span class="qg-family">IKEA Family price</span><h3 class="qg-tile__title">Dream big. Save more on beds</h3></div></a></div>
+  </section>
+
+  <section class="qg-section" aria-labelledby="b6" data-bento="6">
+    <div class="qg-section__head"><h2 class="qg-section__title" id="b6"><span class="qg-count">6</span> tiles</h2>
+      <p class="qg-section__note">6 個 ⇒ 沒有分支命中，預設版面（領頭 2×2、其餘方格）</p></div>
+    <div class="qg-bento"><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--shelf" aria-hidden="true"></span><div class="qg-tile__body"><span class="qg-family">IKEA Family price</span><h3 class="qg-tile__title">Save up to $100 on your dream closet</h3></div></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--bed" aria-hidden="true"></span><div class="qg-tile__body"><h3 class="qg-tile__title">Sleep better, save more on a mattress</h3></div></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--sofa" aria-hidden="true"></span><div class="qg-tile__body"><span class="qg-family">IKEA Family price</span><h3 class="qg-tile__title">Spend and save on comfy sofas</h3></div></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--bed" aria-hidden="true"></span><div class="qg-tile__body"><span class="qg-family">IKEA Family price</span><h3 class="qg-tile__title">Dream big. Save more on beds</h3></div></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--shelf" aria-hidden="true"></span><div class="qg-tile__body"><h3 class="qg-tile__title">Save up to $100 on your dream closet</h3></div></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--lamp" aria-hidden="true"></span><div class="qg-tile__body"><h3 class="qg-tile__title">Glow up with holiday lighting</h3></div></a></div>
+  </section>
+
+  <section class="qg-section" aria-labelledby="b7" data-bento="7">
+    <div class="qg-section__head"><h2 class="qg-section__title" id="b7"><span class="qg-count">7</span> tiles</h2>
+      <p class="qg-section__note">7 個 ⇒ 沒有分支命中，預設版面（領頭 2×2、其餘方格）</p></div>
+    <div class="qg-bento"><a class="qg-tile qg-tile--promo" data-comp="card" href="#"><div class="qg-tile__body"><h3 class="qg-tile__headline">Black Friday savings</h3><p class="qg-tile__text">Save $10 for every $100 spent in store and online.</p></div><span class="qg-round" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.3 5.3 12 6.6l4.4 4.4H4v2h12.4L12 17.4l1.3 1.3 6.7-6.7Z"/></svg></span></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--sofa" aria-hidden="true"></span><div class="qg-tile__body"><span class="qg-family">IKEA Family price</span><h3 class="qg-tile__title">Spend and save on comfy sofas</h3></div></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--bed" aria-hidden="true"></span><div class="qg-tile__body"><span class="qg-family">IKEA Family price</span><h3 class="qg-tile__title">Dream big. Save more on beds</h3></div></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--shelf" aria-hidden="true"></span><div class="qg-tile__body"><h3 class="qg-tile__title">Save up to $100 on your dream closet</h3></div></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--lamp" aria-hidden="true"></span><div class="qg-tile__body"><h3 class="qg-tile__title">Glow up with holiday lighting</h3></div></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--plant" aria-hidden="true"></span><div class="qg-tile__body"><h3 class="qg-tile__title">Guides to great gifts for less</h3></div></a><a class="qg-tile" data-comp="card" href="#"><span class="qg-tile__scene qg-scene--bed" aria-hidden="true"></span><div class="qg-tile__body"><h3 class="qg-tile__title">Sleep better, save more on a mattress</h3></div></a></div>
+  </section>
+  <section class="qg-section" aria-labelledby="rails">
+    <div class="qg-section__head"><h2 class="qg-section__title" id="rails">Rails: one slide vs. four</h2><p class="qg-section__note" lang="zh-Hant">只有一張 ⇒ <code>:only-child</code>：佔滿整列、捲動條與上一張下一張收掉</p></div>
+    <div data-rail="1"><section class="qg-rail" aria-label="Single offer"><ul class="qg-rail__track"><li><a class="qg-rail__card" href="#"><span class="qg-tile__scene qg-scene--sofa" aria-hidden="true"></span><p>Three ways to get your holiday must-haves fast</p></a></li></ul><div class="qg-rail__nav"><span class="qg-rail__bar" aria-hidden="true"></span><button type="button" class="qg-rail__btn" aria-label="Previous" aria-disabled="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 2 1.4 1.4L6.8 8l4.6 4.6L10 14 4 8Z"/></svg></button><button type="button" class="qg-rail__btn" aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2 4.6 3.4 9.2 8l-4.6 4.6L6 14l6-6Z"/></svg></button></div></section></div>
+    <div data-rail="4" style="margin-block-start: 2rem"><section class="qg-rail" aria-label="Holiday ideas"><ul class="qg-rail__track"><li><a class="qg-rail__card" href="#"><span class="qg-tile__scene qg-scene--sofa" aria-hidden="true"></span><p>Santa&#39;s coming</p></a></li><li><a class="qg-rail__card" href="#"><span class="qg-tile__scene qg-scene--bed" aria-hidden="true"></span><p>Deck your halls</p></a></li><li><a class="qg-rail__card" href="#"><span class="qg-tile__scene qg-scene--lamp" aria-hidden="true"></span><p>Less for your dining table</p></a></li><li><a class="qg-rail__card" href="#"><span class="qg-tile__scene qg-scene--shelf" aria-hidden="true"></span><p>Glow up with holiday lighting</p></a></li></ul><div class="qg-rail__nav"><span class="qg-rail__bar" aria-hidden="true"></span><button type="button" class="qg-rail__btn" aria-label="Previous" aria-disabled="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 2 1.4 1.4L6.8 8l4.6 4.6L10 14 4 8Z"/></svg></button><button type="button" class="qg-rail__btn" aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2 4.6 3.4 9.2 8l-4.6 4.6L6 14l6-6Z"/></svg></button></div></section></div>
+  </section>
+  <section class="qg-section" aria-labelledby="crumbs">
+    <div class="qg-section__head"><h2 class="qg-section__title" id="crumbs">Breadcrumbs: 2, 3 and 6 levels</h2><p class="qg-section__note" lang="zh-Hant">窄：只留上一層當返回；寬：全列，5 層以上中間收成「…」</p></div>
+    <div class="qg-demo" data-crumbs="2"><p class="qg-demo__label">2 levels</p><nav aria-label="Breadcrumb"><ol class="qg-crumbs"><li><a href="#">Products</a></li><li><span aria-current="page">Lighting</span></li></ol></nav></div>
+    <div class="qg-demo" data-crumbs="3"><p class="qg-demo__label">3 levels</p><nav aria-label="Breadcrumb"><ol class="qg-crumbs"><li><a href="#">Products</a></li><li><a href="#">Sofas &amp; armchairs</a></li><li><span aria-current="page">Sofas &amp; sectionals</span></li></ol></nav></div>
+    <div class="qg-demo" data-crumbs="6"><p class="qg-demo__label">6 levels</p><nav aria-label="Breadcrumb"><ol class="qg-crumbs"><li><a href="#">Products</a></li><li><a href="#">Storage &amp; organization</a></li><li><a href="#">Wardrobes</a></li><li><a href="#">PAX system</a></li><li><a href="#">PAX frames</a></li><li><span aria-current="page">PAX frame 39¼×22⅞×79¼&quot;</span></li></ol></nav></div>
+    <div class="qg-demo"><p class="qg-demo__label">Buttons</p><p style="display:flex;gap:.75rem;flex-wrap:wrap;margin:0"><a class="qg-btn" data-comp="button" href="#">Shop all deals</a><a class="qg-btn qg-btn--blue" data-comp="button" href="#">Join IKEA Family</a><a class="qg-btn qg-btn--ghost" data-comp="button" href="#">Find a store</a></p></div>
+  </section>
+</main>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

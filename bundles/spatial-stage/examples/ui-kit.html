@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spatial Stage — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="ss-container ss-section ss-stack">
+
+  <div>
+    <p class="ss-label">UI Kit</p>
+    <h1>元件總覽</h1>
+  </div>
+
+  <section>
+    <h2>按鈕</h2>
+    <div class="ss-row" style="margin-top: var(--ss-space-md);">
+      <button class="ss-btn ss-btn--primary" type="button">主行動</button>
+      <button class="ss-btn ss-btn--action" type="button">次行動</button>
+      <button class="ss-btn ss-btn--neutral" type="button">中性</button>
+      <button class="ss-btn ss-btn--primary ss-btn--lg" type="button">大尺寸</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>標籤</h2>
+    <div class="ss-row" style="margin-top: var(--ss-space-md);">
+      <span class="ss-pill">預設</span>
+      <span class="ss-pill ss-pill--accent">強調</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>深度尺標</h2>
+    <p style="color: var(--ss-ink-mute);">
+      六個視距，值越小鏡頭越近、透視越強。全部是原站量到的。
+    </p>
+    <div class="ss-grid" style="margin-top: var(--ss-space-md);">
+      <div class="ss-stage3d ss-stage3d--near ss-card">
+        <p class="ss-label">400px 最近</p>
+        <div style="transform: rotateY(25deg); background: var(--ss-accent); color: var(--ss-accent-ink); padding: var(--ss-space-lg); border-radius: var(--ss-radius-sm); margin-top: var(--ss-space-xs);">near</div>
+      </div>
+      <div class="ss-stage3d ss-stage3d--card ss-card">
+        <p class="ss-label">500px 卡片</p>
+        <div style="transform: rotateY(25deg); background: var(--ss-surface-lift); padding: var(--ss-space-lg); border-radius: var(--ss-radius-sm); margin-top: var(--ss-space-xs);">card</div>
+      </div>
+      <div class="ss-stage3d ss-stage3d--far ss-card">
+        <p class="ss-label">900px 最遠</p>
+        <div style="transform: rotateY(25deg); background: var(--ss-surface-lift); padding: var(--ss-space-lg); border-radius: var(--ss-radius-sm); margin-top: var(--ss-space-xs);">far</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>肖像：靜止是斜的</h2>
+    <p style="color: var(--ss-ink-mute);">
+      這個方向跟一般 hover 相反 —— 平常歪著、模糊、半透明，滑過去才站正。
+    </p>
+    <div class="ss-row" style="margin-top: var(--ss-space-md);">
+      <div class="ss-portrait ss-card" style="width: 200px;">
+        <p class="ss-label">Player</p>
+        <p style="margin: var(--ss-space-xs) 0 0; font-family: var(--ss-font-mono); font-size: 24px;">#01</p>
+      </div>
+      <div class="ss-portrait ss-card" style="width: 200px;">
+        <p class="ss-label">Player</p>
+        <p style="margin: var(--ss-space-xs) 0 0; font-family: var(--ss-font-mono); font-size: 24px;">#02</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>盒模型：三層往 Z 軸分開站</h2>
+    <div class="ss-boxmodel">
+      <div class="ss-boxmodel__box">
+        <div class="ss-boxmodel__layer ss-boxmodel__layer--border">
+          <div class="ss-boxmodel__layer ss-boxmodel__layer--padding">
+            <div class="ss-boxmodel__layer ss-boxmodel__layer--content">content</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>排版</h2>
+    <h1 style="margin-top: var(--ss-space-md);">H1 32px</h1>
+    <h2>H2 24px</h2>
+    <h3>H3 是分區標籤，不是第三級標題</h3>
+    <p>內文 18px，行高 1.4，字距 0.3px。</p>
+    <p><a href="#">連結 16px / 600</a></p>
+    <p class="ss-mono">等寬字 IBM Plex Mono 0123456789</p>
+  </section>
+
+</div>
+</body>
+</html>

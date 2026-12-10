@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Thirtysix — 首頁範例</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 這一頁刻意只用 bundle 的 class，
+     額外樣式只有「示範內容」需要的東西。 */
+  .hero-visual {
+    aspect-ratio: 16 / 9;
+    background:
+      radial-gradient(120% 100% at 20% 0%, #2E2F2D 0%, #151515 70%),
+      #151515;
+    border-radius: var(--at36-radius-xl);
+    border: 1px solid var(--at36-line);
+  }
+  .logo-chip {
+    color: var(--at36-ink-faint);
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: var(--at36-text-body-sm);
+    white-space: nowrap;
+  }
+  .stat-num { font-size: var(--at36-text-h-md); font-weight: var(--at36-weight-headline);
+              line-height: 1.05; letter-spacing: var(--at36-track-h-md); }
+</style>
+</head>
+<body>
+
+<!-- ---------- 頁首 ---------- -->
+<header class="at36-grid at36-sticky-top" style="align-items:center">
+  <div class="at36-span-inner at36-cluster" style="justify-content:space-between">
+    <span class="at36-h4">Atlas<span style="color:var(--at36-ink-faint)">36</span></span>
+    <nav class="at36-cluster at36-caption" style="gap:var(--at36-space-l)">
+      <span class="at36-link" style="text-decoration:none">Product</span>
+      <span class="at36-link" style="text-decoration:none">Solutions</span>
+      <span class="at36-link" style="text-decoration:none">Docs</span>
+      <span class="at36-link" style="text-decoration:none">Pricing</span>
+    </nav>
+    <span class="at36-cluster" style="gap:var(--at36-space-s)">
+      <span class="at36-button" data-variant="secondary">Book a demo</span>
+      <span class="at36-button">Start for free</span>
+    </span>
+  </div>
+</header>
+
+<hr class="at36-rule">
+
+<!-- ---------- Hero：落在 start-inner → end-inner ---------- -->
+<section class="at36-grid at36-region">
+  <div class="at36-span-inner at36-flow" style="--at36-flow-space:var(--at36-space-l);text-align:center">
+    <p class="at36-caption-upper">grid-composed</p>
+    <h1 class="at36-h1">一張格線，<br>整個網站都對齊</h1>
+    <p class="at36-body-lg at36-muted at36-prose" style="margin-inline:auto">
+      版面不問「視窗有多寬」，只問「我從哪一條線排到哪一條線」。
+      欄數只有 26 與 36 兩個值，其餘什麼都不變。
+    </p>
+    <div class="at36-cluster" style="justify-content:center">
+      <span class="at36-button">Start for free</span>
+      <span class="at36-button" data-variant="secondary">Book a demo</span>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- Hero 視覺：滿版（start-edge → end-edge） ---------- -->
+<section class="at36-grid">
+  <div class="at36-span-inner">
+    <div class="hero-visual"></div>
+  </div>
+</section>
+
+<!-- ---------- 跑馬燈：滿版，證明 span-edge 的用途 ---------- -->
+<section class="at36-grid at36-region">
+  <div class="at36-span-edge at36-marquee-mask">
+    <div class="at36-marquee">
+      <span class="logo-chip">ACME CORP</span>
+      <span class="logo-chip">NORTHWIND</span>
+      <span class="logo-chip">GLOBEX</span>
+      <span class="logo-chip">INITECH</span>
+      <span class="logo-chip">UMBRELLA</span>
+      <span class="logo-chip">SOYLENT</span>
+      <span class="logo-chip">ACME CORP</span>
+      <span class="logo-chip">NORTHWIND</span>
+      <span class="logo-chip">GLOBEX</span>
+      <span class="logo-chip">INITECH</span>
+      <span class="logo-chip">UMBRELLA</span>
+      <span class="logo-chip">SOYLENT</span>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 主欄 + 側欄：用具名線，不是 flex ---------- -->
+<section class="at36-grid at36-region" style="row-gap:var(--at36-space-xl)">
+  <div class="at36-span-main at36-flow">
+    <h2 class="at36-h2">主欄從 start-inner 到 aside</h2>
+    <p class="at36-body at36-muted at36-prose">
+      這一塊跟右邊的側欄沒有共同的父容器 —— 它們是<strong>同一張格線上的兩個兄弟</strong>。
+      所以不需要 flex 容器、不需要 gap、不需要 width 百分比。
+      要改比例就改 <code>aside</code> 這條線的位置，兩邊同時跟著變。
+    </p>
+    <p class="at36-body at36-muted at36-prose">
+      對照組：既有 35 個 bundle 的版面幾乎清一色是
+      <code>flex</code> 或 <code>repeat(auto-fit, minmax())</code> ——
+      那是「每個區塊各自排版」，沒有全站共用的座標系。
+    </p>
+  </div>
+  <aside class="at36-span-aside at36-card at36-flow">
+    <p class="at36-caption-upper">側欄</p>
+    <p class="at36-body at36-muted">
+      落在 <code>aside → end-inner</code>。
+    </p>
+  </aside>
+</section>
+
+<!-- ---------- 數字列：跨欄數示範 ---------- -->
+<section class="at36-grid at36-region" style="row-gap:var(--at36-space-l)">
+  <div class="at36-span-inner">
+    <h2 class="at36-h3">跨欄數決定比重</h2>
+  </div>
+  <div class="at36-c12 at36-flow" style="grid-column-start:start-inner">
+    <p class="stat-num">1318</p>
+    <p class="at36-caption">原站量到的 0px 圓角次數</p>
+  </div>
+  <div class="at36-c12 at36-flow">
+    <p class="stat-num">13</p>
+    <p class="at36-caption">膠囊圓角次數 —— 全部是按鈕</p>
+  </div>
+  <div class="at36-c12 at36-flow">
+    <p class="stat-num">0</p>
+    <p class="at36-caption">既有 35 個 bundle 用過 subgrid 的份數</p>
+  </div>
+</section>
+
+<!-- ---------- 淺色區塊：逐區塊反轉 ---------- -->
+<section class="at36-light at36-grid at36-region">
+  <div class="at36-span-inner at36-flow" style="text-align:center">
+    <p class="at36-caption-upper">同一組 class，換一個主題</p>
+    <h2 class="at36-h2">這一段是 .at36-light</h2>
+    <p class="at36-body-lg at36-muted at36-prose" style="margin-inline:auto">
+      上下兩段的按鈕用的是完全相同的 class。
+      深淺只換語意變數的指向，元件端從頭到尾不知道自己在哪個主題裡。
+    </p>
+    <div class="at36-cluster" style="justify-content:center">
+      <span class="at36-button">Start for free</span>
+      <span class="at36-button" data-variant="secondary">Book a demo</span>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 頁尾：原站強制 .dark ---------- -->
+<footer class="at36-dark at36-grid at36-region">
+  <div class="at36-span-inner at36-flow">
+    <hr class="at36-rule">
+    <div class="at36-cluster" style="justify-content:space-between;align-items:flex-start">
+      <div class="at36-flow" style="--at36-flow-space:var(--at36-space-xs)">
+        <p class="at36-h4">Atlas<span style="color:var(--at36-ink-faint)">36</span></p>
+        <p class="at36-caption">拆解自 retool.com，擷取 2026-09-12</p>
+      </div>
+      <div class="at36-cluster at36-caption" style="gap:var(--at36-space-l)">
+        <span class="at36-link" style="text-decoration:none">Docs</span>
+        <span class="at36-link" style="text-decoration:none">Changelog</span>
+        <span class="at36-link" style="text-decoration:none">Status</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

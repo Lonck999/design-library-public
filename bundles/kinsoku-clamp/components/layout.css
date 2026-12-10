@@ -1,0 +1,61 @@
+/* ══════════════════════════════════════════════════════════════
+   Kinsoku Clamp — 基礎元素、:lang() 分派、版面
+   原站：html { font-size:16px; line-height:1.8 }（≤576 15px）、body { line-break:strict; overflow-wrap:break-word }、
+         文章內文 .znc { text-autospace: normal }、code／pre { text-autospace: no-autospace }。
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 16px; }
+@media (max-width: 576px) { html { font-size: 15px; } }  /* 原站逐字 */
+
+body {
+  margin: 0;
+  background: var(--kc-surface, #fff);   /* 原站 body = --c-bg-base #fff；淺藍是 section 自己塗的 */
+  color: var(--kc-ink, #2e2e2e);
+  /* 🔴 line-break: strict 是原站寫在 body 上的（JIS 禁則：小さい「ゃ」「ー」不放行首）——
+        截斷的最後一行也照禁則斷，所以省略號前不會出現孤零零的「。」 */
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+
+/* ── 🔴 :lang() 分派：字型、行高、字距調整跟著語言走，不是全站一套 ─────────
+   同一份元件放日文與繁中，截斷高度會不同（行高不同）—— 所以截斷高度一定要用 1lh 不能寫死 em（見 truncate.css ①）。 */
+:lang(ja) {
+  font-family: var(--kc-font-ja);
+  line-height: 1.5;          /* 原站卡片標題逐字 */
+}
+:lang(zh-Hant) {
+  font-family: var(--kc-font-zh-hant);
+  line-height: 1.7;          /* 繁中方塊字無假名的視覺空隙，行距要比日文鬆 */
+}
+:lang(ja), :lang(zh-Hant) {
+  /* 原站 .znc 的 text-autospace: normal —— 中日文與英數之間由 UA 補 1/8em 空隙，作者不用手打半形空白。
+     ⚠ 只寫在 CJK 語言上：英文頁開了也不會有效果，但規則意圖要清楚。 */
+  text-autospace: normal;
+}
+code, pre, kbd { text-autospace: no-autospace; }  /* 原站逐字：程式碼裡的空白不能被 UA 改 */
+
+h1, h2, h3 { margin: 0; font-weight: 700; }
+h1 { font-size: 1.75rem; line-height: 1.4; }
+h2 { font-size: 1.35rem; line-height: 1.4; }
+p  { margin: 0; }
+a  { color: var(--kc-link, #0868ce); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--kc-focus, #0656ac); outline-offset: 2px; }
+
+.kc-container { max-inline-size: 1200px; margin-inline: auto; padding-inline: var(--kc-space-24, 1.5rem); }
+@media (max-width: 576px) { .kc-container { padding-inline: var(--kc-space-16, 1rem); } }
+.kc-main { background: var(--kc-page, #ecf5ff); }   /* 原站 .HrpTkG_articlesTechContainer { background: var(--c-bg-primary-lighter) } */
+.kc-section { padding-block: var(--kc-space-32, 2rem); }
+.kc-section__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--kc-space-16, 1rem); margin-block-end: var(--kc-space-16, 1rem); }
+
+/* 卡片格線：auto-fill，欄寬由容器決定 —— 欄一窄，容器查詢就把標題換成 4 行 */
+.kc-grid { display: grid; gap: var(--kc-space-24, 1.5rem) var(--kc-space-32, 2rem); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.kc-grid--narrow { gap: var(--kc-space-16, 1rem); grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
+
+.kc-header { background: var(--kc-surface, #fff); border-block-end: 1px solid var(--kc-line, #d6e3ed); }
+.kc-header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--kc-space-16, 1rem); min-block-size: 3.5rem; }
+.kc-logo { font-weight: 800; font-size: 1.25rem; color: var(--kc-ink, #2e2e2e); letter-spacing: .02em; }
+.kc-logo span { color: var(--kc-brand-ink, #0868ce); }
+.kc-skip { position: absolute; inset-inline-start: -999px; }
+.kc-skip:focus { inset-inline-start: 1rem; inset-block-start: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }

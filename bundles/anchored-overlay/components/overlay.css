@@ -1,0 +1,267 @@
+/* ============================================================
+   Anchored Overlay — 錨定浮層（本 bundle 的核心特徵）
+   拆解自 https://api.example.com/（2026-09-22 擷取）
+
+   ============================================================
+   🔴 這份拆的是什麼、不是什麼（G-27）
+
+   拆的是：Primer **出貨 CSS 裡**那道完整的錨定定位階梯。
+   不是：  「Primer 的選單在線上就是這樣飛的」。
+
+   實測（scripts/_pr-find-anchor-page.mjs，可重跑）：
+   5 個元件頁點開所有元件後量 computed 值 —— 
+       anchor-name producers   = 0（5 頁全部）
+       position-anchor consumers = 0（5 頁全部）
+       :popover-open           = 1（popover 是真的在跑）
+   原因是錨定那條路被 [data-anchor-position] 擋著，
+   線上走的是 JS 算座標塞 --left/--top 的舊路。
+
+   對照組 anchor-tool.com 實測 producers=2 / consumers=2，
+   機制本身確實可用。
+
+   ============================================================
+   🔴 四層降級階梯 —— 這是最值得抄的一招
+
+   浮層定位不是「算一個座標」，是「宣告關係 + 宣告退路」：
+
+     ① 貼邊     left: anchor(left) / top: calc(anchor(bottom) + 4px)
+     ② 翻面     position-try-fallbacks: flip-inline, flip-block, flip-start
+     ③ 具名退路 @position-try --outside-left-to-bottom 等 6 個
+     ④ 硬指定   top: var(--ao-top-override, anchor(top))
+
+   瀏覽器由上往下試，用第一個放得下的。
+
+   🔴 ② 與 ③ 是兩種**不同性質**的補救，別混用：
+       flip-*      = 整個翻到對面   → 方向可換的選單
+       --fit-block-* = 留在原邊、改成撐到視窗邊界 → 必須跟著錨點那側的長列表
+     同一個元件同時用會語意衝突（一個要換方向、一個要留原地）。
+
+   ============================================================
+   🔴 anchor-name 與 position-anchor 必須成對
+
+   只寫其中一個不會報錯，浮層會安靜地退回一般絕對定位 ——
+   看起來「位置怪怪的」但沒有任何錯誤訊息。
+   下面每個範例都成對出現，照抄時不要只抄一半。
+
+   ⚠ 而且兩者要在同一個「錨定可及範圍」內：
+     錨點必須是浮層的祖先，或兩者都在 top layer 裡。
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   生產端：誰是錨點
+   ------------------------------------------------------------ */
+.ao-anchor {
+  anchor-name: var(--ao-anchor-name, --ao-default-anchor);
+}
+
+/* ------------------------------------------------------------
+   消費端：浮層本體
+   ------------------------------------------------------------ */
+.ao-overlay {
+  position: absolute;
+  position-anchor: var(--ao-anchor-name, --ao-default-anchor);
+
+  /* 🔴 這行必須在這裡（基礎規則），不能寫在後面的 top-layer.css。
+     UA stylesheet 給 [popover] 的是 inset: 0，要清掉才輪得到 anchor()。
+     但 `inset` 是**簡寫**，會一次覆蓋 top/right/bottom/left 四個長寫 ——
+     如果把它放在後面載入的檔案裡（原本寫在 top-layer.css），
+     它會把下面 [data-side] 設好的 top/bottom 整個吃掉，
+     而且**特異性相同、只是順序在後**，看起來完全合法。
+
+     實測症狀（scripts/_ao-geom-verify.mjs 抓到的）：
+         ov.y = -4      ← 浮層飛到視窗頂端
+         ov.x = 492.3   ← 水平卻是對的
+     水平之所以沒壞，是因為 [data-align][data-side] 是 0-3-0，
+     壓得過 [popover].ao-overlay 的 0-2-0；垂直沒有那層保護就中了。
+
+     ⚠ 這是 G-118 的同一個形狀：畫面上看不出來是「哪一條贏了」，
+       只看得到「位置怪怪的」。 */
+  inset: auto;
+  /* 尺寸走具名尺標，不是寫死數字 */
+  width: var(--ao-overlay-width, var(--ao-overlay-w-small));
+  max-height: var(--ao-overlay-height, var(--ao-overlay-h-medium));
+
+  margin: 0;
+  padding: var(--ao-overlay-padblk-normal) var(--ao-overlay-pad-normal);
+  overflow: auto;
+  box-sizing: border-box;
+
+  background-color: var(--ao-overlay-bg);
+  color: var(--ao-fg);
+  border: 0;
+  border-radius: var(--ao-radius-l);
+  box-shadow: var(--ao-shadow-small);
+  font-family: var(--ao-font-sans);
+  font-size: var(--ao-fs-ui);
+  font-weight: var(--ao-fw-body);
+  line-height: var(--ao-lh-body);
+
+  /* 數字不跳動 —— 浮層寬度才不會隨內容抖 */
+  font-variant-numeric: tabular-nums;
+}
+
+.ao-overlay--condensed {
+  padding: var(--ao-overlay-padblk-condensed) var(--ao-overlay-pad-condensed);
+}
+
+/* ---- 尺寸具名修飾子（width / height 正交，可任意組合）---- */
+.ao-overlay--w-xsmall { --ao-overlay-width: var(--ao-overlay-w-xsmall); }
+.ao-overlay--w-small  { --ao-overlay-width: var(--ao-overlay-w-small); }
+.ao-overlay--w-medium { --ao-overlay-width: var(--ao-overlay-w-medium); }
+.ao-overlay--w-large  { --ao-overlay-width: var(--ao-overlay-w-large); }
+.ao-overlay--w-xlarge { --ao-overlay-width: var(--ao-overlay-w-xlarge); }
+
+.ao-overlay--h-small  { --ao-overlay-height: var(--ao-overlay-h-small); }
+.ao-overlay--h-medium { --ao-overlay-height: var(--ao-overlay-h-medium); }
+.ao-overlay--h-large  { --ao-overlay-height: var(--ao-overlay-h-large); }
+.ao-overlay--h-xlarge { --ao-overlay-height: var(--ao-overlay-h-xlarge); }
+
+/* ---- 陰影四階與尺寸同構 ---- */
+.ao-overlay--elev-small  { box-shadow: var(--ao-shadow-small); }
+.ao-overlay--elev-medium { box-shadow: var(--ao-shadow-medium); }
+.ao-overlay--elev-large  { box-shadow: var(--ao-shadow-large); }
+.ao-overlay--elev-xlarge { box-shadow: var(--ao-shadow-xlarge); }
+
+/* ============================================================
+   ① 貼邊 ＋ ② 翻面：四個方向
+   每個方向都是「貼哪兩條邊」＋「放不下時往哪翻」
+   ============================================================ */
+
+/* 往下開（最常見）：浮層上緣貼錨點下緣，左緣對齊左緣 */
+.ao-overlay[data-side="bottom"] {
+  top: calc(anchor(bottom) + var(--ao-overlay-offset));
+  left: anchor(left);
+  position-try-fallbacks:
+    flip-block,                 /* 下面放不下 → 翻到上面 */
+    flip-inline,                /* 右邊爆出去 → 靠右對齊 */
+    flip-block flip-inline,
+    --ao-fit-block-bottom;      /* 都不行 → 留在下面撐到視窗底 */
+}
+
+/* 往上開：浮層下緣貼錨點上緣 */
+.ao-overlay[data-side="top"] {
+  bottom: anchor(top);
+  left: anchor(left);
+  margin-bottom: var(--ao-overlay-offset);
+  position-try-fallbacks:
+    flip-block,
+    flip-inline,
+    flip-block flip-inline,
+    --ao-fit-block-top;
+}
+
+/* 往右開：浮層左緣貼錨點右緣，垂直置中對齊錨點 */
+.ao-overlay[data-side="right"] {
+  left: anchor(right);
+  top: var(--ao-top-override, anchor(top));
+  margin-left: var(--ao-overlay-offset);
+  position-try-fallbacks:
+    flip-inline,                    /* 右邊放不下 → 翻到左邊 */
+    flip-block,
+    flip-start,
+    --ao-outside-right-to-bottom;   /* 左右都不行 → 改成往下開 */
+}
+
+/* 往左開 */
+.ao-overlay[data-side="left"] {
+  right: anchor(left);
+  top: var(--ao-top-override, anchor(top));
+  margin-right: var(--ao-overlay-offset);
+  position-try-fallbacks:
+    flip-inline,
+    flip-block,
+    flip-start,
+    --ao-outside-left-to-bottom;
+}
+
+/* ---- 對齊修飾子：貼哪一條垂直線 ---- */
+.ao-overlay[data-align="start"][data-side="bottom"],
+.ao-overlay[data-align="start"][data-side="top"] { left: anchor(left); right: auto; }
+
+.ao-overlay[data-align="end"][data-side="bottom"],
+.ao-overlay[data-align="end"][data-side="top"] { left: auto; right: anchor(right); }
+
+.ao-overlay[data-align="center"][data-side="bottom"],
+.ao-overlay[data-align="center"][data-side="top"] {
+  left: anchor(center);
+  translate: -50% 0;
+}
+
+/* ============================================================
+   ③ 具名退路 —— 六個 @position-try 區塊
+
+   🔴 命名規則：--ao-<做什麼>-<往哪去>
+      看名字就知道它是「翻面」還是「撐滿」，不用回頭查內容。
+   ============================================================ */
+
+/* 左右都放不下 → 改成從錨點下方展開（保留水平對齊） */
+@position-try --ao-outside-left-to-bottom {
+  margin: 0;
+  right: anchor(right);
+  top: calc(anchor(bottom) + var(--ao-overlay-offset));
+  width: auto;
+}
+
+@position-try --ao-outside-right-to-bottom {
+  margin: 0;
+  left: anchor(left);
+  top: calc(anchor(bottom) + var(--ao-overlay-offset));
+  width: auto;
+}
+
+/* 側邊開、垂直對齊錨點中線 */
+@position-try --ao-inline-end-center {
+  align-self: anchor-center;
+  bottom: auto;
+  top: auto;
+  left: anchor(right);
+  margin-left: var(--ao-overlay-offset);
+}
+
+@position-try --ao-inline-start-center {
+  align-self: anchor-center;
+  inset: auto anchor(left) auto auto;
+  margin-right: var(--ao-overlay-offset);
+}
+
+/* 🔴 撐滿型：留在原邊，改成撐到視窗邊界。
+   用在「必須跟著錨點那一側」的長列表 —— 翻面會讓使用者失去方向感。 */
+@position-try --ao-fit-block-bottom {
+  top: calc(anchor(bottom) + var(--ao-overlay-offset));
+  bottom: var(--ao-space-s);
+  height: auto;
+  max-height: none;
+}
+
+@position-try --ao-fit-block-top {
+  bottom: calc(100vh - anchor(top) + var(--ao-overlay-offset));
+  top: var(--ao-space-s);
+  height: auto;
+  max-height: none;
+}
+
+/* ============================================================
+   降級路徑：不支援 anchor positioning 的瀏覽器
+
+   🔴 這一段是必要的，不是保險。
+   @supports 為否時，上面整組 anchor() 全部無效，
+   浮層會掉到 static 位置 —— 不是「位置差一點」，是完全跑掉。
+   ============================================================ */
+@supports not (anchor-name: --x) {
+  .ao-overlay {
+    /* 退回「相對於定位父層」的傳統做法，
+       由呼叫端用 --ao-fallback-top/left 給值（JS 算或寫死皆可） */
+    position: absolute;
+    top:  var(--ao-fallback-top, 100%);
+    left: var(--ao-fallback-left, 0);
+    bottom: auto;
+    right: auto;
+    margin-top: var(--ao-overlay-offset);
+  }
+  .ao-overlay[data-side="top"] {
+    top: auto;
+    bottom: var(--ao-fallback-bottom, 100%);
+    margin-top: 0;
+    margin-bottom: var(--ao-overlay-offset);
+  }
+}

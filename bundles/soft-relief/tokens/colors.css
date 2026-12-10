@@ -1,0 +1,177 @@
+/* ==========================================================
+   Soft Relief — Colors
+
+   ⚠ 這套系統的核心規則：元件和背景是同一個顏色。
+     深度完全來自陰影，不用色差、不用邊框、不用分隔線。
+
+   ⚠ 亮暗兩個陰影色是從底色推導的，換底色時必須跟著換。
+     原站的產生器就是在做這件事 —— capture 抓到的 26 個 CSS 變數
+     完整揭露了它的算式：
+
+       --baseColor:          #e0e0e0   ← 使用者選的底色
+       --darkColor:          #bebebe   ← 右下暗面
+       --lightColor:         #ffffff   ← 左上亮面
+       --firstGradientColor: #e0e0e0
+       --secondGradientColor:#e0e0e0
+       --positionX:  20px    --positionXOpposite: -20px
+       --positionY:  20px    --positionYOpposite: -20px
+       --blur:  60px         --radius: 50px    --size: 300px
+       --angle: 145deg       --textColor: #001f3f
+       --textColorOpposite:  #e0e0e0
+
+     ⚠️ 注意 `positionXOpposite` / `positionYOpposite` 這組命名 ——
+        **新擬態的識別就是「同一個偏移量的正負兩份」**。
+        原站把它做成獨立變數，正是因為兩份陰影必須嚴格對稱。
+   ========================================================== */
+
+:root {
+  /* ---------- 底色（元件也用這個，同一個） ----------
+     = 原站 --baseColor（也是 effectiveBackground.color，from: body） */
+  --color-bg:          #E0E0E0;
+  --color-surface:     #E0E0E0;   /* 刻意和 bg 相同，這是新擬態的定義 */
+
+  /* 需要極微層次時的替代面板色（謹慎使用）
+     #E8E8E8 是原站實測值：--lightgray，也是 10 張卡片的實際底色 */
+  --color-surface-alt: #E8E8E8;
+  --color-surface-hi:  #EFEFEF;   /* 原站 --offwhite: #f2f2f2 的鄰近值 */
+
+  /* ---------- 陰影兩色 ----------
+     ⚠ 這兩個是原站實測值，不是算出來的：
+       --darkColor: #bebebe / --lightColor: #ffffff
+     實際陰影字串（原站首頁那塊，出現 4 次）：
+       rgb(190,190,190) 20px 20px 60px 0px,
+       rgb(255,255,255) -20px -20px 60px 0px */
+  --color-shadow-dark:  #BEBEBE;   /* 右下暗 = 原站 --darkColor */
+  --color-shadow-light: #FFFFFF;   /* 左上亮 = 原站 --lightColor */
+
+  /* ---------- 文字 ----------
+     深藍不是純黑，柔和一點，配得上這個風格的質感。
+     #001F3F 是原站實測值（--textColor，也是 h1/h2/h3/p 的實際色）。 */
+  --color-ink:        #001F3F;   /* 對比 12.55 */
+  --color-ink-soft:   #4A5A6A;   /* 對比 5.37 */
+
+  /* ⚠ 2026-08-29 修正：舊值 #8A96A3 在 #E0E0E0 上對比只有 2.28，
+       連大字門檻 3 都不到 —— 任何用它的文字都讀不到。
+       改為 #55606B（4.86），仍然是「更淡的一階」但過 AA。 */
+  --color-ink-dim:    #55606B;
+  --color-ink-invert: #E0E0E0;   /* 深色底上的文字，= 原站 --textColorOpposite */
+
+  /* ---------- 主色 ----------
+     ⚠ 主要按鈕刻意跳出新擬態，用實心色。
+        新擬態按鈕（同色 + 陰影）文字對比只有 1.07，實心深藍是 12.55。
+        這不是偷懶，是這個風格的**已知天花板** —— 見 README。 */
+  --color-primary:       #001F3F;   /* = 原站 --textColor，實心按鈕底 */
+  --color-primary-hover: #002F5F;
+  --color-on-primary:    #E0E0E0;   /* 對比 12.55 */
+
+  /* ---------- 狀態色（點綴用，不參與系統） ----------
+     ⚠ 這幾個色**當文字用**與**當底色用**必須拆兩組（KNOWN-ISSUES #16）。
+       原站的綠 #3B843C 是它 Copy 按鈕的底色（白字，對比 4.63 ✓），
+       但同一個色**當文字放在 #E0E0E0 上只有 3.49 ✗**。 */
+  --color-success:      #3B843C;   /* 底色用，原站實測（Copy 按鈕） */
+  --color-success-ink:  #2A612B;   /* 文字用，對比 5.60 */
+  --color-info:         #96CBFE;   /* 底色用，原站實測 */
+  --color-info-ink:     #1F4D73;   /* 文字用 */
+  --color-warning:      #FFD54F;   /* 底色用 */
+  --color-warning-ink:  #6B4E00;   /* 文字用 */
+  --color-danger:       #C62828;   /* 底色用 */
+  --color-danger-ink:   #AD1919;   /* 文字用，對比 5.43 */
+
+  /* ---------- 程式碼區塊 ----------
+     深色底是唯一允許打破「同色」規則的地方。
+     兩個值都是原站實測：#111827 是它 code 面板的底，
+     #C5C8C6 是 code/pre 的文字色（對比 10.52）。 */
+  --color-code-bg:      #111827;
+  --color-code-text:    #C5C8C6;
+  /* ⚠ 註解色舊值 #697098 在 #111827 上只有 3.69，改為 #8189B0（5.19） */
+  --color-code-comment: #8189B0;
+
+  /* ---------- 輸入框的極淡邊框 ----------
+     全系統唯一允許出現邊框的地方，見 components.css 說明 */
+  --color-input-border: #D5D5D5;
+}
+
+/* ==========================================================
+   深色模式：效果會比淺色版弱
+
+   ⚠ 新擬態靠「左上亮陰影 + 右下暗陰影」建立凸起感。
+     深色底上，亮陰影幾乎不可見 —— 立體感會消失一半。
+     probe-theme 實測原站 dualTheme: false，
+     **這一整組是本 bundle 補的，不是從原站拆出來的。**
+
+   所以深色版的關鍵是：**不要用真正的黑**。
+   底色用 #2E3238（較亮的深灰），才有空間讓亮陰影浮出來。
+   而且亮陰影不能是白色，要用「稍亮的灰」#383D44。
+
+   ⚠⚠ 這個版本的立體感仍然比淺色版弱很多，建議優先使用淺色。
+      如果你的產品必須支援深色模式，這套風格可能不是好選擇。
+
+   🔴 2026-08-29 修正：這一段舊版**寫了但幾乎沒生效**。
+
+      AGENT-LESSONS 記載 soft-relief 犯過「深色模式只寫註解沒實作」。
+      實際查證後發現問題形狀不同、但後果一樣：
+      **它是真的 CSS，只是有三個變數名是憑空捏的，全 bundle 沒人用。**
+
+      | 舊版深色區塊寫的 | 全 bundle 實際使用的 | 結果 |
+      |---|---|---|
+      | --color-ink-muted | --color-ink-soft / --color-ink-dim | 沒生效 |
+      | --color-border     | --color-input-border            | 沒生效 |
+
+      後果是深色模式下 --color-ink-soft 仍然是淺色版的 #4A5A6A，
+      配 #2E3238 的底 → **對比 1.82**，audit-render 量到 42 筆低對比。
+   ========================================================== */
+
+[data-theme="dark"] {
+  --color-bg:      #2E3238;
+  --color-surface: #2E3238;   /* ← 跟底色相同，這是新擬態的前提 */
+  --color-surface-alt: #363B42;
+  --color-surface-hi:  #3D424A;
+
+  --color-shadow-dark:  #24272C;
+  --color-shadow-light: #383D44;   /* ← 不是白色，是稍亮的灰 */
+
+  --color-ink:        #E4E6EB;   /* 對比 10.32 */
+  --color-ink-soft:   #B4BAC2;   /* 對比 6.59 */
+  --color-ink-dim:    #9AA1AB;   /* 對比 4.95 */
+  --color-ink-invert: #1A1D21;
+
+  --color-primary:       #7FA8D9;   /* 對比 5.22 */
+  --color-primary-hover: #9CBFE8;
+  --color-on-primary:    #1A1D21;   /* 在 #7FA8D9 上對比 6.85 */
+
+  /* 深色底上的狀態色：底色用維持不變，文字用改亮 */
+  --color-success-ink: #8FD694;   /* 對比 7.50 */
+  --color-info-ink:    #96CBFE;   /* 對比 7.53 */
+  --color-warning-ink: #FFCF5C;   /* 對比 8.80 */
+  --color-danger-ink:  #F08585;   /* 對比 5.15 */
+
+  --color-input-border: #3D424A;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg:      #2E3238;
+    --color-surface: #2E3238;
+    --color-surface-alt: #363B42;
+    --color-surface-hi:  #3D424A;
+
+    --color-shadow-dark:  #24272C;
+    --color-shadow-light: #383D44;
+
+    --color-ink:        #E4E6EB;
+    --color-ink-soft:   #B4BAC2;
+    --color-ink-dim:    #9AA1AB;
+    --color-ink-invert: #1A1D21;
+
+    --color-primary:       #7FA8D9;
+    --color-primary-hover: #9CBFE8;
+    --color-on-primary:    #1A1D21;
+
+    --color-success-ink: #8FD694;
+    --color-info-ink:    #96CBFE;
+    --color-warning-ink: #FFCF5C;
+    --color-danger-ink:  #F08585;
+
+    --color-input-border: #3D424A;
+  }
+}

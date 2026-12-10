@@ -1,0 +1,19 @@
+/* ══════════════════════════════════════════════════════════════
+   Scale Seam — 單一入口
+   拆解自 TDesign Mobile（tdesign.tencent.com/mobile-vue，表單頁），擷取 2026-11-18。
+   原站預設淺色、:root[theme-mode="dark"] 深色；本份同（theme-mode 可掛在任何容器上）。
+   風格分類 device-hairline —— 第 2 份。
+
+   > 髮絲線是覆蓋在元件上的偽元素，不是邊框：1px 的 border 再乘上裝置像素 token（1／.5／.333），
+   > 縮放原點釘在線所在的那一邊 —— 任何螢幕都剛好一排實體像素、可以縮排、不佔版面。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css     淺色預設＋[theme-mode="dark"]；線色半透明、控制項實色
+   2. tokens/scale.css      字型、字級、圓角、間距
+   3. tokens/hairline.css   🔴 本份識別度：--ss-hair-scale（裝置像素）／--ss-rule-scale（CSS px）
+   4. components/layout.css 縫線（data-seam）／環（data-ring）＋ Navbar／Cell／Form／Search／Grid／TabBar／Dialog／Button
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/hairline.css");
+@import url("components/layout.css");

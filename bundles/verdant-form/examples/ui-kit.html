@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdant Form — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header>
+  <h1>Verdant Form — UI Kit</h1>
+  <p>所有元件，兩種主題。切換主題請用下方按鈕，或改變作業系統的深淺偏好。</p>
+  <button class="vf-button accent" type="button" id="toggle">切換深／淺</button>
+</header>
+
+<main>
+
+<h2>狀態光譜</h2>
+<p>同一個 <code>&lt;input&gt;</code>，六種狀態，<strong>零 JS</strong>。</p>
+
+<form class="vf-form">
+  <label class="vf-label">
+    ① 尚未互動（空的必填欄位 —— 不是紅的）
+    <input class="vf-input" type="email" required placeholder="you@example.com">
+  </label>
+
+  <label class="vf-label">
+    ② 有效 —— 已填入正確的值後離開欄位
+    <input class="vf-input" type="email" value="hello@example.com" required>
+  </label>
+
+  <label class="vf-label">
+    ③ 無效 —— 格式不符後離開欄位
+    <input class="vf-input" type="email" value="not-an-email" required>
+  </label>
+
+  <label class="vf-label">
+    ④ 唯讀
+    <input class="vf-input" type="text" value="ACC-88213" readonly>
+  </label>
+
+  <label class="vf-label">
+    ⑤ 停用（整個標籤一起變灰）
+    <input class="vf-input" type="text" value="—" disabled>
+  </label>
+
+  <label class="vf-label">
+    ⑥ 焦點 —— 用鍵盤 Tab 進來會有外框，用滑鼠點則沒有
+    <input class="vf-input" type="text" placeholder="按 Tab 試試">
+  </label>
+</form>
+
+<h2>按鈕</h2>
+<p>靜止態一律透明底 —— <strong>底色被保留給狀態用</strong>。滑過才填滿。</p>
+<p>
+  <button class="vf-button default">default</button>
+  <button class="vf-button accent">accent</button>
+  <button class="vf-button active">active</button>
+  <button class="vf-button variant">variant</button>
+  <button class="vf-button success">success</button>
+  <button class="vf-button attention">attention</button>
+  <button class="vf-button severe">severe</button>
+  <button class="vf-button danger">danger</button>
+  <button class="vf-button" disabled>disabled</button>
+</p>
+
+<h2>勾選與單選</h2>
+<div class="vf-panel">
+  <label class="vf-label"><input class="vf-input" type="checkbox"> 未勾</label>
+  <label class="vf-label"><input class="vf-input" type="checkbox" checked> 已勾</label>
+  <label class="vf-label"><input class="vf-input" type="checkbox" id="ind"> 未定（第三種狀態）</label>
+  <label class="vf-label"><input class="vf-input" type="checkbox" disabled> 停用</label>
+  <hr>
+  <label class="vf-label"><input class="vf-input" type="radio" name="r"> 未選</label>
+  <label class="vf-label"><input class="vf-input" type="radio" name="r" checked> 已選（邊框變厚）</label>
+  <label class="vf-label"><input class="vf-input" type="radio" name="r2" disabled> 停用</label>
+</div>
+
+<h2>原生量表</h2>
+<div class="vf-panel">
+  <p>optimum 在低端（用量越低越好）：</p>
+  <meter class="vf-meter" min="0" max="100" low="60" high="85" optimum="20" value="25">25</meter>
+  <meter class="vf-meter" min="0" max="100" low="60" high="85" optimum="20" value="70">70</meter>
+  <meter class="vf-meter" min="0" max="100" low="60" high="85" optimum="20" value="95">95</meter>
+  <p>optimum 在高端（電量越高越好 —— <strong>同一套 CSS，顏色自動反過來</strong>）：</p>
+  <meter class="vf-meter" min="0" max="100" low="20" high="60" optimum="95" value="10">10</meter>
+  <meter class="vf-meter" min="0" max="100" low="20" high="60" optimum="95" value="45">45</meter>
+  <meter class="vf-meter" min="0" max="100" low="20" high="60" optimum="95" value="90">90</meter>
+  <p>progress（沒有語意分級，只有進度）：</p>
+  <progress class="vf-progress" max="100" value="40"></progress>
+</div>
+
+<h2>訊息框</h2>
+<div class="vf-flash default">default</div>
+<div class="vf-flash accent">accent</div>
+<div class="vf-flash active">active</div>
+<div class="vf-flash variant">variant</div>
+<div class="vf-flash success">success</div>
+<div class="vf-flash attention">attention</div>
+<div class="vf-flash severe">severe</div>
+<div class="vf-flash danger">danger</div>
+
+<h3>實心版</h3>
+<div class="vf-flash solid accent">accent</div>
+<div class="vf-flash solid success">success</div>
+<div class="vf-flash solid attention">attention</div>
+<div class="vf-flash solid severe">severe</div>
+<div class="vf-flash solid danger">danger</div>
+
+<h2>分組著色</h2>
+<fieldset class="vf-fieldset danger">
+  <legend>危險操作</legend>
+  <p>整組只換了 <code>color</code>，邊框用 <code>currentColor</code> 跟著走。</p>
+  <button class="vf-button danger">刪除所有資料</button>
+</fieldset>
+
+<h2>卡片與面板</h2>
+<div class="vf-card">
+  <h3>卡片</h3>
+  <p>層次來自<strong>邊框</strong>，不是陰影 —— 實測原站 10 個卡片樣本
+  <code>box-shadow</code> 全部是 <code>none</code>。</p>
+</div>
+<div class="vf-panel">
+  <h3>面板</h3>
+  <p>比卡片多一層底色（<code>--bg-muted</code>）。</p>
+</div>
+
+<h2>摺疊</h2>
+<details class="vf-details">
+  <summary>為什麼 summary 的上緣圓角要減 1px</summary>
+  <p>因為 summary 的底色貼著外框內側，用同樣的 6px 會在轉角露出一線底色。
+  邊框越粗越明顯。</p>
+</details>
+
+<h2>表格</h2>
+<table class="vf-table">
+  <caption>三個斷點實測值</caption>
+  <thead><tr><th>斷點</th><th>換了什麼</th><th>字級變化</th></tr></thead>
+  <tbody>
+    <tr><td>544px</td><td>導覽縱向 → 橫向</td><td>無</td></tr>
+    <tr><td>960px</td><td>第一個側欄出現（95% → 69%）</td><td>無</td></tr>
+    <tr><td>1280px</td><td>第二個側欄出現（69% → 59%）</td><td>無</td></tr>
+  </tbody>
+</table>
+
+<h2>內文標記</h2>
+<p>
+  這段有 <code>code</code>、<kbd>Ctrl</kbd>+<kbd>S</kbd>、
+  <var>variable</var>、<samp>output</samp>、
+  <ins>新增的字</ins>、<del>刪掉的字</del>、<mark>標記</mark>、
+  以及一個 <a href="#">連結</a>。
+</p>
+<blockquote>引用區塊靠左邊那條粗線，不是靠底色。</blockquote>
+
+</main>
+
+<script>
+  document.getElementById('ind').indeterminate = true;
+  document.getElementById('toggle').addEventListener('click', () => {
+    const el = document.documentElement;
+    const now = el.dataset.colorScheme
+      || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    el.dataset.colorScheme = now === 'dark' ? 'light' : 'dark';
+  });
+</script>
+</body>
+</html>

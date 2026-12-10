@@ -1,0 +1,92 @@
+/* ══════════════════════════════════════════════════════════════
+   Pico Native — 尺標 / 圓角 / 字體 / 動態
+   拆解自 picocss.com，擷取 2026-10-14。
+
+   ── 字體：🔴 extract 的 primaryStack 是污染的，這裡是修正後的 ──
+   `draft.json` 的 typography.primaryStack 寫
+   `"Fira Code", ui-monospace, …`（出現 56 次，是三個 stack 裡最多的），
+   **但那不是這個站的主字族**。
+
+   根因（G-7 的形狀，來源污染不在下游驗得出來）：
+   原站用 TypeIt 做首頁打字動畫，它往 `<head>` 注入一段 inline `<style>`
+   宣告 `--ti-cursor-font-family` 的 fallback 鏈，裡面第一個就是 Fira Code；
+   加上整頁的 `<code>`／`<pre>` 示範區塊都吃 mono ——
+   於是「出現次數最多」選出了一個第三方套件的游標字體。
+
+   ✅ 實測的真實分工（computed.json 逐元素，不是數字串出現次數）：
+     body / p / a / li    system-ui 系（Pico 的 --pico-font-family-sans-serif）
+     h1 / h2 / h3         Figtree（文件站自己加的標題字，@font-face 有）
+     code / pre           Fira Code（@font-face 有，只用在程式碼）
+
+   🔴 Pico 框架本身的 `--pico-font-family` 是 `system-ui`，
+      Figtree 與 Fira Code 都是**文件站**疊上去的，不是框架的一部分。
+      本 bundle 收 system-ui 當主字族（框架的主張），
+      標題不收 Figtree（那是這個站的品牌層，且要 web font）。
+      ⇒ 零 web font，見 `.no-webfonts`。
+
+   ── 尺標：⚠ extract 判定「基數 5px、信心 0.52」偏低，原因查到了 ──
+   原站尺標單位是 **rem 且根字級 16px**，但 `--pico-spacing: 1rem`
+   會被元件乘上 0.5 / 0.75 / 1.5 / 2 等倍數，
+   於是 px 化之後出現 7.5 / 26.4 這種非整數 —— 整除率那把尺必然失準
+   （與 radix-input 同型，見 KNOWN-ISSUES「間距基數對 rem-based 系統必然失準」）。
+   ✅ 這裡直接記 rem 推導式，不記那個 5px。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 字體 ───────────────────────────────────────────────── */
+  --pn-font-sans: system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell,
+    Helvetica, Arial, "Helvetica Neue", sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --pn-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
+  --pn-font: var(--pn-font-sans);
+
+  /* ── 尺標（原站 --pico-spacing: 1rem 的倍數） ────────────── */
+  --pn-space: 1rem;
+  --pn-space-2xs: calc(var(--pn-space) * 0.25);   /*  4px */
+  --pn-space-xs: calc(var(--pn-space) * 0.5);     /*  8px */
+  --pn-space-s: calc(var(--pn-space) * 0.75);     /* 12px */
+  --pn-space-m: var(--pn-space);                  /* 16px */
+  --pn-space-l: calc(var(--pn-space) * 1.5);      /* 24px */
+  --pn-space-xl: calc(var(--pn-space) * 2);       /* 32px */
+  --pn-space-2xl: calc(var(--pn-space) * 2.5);    /* 40px */
+  --pn-space-3xl: calc(var(--pn-space) * 3.75);   /* 60px */
+
+  /* 表單元件自己的內距 token —— 與版面尺標分開，
+     因為它同時決定輸入框高度與按鈕高度，兩者必須一致 */
+  --pn-field-spacing-v: 0.75rem;
+  --pn-field-spacing-h: 1rem;
+
+  /* ── 圓角：只有兩個值 ───────────────────────────────────── */
+  --pn-radius: 0.25rem;      /* 4px —— 原站 --pico-border-radius */
+  --pn-radius-pill: 5rem;    /* switch 的膠囊（原站同值） */
+
+  /* 🔴 extract 報「圓角 0, 5」—— 5px 是 .25rem 在根字級 20px 下
+     算出來的（原站 html 在 ≥1280px 時字級放大），
+     不是另一個獨立的設計值。所以這裡只有一個 --pn-radius。 */
+
+  /* ── 邊框與焦點環 ───────────────────────────────────────── */
+  --pn-border-width: 1px;
+  --pn-outline-width: 0.125rem;   /* 2px —— 原站聚焦時用這個 */
+
+  /* ── 動態 ───────────────────────────────────────────────── */
+  --pn-transition: 0.2s ease-in-out;
+
+  /* ── 排版 ───────────────────────────────────────────────── */
+  --pn-line-height: 1.5;
+  --pn-heading-line-height: 1.125;
+  --pn-font-weight: 400;
+  --pn-heading-weight: 700;
+  --pn-typography-spacing: 1.5rem;
+}
+
+/* 🔴 原站的字級隨斷點放大（容器與字級一起長），
+   五個斷點實測自 responsive.json 的 effectiveBreakpoints。
+   這裡只收 h1 的那條線 —— 它是幅度最大也最看得出來的（32→63px）。 */
+:root { --pn-h1-size: 2rem; }                         /*   <576  32px */
+@media (min-width: 576px)  { :root { --pn-h1-size: 2.125rem; } }
+@media (min-width: 768px)  { :root { --pn-h1-size: 2.25rem; } }
+@media (min-width: 1024px) { :root { --pn-h1-size: 2.375rem; } }
+@media (min-width: 1280px) { :root { --pn-h1-size: 2.5rem; } }
+@media (min-width: 1536px) { :root { --pn-h1-size: 3.15rem; } }

@@ -1,0 +1,73 @@
+/* ==========================================================
+   Section Broadsheet — Fonts
+
+   ⚠ **原站的字體無法散布，本 bundle 不內嵌任何 web font。**
+
+   captures/aeon 實測到的 @font-face（來源 aeon.co/_next/static/media/）：
+
+     academica_book_regular / bold / *_italic      ← 襯線，只給標題
+     atlas_grotesk_light / regular / bold / *_italic ← 無襯線，內文
+     atlas_typewriter_regular                       ← 等寬，後設資訊
+     stratosweb_medium / semilight
+     PPRightGrotesk_WideMedium
+     另有 Aeon Serif Symbol（自製符號字）
+
+   Academica（Storm Type）、Atlas Grotesk / Atlas Typewriter
+   （Commercial Type）、Right Grotesk（Pangram Pangram）
+   **全部是商業授權字體**，不能打包進 bundle。
+
+   所以走 foundry-grid / brutalist-raw 的路線：**系統字體，零下載**。
+   （這就是本 bundle 有 .no-webfonts 標記的原因 ——
+     不是漏了字型，是刻意不放。verify-fonts 看到標記就會放行。）
+
+   ── 這會損失什麼，講清楚 ──────────────────────────────────
+   Academica 是捷克的舊風格襯線體，襯線細、對比中等、x-height 偏小，
+   換成 Georgia 後**字身會變寬、x-height 變大**，
+   72px 的大標行寬會比原站長，多行標題的斷行位置會不同。
+
+   Atlas Grotesk 是中性偏窄的 grotesque，換成 Helvetica/Arial
+   調性接近但字腔較開。
+
+   **版面比例與行高關係可以還原，字體本身不行。** 不要假裝可以。
+   ========================================================== */
+
+:root {
+  /* 襯線 —— 只給標題（h1/h3）。
+     ⚠ Georgia 放第一是因為它是最普及、且 x-height 與 Academica
+       落差最小的系統襯線體。Iowan Old Style（macOS）風格更接近，
+       但 Windows 沒有，放它會造成跨平台差異過大。 */
+  --font-serif: Georgia, "Iowan Old Style", "Times New Roman",
+                Times, "Songti TC", "Noto Serif TC", serif;
+
+  /* 無襯線 —— 內文、導覽、主要按鈕。原站 stack 出現 66 次，最主力。 */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, "Inter",
+               system-ui, -apple-system, "PingFang TC",
+               "Noto Sans TC", sans-serif;
+
+  /* 等寬 —— 🔴 本系統裡它有嚴格用途：**只給後設資訊**
+     （分類標籤、字數、日期、「MORE」鈕），不給程式碼。
+     原站等寬 stack 出現 62 次，幾乎與無襯線平起平坐，
+     這在一般網站很罕見 —— 是這個站的識別特徵之一。 */
+  --font-mono: "Courier New", Courier, ui-monospace, "SF Mono",
+               Menlo, Consolas, monospace;
+}
+
+/* ==========================================================
+   若你有授權的原站字體
+
+   把 woff2 放進 assets/fonts/ 後，取消註解並改路徑。
+   ⚠ 這段是**範例，不是可用設定** —— 檔案不存在，
+     取消註解前務必先放好字型檔，否則會 404。
+
+   @font-face {
+     font-family: "Academica";
+     src: url(../assets/fonts/academica_book_regular.woff2) format("woff2");
+     font-weight: 400;
+     font-display: swap;
+   }
+   :root { --font-serif: "Academica", Georgia, serif; }
+
+   ⚠ 換上真字體後要重新檢查 h1 ——
+     行高鎖死在 1.0，字體換了之後上下裁切的感覺會變，
+     可能需要微調 --text-h1-lh。
+   ========================================================== */

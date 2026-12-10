@@ -1,0 +1,162 @@
+/* ══════════════════════════════════════════════════════════════
+   Tint Inline — 元件樣式
+   🔴 底線只畫在兩種角色上：
+      .ti-link         行內連結（句子裡、旁邊有非連結文字）—— 底線色從自己的字色混出來
+      .ti-link--credit 致謝（頁尾「感謝 X、Y 贊助」那一行）—— 字是正文色，底線從品牌色混出來
+   其餘位置（站頭導覽、tag、文章卡標題、按鈕）text-decoration-line: none，各自有不靠顏色的線索：
+   站頭在深色條裡、tag 有框、文章卡標題是粗體大字且整張卡可點、按鈕有框。站頭與卡片標題 hover 才出現底線（原站 a:hover 規則）。
+   🔴 底線一律寫長寫屬性；color-mix 的對象寫 currentColor —— 不要寫 var(--ti-link)：那樣 visited／深色／父層改色時底線會留在舊色相。
+   ══════════════════════════════════════════════════════════════ */
+
+.ti-page {
+  margin: 0;
+  background: var(--ti-page);
+  color: var(--ti-text);
+  font: 400 var(--ti-base) / 1.5 var(--ti-font);
+}
+.ti-scheme { background: var(--ti-page); color: var(--ti-text); }
+
+/* ── 站頭（原站 .site-header：深色條，連結無底線、hover 底線＋白字）── */
+.ti-header {
+  background: oklch(28% 0% 68deg);
+  color: oklch(92% 0% 68deg);
+  padding: var(--ti-space-3) var(--ti-space-4);
+  display: flex; flex-wrap: wrap; gap: var(--ti-space-2) var(--ti-space-4); align-items: baseline;
+  border-radius: var(--ti-radius-lg);
+}
+.ti-header__brand { font-weight: 860; letter-spacing: var(--ti-track-display); font-size: 1.25rem; margin-inline-end: auto; }
+.ti-header__brand span { color: oklch(70% .184 28deg); }
+.ti-header__link {
+  color: inherit;
+  font-size: var(--ti-sm);
+  text-decoration-line: none;
+  text-decoration-thickness: var(--ti-ul-thin);
+  text-underline-offset: var(--ti-ul-offset);
+}
+.ti-header__link:is(:hover, :focus-visible) { color: #ffffff; text-decoration-line: underline; }
+
+/* ── 散文 ─────────────────────────────────────────────── */
+.ti-prose { max-inline-size: var(--ti-measure); font-size: var(--ti-prose); line-height: var(--ti-prose-lh); text-wrap: pretty; }
+.ti-prose p, .ti-prose li { margin-block: 0 var(--ti-space-3); }
+.ti-prose > p:first-of-type { letter-spacing: var(--ti-track-subhead); font-size: 1.1em; line-height: 1.5; }
+.ti-prose h2 { font: var(--ti-h2-w) var(--ti-h2) / var(--ti-h2-lh) var(--ti-font); letter-spacing: var(--ti-track-heading); margin: var(--ti-space-5) 0 var(--ti-space-3); }
+.ti-prose code { font: .85em var(--ti-font-mono); background: color-mix(in oklch, var(--ti-text), transparent 92%); border-radius: var(--ti-radius); padding: .12em .34em; }
+.ti-byline { font-size: var(--ti-sm); color: var(--ti-text-2); margin: 0 0 var(--ti-space-4); }
+
+/* ── 🔴 行內連結 ───────────────────────────────────────── */
+.ti-link {
+  color: var(--ti-link);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: var(--ti-ul-thin);
+  text-decoration-color: color-mix(in oklch, currentColor var(--ti-ul-mix), transparent);
+  text-decoration-skip-ink: auto;
+  text-underline-offset: var(--ti-ul-offset);
+  transition-property: color, text-decoration-color;
+  transition-duration: var(--ti-ul-dur);
+  transition-timing-function: var(--ti-ul-ease);
+}
+.ti-link:is(:hover, :focus-visible) {
+  color: var(--ti-text);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: var(--ti-ul-thick);
+}
+
+/* ── 🔴 致謝：正文色的字 ＋ 品牌色的底線 ─────────────────── */
+.ti-credits { font-size: var(--ti-base); text-align: center; padding: var(--ti-space-5) var(--ti-space-4); border-block-start: 1px solid var(--ti-line); }
+.ti-credits p { margin: 0 auto; max-inline-size: 36rem; }
+.ti-link--credit {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: var(--ti-ul-thin);
+  text-decoration-color: color-mix(in oklch, var(--ti-accent) var(--ti-ul-mix-credit), transparent);
+  text-decoration-skip-ink: auto;
+  text-underline-offset: var(--ti-ul-offset-credit);
+  transition-property: text-decoration-color;
+  transition-duration: var(--ti-ul-dur);
+  transition-timing-function: var(--ti-ul-ease);
+}
+.ti-link--credit:is(:hover, :focus-visible) { text-decoration-color: var(--ti-accent); }
+
+/* 焦點：鍵盤進來時，底線狀態同 hover，外加 2px 外框（原站沒有外框，README 差異 #2）*/
+.ti-link:focus-visible,
+.ti-link--credit:focus-visible,
+.ti-header__link:focus-visible,
+.ti-tag:focus-visible,
+.ti-card__link:focus-visible,
+.ti-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ── 不畫底線的位置 ─────────────────────────────────────── */
+/* tag：框就是可點線索（原站 tag 雲 11 顆 none）*/
+.ti-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--ti-space-2); }
+.ti-tag {
+  display: inline-block;
+  padding: 2px var(--ti-space-2);
+  font-size: var(--ti-xsm);
+  text-transform: uppercase;
+  letter-spacing: var(--ti-track-caps);
+  font-weight: 700;
+  color: var(--ti-text);
+  text-decoration-line: none;
+  border: 1px solid var(--ti-line);
+  border-radius: var(--ti-radius);
+}
+.ti-tag:hover { border-color: currentColor; }
+
+/* 文章卡：整張卡是一個連結區（標題粗體大字），hover 才在標題畫底線 */
+.ti-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--ti-space-3); }
+.ti-card {
+  background: var(--ti-surface);
+  border: 1px solid var(--ti-line);
+  border-radius: var(--ti-radius-lg);
+  padding: var(--ti-space-4);
+}
+.ti-card__title { font: var(--ti-h3-w) var(--ti-h3) / var(--ti-h3-lh) var(--ti-font); letter-spacing: var(--ti-track-heading); margin: 0 0 var(--ti-space-2); }
+.ti-card__link {
+  color: var(--ti-text);
+  text-decoration-line: none;
+  text-decoration-thickness: var(--ti-ul-thin);
+  text-underline-offset: var(--ti-ul-offset);
+}
+.ti-card__link:is(:hover, :focus-visible) { text-decoration-line: underline; }
+.ti-card__meta { font-size: var(--ti-sm); color: var(--ti-text-2); margin: 0; }
+
+/* 按鈕型連結（原站 .button：1px 品牌紅框、4px 圓角、text-decoration: none !important）*/
+.ti-button {
+  display: inline-block;
+  padding: .5rem 1rem;
+  border: 1px solid var(--ti-accent);
+  border-radius: var(--ti-radius);
+  color: var(--ti-text);
+  text-decoration-line: none;
+  font-size: var(--ti-base);
+}
+.ti-button:hover { background: color-mix(in oklch, var(--ti-accent), transparent 88%); }
+
+/* 程式碼框（原站 .wp-block-code：1px 漸層框＝品牌紅從底色斜穿過去、圓角 12px、0 3px 5px 陰影 —— 原站唯一的 box-shadow）
+   內層 pre 用 light-dark(white, black)。⚠ 原站陰影色是 light-dark(rgba(0,0,0,.1), rgba(0,0,0,.9))；
+   light-dark() 只能放在 <color> 位置，所以拆成 --ti-code-shadow 色 token 再塞進 box-shadow。 */
+.ti-code {
+  --ti-code-shadow: light-dark(rgba(0, 0, 0, .1), rgba(0, 0, 0, .9));
+  background: linear-gradient(20deg, var(--ti-page) 20%, var(--ti-accent), var(--ti-page) 80%);
+  box-shadow: 0 3px 5px var(--ti-code-shadow);
+  border-radius: 12px;
+  padding: 1px;
+  margin: 0 0 var(--ti-space-4);
+  max-inline-size: var(--ti-measure);
+}
+.ti-code pre {
+  margin: 0;
+  background: light-dark(white, black);
+  color: var(--ti-text);
+  border-radius: 11px;
+  padding: var(--ti-space-3);
+  font: .875rem / 1.55 var(--ti-font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}

@@ -1,0 +1,87 @@
+/* ==========================================================
+   Umbra Ladder — Shape（形狀尺標）
+   拆解自 material.angular.dev（Angular Material M3，capturedAt 2026-09-05）
+
+   ## 七階圓角尺標
+
+   實測服務端 CSS 的 --mat-sys-corner-* 定義（原值照抄）：
+
+     none         0
+     extra-small  4px
+     small        8px
+     medium       12px
+     large        16px
+     extra-large  28px
+     full         9999px   ← 膠囊
+
+   ⚠ 注意 large(16) 到 extra-large(28) 是**跳階**（+12），
+     其餘都是 +4。這不是筆誤——extra-large 專給大浮層（對話框、bottom sheet），
+     刻意跟元件級的尺寸拉開距離。
+
+   ## 🔴 方向性變體：全庫首見
+
+   M3 另外定義了「只圓某幾個角」的變體，這是 tonal-lift 沒有的：
+
+     corner-large-top    16px 16px 0 0        ← 上圓下平：bottom sheet、抽屜
+     corner-large-start  16px 0 0 16px        ← 左圓右平：分段控制的第一顆
+     corner-large-end    0 16px 16px 0        ← 右圓左平：分段控制的最後一顆
+     corner-extra-large-top  28px 28px 0 0
+     corner-extra-small-top  4px 4px 0 0
+
+   ⚠ **這些是完整的 border-radius 速記值，不是單一數字。**
+     所以 `border-radius: var(--ul-corner-large-top)` 直接用，
+     不要寫成 `border-radius: var(--ul-corner-large-top) 0 0`——會壞。
+
+   ## 實測用量
+
+   原站首頁 radii 統計：0px 佔 168 次、pill/full 45 次、12px 8 次、8px 1 次。
+   卡片實測 12px（medium），按鈕全部 pill/full。
+
+   🔴 **按鈕是膠囊形，這是 M3 最容易認出來的特徵之一。**
+      實測 6 種按鈕變體（elevated/filled/tonal/outlined/text）全部 pill/full，
+      唯獨 FAB 例外：FAB 用 16px(large)、mini FAB 用 12px(medium)。
+      ⚠ 別把 FAB 也做成圓形——那是 Material 2 的做法，M3 改成圓角方形了。
+   ========================================================== */
+
+:root {
+  /* ---------- 七階圓角 ---------- */
+  --ul-corner-none:        0;
+  --ul-corner-xs:          4px;
+  --ul-corner-sm:          8px;
+  --ul-corner-md:          12px;
+  --ul-corner-lg:          16px;
+  --ul-corner-xl:          28px;
+  --ul-corner-full:        9999px;
+
+  /* ---------- 方向性變體（完整速記值）---------- */
+  --ul-corner-xs-top:    4px 4px 0 0;
+  --ul-corner-lg-top:    16px 16px 0 0;
+  --ul-corner-lg-start:  16px 0 0 16px;
+  --ul-corner-lg-end:    0 16px 16px 0;
+  --ul-corner-xl-top:    28px 28px 0 0;
+
+  /* ---------- 間距 ----------
+     實測 extract 判定基數 8（信心 0.76），
+     出現次數：16px(29) > 8px(11) > 24px(7)。
+     ⚠ 16 才是主力，不是 8——8 是基數，16 是實際慣用的一級。 */
+  --ul-space-xs:  4px;
+  --ul-space-sm:  8px;
+  --ul-space-md:  16px;
+  --ul-space-lg:  24px;
+  --ul-space-xl:  32px;
+  --ul-space-xxl: 48px;
+}
+
+/* ---------- 形狀工具類 ---------- */
+.ul-corner-none  { border-radius: var(--ul-corner-none); }
+.ul-corner-xs    { border-radius: var(--ul-corner-xs); }
+.ul-corner-sm    { border-radius: var(--ul-corner-sm); }
+.ul-corner-md    { border-radius: var(--ul-corner-md); }
+.ul-corner-lg    { border-radius: var(--ul-corner-lg); }
+.ul-corner-xl    { border-radius: var(--ul-corner-xl); }
+.ul-corner-full  { border-radius: var(--ul-corner-full); }
+
+.ul-corner-lg-top   { border-radius: var(--ul-corner-lg-top); }
+.ul-corner-lg-start { border-radius: var(--ul-corner-lg-start); }
+.ul-corner-lg-end   { border-radius: var(--ul-corner-lg-end); }
+.ul-corner-xl-top   { border-radius: var(--ul-corner-xl-top); }

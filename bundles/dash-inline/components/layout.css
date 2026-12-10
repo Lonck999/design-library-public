@@ -1,0 +1,116 @@
+/* ══════════════════════════════════════════════════════════════
+   Dash Inline — 元件樣式
+   🔴 底線只畫在 .di-link（行內連結）。其餘連結位置一律 text-decoration-line: none，
+      而且每一種都要有「不靠顏色」的可點線索：導覽在 <nav> 裡且有目前頁指示條、麵包屑有分隔符、
+      卡片連結清單與 CTA 有箭頭（RHDS 文件 Underlining › Exceptions 三條）。
+   🔴 底線一律寫長寫屬性（line／style／thickness／color 分開），不用 text-decoration 簡寫 ——
+      原站文件：舊版 Safari 對簡寫支援不全；而且簡寫會把沒寫到的長寫重設回初始值（例如把 color 蓋回 currentColor）。
+   ══════════════════════════════════════════════════════════════ */
+
+.di-page {
+  margin: 0;
+  background: var(--di-page);
+  color: var(--di-text);
+  font: 400 var(--di-ui) / var(--di-ui-lh) var(--di-font);
+}
+.di-scheme { background: var(--di-page); color: var(--di-text); }
+
+/* ── 散文 ─────────────────────────────────────────────── */
+.di-prose { max-inline-size: var(--di-measure); font-size: var(--di-prose); line-height: var(--di-prose-lh); }
+.di-prose p, .di-prose li { margin-block: 0 var(--di-space-3); }
+.di-prose h2 { font: var(--di-w-medium) var(--di-h2) / var(--di-h2-lh) var(--di-font-display); margin: var(--di-space-5) 0 var(--di-space-3); }
+.di-prose h3 { font: var(--di-w-medium) var(--di-h3) / var(--di-h3-lh) var(--di-font-display); margin: var(--di-space-4) 0 var(--di-space-2); }
+.di-prose code { font: .9em var(--di-font-mono); }
+/* 鍵帽（原站 :where(kbd)：1px 邊框＋往下 2px 的實心陰影，hover 時壓下 1px）—— 原站唯一的 box-shadow */
+.di-kbd {
+  position: relative;
+  display: inline-block;
+  padding: 0 .4em;
+  font: .85em / 1.4 var(--di-font-mono);
+  color: var(--di-text);
+  background-color: var(--di-page);
+  border: 1px solid var(--di-line);
+  border-radius: var(--di-radius);
+  box-shadow: 0 2px 0 1px var(--di-line);
+}
+.di-kbd:hover { box-shadow: 0 1px 0 .5px var(--di-line); top: 1px; }
+
+/* ── 🔴 行內連結 ───────────────────────────────────────── */
+.di-link {
+  color: var(--di-link);
+  text-decoration-line: underline;
+  text-decoration-style: var(--di-ul-style);
+  text-decoration-thickness: var(--di-ul-thickness);
+  text-decoration-color: var(--di-ul-quiet);
+  text-decoration-skip-ink: auto;
+  text-underline-offset: var(--di-ul-offset);
+  transition-property: text-underline-offset, color, text-decoration-color;
+  transition-duration: var(--di-ul-dur);
+  transition-timing-function: var(--di-ul-ease);
+}
+.di-link:visited { color: var(--di-link-visited); }
+.di-link:is(:hover, :focus-visible) {
+  color: var(--di-link-hover);
+  text-decoration-color: currentColor;
+  text-underline-offset: var(--di-ul-offset-active);
+}
+.di-link:visited:is(:hover, :focus-visible) { color: var(--di-link-visited-hover); }
+
+/* 焦點：外框之外，底線與字色同 hover（RHDS：focus 與 hover 長得一樣，只多焦點環）*/
+.di-link:focus-visible,
+.di-nav__link:focus-visible,
+.di-crumb__link:focus-visible,
+.di-linklist__link:focus-visible,
+.di-cta:focus-visible {
+  outline: 3px solid var(--di-focus);
+  outline-offset: 2px;
+  border-radius: var(--di-radius);
+}
+
+/* ── 不畫底線的連結位置（例外）──────────────────────────── */
+.di-nav__link, .di-crumb__link, .di-linklist__link, .di-cta {
+  color: var(--di-link);
+  text-decoration-line: none;
+}
+.di-nav__link:hover, .di-crumb__link:hover, .di-linklist__link:hover, .di-cta:hover { color: var(--di-link-hover); }
+
+/* 側欄導覽：目前頁用左側指示條（不靠顏色）*/
+.di-nav { font-size: var(--di-ui); }
+.di-nav__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.di-nav__link {
+  display: block;
+  padding: var(--di-space-2) var(--di-space-3);
+  color: var(--di-text);
+  border-inline-start: 3px solid transparent;
+}
+.di-nav__link[aria-current="page"] { border-inline-start-color: var(--di-text); font-weight: var(--di-w-medium); background: var(--di-surface-alt); }
+
+/* 麵包屑：分隔符 › */
+.di-crumbs { font-size: var(--di-ui); }
+.di-crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--di-space-2); }
+.di-crumbs li + li::before { content: "›" / ""; margin-inline-end: var(--di-space-2); color: var(--di-text-2); }
+.di-crumbs [aria-current="page"] { color: var(--di-text-2); }
+
+/* 卡片裡的連結清單：每列一個箭頭 */
+.di-card {
+  background: var(--di-page);
+  border: 1px solid var(--di-line);
+  border-radius: var(--di-radius);
+  padding: var(--di-space-4);
+}
+.di-card__title { font: var(--di-w-medium) 1.125rem / 1.3 var(--di-font-display); margin: 0 0 var(--di-space-3); }
+.di-linklist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--di-space-2); font-size: 1rem; }
+.di-linklist__link { display: inline-flex; gap: var(--di-space-2); align-items: baseline; }
+
+/* CTA：文字＋箭頭，hover 時箭頭推 4px */
+.di-cta { display: inline-flex; gap: var(--di-space-2); align-items: baseline; font-weight: var(--di-w-medium); font-size: 1rem; }
+.di-cta__arrow, .di-linklist__arrow { display: inline-block; transition: transform var(--di-ul-dur) var(--di-ul-ease); }
+.di-cta:is(:hover, :focus-visible) .di-cta__arrow { transform: translateX(4px); }
+
+/* ── forced-colors：系統把字色與底線色都換成 LinkText；虛線本身留著 —— 線型是唯一不被系統色抹掉的區分 ──
+   不另寫 text-decoration-color：Chrome 157 forced-colors 下底線色本來就被強制（_di-claims C7 拿掉那行前後像素相同，G-206④ 冗餘）。 */
+@media (forced-colors: active) {
+  /* 🔴 transparent 邊框在 forced-colors 下被畫成連結的系統色（LinkText，C14 反事實實測 0/0/159）⇒ 不寫這行時三個導覽項目全長出指示條、目前頁分不出來（claude -p 看 forced 截圖抓到，_di-claims C14）*/
+  .di-nav__link { border-inline-start-color: Canvas; }
+  .di-nav__link[aria-current="page"] { border-inline-start-color: Highlight; }
+}

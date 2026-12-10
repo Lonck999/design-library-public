@@ -1,0 +1,23 @@
+/* ══════════════════════════════════════════════════════════════
+   Dash Inline — 底線（🔴 本份識別度）
+   原站規則（ux.redhat.com/foundations/interactions/links，_rl-orig 實測）：
+     行內連結＝ underline ／ dashed ／ 1px ／ offset max(5px, .28em) ／ 底線色 gray-50（深 gray-40）
+     hover、focus ＝ 字色 → hover 色、底線色 → 跟字色同（inherit）、offset → max(6px, .33em)；線型仍是 dashed
+     只 transition text-underline-offset／color／text-decoration-color，.3s ease；reduced-motion 關掉
+
+   🔴 偏移量用 max(固定下限, em)：小字（< 17.86px）停在 5px 不會貼到字，大字跟著字級長（32px → 8.96px、48px → 13.44px，
+      _rl-orig offsetBySize）。em 在「用到的那個元素」上解析 ⇒ 同一個 token 在 16／24／32px 三種字級各自算。
+   🔴 線型只有兩種角色：行內連結 dashed；其他位置（導覽、麵包屑、卡片裡的連結清單、帶箭頭的 CTA）不畫底線。
+      元件不收自訂線型（components.bundle.js 的 Link({ role }) 只認 'inline'）。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --di-ul-style:         dashed;            /* 行內連結唯一的線型 */
+  --di-ul-thickness:     1px;               /* --rh-border-width-sm */
+  --di-ul-offset:        max(5px, .28em);   /* 預設 */
+  --di-ul-offset-active: max(6px, .33em);   /* hover／focus：往下退一步 */
+  --di-ul-dur:           .3s;
+  --di-ul-ease:          ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --di-ul-dur: 0s; }
+}

@@ -1,0 +1,33 @@
+/* ══════════════════════════════════════════════════════════════
+   Vacant Cell — 字級與間距
+   拆解自 zachleat.com，擷取 2026-10-21。presence-driven 第 2 份。
+
+   原站字級是 em 連鎖（p 1.36842em、h2 2.31579em…），1440 寬實測：
+     body 16 / 1.4、p 20.125 / 1.65、li 18.4 / 1.65、h1 80 / 1.0 uppercase 900、h2 53.26 / 1.4 900
+   🔴 extract 報「間距基數未測得（整除率 0.32）」是對的：觀測值 [2, 2.6, 3.74, 4, 4.1, 5.47, 8…]
+      全是 em 乘出來的，不是等差尺標 ⇒ 本檔不發明 4/8/16 階，只列原站真的用到的 em 值。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --zp-font:        Lato, system-ui, sans-serif;           /* 原站 --z-font-webfont（Numero 只管 U+2116 №，拿掉） */
+  --zp-font-ui:     system-ui, sans-serif;                 /* .tags 與 .tag-inline */
+  --zp-font-display: "Hex Franklin Tight", system-ui, sans-serif;
+  --zp-font-mono:   Consolas, Monaco, monospace;
+
+  --zp-step-body:   1rem;        /* 16 */
+  --zp-step-p:      1.2578rem;   /* 20.125 */
+  --zp-step-li:     1.15rem;     /* 18.4 */
+  --zp-step-h2:     clamp(2rem, 1rem + 3vw, 3.329rem);  /* 1440 寬 53.26；窄版收到 32（偏離：原站靠 em 連鎖縮） */
+  --zp-step-h1:     clamp(2.5rem, 1rem + 4.5vw, 5rem);  /* 1440 寬 80 */
+  --zp-step-tag:    0.8125rem;   /* .tags .tag 13px */
+  --zp-step-chip:   0.75em;      /* dl.nextprev dt span */
+
+  --zp-gap-tag:     0.25em;      /* .tags gap */
+  --zp-leader-gap:  0.5em;       /* 🔴 .tags:not(:empty)::before margin-right —— 只在有標籤時出現 */
+  --zp-leader-min:  0.75em;      /* 點線最短長度 */
+  --zp-np-gap-row:  0.5em;
+  --zp-np-gap-col:  1.5em;       /* ≥31.25em 時 20% */
+  --zp-radius-1:    0.25em;      /* --z-border-radius-1 */
+  --zp-radius-2:    0.5em;       /* --z-border-radius-2 —— 空格與標籤都用它 */
+  --zp-tag-h:       1.5625rem;
+}

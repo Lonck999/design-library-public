@@ -1,0 +1,245 @@
+{
+  "slug": "textualist-hollow",
+  "source": {
+    "url": "https://api.example.com/",
+    "title": "textualist",
+    "capturedAt": "2026-11-15T19:05:21.096Z",
+    "style": "glyph-stroked",
+    "note": "glyph-stroked 第2份：空心字＋描邊色走 token＋描邊寬隨字級遞減（style-guide 明文）"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-11-15T19:07:24.269Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "light",
+    "pageBackground": "#F5F0E8",
+    "pageBackgroundFrom": "body",
+    "pageBackgroundImage": "none",
+    "pageInk": "#0E0B09",
+    "bodyContrast": 17.29
+  },
+  "palette": [
+    {
+      "hex": "#2E2A26",
+      "hsl": {
+        "h": 30,
+        "s": 9.5,
+        "l": 16.5
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 120,
+      "contrastOnPageBg": 12.55,
+      "isNeutral": true
+    },
+    {
+      "hex": "#F5F0E8",
+      "hsl": {
+        "h": 37,
+        "s": 39.4,
+        "l": 93.5
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 88,
+      "contrastOnPageBg": 1,
+      "isNeutral": false
+    },
+    {
+      "hex": "#C41A1A",
+      "hsl": {
+        "h": 0,
+        "s": 76.6,
+        "l": 43.5
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 80,
+      "contrastOnPageBg": 5.27,
+      "isNeutral": false
+    },
+    {
+      "hex": "#0E0B09",
+      "hsl": {
+        "h": 24,
+        "s": 21.7,
+        "l": 4.5
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 5,
+      "contrastOnPageBg": 17.29,
+      "isNeutral": false
+    }
+  ],
+  "accentCandidates": [],
+  "typography": {
+    "primaryStack": "\"Source Sans 3\", system-ui, sans-serif",
+    "monoStack": null,
+    "allStacks": [
+      {
+        "stack": "\"Source Sans 3\", system-ui, sans-serif",
+        "count": 8
+      },
+      {
+        "stack": "\"Source Serif 4\", Georgia, serif",
+        "count": 6
+      }
+    ],
+    "elements": {
+      "h1": {
+        "fontFamily": "\"DM Mono\", \"SF Mono\", monospace",
+        "fontSize": "56px",
+        "fontWeight": "400",
+        "lineHeight": "56px",
+        "letterSpacing": "2.24px",
+        "textTransform": null,
+        "lineHeightRatio": 1
+      },
+      "p": {
+        "fontFamily": "\"Source Serif 4\", Georgia, serif",
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.6
+      },
+      "a": {
+        "fontFamily": "\"Source Sans 3\", system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": "0.96px",
+        "textTransform": "lowercase",
+        "lineHeightRatio": null
+      },
+      "body": {
+        "fontFamily": "\"Source Serif 4\", Georgia, serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": null
+      }
+    }
+  },
+  "spacing": {
+    "base": 4,
+    "baseConfidence": 0.67,
+    "steps": [
+      4,
+      6.4,
+      8,
+      16,
+      19.2,
+      20,
+      22.4,
+      28.8,
+      48,
+      64
+    ],
+    "sampleCount": 11,
+    "sampleWeight": 27,
+    "measured": true,
+    "containerMaxWidth": 920
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 1,
+    "steps": [
+      0
+    ],
+    "sampleCount": 1,
+    "sampleWeight": 45,
+    "measured": true,
+    "hasPill": false,
+    "allZero": true
+  },
+  "components": {
+    "buttons": [],
+    "cards": []
+  },
+  "signature": {
+    "notes": [
+      "全站圓角為 0，硬邊是刻意的風格選擇",
+      "明顯的字距調整：h1 2.24px"
+    ],
+    "css": {
+      "interactionStates": [
+        {
+          "selector": ".nav-project:hover",
+          "declarations": {
+            "color": "var(--red)"
+          }
+        },
+        {
+          "selector": ".nav-link:hover",
+          "declarations": {
+            "color": "var(--red)"
+          }
+        },
+        {
+          "selector": ".nav-icon:hover",
+          "declarations": {
+            "color": "var(--red)"
+          }
+        },
+        {
+          "selector": ".footer-link:hover",
+          "declarations": {
+            "color": "var(--red)"
+          }
+        },
+        {
+          "selector": ".project-link:hover",
+          "declarations": {
+            "color": "var(--red)"
+          }
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 0,
+      "frameworkKeyframes": 0,
+      "jsLibs": [],
+      "svgCount": 2,
+      "verdict": "none — 未偵測到自訂動畫"
+    }
+  },
+  "originalCssVariables": {
+    "total": 17,
+    "colorVars": {
+      "--ink": "#0e0b09",
+      "--paper": "#f5f0e8",
+      "--red": "#c41a1a",
+      "--red-dim": "rgba(196,26,26,0.07)",
+      "--red-fill": "rgba(196,26,26,0.12)",
+      "--muted": "#2e2a26",
+      "--rule": "rgba(14,11,9,0.12)",
+      "--rule-strong": "rgba(14,11,9,0.25)",
+      "--card-bg": "rgba(245,240,232,0.5)",
+      "--card-bg-hover": "rgba(245,240,232,0.85)",
+      "--code-bg": "rgba(14,11,9,0.05)"
+    }
+  },
+  "warnings": [
+    "沒抓到按鈕樣本，按鈕 token 需人工判讀截圖",
+    "沒抓到卡片樣本",
+    "找不到有份量的 accent（#C41A1A 僅出現在零星文字），判定為純中性色設計",
+    "間距基數 4px 信心偏低（0.67，樣本 11 個 / 加權 27），尺標可能不規則"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

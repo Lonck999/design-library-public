@@ -1,0 +1,172 @@
+/* ==========================================================
+   Brutalist Raw — Components CSS
+
+   ⚠ 這個風格的元件很少，這是刻意的。
+
+     原站實測：沒有按鈕、沒有卡片，
+     全站互動元素只有「加底線的文字連結」和「原生表單元素」。
+
+     這不是資料缺漏，是核心主張：
+       "Only hyperlinks and buttons respond to clicks.
+        Hyperlinks are underlined and buttons look like buttons."
+
+     所以下面的元件都很克制。按鈕就用瀏覽器原生的樣子，
+     卡片只是「有邊框的區塊」，不做陰影浮起。
+   ========================================================== */
+
+/* ==========================================================
+   Button — 用原生 <button>，只做最小調整
+   ========================================================== */
+.br-btn {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.2;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-ink-strong);
+  color: var(--color-bg);
+  border: var(--border-width) solid var(--color-ink-strong);
+  border-radius: var(--radius-none);
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--motion-bg);
+}
+.br-btn:hover { background: var(--color-link); border-color: var(--color-link); }
+.br-btn:focus { outline: 1px dotted currentColor; outline-offset: 2px; }
+.br-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* 次要：只有外框 */
+.br-btn--outline {
+  background: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-border);
+}
+.br-btn--outline:hover {
+  background: transparent;
+  color: var(--color-link-hover);
+  border-color: var(--color-link-hover);
+}
+
+/* ==========================================================
+   Tag — 純文字加方框，不用背景色
+   ========================================================== */
+.br-tag {
+  display: inline-block;
+  font-size: var(--text-body-sm);
+  line-height: 1.2;
+  padding: 2px var(--space-sm);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-none);
+  color: var(--color-ink-muted);
+}
+.br-tag--solid {
+  background: var(--color-ink-strong);
+  color: var(--color-bg);
+  border-color: var(--color-ink-strong);
+}
+
+/* ==========================================================
+   Avatar — 方形，無圓角
+   ========================================================== */
+.br-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px; height: 48px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-none);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: var(--text-body-sm);
+  font-weight: 700;
+  object-fit: cover;
+  overflow: hidden;
+}
+
+/* ==========================================================
+   Card — 只是「有邊框的區塊」，不做陰影浮起
+   ========================================================== */
+.br-card {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-none);
+  padding: var(--space-lg);
+  background: transparent;
+}
+.br-card h3 { margin-top: 0; }
+.br-card__meta {
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-sm);
+  display: flex; gap: var(--space-sm); flex-wrap: wrap; align-items: center;
+}
+.br-card p:last-child { margin-bottom: 0; }
+
+/* ==========================================================
+   Breadcrumb — 純文字加分隔符
+   ========================================================== */
+.br-breadcrumb {
+  font-size: var(--text-body-sm);
+  margin-bottom: var(--space-lg);
+}
+.br-breadcrumb ol {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;
+}
+.br-breadcrumb__sep { color: var(--color-ink-muted); }
+
+/* ==========================================================
+   Figure — 圖片與說明
+   ========================================================== */
+.br-figure { margin: var(--space-xl) 0; }
+.br-figure img { display: block; width: 100%; }
+.br-figure figcaption {
+  font-family: var(--font-serif);
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+  margin-top: var(--space-sm);
+}
+
+/* ==========================================================
+   Input — 用原生樣式，只調字級與邊框
+   ========================================================== */
+.br-input,
+.br-textarea {
+  display: block;
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  padding: var(--space-sm);
+  background: var(--color-ink-strong);
+  color: #000000;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-none);
+}
+.br-input:focus,
+.br-textarea:focus { outline: 2px dotted var(--color-link); outline-offset: 2px; }
+
+.br-label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+}
+
+/* ==========================================================
+   Nav — 水平連結列，不做成按鈕
+   ========================================================== */
+.br-nav {
+  display: flex; gap: var(--space-lg); flex-wrap: wrap;
+  padding-bottom: var(--space-lg);
+  border-bottom: var(--border-width) solid var(--color-border-subtle);
+  margin-bottom: var(--space-xl);
+}
+.br-nav a { font-size: var(--text-body); }
+
+/* ==========================================================
+   ⚠ 不要做的事
+
+   .card { box-shadow: 0 4px 12px rgba(0,0,0,.1); }   浮起卡片
+   a { text-decoration: none; }                        連結沒底線
+   div[onclick] { }                                    假按鈕
+   border-radius: 8px;
+   background: linear-gradient(...);
+   ========================================================== */

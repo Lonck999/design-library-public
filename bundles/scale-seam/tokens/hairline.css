@@ -1,0 +1,52 @@
+/* ══════════════════════════════════════════════════════════════
+   Scale Seam — 🔴 本份識別度：髮絲線是「覆蓋在元件上的偽元素」，不是邊框；
+   縮放係數是裝置像素 token（1／.5／.333），縮放原點釘在線所在的那一邊。
+   拆解自 TDesign Mobile（tdesign.tencent.com/mobile-vue，表單頁），擷取 2026-11-18。
+   風格分類 device-hairline —— 第 2 份（第 1 份 device-rule 是 border-width token）。
+
+   原站（captures/tdesign-hairline/styles.css）：
+     .t-cell::after / .t-form__item::after { height:1px; border-bottom:1px solid var(--td-component-stroke);
+                                             transform: scaleY(.5); left: 16px }   ← 縮排的分隔線
+     .t-grid-item--bordered::before { border-right:1px solid …; transform: scaleX(.5) }
+     .t-navbar__capsule::before { width:200%; height:200%; transform: scale(.5); transform-origin:0 0; border-radius: r*2 }
+     樣式表裡 **沒有任何 resolution／pixel-ratio media query**（_ss-orig mq=0）—— .5 是寫死的。
+
+   ── 原站畫出來是什麼（Chrome 157，啟動旗標 DPR，scripts/_ss-orig-2026-11-18.mjs）────
+     表單分隔線（#e8e8e8 on #fff，transform-origin 是預設的中心 = 0.5px）：
+       DPR1：1 排，亮度 243（只有線色一半深）        ← 縮成半個像素 ⇒ 被抗鋸齒成淡線
+       DPR2：🔴 2 排，各 243                         ← 中心原點讓 .5px 的線跨在兩排裝置像素中間
+       DPR3：3 排 249／232／249（1.5 裝置像素）
+     ⇒ 寫死 scaleY(.5) ＋ 中心原點，在 1／2／3 倍螢幕上**沒有一種**畫成 1 排全深度的線。
+     同頁注入的對照組（_ss-orig-*.json probes，起點 +0／.25／.5／.75 四個小數位置都量）：
+       b1 原站寫法複製一份           → 跟原站同值（量測區沒量錯）
+       b2 border-bottom: .5px 字面值 → 1／2／3 倍都是 1 排 231（Chrome 把 border-width 進位，同 device-rule）
+       b3 1px ＋ scaleY(1/DPR) ＋ 原點釘在下緣 → 1／2／3 倍、四個位置都是 1 排 231 ← 本份的寫法
+
+   ── 那為什麼不乾脆用 border .5px（b2 也是對的）？─────────────────
+     · 原站的分隔線是**縮排**的（left: 16px，從文字起點開始畫，圖示欄下方不畫）—— border 只能整條寬
+     · 偽元素不佔版面：元件高度在 1／2／3 倍螢幕上一模一樣；border .5px 會讓盒高隨 DPR 差 .5px（device-rule 原站 21 vs 22）
+     · 同一個元件可以同時有上線（::before）與下線（::after），各自決定縮排與線重
+     ⚠ 原站寫偽元素 hack 的**歷史理由**（哪些舊瀏覽器不畫 <1px 的 border），本份沒查 —— 不宣稱。
+     ⚠ 只量了 Chrome 157（macOS headless）。Safari／Firefox 怎麼畫小數縮放的 1px 線，**沒有量**。
+
+   ── 用法（每條線三個決定，全部由 token／class 給，元件不收自訂值）─────
+     --ss-hair-scale  1 → .5 → 1/3     髮絲線（1 裝置像素）
+     --ss-rule-scale  1                  分界線（1 CSS px，DPR 越高越粗，刻意重一階）
+     原點：下緣線 0 100%、上緣線 0 0、右緣線 100% 0、左緣線 0 0 —— 縮放後線仍貼著元件的那一邊
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --ss-hair-scale: 1;
+  --ss-rule-scale: 1;
+  --ss-seam-indent: 16px;   /* 原站 --td-border-left-space／t-form__item::after left 16px */
+}
+@media (min-resolution: 2dppx) {
+  :root { --ss-hair-scale: .5; }
+}
+@media (min-resolution: 3dppx) {
+  :root { --ss-hair-scale: calc(1 / 3); }
+}
+/* forced-colors：髮絲線回到 1 CSS px（高對比使用者要看得見）。線畫在 border 上（不是 background），
+   所以 forced-colors 會把它換成系統色而不是被 Canvas 蓋掉。 */
+@media (forced-colors: active) {
+  :root { --ss-hair-scale: 1; }
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydrate Gate — UI kit</title>
+<!-- 🔴 閘門：只有 JS 會跑時才關（JS 沒跑 ⇒ 沒有 hg-gate ⇒ 佔位直接可見）。
+     3 秒後元件仍未註冊（JS 檔 404／例外）⇒ 打開閘門，不讓頁面永遠隱形。
+     ?nodefine 停在「閘門關著」；?nogate 模擬 JS 被關掉的頁面。 -->
+<script>
+  if (!/[?&]nogate\b/.test(location.search)) {
+    document.documentElement.classList.add('hg-gate');
+    setTimeout(function () { if (!customElements.get('hg-button')) document.documentElement.classList.remove('hg-gate'); },
+      /[?&]failfast\b/.test(location.search) ? 300 : 3000);
+  }
+</script>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="hg-skip" href="#main">Skip to content</a>
+<header class="hg-masthead">
+  <div class="hg-masthead__brand">Hydrate Gate<small>A component kit after VA.gov</small></div>
+  <a class="hg-crisis" href="#">Talk to the crisis line now</a>
+</header>
+<main id="main">
+
+<section class="hg-band hg-band--hero" aria-labelledby="h-hero">
+  <div class="hg-inner hg-hero">
+    <div>
+      <h1 id="h-hero">Nothing shows until it is ready</h1>
+      <p>Every component waits behind one gate. Its space is reserved from the text in its attributes, so nothing jumps when the gate opens.</p>
+      <hg-link-action type="reverse" href="#gate" text="See how the gate works" data-hg-probe="action-reverse"></hg-link-action>
+    </div>
+    <div class="hg-hero__card">
+      <h2>Create an account to manage your benefits and care in one place.</h2>
+      <hg-button text="Create account" data-hg-probe="btn-primary"></hg-button>
+      <p><hg-link href="#" text="Learn how an account helps you" data-hg-probe="link"></hg-link></p>
+    </div>
+  </div>
+</section>
+
+<section class="hg-band" aria-labelledby="h-tools">
+  <div class="hg-inner hg-cols">
+    <div>
+      <h2 id="h-tools">Other search tools</h2>
+      <ul class="hg-actions">
+        <li><hg-link-action type="secondary" href="#" text="Find a location" data-hg-probe="action"></hg-link-action></li>
+        <li><hg-link-action type="secondary" href="#" text="Find a form"></hg-link-action></li>
+        <li><hg-link-action type="secondary" href="#" text="Find an outreach event"></hg-link-action></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Top pages</h2>
+      <ul class="hg-toplinks">
+        <li><hg-link href="#" text="Check your claim or appeal status"></hg-link></li>
+        <li><hg-link href="#" text="Review your payment history"></hg-link></li>
+        <li><hg-link href="#" text="Download your benefit letters"></hg-link></li>
+        <li><a href="#" data-hg-probe="plain-link">A plain light-DOM link (global rule applies)</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="hg-band" aria-labelledby="h-hubs">
+  <div class="hg-inner">
+    <h2 id="h-hubs">Explore benefits</h2>
+    <div class="hg-hubs">
+      <article class="hg-hub"><h3 class="hg-hub__title"><hg-icon tone="health" data-hg-probe="icon"></hg-icon><hg-link href="#" text="Health care"></hg-link></h3><p>Apply for health care and manage your appointments.</p></article>
+      <article class="hg-hub"><h3 class="hg-hub__title"><hg-icon tone="disability"></hg-icon><hg-link href="#" text="Disability"></hg-link></h3><p>File a claim for conditions related to service.</p></article>
+      <article class="hg-hub"><h3 class="hg-hub__title"><hg-icon tone="education"></hg-icon><hg-link href="#" text="Education and training"></hg-link></h3><p>Apply for and manage education benefits.</p></article>
+      <article class="hg-hub"><h3 class="hg-hub__title"><hg-icon tone="careers"></hg-icon><hg-link href="#" text="Careers and employment"></hg-link></h3><p>Get support for training and finding a job.</p></article>
+      <article class="hg-hub"><h3 class="hg-hub__title"><hg-icon tone="pension"></hg-icon><hg-link href="#" text="Pension"></hg-link></h3><p>Monthly payments for those with limited income.</p></article>
+      <article class="hg-hub"><h3 class="hg-hub__title"><hg-icon tone="housing"></hg-icon><hg-link href="#" text="Housing assistance"></hg-link></h3><p>Find out if you are eligible for a backed home loan.</p></article>
+    </div>
+    <div class="hg-feedback">
+      <span>Was this page helpful?</span>
+      <hg-button secondary text="Feedback" data-hg-probe="btn-secondary"></hg-button>
+    </div>
+  </div>
+</section>
+
+<section class="hg-band hg-band--alt" aria-label="Sign up">
+  <div class="hg-inner"><div class="hg-signup">
+    <hg-text-input form-heading="Sign up to get the latest updates" label="Email address" type="email" required data-hg-probe="input"></hg-text-input>
+    <hg-button text="Sign up"></hg-button>
+  </div></div>
+</section>
+
+<section id="gate" class="hg-band" aria-labelledby="h-gate">
+  <div class="hg-inner">
+    <h2 id="h-gate">The gate, in four rules</h2>
+<pre class="hg-code">/* ① closed until hydrated (only when JS will run) */
+html.hg-gate hg-button:not(.hydrated) { visibility: hidden; }
+.hydrated { visibility: inherit; }
+
+/* ② space reserved from the attribute text */
+hg-button:not(.hydrated)::before { content: attr(text); padding: .6em 1.25em; font-weight: 700; }
+
+/* ③ a variant is a set of values on the host */
+hg-button[secondary] { --hg-button-ring: inset 0 0 0 2px var(--hg-primary); }
+
+/* ④ parts are for paint; size goes through host parameters
+      (a ::part has nothing to hold space for while the gate is closed) */
+.hg-feedback hg-button::part(button):hover { background-color: var(--hg-primary-alt-lightest); }
+.hg-signup hg-text-input { --hg-heading-form: var(--hg-text-lg); }</pre>
+  </div>
+</section>
+</main>
+
+<footer class="hg-footer">
+  <div class="hg-inner"><p>Hydrate Gate — from www.va.gov, captured 2026-11-04. Font: Public Sans (SIL OFL 1.1 + CC0).</p></div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  if (!/[?&](nodefine|failfast)\b/.test(location.search)) HydrateGate.define();
+</script>
+</body>
+</html>

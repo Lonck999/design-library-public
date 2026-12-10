@@ -1,0 +1,250 @@
+/* ══════════════════════════════════════════════════════════════
+   Pico Native — 元件基線
+   拆解自 picocss.com，擷取 2026-10-14。
+
+   🔴 這個檔案只給「靜止態」的外觀，狀態一律在 tokens/state.css。
+      分開的理由：狀態規則必須最後載入才蓋得過基線
+      （否則規則還在 CSSOM 裡但不生效 —— 驗證器看得到、畫面看不到）。
+
+   ── 按鈕的四個語意角色（實測自原站）─────────────────────────
+   原站的按鈕不是「一個色的深淺」，而是四個角色各有自己的 token：
+     primary   #0172AD 實心（主要動作）
+     secondary #525F7A 實心（次要動作）
+     contrast  #EFF1F4 實心（深色主題下的高對比鈕，文字是黑的）
+     outline   透明底 + 彩色邊框（第三級）
+
+   🔴 `.contrast` 在兩個主題下**底色與文字色整組互換**
+      （dark: 底 #EFF1F4 / 字 #000；light: 底 #181C25 / 字 #FFF）
+      —— 這是「對比鈕」的定義：永遠跟頁面相反。
+      用同一個色的深淺做不到這件事。
+
+   ── 實測的按鈕幾何（draft.json，兩顆樣本一致）────────────────
+     padding 15px 40px ／ border-radius 5px ／ font-size 20px
+     border 1px solid（與底色同色 —— 所以 outline 版只要換 border-color）
+     box-shadow 完全沒有（rgba(0,0,0,0) 0 0 0 0 ＝ 等於沒有）
+     transition background-color / border-color / color / box-shadow 0.2s
+
+   ⚠ 圓角 5px 是 .25rem 在根字級 20px 下算出來的，不是獨立設計值
+     —— 所以這裡寫 var(--pn-radius) 而不是寫死 5px。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 按鈕 ─────────────────────────────────────────────────── */
+.pn-btn,
+button,
+[type="submit"],
+[type="button"],
+[type="reset"],
+[role="button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pn-space-xs);
+  padding: var(--pn-field-spacing-v) var(--pn-field-spacing-h);
+  font-family: var(--pn-font);
+  font-size: 1rem;
+  font-weight: var(--pn-font-weight);
+  line-height: var(--pn-line-height);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  color: var(--pn-primary-inverse);
+  background-color: var(--pn-primary-bg);
+  border: var(--pn-border-width) solid var(--pn-primary-bg);
+  border-radius: var(--pn-radius);
+  transition: background-color var(--pn-transition),
+              border-color var(--pn-transition),
+              color var(--pn-transition);
+  /* 🔴 刻意沒有 box-shadow —— 原站實測 0 筆陰影。
+     層次來自邊框與底色，不是浮起。不要因為看起來平就補。 */
+}
+
+.pn-btn:hover,
+button:hover,
+[type="submit"]:hover,
+[type="button"]:hover,
+[role="button"]:hover {
+  background-color: var(--pn-primary-hover-bg);
+  border-color: var(--pn-primary-hover-bg);
+}
+
+.pn-btn:focus-visible,
+button:focus-visible,
+[type="submit"]:focus-visible,
+[type="button"]:focus-visible,
+[role="button"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--pn-outline-width)
+    color-mix(in srgb, var(--pn-primary) 40%, transparent);
+}
+
+/* 🔴 `aria-current` 也當成一種態 —— 原站用它標「目前所在頁」，
+   與 hover 共用同一組視覺。這又是「狀態寫在屬性上」的一例。 */
+.pn-btn[aria-current]:not([aria-current="false"]),
+a[aria-current]:not([aria-current="false"]) {
+  background-color: var(--pn-primary-hover-bg);
+  border-color: var(--pn-primary-hover-bg);
+}
+
+.pn-btn.secondary {
+  color: var(--pn-primary-inverse);
+  background-color: var(--pn-secondary-bg);
+  border-color: var(--pn-secondary-bg);
+}
+.pn-btn.secondary:hover {
+  background-color: var(--pn-secondary);
+  border-color: var(--pn-secondary);
+}
+
+.pn-btn.contrast {
+  color: var(--pn-contrast-inverse);
+  background-color: var(--pn-contrast-bg);
+  border-color: var(--pn-contrast-bg);
+}
+.pn-btn.contrast:hover {
+  color: var(--pn-contrast-inverse);
+  background-color: var(--pn-contrast);
+  border-color: var(--pn-contrast);
+}
+
+/* outline：透明底 + 彩色邊框與文字 */
+.pn-btn.outline {
+  color: var(--pn-primary);
+  background-color: transparent;
+  border-color: var(--pn-primary);
+}
+.pn-btn.outline:hover {
+  color: var(--pn-primary-inverse);
+  background-color: var(--pn-primary-bg);
+  border-color: var(--pn-primary-bg);
+}
+
+.pn-btn:disabled,
+button:disabled,
+[type="submit"]:disabled,
+[type="button"]:disabled,
+.pn-btn[aria-disabled="true"] {
+  opacity: var(--pn-field-disabled-opacity);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── 卡片 ─────────────────────────────────────────────────────
+   實測 7 個樣本：圓角一律 5px、box-shadow 全部 null、
+   padding 有 40px 與 60px 兩種（外層容器 60、內層卡 40）、
+   邊框 1px solid #1C212C（與底色 #161922 幾乎同色 —— 它不是裝飾線，
+   是把卡片從頁面底色裡「切」出來的那一刀）。 */
+.pn-card {
+  padding: var(--pn-space-xl);
+  color: var(--pn-ink);
+  background-color: var(--pn-card-bg);
+  border: var(--pn-border-width) solid var(--pn-border);
+  border-radius: var(--pn-radius);
+}
+
+.pn-card > :last-child { margin-block-end: 0; }
+
+/* 原站的 article 就是卡片（class-light 的體現） */
+article {
+  padding: var(--pn-space-xl);
+  margin-block-end: var(--pn-space-l);
+  background-color: var(--pn-card-bg);
+  border: var(--pn-border-width) solid var(--pn-border);
+  border-radius: var(--pn-radius);
+}
+article > :last-child { margin-block-end: 0; }
+article > footer {
+  margin-block-start: var(--pn-space-m);
+  padding-block-start: var(--pn-space-m);
+  padding-block-end: 0;
+}
+
+/* ── 面板（比卡片輕一階：有底色沒邊框）───────────────────── */
+.pn-panel {
+  padding: var(--pn-space-m);
+  color: var(--pn-ink);
+  background-color: var(--pn-card-bg);
+  border-radius: var(--pn-radius);
+}
+
+/* ── figure ───────────────────────────────────────────────── */
+figure {
+  margin: 0 0 var(--pn-typography-spacing);
+  padding: 0;
+}
+figure > img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--pn-radius);
+}
+figcaption {
+  margin-block-start: var(--pn-space-xs);
+  color: var(--pn-muted);
+  font-size: 0.875rem;
+}
+.pn-figure {
+  margin: 0 0 var(--pn-typography-spacing);
+  color: var(--pn-muted);
+  background-color: var(--pn-card-bg);
+  border-radius: var(--pn-radius);
+  padding: var(--pn-space-m);
+}
+
+/* ── 對話框 ───────────────────────────────────────────────── */
+.pn-dialogue,
+dialog {
+  padding: var(--pn-space-xl);
+  color: var(--pn-ink);
+  background-color: var(--pn-card-bg);
+  border: var(--pn-border-width) solid var(--pn-border);
+  border-radius: var(--pn-radius);
+  max-inline-size: 32rem;
+}
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* ── 連結槽位（verify.mjs 的 signature 槽位之一）───────────── */
+.pn-link {
+  color: var(--pn-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.1em;
+}
+
+/* ── 標籤／徽章 ───────────────────────────────────────────── */
+.pn-tag {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.875rem;
+  color: var(--pn-ink);
+  background-color: var(--pn-border);
+  border-radius: var(--pn-radius);
+}
+
+/* ── fieldset ─────────────────────────────────────────────── */
+fieldset {
+  margin: 0 0 var(--pn-space-l);
+  padding: 0;
+  border: none;
+}
+legend {
+  padding: 0;
+  margin-block-end: var(--pn-space-m);
+  font-weight: var(--pn-heading-weight);
+  color: var(--pn-h3);
+}
+
+/* ── select / textarea 共用 .pn-field 的外觀 ─────────────────
+   🔴 select 要留 appearance 的箭頭空間。
+      原站用 background-image 畫 chevron（SVG data URI）；
+      本份改用 `appearance: auto` 讓瀏覽器自己畫 ——
+      理由同軸②：自備 SVG 不會跟著系統高對比設定變。 */
+select.pn-field {
+  appearance: auto;
+  padding-inline-end: var(--pn-space-l);
+}
+
+textarea.pn-field {
+  resize: vertical;
+  min-block-size: 6rem;
+}

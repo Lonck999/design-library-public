@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Amend Line — UI kit（strike-voided）</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../components/components.bundle.js" defer></script>
+</head>
+<body>
+<nav class="al-toc" id="toc" aria-labelledby="toc-h">
+  <h2 id="toc-h">Table of Contents</h2>
+  <ol>
+    <li><a href="#abstract">Abstract</a></li>
+    <li><a href="#sotd">Status of This Document</a></li>
+    <li><a href="#reading">1. Reading the change marks</a></li>
+    <li><a href="#cc-3">2. Opening a stream</a></li>
+    <li><a href="#ca-7">3. Pausing a stream</a></li>
+    <li><a href="#pc-2">4. Sample rate</a></li>
+    <li><a href="#changes">5. Changes since the previous Recommendation</a></li>
+    <li><a href="#rules">6. Mark rules</a></li>
+  </ol>
+</nav>
+<button class="al-toc-toggle" type="button" aria-controls="toc" aria-expanded="true">← Collapse Sidebar</button>
+
+<header class="al-head">
+  <h1 id="title">Amend Line: Annotated Recommendation</h1>
+  <p class="al-subtitle">Recommendation with candidate amendments — illustrative text, not a real specification</p>
+</header>
+
+<main id="main">
+  <section id="abstract">
+    <h2>Abstract</h2>
+    <p>This page shows how a published document marks text that is being revised. A struck line and a dashed underline are the only marks; their color and style come from one place, and their meaning is also written out as text that assistive technology reads.</p>
+  </section>
+
+  <section id="sotd">
+    <h2>Status of This Document</h2>
+    <p>This document includes <a href="#cc-3">candidate amendments</a>. They are not yet part of the Recommendation; each one can be shown alongside the current text, or alone.</p>
+    <p class="al-box al-amend__head">Candidate corrections are marked in the document.</p>
+    <p class="al-box al-amend__head">Candidate additions are marked in the document.</p>
+  </section>
+
+  <section id="reading">
+    <h2>1. Reading the change marks</h2>
+    <div class="al-box al-note" role="note">
+      <span class="al-box__label">Note</span>
+      <p>Removed text is <del>struck through</del>; added text is <ins>underlined</ins>. The line style says how settled the change is: solid or dashed for an applied edit, dotted for a candidate, double for a proposed amendment. The style is set on the whole amendment block, never on a single mark.</p>
+    </div>
+  </section>
+
+  <!-- ① candidate correction（modify）：行內 del／ins 成對 -->
+  <section id="cc-3">
+    <h2>2. Opening a stream</h2>
+    <div class="al-amend" data-amend-status="candidate" data-fixture="amend-modify">
+      <div class="al-box al-amend__head">
+        <span class="al-amend__marker" id="cc-3-mk">Candidate Correction 3:</span><span>Reject a zero <code>bufferSize</code> instead of rounding it up.</span><span> (<a href="#cc-3">PR #412</a>)</span>
+      </div>
+      <fieldset class="al-views" aria-labelledby="cc-3-mk">
+        <label><input type="radio" name="view-cc-3" value="both" checked> Show Current and Future</label>
+        <label><input type="radio" name="view-cc-3" value="current"> Show Current</label>
+        <label><input type="radio" name="view-cc-3" value="future"> Show Future</label>
+      </fieldset>
+      <div class="al-amend__body">
+        <p>When <code>open()</code> is called with <var>options</var>, let <var>size</var> be <var>options</var>.<code>bufferSize</code>. If <var>size</var> is <code>0</code>, <del>set <var>size</var> to <code>1</code></del><ins>throw a <a class="al-dfn" href="#rules"><code>RangeError</code></a></ins> and <del>continue</del><ins>abort these steps</ins>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② candidate addition（append）：整段新內容包在一個 ins 裡 -->
+  <section id="ca-7">
+    <h2>3. Pausing a stream</h2>
+    <div class="al-amend" data-amend-status="candidate" data-fixture="amend-append">
+      <div class="al-box al-amend__head">
+        <span class="al-amend__marker" id="ca-7-mk">Candidate Addition 7:</span><span>Add a <code>pause()</code> method.</span><span> (<a href="#ca-7">PR #430</a>)</span>
+      </div>
+      <fieldset class="al-views" aria-labelledby="ca-7-mk">
+        <label><input type="radio" name="view-ca-7" value="both" checked> Show Current and Future</label>
+        <label><input type="radio" name="view-ca-7" value="current"> Show Current</label>
+        <label><input type="radio" name="view-ca-7" value="future"> Show Future</label>
+      </fieldset>
+      <div class="al-amend__body">
+        <p>A stream has a <a class="al-dfn" href="#ca-7">[[Paused]]</a> slot, initially <code>false</code>.</p>
+        <ins>
+          <p>The <code>pause()</code> method steps are:</p>
+          <ol>
+            <li>If <a href="#ca-7">this</a>.[[Paused]] is <code>true</code>, return.</li>
+            <li>Set this.[[Paused]] to <code>true</code> and queue a task to fire <code>pause</code>.</li>
+          </ol>
+        </ins>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ proposed correction：double -->
+  <section id="pc-2">
+    <h2>4. Sample rate</h2>
+    <div class="al-amend" data-amend-status="proposed" data-fixture="amend-proposed">
+      <div class="al-box al-amend__head">
+        <span class="al-amend__marker" id="pc-2-mk">Proposed Correction 2:</span><span>The default rate is per device, not fixed.</span><span> (<a href="#pc-2">PR #377</a>)</span>
+      </div>
+      <fieldset class="al-views" aria-labelledby="pc-2-mk">
+        <label><input type="radio" name="view-pc-2" value="both" checked> Show Current and Future</label>
+        <label><input type="radio" name="view-pc-2" value="current"> Show Current</label>
+        <label><input type="radio" name="view-pc-2" value="future"> Show Future</label>
+      </fieldset>
+      <div class="al-amend__body">
+        <p>If <var>options</var>.<code>sampleRate</code> is missing, use <del>48000</del><ins>the device's preferred rate</ins>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ 已套用的編輯修訂：沒有狀態屬性、沒有檢視切換 -->
+  <section id="changes">
+    <h2>5. Changes since the previous Recommendation</h2>
+    <div class="al-amend" data-fixture="amend-editorial">
+      <p>The <code>close()</code> method now <del>returns nothing</del><ins>returns a promise that resolves once buffers are flushed</ins>.</p>
+    </div>
+    <div class="al-box al-example">
+      <span class="al-box__label">Example 1</span>
+      <pre><code>const s = await open({ bufferSize: 64 });
+await s.close();</code></pre>
+    </div>
+    <div class="al-box al-issue">
+      <span class="al-box__label">Issue 1</span>
+      <p>Whether <code>close()</code> should reject while paused is still open.</p>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2>6. Mark rules</h2>
+    <!-- 記號放在最右兩欄：390 寬時它們在捲動框可見範圍外 —— 隱藏文字（absolute）若沒有包含塊，會從這裡撐寬整頁（主張 R1、負向控制 no-contain）-->
+    <div class="al-scroll">
+      <table class="al-table">
+        <thead><tr><th scope="col">Status</th><th scope="col">Read aloud as</th><th scope="col">Removed</th><th scope="col">Added</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Applied edit</th><td>[deletion start] … [insertion start] …</td><td><del>old text</del></td><td><ins>new text</ins></td></tr>
+          <tr data-amend-status="candidate"><th scope="row">Candidate</th><td>[candidate deletion start] …</td><td><del>old text</del></td><td><ins>new text</ins></td></tr>
+          <tr data-amend-status="proposed"><th scope="row">Proposed</th><td>[proposed deletion start] …</td><td><del>old text</del></td><td><ins>new text</ins></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Showing one version removes the other side and turns the remaining text back into plain text: it is then the text, not a change.</p>
+  </section>
+
+  <p class="al-copyright">Layout after the W3C Technical Report style (2021). Sample prose written for this kit.</p>
+</main>
+</body>
+</html>

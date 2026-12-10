@@ -1,0 +1,21 @@
+本 bundle 刻意不內嵌字型，用系統 UI 字體。
+
+原站（sarasoueidan.com，擷取 2026-10-20）的字族實測：
+
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, …   ← 內文（draft 計 183 處）
+  h1–h6: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", …        ← 標題（6 處）
+
+🔴 原站的主字族**本身就是系統字體堆疊**，不是 web font。
+
+⚠️ 原站 <head> 有一支 Google Fonts（IBM Plex Mono / Inclusive Sans / Inconsolata），
+   但網址寫成 `…wght@200..900display=swap`（少了一個 &），
+   實測 `curl` 回 **HTTP 400** ⇒ 那支 stylesheet 從未載入，三個字族沒有任何元素在用。
+   ⇒ 不內嵌它們不是「少了什麼」，是照原站真正生效的狀態做。
+
+⚠️ 另有 `@font-face { font-family: handwriting; src: local("Rollerscript"), url("../fonts/Rollerscript-Smooth.otf") }`
+   —— 商業手寫字型，/speaking/ 0 處、/newsletter/ 1 處使用（`.handwriting`），授權不明 ⇒ 不碰。
+
+🔴 本份的識別度完全不在字型上 —— 它在「空的時候不留痕跡」（:empty / :not(:empty)）。
+
+⇒ 所以 `verify-fonts.mjs` 看到「0 個 woff2」時應該放行：
+  有這個標記 ＝ 刻意用系統字體，不是字型 404。

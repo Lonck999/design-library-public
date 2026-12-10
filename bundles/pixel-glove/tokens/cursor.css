@@ -1,0 +1,53 @@
+/* ══════════════════════════════════════════════════════════════
+   Pixel Glove — 游標組（🔴 生成檔：scripts/_pg-cursors-2026-12-10.py；改游標改那支，不要手改這裡）
+   一個角色一個 token；token 是「完整的 cursor 值」：image-set(1x, 2x) ＋ 熱點 ＋ 同角色的系統關鍵字當退回值。
+   熱點從像素算（尖端規則見生成器），數字與 assets/cursors/hotspots.json 同源：
+     --pg-cursor-default      glove  熱點  2 0   退回 default      nes.min.css（MIT）原封不動
+     --pg-cursor-pointer      hand   熱點 14 0   退回 pointer      nes.min.css（MIT）原封不動
+     --pg-cursor-text         beam   熱點 15 16  退回 text         本份新畫（16×16 邏輯格 ×2）
+     --pg-cursor-not-allowed  stop   熱點 16 16  退回 not-allowed  本份新畫（16×16 邏輯格 ×2）
+   🔴 全 bundle 只有這個檔寫 `cursor:`（主張 A1）；元件只靠角色選擇器拿到游標，不自己寫。
+   🔴 退回關鍵字＝同一個角色（不是一律 auto）：圖載不到或使用者關掉畫的游標時，角色仍然對。
+   🔴 [data-cursor="system"]（使用者關掉）與 forced-colors：token 換成純關鍵字 —— 系統的放大／反白游標設定才生效。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --pg-cursor-default: image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABFklEQVRYR9WXURLDIAhE6/0PbSdOtUpcd1Gnpv1KGpTHBpCE1/cXq+vrMph7dGvXZTtpfW10DCA5jrH1H0Jhs5E0hnZdCR+vb5S8Nn8mQCeS9BdSalYJqMBjAGzq59xAESN7VFVUgV8AZB/dZBR7QTFDCqGquvUBVVoEtgIwpQRzmANSFHgWQKExHdIrPeuMvQNDarXe6nC/AutgV3JW+6bgqQLeV8FekRtgV+ToDKEKnACYKsfZjjkam7a0ZpYTytwmgainpC3HvwBocgKOxqRjehoR9DFKNFYtOwCGYCszobeCbl26N6yyQ6g8X/Wex/rBPsNEV6qAMaJPMynIHQCoSqS9JSMmwef51LflTgCRszU7DvAGiV6mHWfsaVUAAAAASUVORK5CYII=") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAvklEQVR42u3aQQrEIAwF0N7/0p31MDBiNTWa98Fdac2jlFRyXb+5G2t27s4VHgAAigF8PaCVBxv6W1BvIkAAAAAwdUNDoCtAAAAA8HwD0QUCAABgr75gNWD6NwIAgPwAqT+SresBAAAQC5C9cQIAAMC7ANkbp+mdIQAAAMr9LAEAUBwg9YHJcafIAADkBwgFib7f8iErAADOAxgdfNy+YAAAAKSaU9wuAAAAGFrbBwCA4gC9IMcHAIDiACLyXj7eg6bHi5P2CQAAAABJRU5ErkJggg==") 2x) 2 0, default;
+  --pg-cursor-pointer: image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAzElEQVRYR+2X0Q6AIAhF5f8/2jYXZkwEjNSVvVUjDpcrGgT7FUkI2D9xRfQETwNIiWO85wfINfQUEyxBG2ArsLwC0jioGt5zFcwF4OYDPi/mBYKm4t0U8ATgRm3ThFoAqkhNgWkA0jJLvaOVSs7j3qMnSgXWBMiWPXe94QqMBMBc1VZIvaTu5u5pQewq0EqNZvIEMCmxAawK0DNkay9QmfFNAJUXfgGgUkLaE7j/h8fnASkxHTz0DGIBMCnBeeM7AArpUd3mz2x3C7wADglA8BcWMZhZAAAAAElFTkSuQmCC") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAsUlEQVR42u3aMQ7AIAgAwP7/0+3cybSAQT0SNmPiDQaU66qPe5DbBwAAhwG8DjiKHUEAAAAAAAAAAAAAAADwCyCaAAAAWBggur4DEAAAmwF83bAVQEbhBQDAYQCphUy3AAAAQC5A9FIDAABAO4BUkNmFDQAAAMr/IVJBAAAAAKASoOJVGACAwwGmNk8AAABoDzC1eZpR6AAAAKAvSMdLDwAAAKEBi+gg5FqDkwAA9AJ4AAg7+FkTfDPRAAAAAElFTkSuQmCC") 2x) 14 0, pointer;
+  --pg-cursor-text: image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAR0lEQVR42mNgGAWEwX8y8TBzADogJD78HICOsVhI3zRATwfgjRJ6WDjqgFEHjDpg1AGjDhh1wKgDBtwBoy2i0VbxaM9oeAMALgreMNedtQAAAAAASUVORK5CYII=") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAe0lEQVR42u3bsQkAIAwAwey/tI6gEBCT3IOdjVdoEyMkKdd6vAAAAPAxwKnsfgAAANS+BC8O2PsVAACgH0DqkuxwQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAgAkRAAAAGJQEAACADxMAAMwEkFS3Day8eOoJ4diVAAAAAElFTkSuQmCC") 2x) 15 16, text;
+  --pg-cursor-not-allowed: image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAbElEQVR42u3XwQ4AIAQGYO//0nXuUPxYIbaO8ZWtiaiDj2FceQFLIjQ8IM8Ax4LclQv2xQWgiUQLaUkMwK6gFoK0IhZAkRBtRVKAFlIPgELqAqSQfAAviNtLeA1gbQVwkHiAnoh6Ku6f0Z8xASPObthYPxVkAAAAAElFTkSuQmCC") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAoElEQVR42u3b2wmAMBAEwPTftLYQuNxDMwv+CXoTWCTEtUREYnmaLwAAAAwaODsTQAAAuAwgNGC05A48DwAAAI0ll/0hlFGSAAAA2B84en92SQIAAOAsQMELZpciAAAACgGqQQAAADAbIBsEAAAA3wI4DQIAAIDeDZFqkHE7QgAA/AyguxQTFgQAAAAOSAAAAMBBSQAAAPhhAgAAACJyc16PF7ts9Mm6PQAAAABJRU5ErkJggg==") 2x) 16 16, not-allowed;
+  /* 熱點座標（給示範頁的「游標表」畫十字用；不是游標本身）*/
+  --pg-hot-glove-x: 2; --pg-hot-glove-y: 0;
+  --pg-hot-hand-x: 14; --pg-hot-hand-y: 0;
+  --pg-hot-beam-x: 15; --pg-hot-beam-y: 16;
+  --pg-hot-stop-x: 16; --pg-hot-stop-y: 16;
+}
+/* 使用者關掉畫的游標（components.bundle.js 寫 data-cursor、記在 localStorage）*/
+:root[data-cursor="system"] {
+  --pg-cursor-default: default;
+  --pg-cursor-pointer: pointer;
+  --pg-cursor-text: text;
+  --pg-cursor-not-allowed: not-allowed;
+}
+@media (forced-colors: active) {
+  :root {
+    --pg-cursor-default: default;
+    --pg-cursor-pointer: pointer;
+    --pg-cursor-text: text;
+    --pg-cursor-not-allowed: not-allowed;
+  }
+}
+
+/* ── 角色指派（唯一一處）：越後面越具體，同權重 :where() 靠順序 ── */
+:where(html) { cursor: var(--pg-cursor-default); }
+/* 讀得到、選得到的字：原站是手套（I 字整個消失）*/
+:where(p, li, dd, dt, td, th, h1, h2, h3, h4, h5, h6, blockquote, figcaption, pre, code, kbd, caption, label, legend) { cursor: var(--pg-cursor-text); }
+/* 圖片與媒體不是字：清單項目裡的圖（游標表）原本會繼承 li 的 I 字（主張 R1 第一輪紅）*/
+:where(img, svg, video, canvas, picture, [role="img"]) { cursor: var(--pg-cursor-default); }
+/* 打字的地方：原站是系統 I 字（另一套畫風）*/
+:where(input:not([type]), input[type=text], input[type=email], input[type=search], input[type=url], input[type=tel], input[type=password], input[type=number], textarea, [contenteditable=""], [contenteditable="true"]) { cursor: var(--pg-cursor-text); }
+/* 可以按的：連結（要有 href）、按鈕、勾選／單選的整個 label、下拉、summary */
+:where(a[href], button, [role="button"], [role="tab"], summary, select, label:has(> input[type=radio], > input[type=checkbox]), input[type=radio], input[type=checkbox], input[type=file], input[type=range]) { cursor: var(--pg-cursor-pointer); }
+:where(a[href], button, [role="button"], [role="tab"], summary, label:has(> input[type=radio], > input[type=checkbox])) :where(*) { cursor: inherit; }
+/* 不能按的：原站只有 .nes-btn.is-disabled 是系統 not-allowed；disabled 的 option／label 仍是手指 */
+:where(:disabled, [aria-disabled="true"], label:has(> input:disabled)) { cursor: var(--pg-cursor-not-allowed); }
+:where(:disabled, [aria-disabled="true"], label:has(> input:disabled)) :where(*) { cursor: inherit; }

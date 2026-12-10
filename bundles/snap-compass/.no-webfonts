@@ -1,0 +1,74 @@
+零載入 bundle：原站 chrome.dev/carousel 的**文字層本來就沒有 web font**。
+
+實測 computed，全站 58 處 `font-family` 只有一種堆疊 ——
+Open Props 的 `--font-sans`（`system-ui, -apple-system, "Segoe UI", Roboto,
+Ubuntu, Cantarell, "Noto Sans", sans-serif`）。
+🔴 這不是「字型抓不到」或「授權不能用」，是原站真的沒有載。
+
+---
+
+## 唯一的 @font-face 是圖示字型，本份刻意不內嵌
+
+原站只載一套字型：
+
+```
+@font-face { font-family: "Material Symbols Outlined";
+             font-display: block;
+             src: url("/carousel/material-symbols.woff2"); }
+```
+
+實測那個檔案 **3,246,900 bytes（3.2MB）**，
+而畫面上實際用到的字符只有六個：
+`arrow_forward` `arrow_back` `arrow_upward` `arrow_downward` `menu` `close`。
+
+🔴 **不內嵌的理由有兩層，第二層才是重點：**
+
+### ① 3.2MB 換四個箭頭
+
+比整個 bundle 其餘所有檔案加起來還大一個量級。
+
+### ② 🔴 它會產生一個「不報錯的壞法」
+
+`::scroll-button()` 的圖示是這樣來的：
+
+```css
+&::scroll-button(right) { content: "arrow_forward" / "Scroll Right"; }
+```
+
+`content` 的值是**字面文字**，靠 Material Symbols 的 ligature
+才被算繪成箭頭圖形。
+
+**字型沒載到時，44×44 的圓圈裡會出現「arrow_forward」這串英文字。**
+
+⚠️ 而 `font-display: block` 讓它在載入期間先隱形 ——
+所以在快網路／有快取的本機測試**看不到這個壞法**，
+只有在慢速網路、離線、或**會擋外部資源的匯入環境**才現形。
+Claude Design 正是會擋的那一種（這也是本庫其他 bundle 一律內嵌字型的原因）。
+
+---
+
+## 本份的替代做法
+
+`content` 直接用 **Unicode 幾何箭頭**（Geometric Shapes 區塊）：
+
+```css
+--sc-icon-next: "\25B8";   /* ▸ */
+--sc-icon-prev: "\25C2";   /* ◂ */
+--sc-icon-down: "\25BE";   /* ▾ */
+--sc-icon-up:   "\25B4";   /* ▴ */
+```
+
+這些字碼在 `system-ui` 的 fallback 鏈裡幾乎必然命中
+（macOS / Windows / Android 的預設字型都收了這個區塊），
+**所以不存在「字型失敗」這個狀態** —— 壞法被移除而不是被容忍。
+
+🔴 **無障礙名稱照樣保留**（`content` 的 `/` 之後那段）：
+`▸` 對螢幕閱讀器是沒有意義的符號，
+原站 `"arrow_forward" / "Scroll Right"` 的**後半段才是重點**。
+省掉它等於做了一顆沒有名字的按鈕。
+
+---
+
+⚠️ **不得因為「其他 bundle 都內嵌字型」而幫這份補上 Material Symbols。**
+那會同時帶回 3.2MB 與上面那個靜默壞法。
+要原站的圖示外觀時，`tokens/fonts.css` 末尾有完整的補法與代價說明。

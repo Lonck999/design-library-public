@@ -1,0 +1,20 @@
+/* ══════════════════════════════════════════════════════════════
+   Headroom Rung — 單一入口
+   拆解自 patternfly.org（PatternFly v6 page react-demo「Sticky section breadcrumb (with breakpoints)」），擷取 2026-11-26。
+   風格分類 height-gated —— 第 2 份（滿額 2/2）。
+
+   > 夠高才釘。高度斷點是一組跟寬度斷點分開的設計系統尺標（sm 0／md 40rem／lg 48rem／xl 60rem／2xl 80rem），
+   > 元件用修飾類宣告自己要多少高度：.hd-m-sticky-top-on-md-height＝視窗至少 40rem 高才釘在捲動容器頂。
+   > 門檻只在 tokens/height.css 寫一次（每層一條 @media，只換 :root 的開關 token）；
+   > 修飾類只挑「讀哪一層」、元件只讀開關，兩者都沒有 @media。釘住才有的陰影、內距、z-index 跟同一個開關走。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css     PatternFly 淺色 computed 色票
+   2. tokens/scale.css      字級、間距、圓角、寬度層（側欄、主容器外距）
+   3. tokens/height.css     🔴 本份識別度：高度尺標＋開關（唯一有高度 @media 的檔）
+   4. components/layout.css 頁框、區塊、修飾類、breadcrumb、toolbar、卡片、按鈕
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/height.css");
+@import url("components/layout.css");

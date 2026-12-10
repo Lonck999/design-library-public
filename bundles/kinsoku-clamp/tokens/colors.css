@@ -1,0 +1,28 @@
+/* ══════════════════════════════════════════════════════════════
+   Kinsoku Clamp — 色彩
+   拆解自 zenn.dev（:root 淺色 token 逐字），擷取 2026-10-27。
+   overflow-truncated 第 2 份（2/2）。
+
+   ⚠ 只收淺色：zenn 的深色主題（[data-theme=dark-blue]）跟本分類無關，
+     而且 capture 第一次就因為本機 macOS 深色外觀被抓成深色（KNOWN-ISSUES 2026-10-27）。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --kc-page:      #ecf5ff;  /* --c-bg-primary-lighter = --c-blue-200（首頁淺色截圖最大桶 63%）*/
+  --kc-surface:   #ffffff;  /* --c-bg-base */
+  --kc-surface-2: #f1f5f9;  /* --c-gray-200 */
+  --kc-emoji-bg:  #cfe5ff;  /* 窄卡 emoji 區：原站 .iiLVnq_emojiContainer { background: var(--c-blue-350) } 逐字。⚠ 初版用 #ecf5ff ＝ 頁底色 ⇒ claude 看預覽圖說「emoji 浮在卡片外」*/
+  --kc-ink:       #2e2e2e;  /* --c-text-body: #000000d1 疊白 ≈ #2e2e2e（13.58）—— 改不透明，被截的字不要再疊透明度 */
+  --kc-ink-2:     #65717b;  /* --c-text-low-priority = --c-gray-800（白 5.00／#ecf5ff 4.54）*/
+  --kc-line:      #d6e3ed;  /* --c-gray-500 = --c-border */
+  --kc-decor:     #8f9faa;  /* --c-gray-700：原站拿來當 lower-priority 文字（白底 2.72 不過 AA）⇒ 本份只給不承載文字的裝飾 */
+  /* 🔴 原站主按鈕 --c-button-primary-bg #3ea8ff 配白字 2.55、連結 --c-text-link-primary #0f83fd 3.69 —— 都不過 AA；
+       --c-text-lower-priority #8f9faa 白底 2.72 也不過 ⇒ 不收。
+       本份承載文字的藍一律用 --c-blue-700 #0868ce（白 5.41／#ecf5ff 4.91）；#3ea8ff 只留給裝飾 */
+  --kc-brand:     #3ea8ff;
+  --kc-brand-ink: #0868ce;
+  --kc-on-brand:  #ffffff;
+  --kc-link:      #0868ce;
+  --kc-focus:     #0656ac;  /* --c-blue-800 */
+  /* 書封陰影：原站 .TmrkHG_shadow 逐字（computed shadows 唯一一種，×10）—— 光從右上打來、影子落左下 */
+  --kc-shadow-cover: -6px 6px 10px -2px #001b4440, 0 0 3px #8f9aaf1a;
+}

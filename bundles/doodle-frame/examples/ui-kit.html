@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doodle Frame — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  body { margin: 0; }
+  section { padding-block: var(--df-space-8); border-bottom: 1px dashed var(--df-primary-light); }
+  section:last-of-type { border-bottom: 0; }
+  section > h2 { font-size: var(--df-text-h3); margin-bottom: var(--df-space-6); }
+  .stack { display: flex; flex-wrap: wrap; gap: var(--df-space-4); align-items: center; }
+  .swatch { display: flex; flex-direction: column; gap: var(--df-space-1); }
+  .swatch__chip {
+    width: 120px; height: 64px;
+    border: var(--df-border-width) solid var(--df-primary);
+    border-radius: var(--df-wobble-2);
+  }
+  .swatch__label { font-size: var(--df-text-ui); }
+  code { font-size: 14px; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--df-space-6); }
+</style>
+</head>
+<body>
+
+<div class="df-container">
+  <nav class="df-nav">
+    <a class="df-nav__brand" href="#">UI KIT</a>
+    <div class="df-nav__links">
+      <a class="df-nav__link" href="home.html">Home</a>
+      <a class="df-nav__link" href="#" aria-current="page">UI Kit</a>
+    </div>
+  </nav>
+</div>
+
+<div class="df-container" style="padding-block: var(--df-space-8)">
+
+  <section>
+    <h2>Colors</h2>
+    <div class="stack">
+      <div class="swatch">
+        <div class="swatch__chip" style="background: var(--df-paper)"></div>
+        <span class="swatch__label">paper</span><code>#FFFFFF</code>
+      </div>
+      <div class="swatch">
+        <div class="swatch__chip" style="background: var(--df-primary)"></div>
+        <span class="swatch__label">primary（墨）</span><code>#41403E</code>
+      </div>
+      <div class="swatch">
+        <div class="swatch__chip" style="background: var(--df-secondary)"></div>
+        <span class="swatch__label">secondary</span><code>#0B74D5</code>
+      </div>
+      <div class="swatch">
+        <div class="swatch__chip" style="background: var(--df-success)"></div>
+        <span class="swatch__label">success</span><code>#86A361</code>
+      </div>
+      <div class="swatch">
+        <div class="swatch__chip" style="background: var(--df-warning)"></div>
+        <span class="swatch__label">warning</span><code>#DDCD45</code>
+      </div>
+      <div class="swatch">
+        <div class="swatch__chip" style="background: var(--df-danger)"></div>
+        <span class="swatch__label">danger</span><code>#A7342D</code>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Wobble — 六組歪邊</h2>
+    <p>四個角的水平／垂直半徑各不相同。六組交替，相鄰元件不會歪成同一個樣子。</p>
+    <div class="stack df-hand-drawn">
+      <div class="swatch__chip" style="background: var(--df-secondary-light)"></div>
+      <div class="swatch__chip" style="background: var(--df-secondary-light)"></div>
+      <div class="swatch__chip" style="background: var(--df-secondary-light)"></div>
+      <div class="swatch__chip" style="background: var(--df-secondary-light)"></div>
+      <div class="swatch__chip" style="background: var(--df-secondary-light)"></div>
+      <div class="swatch__chip" style="background: var(--df-secondary-light)"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Typography</h2>
+    <h1>Heading 1 — Patrick Hand SC</h1>
+    <h3>Heading 3 — 層級靠字級不靠字重</h3>
+    <p>內文用 Neucha，20px／行高 1.15。手寫字體的字身已內建上下留白，套 1.5 會鬆散得像投影片。</p>
+    <p><a href="#">這是一個連結</a>，實測原站保留了「連結是藍的」這個最原始的網頁慣例。</p>
+    <blockquote class="df-quote">
+      <p>the less formal CSS framework</p>
+      <footer>— <cite>PaperCSS</cite></footer>
+    </blockquote>
+  </section>
+
+  <section>
+    <h2>Buttons</h2>
+    <div class="stack" id="btns"></div>
+    <div class="stack" style="margin-top: var(--df-space-4)" id="btn-sizes"></div>
+  </section>
+
+  <section>
+    <h2>Cards</h2>
+    <div class="grid3 df-hand-drawn" id="cards"></div>
+  </section>
+
+  <section>
+    <h2>Paper</h2>
+    <div id="papers"></div>
+  </section>
+
+  <section>
+    <h2>Form</h2>
+    <div style="max-width: 420px" id="form"></div>
+  </section>
+
+  <section>
+    <h2>Badges</h2>
+    <div class="stack" id="badges"></div>
+  </section>
+
+  <section>
+    <h2>Alerts</h2>
+    <div id="alerts"></div>
+  </section>
+
+  <section>
+    <h2>Collapsible</h2>
+    <div id="collapse"></div>
+  </section>
+
+  <section>
+    <h2>Progress</h2>
+    <div id="progress"></div>
+  </section>
+
+  <section>
+    <h2>Table</h2>
+    <div id="table"></div>
+  </section>
+
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  var D = window.DoodleFrame;
+  var TONES = ['primary', 'secondary', 'success', 'warning', 'danger', 'muted'];
+
+  document.getElementById('btns').innerHTML =
+    D.Button({ label: 'Default' }) +
+    TONES.map(function (t, i) {
+      return D.Button({ label: t, tone: t, wobble: (i % 6) + 1 });
+    }).join('') +
+    D.Button({ label: 'Disabled', disabled: true });
+
+  document.getElementById('btn-sizes').innerHTML =
+    D.Button({ label: 'Small', size: 'sm' }) +
+    D.Button({ label: 'Normal' }) +
+    D.Button({ label: 'Large', size: 'lg' }) +
+    D.Button({ label: 'Link button', href: '#', tone: 'secondary' });
+
+  document.getElementById('cards').innerHTML =
+    D.Card({ header: 'Header', title: '一張卡片', subtitle: '副標',
+             text: '卡片的框線比按鈕淡（muted-light），因為它是容器不是動作。',
+             action: { text: '看看', href: '#', tone: 'secondary' } }) +
+    D.Card({ title: '沒有 header', text: 'hover 時整張卡片會下沉 2px，陰影收緊變濃。' }) +
+    D.Card({ title: '有 footer', text: '三張卡片的歪邊由容器自動輪替。', footer: 'Footer' });
+
+  document.getElementById('papers').innerHTML =
+    D.Paper({ title: '一張攤在桌上的紙',
+              text: 'Paper 刻意不套歪邊 —— 紙的邊是裁出來的直邊，歪的是畫在紙上的東西。' });
+
+  document.getElementById('form').innerHTML =
+    D.Field({ label: '你的名字', placeholder: '寫在這裡' }) +
+    D.Field({ label: '選一個', type: 'select', options: ['第一個', '第二個', '第三個'] }) +
+    D.Field({ label: '多說一點', type: 'textarea', placeholder: '……' }) +
+    D.Check({ label: '我同意（checkbox）', checked: true }) +
+    D.Check({ label: '選項 A（radio）', type: 'radio', name: 'r', checked: true }) +
+    D.Check({ label: '選項 B（radio）', type: 'radio', name: 'r' }) +
+    D.Field({ label: '不能填', placeholder: 'disabled', disabled: true });
+
+  document.getElementById('badges').innerHTML =
+    D.Badge({ label: 'default' }) +
+    TONES.map(function (t) { return D.Badge({ label: t, tone: t }); }).join('');
+
+  document.getElementById('alerts').innerHTML =
+    D.Alert({ text: '這是一則預設提示。' }) +
+    D.Alert({ text: '成功了。', tone: 'success' }) +
+    D.Alert({ text: '要注意一下。', tone: 'warning' }) +
+    D.Alert({ text: '出事了，而且可以關掉。', tone: 'danger', dismissible: true });
+
+  document.getElementById('collapse').innerHTML =
+    D.Collapsible({ title: '點我展開', text: '純 CSS 展開，不需要 JS。', open: true }) +
+    D.Collapsible({ title: '再一個', text: '235ms ease-in-out 的過場，跟全站一致。' });
+
+  document.getElementById('progress').innerHTML =
+    '<div style="display:flex;flex-direction:column;gap:var(--df-space-4)">' +
+    D.Progress({ value: 35, label: '一般', showValue: true }) +
+    D.Progress({ value: 60, tone: 'secondary', label: '次要', showValue: true }) +
+    D.Progress({ value: 80, tone: 'success', striped: true, label: '斜紋' }) +
+    D.Progress({ value: 45, tone: 'danger', striped: true, label: '斜紋危險' }) +
+    '</div>';
+
+  document.getElementById('table').innerHTML =
+    D.Table({
+      columns: ['元件', '框線', '圓角'],
+      rows: [['Button', '2px 墨色', 'wobble'],
+             ['Card', '2px muted-light', 'wobble'],
+             ['Paper', '1px paper-edge', '直角'],
+             ['Checkbox', '2px 墨色', 'wobble-sm']],
+      hover: true, alternating: true
+    });
+
+  D.mount();
+</script>
+</body>
+</html>

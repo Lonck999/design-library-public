@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>岩波書店風 — 書籍一覧</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 這一頁重現原站的實測版面：
+     mainRatio 74% / mainW 1067px（page-patterns.json）、
+     header position: fixed 高 148px、nav 寬 610px x=218。 */
+  .site-header {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--tc-surface);
+    border-block-end: 1px solid var(--tc-rule-soft);
+    block-size: 148px;               /* 實測 */
+    display: flex; align-items: center;
+  }
+  .site-header .inner { inline-size: min(74%, 1067px); margin-inline: auto; display: flex; align-items: center; gap: var(--tc-space-xl); }
+  .brand { font-family: var(--tc-font-display); font-size: var(--tc-text-2xl); font-weight: 900; letter-spacing: var(--tc-track-body); }
+  .site-nav { inline-size: 610px; display: flex; gap: var(--tc-space-l); font-size: var(--tc-text-m); }
+  .site-nav a { color: var(--tc-ink-mid); text-decoration: none; }
+  .site-nav a:hover { color: var(--tc-accent-ink); text-decoration: underline; text-underline-offset: 0.25em; }
+  /* 實測 responsive.json 有效斷點：915/916 是 nav 顯示切換 */
+  @media (max-width: 915px) { .site-nav { display: none; } .site-header { block-size: auto; padding-block: var(--tc-space-m); } }
+
+  .hero { display: flex; gap: var(--tc-space-xl); align-items: flex-start; margin-block-end: var(--tc-space-xl); }
+  .hero__body { flex: 1; }
+  .lede { font-size: var(--tc-text-xl); line-height: var(--tc-leading-body); letter-spacing: var(--tc-track-body); margin: 0 0 var(--tc-space-l); }
+  .site-footer { border-block-start: 1px solid var(--tc-rule-soft); margin-block-start: var(--tc-space-xl); padding-block: var(--tc-space-l); font-size: var(--tc-text-s); color: var(--tc-ink-mid); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <div class="brand">岩波書店</div>
+    <nav class="site-nav">
+      <a href="#">新刊</a><a href="#">文庫</a><a href="#">新書</a>
+      <a href="#">児童書</a><a href="#">雑誌</a><a href="#">検索</a>
+    </nav>
+  </div>
+</header>
+
+<main class="tc-shell">
+
+  <!-- 直排標題 ＋ 橫排本文 —— 這是原站的實際分工 -->
+  <div class="hero">
+    <div id="hero-title"></div>
+    <div class="hero__body">
+      <p class="lede" id="lede"></p>
+      <p><button class="tc-btn tc-btn--solid">新刊を見る</button></p>
+    </div>
+  </div>
+
+  <div id="section-new"></div>
+  <div class="tc-grid" id="grid-new" style="margin-block: var(--tc-space-l) var(--tc-space-xl)"></div>
+
+  <div id="section-serial"></div>
+  <div class="tc-grid" id="grid-serial" style="margin-block: var(--tc-space-l) var(--tc-space-xl)"></div>
+
+  <footer class="site-footer">
+    <p>本頁為 design-library 的示範頁，版面尺寸取自 www.iwanami.co.jp 的實測值
+      （mainRatio 74% / header 148px / nav 610px），文字內容為虛構。</p>
+  </footer>
+</main>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  var T = window.TategakiColumn;
+  /* 🔴 門檻 4.5（標籤是 12px 小字），由 _tc-contrast.mjs 實算列出 */
+  var INK = ['jr','jidou','bun','genbun','bunkei','rikei','science','junista','zensho','jiten','ondemand'];
+  var OUTLINE = ['booklet'];   /* 白字 4.28 / 墨字 3.72，兩種都不行 */
+
+  document.getElementById('hero-title').innerHTML =
+    T.sectionTitle({ title: '特設サイト', sub: '2026年秋 全13巻' });
+
+  document.getElementById('lede').innerHTML =
+    T.inline('縦組（たてぐみ）と横組（よこぐみ）は同じ版面（はんめん）ではない。1913年の創業（そうぎょう）以来、書物（しょもつ）の組み方は読む速度（そくど）そのものを決めてきた。');
+
+  document.getElementById('section-new').innerHTML =
+    T.sectionTitle({ title: '新刊', sub: '2026年9月' });
+  document.getElementById('section-serial').innerHTML =
+    T.sectionTitle({ title: '連載', sub: '第12回' });
+
+  function render(id, list) {
+    document.getElementById(id).innerHTML = list.map(function (b) {
+      b.tagInk = INK.indexOf(b.series) >= 0;
+      b.tagOutline = OUTLINE.indexOf(b.series) >= 0;
+      return T.card(b);
+    }).join('');
+  }
+
+  render('grid-new', [
+    { series: 'shin',    tag: '新書',        title: '日本語（にほんご）の歴史', meta: '2026年9月刊 定価1200円' },
+    { series: 'bun',     tag: '文庫',        title: '坊（ぼっ）ちゃん',         meta: '全1巻 第48刷' },
+    { series: 'jidou',   tag: '児童書',      title: '星（ほし）の王子（おうじ）さま', meta: '第15刷 1430円' },
+    { series: 'genbun',  tag: '現代文庫',    title: '読書（どくしょ）について',  meta: '全2巻 2026年' }
+  ]);
+
+  render('grid-serial', [
+    { series: 'jr',      tag: 'ジュニア新書', title: '科学（かがく）の考（かんが）え方', meta: '第7刷 980円' },
+    { series: 'booklet', tag: 'ブックレット', title: '縦書（たてが）きの未来',    meta: '2026年10月刊' },
+    { series: 'science', tag: '科学',         title: '宇宙（うちゅう）の階層（かいそう）', meta: '2026年 全3巻' },
+    { series: 'degi',    tag: 'デジタル',     title: '電子書籍（でんししょせき）と組版', meta: '2026年8月' }
+  ]);
+</script>
+</body>
+</html>

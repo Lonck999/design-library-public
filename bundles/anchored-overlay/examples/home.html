@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-color-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anchored Overlay — 首頁示範</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .hero { padding: 96px 0 48px; max-width: 46ch; }
+  .hero p { color: var(--ao-fg-muted); font-size: 18px; }
+  .toolbar {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; margin-bottom: 24px;
+    border: 1px solid var(--ao-border); border-radius: var(--ao-radius-m);
+    background: var(--ao-bg);
+  }
+  .repo-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px; border-bottom: 1px solid var(--ao-border-muted);
+  }
+  .repo-row:last-child { border-bottom: 0; }
+  .repo-row__name { font-weight: 500; }
+  .repo-row__meta { margin-left: auto; color: var(--ao-fg-muted); font-size: 13px;
+                    font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<header class="ao-header">
+  <strong>Anchored Overlay</strong>
+  <nav class="ao-row" style="margin-left:24px">
+    <a class="ao-link" href="#">總覽</a>
+    <a class="ao-link" href="#">元件</a>
+    <a class="ao-link" href="ui-kit.html">UI Kit</a>
+  </nav>
+  <div class="ao-row" style="margin-left:auto">
+    <span class="ao-anchor-scope">
+      <button class="ao-btn ao-anchor" style="--ao-anchor-name: --user"
+              popovertarget="user-menu" type="button">lonck ▾</button>
+      <div popover id="user-menu" class="ao-overlay ao-overlay--w-xsmall ao-overlay--condensed"
+           style="--ao-anchor-name: --user" data-side="bottom" data-align="end">
+        <ul class="ao-menu">
+          <li class="ao-menu__item">個人資料</li>
+          <li class="ao-menu__item">你的儲存庫<span class="ao-menu__shortcut">12</span></li>
+          <li class="ao-menu__item">設定<span class="ao-menu__shortcut">⌘,</span></li>
+          <li><hr class="ao-menu__divider"></li>
+          <li class="ao-menu__item">登出</li>
+        </ul>
+      </div>
+    </span>
+    <button class="ao-btn" id="theme-toggle" type="button">深色</button>
+  </div>
+</header>
+
+<main class="ao-container">
+
+  <section class="hero">
+    <h1>浮層不算座標，<br>它宣告關係</h1>
+    <p>
+      「這個選單貼著那顆按鈕的下緣」——
+      位置是瀏覽器算出來的結果，不是你寫進去的數字。
+      空間不夠時它自己往回退，退路也是宣告的。
+    </p>
+    <div class="ao-row">
+      <button class="ao-btn ao-btn--primary">開始使用</button>
+      <span class="ao-anchor-scope">
+        <button class="ao-btn ao-anchor" style="--ao-anchor-name: --more"
+                popovertarget="more-menu" type="button">更多選項 ▾</button>
+        <div popover id="more-menu" class="ao-overlay ao-overlay--w-small"
+             style="--ao-anchor-name: --more" data-side="bottom" data-align="start">
+          <ul class="ao-menu">
+            <li class="ao-menu__item">下載 zip<span class="ao-menu__shortcut">2.1 MB</span></li>
+            <li class="ao-menu__item">複製 clone 指令</li>
+            <li class="ao-menu__item">在 Codespaces 開啟</li>
+          </ul>
+        </div>
+      </span>
+    </div>
+  </section>
+
+  <section class="ao-section">
+    <div class="toolbar">
+      <input class="ao-input" placeholder="搜尋儲存庫…" style="max-width:280px">
+
+      <span class="ao-anchor-scope">
+        <button class="ao-btn ao-anchor" style="--ao-anchor-name: --filter"
+                popovertarget="filter-menu" type="button">類型 ▾</button>
+        <div popover id="filter-menu" class="ao-overlay ao-overlay--w-xsmall ao-overlay--condensed"
+             style="--ao-anchor-name: --filter" data-side="bottom" data-align="start">
+          <ul class="ao-menu">
+            <li class="ao-menu__item" aria-selected="true">全部<span class="ao-menu__shortcut">28</span></li>
+            <li class="ao-menu__item">公開<span class="ao-menu__shortcut">11</span></li>
+            <li class="ao-menu__item">私有<span class="ao-menu__shortcut">17</span></li>
+          </ul>
+        </div>
+      </span>
+
+      <span class="ao-anchor-scope">
+        <button class="ao-btn ao-anchor" style="--ao-anchor-name: --sort"
+                popovertarget="sort-menu" type="button">排序 ▾</button>
+        <div popover id="sort-menu" class="ao-overlay ao-overlay--w-xsmall ao-overlay--condensed"
+             style="--ao-anchor-name: --sort" data-side="bottom" data-align="start">
+          <ul class="ao-menu">
+            <li class="ao-menu__item">最近更新</li>
+            <li class="ao-menu__item">名稱</li>
+            <li class="ao-menu__item">星數</li>
+          </ul>
+        </div>
+      </span>
+
+      <!-- 🔴 這顆刻意放在最右邊：它的選單靠右對齊，
+           把視窗縮窄時會看到 flip-inline 生效 -->
+      <span class="ao-anchor-scope" style="margin-left:auto">
+        <button class="ao-btn ao-btn--icon ao-anchor" style="--ao-anchor-name: --gear"
+                popovertarget="gear-menu" type="button" aria-label="設定">⚙</button>
+        <div popover id="gear-menu" class="ao-overlay ao-overlay--w-small ao-overlay--condensed"
+             style="--ao-anchor-name: --gear" data-side="bottom" data-align="end">
+          <ul class="ao-menu">
+            <li class="ao-menu__item">顯示密度</li>
+            <li class="ao-menu__item">欄位設定</li>
+            <li class="ao-menu__item">重設檢視</li>
+          </ul>
+        </div>
+      </span>
+    </div>
+
+    <div class="ao-card" style="padding:0">
+      <div class="repo-row">
+        <span class="repo-row__name">design-library</span>
+        <span class="ao-tag">TypeScript</span>
+        <span class="repo-row__meta">46 份資產 · 3 小時前</span>
+      </div>
+      <div class="repo-row">
+        <span class="repo-row__name">fin-wise-ai-agent</span>
+        <span class="ao-tag">Python</span>
+        <span class="repo-row__meta">1,204 次提交 · 昨天</span>
+      </div>
+      <div class="repo-row">
+        <span class="repo-row__name">blog</span>
+        <span class="ao-tag">Vue</span>
+        <span class="repo-row__meta">37 次提交 · 上週</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ao-section">
+    <h2>三個特徵</h2>
+    <div class="ao-grid">
+      <div class="ao-card">
+        <h3 style="margin-top:0;font-size:18px">四層降級階梯</h3>
+        <p style="color:var(--ao-fg-muted);font-size:14px;margin:0">
+          貼邊 → 翻面 → 具名退路 → 硬指定。
+          瀏覽器由上往下試，用第一個放得下的。
+        </p>
+      </div>
+      <div class="ao-card">
+        <h3 style="margin-top:0;font-size:18px">正交的尺寸尺標</h3>
+        <p style="color:var(--ao-fg-muted);font-size:14px;margin:0">
+          寬五階、高四階，各自獨立。
+          「medium × small」兩個字勝過四個數字。
+        </p>
+      </div>
+      <div class="ao-card">
+        <h3 style="margin-top:0;font-size:18px">陰影換分工</h3>
+        <p style="color:var(--ao-fg-muted);font-size:14px;margin:0">
+          淺色靠投影撐層級，深色改靠那條 1px 實邊線 ——
+          切到深色看看。
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  document.getElementById('theme-toggle').addEventListener('click', e => {
+    const html = document.documentElement;
+    const dark = html.dataset.colorMode === 'dark';
+    html.dataset.colorMode = dark ? 'light' : 'dark';
+    e.target.textContent = dark ? '深色' : '淺色';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon Enterprise — 首頁範例</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+</head>
+<body>
+
+<a class="ce-skip" href="#main">跳至主要內容</a>
+
+<div id="header"></div>
+
+<main id="main">
+
+  <!-- ==========================================================
+       Hero
+
+       ⚠ 53px 標題配 font-weight 300。這是 Carbon 的排版簽名，
+         也是最容易被改壞的地方。
+       ========================================================== -->
+  <section class="ce-section ce-container">
+    <div class="ce-grid">
+      <div style="--span:10;--span-md:6;--span-sm:4">
+        <span class="ce-eyebrow">企業識別平台</span>
+        <h1 class="ce-display">為規模而生的<br>身分治理架構</h1>
+        <p class="ce-lead">
+          單一控制平面涵蓋員工、客戶與自動化代理程式的完整生命週期。
+          相容既有目錄服務，不需要重建。
+        </p>
+        <div id="hero-cta"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       統計帶
+
+       ⚠ 大數字用 display 字級但保持 300 字重 ——
+         Carbon 不用粗體來強調數字，用大小。
+       ========================================================== -->
+  <section class="ce-section ce-container" style="border-block-start:1px solid var(--color-border)">
+    <div class="ce-grid">
+      <div style="--span:4;--span-md:4;--span-sm:4">
+        <p class="ce-display" style="margin-bottom:var(--space-sm)">99.99<span style="font-size:2rem">%</span></p>
+        <p class="ce-body ce-muted">服務可用性，過去 12 個月實測</p>
+      </div>
+      <div style="--span:4;--span-md:4;--span-sm:4">
+        <p class="ce-display" style="margin-bottom:var(--space-sm)">7,400<span style="font-size:2rem">+</span></p>
+        <p class="ce-body ce-muted">預先整合的應用程式連接器</p>
+      </div>
+      <div style="--span:4;--span-md:4;--span-sm:4">
+        <p class="ce-display" style="margin-bottom:var(--space-sm)">38<span style="font-size:2rem">ms</span></p>
+        <p class="ce-body ce-muted">驗證請求中位延遲</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       Tile 網格
+
+       ⚠ Tile 是 #F4F4F4 底、無邊框，靠「疊一階」浮起來，
+         不是靠陰影。hover 再疊一階到 #E8E8E8。
+       ========================================================== -->
+  <section class="ce-section ce-container">
+    <h2 class="ce-h2">平台能力</h2>
+    <div class="ce-grid ce-stagger" id="tiles"></div>
+  </section>
+
+  <!-- ==========================================================
+       資料表 —— 企業中性風格的主場
+       ========================================================== -->
+  <section class="ce-section ce-container">
+    <h2 class="ce-h2">近期稽核事件</h2>
+    <p class="ce-body ce-muted" style="margin-bottom:var(--space-lg)">
+      資訊密集介面的可讀性來自固定列高、髮絲線與交替底色，不是分隔卡片。
+    </p>
+    <div id="table"></div>
+  </section>
+
+  <!-- ==========================================================
+       通知 —— 左側 3px 語意色條
+       ========================================================== -->
+  <section class="ce-section ce-container">
+    <h2 class="ce-h2">狀態訊息</h2>
+    <div style="display:grid;gap:var(--space-md);max-width:640px" id="notes"></div>
+  </section>
+
+  <!-- ==========================================================
+       表單
+       ========================================================== -->
+  <section class="ce-section ce-container">
+    <div class="ce-grid">
+      <div style="--span:6;--span-md:5;--span-sm:4">
+        <h2 class="ce-h2">申請試用</h2>
+        <div id="form"></div>
+        <div id="form-cta"></div>
+      </div>
+      <div style="--span:6;--span-md:3;--span-sm:4">
+        <div class="ce-panel">
+          <h3 class="ce-h3" style="margin-top:0">為什麼輸入框只有底線？</h3>
+          <p class="ce-body">
+            四邊框會讓密集表單變成一格一格的網格，視線被框線切斷。
+            只保留底線時，欄位彼此靠底色（<code>#F4F4F4</code>）連成一片，
+            眼睛順著往下掃就好。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ce-section" style="background:var(--color-gray-100);color:#fff">
+  <div class="ce-container">
+    <p class="ce-ui" style="margin:0;color:#C6C6C6">
+      Carbon Enterprise — 拆解自 ibm.com，示範用途，非 IBM 官方素材。
+    </p>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var CE = window.CarbonEnterprise;
+
+  CE.theme.restore();   /* ⚠ 沒存過偏好就不寫，交給 media query */
+
+  document.getElementById('header').innerHTML = CE.Header({
+    brand: 'Carbon Enterprise',
+    links: [
+      { text: '產品', href: '#', current: true },
+      { text: '解決方案', href: '#' },
+      { text: '定價', href: '#' },
+      { text: '文件', href: '#' }
+    ],
+    action: { text: '登入主控台', href: '#' }
+  });
+
+  document.getElementById('hero-cta').innerHTML = CE.ButtonSet({
+    items: [
+      { label: '開始使用', href: '#', variant: 'primary' },
+      { label: '聯絡業務', href: '#', variant: 'tertiary' }
+    ]
+  });
+
+  document.getElementById('tiles').innerHTML = [
+    { title: '單一登入', body: '一次驗證通行所有應用程式，支援 SAML 與 OIDC。' },
+    { title: '生命週期治理', body: '到職、轉調、離職的權限變更全部自動化並留下軌跡。' },
+    { title: '特權存取', body: '高風險操作採即時授權，用完即收回。' },
+    { title: '代理程式身分', body: '自動化流程與 AI 代理擁有可稽核的獨立身分。' }
+  ].map(function (t) {
+    return '<div style="--span:4;--span-md:4;--span-sm:4" class="ce-rise">' +
+      CE.Tile({ title: t.title, body: t.body, href: '#' }) + '</div>';
+  }).join('');
+
+  document.getElementById('table').innerHTML = CE.DataTable({
+    columns: ['時間', '事件', '主體', '狀態'],
+    rows: [
+      ['2026-08-27 22:14', '特權提升', 'svc-deploy-01', CE.Tag({ label: '已核准', variant: 'green' })],
+      ['2026-08-27 21:52', '登入失敗（第 3 次）', 'y.chen@corp', CE.Tag({ label: '已鎖定', variant: 'red' })],
+      ['2026-08-27 20:30', '權限指派', 'ops-team', CE.Tag({ label: '待覆核', variant: 'yellow' })],
+      ['2026-08-27 19:08', '代理程式註冊', 'agent-invoice', CE.Tag({ label: '生效中' })]
+    ]
+  });
+
+  document.getElementById('notes').innerHTML =
+    CE.Notification({ variant: 'success', title: '同步完成', body: '4,281 筆身分紀錄已與目錄服務對齊。' }) +
+    CE.Notification({ variant: 'warning', title: '憑證即將到期', body: 'SAML 簽章憑證將於 14 天後失效。' }) +
+    CE.Notification({ variant: 'error',   title: '連接器離線', body: 'Workday 連接器已中斷 22 分鐘。' });
+
+  document.getElementById('form').innerHTML =
+    CE.Field({ label: '公司電子郵件', name: 'email', type: 'email', placeholder: 'user@example.com' }) +
+    CE.Field({ label: '員工人數', name: 'size', placeholder: '例如 2000' }) +
+    CE.Field({ label: '目前使用的目錄服務', name: 'idp', help: '沒有也可以填寫，我們會協助評估。' });
+
+  document.getElementById('form-cta').innerHTML =
+    CE.Button({ label: '送出申請', variant: 'primary' });
+
+  CE.initMotion();
+})();
+</script>
+</body>
+</html>

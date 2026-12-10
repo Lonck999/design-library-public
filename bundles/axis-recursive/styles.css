@@ -1,0 +1,62 @@
+/* ==========================================================
+   Axis Recursive Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → spacing → typography
+     （typography 用到 spacing 的間距與 colors 的 --ar-accent，
+       且 fonts.css 的 `*` 規則必須最先建立五軸出口）
+
+   🔴 這個系統的核心是 tokens/fonts.css 裡那條 `*` 規則：
+      所有元素的 font-variation-settings 都由五個 CSS 變數合成。
+      元件只改變數，不碰 font-family、不寫 font-weight。
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/typography.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { overflow-x: clip; }
+
+body {
+  margin: 0;
+  min-block-size: 100%;
+  background: var(--ar-bg);
+  color: var(--ar-ink);
+  font-size: var(--ar-size-body);
+  line-height: var(--ar-lh-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+/* 版面骨幹 —— 來自 /process 實測 grid: 185 185 700 185 185 */
+.ar-page {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--ar-space-md), 1fr)
+    [rail-start] minmax(0, var(--ar-rail))
+    [content-start] minmax(0, var(--ar-measure))
+    [content-end] minmax(0, var(--ar-rail))
+    [rail-end] minmax(var(--ar-space-md), 1fr)
+    [full-end];
+  row-gap: var(--ar-space-xl);
+}
+.ar-page > *              { grid-column: content; }
+.ar-page > .ar-bleed-rail { grid-column: rail; }
+.ar-page > .ar-bleed-full { grid-column: full; }
+
+hr {
+  border: none;
+  border-top: var(--ar-border-w) solid var(--ar-border);
+  margin: var(--ar-space-2xl) 0;
+}
+
+::selection { background: var(--ar-accent); color: #FFFFFF; }
+
+:focus-visible { outline: var(--ar-border-w-thick) solid var(--ar-accent); outline-offset: 2px; }

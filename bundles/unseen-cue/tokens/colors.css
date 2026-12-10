@@ -1,0 +1,31 @@
+/* ══════════════════════════════════════════════════════════════
+   Unseen Cue — 色彩
+   值來自 design-system.service.gov.uk 樣式表 :root（captures/govuk-hidden/styles.css 第 5 行，govuk-frontend 6.6.0），擷取 2026-11-21。
+   原站只有淺色（theme-modes：dualTheme false）；本份同，不另造深色。
+
+   ⚠ draft.json 的 pageInk 是 #000000、文字色前三名是 #003078／#D13118／#00703C ——
+     前者是 --govuk-print-text-colour（列印用），後三者是程式碼範例的語法高亮（頁上 16 組收合中的 code 分頁）。
+     螢幕上的正文色是 --govuk-text-colour #0B0C0C（computed texts 第 4 名，正文 <p> 實測），本份以它為準。
+
+   🔴 本份識別度與色彩的關係只有一條：**被還原出來的隱藏元素用焦點色畫**。
+      skip link 平常 1×1px 看不見，聚焦（或 :active）時變成整條 #FFDD00 黃底、#0B0C0C 字（_gh-orig.json E.focus 實測 1280×40）。
+      沒有「隱藏文字的顏色」這種 token —— 隱藏的東西不畫，畫出來的時候它就是焦點。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --uc-brand:        #1D70B8;  /* --govuk-brand-colour：頁首色帶、目前頁左緣直條 */
+  --uc-text:         #0B0C0C;  /* --govuk-text-colour */
+  --uc-text-2:       #484949;  /* --govuk-secondary-text-colour（7.9:1 on #FFF）*/
+  --uc-inverse:      #FFFFFF;  /* --govuk-inverse-text-colour（頁首上的字）*/
+  --uc-page:         #FFFFFF;  /* --govuk-body-background-colour */
+  --uc-template:     #F4F8FB;  /* --govuk-template-background-colour：側欄底 */
+  --uc-border:       #CECECE;  /* --govuk-border-colour */
+  --uc-input-border: #0B0C0C;  /* --govuk-input-border-colour */
+  --uc-link:         #1A65A6;  /* --govuk-link-colour（6.08:1）*/
+  --uc-link-visited: #54319F;  /* --govuk-link-visited-colour */
+  --uc-link-hover:   #0F385C;  /* --govuk-link-hover-colour */
+  --uc-link-active:  #0B0C0C;  /* --govuk-link-active-colour */
+  --uc-focus:        #FFDD00;  /* --govuk-focus-colour：🔴 也是「被還原的隱藏元素」的底色 */
+  --uc-focus-text:   #0B0C0C;  /* --govuk-focus-text-colour */
+  --uc-success:      #0F7A52;  /* --govuk-success-colour：複製鈕的底部陰影 */
+  --uc-copy:         #00823B;  /* .app-copy-button 的框與字（原站寫死 rgb(0,130,59)，4.93:1）*/
+}

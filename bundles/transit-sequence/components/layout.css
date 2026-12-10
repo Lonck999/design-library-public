@@ -1,0 +1,158 @@
+/* Transit Sequence — 版面
+ * 拆解自 chriscoyier.net（擷取 2026-09-25）
+ *
+ * 🔴 斷點的來源必須講清楚（G-7）：
+ *   `probe-responsive` 報了 8 組 @media：
+ *     575.98 / 767.98 / 991.98 / 1199.98 / 500 / 600 / 700 / 992 / 576
+ *   但實測第一方 theme CSS（ChrisCoyierTheme10/style.css）裡
+ *   **只有 500px、600px、700px 三個**，一個小數都沒有。
+ *
+ *   那些 .98 結尾的是 Bootstrap 式斷點，由 Jetpack 的
+ *   instant-search 元件帶進來的 —— 是第三方的，不是這個站的。
+ *   ⚠ 這正是 carbon-enterprise 那個形狀：數字全對，來源全錯。
+ *
+ *   → 本檔只收 500 / 600 / 700，並且用 `width <` 的區間語法
+ *     （原站就是這樣寫的，不是 max-width）。
+ */
+
+/* ---------- 頁面外框 ---------- */
+.ts-content {
+  max-width: min(100%, var(--ts-container));
+  margin-inline: auto;
+  padding: 2rem;
+}
+@media (width < 500px) {
+  .ts-content { padding: var(--ts-space-xl); }
+}
+
+/* ---------- 頁首 ---------- */
+.ts-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-block-end: var(--ts-space-xl);
+}
+@media (width < 500px) {
+  .ts-header { margin-block-start: var(--ts-space-xl); }
+}
+
+.ts-title {
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  gap: var(--ts-space-sm) 1.25rem;
+  font-family: var(--ts-font-serif);
+}
+/* 🔴 站名在首頁佔一半寬，在內頁固定 200px ——
+ *   這個差距就是 view transition 要跨過去的距離。
+ *   兩個值都是實測。改掉任一個，轉場的幅度就變了。 */
+.ts-title a { width: 200px; }
+.ts-home .ts-title a { width: 50%; }
+
+/* 分裂按鈕在窄螢幕整個收起來（實測 <500px 時 display:none）——
+ * 不是縮小，是拿掉。⚠ 它有 view-transition-name，
+ * 而「一邊有、一邊沒有」的元素轉場時會是淡出，不是位移，這是對的行為。 */
+@media (width < 500px) {
+  .ts-split { display: none; }
+}
+
+/* ==========================================================
+   格線（.ts-grid）
+   ----------------------------------------------------------
+   實測 `grid-template-columns: repeat(auto-fill, minmax(300px, 1fr))`
+   ＋ gap 2rem。1440px 視窗下實測分成 3 欄（307.328px 各欄）。
+
+   🔴 用 auto-fill 而不是固定欄數，所以**不需要任何斷點**
+      就能從 1 欄長到 3 欄（實測 390px→1 欄、768px→2 欄）。
+      這也是 probe 報「無有效斷點」的真正原因 ——
+      那不是缺陷，是這個版面根本不靠斷點工作。
+
+   ⚠ 原站還寫了一行 `display: grid-lanes`（Chrome 的實驗性值），
+     它在不支援時會整條 `display` 宣告失效而落回前一行的 `grid`。
+     那是刻意的漸進增強寫法。本 bundle **不收** ——
+     實驗性語法進了 bundle 會變成別人踩的坑，
+     而它帶來的差異（欄內排列策略）不影響這份系統的主張。
+   ========================================================== */
+.ts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+  position: relative;
+}
+
+/* 成對卡片：兩張擠在同一個格子裡 */
+.ts-cell-pair {
+  display: flex;
+  gap: var(--ts-space-xl);
+}
+.ts-cell-pair > * {
+  flex: 50%;
+  min-inline-size: 0;
+}
+
+/* ---------- 文章版面 ----------
+ * 🔴 行長由 ch 決定（50ch），不是 px。
+ *   視窗變寬時文章不會跟著變寬 —— 這是排版決策不是懶惰。 */
+.ts-article {
+  max-inline-size: var(--ts-measure);
+  margin-inline: auto;
+  position: relative;
+}
+.ts-article :is(p, li, dd) { max-inline-size: var(--ts-measure); }
+
+/* 文章頁首的滿版色帶：用 margin-inline: calc(50% - 50vw) 破出容器。
+ * ⚠ 這個技巧配 `padding-inline: max(1px, 50vw - 50% + 1px)`
+ *   才能讓文字仍停在容器內。兩行是一組，拆開會壞。 */
+.ts-band {
+  background: var(--ts-band);
+  margin-block-end: 4rem;
+  padding-block: 4rem;
+  padding-inline: max(1px, 50vw - 50% + 1px);
+  inline-size: 100vw;
+  max-inline-size: 100vw;
+  margin-inline: calc(50% - 50vw);
+  box-sizing: border-box;
+}
+
+/* ---------- 頁尾 ----------
+ * 實測：由捲動位置驅動的翻入動畫
+ *   animation-timeline: view(block); animation-range: entry 0% cover 55%
+ *
+ * ⚠ 這是 scroll-linked 那一類的手法，出現在這個站上。
+ *   本 bundle 保留它，但**不把它當成本系統的主張** ——
+ *   這裡的主張是換頁轉場。兩者不衝突：一個管頁內捲動，一個管頁間導覽。
+ */
+@keyframes ts-footer-flip-in {
+  from { opacity: 0; translate: 0 -550px; }
+}
+.ts-footer {
+  text-align: center;
+  padding-block: 10rem 5rem;
+  z-index: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry) {
+    .ts-footer {
+      transform-origin: center bottom;
+      animation: ts-footer-flip-in var(--ts-ease-settle) both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+
+/* 頁尾法務區塊：刻意換成系統襯線字，見 tokens/fonts.css 說明 */
+.ts-legal {
+  font-size: 85%;
+  font-family: var(--ts-font-legal);
+  padding: var(--ts-space-xl);
+  text-align: center;
+  color: var(--ts-ink-mute);
+}
+
+/* ---------- 分頁 ---------- */
+.ts-pagination {
+  display: flex;
+  gap: var(--ts-space-md);
+  justify-content: center;
+}

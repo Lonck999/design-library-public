@@ -1,0 +1,469 @@
+/* ==========================================================
+   Midnight Precision — Components CSS
+
+   核心手法：用 inset 0 0 0 1px 做描邊。
+
+   它不佔 box model，所以 hover 切換描邊顏色時
+   不會造成 1px 的版面位移抖動。
+   ========================================================== */
+
+/* ==========================================================
+   Panel / Card
+   ========================================================== */
+.mp-panel,
+.mp-card {
+  background: var(--color-surface);
+  /* ⚠ 原站的卡片底不是純實色，是「實色 + 一層極淡的白色平塗漸層」：
+       background-image: linear-gradient(rgba(255,255,255,0.03),
+                                         rgba(255,255,255,0.03)), none
+     7 個卡片樣本裡 6 個有這層（`_5k-xcq_card` 用 0.02、
+     `KFZpfa_commentCard` / `connectedCard` 用 0.03）。
+     它的作用是在近黑底上把卡片「提亮半階」而不改變色相 ——
+     直接調亮 --color-surface 做不到同樣的效果，因為那會連帶
+     影響所有吃這個 token 的地方。
+     2026-08-29 verify.mjs 報「特徵 CSS『漸層』有寫但沒生效」才發現漏了。 */
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03),
+                                    rgba(255, 255, 255, 0.03));
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--ring);
+  padding: var(--space-xl);
+  color: var(--color-ink);
+}
+
+/* 淺色模式：白底上再疊白色會看不出來，改用極淡的黑 */
+[data-theme="light"] .mp-panel,
+[data-theme="light"] .mp-card {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.02),
+                                    rgba(0, 0, 0, 0.02));
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .mp-panel,
+  :root:not([data-theme="dark"]) .mp-card {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.02),
+                                      rgba(0, 0, 0, 0.02));
+  }
+}
+
+.mp-panel--top { background: var(--color-surface-top); }
+.mp-panel--lg  { border-radius: var(--radius-xxl); padding: var(--space-xxl); }
+
+.mp-card {
+  display: block;
+  /* ⚠ 卡片圓角改用實測值 9px（原站 `_5k-xcq_card`、`KFZpfa_commentCard`
+     等 7 個卡片樣本全部是 9px，圓角分佈裡 9px 出現 18 次）。
+     12px 是**面板**的圓角（`--app-radius`），不是卡片的。 */
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  text-decoration: none;
+  transition: box-shadow var(--motion-normal), background var(--motion-slow);
+}
+.mp-card--interactive { cursor: pointer; }
+.mp-card--interactive:hover {
+  background: var(--color-surface-hi);
+  box-shadow: var(--ring-hover);
+}
+
+.mp-card__title {
+  font-size: var(--text-h4);
+  font-weight: var(--text-h4-w);
+  line-height: var(--text-h4-lh);
+  color: var(--color-ink);
+  margin: 0 0 var(--space-xs);
+}
+.mp-card__meta {
+  display: flex; gap: var(--space-sm); align-items: center; flex-wrap: wrap;
+  font-size: var(--text-sm);
+  color: var(--color-ink-4-text);
+  margin-bottom: var(--space-sm);
+}
+.mp-card__body {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm-lh);
+  color: var(--color-ink-3);
+  margin: 0;
+}
+
+/* ==========================================================
+   Button
+
+   ⚠ 主要行動用最亮的白，不用品牌色。
+      深色介面裡「最亮的東西就是最重要的動作」。
+   ========================================================== */
+.mp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  font-weight: var(--text-ui-w);
+  line-height: var(--text-ui-lh);
+
+  padding: var(--space-sm) var(--space-md);
+  min-height: var(--touch-min);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--ring);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--motion-fast), box-shadow var(--motion-normal),
+              background var(--motion-slow);
+}
+.mp-btn:hover { box-shadow: var(--ring-hover); background: var(--color-surface-hi); }
+.mp-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* 主要：白底黑字 pill */
+.mp-btn--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: var(--radius-pill);
+  padding: var(--space-sm) var(--space-lg);
+  box-shadow: none;
+  font-weight: 510;
+}
+.mp-btn--primary:hover { background: var(--color-primary-hover); box-shadow: none; }
+
+/* 幽靈：無底無框 */
+.mp-btn--ghost {
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-ink-3);
+}
+.mp-btn--ghost:hover { background: transparent; color: var(--color-ink); box-shadow: none; }
+
+.mp-btn--sm { min-height: 32px; padding: var(--space-xs) var(--space-md); }
+.mp-btn--block { width: 100%; }
+
+/* ==========================================================
+   Tag / Badge
+   ========================================================== */
+.mp-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  height: 22px;
+  padding: 0 var(--space-sm);
+  font-size: 12px;
+  font-weight: 510;
+  line-height: 1;
+  color: var(--color-ink-3);
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--ring);
+}
+.mp-tag--solid {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: none;
+}
+.mp-tag--ok    { color: var(--color-ok); }
+.mp-tag--warn  { color: var(--color-warn); }
+.mp-tag--error { color: var(--color-error); }
+
+/* 圓點指示器 */
+.mp-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor; flex: none;
+}
+
+/* ==========================================================
+   Avatar
+   ========================================================== */
+.mp-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px; height: 28px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-hi);
+  box-shadow: var(--ring);
+  color: var(--color-ink-2);
+  font-size: 11px;
+  font-weight: 590;
+  object-fit: cover;
+  overflow: hidden;
+}
+.mp-avatar--lg { width: 40px; height: 40px; font-size: var(--text-sm); }
+
+.mp-avatars {
+  display: inline-flex;
+  align-items: center;
+}
+.mp-avatars .mp-avatar + .mp-avatar { margin-left: -8px; }   /* 疊加顯示 */
+
+/* ==========================================================
+   Input
+   ========================================================== */
+.mp-input,
+.mp-textarea {
+  display: block;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  color: var(--color-ink);
+  background: var(--color-bg);
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--ring);
+  transition: box-shadow var(--motion-normal);
+}
+.mp-input::placeholder { color: var(--color-ink-4-text); }
+.mp-input:hover { box-shadow: var(--ring-hover); }
+.mp-input:focus,
+.mp-textarea:focus { outline: none; box-shadow: var(--ring-focus); }
+.mp-textarea { min-height: 96px; resize: vertical; }
+
+.mp-label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 510;
+  color: var(--color-ink-2);
+  margin-bottom: var(--space-xs);
+}
+
+/* ==========================================================
+   Nav
+   ========================================================== */
+.mp-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+.mp-nav a {
+  color: var(--color-ink-3);
+  text-decoration: none;
+  font-size: var(--text-ui);
+  font-weight: var(--text-ui-w);
+  transition: color var(--motion-fast);
+}
+.mp-nav a:hover,
+.mp-nav a[aria-current="page"] { color: var(--color-ink); }
+
+/* ⚠ 原站實測斷點（probe-responsive 2026-08-29）：
+   **768px 時 nav 的方向從 column 換成 row**，
+   也就是 <768px 是直排、≥768px 才橫排。
+   本 bundle 原本沒有這條規則（nav 永遠橫排），這次補上。 */
+@media (max-width: 767px) {
+  .mp-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+}
+
+/* 頂部橫條：極淡的下緣線 */
+.mp-topbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: var(--space-xl);
+  padding: var(--space-md) 0;
+  /* ⚠ 不要寫死 rgba(8,9,10,.8) —— 切到淺色模式時 topbar 會留在深色。
+     用變數，讓兩種模式各自定義自己的半透明底。 */
+  background: var(--color-bg-blur);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ==========================================================
+   Breadcrumb
+   ========================================================== */
+.mp-breadcrumb {
+  font-size: var(--text-sm);
+  color: var(--color-ink-4-text);
+}
+.mp-breadcrumb ol {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;
+}
+.mp-breadcrumb a {
+  color: var(--color-ink-3);
+  text-decoration: none;
+  transition: color var(--motion-fast);
+}
+.mp-breadcrumb a:hover { color: var(--color-ink); }
+
+/* ==========================================================
+   Figure —— 產品截圖容器
+
+   外描邊 + 內暗角：讓亮色截圖在深底上不會「浮出來」太多。
+   ========================================================== */
+.mp-figure {
+  border-radius: var(--radius-xxl);
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: var(--ring-outer), var(--shadow-vignette);
+  margin: 0;
+}
+.mp-figure img { display: block; width: 100%; height: auto; }
+.mp-figure__caption {
+  padding: var(--space-md) var(--space-lg);
+  font-size: var(--text-sm);
+  color: var(--color-ink-4-text);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ==========================================================
+   Grain overlay + Shine ring —— probe-interactive 的兩個 looksReal: true
+
+   🔴 這是本次唯一「probe 判定為真、且回原站 CSS 查證後確認是第一方樣式」
+      的兩個發現。查證方式：拿 probe 給的 class 名回 captures/linear/styles.css
+      找對應規則，兩個都找到了（不是猜的）。
+
+   1. `.SPbJba_grain` + `.WS84WW_grainOverlay`
+      probe 量到：box 1318×718、position absolute、z-index 2、opacity 0.6、
+      radius 12px、bgImage url(grain-default.png)
+      原站 CSS：
+        .SPbJba_grain { pointer-events:none; border-radius:inherit;
+                        opacity:.9; mix-blend-mode:overlay;
+                        background-size:256px 256px; position:absolute; inset:0 }
+        .SPbJba_grain:after { background:#ffffff0f; inset:0 }
+        .SPbJba_grainSubtle { opacity:.6 }   ← probe 量到的 0.6 就是這個
+        .WS84WW_grainOverlay { z-index:2; background-image:url(…grain-default.png) }
+
+      ⚠ 原站的顆粒圖是外部 PNG，本 bundle **不引用外部資源**
+        （KNOWN-ISSUES #1 的教訓），改用 SVG feTurbulence 就地產生，
+        `mix-blend-mode: overlay` 與 `background-size: 256px` 照抄。
+
+   2. `.WS84WW_shine` / `.Fzcv4W_shine`
+      probe 量到：box 1320×720、absolute、radius 12px、
+      border 1px solid #FFFFFF @0.08
+      原站 CSS：
+        .Fzcv4W_shine { --shine-beam-length:200px;
+                        border:1px solid var(--color-border-translucent-strong);
+                        pointer-events:none;
+                        mask-image: radial-gradient(ellipse … at var(--mask-x) var(--mask-y),
+                                    #000 0%, #0009 30%, #0003 50%, #0000 70%) }
+        .WS84WW_shine { border-radius: var(--app-radius) }   ← 12px
+
+      **這是「跟著游標走的邊框高光」**：整圈 1px 白 8% 描邊被一個
+      radial-gradient 遮罩切掉，只有游標附近那段亮起來。
+      `--mask-x` / `--mask-y` 由 JS 更新（見 components.bundle.js 的 Shine.bind）。
+   ========================================================== */
+.mp-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: .6;                      /* 原站 .SPbJba_grainSubtle */
+  z-index: 2;                       /* 原站 .WS84WW_grainOverlay */
+  mix-blend-mode: overlay;
+  background-size: 256px 256px;     /* 原站實測 */
+  /* 就地產生的顆粒，取代原站的外部 grain-default.png */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+.mp-grain::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.06);   /* 原站 #ffffff0f */
+}
+
+.mp-shine {
+  --shine-beam-length: 200px;
+  --mask-x: 50%;
+  --mask-y: 50%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid var(--color-border-alpha-strong);   /* 原站實測 #ffffff14 */
+  border-radius: var(--radius-xl);                      /* 原站 --app-radius 12px */
+  -webkit-mask-image: radial-gradient(
+    ellipse var(--shine-beam-length) var(--shine-beam-length)
+    at var(--mask-x) var(--mask-y),
+    #000 0%, rgba(0,0,0,.6) 30%, rgba(0,0,0,.2) 50%, transparent 70%);
+  mask-image: radial-gradient(
+    ellipse var(--shine-beam-length) var(--shine-beam-length)
+    at var(--mask-x) var(--mask-y),
+    #000 0%, rgba(0,0,0,.6) 30%, rgba(0,0,0,.2) 50%, transparent 70%);
+}
+
+/* 兩者都需要一個 position: relative 的宿主 */
+.mp-surface-fx { position: relative; isolation: isolate; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* 高光不再跟著游標，固定在中央 */
+  .mp-shine { --mask-x: 50%; --mask-y: 50%; }
+}
+
+/* ==========================================================
+   CodeBlock
+   ========================================================== */
+.mp-code {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: var(--ring);
+  margin: var(--space-xl) 0;
+}
+.mp-code__bar {
+  display: flex; align-items: center; gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-ink-4-text);
+}
+.mp-code pre {
+  margin: 0;
+  padding: var(--space-lg);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  line-height: var(--text-code-lh);
+  color: var(--color-ink-2);
+}
+.mp-code .k { color: var(--syntax-keyword); }
+.mp-code .s { color: var(--syntax-string); }
+.mp-code .n { color: var(--syntax-number); }
+.mp-code .c { color: var(--syntax-comment); }
+.mp-code .f { color: var(--syntax-func); }
+
+/* ==========================================================
+   List Row —— 高密度資訊列（issue list、任務清單）
+
+   這是 dark-tech 最常見的版面：一行一筆，靠細線分隔。
+   ========================================================== */
+.mp-list {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--ring);
+}
+.mp-row {
+  display: flex; align-items: center; gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-surface);
+  color: var(--color-ink-2);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  transition: background var(--motion-fast);
+}
+.mp-row + .mp-row { border-top: 1px solid var(--color-border); }
+.mp-row:hover { background: var(--color-surface-hi); }
+.mp-row__id {
+  color: var(--color-ink-4-text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  flex: none;
+  min-width: 68px;
+}
+.mp-row__title { color: var(--color-ink); flex: 1; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-row__right { display: flex; align-items: center; gap: var(--space-sm); flex: none; }
+
+/* ==========================================================
+   ⚠ 強調色的使用界線
+
+   ⚠ --accent-lime (#E4F222) 與 --accent-blue (#1C85E8) 是客戶推薦卡的
+      內聯底色，不進介面配色。
+      --accent-pink / --accent-amber 是**程式碼 token 的別名**
+      （--token-keyword / --token-variable）—— 它們本來就在介面裡，
+      但位置固定在程式碼區塊。不要讓任何一個進入按鈕、連結、標籤。
+   ========================================================== */

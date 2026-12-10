@@ -1,0 +1,18 @@
+/* ══════════════════════════════════════════════════════════════
+   Seam Rank — 單一入口
+   拆解自 getbootstrap.com/docs/6.0（Bootstrap v6，MIT），擷取 2026-11-13。
+   風格分類 stacking-ordered —— 第 1 份（新分類）。
+
+   > 疊層序是兩段有名字的階梯：元件內的個位數決定「共用的那條框線歸誰」，
+   > 1000 起的一段決定「誰浮在誰上面」，中間的空檔保證兩段永遠不打架。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css       原站 --bs-* 色階（computed 解析後的 oklch）
+   2. tokens/scale.css        系統字堆疊、控制項尺寸、邊框寬
+   3. tokens/stack.css        🔴 本份識別度：兩段式 z-index token
+   4. components/layout.css   InputGroup／ButtonGroup／Pagination／Menu／Sticky／Toast
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/stack.css");
+@import url("components/layout.css");

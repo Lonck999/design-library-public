@@ -1,0 +1,208 @@
+/* ══════════════════════════════════════════════════════════════
+   Paint Budget — 基礎元素與版面（不碰 containment）
+   拆解自 csswizardry.com，擷取 2026-10-13。
+   ══════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* 🔴 不設 html font-size。原站是預設 16px，而就算不是也不該照抄 ——
+      那會讓使用者搬 token 時所有 rem 憑空縮放，並覆蓋瀏覽器字級偏好
+      （capline-trim 與 contrast-yield 兩份的同一條教訓）。 */
+html {
+  color-scheme: light;
+  background-color: var(--pb-page);
+}
+
+body {
+  margin: 0;
+  font-family: var(--pb-font);
+  font-size: var(--pb-text-body);
+  line-height: var(--pb-lh);
+  font-weight: var(--pb-weight-body);
+  color: var(--pb-ink);
+  background-color: var(--pb-page);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ── 標題 ───────────────────────────────────────────────────
+   🔴 全部字重 300（實測），不是漏填。這個站的標題靠**字級與留白**
+      建立層級，不靠粗體 —— 所以把它們改成 600 會讓整個版面變成
+      另一個站（而 token 數字仍然「正確」，G-7 的形狀）。 */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 var(--pb-space);
+  font-weight: var(--pb-weight-light);
+  line-height: var(--pb-lh-tight);
+  color: var(--pb-brand-ink);
+}
+
+h1 { font-size: var(--pb-text-h1); }
+/* ⚠️ h2 (22px) 比 h3 (24px) 小是實測值，忠實保留。見 scale.css 註解。 */
+h2 { font-size: var(--pb-text-h2); line-height: var(--pb-lh); }
+h3 { font-size: var(--pb-text-h3); }
+h4 { font-size: var(--pb-text-h4); line-height: var(--pb-lh); }
+
+/* 副標題用墨色不用品牌紅（原站 --color-heading-sub: #333） */
+.pb-heading-sub { color: var(--pb-ink); }
+
+/* ── RWD：h1 三階（實測有效斷點只有兩個） ────────────────────
+   responsive.json 的 effectiveBreakpoints：
+     720px  h1 24px → 48px
+     1024px h1 48px → 72px
+   🔴 原站 CSS 裡有四個 media query（720/1024/1380/max-479），
+      但 1380 與 max-479 **沒有造成任何量到的版面改變** ——
+      所以本份只做兩個斷點。多做的那兩個會是我憑 CSS 推的，不是量到的。
+   ⚠️ 用 min-width 不用 max-width（原站主要是 min-width，48 條規則）。*/
+h1 { font-size: 24px; }
+@media (min-width: 45em)   { h1 { font-size: 48px; } }
+@media (min-width: 64em)   { h1 { font-size: var(--pb-text-h1); } }
+
+/* ── 文字 ─────────────────────────────────────────────────── */
+p, ul, ol, dl, blockquote, pre, table, figure {
+  margin: 0 0 var(--pb-space);
+}
+
+ul, ol { padding-left: var(--pb-space); }
+li { line-height: var(--pb-lh); }
+
+a {
+  color: var(--pb-brand-ink);
+  text-decoration: none;
+}
+/* 🔴 hover/focus 才加底線（原站實測 a:hover,a:active,a:focus 加 underline）。
+   ⚠️ 不提供 `text-decoration: none` 的連結變體 —— 顏色是唯一區分時，
+      色盲使用者分不出連結與內文（contrast-yield 的同一條判準）。
+      本份的做法是靜止態用顏色、互動態加底線，兩層都有。 */
+a:hover, a:active, a:focus { text-decoration: underline; }
+
+blockquote {
+  font-size: var(--pb-text-quote);
+  line-height: var(--pb-lh-quote);
+  font-weight: var(--pb-weight-light);
+  color: var(--pb-muted);
+  margin-left: 0;
+  padding-left: var(--pb-space);
+  border-left: var(--pb-space-tiny) solid var(--pb-brand);
+}
+
+small { font-size: var(--pb-text-small); }
+
+mark {
+  background-color: var(--pb-mark);
+  color: var(--pb-ink);
+  padding: 0 0.2em;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--pb-rule);
+  margin: var(--pb-space-large) 0;
+}
+
+/* ── 程式碼 ────────────────────────────────────────────────── */
+code, kbd, samp {
+  font-family: var(--pb-font-mono);
+  font-size: 1em;
+  font-weight: var(--pb-weight-bold);
+  color: var(--pb-code);
+}
+
+pre {
+  background-color: var(--pb-pre-bg);
+  color: var(--pb-pre-ink);
+  padding: var(--pb-space);
+  overflow-x: auto;
+  border-radius: var(--pb-radius-ui);
+}
+pre code { color: inherit; font-weight: var(--pb-weight-body); }
+
+/* 🔴 連結裡的 code 要繼承連結色並一起加底線（原站有這條規則，
+      而它常被漏掉 —— 結果是連結裡的 code 看起來不像連結）。 */
+a code, a kbd, a samp { color: inherit; }
+a:hover code, a:focus code { text-decoration: underline; }
+
+/* ── 圖 ───────────────────────────────────────────────────── */
+img, picture, video, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ── 焦點 ─────────────────────────────────────────────────── */
+/* 🔴 用 outline 不用 box-shadow：box-shadow 在 forced-colors 下
+      會被整個移除（規格要求，陰影屬裝飾性顏色），於是高對比模式下
+      鍵盤使用者完全沒有焦點指示 —— 而一般模式下看不出來
+      （contrast-yield 與 nhs-forced 兩份都踩過）。 */
+:focus-visible {
+  outline: var(--pb-focus-width) solid var(--pb-focus);
+  outline-offset: var(--pb-focus-offset);
+}
+
+/* ── 版面 ─────────────────────────────────────────────────── */
+.pb-container {
+  max-width: var(--pb-container);
+  margin-inline: auto;
+  padding-inline: var(--pb-space);
+}
+
+.pb-measure { max-width: var(--pb-measure); }
+
+/* 區塊帶：原站的 `.band` —— 本維度最主要的載體 */
+.pb-band {
+  padding-block: var(--pb-space-large);
+}
+.pb-band--tint      { background-color: var(--pb-tint); }
+.pb-band--highlight { background-color: var(--pb-highlight); }
+.pb-band--dark      { background-color: var(--pb-dark); color: var(--pb-on-dark); }
+.pb-band--dark h1,
+.pb-band--dark h2,
+.pb-band--dark h3,
+.pb-band--dark h4 { color: var(--pb-on-dark); }
+.pb-band--dark a  { color: var(--pb-on-dark); text-decoration: underline; }
+
+/* 🔴 深色帶在高對比下靠邊框存活：一般模式下它的邊框與底色同色＝隱形，
+      forced-colors 下底色被換掉而邊框變成 CanvasText ＝ 看得見。
+      （nhs-forced 的「同一個形狀換一支筆畫」做法。） */
+.pb-band--dark { border-block: 1px solid var(--pb-dark); }
+@media (forced-colors: active) {
+  .pb-band--dark { border-block-color: CanvasText; }
+}
+
+/* 簡易兩欄（原站 .layout__item 的 lap-and-up-one-half） */
+.pb-grid {
+  display: grid;
+  gap: var(--pb-space);
+}
+@media (min-width: 45em) {
+  .pb-grid--halves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pb-grid--thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* 🔴 grid 項目一律 min-width: 0。預設 `auto` 會被內容撐開 ——
+      長程式碼或長網址會把整欄推爆而且 `overflow` 設了也沒用。 */
+.pb-grid > * { min-width: 0; }
+
+/* 視覺隱藏但可被輔助技術讀到 */
+.pb-visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 跳到主要內容 */
+.pb-skip {
+  position: absolute;
+  top: 0; left: var(--pb-space);
+  transform: translateY(-120%);
+  z-index: 10;
+  padding: var(--pb-space-small) var(--pb-space);
+  background-color: var(--pb-highlight);
+  color: var(--pb-brand-ink);
+  border: 2px solid var(--pb-brand-ink);
+  border-radius: 0 0 var(--pb-radius-ui) var(--pb-radius-ui);
+  transition: transform var(--pb-dur) var(--pb-ease);
+}
+.pb-skip:focus { transform: none; }

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press Ledger — Console</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  /* 僅此頁的版面樣式 */
+  .app-header {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;                       /* 實測原站 header 高 70px */
+    padding: 0 var(--pl-space-inset-page-chrome);
+    background: var(--pl-bg-inverse);
+    color: var(--pl-text-inverse);
+    gap: var(--pl-space-gap-action-to-action);
+  }
+  .app-brand { font-weight: var(--pl-weight-bold); letter-spacing: 0.02em; }
+  .app-body {
+    display: grid; grid-template-columns: 1fr;
+    gap: var(--pl-space-gap-group-to-group-h-default);
+    max-width: var(--pl-container-max);
+    margin: 0 auto;
+    padding: var(--pl-space-inset-page-chrome);
+  }
+  /* 實測 effectiveBreakpoints：1200 才讓出側欄，側欄固定 254px */
+  @media (min-width: 1200px) {
+    .app-body { grid-template-columns: var(--pl-sidebar-width) 1fr; }
+  }
+  .app-nav a {
+    display: block;
+    padding: var(--pl-space-control-v-default) var(--pl-space-control-h-default);
+    color: var(--pl-text); text-decoration: none;
+    border-left: 3px solid transparent;
+    font-size: var(--pl-text-body);
+  }
+  .app-nav a:hover { background: var(--pl-bg-raised); }
+  .app-nav a[aria-current="page"] {
+    border-left-color: var(--pl-brand);
+    background: var(--pl-bg-surface);
+    font-weight: var(--pl-weight-bold);
+  }
+  .app-nav__group {
+    font-size: var(--pl-text-xs); text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--pl-text-subtle);
+    padding: var(--pl-space-control-h-default) var(--pl-space-control-h-default) var(--pl-space-gap-text-to-element-compact);
+  }
+  .stat-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: var(--pl-space-gap-group-h);
+  }
+  @media (min-width: 768px) { .stat-grid { grid-template-columns: repeat(4, 1fr); } }
+  .stat {
+    background: var(--pl-bg-surface);
+    border: 1px solid var(--pl-border);
+    padding: var(--pl-space-control-h-default);
+  }
+  .stat__label { font-size: var(--pl-text-xs); color: var(--pl-text-subtle); text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat__value { font-size: var(--pl-text-2xl); font-variant-numeric: tabular-nums; margin-top: var(--pl-space-gap-text-to-element-compact); }
+  .stat__delta { font-size: var(--pl-text-body-sm); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <span class="app-brand">PRESS LEDGER</span>
+  <span class="pl-row">
+    <button type="button" class="pl-btn pl-btn--plain" style="color:inherit"
+      onclick="document.body.classList.toggle('pl-theme-light')">淺色模式</button>
+    <button type="button" class="pl-btn pl-btn--plain" style="color:inherit"
+      onclick="document.getElementById('main').classList.toggle('pl-density-compact')">切換密度</button>
+  </span>
+</header>
+
+<div class="app-body">
+
+  <nav class="app-nav pl-panel" style="align-self:start">
+    <div class="app-nav__group">Observability</div>
+    <a href="#" aria-current="page">Deployments</a>
+    <a href="#">Nodes</a>
+    <a href="#">Alerts</a>
+    <div class="app-nav__group">Billing</div>
+    <a href="#">Invoices</a>
+    <a href="#">Usage</a>
+  </nav>
+
+  <main id="main" class="pl-stack">
+
+    <div>
+      <h1 style="margin-bottom:var(--pl-space-gap-text-to-element-default)">Deployments</h1>
+      <p style="color:var(--pl-text-subtle);margin:0">
+        右上角「切換密度」只在這個容器上加/移除 <code>pl-density-compact</code> —— 沒有任何元件被改動。
+      </p>
+    </div>
+
+    <div class="stat-grid" id="stats"></div>
+
+    <div class="pl-panel">
+      <div id="toolbar"></div>
+      <div id="table"></div>
+      <div id="pager"></div>
+    </div>
+
+    <div class="pl-panel">
+      <div class="pl-panel__header">最近告警</div>
+      <div id="alerts"></div>
+    </div>
+
+  </main>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var PL = window.PressLedger;
+
+  var stats = [
+    ['Total deployments', '1,284', '+12', 'up'],
+    ['Healthy', '1,201', '+8', 'up'],
+    ['Degraded', '68', '-3', 'down'],
+    ['Failed', '15', '+7', 'down']
+  ];
+  document.getElementById('stats').innerHTML = stats.map(function (s) {
+    return '<div class="stat">' +
+      '<div class="stat__label">' + s[0] + '</div>' +
+      '<div class="stat__value">' + s[1] + '</div>' +
+      '<div class="stat__delta pl-num--' + s[3] + '">' + s[2] + ' vs 昨日</div>' +
+      '</div>';
+  }).join('');
+
+  document.getElementById('toolbar').innerHTML = PL.Toolbar({
+    title: 'All environments',
+    actions: [
+      { text: 'Filter', variant: 'plain' },
+      { text: 'Export CSV', variant: 'secondary' },
+      { text: 'Deploy', variant: 'primary' }
+    ]
+  });
+
+  document.getElementById('table').innerHTML = PL.Table({
+    columns: [
+      { label: 'Service', sort: 'ascending' },
+      { label: 'Env' },
+      { label: 'Status' },
+      { label: 'Replicas', numeric: true },
+      { label: 'Requests / min', numeric: true, sort: true },
+      { label: 'p99', numeric: true },
+      { label: 'Updated' }
+    ],
+    rows: [
+      ['checkout-web',   'prod',    { text: 'Running',  status: 'success' }, '12', '84,102',  '128 ms',  '2 min ago'],
+      ['checkout-web',   'staging', { text: 'Running',  status: 'success' }, '3',  '1,204',   '96 ms',   '18 min ago'],
+      ['ledger-api',     'prod',    { text: 'Updating', status: 'info' },    '8',  '42,880',  '211 ms',  '1 hr ago'],
+      ['ledger-api',     'staging', { text: 'Degraded', status: 'warning' }, '2',  '308',     '1,904 ms','4 hr ago'],
+      ['report-worker',  'prod',    { text: 'Failed',   status: 'danger' },  '0',  '0',       '—',       '6 hr ago'],
+      ['search-index',   'prod',    { text: 'Running',  status: 'success' }, '24', '128,441', '73 ms',   '9 hr ago'],
+      ['notification-fn','prod',    { text: 'Running',  status: 'success' }, '6',  '9,003',   '44 ms',   '1 day ago']
+    ],
+    striped: true, sticky: false
+  });
+
+  document.getElementById('pager').innerHTML =
+    PL.Pagination({ page: 1, total: 6, info: '1–7 of 43' });
+
+  document.getElementById('alerts').innerHTML = PL.Table({
+    columns: [{ label: 'Severity' }, { label: 'Message' }, { label: 'Age', numeric: true }],
+    rows: [
+      [{ text: 'Critical', status: 'danger' },  'report-worker has 0 healthy replicas', '6h'],
+      [{ text: 'Warning',  status: 'warning' }, 'ledger-api p99 above 1s for 30 min',   '4h'],
+      [{ text: 'Info',     status: 'info' },    'ledger-api rollout in progress',        '1h']
+    ]
+  });
+})();
+</script>
+</body>
+</html>

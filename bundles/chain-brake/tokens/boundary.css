@@ -1,0 +1,341 @@
+/* ══════════════════════════════════════════════════════════════
+   Chain Brake — 🔴 本份 bundle 的識別度在這個檔案裡
+   拆解自 heroui.com（HeroUI v3 官方文件站），擷取 2026-10-10。
+   風格分類 scroll-boundary —— 第 1 份（1/2）
+
+   > 捲到底之後誰接手、捲軸出現時版面會不會跳 ——
+   > 這兩件事由 CSS 宣告，不是用 JS 攔事件。
+
+   ══════════════════════════════════════════════════════════════
+   這個維度在問什麼（與五份既有「捲動」bundle 的分界，G-22）
+   ══════════════════════════════════════════════════════════════
+
+   全庫已有五份碰捲動，但問的都不是「邊界」：
+
+   | bundle | 問的是 |
+   |---|---|
+   | `snap-compass`     | 捲動**落在哪個點**（scroll-snap 對齊） |
+   | `agent-reel`       | 動畫**進度綁捲動位置**（scroll-driven） |
+   | `relay-passage`    | 換頁時的**連續性**（view-transition） |
+   | `transit-sequence` | 多段**時間軸編排**（scroll-timeline） |
+   | `scroll-cinema`    | 捲動當**播放頭**（scroll-linked） |
+
+   🔴 本維度問的是**捲動容器的邊界行為**：
+      捲到盡頭之後那個手勢給誰、捲軸出現時版面要不要讓位。
+      那是「邊界與守恆」，不是「位置與進度」。
+
+   實測佐證 —— 🔴 **第一版的數字是錯的，這裡是修正後的**：
+
+   `python3 scripts/_cb-truecount-2026-10-10.py`
+   （剝 CSS 註解 ＋ 排除 `unset` 等展開值 ＋ 把本 bundle 自己扣掉）
+
+        軸                      其他bundle   其他capture   heroui
+        ① overscroll-behavior        7           88         11
+        ② overflow-anchor            0            5          0
+        ③ scrollbar-gutter           2           12         22
+
+      對照組 `line-height` 522 / `border-radius` 561（證明尺沒壞）。
+
+   ⚠️ `_gap2-2026-10-08.sh` 報 ① 是 **bundle=0**，那是它的 pattern
+      沒有含長手形式（`-x` / `-y` / `-inline`）。真實是 **7 處**，
+      散在 agent-reel 1 / pointer-branch 3 / radix-input 2 / snap-compass 2。
+
+   🔴 **所以立足點不是「沒人用過」，是「在那些 bundle 裡是配角，在這裡是主題」**：
+      那 7 處每份 1~3 個、單點、是別的維度的配套軸；
+      本份是 **11 個元件選擇器同一個值 ＋ 22 處 scrollbar-gutter ＋ token 收斂**。
+      ⚠️ 這個理由比「bundle=0」弱，但它是真的 —— 寫弱的真話，不寫強的假話。
+
+   ══════════════════════════════════════════════════════════════
+   原站實測（全部可重跑）
+   ══════════════════════════════════════════════════════════════
+
+   靜態：`python3 scripts/_cb-rules-2026-10-10.py chain-brake`
+   活體：`node scripts/_cb-src-2026-10-10.mjs --url <原站頁面>`
+
+   🔴 **這是一整套系統，不是單處 hack** —— 判準是「用在幾個元件上」：
+
+      `overscroll-behavior: contain`  **11 條宣告 / 11 個相異選擇器**
+        .dropdown__popover        .color-picker__popover
+        .date-picker__popover     .date-range-picker__popover
+        .alert-dialog__body       .drawer__body
+        .modal__body--scroll-inside
+        .combo-box__popover       .select__popover
+        .autocomplete__popover    .overscroll-contain（utility）
+
+      `scrollbar-gutter`             **22 條宣告 / 22 個相異選擇器**
+      `scrollbar-width`              25 條 / 24 個
+      `scrollbar-color`              24 條 / 24 個
+
+   🔴 **而且它真的有效** —— 不是「宣告了但元素不可捲」：
+      在 `/en/docs/react/components/drawer` 開真瀏覽器量 computed，
+      `.drawer__body` 那個元素 `overscroll-behavior: contain`
+      且 `scrollHeight/clientHeight = 2856/665` ⇒ **確實是可捲容器**。
+
+      ⚠️ 這個區分是必要的：`overscroll-behavior` 寫在不可捲的元素上
+         **完全沒有效果**（捲動鏈根本不經過它），而靜態 grep 看不出差別。
+
+   ⚠️ **量測器的 bug 要記一筆**（G-71／G-156）：
+      第一版 `_cb-src` 把 `overflow-clip-margin` 的預設值寫成 `0px`，
+      但對 replaced element（`<svg>` / `<img>`）UA 樣式表就是 `content-box`
+      ⇒ 121 個 svg/img 全被判成「非預設」⇒ 輸出「121 個命中、0 個可捲」。
+      🔴 那是一個**關於原站的錯誤結論**（「宣告一堆但全沒效果」），
+         而且數字很具體所以很有說服力。已修，見該檔註解。
+
+   ══════════════════════════════════════════════════════════════
+   🔴 誠實的空洞：原站 `overflow-anchor` 是 0 處
+   ══════════════════════════════════════════════════════════════
+
+   本維度的軸②（閱讀位置錨定）**原站完全沒有用**。
+   `overflow-anchor` 在原站 916KB CSS 裡出現 **0 次**。
+
+   ⚠️ 🔴 **而且全庫也幾乎沒人用** —— 剝 CSS 註解、排除 `unset` 之後，
+      其他 72 份 capture 的有效宣告只有 **5 處**
+      （`patternfly` 3 / `vercel` 1 / `arena` 1，**全部是 `none`**）。
+
+      我第一版寫「`_gap2` 量到 capture 側 61 處、是最大的缺口，
+      集中在 gwern-net / primer / daisy-anchor」——**整句都是錯的**：
+        · 61 是**含 `unset` 的原始命中數**（G-20 明訂展開值要排除）
+        · `primer` 的 2 處全是 `overflow-anchor: unset`
+        · `gwern-net` 與 `daisy-anchor` 是 **0 處**
+        · 那三個站名是我從 `_gap2` 輸出**看錯欄位**抄來的
+          （那一行其實是 scroll-padding / scroll-margin 的集中處）
+      🔴 覆查工具：`bash scripts/_cb-anchor-recheck-2026-10-10.sh`
+
+   ⇒ 這條軸其實是 G-170 警告的形狀：「規格存在、瀏覽器支援、生態還沒用」。
+
+   🔴 **所以本 bundle 不假裝有軸②。** 下方 `.cb-feed` 是本 bundle
+      自己為了讓這條軸「可被示範」而寫的最小實作，
+      **並且明確標示它不是從原站拆下來的** ——
+      它留在維度定義裡是因為**它問的問題屬於本維度**（邊界與守恆），
+      而不是因為有人在用它。⚠️ 這兩件事不可混為一談。
+
+   ══════════════════════════════════════════════════════════════
+   原站沒做而本 bundle 補上的那一個：`scrollbar-gutter: stable`
+   ══════════════════════════════════════════════════════════════
+
+   🔴 原站 22 條 `scrollbar-gutter` 宣告**全部是 `auto`**，
+      `stable` 這個字在原站 CSS 裡出現 **0 次**。
+
+   原站只做到「把捲軸外觀收斂成 token」，沒有做到
+   「捲軸出現時版面不要橫跳」。本 bundle 把後者做成
+   `[data-cb-scrollbar-gutter="stable"]`（預設不開），
+   理由寫在該規則旁邊 —— 這樣「原站的做法」與
+   「本 bundle 的延伸」在程式碼裡就分得開。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ════════════════════════════════════════════════════════════
+   ① 捲動鏈截斷 —— 核心軸
+   ════════════════════════════════════════════════════════════
+
+   🔴 它取代的是什麼：
+      JS 在 `wheel` / `touchmove` 上 `preventDefault()`。
+      那個做法有三個壞處，而且全部是靜默的：
+        · 會連帶卡住整頁捲動（事件在容器外也被吃掉）
+        · iOS Safari 上 passive listener 讓 preventDefault 無效
+        · 鍵盤捲動（space / PageDown）完全不受它管
+
+   ✅ `overscroll-behavior: contain` 只做一件事：
+      這個容器捲到盡頭之後，**不要把剩下的手勢傳給祖先**。
+      容器內部的捲動完全正常，鍵盤也正常。 */
+
+.cb-scroll-contain,
+[data-cb-boundary="contain"] {
+  overflow: auto;
+  /* 🔴 contain 不是 none：
+       contain —— 截斷捲動鏈，但**保留**瀏覽器的 overscroll 效果
+                  （Android 的下拉更新、macOS 的橡皮筋）
+       none    —— 連那些效果一起關掉
+     原站 11 處**全部用 contain**，一處 none 都沒有 ⇒ 照抄。
+     ⚠️ 兩者在桌機看起來一模一樣，差別只在觸控裝置上，
+        所以「選錯了」在開發機上完全看不出來。 */
+  overscroll-behavior: contain;
+}
+
+/* 單軸版本：橫向輪播只截橫向，縱向仍要能帶動整頁 */
+.cb-scroll-contain-x { overflow-x: auto; overscroll-behavior-x: contain; }
+.cb-scroll-contain-y { overflow-y: auto; overscroll-behavior-y: contain; }
+
+/* ════════════════════════════════════════════════════════════
+   ② 閱讀位置錨定 —— 核心軸
+   ⚠️ 原站 0 處，本段是本 bundle 自己的最小實作（見檔頭）
+   ════════════════════════════════════════════════════════════
+
+   🔴 它取代的是什麼：
+      「存 scrollTop → 內容插入 → 還原 scrollTop」這套 JS 補償。
+      那個做法的問題是它**永遠慢一帧**：插入與還原之間畫面已經跳過了。
+
+   ✅ `overflow-anchor` 是 UA 的自動錨定（預設就開著）。
+      要宣告它的時機其實是**關掉**它 ——
+      所以 `.cb-feed__sentinel { overflow-anchor: none }` 才是重點：
+      那個「載入更多」的 sentinel 不可以被選為錨點，
+      否則內容長出來時瀏覽器會死守著 sentinel 的位置，
+      結果是**新內容往上推、使用者的視線被帶走**。
+
+   ⚠️ 這是本維度最反直覺的一條：**宣告 `none` 才是在使用這個功能**，
+      因為那是在指定「誰不可以當錨」。 */
+
+.cb-feed {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  /* 顯式宣告，雖然與 UA 預設相同 —— 讓「這裡靠錨定維持位置」寫得出來 */
+  overflow-anchor: auto;
+}
+
+/* 🔴 這一行才是機制本身 */
+.cb-feed__sentinel {
+  overflow-anchor: none;
+}
+
+/* ════════════════════════════════════════════════════════════
+   ③ 捲軸算進版面 —— 核心軸
+   ════════════════════════════════════════════════════════════
+
+   🔴 它取代的是什麼：
+      `const w = window.innerWidth - document.documentElement.clientWidth;`
+      然後 `body.style.paddingRight = w + 'px'` ——
+      開 modal 時用來避免版面橫跳的那套 JS。
+
+      那個做法在 overlay scrollbar 的平台（macOS 預設、行動裝置）
+      量到的是 **0**，所以「修好了」的感覺只在 Windows 上成立。
+
+   ✅ 原站的做法：把捲軸外觀收斂成四個 token，22 個元件只讀 token。
+      切主題時換 token，全站跟著換。 */
+
+.cb-scrollbar,
+[data-cb-scrollbar] {
+  scrollbar-gutter: var(--cb-scrollbar-gutter);
+  scrollbar-width: var(--cb-scrollbar-width);
+  scrollbar-color: var(--cb-scrollbar-color);
+}
+
+/* 原站的三個 utility 變體（`[data-scrollbar="thin|default|none"]`）照抄 */
+[data-cb-scrollbar="thin"] {
+  --cb-scrollbar-width: thin;
+  --cb-scrollbar-color: var(--cb-scrollbar-thumb) var(--cb-scrollbar-track);
+}
+[data-cb-scrollbar="default"] {
+  --cb-scrollbar-width: auto;
+  --cb-scrollbar-color: auto;
+}
+[data-cb-scrollbar="none"] {
+  --cb-scrollbar-width: none;
+  --cb-scrollbar-color: auto;
+}
+
+/* 🔴 本 bundle 的延伸，原站沒有（見檔頭）：
+   `stable` 讓捲軸的槽**永遠佔著位置**，於是內容從不可捲變成可捲時
+   版面不會橫跳 16px。
+
+   ⚠️ 代價是**內容不滿一頁時右邊也留著那條空白** ——
+      所以它不該是全域預設，只開在「內容長度會變」的容器上
+      （對話框內文、無限列表、會展開的面板）。
+      原站選擇不開，本 bundle 也預設不開，一致。
+
+   ⚠️ `both-edges` 不提供：它在 LTR 下讓左右各留一條，
+      視覺上是對稱的，但會讓內容區真的少掉兩倍寬度。 */
+[data-cb-scrollbar-gutter="stable"] {
+  --cb-scrollbar-gutter: stable;
+}
+
+/* ════════════════════════════════════════════════════════════
+   ④ 落點補償 —— 配套軸
+   ════════════════════════════════════════════════════════════
+
+   原站實測 4 處 `scroll-padding-block: var(--spacing)`，
+   全在 popover 類元件（dropdown / combo-box / select / autocomplete）。
+
+   🔴 它解的是：鍵盤在清單裡上下移動時，被選中的項目
+      剛好貼在容器邊緣、看起來像「被切掉一半」。
+      `scroll-padding` 讓「捲到可見」的目標區往內縮一點。
+
+   ⚠️ 本 bundle 另外在 `.cb-page` 上給 `scroll-padding-top` ——
+      那是因為本 bundle 的 examples 有 sticky header，
+      不加的話點錨點連結會讓標題躲在 header 底下。
+      **原站的 sticky header 高 56px（實測 probe-pages）**，
+      所以這個值不是我挑的。 */
+
+.cb-page {
+  scroll-padding-top: calc(56px + var(--cb-space-2));
+}
+
+.cb-listbox {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--cb-space-1);
+}
+
+.cb-listbox__option {
+  scroll-margin-block: var(--cb-space-05);
+}
+
+/* ════════════════════════════════════════════════════════════
+   ⑤ 裁切邊界 —— 配套軸
+   ════════════════════════════════════════════════════════════
+
+   🔴 `overflow: clip` 與 `overflow: hidden` 的差別，
+      是本維度裡最容易被當成同義詞的一組：
+
+        hidden —— 內容被裁掉，**但這個元素變成了捲動容器**
+                  （JS 可以 scrollTop 它，而且它會吃掉子孫的
+                   scrollIntoView，造成「版面莫名偏移」）
+        clip   —— 內容被裁掉，**不建立捲動容器**
+
+   ⚠️ 兩者的視覺結果一模一樣，所以選錯永遠不會被看到 ——
+      只會在「某個元素莫名其妙自己捲了一點」時冒出來。
+
+   原站實測 `overflow: clip` 12 處（HeroUI 在 v3 大量改用它）。 */
+
+.cb-clip {
+  overflow: clip;
+  /* 讓裁切邊界外擴一點，給 focus ring 留空間 ——
+     ⚠️ 只有 clip 吃這個屬性，hidden 不吃。 */
+  overflow-clip-margin: var(--cb-space-05);
+}
+
+/* ════════════════════════════════════════════════════════════
+   🔴 捲動邊緣的淡出提示（原站 scroll-shadow，借用兩組 keyframes）
+   ════════════════════════════════════════════════════════════
+
+   原站 27 組 keyframes 裡與本維度有關的兩組：
+   `scroll-shadow-start-fade` / `scroll-shadow-end-fade`。
+
+   ⚠️ 只借這兩組。其餘 25 組（progress-bar-indeterminate、float-stars、
+      shine、scrolling-banner…）屬於別的維度，搬進來會稀釋識別度
+      （G-88／G-90）。extract 說「27 組務必寫進特徵 CSS」——
+      **未照辦，理由就是這一條。**
+
+   🔴 這裡用 `mask-image` 而不是疊一層漸層 div：
+      疊 div 的話那層 div 會蓋住捲軸、吃掉點擊，
+      而且在 `scrollbar-gutter: stable` 開著時位置會對不上。 */
+
+@keyframes cb-scroll-shadow-start {
+  from { mask-position: 0 -100%; }
+  to   { mask-position: 0 0; }
+}
+
+@keyframes cb-scroll-shadow-end {
+  from { mask-position: 0 100%; }
+  to   { mask-position: 0 0; }
+}
+
+.cb-scroll-shadow {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: var(--cb-scrollbar-gutter);
+  scrollbar-width: var(--cb-scrollbar-width);
+  scrollbar-color: var(--cb-scrollbar-color);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 var(--cb-space-5),
+    #000 calc(100% - var(--cb-space-5)),
+    transparent 100%
+  );
+  animation: cb-scroll-shadow-start var(--cb-dur-slow) var(--cb-ease);
+}
+
+/* 原站的 hide-scrollbar 變體：遮住捲軸但**保留**邊界行為 */
+.cb-scroll-shadow--hide-scrollbar {
+  --cb-scrollbar-width: none;
+  --cb-scrollbar-gutter: auto;
+}

@@ -1,0 +1,29 @@
+/* Edge Swap — 字級、尺寸、字族（apple.com/ae-ar computed，擷取 2026-11-23）
+   字型不內嵌（.no-webfonts）：SF Pro／SF Pro AR 是 Apple 專有字型，退到原站自己的後備鏈＋系統阿拉伯字。 */
+:root {
+  --es-font: "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --es-font-display: "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* 阿拉伯文：原站 "SF Pro AR Text", "SF Pro Gulf" 之後接拉丁後備；本機沒有 SF Pro AR ⇒ 插系統阿拉伯字 */
+  --es-font-ar: "SF Pro AR Text", "SF Pro Gulf", "Geeza Pro", "Noto Sans Arabic", "Segoe UI", Tahoma, "Helvetica Neue", Arial, sans-serif;
+  --es-font-ar-display: "SF Pro AR Display", "SF Pro Gulf", "Geeza Pro", "Noto Sans Arabic", "Segoe UI", Tahoma, "Helvetica Neue", Arial, sans-serif;
+  --es-font-zh: "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+
+  --es-body: 17px;      --es-body-lh: 25px;     /* body computed 17/25 */
+  --es-hero: 56px;      --es-hero-lh: 60px;     /* main h2 56/60 600 */
+  --es-sub: 28px;       --es-sub-lh: 32px;      /* main p 28/32 400 */
+  --es-tile-h: 40px;    --es-tile-h-lh: 44px;   /* main h3 40/44 600 */
+  --es-nav: 12px;                               /* #globalnav .globalnav-link 12px／line-height 1 */
+  --es-small: 12px;                             /* #ac-globalfooter 12px */
+  --es-track-latin-nav: -.01em;                 /* 原站拉丁導覽 letter-spacing -0.01em */
+
+  --es-nav-h: 44px;
+  --es-nav-pad: 22px;          /* .globalnav-content padding-inline: max(22px, safe-area) */
+  --es-content: 1024px;        /* draft containerMaxWidth */
+  --es-pill-pad: 11px 21px;    /* .button computed */
+  --es-pill-radius: 980px;
+  --es-dot-size: 8px;          /* --sk-dotnav-size */
+  --es-dot-gap: 8px;           /* --sk-dotnav-margin-inline */
+  --es-nudge: 4px;             /* chevron hover 位移（原站 translate(calc(-4px * factor)) 那一階） */
+  --es-ease: cubic-bezier(.4, 0, .6, 1);   /* 原站 globalnav transition */
+  --es-gap: 12px;              /* tile 之間 */
+}

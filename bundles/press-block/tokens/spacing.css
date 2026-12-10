@@ -1,0 +1,121 @@
+/* ==========================================================
+   Press Block — Spacing、圓角、陰影
+
+   🔴 本檔是整套系統最重要的一份。
+
+   neo-brutalism 的識別度不在配色，在於**位移量與陰影量是同一個數字**：
+
+     --box-shadow-x:          4px
+     --box-shadow-y:          4px
+     --reverse-box-shadow-x: -4px
+     --reverse-box-shadow-y: -4px
+     --shadow: var(--box-shadow-x) var(--box-shadow-y) 0px 0px var(--border);
+
+   原站把這四個變數同時餵給 **陰影偏移** 與 **hover 位移**
+   （實測 styles.css 有 .hover\:translate-x-boxShadowX 這種類別名，
+     直接讀 var(--box-shadow-x)）。
+
+   效果：hover 時元件往右下移動 4px，剛好**壓進自己的陰影裡**，
+   同時 shadow 設為 none —— 視覺上像實體按鍵被按下去。
+   這是零模糊、零透明度的「物理感」，跟 Material 的柔性陰影完全相反。
+
+   ⚠ 所以 4px 這個數字改了要**四個一起改**，
+     否則按下去會對不齊，露出殘影。
+
+   ── 來源 ──────────────────────────────────────────────────
+   變數定義為 captures/neobrutalism/styles.css 的 :root 原文；
+   間距尺標為 computed.json 實測（base 4，信心 0.77）；
+   圓角為實測（base 5，信心 1.00，只有 0 與 5 兩階 + pill）。
+   ========================================================== */
+
+:root {
+  /* ---------- 🔴 陰影／位移的共用量（原站原文） ---------- */
+  --box-shadow-x:  4px;
+  --box-shadow-y:  4px;
+  --reverse-box-shadow-x: -4px;
+  --reverse-box-shadow-y: -4px;
+
+  /* 硬邊陰影：模糊 0、擴散 0、顏色直接讀 --border（純黑）
+     實測 computed.json shadows：「rgb(0,0,0) 4px 4px 0px 0px」 */
+  --shadow: var(--box-shadow-x) var(--box-shadow-y) 0px 0px var(--border);
+
+  /* ---------- 圓角（實測 base 5，信心 1.00） ---------- */
+  --border-radius: 5px;
+  --radius-base: var(--border-radius);
+  --radius-none: 0px;
+  --radius-pill: 9999px;   /* 實測存在少數 pill 元件（頭像、tag） */
+
+  /* ---------- 邊框寬度 ----------
+     ⚠ 實測 computed.json：14 顆按鈕**全部**是 2px，沒有 1px 也沒有 3px。
+     2px 是這套系統的下限 —— 1px 會讓它看起來像一般 UI。 */
+  --border-width: 2px;
+
+  /* ---------- 間距尺標（實測 base 4） ----------
+     computed.json 實測階梯：4, 6, 8, 10, 12, 16, 20, 24, 40, 50 */
+  --space-1:  4px;
+  --space-2:  6px;
+  --space-3:  8px;
+  --space-4:  10px;
+  --space-5:  12px;
+  --space-6:  16px;
+  --space-7:  20px;
+  --space-8:  24px;
+  --space-9:  40px;
+  --space-10: 50px;
+
+  /* 容器寬（實測 containerMaxWidth 1300） */
+  --container-max: 1300px;
+
+  /* ---------- 轉場（原站原文實測） ----------
+     實測 transitions：all 0.15s cubic-bezier(.4,0,.2,1)
+     以及 transform/translate/scale/rotate 0.2s 同曲線。
+     ⚠ 時間很短是刻意的 —— 硬陰影配長轉場會變得軟綿綿。 */
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --dur-fast: .15s;
+  --dur-base: .2s;
+}
+
+/* ==========================================================
+   🔴 招牌互動：press（按下去）
+
+   原站是用 Tailwind 類別組合出來的，本 bundle 收斂成一個 class。
+   實測對應的原站類別：
+     hover:translate-x-boxShadowX  hover:translate-y-boxShadowY
+     hover:shadow-none
+   ========================================================== */
+.press {
+  box-shadow: var(--shadow);
+  transition: translate var(--dur-base) var(--ease),
+              box-shadow var(--dur-base) var(--ease);
+}
+.press:hover {
+  /* 往右下移動「剛好一個陰影的量」，同時收掉陰影 */
+  translate: var(--box-shadow-x) var(--box-shadow-y);
+  box-shadow: none;
+}
+.press:active {
+  translate: var(--box-shadow-x) var(--box-shadow-y);
+  box-shadow: none;
+}
+
+/* 反向變體：hover 時往左上「浮起來」，陰影加倍。
+   用 --reverse-* 那組變數，原站也有（hover:translate-x-reverseBoxShadowX）。 */
+.press-lift {
+  box-shadow: var(--shadow);
+  transition: translate var(--dur-base) var(--ease),
+              box-shadow var(--dur-base) var(--ease);
+}
+.press-lift:hover {
+  translate: var(--reverse-box-shadow-x) var(--reverse-box-shadow-y);
+  box-shadow: calc(var(--box-shadow-x) * 2) calc(var(--box-shadow-y) * 2) 0px 0px var(--border);
+}
+
+/* ⚠ 原站有 prefers-reduced-motion 支援，本 bundle 一併保留。
+   位移動畫對前庭敏感的使用者不友善，關掉位移只留顏色變化。 */
+@media (prefers-reduced-motion: reduce) {
+  .press, .press-lift, .press:hover, .press-lift:hover {
+    translate: none;
+    transition: none;
+  }
+  .press:hover { box-shadow: var(--shadow); }
+}

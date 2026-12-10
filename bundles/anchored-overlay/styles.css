@@ -1,0 +1,77 @@
+/* ============================================================
+   Anchored Overlay — 主入口
+   浮層定位由「錨定關係」而非座標算出的設計系統
+
+   拆解自 https://api.example.com/（GitHub Primer，2026-09-22 擷取）
+   風格分類：anchored-overlay（Library 第 1 份，第 21 類）
+
+   ============================================================
+   🔴 這份拆的是什麼、不是什麼（G-27，最重要的一段）
+
+   拆的是：Primer **出貨 CSS 裡**那道完整的錨定定位階梯。
+   不是：  「Primer 的選單在線上就是這樣飛的」。
+
+   實測（scripts/_pr-find-anchor-page.mjs，可重跑）：
+   打開 5 個元件頁、把所有 button / summary / [aria-haspopup] 點過一輪，
+   再量每個元素的 computed 值 ——
+
+       anchor-name producers     = 0（5 頁全部）
+       position-anchor consumers = 0（5 頁全部）
+       :popover-open             = 1（popover 確實在跑）
+
+   線上走的是 JS 算座標塞 --left/--top 的舊路，
+   錨定路徑被 [data-anchor-position] 屬性開關擋著。
+
+   對照組 anchor-tool.com 實測 producers=2 / consumers=2 ——
+   機制本身可用，是 Primer 還沒切過去。
+
+   ============================================================
+   🔴 為什麼收這一份（G-19 / G-25：先量再選）
+
+   20 類配額全滿時，改問「表達手法上缺什麼」，答案要是可重跑的數字。
+
+       scripts/_gap-2026-09-20.sh（45 個 bundle）
+           anchor-name / position-anchor / position-area  → bundles 全 0
+           @position-try / :popover-open / @starting-style → bundles 全 0
+       庫目前的替代手法
+           position:absolute 58 處 / position:fixed 22 處 / z-index 64 處
+
+   ⚠ captures 側那些「17 站有 anchor-name」大部分是假陽性
+     （all: unset 展開值），實際只有 3 站真的寫了具名錨 ——
+     但 bundles 側的 0 是乾淨的 0，結論不變。
+
+   ============================================================
+   🔴 四層降級階梯（核心特徵，細節見 components/overlay.css）
+
+       ① 貼邊     left: anchor(left)
+       ② 翻面     position-try-fallbacks: flip-inline, flip-block
+       ③ 具名退路 @position-try --ao-fit-block-top 等 6 個
+       ④ 硬指定   top: var(--ao-top-override, anchor(top))
+
+   ② 與 ③ 是不同性質的補救：flip-* 換方向，--fit-block-* 留原地撐滿。
+   別在同一個元件上混用。
+
+   ============================================================
+   🔴 anchor-name 與 position-anchor 必須成對
+
+   只寫一半不會報錯，浮層安靜地退回一般絕對定位 ——
+   看起來只是「位置怪怪的」，沒有任何訊號。
+
+   ============================================================
+   🔴 可變字型預設 wght 是 200 不是 400
+
+   Mona Sans 實測 wght 200–900、預設 200。
+   不寫 font-weight 的元素會是細體，不報錯、不 404、截圖只是「比較細」。
+   layout.css 的 body 明確寫了 400，不要拿掉。
+
+   ============================================================
+   載入順序（後面覆蓋前面）
+   ============================================================ */
+
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/fonts.css");
+@import url("components/layout.css");
+@import url("components/components.css");
+@import url("components/overlay.css");
+@import url("components/top-layer.css");

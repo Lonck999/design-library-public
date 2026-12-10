@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" class="lx-dark-auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaTeX Manuscript — On the Silent Failure of Typography</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 只給這一頁的版面骨架，不是 bundle 的一部分 */
+  .site-head {
+    margin-bottom: var(--lx-space-l);
+  }
+  .site-nav {
+    display: flex;
+    gap: var(--lx-space-s);
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: var(--lx-size-small);
+    font-variant-caps: var(--lx-caps-small);
+    letter-spacing: 0.06em;
+    margin-top: var(--lx-space-s);
+  }
+  .site-nav a { text-decoration: none; }
+  .site-nav a:hover { text-decoration: underline; }
+  .site-foot {
+    margin-top: var(--lx-space-2xl);
+    padding-top: var(--lx-space-xs);
+    border-top: var(--lx-rule-w-thin) solid var(--lx-rule-faint);
+    font-size: var(--lx-size-small);
+    color: var(--lx-ink-faint);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<a class="lx-skip" href="#main">Skip to content</a>
+
+<div class="lx-page">
+
+  <header class="site-head">
+    <h1 class="lx-title">On the Silent Failure of Typography</h1>
+    <p class="lx-author">Lonck &amp; Design Library</p>
+    <p class="lx-date">Extracted 2026&#8211;09&#8211;21</p>
+    <nav class="site-nav lx-noprint">
+      <a class="lx-link" href="#main">Article</a>
+      <a class="lx-link" href="ui-kit.html">UI Kit</a>
+      <a class="lx-link" href="#tables">Tables</a>
+      <a class="lx-link" href="#bib">References</a>
+    </nav>
+  </header>
+
+  <section class="lx-abstract">
+    <h2>Abstract</h2>
+    <p>A typographic system fails quietly. When a colour is wrong you see it the
+    moment the page loads. When an OpenType feature is missing, the page looks
+    entirely normal &#8212; the numerals are simply ordinary, the small capitals
+    are merely shrunken capitals, the paragraph rhythm is a little loose. There
+    is no error, no red text, nothing whatsoever to tell you what is absent.</p>
+  </section>
+
+  <main id="main" class="lx-prose lx-indent-pars">
+
+    <label class="lx-sidenote-toggle-label" for="sn-1">&#8226;</label>
+    <input type="checkbox" id="sn-1" class="lx-sidenote-toggle">
+    <aside class="lx-sidenote">Every paragraph on this page is set
+    <em>justified</em> with automatic hyphenation. Turn either one off alone and
+    the text gets worse, not better &#8212; they are a matched pair.</aside>
+
+    <p>This document is set the way a LaTeX article is set: the measure is fixed
+    at eighty characters, the text is justified, hyphenation is on, and paragraphs
+    are separated by a first-line indent rather than by vertical space. None of
+    those four decisions is decorative. Each of them exists because a page of
+    continuous prose is read differently from a screen of interface.</p>
+
+    <p>Consider the indent. Its meaning is precisely &#8220;this paragraph
+    continues the argument of the one above it&#8221;. That is why the first
+    paragraph after a heading, a block quotation, or a list is never indented
+    &#8212; it begins something rather than continuing it. The rule is handled
+    entirely by adjacent sibling selectors, so an author never has to remember it.</p>
+
+    <h2>Justification and hyphenation are one decision</h2>
+
+    <label class="lx-sidenote-toggle-label" for="sn-2">&#8226;</label>
+    <input type="checkbox" id="sn-2" class="lx-sidenote-toggle">
+    <aside class="lx-sidenote">Rivers are the pale vertical channels that appear
+    when word spaces on consecutive lines happen to line up. Hyphenation prevents
+    them by allowing the line breaker more places to break.</aside>
+
+    <p>Justified text distributes the slack in a line across its word spaces.
+    When a long word cannot be broken, all of that slack lands in a handful of
+    gaps, and the reader sees rivers running down the column. Hyphenation gives
+    the line breaker more candidate break points, so the slack stays small and
+    evenly distributed. This is why LaTeX documents look calm: the two mechanisms
+    work together, and neither is useful on its own.</p>
+
+    <p>Ragged-right text has the opposite property. Its word spaces are already
+    uniform, so hyphenation buys nothing and merely costs the reader a small
+    interruption at the end of a line. If you turn justification off in this
+    system, turn hyphenation off with it.</p>
+
+    <h2>The feature that was not there</h2>
+
+    <p>The source of this bundle declares small capitals for author names. Its own
+    webfont, however, carries only four OpenType features, and
+    <code class="lx-code">smcp</code> is not among them. The browser therefore
+    synthesises small capitals by shrinking ordinary capitals. The result is
+    visibly wrong to a typographer and completely invisible to a validator: the
+    strokes are too light for the surrounding text and the proportions of the
+    counters are incorrect.</p>
+
+    <p>This is the second time this library has encountered the same failure. The
+    first was a subsetting service that stripped oldstyle figures. Both times the
+    declaration was correct, the font loaded successfully, and nothing reported a
+    problem. The only reliable check is to read the font&#8217;s own glyph
+    substitution table.</p>
+
+    <div class="lx-theorem">A typographic property that can fail without producing
+    an error must be verified against the artefact that implements it, not against
+    the declaration that requests it.</div>
+
+    <div class="lx-proof" title="(sketch)">Suppose a property fails silently.
+    Then by definition no observer of the declaration can distinguish the failing
+    case from the working one. Any verification that reads only the declaration is
+    therefore uninformative, and only an inspection of the implementing artefact
+    can decide the question.</div>
+
+    <div class="lx-definition">A <em>silent failure</em> is a defect whose presence
+    and absence produce identical diagnostic output.</div>
+
+    <h2 id="tables">Tables follow the booktabs rule</h2>
+
+    <label class="lx-sidenote-toggle-label" for="sn-3">&#8226;</label>
+    <input type="checkbox" id="sn-3" class="lx-sidenote-toggle">
+    <aside class="lx-sidenote">Vertical rules make the eye travel along the rules
+    instead of along the data. Three horizontal rules are enough: top, below the
+    header, and bottom.</aside>
+
+    <p>The table below carries no vertical rules and no row striping. Its numerals
+    are lining and tabular, so the columns align on the digit; the surrounding
+    prose uses oldstyle proportional figures, which sit inside a line of text
+    without shouting.</p>
+
+    <table class="lx-table">
+      <caption class="lx-caption">OpenType features present in each source, read
+      directly from the GSUB table.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Source</th>
+          <th scope="col" class="lx-num">Glyphs</th>
+          <th scope="col">smcp</th>
+          <th scope="col">onum</th>
+          <th scope="col">tnum</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Site webfont</td><td class="lx-num">2731</td><td>absent</td><td>absent</td><td>absent</td></tr>
+        <tr><td>Upstream OTF</td><td class="lx-num">2793</td><td>present</td><td>present</td><td>present</td></tr>
+        <tr><td>This bundle</td><td class="lx-num">1781</td><td>present</td><td>present</td><td>present</td></tr>
+      </tbody>
+    </table>
+
+    <p>The numerals in this sentence &#8212; 1781, 2793, 2026 &#8212; are oldstyle,
+    and they rise and fall with the x-height of the surrounding words. The same
+    figures in the table above stand at cap height and occupy identical widths.
+    The font is the same; only one property differs.</p>
+
+    <blockquote class="lx-quote">
+      <p>The typography of a scholarly work should be invisible. If the reader
+      notices the setting, the setting has failed at something.</p>
+      <cite>a paraphrase, offered without attribution</cite>
+    </blockquote>
+
+    <h2>What this system deliberately does not do</h2>
+
+    <p>There are no entrance animations, no scroll-linked effects, and no loading
+    skeletons. The measured source contained zero custom keyframes and zero
+    animation libraries, and adding any would fabricate a characteristic the
+    original does not have. The only motion permitted is state feedback on
+    interactive elements and smooth scrolling when a sidenote is targeted.</p>
+
+    <p>Nor does the system offer a palette. Three values do all the structural
+    work: paper, ink, and rule. Strip the colour away entirely and the document is
+    still unmistakably a manuscript.</p>
+
+    <hr class="lx-asterism">
+
+    <p class="lx-no-indent">Print this page. The sidenotes move into the margin,
+    headings refuse to sit at the foot of a page, code blocks are not split across
+    sheets, and every link prints its destination. A typographic system that
+    collapses on paper only resembles one.</p>
+
+    <h2 id="bib">References</h2>
+
+    <ol class="lx-bibliography">
+      <li>Bringhurst, R. <em>The Elements of Typographic Style</em>. Hartley &amp;
+      Marks, version 4.0. On the measure, the indent, and why they are related.</li>
+      <li>Fear, S. <em>Publication quality tables in LaTeX</em> (the booktabs
+      package documentation). On why vertical rules should be omitted.</li>
+      <li>Knuth, D. E. and Plass, M. F. &#8220;Breaking paragraphs into lines&#8221;,
+      <em>Software: Practice and Experience</em>, volume 11. On why justification
+      and hyphenation are solved together.</li>
+      <li>Libertinus font project, release 7.051. The upstream source of the
+      typefaces used here, licensed under the SIL Open Font License.</li>
+    </ol>
+
+    <section class="lx-footnotes">
+      <ol>
+        <li id="fn-1">The measure here is eighty characters, matching the source.
+        Seventy is more common in books; the wider setting suits technical prose
+        with long identifiers.</li>
+        <li id="fn-2">Libertinus Mono carries no kerning or ligature features. This
+        is correct for a monospaced face and is not a defect.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer class="site-foot lx-noprint">
+    <p class="lx-meta">LaTeX Manuscript &#183; typeset-flow &#183; design-library</p>
+  </footer>
+
+</div>
+
+</body>
+</html>

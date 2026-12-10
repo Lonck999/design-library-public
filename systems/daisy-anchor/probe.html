@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #422AD5;
+  --color-secondary: #F43098;
+  --color-tertiary: #00D3BB;
+  --color-neutral: #09090B;
+  --color-background: #F8F8F8;
+  --color-text: #18181B;
+  --color-ink: #18181B;
+  --color-surface: #FFFFFF;
+  --color-border: #EEEEEE;
+  --color-onPrimary: #E0E7FF;
+  --color-onSecondary: #FFFFFF;
+  --color-overlayBg: #F8F8F8;
+  --color-overlayBorder: #EEEEEE;
+  --color-backdropBg: #000000;
+  --color-muted: #F8F8F8;
+  --color-textMuted: #59595F;
+  --color-link: #422AD5;
+  --color-focus: #422AD5;
+  --color-neutralContent: #E4E4E7;
+  --color-info: #00BAFE;
+  --color-success: #00D390;
+  --color-warning: #FCB700;
+  --color-error: #FF637D;
+  --color-darkBackground: #191E24;
+  --color-darkSurface: #1D232A;
+  --color-darkBorder: #15191E;
+  --color-darkText: #ECF9FF;
+  --color-darkOverlayBg: #191E24;
+  --color-darkPrimary: #605DFF;
+  --rounded-none: 0px;
+  --rounded-s: 2px;
+  --rounded-m: 4px;
+  --rounded-l: 6px;
+  --rounded-xl: 8px;
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 6px;
+  --space-s: 8px;
+  --space-m: 12px;
+  --space-l: 16px;
+  --space-xl: 24px;
+  --space-2xl: 40px;
+  --space-3xl: 48px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #F8F8F8;
+  color: #18181B;
+  font-family: "ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: "Outfit, "Noto Sans JP", "Noto Sans", sans-serif", system-ui, sans-serif; font-size: 36px; font-weight: 800; line-height: 1.11; }
+[data-typo="h2"] { font-family: "Outfit, "Noto Sans JP", "Noto Sans", sans-serif", system-ui, sans-serif; font-size: 24px; font-weight: 700; line-height: 1.33; }
+[data-typo="h3"] { font-family: "Outfit, "Noto Sans JP", "Noto Sans", sans-serif", system-ui, sans-serif; font-size: 20px; font-weight: 700; line-height: 1.4; }
+[data-typo="p"] { font-family: "ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif", system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 1.6; }
+[data-typo="a"] { font-family: "ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif", system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 1.6; }
+[data-typo="li"] { font-family: "ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif", system-ui, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.6; }
+[data-typo="button"] { font-family: "ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif", system-ui, sans-serif; font-size: 14px; font-weight: 600; line-height: 1; }
+[data-typo="body"] { font-family: "ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif", system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 1.6; }
+[data-comp="button"] { background-color: #FFFFFF; color: #18181B; border-radius: 4px; padding: 16px; height: 40px; font-size: 14px; font-family: "ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif", system-ui, sans-serif; font-weight: 600; }
+[data-comp="button-primary"] { background-color: #422AD5; color: #E0E7FF; border-radius: 4px; padding: 16px; height: 40px; font-size: 14px; font-family: "ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif", system-ui, sans-serif; font-weight: 600; }
+[data-comp="card"] { background-color: #FFFFFF; color: #18181B; border-radius: 8px; padding: 16px; }
+[data-comp="panel"] { background-color: #F8F8F8; color: #18181B; border-radius: 8px; padding: 8px; }
+[data-comp="input"] { background-color: #FFFFFF; color: #18181B; border-radius: 4px; padding: 12px; height: 40px; }
+[data-comp="tag"] { background-color: #EEEEEE; color: #18181B; border-radius: 2px; padding: 8px; }
+[data-comp="link"] { color: #422AD5; font-size: 16px; font-family: "ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif", system-ui, sans-serif; font-weight: 400; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+/* ── 按鈕：三層疊加，第一層 inset 是「厚度」的來源 ──
+   🔴 拿掉第一層只會變平貼，不報任何錯（所以寫在這裡而不是靠 token）*/
+.btn, .gds-button, [data-comp="button"], [data-comp="button-primary"] {
+  border: 1px solid #EEEEEE;
+  box-shadow:
+    0 0.5px 0 0.5px rgba(255, 255, 255, 0.06) inset,
+    0 3px 2px -2px rgba(248, 248, 248, 0.3),
+    0 4px 3px -2px rgba(248, 248, 248, 0.3);
+  font-weight: 600;
+  transition: color .2s cubic-bezier(0, 0, .2, 1),
+              background-color .2s cubic-bezier(0, 0, .2, 1),
+              border-color .2s cubic-bezier(0, 0, .2, 1),
+              box-shadow .2s cubic-bezier(0, 0, .2, 1),
+              transform .15s cubic-bezier(.4, 0, .2, 1);
+}
+.btn:hover, [data-comp="button"]:hover { background-color: #F8F8F8; }
+/* 🔴 按下只位移 1px，不動陰影 */
+.btn:active, [data-comp="button"]:active { transform: translateY(1px); }
+.btn:focus-visible, [data-comp="button"]:focus-visible {
+  outline: 2px solid #422AD5;
+  outline-offset: 2px;
+}
+
+/* ── 浮層／面板：與頁面同底色，靠 1px 邊界線＋淡投影分層 ──
+   🔴 拿掉 border 浮層就與頁面融在一起（兩者都是 #F8F8F8）*/
+.panel, [data-comp="panel"], .dialogue, [data-comp="dialogue"] {
+  background-color: #F8F8F8;
+  border: 1px solid #EEEEEE;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .1), 0 1px 2px -1px rgba(0, 0, 0, .1);
+}
+
+/* ── 卡片：表面比頁面亮一階（#FFFFFF on #F8F8F8）＋邊界線 ── */
+.card, [data-comp="card"], .figure, [data-comp="figure"] {
+  background-color: #FFFFFF;
+  border: 1px solid #EEEEEE;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .1), 0 1px 2px -1px rgba(0, 0, 0, .1);
+}
+
+/* ── 斜紋漸層：原站用在示範區底紋 ──
+   實測 repeating-linear-gradient(-45deg, oklch(1 0 0), oklch(1 0 0) 13px,
+   oklch(.98 0 0) 13px, oklch(.98 0 0) 14px) —— 13px/14px 是刻意的窄間距 */
+.figure, [data-comp="figure"] {
+  background-image: repeating-linear-gradient(
+    -45deg, #FFFFFF, #FFFFFF 13px, #F8F8F8 13px, #F8F8F8 14px);
+}
+
+/* ── 輸入框 ── */
+.input, [data-comp="input"] {
+  background-color: #FFFFFF;
+  border: 1px solid #EEEEEE;
+  box-shadow: 0 0.5px 0 0.5px rgba(255, 255, 255, 0.06) inset;
+}
+.input:focus-visible, [data-comp="input"]:focus-visible {
+  outline: 2px solid #422AD5;
+  outline-offset: 2px;
+  border-color: #422AD5;
+}
+
+/* ── 連結 ── */
+.link, [data-comp="link"] {
+  color: #422AD5;
+  border-bottom: 1px solid rgba(66, 42, 213, 0.3);
+  text-decoration: none;
+  transition: border-color .2s cubic-bezier(0, 0, .2, 1);
+}
+.link:hover, [data-comp="link"]:hover { border-bottom-color: #422AD5; }
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#422AD5"></i><b>primary</b><code>#422AD5</code></div>
+<div class="sw"><i style="background:#F43098"></i><b>secondary</b><code>#F43098</code></div>
+<div class="sw"><i style="background:#00D3BB"></i><b>tertiary</b><code>#00D3BB</code></div>
+<div class="sw"><i style="background:#09090B"></i><b>neutral</b><code>#09090B</code></div>
+<div class="sw"><i style="background:#F8F8F8"></i><b>background</b><code>#F8F8F8</code></div>
+<div class="sw"><i style="background:#18181B"></i><b>text</b><code>#18181B</code></div>
+<div class="sw"><i style="background:#18181B"></i><b>ink</b><code>#18181B</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>surface</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#EEEEEE"></i><b>border</b><code>#EEEEEE</code></div>
+<div class="sw"><i style="background:#E0E7FF"></i><b>onPrimary</b><code>#E0E7FF</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>onSecondary</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#F8F8F8"></i><b>overlayBg</b><code>#F8F8F8</code></div>
+<div class="sw"><i style="background:#EEEEEE"></i><b>overlayBorder</b><code>#EEEEEE</code></div>
+<div class="sw"><i style="background:#000000"></i><b>backdropBg</b><code>#000000</code></div>
+<div class="sw"><i style="background:#F8F8F8"></i><b>muted</b><code>#F8F8F8</code></div>
+<div class="sw"><i style="background:#59595F"></i><b>textMuted</b><code>#59595F</code></div>
+<div class="sw"><i style="background:#422AD5"></i><b>link</b><code>#422AD5</code></div>
+<div class="sw"><i style="background:#422AD5"></i><b>focus</b><code>#422AD5</code></div>
+<div class="sw"><i style="background:#E4E4E7"></i><b>neutralContent</b><code>#E4E4E7</code></div>
+<div class="sw"><i style="background:#00BAFE"></i><b>info</b><code>#00BAFE</code></div>
+<div class="sw"><i style="background:#00D390"></i><b>success</b><code>#00D390</code></div>
+<div class="sw"><i style="background:#FCB700"></i><b>warning</b><code>#FCB700</code></div>
+<div class="sw"><i style="background:#FF637D"></i><b>error</b><code>#FF637D</code></div>
+<div class="sw"><i style="background:#191E24"></i><b>darkBackground</b><code>#191E24</code></div>
+<div class="sw"><i style="background:#1D232A"></i><b>darkSurface</b><code>#1D232A</code></div>
+<div class="sw"><i style="background:#15191E"></i><b>darkBorder</b><code>#15191E</code></div>
+<div class="sw"><i style="background:#ECF9FF"></i><b>darkText</b><code>#ECF9FF</code></div>
+<div class="sw"><i style="background:#191E24"></i><b>darkOverlayBg</b><code>#191E24</code></div>
+<div class="sw"><i style="background:#605DFF"></i><b>darkPrimary</b><code>#605DFF</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">p</span><span data-typo="p">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">a</span><span data-typo="a">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">li</span><span data-typo="li">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">button</span><span data-typo="button">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button</span><span data-comp="button" class="chip">button</span></div>
+<div class="row"><span class="label">button-primary</span><span data-comp="button-primary" class="chip">button-primary</span></div>
+<div class="row"><span class="label">card</span><span data-comp="card" class="chip">card</span></div>
+<div class="row"><span class="label">panel</span><span data-comp="panel" class="chip">panel</span></div>
+<div class="row"><span class="label">input</span><span data-comp="input" class="chip">input</span></div>
+<div class="row"><span class="label">tag</span><span data-comp="tag" class="chip">tag</span></div>
+<div class="row"><span class="label">link</span><span data-comp="link" class="chip">link</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

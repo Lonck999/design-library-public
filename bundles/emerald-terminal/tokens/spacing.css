@@ -1,0 +1,85 @@
+/* ==========================================================
+   Emerald Terminal — Spacing / Radius / Shadow
+
+   原站實測間距基數 4px（信心 0.93 —— 這套系統的尺標很規矩）。
+   ========================================================== */
+
+:root {
+  --space-xxs: 4px;
+  --space-xs:  6px;
+  --space-sm:  8px;
+  --space-md:  12px;
+  --space-lg:  16px;
+  --space-xl:  24px;
+  --space-xxl: 40px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+
+  --container-max:  1280px;   /* 原站實測 */
+  --container-text: 720px;    /* 長文閱讀寬度 */
+
+  /* ---------- 圓角（原站實測基數 8，信心 0.95） ---------- */
+  --radius-none: 0;
+  --radius-sm:   4px;
+  --radius-md:   6px;    /* 按鈕、輸入框 */
+  --radius-lg:   8px;
+  --radius-xl:   12px;   /* 卡片 */
+  --radius-xl-inner: 11px;  /* ⚠ 兩層卡片的內圓角，必須比外圈小 1px */
+  --radius-xxl:  16px;
+  --radius-pill: 9999px; /* 分頁切換 */
+
+  /* ---------- 描邊 ----------
+     ⚠ 用 var(--color-border) 而不是寫死 rgba(255,255,255,.12)。
+        寫死白色的話淺色模式下白底白塊完全看不出邊界
+        （實測淺色截圖抓到：色票的前四格整片消失）。 */
+  --ring:        inset 0 0 0 1px var(--color-border);
+  --ring-solid:  inset 0 0 0 1px var(--color-border-solid);
+
+  /* ---------- 陰影 ----------
+     ⚠ 這套系統幾乎不用投影。深色底上投影看不見，
+        分層一律靠漸層外框或 inset 描邊。
+        下面兩個只給浮層（選單、Toast）用。 */
+  --shadow-pop:   0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 16px 48px rgba(0, 0, 0, 0.55);
+
+  --touch-min: 40px;
+}
+
+/* ==========================================================
+   版面
+   ========================================================== */
+.ds-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-xl);
+}
+.ds-container--text { max-width: var(--container-text); }
+
+.ds-stack { display: grid; gap: var(--space-xl); }
+.ds-row   { display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap; }
+
+/* ⚠ 原站實測斷點：768px 欄數 4→5、1024px 欄數 5→6。
+   不是常見的 2→3→4，這套系統的網格比較密。 */
+.ds-grid {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (min-width: 768px)  { .ds-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .ds-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* 內容卡片網格：一般用途，不像 logo 牆那麼密 */
+.ds-cards {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* ⚠ 只設上下 padding，不要用 `padding: X 0` 簡寫。
+   簡寫會把左右內距一併設成 0 —— 同時掛 .ds-section 與 .ds-container
+   的元素，container 的左右內距會被覆蓋，內容直接貼到視窗邊緣。 */
+.ds-section { padding-top: var(--space-4xl); padding-bottom: var(--space-4xl); }
+@media (max-width: 640px) {
+  :root { --space-4xl: 56px; }
+  .ds-container { padding: 0 var(--space-lg); }
+}

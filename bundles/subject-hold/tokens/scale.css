@@ -1,0 +1,33 @@
+/* ══════════════════════════════════════════════════════════════
+   Subject Hold — 字級、間距、圓角、區塊高（原站 computed／樣式表）
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --sh-font-display: Chivo, "Helvetica Neue", Arial, sans-serif;
+  --sh-font-body: Geist, "Helvetica Neue", Arial, sans-serif;
+
+  --sh-h1: clamp(3rem, 7.2vw, 4.5rem);  /* 原站 --font-size--h1 逐字；1440 寬 computed 72px，行高 1，字距 −0.03em（−2.16px）*/
+  --sh-h1-track: -0.03em;
+  --sh-h3: 3rem;          /* 1440 computed 48px / 52.8（原站 --font-size--h3 token 是 2rem，該區塊另給了 48）*/
+  --sh-h4: 0.875rem;      /* 14px / 15.4，卡片標題 */
+  --sh-body: 0.875rem;    /* 14px / 19.6 */
+  --sh-small: 0.75rem;
+
+  --sh-space-1: 0.25rem;  /* 間距基數 4（extract 信心 0.92）*/
+  --sh-space-2: 0.5rem;
+  --sh-space-3: 0.75rem;
+  --sh-space-4: 1rem;
+  --sh-space-5: 1.5rem;
+  --sh-space-6: 2.5rem;   /* 原站 --padding-inline／--padding-block 40px（窄層 20px）*/
+  --sh-page-margin: max(40px, env(safe-area-inset-left, 0px));   /* 原站 --page-margin，窄層 16px */
+
+  --sh-radius: 0;         /* 原站 radii：0px 476 次、2px 6 次（swatch）；按鈕內距 16/24 寫在 .sh-btn（扣掉 1px 透明框）*/
+
+  /* 原站 --section-height-medium：25rem（窄）／55svh（750～989）／65svh（≥990）。
+     layered-slideshow 桌機高＝它；手機每張 320px（--layered-panel-height-mobile）＋其他 tab 各 44px。 */
+  --sh-section-h: 65svh;
+  --sh-tab-w: 56px;       /* 非作用中 tab 在寬層的寬 */
+  --sh-tab-h: 44px;       /* 窄層的高 */
+  --sh-layer-panel-h-n: 320px;
+}
+@media (max-width: 989px) { :root { --sh-section-h: 55svh; } }
+@media (max-width: 749px) { :root { --sh-section-h: 25rem; --sh-space-6: 1.25rem; --sh-page-margin: max(16px, env(safe-area-inset-left, 0px)); --sh-h3: 2rem; } }

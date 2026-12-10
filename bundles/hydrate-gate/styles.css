@@ -1,0 +1,22 @@
+/* ══════════════════════════════════════════════════════════════
+   Hydrate Gate — 單一入口
+   拆解自 www.va.gov（VA Design System，Stencil web components），擷取 2026-11-04。
+   風格分類 part-exposed —— 第 2 份（2/2）
+
+   > 元件升級前不畫替身：整批藏起來、位置先留好、畫完才放行。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css      --vads-color-* 逐字
+   2. tokens/fonts.css       Public Sans（OFL 1.1 ＋ CC0，內嵌）
+   3. tokens/scale.css       8px 基數（.5rem 一格）、按鈕 4px 圓角、其餘 0
+   4. components/layout.css  light DOM 骨架
+   5. tokens/gate.css        🔴 本份識別度：閘門＋留位＋宿主參數＋::part（必須最後）
+
+   元件本體：components/components.bundle.js（呼叫 HydrateGate.define() 註冊）
+   閘門要在 <head> 加一行（見 README「用法」）—— 不加就沒有閘門，佔位文字直接可見。
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/fonts.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("tokens/gate.css");

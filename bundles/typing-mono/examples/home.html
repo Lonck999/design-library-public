@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Mono — Home</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--tm-space-4) 0;
+      border-bottom: 1px solid var(--tm-bg-alt);
+    }
+    .logo {
+      font-family: var(--tm-font-display);
+      font-size: var(--tm-text-xl);
+      color: var(--tm-text);
+    }
+    .logo span {
+      font-size: var(--tm-text-xs);
+      color: var(--tm-text-dim);
+      display: block;
+    }
+    .nav {
+      display: flex;
+      gap: var(--tm-space-2);
+    }
+    .main-content {
+      padding: var(--tm-space-16) 0;
+      text-align: center;
+    }
+    .mode-bar {
+      display: flex;
+      justify-content: center;
+      gap: var(--tm-space-8);
+      margin-bottom: var(--tm-space-12);
+    }
+    .mode-group {
+      display: flex;
+      gap: var(--tm-space-2);
+      padding: var(--tm-space-2);
+      background: var(--tm-bg-alt);
+      border-radius: var(--tm-radius-md);
+    }
+    .typing-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: var(--tm-space-8);
+    }
+    .typing-prompt {
+      font-size: var(--tm-text-2xl);
+      line-height: 1.6;
+      text-align: left;
+      color: var(--tm-text-dim);
+    }
+    .typing-prompt .active {
+      color: var(--tm-text);
+    }
+    .typing-prompt .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.2em;
+      background: var(--tm-accent);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: tm-caret-smooth 1s ease infinite;
+    }
+    .hint-bar {
+      margin-top: var(--tm-space-16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--tm-space-2);
+    }
+    .hint {
+      display: flex;
+      align-items: center;
+      gap: var(--tm-space-2);
+      font-size: var(--tm-text-sm);
+      color: var(--tm-text-dim);
+    }
+    .kbd {
+      padding: 2px 6px;
+      background: var(--tm-bg-alt);
+      border-radius: var(--tm-radius-sm);
+      font-family: var(--tm-font-mono);
+      font-size: var(--tm-text-xs);
+    }
+    .page-footer {
+      padding: var(--tm-space-4) 0;
+      border-top: 1px solid var(--tm-bg-alt);
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--tm-text-sm);
+      color: var(--tm-text-dim);
+    }
+    .footer-links {
+      display: flex;
+      gap: var(--tm-space-4);
+    }
+  </style>
+</head>
+<body style="background-color: #323437;">
+  <div class="tm-container">
+    <!-- Header -->
+    <header class="page-header">
+      <div class="logo">
+        <span>typing</span>
+        mono
+      </div>
+      <nav class="nav">
+        <button class="tm-btn" data-comp="button">⌨️</button>
+        <button class="tm-btn" data-comp="button">📊</button>
+        <button class="tm-btn" data-comp="button">ℹ️</button>
+        <button class="tm-btn" data-comp="button">⚙️</button>
+      </nav>
+    </header>
+
+    <!-- Main -->
+    <main class="main-content">
+      <!-- Mode Bar -->
+      <div class="mode-bar">
+        <div class="mode-group">
+          <button class="tm-btn" data-comp="button">@ punctuation</button>
+          <button class="tm-btn" data-comp="button"># numbers</button>
+        </div>
+        <div class="mode-group">
+          <button class="tm-btn tm-btn--active" data-comp="button">⏱ time</button>
+          <button class="tm-btn" data-comp="button">A words</button>
+          <button class="tm-btn" data-comp="button">❝ quote</button>
+          <button class="tm-btn" data-comp="button">▲ zen</button>
+        </div>
+        <div class="mode-group">
+          <button class="tm-btn" data-comp="button">15</button>
+          <button class="tm-btn tm-btn--active" data-comp="button">30</button>
+          <button class="tm-btn" data-comp="button">60</button>
+          <button class="tm-btn" data-comp="button">120</button>
+        </div>
+      </div>
+
+      <!-- Typing Area -->
+      <div class="typing-container">
+        <div class="typing-prompt">
+          <span class="active">if</span> you find yourself <span class="cursor"></span>struggling to get the power you need from your paragraph you took these might be good for a more than them that all
+        </div>
+      </div>
+
+      <!-- Hints -->
+      <div class="hint-bar">
+        <div class="hint">
+          <span class="kbd">tab</span> + <span class="kbd">enter</span>
+          <span>— restart test</span>
+        </div>
+        <div class="hint">
+          <span class="kbd">esc</span> or <span class="kbd">cmd</span> + <span class="kbd">shift</span> + <span class="kbd">p</span>
+          <span>— command line</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <div class="footer-links">
+        <a href="#">contact</a>
+        <a href="#">support</a>
+        <a href="#">github</a>
+        <a href="#">discord</a>
+        <a href="#">terms</a>
+        <a href="#">privacy</a>
+      </div>
+      <div>
+        <span>🎨 serika dark</span>
+        <span style="margin-left: var(--tm-space-4);">🌿 v1.0.0</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../components/components.bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+/* ==========================================================
+   Atlas Thirtysix — 版面：具名格線 + span 落位 + subgrid
+
+   拆解自 retool.com，擷取 2026-09-12。
+
+   🔴 這一支是本 bundle 存在的理由。
+
+   Library 既有 35 個 bundle 實測：
+     具名格線 grid-template-columns:[name]  → 0 份
+     subgrid                                → 0 份
+     grid-auto-rows / grid-auto-flow        → 0 份
+     grid-column span 宣告                  → 226 個 css 檔裡只有 3 份，
+                                              其中 2 份還在 token 檔
+   而 captures 裡有 15 個原站的 CSS 用了 subgrid。
+   **手法存在，庫沒收到。** 這一份把它補上。
+
+   ⚠ 選擇器一律 class / 屬性，不加元素限定（G-44）：
+      [data-layout="grid"] ✓　div[data-layout="grid"] ✗
+      verify.mjs 的探針頁用 <span> 渲染，加元素限定永遠比對不到。
+   ========================================================== */
+
+/* ------------------------------------------------------------
+   一、格線容器
+
+   🔴 欄數只有兩個值（26 / 36），由 tokens/scale.css 的
+   --at36-items 控制。這裡不再寫任何 @media ——
+   **版面不知道斷點存在**，它只知道自己跨幾欄。
+
+   具名線的位置是原站的（實測，一字不改）：
+     start-edge  →  頁面最外緣（含外留白）
+     start-inner →  內容區左緣
+     start-third →  左側 1/3 處
+     center      →  正中
+     off-center  →  偏右（不是中線，是視覺重心）
+     aside       →  側欄起點
+     end-inner   →  內容區右緣
+     end-edge    →  頁面最外緣
+
+   ⚠ repeat() 的數字在 26 欄與 36 欄下不同，
+   但**線的名字不變** —— 這就是為什麼版面可以不管斷點。
+   ------------------------------------------------------------ */
+.at36-grid,
+[data-layout="grid"] {
+  display: grid;
+  grid-template-columns:
+    [start-edge] 1fr
+    [start-inner]  repeat(8, var(--at36-col))
+    [start-third]  repeat(4, var(--at36-col))
+    [center]       repeat(2, var(--at36-col))
+    [off-center]   repeat(4, var(--at36-col))
+    [aside]        repeat(6, var(--at36-col))
+    [end-inner] 1fr [end-edge];
+  grid-auto-rows: minmax(2rem, auto);
+  grid-auto-flow: row;
+  justify-content: center;
+  margin-inline: auto;
+  max-width: var(--at36-inner-max);
+  position: relative;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .at36-grid,
+  [data-layout="grid"] {
+    grid-template-columns:
+      [start-edge] 1fr
+      [start-inner]  repeat(10, var(--at36-col))
+      [start-third]  repeat(7,  var(--at36-col))
+      [center]       repeat(2,  var(--at36-col))
+      [off-center]   repeat(9,  var(--at36-col))
+      [aside]        repeat(6,  var(--at36-col))
+      [end-inner] 1fr [end-edge];
+  }
+}
+
+/* ------------------------------------------------------------
+   二、落位：具名線區間
+
+   原站 DOM 實測使用次數：
+     start-inner → end-inner  ×14
+     start-edge  → end-edge   ×4
+
+   🔴 用這個，不要用 grid-column: 2 / 37。
+   數字在 26 欄與 36 欄下是不同的，名字不是。
+   ------------------------------------------------------------ */
+.at36-span-edge,   [data-span="edge"]   { grid-column: start-edge / end-edge; }
+.at36-span-inner,  [data-span="inner"]  { grid-column: start-inner / end-inner; }
+.at36-span-lead,   [data-span="lead"]   { grid-column: start-inner / center; }
+.at36-span-trail,  [data-span="trail"]  { grid-column: center / end-inner; }
+.at36-span-third,  [data-span="third"]  { grid-column: start-inner / start-third; }
+.at36-span-main,   [data-span="main"]   { grid-column: start-inner / aside; }
+.at36-span-aside,  [data-span="aside"]  { grid-column: aside / end-inner; }
+.at36-span-offset, [data-span="offset"] { grid-column: off-center / end-inner; }
+
+/* ------------------------------------------------------------
+   三、落位：跨欄數
+
+   原站定義了 span-1 到 span-36 全套。這裡只收實際用到的階
+   （實測 DOM：1,2,3,4,6,7,8,10,11,12,17,18,19,23,24,26,28,34,36）
+   加上幾個常用的整除值。
+
+   ⚠ 不要無腦全收 1–36 —— 那 36 條規則裡有 17 條原站從沒用過，
+   收進來只是讓人以為「什麼數字都可以」，
+   而這套系統的節奏恰恰來自「只用某幾個數字」。
+
+   🔴 寫法必須是 `span N / span N`，不可只寫 `span N`。
+   `grid-column: span 8` 展開後是 start=span 8、**end=auto**，
+   結果是跨 1 欄不是 8 欄 —— 而且**完全不報錯**，
+   只是每一塊都變成一欄寬。
+   原站寫的正是 `grid-column: span 24 / span 24`，這不是囉嗦。
+   （2026-09-12 實測踩到：_at36-grid-verify.mjs 量到
+    c8 / c12 / c17 三者寬度都是 38.88px ＝ 剛好一欄。）
+   ------------------------------------------------------------ */
+.at36-c1  { grid-column: span 1  / span 1; }
+.at36-c2  { grid-column: span 2  / span 2; }
+.at36-c3  { grid-column: span 3  / span 3; }
+.at36-c4  { grid-column: span 4  / span 4; }
+.at36-c6  { grid-column: span 6  / span 6; }
+.at36-c7  { grid-column: span 7  / span 7; }
+.at36-c8  { grid-column: span 8  / span 8; }
+.at36-c9  { grid-column: span 9  / span 9; }
+.at36-c10 { grid-column: span 10 / span 10; }
+.at36-c12 { grid-column: span 12 / span 12; }
+.at36-c17 { grid-column: span 17 / span 17; }
+.at36-c18 { grid-column: span 18 / span 18; }
+.at36-c19 { grid-column: span 19 / span 19; }
+.at36-c24 { grid-column: span 24 / span 24; }
+.at36-c26 { grid-column: span 26 / span 26; }
+.at36-c28 { grid-column: span 28 / span 28; }
+.at36-c36 { grid-column: span 36 / span 36; }
+
+/* 想讓某一塊從具名線起跳又跨固定欄數時用這個，
+   ⚠ 不要用 inline `grid-column-start` 去蓋 .at36-cN ——
+   那會把 shorthand 的 end 打回 auto，又變成跨 1 欄。 */
+.at36-from-inner { grid-column-start: start-inner; grid-column-end: span var(--at36-span, 12); }
+.at36-from-third { grid-column-start: start-third; grid-column-end: span var(--at36-span, 12); }
+
+/* 屬性版：給動態內容用（值由資料決定時 class 名不好組） */
+[data-col-span] { grid-column: span var(--at36-span, 12) / span var(--at36-span, 12); }
+
+.at36-r2 { grid-row: span 2 / span 2; }
+.at36-r3 { grid-row: span 3 / span 3; }
+
+/* ------------------------------------------------------------
+   四、subgrid：巢狀層繼承母格線
+
+   🔴 這是二維格線真正的價值所在，也是 Library 完全沒有的東西。
+
+   .at36-subgrid —— 子容器繼承母格線的欄，
+   所以「孫元素」也能跟母格線對齊，不用把 span 一層層傳下去。
+
+   .at36-stack —— 原站定價卡的作法（SummaryCard-module__*）：
+   grid-row: 1 / -1 + grid-template-rows: subgrid
+   讓每張卡的標題／價格／說明／按鈕分別落在母格線的第 1/2/3/4 列。
+   👉 三張內容長度完全不同的卡，四個部位橫向自動對齊。
+      不用 JS 量高度，不用 min-height，不用 flex: 1 硬撐。
+
+   ⚠ 使用條件：母容器必須先宣告 grid-template-rows，
+   否則 subgrid 沒有東西可以繼承（會靜默退回 none）。
+   ------------------------------------------------------------ */
+.at36-subgrid,
+[data-layout="subgrid"] {
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+.at36-stack-host {
+  display: grid;
+  gap: var(--at36-gutter);
+  /* 🔴 欄數必須是**明確的**，不可跟 .at36-tiles 的 auto-fill 併用。
+     因為 .at36-stack 的子項都是 grid-row: 1 / -1（佔滿全部列），
+     它們無法往下一列排 —— auto-fill 只會生出 1 條明確欄，
+     其餘全部變成**隱含欄**（寬度 auto），於是版面橫向爆開。
+     2026-09-12 實測：420px 容器量到 `224px 162px 162px`，
+     scrollWidth 612 > vw 420。 */
+  grid-template-columns: repeat(var(--at36-stack-count, 3), minmax(0, 1fr));
+  /* 四個部位：標題 / 主數值 / 說明 / 行動 */
+  grid-template-rows: auto auto 1fr auto;
+}
+
+/* 窄視窗降成單欄。⚠ 這是這份 bundle 唯一一條「版面用的」@media ——
+   因為 subgrid 的列對齊在單欄下沒有意義，必須整組收掉。 */
+@media (max-width: 640px) {
+  .at36-stack-host { --at36-stack-count: 1; grid-template-rows: none; }
+  .at36-stack,
+  [data-layout="stack"] { grid-row: auto; grid-template-rows: auto auto 1fr auto; }
+}
+
+.at36-stack,
+[data-layout="stack"] {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  row-gap: var(--at36-space-l);
+}
+
+/* 支援度回退：subgrid 不支援時退成一般 grid，
+   仍然可用，只是跨卡對齊會失效。
+   ⚠ 這是刻意的降階，不是壞掉 —— 講清楚比默默壞掉好。 */
+@supports not (grid-template-rows: subgrid) {
+  .at36-stack,
+  [data-layout="stack"] {
+    grid-template-rows: auto auto 1fr auto;
+  }
+}
+
+/* ------------------------------------------------------------
+   五、輔助版面
+
+   ⚠ 這幾個不是這套系統的識別度，是為了讓 bundle 可用而補的
+   最小集合。不要往這裡加東西 —— 要排版就回去用格線。
+   ------------------------------------------------------------ */
+
+/* 區段垂直節奏。相鄰兩段不累加留白（原站的作法）。 */
+.at36-region,
+[data-layout="region"] { padding-block: var(--at36-space-4xl); }
+.at36-region + .at36-region,
+[data-layout="region"] + [data-layout="region"] { padding-block-start: 0; }
+
+/* 相鄰兄弟間距 */
+.at36-flow > * + *,
+[data-layout="flow"] > * + * { margin-block-start: var(--at36-flow-space, 1rem); }
+
+/* 橫排成組、可換行 */
+.at36-cluster,
+[data-layout="cluster"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--at36-space-m);
+  align-items: center;
+}
+
+/* 等寬磚塊（用於 logo 牆這類不需要精確落位的東西） */
+.at36-tiles,
+[data-layout="tiles"] {
+  display: grid;
+  gap: var(--at36-gutter);
+  grid-template-columns: repeat(auto-fill, minmax(var(--at36-tile-min, 16rem), 1fr));
+}
+
+/* 內容量測寬（閱讀用） */
+.at36-prose { max-inline-size: 68ch; }
+
+/* 釘住的頁首 */
+.at36-sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--at36-nav-height);
+}
+
+/* ------------------------------------------------------------
+   六、除錯：看見格線
+
+   🔴 加 .at36-grid--debug 會把 36 條欄線畫出來。
+   這不是裝飾，是**使用這套系統的必要工具** ——
+   具名格線的好處要看得見才用得起來。
+   ------------------------------------------------------------ */
+.at36-grid--debug { position: relative; }
+.at36-grid--debug::before {
+  content: "";
+  grid-column: start-edge / end-edge;
+  grid-row: 1 / -1;
+  pointer-events: none;
+  z-index: 999;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--at36-light-a12) 0,
+    var(--at36-light-a12) 1px,
+    transparent 1px,
+    transparent var(--at36-col)
+  );
+}

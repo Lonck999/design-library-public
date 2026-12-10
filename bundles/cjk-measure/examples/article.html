@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>記事ページ — CJK Measure</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; }
+  .art-head { padding-block: var(--cm-space-2xl) var(--cm-space-xl); }
+  .art-meta {
+    font-size: var(--cm-text-s);
+    color: var(--cm-ink-muted);
+    display: flex;
+    gap: var(--cm-space-m);
+    margin-block-start: var(--cm-space-s);
+  }
+  .art-body > * + * { margin-block-start: var(--cm-space-l); }
+  .art-body h3 { margin-block-start: var(--cm-space-2xl); }
+  .related { border-block-start: 1px solid var(--cm-border); padding-block-start: var(--cm-space-xl); }
+</style>
+</head>
+<body class="cm-page cm-root">
+
+<div class="cm-container">
+
+  <header class="art-head">
+    <h1 class="cm-section-title cm-phrase">ブラウザの自動改行機能を利用して読みやすい日本語の文章を実現する</h1>
+    <div class="art-meta">
+      <time datetime="2026-10-06">2026.10.06</time>
+      <span>CSS</span>
+      <span>組版</span>
+    </div>
+  </header>
+
+  <!-- 🔴 .cm-article が本文の容器。:lang(ja) で line-height 200% と
+       小見出しの proportional-width がかかります（実測：内頁で 30 個）。 -->
+  <article class="cm-article cm-measure-narrow art-body">
+
+    <p>
+      ウェブページで日本語の文章を読みやすくするとき、これまでは
+      <code class="cm-code">&lt;br&gt;</code> で改行位置を指定したり、
+      <code class="cm-code">&lt;wbr&gt;</code> で候補を示したりしていました。
+      しかし<strong class="cm-mark">本文が変わるたびに組み直しが必要</strong>で、
+      言語を切り替えるとすべて無効になります。
+    </p>
+
+    <p>
+      <code class="cm-code">word-break: auto-phrase</code> を使うと、
+      どこで折り返すかの判断をブラウザに任せられます。
+      ブラウザは形態素解析を行い、文節の切れ目で折り返します。
+      実測では、4つの文章と9つの容器幅の組み合わせ36組のうち
+      27組で各行の幅が変わりました。
+    </p>
+
+    <h3>禁則処理は JIS の規則表で</h3>
+
+    <p>
+      <code class="cm-code">line-break: strict</code> を指定すると、
+      行頭に句読点や閉じ括弧がこないようにブラウザが調整します。
+      「このように」鉤括弧が行頭・行末にくる場合も、
+      規則表にしたがって処理されます、ちゃんと。
+    </p>
+
+    <h3>字間は字形の比例情報から</h3>
+
+    <p>
+      <code class="cm-code">font-feature-settings: "palt"</code> は、
+      全角の約物（句読点や括弧）がもっている余白を、
+      字形に記録された比例情報にしたがって詰めます。
+      手で <code class="cm-code">margin</code> を入れるのとちがい、
+      フォントを変えても自動的に正しい量になります。
+    </p>
+
+    <p>
+      見出しには <code class="cm-code">font-variant-east-asian: proportional-width</code>
+      を併せて指定しています。漢字の字身幅そのものを比例幅に切り替えるもので、
+      本文ではなく見出しだけに適用するのが原站の判断でした。
+    </p>
+
+    <h3>ラテン文字の段落は別の規則で</h3>
+
+    <p lang="en">
+      English paragraphs get <code class="cm-code">text-wrap: pretty</code> instead,
+      which asks the browser to avoid leaving a single orphaned word on the last line.
+      Japanese does not need this because every character is a valid break point,
+      so an orphan simply never occurs.
+    </p>
+
+    <p>
+      🔴 ここが重要な点です。<strong class="cm-mark">同じ新しいプロパティを全体に適用するのではなく、
+      言語ごとに違う規則を割りあてている</strong>ということ。
+      原站では <code class="cm-code">:lang(ja)</code> が16箇所、
+      <code class="cm-code">:lang(en)</code> が9箇所ありました。
+    </p>
+
+  </article>
+
+  <!-- カード一覧：🔴 塗りはゼロ（実測どおり） -->
+  <section class="cm-section related">
+    <h2 class="cm-section-title">関連記事</h2>
+    <div class="cm-grid">
+      <article class="cm-card">
+        <div class="cm-card-thumb"></div>
+        <h3 class="cm-card-title cm-phrase">東京都渋谷区に本社を置く株式会社の新しいウェブサイトを制作しました</h3>
+        <div class="cm-card-meta"><time>2026.10.05</time><span>制作事例</span></div>
+      </article>
+      <article class="cm-card">
+        <div class="cm-card-thumb"></div>
+        <h3 class="cm-card-title cm-phrase">日本語組版処理の要件について解説する記事を公開いたしましたのでぜひ</h3>
+        <div class="cm-card-meta"><time>2026.10.04</time><span>組版</span></div>
+      </article>
+      <article class="cm-card">
+        <div class="cm-card-thumb"></div>
+        <h3 class="cm-card-title cm-phrase">このたび私たちは最新のフロントエンド技術を活用した開発環境を構築</h3>
+        <div class="cm-card-meta"><time>2026.10.03</time><span>開発</span></div>
+      </article>
+    </div>
+  </section>
+
+</div>
+
+<footer class="cm-footer">
+  <div class="cm-container">
+    <p>
+      CJK Measure — 拆解自
+      <a class="cm-link" href="https://api.example.com/">ics.media</a>（2026-10-05 擷取）<br>
+      <span style="font-size:var(--cm-text-xs)">
+        ⚠ このページの日本語は組版のサンプルとして書いたものです。
+      </span>
+    </p>
+  </div>
+</footer>
+</body>
+</html>

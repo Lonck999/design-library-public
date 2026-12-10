@@ -1,0 +1,61 @@
+/* ==========================================================
+   Soft Relief Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → spacing → typography
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/typography.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body { max-width: 100%; overflow-x: hidden; }
+
+/* 無障礙：跳至主要內容
+
+   ⚠ 基準態就要寫齊底色與文字色。它平常在畫面外（left: -9999px），
+     只有鍵盤使用者按 Tab 才看得到 —— 目視截圖永遠發現不了問題。
+     舊版基準態只有 position/left，文字色停在瀏覽器預設的連結藍
+     #0000EE，深色模式下對比 1.37。 */
+.ds-skip {
+  position: absolute; left: -9999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  font-weight: 600;
+  text-decoration: none;
+}
+.ds-skip:focus {
+  left: var(--space-md); top: var(--space-md); z-index: 99;
+}
+
+/* ==========================================================
+   ⚠ 全域 focus 樣式在這個系統特別重要
+
+   新擬態的元件邊界本來就模糊（沒有邊框、和背景同色），
+   鍵盤使用者更需要明確的焦點指示。
+   用實心深藍外框，不要用柔陰影。
+   ========================================================== */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}

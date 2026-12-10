@@ -1,0 +1,340 @@
+{
+  "slug": "ibm",
+  "verifiedAt": "2026-10-07T20:12:45.184Z",
+  "source": "IBM",
+  "baseline": {
+    "frozen": true,
+    "capturedAt": "2026-08-28T02:05:11.328Z",
+    "ageDays": 40,
+    "updateCount": 0
+  },
+  "scores": {
+    "色彩基準": "2/2",
+    "原站主色覆蓋": "4/4",
+    "排版": "5/5（2 項原站無對應樣本，無法驗證）",
+    "圓角": "通過",
+    "特徵CSS": "3/3"
+  },
+  "issues": [],
+  "detail": {
+    "colorChecks": [
+      {
+        "item": "頁面底色",
+        "original": "#FFFFFF",
+        "reproduced": "#FFFFFF",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "item": "頁面文字色",
+        "original": "#161616",
+        "reproduced": "#161616",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "originalColorCoverage": [
+      {
+        "originalColor": "#FFFFFF",
+        "nearestToken": "neutral",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#161616",
+        "rawValue": "rgba(22, 22, 22, 0.5)",
+        "matchedVia": "raw",
+        "note": "原值 rgba(22, 22, 22, 0.5)，以底色本身（不含 alpha）比對",
+        "nearestToken": "ink",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#0F62FE",
+        "nearestToken": "primary",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#393939",
+        "nearestToken": "secondary",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "typography": [
+      {
+        "item": "h1",
+        "matchedAgainst": "h1",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "53.6469px",
+          "fontWeight": "300",
+          "lineHeight": 1.17
+        },
+        "reproduced": {
+          "fontSize": "53.65px",
+          "fontWeight": "300",
+          "lineHeight": 1.17
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h2",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "32px",
+          "fontWeight": "400",
+          "lineHeight": 1.25
+        },
+        "reproduced": {
+          "fontSize": "32px",
+          "fontWeight": "400",
+          "lineHeight": 1.25
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h3",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對且字級差距大：原站沒有這個階層的樣本",
+        "original": {
+          "fontSize": "32px",
+          "fontWeight": "400",
+          "lineHeight": 1.25
+        },
+        "reproduced": {
+          "fontSize": "21.88px",
+          "fontWeight": "400",
+          "lineHeight": 1.4
+        },
+        "fontSizeDiffPct": -31.6,
+        "lineHeightDiff": 0.15,
+        "weightMatch": true,
+        "ok": null
+      },
+      {
+        "item": "body-md",
+        "matchedAgainst": "p",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "21.8824px",
+          "fontWeight": "400",
+          "lineHeight": 1.4
+        },
+        "reproduced": {
+          "fontSize": "21.88px",
+          "fontWeight": "400",
+          "lineHeight": 1.4
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "body-sm",
+        "matchedAgainst": "p",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "內文次級（body-sm/lg）在原站只擷到一種尺寸做代表",
+        "original": {
+          "fontSize": "21.8824px",
+          "fontWeight": "400",
+          "lineHeight": 1.4
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.5
+        },
+        "fontSizeDiffPct": -26.9,
+        "lineHeightDiff": 0.1,
+        "weightMatch": true,
+        "ok": null
+      },
+      {
+        "item": "ui-label",
+        "matchedAgainst": "button",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.29
+        },
+        "reproduced": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.29
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "link",
+        "matchedAgainst": "a",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.13
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0.13,
+        "weightMatch": true,
+        "ok": true
+      }
+    ],
+    "radius": {
+      "originalDominant": [
+        "0px",
+        "4px",
+        "2px"
+      ],
+      "reproduced": [
+        "0px"
+      ],
+      "originalAllZero": false,
+      "reproducedAllZero": true,
+      "svgShapedCount": 0,
+      "ok": true,
+      "note": null
+    },
+    "components": [
+      {
+        "item": "button-primary",
+        "reproducedBg": "#0F62FE",
+        "nearestOriginalBg": "#0F62FE",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "0px"
+      },
+      {
+        "item": "button-primary-hover",
+        "reproducedBg": "#0050E6",
+        "nearestOriginalBg": "#0F62FE",
+        "deltaE": 6.5,
+        "grade": "明顯偏移",
+        "ok": false,
+        "radius": "0px"
+      },
+      {
+        "item": "button-primary-active",
+        "reproducedBg": "#0043CE",
+        "nearestOriginalBg": "#0F62FE",
+        "deltaE": 11.34,
+        "grade": "完全不同",
+        "ok": false,
+        "radius": "0px"
+      },
+      {
+        "item": "button-secondary",
+        "reproducedBg": "#393939",
+        "nearestOriginalBg": "#0F62FE",
+        "deltaE": 35.43,
+        "grade": "完全不同",
+        "ok": false,
+        "radius": "0px"
+      },
+      {
+        "item": "button-tertiary",
+        "reproducedBg": "#FFFFFF",
+        "nearestOriginalBg": "#FFFFFF",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "0px"
+      },
+      {
+        "item": "button-disabled",
+        "reproducedBg": "#C6C6C6",
+        "nearestOriginalBg": "#FFFFFF",
+        "deltaE": 12.61,
+        "grade": "完全不同",
+        "ok": false,
+        "radius": "0px"
+      },
+      {
+        "item": "button",
+        "reproducedBg": "#0F62FE",
+        "nearestOriginalBg": "#0F62FE",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "0px"
+      }
+    ],
+    "signatureCSS": [
+      {
+        "feature": "box-shadow",
+        "present": true,
+        "applied": true,
+        "ok": true
+      },
+      {
+        "feature": "hover/focus 狀態",
+        "present": true,
+        "applied": null,
+        "ok": true
+      },
+      {
+        "feature": "元件邊框",
+        "present": true,
+        "applied": true,
+        "ok": true
+      }
+    ]
+  },
+  "files": {
+    "probe": "probe.html",
+    "probeScreenshot": "probe.png",
+    "originalScreenshot": "../../captures/ibm/viewport.png"
+  }
+}

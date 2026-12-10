@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console Grid — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit { max-inline-size: 1160px; margin-inline: auto; }
+  .kit section { margin-block-end: var(--cg-space-scaled-xl); }
+  .kit h2 { margin-block-end: var(--cg-space-scaled-xs); }
+  .kit .desc { color: var(--cg-text-subtle); margin-block-end: var(--cg-space-scaled-m); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--cg-space-static-xs); align-items: center; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--cg-space-static-xs); }
+  .sw { border-radius: var(--cg-radius-item); overflow: hidden; border: 1px solid var(--cg-border-subtle); }
+  .sw-chip { block-size: 44px; }
+  .sw-label { font-size: var(--cg-fs-small); padding: 6px 8px; background: #fff; }
+  .sw-label b { display: block; font-weight: 700; }
+  .sw-label span { color: var(--cg-text-subtle); font-variant-numeric: tabular-nums; }
+  .scale-demo { display: flex; align-items: flex-end; gap: var(--cg-space-static-xs); }
+  .scale-bar { background: var(--cg-primary); border-radius: 2px 2px 0 0; inline-size: 40px; }
+  .scale-cap { font-size: var(--cg-fs-small); color: var(--cg-text-subtle); text-align: center; }
+  .radius-demo { display: flex; gap: var(--cg-space-static-m); flex-wrap: wrap; }
+  .radius-box {
+    inline-size: 96px; block-size: 72px; background: var(--cg-primary-50);
+    border: 2px solid var(--cg-primary); display: grid; place-items: center;
+    font-size: var(--cg-fs-small); font-weight: 700; color: var(--cg-primary-900);
+  }
+  code { background: var(--cg-neutral-200); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="cg-app">
+<div class="kit cg-stack">
+
+  <header>
+    <h1>Console Grid — UI Kit</h1>
+    <p class="desc">
+      拆解自 <code>cloudscape.design</code>（AWS Cloudscape Design System），2026-09-08。
+      風格分類 <code>data-dense</code>。
+    </p>
+  </header>
+
+  <!-- ============ 1. 兩條平行尺標 ============ -->
+  <section class="cg-container">
+    <h2>1. 兩條平行尺標（本份核心）</h2>
+    <p class="desc">
+      基底尺標 10 階永遠不動；<code>scaled</code> 會隨密度重新指向，<code>static</code> 不會。
+      實測 compact 區塊：scaled 重定義 <b>14 個</b>、static <b>0 個</b>。
+    </p>
+
+    <h3>基底尺標</h3>
+    <div class="scale-demo" style="margin-block:12px 24px">
+      <div><div class="scale-bar" style="block-size:2px"></div><div class="scale-cap">xxxs<br>2</div></div>
+      <div><div class="scale-bar" style="block-size:4px"></div><div class="scale-cap">xxs<br>4</div></div>
+      <div><div class="scale-bar" style="block-size:8px"></div><div class="scale-cap">xs<br>8</div></div>
+      <div><div class="scale-bar" style="block-size:12px"></div><div class="scale-cap">s<br>12</div></div>
+      <div><div class="scale-bar" style="block-size:16px"></div><div class="scale-cap">m<br>16</div></div>
+      <div><div class="scale-bar" style="block-size:20px"></div><div class="scale-cap">l<br>20</div></div>
+      <div><div class="scale-bar" style="block-size:24px"></div><div class="scale-cap">xl<br>24</div></div>
+      <div><div class="scale-bar" style="block-size:32px"></div><div class="scale-cap">xxl<br>32</div></div>
+      <div><div class="scale-bar" style="block-size:40px"></div><div class="scale-cap">xxxl<br>40</div></div>
+    </div>
+
+    <div id="scale-table"></div>
+  </section>
+
+  <!-- ============ 2. 圓角語意分層 ============ -->
+  <section class="cg-container">
+    <h2>2. 圓角是語意，不是裝飾</h2>
+    <p class="desc">
+      <code>data-dense</code> 不等於直角。press-ledger 是 0px 壓倒性（3640 次），
+      Cloudscape 同樣密集卻用圓角分層級。
+    </p>
+    <div class="radius-demo">
+      <div class="radius-box" style="border-radius:16px">容器<br>16px</div>
+      <div class="radius-box" style="border-radius:8px">項目<br>8px</div>
+      <div class="radius-box" style="border-radius:20px">按鈕<br>20px</div>
+      <div class="radius-box" style="border-radius:4px">徽章<br>4px</div>
+    </div>
+  </section>
+
+  <!-- ============ 3. 顏色 ============ -->
+  <section class="cg-container">
+    <h2>3. 中性色階 21 階</h2>
+    <p class="desc">
+      資料密集介面需要這麼多階，因為分層全靠底色微差。
+      ⚠ 頁面底（<code>neutral-150</code>）比容器底（白）暗 —— 表格是主角。
+    </p>
+    <div class="swatches" id="neutrals"></div>
+
+    <h2 style="margin-block-start:24px">狀態色</h2>
+    <p class="desc">
+      三個狀態色都取深階，因為它們是文字色。
+      ⚠ 警告用 <code>warning-900 #855900</code>（6.13 AA），
+      不是鮮豔的 <code>warning-600 #F2B100</code>（1.90 <b>FAIL</b>）。
+    </p>
+    <div class="swatches" id="statuses"></div>
+  </section>
+
+  <!-- ============ 4. 元件 ============ -->
+  <section class="cg-container">
+    <h2>4. 元件</h2>
+
+    <h3>按鈕</h3>
+    <p class="desc">實測 20px 膠囊、<b>2px</b> 邊框（不是 1px）、字重 700。</p>
+    <div class="row" id="buttons" style="margin-block-end:24px"></div>
+
+    <h3>狀態與徽章</h3>
+    <p class="desc">⚠ Status 前面有圓點：只靠顏色分辨狀態對色盲使用者無效。</p>
+    <div class="row" id="badges" style="margin-block-end:24px"></div>
+
+    <h3>輸入</h3>
+    <div class="row" id="inputs" style="margin-block-end:24px"></div>
+
+    <h3>鍵值對</h3>
+    <div id="kv"></div>
+  </section>
+
+  <!-- ============ 5. 表格 ============ -->
+  <section>
+    <h2>5. 表格</h2>
+    <p class="desc">
+      儲存格 padding 寫成 <code>calc(scaled-l − 1px 邊框)</code>，
+      讓視覺內縮永遠等於 token 值（原站 14 處這樣寫）。
+    </p>
+    <div id="demo-table"></div>
+  </section>
+
+</div>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var CG = window.ConsoleGrid;
+
+  /* --- scaled/static 對照表 --- */
+  document.getElementById('scale-table').innerHTML = CG.Table({
+    columns: [
+      { label: 'scaled 階' },
+      { label: '預設指向' },
+      { label: 'compact 指向' },
+      { label: 'static 在 compact 下' }
+    ],
+    rows: [
+      ['xxxs', 'xxxs (2px)',  'none (0px)',  '不動'],
+      ['xxs',  'xxs (4px)',   'xxxs (2px)',  '不動'],
+      ['xs',   'xs (8px)',    'xxs (4px)',   '不動'],
+      ['s',    's (12px)',    'xs (8px)',    '不動'],
+      ['m',    'm (16px)',    's (12px)',    '不動'],
+      ['l',    'l (20px)',    'm (16px)',    '不動'],
+      ['xl',   'xl (24px)',   'l (20px)',    '不動'],
+      ['xxl',  'xxl (32px)',  'xl (24px)',   '不動'],
+      ['xxxl', 'xxxl (40px)', 'xxl (32px)',  '不動']
+    ]
+  });
+
+  /* --- 色票 --- */
+  function swatches(el, list) {
+    document.getElementById(el).innerHTML = list.map(function (s) {
+      return '<div class="sw"><div class="sw-chip" style="background:' + s[1] + '"></div>' +
+        '<div class="sw-label"><b>' + s[0] + '</b><span>' + s[1] + '</span></div></div>';
+    }).join('');
+  }
+
+  swatches('neutrals', [
+    ['50','#FCFCFD'],['100','#F9F9FA'],['150','#F6F6F9'],['200','#F3F3F7'],
+    ['250','#EBEBF0'],['300','#DEDEE3'],['350','#C6C6CD'],['400','#B4B4BB'],
+    ['450','#A4A4AD'],['500','#8C8C94'],['550','#72747E'],['600','#656871'],
+    ['650','#424650'],['700','#333843'],['750','#232B37'],['800','#1B232D'],
+    ['850','#161D26'],['900','#131920'],['950','#0F141A'],['1000','#06080A']
+  ]);
+
+  swatches('statuses', [
+    ['primary','#006CE0'],['success','#00802F'],['danger','#DB0000'],
+    ['warning','#855900'],['inactive','#656871'],
+    ['success bg','#EFFFF1'],['danger bg','#FFF5F5'],['warning bg','#FFFEF0'],['info bg','#F0FBFF']
+  ]);
+
+  /* --- 元件 --- */
+  document.getElementById('buttons').innerHTML =
+    CG.Button({ label: 'Normal' }) +
+    CG.Button({ label: 'Primary', variant: 'primary' }) +
+    CG.Button({ label: 'Link', variant: 'link' }) +
+    CG.Button({ label: 'Disabled', disabled: true });
+
+  document.getElementById('badges').innerHTML =
+    CG.Status({ tone: 'success', label: 'Deployed' }) +
+    CG.Status({ tone: 'warning', label: 'Deploying' }) +
+    CG.Status({ tone: 'danger', label: 'Failed' }) +
+    CG.Status({ tone: 'inactive', label: 'Disabled' }) +
+    '<span style="inline-size:16px"></span>' +
+    CG.Badge({ tone: 'success', label: 'Active' }) +
+    CG.Badge({ tone: 'info', label: '2 filters' }) +
+    CG.Badge({ tone: 'warning', label: 'Quota 92%' }) +
+    CG.Badge({ tone: 'danger', label: 'Error' }) +
+    CG.Badge({ tone: 'neutral', label: 'Archived' });
+
+  document.getElementById('inputs').innerHTML =
+    CG.Input({ placeholder: 'Find distributions' }) +
+    CG.Input({ value: 'us-east-1', ariaLabel: 'Region' });
+
+  document.getElementById('kv').innerHTML = CG.KeyValue([
+    { term: 'Distribution ID', desc: 'E1A2B3C4D5E6F7' },
+    { term: 'Price class', desc: 'Use all edge locations' },
+    { term: 'Last modified', desc: '2026-09-08 03:00 UTC+8' }
+  ]);
+
+  document.getElementById('demo-table').innerHTML = CG.TableContainer({
+    title: 'Origins',
+    count: '4',
+    body: CG.Table({
+      columns: [
+        { label: 'Origin name', sortable: true, sorted: 'asc' },
+        { label: 'Type' },
+        { label: 'Status' },
+        { label: 'Requests', numeric: true }
+      ],
+      rows: [
+        ['s3-prod-assets',  'S3',  { html: CG.Status({ tone:'success', label:'Healthy' }) },  '4,128,904'],
+        ['alb-api-prod',    'ALB', { html: CG.Status({ tone:'warning', label:'Degraded' }) }, '2,904,117'],
+        ['s3-media-bucket', 'S3',  { html: CG.Status({ tone:'success', label:'Healthy' }) },  '1,662,038'],
+        ['ec2-legacy-01',   'EC2', { html: CG.Status({ tone:'inactive', label:'Disabled' }) },'0']
+      ],
+      selectedIndexes: [1]
+    })
+  });
+}());
+</script>
+
+</body>
+</html>

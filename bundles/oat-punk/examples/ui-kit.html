@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!-- ⚠ 刻意不寫 data-theme：讓 CSS 的 prefers-color-scheme 決定初始主題。 -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oat Punk — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit-sec { padding: var(--space-xl) 0;
+    border-bottom: var(--line-base) solid var(--color-line); }
+  .kit-sec:last-child { border-bottom: none; }
+  .kit-label { font-size: var(--text-xs); text-transform: uppercase;
+    letter-spacing: var(--tracking-caps); color: var(--color-ink-2);
+    margin-bottom: var(--space-md); }
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px,1fr));
+    gap: var(--space-md); }
+  .sw i { display: block; height: 56px;
+    border: var(--line-base) solid var(--color-line); margin-bottom: 4px; }
+  .sw b { display: block; font-size: 13px; font-weight: 400; }
+  .sw code { font-size: 11px; color: var(--color-ink-2); }
+  .bars { display: flex; gap: var(--space-sm); align-items: flex-end; height: 120px; }
+</style>
+</head>
+<body>
+<a class="ds-skip" href="#main">跳至主要內容</a>
+<div id="topbar"></div>
+
+<main id="main" class="ds-container">
+
+  <section class="kit-sec">
+    <p class="kit-label">Typography — 字重永遠 400</p>
+    <p class="ds-display">OAT PUNK</p>
+    <h1>H1 標題 HEADING 30px</h1>
+    <h2>H2 標題 HEADING 24px</h2>
+    <h3>H3 標題 HEADING 20px</h3>
+    <h4>H4 換回內文字體</h4>
+    <p class="ds-lead">導言 19px — 這套系統把包裝盒上的手寫字搬到網頁上，而且拒絕任何柔化。</p>
+    <p class="ds-copy">內文 16px — 全站圓角 0、陰影是硬邊黑塊、背景是方格紙，
+      看起來像有人拿麥克筆在筆記本上直接寫。</p>
+    <p class="ds-small">次要文字 14px — 說明與註記。</p>
+    <p class="ds-caps">商品標籤式全大寫小字 · PRODUCTS · SUSTAINABILITY</p>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">Colors — 骨架是黑白，粉橘只點綴</p>
+    <div class="sw" id="swatches"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">Buttons — :active 會完全按進去</p>
+    <div class="ds-row" id="btns"></div>
+    <p class="ds-small" style="margin-top:var(--space-md)">
+      ⚠ 導覽按鈕用 8px 白邊而非背景色 —— 在方格紙上「挖出」一塊乾淨區域。</p>
+    <div class="ds-row" style="margin-top:var(--space-sm)" id="navbtns"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">Cards — hover 是「壓下去」不是浮起來</p>
+    <div class="ds-cards" id="cards"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">Tags & Badges</p>
+    <div class="ds-row" id="tags"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">Panel — 內描邊 + 外硬影</p>
+    <div id="panel"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">Form — inset 內框，focus 加粗但位置不跳</p>
+    <div class="ds-stack" style="max-width:420px" id="form"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">Motion — 長條圖呼吸（幅度只有 3%）</p>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">Skeleton — steps(1) 硬切，不是漸變</p>
+    <div class="ds-stack" style="max-width:420px" id="skel"></div>
+  </section>
+
+</main>
+<div id="footer"></div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var O = OatPunk, $ = function (s) { return document.querySelector(s); };
+
+  $('#topbar').innerHTML = O.Topbar({
+    brand: 'OAT PUNK',
+    links: [{ text: 'Products', href: '#' }, { text: 'Sustainability', href: '#' },
+            { text: 'About', href: '#' }],
+    action: { text: 'BUY NOW', href: '#' }
+  });
+  document.body.insertAdjacentHTML('beforeend',
+    O.ThemeToggle({ className: 'op-theme-toggle--fixed' }));
+
+  var names = ['bg','surface','ink','ink-2','pink','peach','grey'];
+  $('#swatches').innerHTML = names.map(function (n) {
+    var v = getComputedStyle(document.documentElement)
+              .getPropertyValue('--color-' + n).trim();
+    return '<div><i style="background:' + v + '"></i><b>' + n + '</b><code>' + v + '</code></div>';
+  }).join('');
+
+  $('#btns').innerHTML =
+    O.Button({ label: 'BUY NOW', variant: 'primary' }) +
+    O.Button({ label: 'LEARN MORE' }) +
+    O.Button({ label: 'SMALL', size: 'sm' }) +
+    O.Button({ label: 'DISABLED', disabled: true });
+
+  $('#navbtns').innerHTML =
+    O.Button({ label: 'PRODUCTS', variant: 'nav' }) +
+    O.Button({ label: 'SUSTAINABILITY', variant: 'nav' }) +
+    O.Button({ label: 'ABOUT', variant: 'nav' });
+
+  $('#cards').innerHTML = [
+    { title: '零圓角', body: '沒有 2px、沒有 4px。硬邊是這套系統的骨架，一有圓角就軟掉。', tag: 'RULE 01' },
+    { title: '硬邊落影', body: 'box-shadow: 2px 2px 0 0 —— 沒有 blur、沒有透明度。像貼紙疊在紙上。', tag: 'RULE 02', tagVariant: 'peach' },
+    { title: '字重 400', body: 'Archivo Black 本身就很粗。加 700 瀏覽器會合成假粗體，邊緣糊掉。', tag: 'RULE 03' },
+    { title: '方格紙 7%', body: '線的透明度要淡到幾乎看不見。一旦加深就變成試算表。', tag: 'RULE 04', tagVariant: 'peach', selected: true }
+  ].map(function (c) { return O.Card(c); }).join('');
+
+  $('#tags').innerHTML =
+    O.Tag({ label: 'NEW' }) + O.Tag({ label: 'OAT', variant: 'peach' }) +
+    O.Tag({ label: 'PLAIN', variant: 'plain' }) +
+    O.Badge({ label: 'IN STOCK' });
+
+  $('#panel').innerHTML = O.Panel({
+    raw: true,
+    content: '<h3 style="margin-top:0">內描邊 vs border</h3>' +
+      '<p class="ds-copy" style="margin:0">用 inset 陰影當內框的好處是不佔盒模型空間 —— ' +
+      'border 會撐開版面，focus 時加粗會讓元素跳 1px。' +
+      '⚠ 但兩者不要混用在同一個元件上，兩條 1px 黑線疊起來會變 2px。</p>'
+  });
+
+  $('#form').innerHTML =
+    O.Field({ label: 'YOUR EMAIL', type: 'email', placeholder: 'hello@example.com' }) +
+    O.Field({ label: 'MESSAGE', multiline: true, placeholder: '想說什麼就說' }) +
+    O.Button({ label: 'SEND IT', variant: 'primary', block: true });
+
+  $('#bars').innerHTML = [60, 95, 45, 110, 75].map(function (h, i) {
+    return O.Bar({ height: h + 'px',
+      color: i % 2 ? 'var(--color-pink)' : 'var(--color-peach)' });
+  }).join('');
+
+  $('#skel').innerHTML = O.Skeleton({ height: '24px', width: '55%' }) +
+    O.Skeleton({ height: '16px' }) + O.Skeleton({ height: '16px', width: '75%' });
+
+  $('#footer').innerHTML = O.Footer({ text: 'OAT PUNK — 拆解自 oatly.com' });
+})();
+</script>
+</body>
+</html>

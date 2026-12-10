@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>CLI Native — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit-section { margin: var(--space-lg) 0; }
+  .kit-label {
+    color: var(--color-ink-dim); font-size: var(--text-sm);
+    margin: 0 0 var(--space-xs);
+  }
+  .kit-label::before { content: '# '; }
+  .kit-sw { display: flex; flex-wrap: wrap; gap: var(--space-md); }
+  .kit-sw span { font-size: var(--text-sm); color: var(--color-ink-dim); }
+  .kit-sw i {
+    display: block; width: 96px; height: 44px;
+    border: 1px solid var(--color-border); margin-bottom: 4px;
+  }
+</style>
+</head>
+<body>
+<!-- ⚠ 切換鈕放左下角。右上角是最容易衝突的位置 ——
+     topbar 的 CTA、購物車、使用者選單都習慣擺在那裡，
+     fixed 元素放右上遲早會疊上去（pixel-quest 就撞到 Sign Up）。 -->
+<button id="themeBtn" class="cli-btn" style="position:fixed;bottom:16px;left:16px;z-index:999;font-size:12px;padding:6px 12px;background:var(--color-surface,#fff)">切換主題</button>
+
+
+<a class="ds-skip" href="#main">跳至主要內容</a>
+
+<div id="tabsBox"></div>
+
+<div class="ds-container" style="padding-top:var(--space-md); padding-bottom:var(--space-xl)">
+
+  <h1 class="ds-h1">cli-native<span class="cli-caret"></span></h1>
+  <p class="ds-dim" style="margin:0 0 var(--space-lg)">terminal-mono · 全等寬 · 純黑 · 硬邊</p>
+
+  <main id="main">
+
+    <section class="kit-section">
+      <h2 class="ds-h2">colors</h2>
+      <p class="kit-label">底色與面板（層次只靠亮度差，沒有陰影）</p>
+      <div class="kit-sw" id="swBg"></div>
+      <p class="kit-label" style="margin-top:var(--space-sm)">文字：次要用 opacity，不換色</p>
+      <div class="kit-sw" id="swInk"></div>
+    </section>
+
+    <hr class="cli-rule">
+
+    <section class="kit-section">
+      <h2 class="ds-h2">line — 行號欄</h2>
+      <p class="kit-label">招牌元件。行號 user-select:none，複製時不會被帶走</p>
+      <div class="cli-panel" id="linesBox"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">motion — 終端機只有三種動效</h2>
+      <p class="kit-label">閃爍、震動、轉圈。沒有淡入、沒有位移、沒有捲動進場</p>
+      <div style="border:1px solid var(--color-border);padding:var(--space-sm);
+                  display:grid;gap:var(--space-md);
+                  grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">
+        <div>
+          <p class="kit-label">游標 · step-start 1.45s</p>
+          <div style="height:32px;display:flex;align-items:center;gap:6px">
+            <span>ready</span><span class="cli-caret"></span>
+          </div>
+        </div>
+
+        <div>
+          <p class="kit-label">ASCII 轉圈 · steps(1)</p>
+          <div style="height:32px;display:flex;align-items:center;gap:8px">
+            <span class="cli-spinner-ascii"></span>
+            <span class="ds-dim">installing…</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="kit-label">錯誤震動 · rotateY 3D</p>
+          <div class="cli-shake" style="height:32px;display:flex;align-items:center;
+               padding:0 var(--space-xs);border:1px solid var(--color-error);
+               color:var(--color-error);font-size:var(--text-sm)">
+            error: not found
+          </div>
+        </div>
+
+        <div>
+          <p class="kit-label">逐字打印 · 唯一的進場方式</p>
+          <div style="height:32px;display:flex;align-items:center">
+            <span class="cli-type" style="--cli-chars:22">$ ssh terminal.shop</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="cli-rule">
+
+    <section class="kit-section">
+      <h2 class="ds-h2">command — 可複製指令</h2>
+      <p class="kit-label">這個風格的核心互動。$ 符號也不會被複製走</p>
+      <div id="cmdBox"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">button</h2>
+      <p class="kit-label">終端機沒有真按鈕，這是「可執行的指令」</p>
+      <div class="ds-row" id="btnRow"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">tag — 方括號，不是圓角膠囊</h2>
+      <div class="ds-row" id="tagRow"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">input</h2>
+      <div style="max-width:24rem" id="fieldBox"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">panel</h2>
+      <div class="ds-stack" id="panelBox"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">output — 指令輸出</h2>
+      <div class="ds-stack" id="outBox"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">breadcrumb — 路徑語法</h2>
+      <div id="crumbBox"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2 class="ds-h2">codeblock</h2>
+      <div id="codeBox"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var C = CLINative, $ = function (s) { return document.querySelector(s); };
+
+  $('#tabsBox').innerHTML = C.Tabs({ items:[
+    { label:'ui-kit', current:true },
+    { label:'home', href:'home.html' },
+    { label:'docs', href:'#' }
+  ]});
+
+  function sw(el, list) {
+    $(el).innerHTML = list.map(function (c) {
+      return '<span><i style="background:' + c[0] + '"></i>' + c[1] + '</span>';
+    }).join('');
+  }
+  sw('#swBg', [
+    ['var(--color-bg)','bg #000000'],
+    ['var(--color-surface)','surface #151719'],
+    ['var(--color-surface-hi)','hi #1E2124'],
+    ['var(--color-cursor)','cursor #FF5E00']
+  ]);
+  sw('#swInk', [
+    ['var(--color-ink)','ink #E5F2FF'],
+    ['var(--color-ink-dim)','dim .47'],
+    ['var(--color-ink-dimmer)','dimmer .28'],
+    ['var(--color-ink-faint)','faint .16']
+  ]);
+
+  $('#linesBox').innerHTML = C.Lines({
+    start: 1, raw: true, activeLine: 3,
+    lines: [
+      '<span class="cli-comment">order coffee from your terminal</span>',
+      '',
+      '<span class="ds-bright">ssh terminal.shop</span>',
+      '',
+      '<span class="ds-dim">no account needed. ships worldwide.</span>'
+    ]
+  });
+
+  $('#cmdBox').innerHTML =
+    C.Command({ text:'ssh terminal.shop' }) +
+    '<div style="height:var(--space-xs)"></div>' +
+    C.Command({ text:'npm install -g @terminal/cli', sigil:'$' });
+
+  $('#btnRow').innerHTML =
+    C.Button({ label:'run' }) +
+    C.Button({ label:'execute', variant:'primary' }) +
+    C.Button({ label:'view source', variant:'ghost' }) +
+    C.Button({ label:'disabled', disabled:true });
+
+  $('#tagRow').innerHTML =
+    C.Tag({ label:'draft' }) + C.Tag({ label:'passed', variant:'ok' }) +
+    C.Tag({ label:'deprecated', variant:'warn' }) + C.Tag({ label:'failed', variant:'error' }) +
+    C.Tag({ label:'v1.0.0', variant:'info' });
+
+  $('#fieldBox').innerHTML = C.Field({ label:'your email', type:'email', placeholder:'you@example.com' });
+
+  $('#panelBox').innerHTML =
+    C.Panel({ title:'whole bean coffee', tag:'in stock', tagVariant:'ok', date:'2026-08-21',
+      href:'#', body:'single origin. roasted weekly. ships in 48h.' }) +
+    C.Panel({ variant:'cursor', raw:true,
+      content:'<span class="ds-bright">cursor variant</span> — 左邊一條橘線，代表當前項目' }) +
+    C.Panel({ variant:'outlined', raw:true,
+      content:'<span class="ds-dim">outlined variant — 只有 1px 邊框，無底色</span>' });
+
+  $('#outBox').innerHTML =
+    C.Output({ text:'Connected to terminal.shop\nFetching catalog...', variant:'ok' }) +
+    C.Output({ text:'error: connection refused (port 22)', variant:'error' });
+
+  $('#crumbBox').innerHTML = C.Breadcrumb({
+    items:[{ label:'~', href:'#' }, { label:'shop', href:'#' }, { label:'coffee' }]
+  });
+
+  $('#codeBox').innerHTML = C.CodeBlock({
+    filename:'~/.ssh/config', raw:true,
+    code:
+      '<span class="c"># add this to skip the host prompt</span>\n' +
+      '<span class="k">Host</span> terminal.shop\n' +
+      '  <span class="k">HostName</span> <span class="s">terminal.shop</span>\n' +
+      '  <span class="k">Port</span> <span class="n">22</span>\n' +
+      '  <span class="k">User</span> <span class="s">guest</span>'
+  });
+
+  C.bindInteractions();
+  C.initMotion();
+  if (CLINative.theme) { CLINative.theme.restore();
+    var _tb = document.getElementById('themeBtn');
+    if (_tb) _tb.addEventListener('click', function () { CLINative.theme.toggle(); });
+  }
+
+})();
+</script>
+</body>
+</html>

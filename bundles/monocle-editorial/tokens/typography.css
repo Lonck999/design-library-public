@@ -1,0 +1,100 @@
+/**
+ * Monocle Editorial — Typography Tokens
+ * 
+ * 字級階層用 4px 增量，行高保持在 1.25–1.5 區間。
+ * 手機版適度縮小，但不低於 16px 內文。
+ */
+
+:root {
+  /* 大標——頁面最大字 */
+  --text-display: 32px;
+  --text-display-lh: 1.5;
+  --text-display-ls: -0.01em;
+  
+  /* 文章標題 */
+  --text-headline: 20px;
+  --text-headline-lh: 1.25;
+  --text-headline-ls: normal;
+  
+  /* 內文 */
+  --text-body: 18px;
+  --text-body-lh: 1.44;
+  --text-body-ls: normal;
+  
+  /* 小字——標籤、按鈕 */
+  --text-small: 13px;
+  --text-small-lh: 1.5;
+  --text-small-ls: 0.02em;
+  
+  /* 圖說 */
+  --text-caption: 11px;
+  --text-caption-lh: 1.4;
+  --text-caption-ls: 0.01em;
+}
+
+/* 手機版調整 */
+@media (max-width: 768px) {
+  :root {
+    --text-display: 28px;
+    --text-display-lh: 1.4;
+    
+    --text-headline: 18px;
+    --text-headline-lh: 1.3;
+    
+    --text-body: 16px;
+    --text-body-lh: 1.5;
+  }
+}
+
+/* 基礎排版樣式 */
+.me-display {
+  font-family: var(--font-serif);
+  font-size: var(--text-display);
+  line-height: var(--text-display-lh);
+  letter-spacing: var(--text-display-ls);
+  font-weight: 400;
+  color: var(--color-ink);
+}
+
+.me-headline {
+  font-family: var(--font-serif);
+  font-size: var(--text-headline);
+  line-height: var(--text-headline-lh);
+  letter-spacing: var(--text-headline-ls);
+  font-weight: 400;
+  color: var(--color-ink);
+}
+
+.me-body, .me-prose {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  letter-spacing: var(--text-body-ls);
+  font-weight: 400;
+  color: var(--color-ink);
+}
+
+.me-small {
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  line-height: var(--text-small-lh);
+  letter-spacing: var(--text-small-ls);
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+.me-caption {
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  letter-spacing: var(--text-caption-ls);
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+/* 長文模式——字級加大、行距拉開 */
+.me-longform {
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 38rem;
+}

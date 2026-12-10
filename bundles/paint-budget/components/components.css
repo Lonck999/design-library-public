@@ -1,0 +1,379 @@
+/* ══════════════════════════════════════════════════════════════
+   Paint Budget — 元件基線（不碰 containment，那在 tokens/budget.css）
+   拆解自 csswizardry.com，擷取 2026-10-13。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ──────────────────────────────────────────────────────────────
+   按鈕
+   實測（4 顆樣本，全部第一方 .btn）：
+     padding 10px 22px、radius 3px、border 2px solid、
+     font-size 16px / weight 600、transition transform .2s ease
+   🔴 四顆的文字對比全部不過 AA，已在 tokens/colors.css 逐筆實算並調色。
+   ────────────────────────────────────────────────────────────── */
+
+.pb-btn,
+[data-comp="button"] {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 2px solid var(--pb-brand-ink);
+  border-radius: var(--pb-radius-ui);
+  background-color: transparent;
+  color: var(--pb-brand-ink);
+  font-family: var(--pb-font);
+  font-size: var(--pb-text-body);
+  font-weight: var(--pb-weight-bold);
+  line-height: var(--pb-lh);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--pb-dur) var(--pb-ease),
+              background-color var(--pb-dur) var(--pb-ease),
+              border-color var(--pb-dur) var(--pb-ease);
+}
+
+/* 🔴 靜止態透明底 —— 底色留給「這顆是主要動作」用。
+      靜止就有底色的話，primary 只能再深一階，於是「有底色」
+      同時代表兩件事，語言就糊了。 */
+.pb-btn:hover,
+.pb-btn:focus-visible {
+  background-color: var(--pb-highlight);
+  text-decoration: none;
+}
+
+/* 實體按壓感（原站實測 hover/active 有位移） */
+.pb-btn:active { transform: translateY(var(--pb-press)); }
+
+.pb-btn--primary {
+  background-color: var(--pb-brand-ink);
+  border-color: var(--pb-brand-ink);
+  color: var(--pb-on-solid);          /* 5.10 */
+}
+.pb-btn--primary:hover,
+.pb-btn--primary:focus-visible {
+  background-color: var(--pb-negative-ink);
+  border-color: var(--pb-negative-ink);
+  color: var(--pb-on-solid);          /* 8.12 */
+}
+
+.pb-btn--positive {
+  background-color: var(--pb-positive-ink);
+  border-color: var(--pb-positive-ink);
+  color: var(--pb-on-solid);          /* 5.14 */
+}
+.pb-btn--positive:hover,
+.pb-btn--positive:focus-visible {
+  background-color: var(--pb-ink);
+  border-color: var(--pb-ink);
+}
+
+.pb-btn--full { display: block; width: 100%; }
+.pb-btn--small { padding: var(--pb-space-tiny) var(--pb-space-small); font-size: var(--pb-text-small); }
+
+/* 🔴 原站沒有 .btn:disabled 規則 —— 本份補上，標明是加法不是實測值。
+      用 GrayText 的理由：在 forced-colors 下它是系統色盤裡唯一保證
+      「弱但看得到」的值（contrast-yield 的教訓，原站 graytext 用 48 次）。*/
+.pb-btn:disabled,
+.pb-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  background-color: transparent;
+  border-color: var(--pb-rule-strong);
+  color: var(--pb-muted);
+}
+@media (forced-colors: active) {
+  .pb-btn:disabled,
+  .pb-btn[aria-disabled="true"] {
+    opacity: 1;
+    color: GrayText;
+    border-color: GrayText;
+  }
+}
+
+/* 🔴 高對比：實心與外框在 forced-colors 下底色會被換成同一個系統色，
+      兩種按鈕變得一模一樣 —— 改靠線型區分（contrast-yield 的做法）。 */
+@media (forced-colors: active) {
+  .pb-btn { border-style: dashed; }
+  .pb-btn--primary,
+  .pb-btn--positive { border-style: solid; border-width: 3px; }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   卡片／面板
+   🔴 `sampleHealth` 報 cards=0，而那是**有效結果不是抓取失敗** ——
+      已用 _pb-hygiene 逐一量過：候選階段命中
+      li.client-list__item 45 個、li.list-ui__item 10 個、
+      li.c-carousel__pane 5 個、div.wrapper 4 個，
+      但它們 `painted` 全部 false（bg rgba(0,0,0,0)、border 0px、
+      shadow none）⇒ 被塗裝濾網擋掉，而**濾網的判斷是正確的**。
+      （KNOWN-ISSUES 2026-10-06 那條的形狀，與 G-7 的 ibm 事故不同：
+      這裡沒有抓到錯的東西，只是沒抓到。）
+
+   🔴 所以本份的卡片**忠實做成零塗裝**：靠排版、間距與一條線成立，
+      不補底色與陰影。原站唯一的陰影是 inset 的，用在 highlight 盒子上。
+   ⚠️ 不可因為「卡片通常有底色」就補一個 —— 那會是我發明的設計。
+   ────────────────────────────────────────────────────────────── */
+
+.pb-card,
+[data-comp="card"] {
+  padding-block: var(--pb-space);
+  border-top: 1px solid var(--pb-rule);
+  background-color: transparent;
+}
+
+.pb-card__title {
+  margin-bottom: var(--pb-space-tiny);
+  font-size: var(--pb-text-h4);
+  line-height: var(--pb-lh);
+}
+.pb-card__meta {
+  margin: 0;
+  font-size: var(--pb-text-small);
+  color: var(--pb-muted);
+}
+.pb-card__body { margin-bottom: 0; }
+
+/* 浮起的 highlight 盒子 —— 原站唯一用到 inset 陰影的地方 */
+.pb-panel,
+[data-comp="panel"] {
+  padding: var(--pb-space);
+  background-color: var(--pb-highlight);
+  border: 1px solid var(--pb-rule);
+  border-radius: var(--pb-radius-ui);
+  box-shadow: var(--pb-shadow-inset);
+}
+
+/* 🔴 高對比：卡片本體與面板要有可見邊界。
+      ⚠️ 選擇器刻意**不**用 `[class*="card"]`，而且本份的子元素
+      命名是 `pb-card__title`（雙底線）—— KNOWN-ISSUES 2026-10-10
+      有一條：`verify-forced-colors.mjs` 的 `[class*="card"]` 會把
+      `card__title` 當成卡片本體並誤報。那是驗證器的問題不是本份的，
+      但記在這裡免得下次有人以為是 bundle 壞掉。 */
+@media (forced-colors: active) {
+  .pb-card, [data-comp="card"],
+  .pb-panel, [data-comp="panel"] {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   標籤
+   ────────────────────────────────────────────────────────────── */
+
+.pb-tag {
+  display: inline-block;
+  padding: 0 var(--pb-space-tiny);
+  border: 2px solid var(--pb-rule-strong);
+  border-radius: var(--pb-radius-ui);
+  font-size: var(--pb-text-small);
+  font-weight: var(--pb-weight-bold);
+  line-height: var(--pb-lh);
+  color: var(--pb-ink);
+}
+/* 🔴 四種語意靠**線型**區分不只靠顏色（forced-colors 下顏色會被換掉，
+      四個標籤會變得一模一樣）。 */
+.pb-tag--accent   { border-color: var(--pb-brand);        border-style: solid;  color: var(--pb-brand-ink); }
+.pb-tag--positive { border-color: var(--pb-positive-ink);  border-style: double; color: var(--pb-positive-ink); }
+.pb-tag--negative { border-color: var(--pb-negative-ink);  border-style: dashed; color: var(--pb-negative-ink); }
+.pb-tag--muted    { border-color: var(--pb-rule-strong);   border-style: dotted; color: var(--pb-muted); }
+
+/* ──────────────────────────────────────────────────────────────
+   表單（原站首頁只有一個搜尋框與一個電子報 input）
+   🔴 本區塊是**本份的補寫**，不是原站實測值 ——
+      驗證腳本不對它做任何主張。要看表單狀態的維度是 form-stateful。
+   ────────────────────────────────────────────────────────────── */
+
+.pb-field { display: block; margin-bottom: var(--pb-space); }
+.pb-field__label {
+  display: block;
+  margin-bottom: var(--pb-space-tiny);
+  font-weight: var(--pb-weight-bold);
+}
+.pb-input {
+  width: 100%;
+  padding: 10px var(--pb-space-small);
+  font-family: var(--pb-font);
+  font-size: var(--pb-text-body);
+  line-height: var(--pb-lh);
+  color: var(--pb-ink);
+  background-color: var(--pb-highlight);
+  border: 2px solid var(--pb-rule-strong);
+  border-radius: var(--pb-radius-ui);
+}
+.pb-input::placeholder { color: var(--pb-muted); }   /* 5.45，不用 #767676 的 4.31 */
+.pb-input:focus-visible {
+  outline: var(--pb-focus-width) solid var(--pb-focus);
+  outline-offset: var(--pb-focus-offset);
+  border-color: var(--pb-brand-ink);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   抽屜式導覽（原站 .site-nav__list 的 content-visibility 開關）
+   🔴 行為在 tokens/budget.css 的 .pb-stash；這裡只管外觀。
+   ────────────────────────────────────────────────────────────── */
+
+.pb-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--pb-space-small);
+  padding-block: var(--pb-space-small);
+}
+
+.pb-nav__toggle {
+  margin-left: auto;
+}
+
+/* 抽屜本體：fixed 覆蓋，深色底 */
+.pb-drawer {
+  position: fixed;
+  inset: 54px 0 0 auto;
+  width: min(22rem, 85vw);
+  margin: 0;
+  padding: var(--pb-space);
+  list-style: none;
+  overflow-y: auto;
+  z-index: 2;
+  background-color: var(--pb-ink);
+  color: var(--pb-on-dark);
+  /* 🔴 捲到底之後不要把動量交給整頁 —— 這是 scroll-boundary 那個維度
+        的東西（chain-brake 1/2），本份只用它當配套，不當主題。 */
+  overscroll-behavior: contain;
+}
+.pb-drawer a { color: var(--pb-on-dark); display: block; padding-block: var(--pb-space-tiny); }
+
+/* 🔴 大螢幕把抽屜攤平成橫向導覽 —— **只在這裡寫外觀**。
+      `content-visibility` 與 `transform` 的還原在 tokens/budget.css，
+      理由見下方那段註解（本輪真的踩到的 bug）。 */
+@media (min-width: 45em) {
+  .pb-drawer {
+    position: static;
+    inset: auto;
+    width: auto;
+    padding: 0;
+    overflow: visible;
+    background-color: transparent;
+    color: inherit;
+    display: flex;
+    gap: var(--pb-space);
+  }
+  .pb-drawer a { color: var(--pb-brand-ink); padding-block: 0; }
+  .pb-nav__toggle { display: none; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   🔴 本輪實際踩到的 bug，留在這裡當下一個人的防線
+   ══════════════════════════════════════════════════════════════
+
+   第一版我把「大螢幕攤平」的 `content-visibility: visible` 寫在
+   **這個檔案**的 `@media (min-width: 45em) .pb-drawer` 裡。
+   主張驗證 13/14 當場抓到：桌機寬度下 `cv` 仍是 `hidden`。
+
+   根因（`node scripts/_pb-diag-2026-10-13.mjs` 問 CDP
+   `CSS.getMatchedStylesForNode`，不是猜的）——命中四條規則，贏的是第 4 條：
+
+       [3] .pb-drawer   @media (min-width: 45em)   content-visibility: visible
+       [4] .pb-stash, [data-comp="stash"]          content-visibility: hidden  ← 贏
+
+   🔴 **media query 不增加特異性。** 兩條都是 (0,1,0)，
+      而 `budget.css` 是最後 `@import` 的 ⇒ `.pb-stash` 後載入 ⇒ 它贏。
+
+   ⚠️ 這正是 `styles.css` 裡「budget.css 必須最後載入」那條規則的**反面** ——
+      那條是為了讓 containment 規則不被元件層蓋掉，
+      而它同時也讓**元件層想關掉 containment 時關不掉**。
+      🔴 所以規則不是「budget 放最後」，而是
+      **「containment 的開與關都必須住在同一個檔案裡」**。
+
+   連鎖後果比單一屬性失效更糟，而且三層都不報錯：
+
+       cv: hidden  ⇒ 內容不算  ⇒ width: auto 的盒子收成 0px
+                   ⇒ translateX(100%) 解出 0  ⇒ transform 變成單位矩陣
+
+   實測 computed：`{cv:"hidden", width:"0px", rectW:0, transform:"matrix(1,0,0,1,0,0)"}`
+
+   🔴 畫面上的症狀是**桌機版整組導覽連結消失**，
+      而 CSS 完全合法、console 零訊息、`verify.mjs` 也不會說話
+      （它驗的是 token 與特徵 CSS 有沒有生效，不驗「這個元件還看得見嗎」）。
+
+   ⚠️ 最陰險的一點：`transform` 的 computed 值是單位矩陣，
+      讀起來跟「沒有 transform」一模一樣 ——
+      所以如果驗證器只斷言 `transform !== "none"`，**它會通過**。
+      那條斷言在第一版就是這樣寫的，是靠 13/14 兩條反向斷言才抓到。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ──────────────────────────────────────────────────────────────
+   輪播（原站 .c-carousel__pane + .c-carousel__pane 的延後載體）
+   🔴 本份只做「第二頁之後延後算」這個結構，不搬原站的 carousel 動畫
+      （那是 27 組自訂動畫裡屬於別的維度的那些，搬進來會稀釋識別度）。
+   ────────────────────────────────────────────────────────────── */
+
+.pb-carousel {
+  display: flex;
+  gap: var(--pb-space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-gutter: stable;
+}
+.pb-carousel__pane {
+  flex: 0 0 min(100%, 36rem);
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   🔴 預算顯示器（原站沒有，本份必須加的東西）
+   ────────────────────────────────────────────────────────────── */
+
+/* ⚠️ 為什麼一定要有這個元件（G-6 同型的坑）：
+      本份的識別度**在一般瀏覽下完全看不見** ——
+      `content-visibility: auto` 做對做錯，畫面上長得一模一樣，
+      截圖比對、目視、check-bundles 全部抓不到。
+   🔴 所以必須做一個把「這塊的狀態」直接寫在畫面上的元件，
+      否則交付出去的東西沒有人能驗證它有沒有在工作。
+
+   做法：用 `content-visibility` 的 `contentvisibilityautostatechange`
+   在 components.bundle.js 裡掛上 data 屬性，由 CSS 用 `content` 顯示。
+   ⚠️ 這裡刻意**不**用 JS 直接寫文字 —— 用 JS 顯示會削弱主張
+      （變成「JS 偵測得到」而不是「瀏覽器自己在做」）。
+      JS 只負責轉達瀏覽器發出的事件。 */
+.pb-budget-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pb-space-small);
+  padding: var(--pb-space-small);
+  background-color: var(--pb-tint);
+  border: 1px solid var(--pb-rule);
+  border-radius: var(--pb-radius-ui);
+  font-family: var(--pb-font-mono);
+  font-size: var(--pb-text-small);
+  line-height: var(--pb-lh);
+}
+.pb-budget-readout__item { display: flex; gap: var(--pb-space-tiny); }
+.pb-budget-readout__item::before {
+  content: attr(data-pb-label) ":";
+  color: var(--pb-muted);
+}
+.pb-budget-readout__item::after {
+  content: attr(data-pb-value);
+  font-weight: var(--pb-weight-bold);
+  color: var(--pb-ink);
+}
+
+/* 被延後的區塊在「還沒算」與「已經算」兩種狀態下的視覺標示。
+   🔴 這是教學用的，正式使用時不該留著（它會畫一條不屬於設計的線）。
+      所以它綁在 `[data-pb-demo]` 上，不是綁在 `.pb-defer` 上 ——
+      ⚠️ 綁在 .pb-defer 上的話，使用者搬走 token 就會得到
+      一堆意料外的虛線框，而且找不到它從哪來。 */
+[data-pb-demo] .pb-defer {
+  outline: 2px dashed var(--pb-rule-strong);
+  outline-offset: calc(var(--pb-space-tiny) * -1);
+}
+[data-pb-demo] .pb-defer[data-pb-state="skipped"] {
+  outline-color: var(--pb-brand);
+}
+[data-pb-demo] .pb-defer[data-pb-state="rendered"] {
+  outline-color: var(--pb-positive-ink);
+}

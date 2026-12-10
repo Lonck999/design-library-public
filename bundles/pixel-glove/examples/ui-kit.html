@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Glove — UI kit</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="pg-head">
+  <p class="pg-head__name"><a href="#top">Pixel Glove</a></p>
+  <nav aria-label="Sections">
+    <ul role="list">
+      <li><a href="#set">Cursor set</a></li>
+      <li><a href="#try">Try it</a></li>
+      <li><a href="#tokens">Tokens</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="pg-main" id="top">
+  <section>
+    <h1>One glove, four roles</h1>
+    <p id="p-lede">Every cursor on this page is drawn in the same 8-bit hand: a glove for the page, a pointing hand for things you can press, a pixel I-beam for text you can read or type, and a stop sign for things you cannot press.</p>
+    <div class="pg-switch">
+      <button class="pg-btn pg-btn--primary" type="button" id="toggle" data-cursor-toggle aria-pressed="true">Drawn cursors</button>
+      <p id="p-switch">Turn them off to get your system cursors back, including any large or inverted cursor you set in your OS.</p>
+    </div>
+  </section>
+
+  <section id="set">
+    <h2>The set</h2>
+    <p>Each image is 32 by 32, shown here three times larger. The red box is the hotspot: the one pixel that clicks.</p>
+    <ul class="pg-sheet" role="list">
+      <li>
+        <div class="pg-sheet__pic pg-sheet__pic--glove"><img src="../assets/cursors/user@example.com" alt="Glove cursor" width="96" height="96"></div>
+        <dl><dt>ROLE </dt><dd>default</dd><dt>HOT </dt><dd>2 0</dd><dt>ELSE </dt><dd>default</dd></dl>
+      </li>
+      <li>
+        <div class="pg-sheet__pic pg-sheet__pic--hand"><img src="../assets/cursors/user@example.com" alt="Pointing hand cursor" width="96" height="96"></div>
+        <dl><dt>ROLE </dt><dd>pointer</dd><dt>HOT </dt><dd>14 0</dd><dt>ELSE </dt><dd>pointer</dd></dl>
+      </li>
+      <li>
+        <div class="pg-sheet__pic pg-sheet__pic--beam"><img src="../assets/cursors/user@example.com" alt="I-beam cursor" width="96" height="96"></div>
+        <dl><dt>ROLE </dt><dd>text</dd><dt>HOT </dt><dd>15 16</dd><dt>ELSE </dt><dd>text</dd></dl>
+      </li>
+      <li>
+        <div class="pg-sheet__pic pg-sheet__pic--stop"><img src="../assets/cursors/user@example.com" alt="Stop sign cursor" width="96" height="96"></div>
+        <dl><dt>ROLE </dt><dd>not-allowed</dd><dt>HOT </dt><dd>16 16</dd><dt>ELSE </dt><dd>not-allowed</dd></dl>
+      </li>
+    </ul>
+  </section>
+
+  <section id="try">
+    <h2>Try it</h2>
+    <div class="pg-box">
+      <p class="pg-box__title">Buttons</p>
+      <button class="pg-btn" type="button" id="btn-normal">Normal</button>
+      <button class="pg-btn pg-btn--primary" type="button" id="btn-primary">Primary</button>
+      <button class="pg-btn pg-btn--success" type="button">Success</button>
+      <button class="pg-btn pg-btn--warning" type="button">Warning</button>
+      <button class="pg-btn pg-btn--error" type="button">Error</button>
+      <button class="pg-btn" type="button" id="btn-disabled" disabled>Disabled</button>
+      <a class="pg-btn" href="#tokens" id="btn-link">Link</a>
+    </div>
+
+    <div class="pg-box">
+      <p class="pg-box__title">Form</p>
+      <div class="pg-field">
+        <label for="name">Your name</label>
+        <input class="pg-input" id="name" type="text" placeholder="NES.css">
+      </div>
+      <div class="pg-field">
+        <label for="locked">Locked field</label>
+        <input class="pg-input" id="locked" type="text" value="Read only today" disabled>
+      </div>
+      <div class="pg-field">
+        <label for="note">Note</label>
+        <textarea class="pg-textarea" id="note"></textarea>
+      </div>
+      <div class="pg-field">
+        <label for="pick">Pick one</label>
+        <select class="pg-select" id="pick">
+          <option>To be</option>
+          <option>Not to be</option>
+        </select>
+      </div>
+      <fieldset class="pg-choices">
+        <legend>Are you ready?</legend>
+        <label class="pg-choice" id="lab-yes"><input type="radio" name="ready" checked> Yes</label>
+        <label class="pg-choice"><input type="radio" name="ready"> No</label>
+        <label class="pg-choice" id="lab-off"><input type="radio" name="ready" disabled> Sold out</label>
+      </fieldset>
+      <fieldset class="pg-choices">
+        <legend>Extras</legend>
+        <label class="pg-choice" id="lab-check"><input type="checkbox" checked> Enable</label>
+      </fieldset>
+    </div>
+
+    <div class="pg-box pg-box--dark">
+      <p class="pg-box__title">Dark box</p>
+      <p id="p-dark">Text in a dark box reads with the same I-beam. The glove has a white fill and a black edge, so it shows on both.</p>
+      <a href="#top" id="a-dark">Back to top</a>
+    </div>
+  </section>
+
+  <section id="tokens">
+    <h2>Tokens</h2>
+    <p>A cursor token is the whole value: image set, hotspot, and the system keyword for the same role.</p>
+    <p class="pg-table-hint" id="table-hint">The table scrolls sideways.</p>
+    <div class="pg-table-wrap" role="region" aria-label="Cursor tokens" aria-describedby="table-hint" tabindex="0">
+      <table class="pg-table">
+        <thead><tr><th scope="col">Token</th><th scope="col">Who gets it</th><th scope="col">Off / forced colors</th></tr></thead>
+        <tbody>
+          <tr><td><code>--pg-cursor-default</code></td><td>The page</td><td>default</td></tr>
+          <tr><td><code>--pg-cursor-pointer</code></td><td>Links with href, buttons, labels of radios and checkboxes, selects</td><td>pointer</td></tr>
+          <tr><td><code>--pg-cursor-text</code></td><td>Paragraphs, headings, table cells, text fields</td><td>text</td></tr>
+          <tr><td><code>--pg-cursor-not-allowed</code></td><td>Anything disabled, and its label</td><td>not-allowed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="pg-foot">
+  <p>Glove and hand drawn by NES.css (MIT). I-beam and stop sign drawn for this kit.</p>
+</footer>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

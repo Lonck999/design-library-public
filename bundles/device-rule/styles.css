@@ -1,0 +1,19 @@
+/* ══════════════════════════════════════════════════════════════
+   Device Rule — 單一入口
+   拆解自 linear.app（Linear），擷取 2026-11-17。原站預設深色、[data-theme="light"] 淺色；本份同。
+   風格分類 device-hairline —— 第 1 份。
+
+   > 線寬的單位是裝置像素：一個 token 在 1 倍螢幕是 1px、2 倍是 .5px、3 倍是 1/3px ——
+   > 任何螢幕上都剛好點亮一排實體像素。邊框 Chrome 會幫你進位，inset／padding／box-shadow 不會，
+   > 所以凡是「拿線寬去算位置」的地方都只准吃 token。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css     深色預設＋[data-theme="light"]；線色全半透明
+   2. tokens/scale.css      字型、字級、圓角、間距
+   3. tokens/hairline.css   🔴 本份識別度：--dr-hairline（裝置像素）／--dr-rule（CSS px）
+   4. components/layout.css Header／Card／Frame／List／Avatar／Badge／Button／Input
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("tokens/hairline.css");
+@import url("components/layout.css");

@@ -1,0 +1,66 @@
+/* ══════════════════════════════════════════════════════════════
+   Understudy — 色彩（雙主題）
+   拆解自 lemonde.fr，擷取 2026-10-22。值全部是原站 :root 與
+   html[data-color-mode="dark"] 的逐字值（scripts/_lm-theme-vars-2026-10-22.cjs 讀出）。
+
+   ── 原站的主題機制 ──────────────────────────────────────────────
+   原站**沒有** prefers-color-scheme，只有 html[data-color-mode="dark"|"light"]，
+   由使用者在選單裡切。theme-modes.json 報 dualTheme:true、method=[data-color-mode="dark"]、
+   prefersColorScheme:false —— 與 CSS 對得上。
+   ⚠ 但 changedVars:[] —— 那是 KNOWN-ISSUES 2026-10-14 OPEN 的探針 bug 第三次再發
+     （兩次量測共用同一份 CSSOM），不是原站問題。本檔每個深色值都是從 CSS 直接讀的，
+     沒有依賴那個欄位。
+
+   ⚠ 原站變數名很長（--ds-color-storm-content-white-dark），本份縮成語意名；
+     每一行後面註明它對應原站哪一個變數。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: light;
+  --us-bg:          #ffffff;  /* --ds-color-storm-bg-white */
+  --us-bg-alt:      #f5f6f8;  /* --ds-color-storm-bg-light */
+  --us-bg-sunk:     #e8eaee;  /* --ds-color-storm-bg-medium */
+  --us-ink:         #2a303c;  /* --ds-color-storm-content-white-dark */
+  --us-ink-2:       #565e70;  /* --ds-color-storm-content-white-medium */
+  --us-ink-3:       #6e7787;  /* --ds-color-storm-content-white-light */
+  --us-line:        #bdc1c8;  /* --ds-color-storm-border-light */
+  --us-line-soft:   rgba(0, 0, 0, .2); /* --ds-color-storm-border-lighter */
+  --us-cta-bg:      #2a303c;  /* --ds-color-storm-bg-cta */
+  --us-cta-bg-hover:#000a15;  /* --ds-color-storm-bg-cta-hover */
+  --us-cta-ink:     #ffffff;  /* --ds-color-storm-content-cta */
+  /* 訂閱鈕：Le Monde 的品牌黃 */
+  --us-sub-bg:      #ffc700;  /* --ds-color-yellow-bg-cta */
+  --us-sub-bg-hover:#eab002;  /* --ds-color-yellow-bg-cta-hover */
+  --us-sub-ink:     #140f00;  /* --ds-color-yellow-content-cta */
+  /* 焦點與連結：原站焦點環用 blue-bg-cta */
+  --us-focus:       #016ed3;  /* --ds-color-blue-bg-cta */
+  --us-info-bg:     #e9f3fb;  /* --ds-color-blue-bg-light（卡片底實測 #E9F3FB） */
+  --us-info-ink:    #0f1116;  /* --ds-color-blue-content-white-dark */
+  --us-live:        #c72929;  /* --ds-color-red-bg-cta（「En direct」直播標） */
+}
+
+html[data-color-mode="dark"] {
+  color-scheme: dark;
+  --us-bg:          #181a1e;
+  --us-bg-alt:      #2a2c30;
+  --us-bg-sunk:     #3e4045;
+  --us-ink:         #f5f6f8;
+  --us-ink-2:       #d7d8d9;
+  --us-ink-3:       #a7a9ad;
+  --us-line:        #6b6e75;
+  --us-line-soft:   hsla(0, 0%, 100%, .2);
+  --us-cta-bg:      #f5f6f8;
+  --us-cta-bg-hover:#e9eaec;
+  --us-cta-ink:     #181a1e;
+  --us-sub-bg:      #b28600;
+  --us-sub-bg-hover:#eab002;
+  /* 🔴 偏離原站：原站深色是 --ds-color-yellow-content-cta #fffae5，
+     在 #b28600 上 3.18、在 hover #eab002 上 1.87（python WCAG 公式實算，audit-render 也報 3.18）——
+     原站自己不及格。G-148：根因是角色放錯（淺色字是給深底用的），不是黃不夠深。
+     改沿用淺色那套的深字 #140f00：在 #b28600 上 5.74、在 #eab002 上 9.75。 */
+  --us-sub-ink:     #140f00;
+  --us-focus:       #61adff;
+  --us-info-bg:     #0f1116;
+  --us-info-ink:    #e9f3fb;
+  --us-live:        #f08383;
+}

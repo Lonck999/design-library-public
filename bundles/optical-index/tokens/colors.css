@@ -1,0 +1,129 @@
+/* ============================================================
+   optical-index — 色彩層
+   來源：v-fonts.com 第一方 CSS 變數（頁面 <style> 區塊，非推估）
+     --pink: #F06      --yellow: #fff457
+     --blue: #3397D9   --gray:  #999
+
+   🔴 原站的實測對比（scripts/_oi-contrast.py 實算，不是估的）：
+
+       #3397D9 內文 on 白 …… 3.20  ✗
+       #FF0066 標題 on 白 …… 3.86  ✗
+       #999999 灰   on 白 …… 2.85  ✗
+       白字 on #FF0066 底 …… 3.86  ✗
+
+     四個全部不合格。原站是字型試用站，這個代價它自己承擔；
+     但 bundle 是拿來蓋別的東西的，**不能把不合格的值當成 token 交出去**。
+
+   ⚠ 所以：色相完全保留（粉／藍／黃的三角關係是這站的識別），
+     只壓明度到合規。每個值下面都附實算對比。
+     —— 這是 KNOWN-ISSUES「彩色 token 拆三組」那條的實作。
+   ============================================================ */
+
+:root {
+  /* ---- 原始色（僅供對照與大面積裝飾使用，勿當文字色）---- */
+  --oi-pink-raw:   #FF0066;   /* 原站 --pink，白底 3.86 ✗ */
+  --oi-blue-raw:   #3397D9;   /* 原站 --blue，白底 3.20 ✗ */
+  --oi-yellow:     #FFF457;   /* 原站 --yellow，只當底色 */
+  --oi-gray-raw:   #999999;   /* 原站 --gray，白底 2.85 ✗ */
+
+  /* ---- 🔴 文字用（on 白底）—— 壓過明度，全部 ≥ 4.5 ---- */
+  --oi-blue-ink:   #1F6FA8;   /* 白底 5.39 ✓  取代 #3397D9 當內文 */
+  --oi-pink-ink:   #C4004E;   /* 白底 6.07 ✓  取代 #FF0066 當標題 */
+  --oi-gray-ink:   #666666;   /* 白底 5.74 ✓  取代 #999 當次要文字 */
+
+  /* ---- 🔴 底色用（配白字）—— 與文字用分開，同 KNOWN-ISSUES 那條 ---- */
+  --oi-pink-surface: #C4004E; /* 白字 6.07 ✓  主要按鈕底 */
+  --oi-blue-surface: #1A5F90; /* 白字 6.81 ✓  次要按鈕／強調底 */
+
+  /* 🔴 按鈕文字色：獨立 token，不可用 --oi-ink-invert。
+     踩雷（2026-09-15，audit-render 抓到）：原本按鈕寫
+     `color: var(--oi-ink-invert)`，淺色模式下它是白色沒問題，
+     但深色模式下 --oi-ink-invert 變成 #16161A（深底色），
+     於是「深色字 + 深粉底」= 對比 2.35 ✗。
+     根因：--oi-ink-invert 的語意是「反轉頁面底色」，
+     而按鈕底色**兩套主題都是深粉**，根本沒有反轉。
+     → 用途決定值，不是名字（KNOWN-ISSUES 那條）。 */
+  --oi-on-accent:   #FFFFFF;   /* on #C4004E = 6.07 ✓ */
+
+  /* 🔴 note 底色上的文字（第三組：亮底文字）
+     ⚠ 名字是 on-note 不是 on-yellow —— **底色會隨主題變**
+       （淺色 #FFF457 黃、深色 #3A3512 深橄欖）。
+       原本叫 on-yellow 時我在色票頁直接拿它配寫死的 #FFF457，
+       深色模式下變成粉字配黃底 = 2.34 ✗（audit-render 抓到）。
+       名字暗示了一個不存在的保證，是 token 命名最常見的坑。 */
+  --oi-ink-on-note:  #C4004E; /* on #FFF457 = 5.30 ✓（原 #FF0066 只有 3.37 ✗）*/
+  --oi-blue-on-note: #1A5F90; /* on #FFF457 = 5.94 ✓ */
+
+  /* 永遠配在**寫死的**黃色 #FFF457 上時用這一組（不隨主題變）*/
+  --oi-ink-on-yellow-fixed: #C4004E; /* on #FFF457 = 5.30 ✓ */
+
+  /* ---- 語意層 ---- */
+  --oi-bg:            #FFFFFF;
+  --oi-bg-note:       var(--oi-yellow);
+  --oi-ink:           var(--oi-blue-ink);    /* 內文，原站內文就是藍的 */
+  --oi-ink-muted:     var(--oi-gray-ink);
+  --oi-ink-display:   var(--oi-pink-ink);    /* 標題，原站標題是粉的 */
+  --oi-ink-invert:    #FFFFFF;
+  --oi-accent:        var(--oi-pink-ink);
+  --oi-accent-surface: var(--oi-pink-surface);
+  --oi-border:        var(--oi-pink-ink);    /* 原站 header 下緣是粉線 */
+  --oi-border-soft:   #D9D9D9;
+
+  /* 滑桿（原站 67 個 input[type=range]，是它的招牌元件）*/
+  --oi-track:       #D9D9D9;
+  --oi-track-fill:  var(--oi-blue-surface);
+  --oi-thumb:       var(--oi-pink-surface);
+  --oi-track-h:     4px;
+  --oi-thumb-d:     16px;
+}
+
+/* ⚠ 原站沒有深色模式（probe-theme.mjs: dualTheme false，
+   mechanism 四項全空 —— 不是沒偵測到，是真的沒有）。
+   下面這組是本 bundle 補的，**不是從原站量到的**，已標明出處。
+   判準：維持「藍內文／粉標題」的關係，把兩者提亮到深底上合規。 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --oi-bg:          #16161A;
+    --oi-bg-note:     #3A3512;
+    --oi-ink:         #7FC4EE;  /* on #16161A = 9.48 ✓ */
+    --oi-ink-muted:   #A0A0A8;  /* on #16161A = 6.95 ✓ */
+    --oi-ink-invert:  #16161A;
+    --oi-ink-display: #FF6B9D;  /* on #16161A = 6.74 ✓ */
+    --oi-accent:      #FF6B9D;
+    /* 🔴 底色用不跟著提亮 —— 提亮後配白字會掉到 3 以下。
+       這正是 KNOWN-ISSUES「深色把 accent 調亮後當按鈕底色會壞」那條。 */
+    --oi-accent-surface: #A8003F;  /* 白字 7.67 ✓ */
+    /* 🔴 note 底色在深色模式變成 #3A3512，所以「黃底上的文字」那一組
+       必須跟著換 —— 沿用淺色的 #C4004E 會掉到 2.04 ✗（audit-render 抓到）。
+       這是「底色換了，文字色就要跟著換」那條通則，灰階彩色都適用。 */
+    --oi-ink-on-note:  #FF6B9D;  /* on #3A3512 = 4.62 ✓ */
+    --oi-blue-on-note: #7FC4EE;  /* on #3A3512 = 6.50 ✓ */
+    --oi-border:      #FF6B9D;
+    /* ⚠ border-soft 在深底上只有 1.48 —— 那是刻意的，
+       它是分隔線不是文字，WCAG 的 4.5 不適用於純裝飾性描邊。 */
+    --oi-border-soft: #35353C;
+    --oi-track:       #35353C;
+    /* ⚠ track-fill 是填色條不是文字底，白字 1.90 不適用；
+       它實際承載的對比是「相對於 --oi-track」。 */
+    --oi-track-fill:  #7FC4EE;
+    --oi-thumb:       #FF6B9D;
+  }
+}
+
+[data-theme='dark'] {
+  --oi-bg:          #16161A;
+  --oi-bg-note:     #3A3512;
+  --oi-ink:         #7FC4EE;  /* on #16161A = 9.48 ✓ */
+  --oi-ink-muted:   #A0A0A8;  /* on #16161A = 6.95 ✓ */
+  --oi-ink-display: #FF6B9D;  /* on #16161A = 6.74 ✓ */
+  --oi-ink-invert:  #16161A;
+  --oi-accent:      #FF6B9D;
+  --oi-accent-surface: #A8003F;  /* 白字 7.67 ✓ */
+  --oi-ink-on-note:  #FF6B9D;  /* on #3A3512 = 4.62 ✓ */
+  --oi-blue-on-note: #7FC4EE;  /* on #3A3512 = 6.50 ✓ */
+  --oi-border:      #FF6B9D;
+  --oi-border-soft: #35353C;
+  --oi-track:       #35353C;
+  --oi-track-fill:  #7FC4EE;
+  --oi-thumb:       #FF6B9D;
+}

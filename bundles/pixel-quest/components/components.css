@@ -1,0 +1,507 @@
+/* ==========================================================
+   Pixel Quest — Components
+
+   ⚠ 兩條硬規則貫穿所有元件：
+
+     1. 像素字只給標題與 CTA，其餘一律 Mulish
+     2. 像素風元件圓角 0，一般 UI 元件圓角 4-8
+
+   遊戲感給外框，可用性給內容。
+   ========================================================== */
+
+/* ==========================================================
+   1. Topbar
+   ========================================================== */
+
+.pq-topbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: var(--space-lg);
+  padding: var(--space-sm) var(--space-lg);
+  /* ⚠ 用變數，不要寫死 rgba(2,5,23,.85) —— 切淺色模式時會留在深色 */
+  background: var(--color-bg-blur);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pq-topbar__brand {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  -webkit-font-smoothing: none;
+  color: var(--color-ink);
+  text-decoration: none;
+  margin-right: auto;
+}
+
+.pq-nav { display: flex; align-items: center; gap: var(--space-md); }
+.pq-nav a {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+  transition: color var(--dur-hover) var(--ease-out);
+}
+.pq-nav a:hover { color: var(--color-ink); }
+
+/* ==========================================================
+   2. Button —— 三層疊出的像素立體鍵（2026-08-29 依實測重寫）
+
+   ⚠ 初版把按鈕做成「單層底色 + box-shadow 落影」，那是猜的。
+      新版擷取器穿透子元素後量到原站真正的做法：**三層 span**。
+
+        <button>                ← 外殼永遠 transparent、無邊框
+          <span class="before">   ← 亮面，height calc(100% - 4px)，top 0
+          <span class="btn-content"> ← 文字，z-index 2，帶 0 2px 0 投影
+          <span class="after">    ← 暗面，height calc(100% - 6px)，top 6px
+
+      這是像素風的標準做法 —— box-shadow 畫不出點陣缺角的硬邊階梯。
+      外殼透明正是舊擷取器抓到 0 個按鈕的原因（KNOWN-ISSUES 第二種根因）。
+
+   本 bundle 用 ::before / ::after 還原同一結構，
+   不需要使用者在 HTML 裡手寫三層 span。
+
+   實測值（5 顆按鈕，全部一致）：
+     padding      10px 16px（亮面層）／外殼 8px 16px 12px
+     borderRadius 0px      ← 5/5 都是 0，圓角是靠 clip-path 缺角做的
+     fontSize     16px  fontWeight 400  letterSpacing 0.48px
+     boxShadow    none  ← ⚠ 立體感不靠陰影，靠疊層
+     transition   transform .1s, background .1s
+     size         50px 高（Sign up 為 42px 的小尺寸）
+   ========================================================== */
+
+/* 點陣缺角：四角各兩階（4px→2px），不是單純切 45 度。
+   這就是「像素繪製的圓角」—— 值逐字取自原站 clip-path。 */
+.pq-btn,
+[data-comp="button"] {
+  --pq-btn-face:   var(--color-primary-bright);
+  --pq-btn-hover:  var(--color-primary-hover);
+  --pq-btn-active: var(--color-primary-active);
+  --pq-btn-deep:   var(--color-primary-deep);
+  --pq-btn-edge:   var(--color-primary-edge);
+  --pq-btn-ink:    var(--color-on-primary);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 50px;                    /* 實測 5 顆中 4 顆 */
+  padding: 8px 16px 12px;          /* 實測外殼；亮面層自己是 10px 16px */
+  border: 0;
+  border-radius: var(--radius-none);
+  color: var(--pq-btn-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-small);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.48px;          /* 實測 0.48px（原站寫 .03rem） */
+  -webkit-font-smoothing: none;
+  text-decoration: none;
+  text-shadow: 0 2px 0 var(--pq-btn-active);   /* 文字自己也有厚度 */
+  cursor: pointer;
+  outline: none;
+  transition: transform var(--dur-press) ease,
+              background-color var(--dur-press) ease,
+              background-size var(--dur-press) ease;
+}
+
+/* 亮面 + 底部 4px 暗面條，畫在同一個 box 上。
+
+   ⚠ 為什麼不用兩個 pseudo-element 完全複製原站的三層 span：
+      pseudo-element 會讓外殼的 `background-color` 保持 transparent，
+      `audit-render.mjs` 量文字對比時讀到的是**頁面底色**，
+      金色按鈕的深字直接被判成對比 1（實際上是 15.9）。
+      → 那會把一個真正的無障礙警訊淹沒在假警訊裡。
+   所以底色寫在元素本身（可量測），暗面用 background-image 疊，
+   兩層共用同一個 clip-path。視覺結果與原站一致。 */
+.pq-btn,
+[data-comp="button"] {
+  background-color: var(--pq-btn-face);
+  background-image: linear-gradient(var(--pq-btn-deep), var(--pq-btn-deep));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 4px;          /* 露出來的那 4px 就是按鈕的「厚度」 */
+  clip-path: var(--pq-pixel-corner);
+}
+
+.pq-btn:hover,
+[data-comp="button"]:hover { background-color: var(--pq-btn-hover); }
+
+/* 按下去：整顆沉 4px，厚度條收掉 —— 實體按鍵的感覺。
+   ⚠ 文字投影同時消失，否則沉下去還帶著厚度會很假（原站也是這樣）。 */
+.pq-btn:active,
+[data-comp="button"]:active {
+  transform: translateY(4px);
+  background-color: var(--pq-btn-active);
+  background-size: 100% 0;
+  text-shadow: none;
+}
+
+.pq-btn:focus-visible,
+[data-comp="button"]:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* 金色版：最高優先的行動（實測「Sign up」「Join Club now」） */
+.pq-btn--gold {
+  --pq-btn-face:   var(--color-gold);
+  --pq-btn-hover:  var(--color-gold-hover);
+  --pq-btn-active: var(--color-gold-active);
+  --pq-btn-deep:   var(--color-gold-deep);
+  --pq-btn-edge:   var(--color-gold-edge);
+  --pq-btn-ink:    var(--color-on-gold);
+}
+
+/* 深色版：實測「Read Alan's story」。
+   ⚠ 它不是透明描邊 —— 亮面就是頁面底色 #020617，暗面是石板灰 #475569。
+      初版寫成 background: transparent + inset 描邊，是猜的。 */
+.pq-btn--ghost {
+  --pq-btn-face:   var(--color-ghost-face);
+  --pq-btn-hover:  var(--color-ghost-hover);
+  --pq-btn-active: var(--color-ghost-active);
+  --pq-btn-deep:   var(--color-ghost-deep);
+  --pq-btn-edge:   var(--color-ghost-edge);
+  --pq-btn-ink:    var(--color-ink);
+}
+
+/* 小尺寸：實測「Sign up」42px 高 */
+.pq-btn--sm {
+  height: 42px;
+  font-size: var(--text-2xs);
+  padding: 6px 16px 10px;
+}
+
+/* ==========================================================
+   2b. NES 按壓體系 —— 原站另一套按鈕（.nes-btn）
+
+   原站載入 NES.css，DOM 裡實際使用中的是 .nes-icon / .nes-pointer；
+   .nes-btn 的規則在 stylesheet 裡完整存在但首頁沒有元素套用
+   （grep page.html：`nes-btn` 0 筆）。
+
+   ⚠ 它跟三層 span 是**兩套不同的立體做法**，不要混用：
+        三層 span  → 用疊層做「厚度」，適合大型 CTA
+        .nes-btn   → 用 inset box-shadow 做「內縮階梯」，適合小型工具鍵
+
+   下列值逐字取自原站 stylesheet 的 `.nes-btn` 規則群，
+   是像素風按壓感的核心，因此照實寫進 CSS 而不是留在註解裡。
+   ========================================================== */
+
+.pq-nes-btn,
+[data-comp="nes-button"] {
+  --pq-nes-edge: var(--nes-edge);
+  position: relative;
+  display: inline-block;
+  padding: 6px 8px;
+  margin: 4px;
+  border: 4px solid transparent;
+  border-radius: 0;
+  background-color: var(--nes-face);
+  color: var(--nes-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-2xs);
+  line-height: 1.4;
+  -webkit-font-smoothing: none;
+  text-align: center;
+  vertical-align: middle;
+  text-decoration: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+/* 靜止：右下內縮 4px 的暗階 */
+.pq-nes-btn::after,
+[data-comp="nes-button"]::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  box-shadow: inset -4px -4px var(--pq-nes-edge);
+}
+
+/* hover：暗階加深到 6px（看起來凸得更高） */
+.pq-nes-btn:hover { background-color: #E7E7E7; text-decoration: none; }
+.pq-nes-btn:hover::after { box-shadow: inset -6px -6px var(--pq-nes-edge); }
+
+/* ⚠ focus 不是描邊 outline，是 6px 的實心光暈 —— 原站明確把 outline 設成 0 */
+.pq-nes-btn:focus { outline: 0; box-shadow: 0 0 0 6px var(--nes-edge-focus); }
+
+/* active：階梯**翻到左上**，這一步就是「被按進去」的視覺來源 */
+.pq-nes-btn:active:not(.is-disabled)::after { box-shadow: inset 4px 4px var(--pq-nes-edge); }
+
+.pq-nes-btn.is-disabled,
+.pq-nes-btn.is-disabled:hover,
+.pq-nes-btn.is-disabled:focus {
+  background-color: var(--nes-disabled);
+  color: var(--nes-ink);
+  cursor: not-allowed;
+  opacity: .6;
+  box-shadow: none;
+}
+.pq-nes-btn.is-disabled::after { box-shadow: inset -4px -4px var(--pq-nes-edge); }
+
+/* primary 變體（原站 .nes-btn.is-primary）
+   ⚠ 原站是 `color: #FFFFFF` 配 `#209CEE` —— 對比只有 2.98，不到 AA。
+      這是 NES.css 上游本身的問題，不是擷取錯誤。
+      本 bundle 保留底色（值照原站），改用深墨字（對比 8.32）。
+      要完全還原原站外觀就把 color 改回 #FFFFFF。 */
+.pq-nes-btn--primary {
+  --pq-nes-edge: var(--nes-primary-edge);
+  background-color: #209CEE;
+  color: var(--nes-ink);
+}
+.pq-nes-btn--primary:hover { background-color: #108CE0; }
+.pq-nes-btn--primary:focus { box-shadow: 0 0 0 6px var(--nes-primary-edge-focus); }
+
+/* ⚠ 中文按鈕必須加這個 class。
+
+   Press Start 2P 沒有中文字符。中文會 fallback 成系統字，
+   但字寬計算仍沿用像素字的規則 —— 結果字元會疊在一起，
+   實測「切換主題」四個字糊成一團看不出是什麼。
+
+   凡是按鈕文字含中文，一律改用 Mulish。
+   ⚠ 原站也是這樣做的：實測「Join Club now」與「Read Alan's story」
+      兩顆按鈕的 fontFamily 就是 Mulish，不是 Press Start 2P ——
+      **原站自己就會依內容換字體**，不是全站像素字。 */
+.pq-btn--cjk {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;   /* 中文要抗鋸齒，不然筆畫會斷 */
+}
+
+/* ==========================================================
+   3. Card —— 縮圖在上，說明在下
+
+   ⚠ 2026-08-29 依實測校對（10 個卡片樣本，兩種變體）：
+
+     | 實測項 | 值 |
+     |---|---|
+     | backgroundColor | `#1E293B`（bottom-card）／`#020617`（top-card）|
+     | borderRadius | **0px，10/10 全部** ← 初版寫 4px |
+     | boxShadow | none，10/10（全站 shadows 統計是空陣列）|
+     | border-width | 0px（borderColor 有值但寬度是 0）|
+     | size | 368×310（bottom）／368×305（top）|
+
+   → 卡片是**兩張錯位的實色矩形**疊出深度，不是描邊 + 圓角。
+     這跟按鈕的三層疊層是同一個手法，也是這個站真正的識別度來源。
+
+   初版的「1px 描邊 + 4px 圓角 + hover 上浮」全部不是原站行為。
+   本版把預設改成實測值，另外保留 `.pq-card--outline` 給
+   需要描邊的情境（那是 bundle 自己補的，已標明）。
+   ========================================================== */
+
+.pq-card,
+[data-comp="card"] {
+  position: relative;
+  display: block;
+  background: var(--color-surface);   /* #1E293B，實測 bottom-card */
+  border: 0;
+  border-radius: var(--radius-none);  /* ⚠ 實測 0px，不是 4px */
+  box-shadow: none;                   /* ⚠ 實測 none —— 深度靠疊層不靠陰影 */
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+.pq-card:hover { transform: translateY(-2px); }
+
+/* 疊層變體：實測原站首頁課程卡的做法 ——
+   深色的 top-card 蓋在淺一階的 bottom-card 上，露出下緣 5px。 */
+.pq-card--stacked {
+  background: var(--color-bg);        /* #020617，實測 top-card */
+  box-shadow: 0 5px 0 0 var(--color-surface);
+}
+
+/* 描邊版：⚠ 原站沒有，這是 bundle 為淺色模式補的。
+   淺色底上實色疊層看不出深度（兩層都很亮），只能改用描邊。 */
+.pq-card--outline {
+  border: 1px solid var(--color-border);
+}
+[data-theme="light"] .pq-card,
+[data-theme="light"] [data-comp="card"] {
+  border: 1px solid var(--color-border);
+}
+
+/* ⚠ 縮圖用 16:9，且必須是像素插畫。
+   放攝影照片會讓整套系統的一致性瞬間瓦解。 */
+.pq-card__img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  image-rendering: pixelated;   /* ⚠ 不能漏 */
+  background: var(--color-surface-hi);
+  display: block;
+}
+
+.pq-card__body { padding: var(--space-md); }
+
+.pq-card__title {
+  /* ⚠ 卡片標題用 Mulish 不用像素字 —— 這裡是要讀的，不是要炫的 */
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-ink);
+  margin: 0 0 var(--space-xs);
+}
+
+.pq-card__desc {
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+
+.pq-card__foot {
+  display: flex; align-items: center; gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+
+/* ==========================================================
+   4. Badge —— 難度標籤
+   ========================================================== */
+
+.pq-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-hi);
+  color: var(--color-ink-muted);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+.pq-badge--beginner     { color: var(--color-beginner); }
+.pq-badge--intermediate { color: var(--color-intermediate); }
+.pq-badge--advanced     { color: var(--color-advanced); }
+
+/* ==========================================================
+   5. Chip —— 篩選籤
+   ========================================================== */
+
+.pq-chip {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--dur-hover), color var(--dur-hover);
+}
+.pq-chip:hover { border-color: var(--color-border-hover); }
+/* ⚠ 選中的籤用 --color-link（文字用藍）不是 --color-primary-hover。
+   後者在淺色模式是 #157DD0，白底上只有 4.12，不到 AA。 */
+.pq-chip[aria-selected="true"] {
+  border-color: var(--color-link);
+  color: var(--color-link);
+}
+
+.pq-chips { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
+
+/* ==========================================================
+   6. Progress —— 進度條
+
+   ⚠ 用分段方塊而不是連續長條 —— 這是遊戲的經驗值條。
+   ========================================================== */
+
+.pq-progress {
+  display: flex; gap: 3px;
+  height: 12px;
+}
+.pq-progress__seg {
+  flex: 1;
+  background: var(--color-surface-hi);
+  border-radius: 0;                 /* 像素風：硬邊 */
+}
+.pq-progress__seg--on { background: var(--color-primary); }
+.pq-progress__seg--gold { background: var(--color-gold); }
+
+/* ==========================================================
+   7. Stat —— 數值顯示（連續天數、XP、金幣）
+   ========================================================== */
+
+.pq-stat {
+  display: inline-flex; align-items: center; gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.pq-stat__value {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  -webkit-font-smoothing: none;
+  /* ⚠ 用文字專用的金 —— 底色用的 #CA8A04 在白底只有 2.94（#16 的規律）*/
+  color: var(--color-gold-ink);
+}
+.pq-stat__label {
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-ink-dim);
+}
+
+/* ==========================================================
+   8. Panel —— 內容面板
+   ========================================================== */
+
+.pq-panel,
+[data-comp="panel"] {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-lg);
+}
+
+/* ==========================================================
+   9. Input
+   ========================================================== */
+
+.pq-input,
+[data-comp="input"] {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  padding: 12px 14px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.pq-input::placeholder { color: var(--color-ink-dim); }
+.pq-input:focus {
+  outline: none;
+  border-color: var(--color-link);
+}
+
+/* ==========================================================
+   10. Hero
+   ========================================================== */
+
+.pq-hero {
+  position: relative;
+  padding: var(--space-4xl) 0;
+  overflow: hidden;
+}
+
+/* 像素天空：用 CSS 漸層做出色階分明的天空（不用圖也能有味道） */
+.pq-hero--sky {
+  background:
+    linear-gradient(180deg,
+      #157DD0 0%, #157DD0 45%,
+      #1E8FE0 45%, #1E8FE0 70%,
+      #2BA3F0 70%, #2BA3F0 100%);
+}
+[data-theme="light"] .pq-hero--sky {
+  background:
+    linear-gradient(180deg,
+      #7FC4F5 0%, #7FC4F5 45%,
+      #A5D8FA 45%, #A5D8FA 70%,
+      #C9E9FD 70%, #C9E9FD 100%);
+}

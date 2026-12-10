@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capline Trim — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 只給這一頁的版面骨架，不屬於 bundle 的設計 token */
+  .kit-section { margin-block: var(--ct-space-4); }
+  .kit-section > h2 { border-block-end: 2px solid var(--ct-border-strong); padding-block-end: 0.25lh; }
+  .kit-note {
+    margin-block-start: var(--ct-flow-tight);
+    padding: var(--ct-space-05) var(--ct-space-1);
+    background: var(--ct-surface-sink);
+    border-inline-start: 3px solid var(--ct-brand);
+    font-size: var(--ct-text-sm);
+  }
+  .kit-row { display: flex; flex-wrap: wrap; gap: var(--ct-space-1); align-items: baseline; }
+  /* JS 填進來的實際 px 標籤（見 components.bundle.js）*/
+  .ct-ruler__row { grid-template-columns: 6ch 1fr 9ch; }
+  .ct-ruler__px { color: var(--ct-muted); text-align: end; }
+</style>
+</head>
+<body>
+<main class="ct-container">
+
+  <header class="kit-section">
+    <p class="ct-display">Capline&nbsp;Trim</p>
+    <p class="ct-prose">
+      垂直方向的留白不是挑出來的數字，是從字型度量算出來的。
+      拆解自 <a href="https://api.example.com/">glyphsapp.com</a>，擷取 2026-10-04。
+    </p>
+    <div class="kit-note">
+      <strong>這一份的識別度在一般瀏覽下看不見。</strong>
+      下面第一區「trim 對照」是唯一能用眼睛確認它生效的地方 ——
+      其餘每一區都要靠 <code>_ct-claims-2026-10-04.mjs</code> 量 computed 才驗得到。
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════════
+       🔴 唯一看得見的一區
+       ══════════════════════════════════════════════════════════ -->
+  <section class="kit-section">
+    <h2>① half-leading 被砍掉了</h2>
+    <p class="ct-prose">
+      兩邊的 <code>font-size</code> 與 <code>line-height</code> 完全相同（行高刻意設成 2）。
+      底色塗的是**文字盒的實際高度** —— 差多少就是 half-leading 多高。
+    </p>
+
+    <div class="ct-trim-demo">
+      <div class="ct-trim-demo__case ct-trim-demo__case--off">
+        <span class="ct-trim-demo__label">text-box-trim: none</span>
+        <span class="ct-trim-demo__text">Hamburgefonstiv</span>
+      </div>
+      <div class="ct-trim-demo__case ct-trim-demo__case--on">
+        <span class="ct-trim-demo__label">text-box-trim: trim-both</span>
+        <span class="ct-trim-demo__text">Hamburgefonstiv</span>
+      </div>
+    </div>
+
+    <div class="ct-trim-demo__fallback">
+      🔴 這個瀏覽器不支援 <code>text-box-trim</code>，上面兩格會一樣高。
+      本 bundle 的 <code>@supports</code> 退路已生效：版面仍可用，只是垂直留白會偏鬆。
+    </div>
+
+    <div class="kit-note">
+      實測（主張②）：font-size 40 / line-height 2 ⇒
+      <code>normal</code> 盒高 <strong>80px</strong>、
+      <code>trim-both cap alphabetic</code> 盒高 <strong>27.797px</strong>，差 52.203px。
+      幾何真的變了，不是「宣告了但沒作用」。
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section class="kit-section">
+    <h2>② 四種單位分別是什麼</h2>
+    <p class="ct-prose">
+      每一條的長度就是那個單位本身 —— 所以這張圖是自我證明的。
+      <strong>換一支字型，前四條會變，後兩條不會。</strong>
+    </p>
+
+    <div class="ct-ruler">
+      <div class="ct-ruler__row"><span>1cap</span><span class="ct-ruler__bar ct-ruler__bar--cap"></span></div>
+      <div class="ct-ruler__row"><span>1ex</span><span class="ct-ruler__bar ct-ruler__bar--ex"></span></div>
+      <div class="ct-ruler__row"><span>1ch</span><span class="ct-ruler__bar ct-ruler__bar--ch"></span></div>
+      <div class="ct-ruler__row"><span>1lh</span><span class="ct-ruler__bar ct-ruler__bar--lh"></span></div>
+      <div class="ct-ruler__row"><span>1em</span><span class="ct-ruler__bar ct-ruler__bar--em"></span></div>
+      <div class="ct-ruler__row"><span>1rem</span><span class="ct-ruler__bar ct-ruler__bar--rem"></span></div>
+    </div>
+
+    <div class="kit-note">
+      實測原站 body（font-size 20px）：
+      1cap = 13.891px、1ex = 9.5px、1ch = 11.969px、1lh = 25px、1rem = 20px。<br>
+      🔴 切到 <code>zh-Hans</code> 時（原站套 <code>--line-height-scale: 1.15</code>）：
+      <strong>1cap 不變</strong>（13.891 → 13.891，它問的是字型）、
+      <strong>1lh 變了</strong>（25 → 28.75，它問的是作者設的行高）。
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section class="kit-section">
+    <h2>③ 兩層垂直節奏</h2>
+    <p class="ct-prose">
+      原站的段距有兩層，而它們的差別是刻意的 ——
+      <code>lh</code> 跟行高走、<code>em</code> 只跟字級走。
+    </p>
+
+    <h3>lh 層：散文節奏</h3>
+    <div class="ct-flow ct-prose">
+      <p>這一組段落用 <code>1lh</code> 當段距（原站 <code>.Article-main p</code> 的寫法，全站用了 23 次，是最常見的一階）。</p>
+      <p>把語系切成中日韓時，<code>--line-height-scale</code> 變成 1.15，行高從 25px 變成 28.75px —— <strong>這些段距會跟著變寬</strong>。</p>
+      <p>因為中日韓的字身框比拉丁字高，同一個行高會太擠；而段距既然是「幾行」而不是「幾像素」，它自然跟著對。</p>
+    </div>
+
+    <h3>em 層：只跟字級走</h3>
+    <div class="ct-prose">
+      <p>這一組用基底規則 <code>p { margin-block: 0 0.5em }</code>。</p>
+      <p>語系係數改了它<strong>不動</strong> —— 因為它問的是字級，而字級沒變。</p>
+    </div>
+
+    <div class="kit-note">
+      實測（主張④）：首頁 20 個段落，13 個落在 lh 層（倍數 0.66 與 1.00）、
+      7 個落在 em 層（倍數 0.5），<strong>兩者都不是的 0 個</strong>。<br>
+      ⚠️ 第一版我把 em 層誤判成 <code>--space-0-5</code>，因為根字級正好 20px、
+      那些元素字級也是 20px ⇒ 10px 同時對得上兩種解釋。
+      <strong>數字對上不等於來源對上</strong>，要去 CSS 找真正的宣告才分得出。
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section class="kit-section">
+    <h2>④ cap 補償：負的外距</h2>
+    <p class="ct-prose">
+      原站唯一用到 <code>cap</code> 單位的地方，是頁腳那個巨型標題：
+    </p>
+    <pre><code>margin-block-end: calc(0.5cap + 0.0333em - 0.5lh);</code></pre>
+    <p class="ct-prose">
+      實測 font-size 479.92 / 1cap 333.531 ⇒ <strong>−57.213px</strong>。
+      它把外距<strong>往回收</strong>，不是往外推。
+    </p>
+    <p class="ct-prose">
+      為什麼：<code>trim-both</code> 砍掉 descender 的空間後，大字的視覺重心會比盒底高一截。
+      那一截就是 <code>0.5cap</code> 與 <code>0.5lh</code> 的差 ——
+      <strong>只能算不能挑</strong>，換字型就是另一個數字，而寫死的 px 一定錯。
+    </p>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section class="kit-section">
+    <h2>按鈕</h2>
+    <div class="kit-row">
+      <button class="ct-btn" type="button">主要</button>
+      <button class="ct-btn ct-btn--secondary" type="button">次要</button>
+      <button class="ct-btn ct-btn--outline" type="button">外框</button>
+      <button class="ct-btn ct-btn--square" type="button">方角</button>
+      <button class="ct-btn" type="button" disabled>停用</button>
+    </div>
+    <div class="kit-note">
+      垂直內距是 <code>calc(0.5rem + 0.25lh)</code> —— 網格的半個 rem 加四分之一行。
+      🔴 <code>trim</code> 之後文字上緣已貼齊，給滿一個 rem 會上鬆下緊。<br>
+      ⚠️ 原站 5 顆按鈕樣本裡 3 顆是 <code>--square</code>（圖示鈕，padding 3.5px），
+      所以本份的文字按鈕<strong>不照抄 3.5px</strong>，改以 secondary 實測的 18px 為基準（G-7）。<br>
+      ⚠️ <code>:disabled</code> 原站沒有規則，本份補的 —— 驗證腳本不對它做主張。
+    </div>
+  </section>
+
+  <section class="kit-section">
+    <h2>卡片</h2>
+    <div class="ct-grid">
+      <article class="ct-card">
+        <h3 class="ct-card__title">Pen points</h3>
+        <p class="ct-card__subtitle">副標與標題之間用 <code>0.4em</code>。</p>
+        <div class="ct-card__body">
+          <p>卡片內的散文用 <code>0.66lh</code>（原站 <code>.Highlight hgroup p</code>）。</p>
+          <p>而卡片自己的 <code>padding</code> 用 <code>rem</code> —— 元件外框跟版面網格走。</p>
+        </div>
+        <div class="ct-card__footer"><span class="ct-tag ct-tag--brand">lh</span> <span class="ct-tag">em</span> <span class="ct-tag">rem</span></div>
+      </article>
+      <article class="ct-card ct-card--top-rounded">
+        <h3 class="ct-card__title">只圓上緣</h3>
+        <p class="ct-card__subtitle">原站 <code>.Testimonial--regular</code> 的實測值：<code>10px 10px 0 0</code>。</p>
+        <div class="ct-card__body">
+          <p>圓角實測只有 0 / 5 / 10 三階，<strong>沒有膠囊形</strong> —— 不可因為「現代站通常有 pill」就補一階。</p>
+        </div>
+      </article>
+      <article class="ct-card">
+        <h3 class="ct-card__title">陰影：沒有</h3>
+        <div class="ct-card__body">
+          <p>卡片實測 <code>boxShadow</code> 全部 <code>none</code>。這個站用邊框與底色分層。</p>
+          <p>⚠️ extract 的特徵欄報「使用 inset 陰影做立體邊框」，查證後那是<strong>捲動容器邊緣的漸層遮罩色</strong>，不是元件陰影。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="kit-section">
+    <h2>導覽（baseline 對齊）</h2>
+    <ul class="ct-nav">
+      <li><a href="#" aria-current="page">Glyphs</a></li>
+      <li><a href="#">外掛</a></li>
+      <li><a href="#">學習</a></li>
+      <li><a href="#" style="font-size: var(--ct-text-sm)">較小的項目</a></li>
+    </ul>
+    <div class="kit-note">
+      🔴 <code>align-items: baseline</code> 不是 <code>center</code>。
+      <code>trim</code> 之後，不同字級的項目<strong>基線會對齊</strong>；
+      而 center 對齊在字級不同時會錯開。最後一個項目字級較小，可以直接比對。
+    </div>
+  </section>
+
+  <section class="kit-section">
+    <h2>表單</h2>
+    <div class="ct-field" style="max-inline-size: var(--ct-measure-base)">
+      <label class="ct-field__label" for="k-mail">電子郵件</label>
+      <input class="ct-field__input" id="k-mail" type="email" placeholder="you@example.com">
+      <span class="ct-field__hint">寬度用 <code>ch</code>：輸入框該是「預期輸入幾個字」，不是「幾像素」。</span>
+    </div>
+    <div class="kit-note">
+      ⚠️ 原站首頁只有搜尋框，沒有完整表單控制項 ——
+      這一區<strong>全部是本份依立場延伸寫的，不是原站實測值</strong>，驗證腳本不對它做主張。
+      （真正要看表單狀態的那個維度是 <code>form-stateful</code>，不是這裡。）
+    </div>
+  </section>
+
+  <section class="kit-section">
+    <h2>長文節奏</h2>
+    <div class="ct-flow ct-prose">
+      <h2>標題之後用 0.4em</h2>
+      <p>標題與它的正文屬於同一個語意塊，而塊內的距離該跟著標題的<strong>字級</strong>走，不跟著它的行高走 —— 行高是為了讓多行標題好讀，不代表它跟下一段的關係。</p>
+      <p>段落之間用 <code>1lh</code>。清單縮排用 <code>2ch</code>，因為縮排是字寬的事。</p>
+      <ul>
+        <li>第一項</li>
+        <li>第二項（項目之間用 <code>0.33lh</code>，比段落之間緊）</li>
+      </ul>
+      <blockquote><p>引用的左邊界用 <code>rem</code>，因為那是版面的事。</p></blockquote>
+      <table>
+        <thead><tr><th>單位</th><th>相對於</th><th>誰決定</th></tr></thead>
+        <tbody>
+          <tr><td><code>cap</code></td><td>大寫字高</td><td>字型</td></tr>
+          <tr><td><code>ex</code></td><td>小寫 x 高</td><td>字型</td></tr>
+          <tr><td><code>ch</code></td><td>「0」的寬</td><td>字型</td></tr>
+          <tr><td><code>lh</code></td><td>自己的行高</td><td>作者 × 字型</td></tr>
+          <tr><td><code>em</code></td><td>自己的字級</td><td>作者</td></tr>
+          <tr><td><code>rem</code></td><td>根元素字級</td><td>作者</td></tr>
+        </tbody>
+      </table>
+      <p>表格的垂直內距用 <code>0.25lh</code> —— 列高跟著文字節奏走。</p>
+    </div>
+  </section>
+
+</main>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

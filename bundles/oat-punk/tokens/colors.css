@@ -1,0 +1,156 @@
+/* ==========================================================
+   Oat Punk — Colors
+
+   ⚠ 骨架是黑白，粉橘只是點綴。
+
+     這套系統只有兩個「結構色」：黑 #000000 和米白 #FFFEF6。
+     粉 #FBCCCC 與橘 #FDCF85 只出現在標籤與小色塊 ——
+     拿它們鋪滿版面，整個風格會塌成兒童網站。
+
+   ⚠ 底色是 #FFFEF6 不是 #FFFFFF。
+
+     差別只有一點點黃，但那一點點就是「紙」和「螢幕」的差別。
+     改成純白之後方格紙會看起來像試算表，不像筆記本。
+
+   ── 2026-08-29 重建：原站色票已對回 CSS 變數 ──
+
+   原站定義了 **110 個 CSS 變數**，其中 15 個是色彩 token。
+   本 bundle 用到的三個點綴色全部在裡面找到出處：
+
+     --color-secondary-pink  #fbcccc  ← 本 bundle 的 --color-pink
+     --color-primary-yellow  #fdcf85  ← 本 bundle 的 --color-peach
+     --color-primary-gray    #c6c6c6  ← 本 bundle 的 --color-grey
+
+   ⚠ 原站另有一個 `--color-primary-pink: #f8c8d8`（偏紫的粉），
+     跟 secondary-pink `#fbcccc`（偏珊瑚的粉）**是兩個不同的粉**。
+     實測按鈕樣本 `MetaInfo_secondaryPink` 用的是 **#fbcccc**，
+     所以本 bundle 取的是對的那一個 —— 這一條查過，不是巧合。
+   ========================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- 結構色 ---------- */
+  --color-bg:      #FFFEF6;   /* 米白紙 —— 不是 #FFFFFF */
+  --color-surface: #FFFFFF;   /* 原站 --color-primary-white，也是背景色第 2 名 */
+  --color-ink:     #000000;   /* 原站 --color-primary-black，對比 21 */
+  --color-ink-2:   #4A4A4A;   /* 次要文字，對比 8.9 */
+  --color-line:    #000000;   /* 描邊一律純黑，沒有灰邊 */
+  --color-grey:    #C6C6C6;   /* 原站 --color-primary-gray，停用狀態 */
+
+  /* ---------- 點綴色 ----------
+     ⚠ 只用在標籤、小色塊、區塊底。不要當頁面主色。 */
+  --color-pink:  #FBCCCC;   /* 原站 --color-secondary-pink */
+  --color-peach: #FDCF85;   /* 原站 --color-primary-yellow */
+  --color-on-accent: #000000;   /* 兩個點綴色都很淺，文字一律純黑 */
+
+  /* ---------- 原站色票的其餘部分 ----------
+     ⚠ 這些**不是**本 bundle 的預設用色，是原站真的有、
+        但這套系統刻意不用的顏色。列出來是為了：
+        (a) 需要擴充色票時有原站依據，不用自己編
+        (b) 讓「黑白骨架 + 粉橘點綴」這個決定看得出是**選擇**，
+            而不是「原站只有這些顏色」
+
+        原站的完整 primary 色票有 8 色、secondary 有 7 色，
+        本 bundle 只取了 4 個。 */
+  --site-primary-blue:   #98C5D3;
+  --site-primary-pink:   #F8C8D8;   /* ⚠ 與 --color-pink 不同色，見上方說明 */
+  --site-primary-purple: #A67EB1;
+  --site-primary-brown:  #A0632D;
+  --site-secondary-medium-gray: #888888;
+  --site-secondary-dark-gray:   #444444;
+  --site-secondary-light-gray:  #EEEEEE;
+  --site-secondary-green:       #68C74E;
+  --site-secondary-red:         #E43E39;
+  --site-secondary-dark-blue:   #24356A;
+
+  /* ---------- 方格紙 ---------- */
+  --grid-line: rgba(0, 0, 0, .07);
+  --grid-size: 24px;
+
+  /* ---------- 硬陰影 ----------
+     ⚠ 沒有 blur、沒有透明度。像貼紙疊在紙上。
+        原站實測 `陰影` 只有兩種值，這是第一種：
+          rgb(0,0,0) 2px 2px 0px 0px   ×18   ← --shadow-hard
+          rgb(0,0,0) 0px 0px 0px 1px inset ×1 ← --ring-inset
+        18 個樣本全部是同一個值，這不是單一樣本推論。 */
+  --shadow-hard:  2px 2px 0 0 var(--color-ink);
+  --shadow-press: 1px 1px 0 0 var(--color-ink);
+  --shadow-lift:  4px 4px 0 0 var(--color-ink);
+  --ring-inset:   inset 0 0 0 1px var(--color-ink);
+
+  /* ---------- 狀態 ----------
+     ⚠ 原站有 --color-secondary-green #68c74e 與 --color-secondary-red #e43e39，
+        但兩個在米白底上都不到 AA（綠 **2.10** / 紅 **4.11**，門檻 4.5）。
+        這裡用同色相的壓暗版本，原值保留在上面的 --site-secondary-*。 */
+  --color-ok:    #0A7C3F;
+  --color-warn:  #9A6100;
+  --color-error: #C4241A;
+}
+
+/* ==========================================================
+   深色模式 = 影印機的負片，不是「反轉的紙」
+
+   ⚠⚠ 原站沒有深色模式（實測 probe-theme 確認）。這是本 bundle 加的，
+      所以要想清楚「黑白硬邊風格的深色版該長什麼樣」。
+
+   直接把黑白對調會出事：
+     這套系統的陰影是**純黑硬塊**，用來做「貼紙疊在紙上」的層次。
+     底色一變黑，黑陰影就消失了 —— 整個立體感歸零。
+
+   所以深色版的隱喻換成**影印機的負片／曬圖**：
+     紙 → 深炭黑，墨 → 米白，陰影改用「米白硬塊」。
+
+   陰影顏色跟著前景走，不跟著背景走 —— 這是硬陰影風格
+   做深色版的關鍵，柔陰影系統不會遇到這個問題。
+   ========================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg:      #14140F;   /* 炭黑，帶一點暖（對應米白的黃） */
+  --color-surface: #1E1E18;
+  --color-ink:     #FFFEF6;   /* 前景變成米白 */
+  --color-ink-2:   #B8B7AE;   /* 對比 8.6 */
+  --color-line:    #FFFEF6;
+  --color-grey:    #55554D;
+
+  /* 點綴色壓暗，否則在深底上會過亮刺眼 */
+  --color-pink:  #C98A8A;
+  --color-peach: #C9A05F;
+  --color-on-accent: #14140F;   /* ⚠ 點綴色仍是亮色，文字要用深色 */
+
+  --grid-line: rgba(255, 254, 246, .07);
+
+  /* ⚠ 陰影跟著前景走。深色版用米白硬塊，不是黑塊。 */
+  --shadow-hard:  2px 2px 0 0 var(--color-ink);
+  --shadow-press: 1px 1px 0 0 var(--color-ink);
+  --shadow-lift:  4px 4px 0 0 var(--color-ink);
+  --ring-inset:   inset 0 0 0 1px var(--color-ink);
+
+  --color-ok:    #6BCB8E;
+  --color-warn:  #E3B85F;
+  --color-error: #F08379;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg:      #14140F;
+    --color-surface: #1E1E18;
+    --color-ink:     #FFFEF6;
+    --color-ink-2:   #B8B7AE;
+    --color-line:    #FFFEF6;
+    --color-grey:    #55554D;
+    --color-pink:  #C98A8A;
+    --color-peach: #C9A05F;
+    --color-on-accent: #14140F;
+    --grid-line: rgba(255, 254, 246, .07);
+    --shadow-hard:  2px 2px 0 0 #FFFEF6;
+    --shadow-press: 1px 1px 0 0 #FFFEF6;
+    --shadow-lift:  4px 4px 0 0 #FFFEF6;
+    --ring-inset:   inset 0 0 0 1px #FFFEF6;
+    --color-ok:    #6BCB8E;
+    --color-warn:  #E3B85F;
+    --color-error: #F08379;
+  }
+}

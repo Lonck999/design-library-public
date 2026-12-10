@@ -1,0 +1,126 @@
+/* ==========================================================
+   Brutalist Raw — Colors
+
+   配色極簡：一組深淺、一個有彩度的連結色。
+
+   ⚠ 這裡的藍不是品牌色，是「連結」的語意色。
+     瀏覽器預設連結就是藍的，這個風格刻意保留那個約定。
+
+   ── 2026-08-29 重建：預設主題方向反了 ──────────────────────
+   舊版把 `:root` 寫成深色、用 `@media (prefers-color-scheme: light)`
+   去覆蓋成淺色。**原站是相反的。**
+
+   probe-theme 實測（captures/brutalist-web-design/theme-modes.json）：
+     dualTheme: true，機制 = prefers-color-scheme（無切換鈕、無 storageKey）
+     light: bg #F4F4F4 / ink #111111   ← **這是預設**
+     dark:  bg #111111 / ink #DDDDDD   ← 只在 @media dark 內生效
+
+   capture 的 effectiveBackground 也是 `rgb(244,244,244) from body`，
+   body 的 class 是 `bg-near-white near-black`（淺底深字）。
+
+   所以本檔改成：`:root` = 淺色（原站預設），深色放進 @media dark。
+   這不只是「哪個好看」的問題 —— 方向反了會讓 verify.mjs 的
+   頁面底色/文字色兩項直接對不上原站（舊版實際上就是 0/2）。
+
+   本檔所有色值都能在 captures/brutalist-web-design/styles.css 找到，
+   註解裡標了出處的 class 名。
+   ========================================================== */
+
+:root {
+  /* ---------- 頁面：淺色是原站預設 ---------- */
+  --color-bg:        #F4F4F4;   /* .bg-near-white，body 實際套用的 */
+  --color-bg-alt:    #FFFFFF;   /* .bg-white */
+  --color-surface:   #EEEEEE;   /* .bg-light-gray */
+
+  /* ---------- 文字 ---------- */
+  --color-ink:        #111111;   /* .near-black，配 #F4F4F4 對比 17.17 */
+  --color-ink-strong: #000000;   /* .black */
+  --color-ink-muted:  #555555;   /* .mid-gray，對比 6.78 */
+
+  /* ---------- 連結（全站唯一的彩度） ----------
+     ⚠ 淺色模式下連結是**深藍**，不是淺藍。
+       淺藍 #CDECFF 是深色模式才用的（見下方 @media）。 */
+  --color-link:       #00449E;   /* .dark-blue，對比 8.23 */
+  --color-link-hover: #001B44;   /* .darkest-blue，對比 15.39 */
+  --color-link-visited: #5E2CA5; /* a:visited.light-blue，對比 8.02 */
+
+  /* ---------- 邊框 ---------- */
+  --color-border:        #333333;   /* .b--dark-gray 在淺色下的值 */
+  --color-border-subtle: #CCCCCC;   /* .b--moon-gray */
+  --color-border-strong: #111111;
+
+  /* ---------- 反轉區塊 ----------
+     淺色頁面上的深色區塊（原站的 aside / 深底段落）。
+     ⚠ 這一組刻意**不隨主題反轉**：它是「頁面上的一塊深色板子」，
+       在深色模式下會改成淺色板子，維持「與頁面相反」的關係。 */
+  --color-invert-bg:  #111111;
+  --color-invert-ink: #DDDDDD;
+  /* 反轉區塊裡的連結：底色是深的，所以用淺藍 */
+  --color-invert-link: #CDECFF;
+  --color-invert-link-hover: #96CCFF;
+}
+
+/* ==========================================================
+   深色模式
+
+   ⚠ 原站的切換機制**只有** prefers-color-scheme ——
+     沒有切換按鈕、沒有 data-theme 屬性、沒有 class、沒有 localStorage。
+     probe-theme 的 mechanism 四個欄位裡只有 prefersColorScheme 為 true。
+
+   bundle 額外提供 [data-theme] 手動覆蓋，這是**補的**（原站沒有），
+   目的是讓範例頁能有切換鈕展示兩套配色。
+
+   ⚠ 這裡的色值全部來自原站 @media (prefers-color-scheme: dark) 區塊，
+     不是我自己調亮的。
+   ========================================================== */
+[data-theme="dark"] {
+  --color-bg:        #111111;   /* .bg-near-white 在 dark 下變成 rgb(17,17,17) */
+  --color-bg-alt:    #000000;   /* .bg-white 在 dark 下變成黑 */
+  --color-surface:   #222222;   /* aside.bg-near-white 在 dark 下的值 */
+
+  --color-ink:        #DDDDDD;   /* .near-black 在 dark 下變成 rgb(221,221,221)，對比 13.90 */
+  --color-ink-strong: #FFFFFF;
+  --color-ink-muted:  #999999;   /* 對比 6.63 */
+
+  /* ⚠ 深色模式的連結是**淺藍**，這是原站 a:link 在 dark 下的實測值 */
+  --color-link:       #CDECFF;   /* a:link，對比 15.32 */
+  --color-link-hover: #96CCFF;   /* .light-blue，對比 11.13 */
+  --color-link-visited: #A463F2; /* a:visited，對比 5.08 */
+
+  --color-border:        #CCCCCC;
+  --color-border-subtle: #333333;
+  --color-border-strong: #DDDDDD;
+
+  /* 反轉區塊在深色頁面上變成**淺色板子** */
+  --color-invert-bg:  #EEEEEE;
+  --color-invert-ink: #111111;
+  --color-invert-link: #00449E;
+  --color-invert-link-hover: #001B44;
+}
+
+/* 自動跟隨系統偏好 —— 這才是原站真正的機制。
+   :not([data-theme="light"]) 讓手動設定仍能覆蓋自動判斷。 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg:        #111111;
+    --color-bg-alt:    #000000;
+    --color-surface:   #222222;
+
+    --color-ink:        #DDDDDD;
+    --color-ink-strong: #FFFFFF;
+    --color-ink-muted:  #999999;
+
+    --color-link:       #CDECFF;
+    --color-link-hover: #96CCFF;
+    --color-link-visited: #A463F2;
+
+    --color-border:        #CCCCCC;
+    --color-border-subtle: #333333;
+    --color-border-strong: #DDDDDD;
+
+    --color-invert-bg:  #EEEEEE;
+    --color-invert-ink: #111111;
+    --color-invert-link: #00449E;
+    --color-invert-link-hover: #001B44;
+  }
+}

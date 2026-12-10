@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tonal Lift — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  /* 範例頁自己的版面，不屬於設計系統 */
+  body { padding: 2rem; }
+  .wrap { max-width: 64rem; margin: 0 auto; }
+  section { margin-block-end: 3rem; }
+  .sec-title {
+    font-size: var(--tl-text-h5);
+    margin: 0 0 .5rem;
+  }
+  .sec-note {
+    color: var(--tl-on-surface-variant);
+    font-size: var(--tl-text-small);
+    margin: 0 0 1rem;
+    max-width: 42rem;
+    line-height: 1.6;
+  }
+  .ladder { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
+  .ladder > div {
+    padding: 1rem .75rem;
+    border-radius: var(--tl-shape-sm);
+    font-size: var(--tl-text-small);
+    text-align: center;
+    color: var(--tl-on-surface);
+    border: .0625rem solid var(--tl-outline-variant);
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-block-end: 2rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .shapes { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .shapes > div {
+    inline-size: 5rem; block-size: 5rem;
+    background-color: var(--tl-primary-container);
+    color: var(--tl-on-primary-container);
+    display: flex; align-items: center; justify-content: center;
+    font-size: var(--tl-text-small); text-align: center;
+  }
+  .elev-demo { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .elev-demo > div {
+    padding: 1.5rem; border-radius: var(--tl-shape-md);
+    background-color: var(--tl-surface-container-low);
+    font-size: var(--tl-text-small);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div>
+      <h1 style="font-size:var(--tl-text-h3);margin:0">Tonal Lift</h1>
+      <p class="sec-note" style="margin:.5rem 0 0">
+        M3 色調層級：層級由「表面色調階」與「陰影階」<strong>同時</strong>表達。
+        拆解自 beercss.com。
+      </p>
+    </div>
+    <button class="tl-btn tl-btn--outlined tl-state" onclick="TonalLift.toggleTheme()">
+      切換深／淺色
+    </button>
+  </div>
+
+  <!-- ============ 色調梯 ============ -->
+  <section>
+    <h2 class="sec-title">表面色調梯（本系統的核心）</h2>
+    <p class="sec-note">
+      🔴 五階之間只差 2–3% 明度。層級靠「顏色深淺」表達，不是靠陰影。
+      在深色模式下方向反轉（越高層越亮）—— 按上面的切換鈕看差異。
+    </p>
+    <div class="ladder">
+      <div class="tl-surface-0">lowest<br>對話框</div>
+      <div class="tl-surface-1">low<br>卡片</div>
+      <div class="tl-surface-2">base<br>頁面</div>
+      <div class="tl-surface-3">high<br>區塊</div>
+      <div class="tl-surface-4">highest<br>最高層</div>
+    </div>
+  </section>
+
+  <!-- ============ 陰影 ============ -->
+  <section>
+    <h2 class="sec-title">三階陰影</h2>
+    <p class="sec-note">
+      y 位移、模糊半徑、不透明度三者同時放大 —— 「離頁面越遠，影子越大越糊越濃」。
+      ⚠ 只有三階，不要自己加第四階。
+    </p>
+    <div class="elev-demo">
+      <div class="tl-elevate-1">elevate1<br>卡片</div>
+      <div class="tl-elevate-2">elevate2<br>對話框 / snackbar</div>
+      <div class="tl-elevate-3">elevate3<br>FAB</div>
+    </div>
+  </section>
+
+  <!-- ============ 形狀 ============ -->
+  <section>
+    <h2 class="sec-title">形狀尺標</h2>
+    <p class="sec-note">
+      八個實測值全部落在 4 的倍數上。尺標對應「元件的份量」，不是「想要多圓」。
+    </p>
+    <div class="shapes">
+      <div class="tl-round-xs">xs<br>4px</div>
+      <div class="tl-round-sm">sm<br>8px</div>
+      <div class="tl-round-md">md<br>12px</div>
+      <div class="tl-round-lg">lg<br>16px</div>
+      <div class="tl-round-xl">xl<br>28px</div>
+      <div class="tl-round-full">full<br>膠囊</div>
+    </div>
+  </section>
+
+  <!-- ============ 按鈕 ============ -->
+  <section>
+    <h2 class="sec-title">按鈕</h2>
+    <p class="sec-note">
+      五種變體差別在「強調程度」。實測 font-weight 一律 500、圓角一律膠囊。
+      一頁只該有一個 filled。
+    </p>
+    <div class="tl-row" id="buttons"></div>
+  </section>
+
+  <!-- ============ 卡片 ============ -->
+  <section>
+    <h2 class="sec-title">卡片</h2>
+    <p class="sec-note">
+      色調（surface-container-low）＋ 陰影（elevate1）＋ 圓角（12px）三件事一起做。
+      只留陰影會退化成「加了陰影的白卡片」。
+    </p>
+    <div class="tl-grid" id="cards"></div>
+  </section>
+
+  <!-- ============ 表單與 chip ============ -->
+  <section>
+    <h2 class="sec-title">輸入框與 Chip</h2>
+    <p class="sec-note">
+      輸入框上兩角圓、底部直角留給底線 —— M3 filled field 的招牌。
+      Chip 可點選，試試看。
+    </p>
+    <div class="tl-grid" id="fields"></div>
+    <div class="tl-row" id="chips" style="margin-block-start:1rem"></div>
+  </section>
+
+  <!-- ============ 其他元件 ============ -->
+  <section>
+    <h2 class="sec-title">分頁、清單、進度</h2>
+    <div id="tabs"></div>
+    <div class="tl-grid" style="margin-block-start:1rem">
+      <div id="list"></div>
+      <div>
+        <div id="progress"></div>
+        <div style="margin-block-start:1rem" id="snackbar"></div>
+        <p style="margin-block-start:1rem">
+          通知數量 <span id="badge"></span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 對話框 ============ -->
+  <section>
+    <h2 class="sec-title">對話框</h2>
+    <p class="sec-note">
+      surface-container-high ＋ elevate2 ＋ 28px 圓角（M3 固定值，非可調參數）。
+    </p>
+    <div id="dialog"></div>
+  </section>
+
+  <!-- ============ FAB ============ -->
+  <section>
+    <h2 class="sec-title">浮動動作按鈕</h2>
+    <p class="sec-note">elevate3 —— 頁面上層級最高的持續性元件。</p>
+    <div id="fab"></div>
+  </section>
+
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  var T = TonalLift;
+
+  document.getElementById('buttons').innerHTML =
+    T.Button({ label: 'Filled',   variant: 'filled' }) +
+    T.Button({ label: 'Tonal',    variant: 'tonal' }) +
+    T.Button({ label: 'Outlined', variant: 'outlined' }) +
+    T.Button({ label: 'Text',     variant: 'text' }) +
+    T.Button({ label: 'Elevated', variant: 'elevated' });
+
+  document.getElementById('cards').innerHTML =
+    T.Card({ title: '色調 + 陰影',
+             body: '這張卡片的底色比頁面亮一階，同時帶 elevate1 陰影。兩者一起才是 M3。',
+             actions: [{ text: '了解更多' }] }) +
+    T.Card({ title: '可互動卡片', interactive: true,
+             body: 'hover 時陰影升到 elevate2 —— 只有可點擊的卡片才該有這個效果。' }) +
+    T.Card({ title: '描邊卡片', variant: 'outlined',
+             body: '不用陰影，改用 outline-variant 描邊。用在已經很多陰影的頁面上。' });
+
+  document.getElementById('fields').innerHTML =
+    T.Field({ label: '電子郵件', placeholder: 'you@example.com', type: 'email' }) +
+    T.Field({ label: '密碼', type: 'password', help: '至少 8 個字元' }) +
+    T.Field({ label: '無效欄位', value: 'abc', error: true, help: '格式不正確' });
+
+  document.getElementById('chips').innerHTML =
+    T.Chip({ label: '設計' }) +
+    T.Chip({ label: '前端', selected: true }) +
+    T.Chip({ label: '無障礙' }) +
+    T.Chip({ label: '色彩' });
+
+  document.getElementById('tabs').innerHTML =
+    T.Tabs({ items: ['總覽', '規格', '無障礙'], active: 0 });
+
+  document.getElementById('list').innerHTML =
+    T.List({ items: [
+      { text: '收件匣', supporting: '12 封未讀', active: true },
+      { text: '已加星號', supporting: '3 封' },
+      { text: '寄件備份', supporting: '—' }
+    ]});
+
+  document.getElementById('progress').innerHTML = T.Progress({ value: 64, label: '上傳進度' });
+  document.getElementById('snackbar').innerHTML =
+    T.Snackbar({ text: '設定已儲存', action: '復原' });
+  document.getElementById('badge').innerHTML = T.Badge({ value: 8 });
+
+  document.getElementById('dialog').innerHTML =
+    T.Dialog({ title: '要刪除這個項目嗎？',
+               body: '刪除後無法復原。',
+               actions: [{ text: '取消' }, { text: '刪除', variant: 'filled' }] });
+
+  document.getElementById('fab').innerHTML = T.Fab({ label: '＋ 新增' });
+
+  T.mount();
+</script>
+</body>
+</html>

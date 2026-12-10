@@ -1,0 +1,21 @@
+/* ==========================================================
+   Optical Index Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → spacing → typography
+     （typography 用到 colors 的 --oi-ink* 與 spacing 的 --oi-measure，
+       且 fonts.css 的 `*` 規則必須最先建立軸值繼承鏈）
+
+   🔴 這個系統的核心是 tokens/fonts.css 裡那條
+      `* { font-variation-settings: inherit }` ——
+      軸值像 color 一樣沿 DOM 往下傳。
+      元件只改軸值，不寫 font-weight、不換 font-family。
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/typography.css');

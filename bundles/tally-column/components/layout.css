@@ -1,0 +1,113 @@
+/* ══════════════════════════════════════════════════════════════
+   Tally Column — 元件（只讀 token；🔴 本檔沒有任何結構偽類，版面分支全在 tokens/count.css）
+   視覺沿用 CNN 首頁：白底、#0C0C0C 標題、CNN Sans Display 20/26 500 頭條＋14/20 500 次要、
+   Noto Serif 14/20 #262626 導言、圖片 4px 圓角＋右下 10/12 #6E6E6E 圖說、次要新聞之間 1px #E6E6E6。
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--tc-bg);
+  color: var(--tc-ink);
+  font: 400 var(--tc-fs-md) / 1.15 var(--tc-font);   /* 原站 body 16px／normal（Helvetica 的 normal ≈ 1.15；design.md lint 不收 normal）；元件各自宣告字級 */
+}
+:where(h1, h2, h3, p) { margin: 0; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--tc-focus-ring); outline-offset: 2px; }
+
+/* ── 頁框與頁首 ─────────────────────────────────────────────── */
+.tc-page { max-width: var(--tc-page-max); margin-inline: auto; padding-inline: var(--tc-sp-5); }
+.tc-masthead { display: flex; align-items: center; gap: var(--tc-sp-5); block-size: 3rem; border-block-end: 1px solid var(--tc-line); padding-inline: var(--tc-sp-5); }
+.tc-logo { display: grid; place-items: center; inline-size: 2.25rem; block-size: 2.25rem; background: var(--tc-brand); color: var(--tc-on-brand); font: 700 0.875rem / 1 var(--tc-font); letter-spacing: -0.02em; }
+.tc-nav { display: flex; flex-wrap: wrap; gap: var(--tc-sp-4); flex: 1; font-size: var(--tc-fs-sm); overflow: hidden; block-size: 1.25rem; }
+.tc-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tc-watch { display: inline-flex; align-items: center; gap: var(--tc-sp-1); font-weight: 700; }
+.tc-watch::before { content: ""; inline-size: 0.5rem; block-size: 0.5rem; border-radius: 50%; background: var(--tc-accent); }
+
+/* Sign in：白底、1px #E6E6E6、8px 圓角、14/20 700、0.2px 字距（原站 computed） */
+.tc-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  block-size: 1.875rem; padding: 0 var(--tc-sp-3);
+  background: var(--tc-bg); color: var(--tc-ink);
+  border: 1px solid var(--tc-line); border-radius: var(--tc-radius-btn);
+  font: 700 var(--tc-fs-sm) / var(--tc-lh-sm) var(--tc-font); letter-spacing: 0.2px;
+  cursor: pointer; transition: border-color .2s ease, background-color .2s ease;
+}
+.tc-btn:hover { border-color: var(--tc-ink); }
+.tc-btn:active { background: var(--tc-wash); }
+
+/* ── 區塊 ─────────────────────────────────────────────────── */
+.tc-section { margin-block: var(--tc-sp-7) 4.5rem; }
+.tc-section + .tc-section { border-block-start: 3px solid var(--tc-ink); padding-block-start: var(--tc-sp-4); }   /* demo 區段之間的粗線（原站區塊標題上方的 3px 黑線不在本份量測範圍，demo 用） */
+.tc-title { font: 700 var(--tc-fs-md) / var(--tc-lh-sm) var(--tc-font); letter-spacing: 0.5px; text-transform: uppercase; color: var(--tc-title); margin-block-end: var(--tc-sp-4); }
+.tc-note { font-size: var(--tc-fs-xs); color: var(--tc-muted); margin-block: calc(-1 * var(--tc-sp-3)) var(--tc-sp-4); }
+.tc-note code { font-size: 0.6875rem; }
+
+/* ── Standard 容器：格線欄、位置全是 token（count.css 依則數給值） ──────── */
+.tc-standard { container: tc / inline-size; background: var(--tc-bg); }
+.tc-links {
+  --tc-text-col: 27.625rem;           /* 442 —— 原站 --device-size-grid-4-col-max-width */
+  display: grid;
+  grid-template-columns: var(--tc-cols);
+  column-gap: var(--tc-sp-5);
+  row-gap: var(--tc-sp-4);
+  align-items: start;
+  margin: 0; padding: 0; list-style: none;
+}
+/* 容器 < 1100px 文字欄收成 326（原站 @container standard (width <= 1099px)） —— 只換寬度，不看則數 */
+@container tc (width < 68.75rem) {
+  .tc-links { --tc-text-col: 20.375rem; }
+}
+
+/* 一則新聞：本身不知道自己是第幾則、總共幾則 */
+.tc-story {
+  display: var(--tc-story-display);
+  grid-column: var(--tc-sec-col);
+  grid-template-areas: var(--tc-iareas);
+  grid-template-columns: var(--tc-icols);
+  gap: var(--tc-sp-3) var(--tc-sp-5);
+  align-content: start;
+  min-inline-size: 0;
+  border-block-start: var(--tc-rule);
+  padding-block-start: var(--tc-rule-pad);
+}
+.tc-story__text { grid-area: var(--tc-t-at); align-self: var(--tc-self); display: flex; flex-direction: column; align-items: flex-start; gap: var(--tc-sp-2); min-inline-size: 0; }
+.tc-story__media { grid-area: var(--tc-m-at); align-self: var(--tc-self); display: block; min-inline-size: 0; position: relative; }
+/* 圖上角標（原站 .card__label：26px 高、0 8px、14/20 700 白字、圓角 4px 0、breaking 漸層、0 12px 20px 陰影）。
+   原站 standard 容器裡把它藏掉（:is(.container_side-by-side-feature, .container_standard) .card__label { display: none }），
+   本份收進來給頭條用。(改) 漸層起點 #FF3F3F → #D50000：白字在 #FF3F3F 只有 3.4:1，#D50000 是 5.48:1 */
+.tc-flag {
+  position: absolute; inset-block-start: var(--tc-sp-2); inset-inline-start: var(--tc-sp-2);
+  display: inline-flex; align-items: center; block-size: 1.625rem; padding: 0 var(--tc-sp-2);
+  border-radius: var(--tc-radius-media) 0;
+  background: linear-gradient(90deg, var(--tc-accent) 0%, var(--tc-brand-deep) 100%);
+  color: var(--tc-on-brand); font: 700 var(--tc-fs-sm) / var(--tc-lh-sm) var(--tc-font); text-transform: capitalize; white-space: nowrap;
+  box-shadow: 0 12px 20px rgba(106, 115, 129, 0.22);
+}
+.tc-story__headline { font: 500 var(--tc-hl-size) / var(--tc-hl-lh) var(--tc-font); color: var(--tc-ink); }
+.tc-story__headline a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tc-story__desc { display: var(--tc-desc); font: 400 var(--tc-fs-sm) / var(--tc-lh-sm) var(--tc-serif); color: var(--tc-text); }
+.tc-label { font: 700 var(--tc-fs-sm) / var(--tc-lh-sm) var(--tc-font); color: var(--tc-accent); }
+.tc-label--plain { color: var(--tc-ink); }
+
+/* 圖：CSS 畫的 16:9 佔位場景（不載外部圖）＋右下圖說 */
+.tc-pic { display: block; aspect-ratio: 16 / 9; inline-size: 100%; border-radius: var(--tc-radius-media); overflow: hidden; background: var(--tc-scene, #8A8F98); }
+.tc-credit { display: block; padding-block-start: var(--tc-sp-1); font: 400 var(--tc-fs-2xs) / var(--tc-lh-2xs) var(--tc-font); color: var(--tc-muted); text-align: end; }
+.tc-scene--hall    { --tc-scene: radial-gradient(60% 80% at 30% 40%, #C9A27A 0 18%, transparent 19%), linear-gradient(160deg, #5B3A29, #2E2019 70%); }
+.tc-scene--flag    { --tc-scene: repeating-linear-gradient(180deg, #B22234 0 7.7%, #F4F4F4 7.7% 15.4%), #3C3B6E; }
+.tc-scene--harbor  { --tc-scene: linear-gradient(180deg, #9CC3DA 0 45%, #2F6F8F 45% 70%, #1E4F66 70%); }
+.tc-scene--studio  { --tc-scene: radial-gradient(50% 70% at 70% 60%, #E7D2B8 0 20%, transparent 21%), linear-gradient(135deg, #263445, #111A24); }
+.tc-scene--field   { --tc-scene: linear-gradient(180deg, #F1C27D 0 38%, #8DAA5B 38% 62%, #5D7A35 62%); }
+.tc-scene--city    { --tc-scene: linear-gradient(180deg, #F4A261 0 40%, transparent 40%), repeating-linear-gradient(90deg, #3A3F4B 0 9%, #555B69 9% 15%, #2B2F38 15% 22%); }
+.tc-scene--space   { --tc-scene: radial-gradient(14% 25% at 68% 35%, #E9ECEF 0 60%, transparent 62%), radial-gradient(1px 1px at 20% 30%, #fff 50%, transparent 51%), #0B1026; }
+
+/* demo 寬度框：讓同一頁示範三個容器寬（容器查詢看的是框，不是視窗） */
+.tc-row { display: flex; flex-wrap: wrap; gap: var(--tc-sp-7) var(--tc-sp-6); align-items: start; }
+.tc-frame { flex: 0 0 auto; inline-size: 100%; }
+.tc-frame--mid { inline-size: min(100%, 40.625rem); }   /* 650 —— 固定寬，不跟著同列的兄弟分 */
+.tc-frame--narrow { inline-size: min(100%, 25rem); }    /* 400 */
+.tc-cap { font: 700 var(--tc-fs-xs) / var(--tc-lh-sm) var(--tc-font); color: var(--tc-ink); border-block-start: 1px solid var(--tc-ink); padding-block-start: var(--tc-sp-2); margin-block-end: var(--tc-sp-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-Hant" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamut Lift — UI kit</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../components/components.bundle.js" defer></script>
+</head>
+<body>
+<div class="gl-wrap">
+  <header class="gl-header">
+    <a class="gl-logo" href="#">Relay</a>
+    <nav class="gl-nav" aria-label="主要">
+      <a href="#features">Features</a><a href="#">Company</a><a href="#">Enterprise</a><a href="#">Docs</a><a href="#">Pricing</a>
+    </nav>
+    <div class="gl-header__end">
+      <button class="gl-btn gl-btn--glass" type="button" data-gl-theme-toggle>切到淺色</button>
+      <a href="#">Log in</a>
+      <a class="gl-btn gl-btn--brand" href="#">Get started</a>
+      <details class="gl-menu">
+        <summary class="gl-btn gl-btn--glass">Menu</summary>
+        <div class="gl-menu__panel">
+          <a href="#features">Features</a><a href="#">Company</a><a href="#">Enterprise</a><a href="#">Docs</a><a href="#">Pricing</a><a href="#">Log in</a>
+          <button class="gl-btn gl-btn--text" type="button" data-gl-theme-toggle>切到淺色</button>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <section class="gl-hero">
+    <h1>Email for builders</h1>
+    <p class="gl-lede">The best way to reach humans instead of spam folders. Deliver transactional and marketing emails at scale.</p>
+    <div class="gl-cta">
+      <a class="gl-btn gl-btn--glass gl-btn--lg" href="#">Get started</a>
+      <a class="gl-btn gl-btn--text gl-btn--lg" href="#">Documentation</a>
+    </div>
+  </section>
+</div>
+
+<hr class="gl-rule">
+<div class="gl-wrap">
+  <div class="gl-logos" aria-label="客戶">
+    <span>NORTHWIND</span><span>Aperture</span><span>KESTREL</span><span>tidepool</span><span>Lumen&nbsp;Co</span><span>ORBITAL</span>
+  </div>
+</div>
+<hr class="gl-rule">
+
+<section class="gl-section" id="features">
+  <div class="gl-wrap">
+    <h2>Integrate <em>this morning</em></h2>
+    <p>A simple, elegant interface so you can start sending emails in minutes.</p>
+    <ul class="gl-chips" aria-label="語言">
+      <li><button class="gl-chip" type="button" aria-pressed="true">Node.js</button></li>
+      <li><button class="gl-chip" type="button" aria-pressed="false">Python</button></li>
+      <li><button class="gl-chip" type="button" aria-pressed="false">Go</button></li>
+      <li><button class="gl-chip" type="button" aria-pressed="false">Rust</button></li>
+      <li><button class="gl-chip" type="button" aria-pressed="false">PHP</button></li>
+      <li><button class="gl-chip" type="button" aria-pressed="false">REST</button></li>
+    </ul>
+    <div class="gl-frame gl-code">
+      <div class="gl-frame__in">
+        <div class="gl-code__tabs" role="tablist" aria-label="框架">
+          <button role="tab" aria-selected="true" type="button">Node.js</button>
+          <button role="tab" aria-selected="false" type="button">Next.js</button>
+          <button role="tab" aria-selected="false" type="button">Express</button>
+          <button role="tab" aria-selected="false" type="button">Hono</button>
+          <button role="tab" aria-selected="false" type="button">Bun</button>
+        </div>
+<pre><span class="ln"><span class="k">import</span> { Relay } <span class="k">from</span> <span class="s">'relay'</span>;</span><span class="ln"></span><span class="ln"><span class="k">const</span> relay = <span class="k">new</span> <span class="f">Relay</span>(<span class="s">'re_123456789'</span>);</span><span class="ln"></span><span class="ln"><span class="k">await</span> relay.emails.<span class="f">send</span>({</span><span class="ln">  from: <span class="s">'Acme &lt;user@example.com&gt;'</span>,</span><span class="ln">  to: [<span class="s">'user@example.com'</span>],</span><span class="ln">  subject: <span class="s">'Hello world'</span>,</span><span class="ln">  retries: <span class="n">3</span>, <span class="c">// 退件時重送幾次</span></span><span class="ln">});</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gl-section">
+  <div class="gl-wrap">
+    <h2>First-class developer experience</h2>
+    <p>Every event, every status, every retry — readable at a glance.</p>
+    <div class="gl-grid">
+      <article class="gl-card">
+        <div class="gl-frame"><div class="gl-frame__in">
+          <ol class="gl-timeline">
+            <li><span class="gl-badge gl-badge--ok">Delivered</span> email.delivered <time>2s ago</time></li>
+            <li><span class="gl-badge gl-badge--info">Opened</span> email.opened <time>1m ago</time></li>
+            <li><span class="gl-badge gl-badge--note">Clicked</span> email.clicked <time>3m ago</time></li>
+            <li><span class="gl-badge gl-badge--warn">Delayed</span> email.delivery_delayed <time>9m ago</time></li>
+            <li><span class="gl-badge gl-badge--err">Bounced</span> email.bounced <time>12m ago</time></li>
+          </ol>
+        </div></div>
+        <div class="gl-card__body">
+          <h3>Modular webhooks</h3>
+          <p>Receive real-time notifications directly to your server. Every time an email is delivered, opened, bounces, or a link is clicked.</p>
+          <a class="gl-card__more" href="#">Learn more</a>
+        </div>
+      </article>
+      <article class="gl-card">
+        <div class="gl-frame"><div class="gl-frame__in">
+          <div class="gl-table-wrap">
+            <table class="gl-table">
+              <caption class="gl-visually-hidden">最近寄出的信</caption>
+              <thead><tr><th scope="col">To</th><th scope="col">Status</th><th scope="col">Subject</th></tr></thead>
+              <tbody>
+                <tr><td>user@example.com</td><td><span class="gl-badge gl-badge--ok">Delivered</span></td><td>Welcome aboard</td></tr>
+                <tr><td>user@example.com</td><td><span class="gl-badge gl-badge--info">Opened</span></td><td>Your invoice</td></tr>
+                <tr><td>user@example.com</td><td><span class="gl-badge gl-badge--note">Clicked</span></td><td>Reset password</td></tr>
+                <tr><td>user@example.com</td><td><span class="gl-badge gl-badge--err">Bounced</span></td><td>Weekly digest</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
+        <div class="gl-card__body">
+          <h3>Test mode</h3>
+          <p>Simulate events and experiment with the API without the risk of accidentally sending real emails to real people.</p>
+          <a class="gl-card__more" href="#">Learn more</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="gl-section">
+  <div class="gl-wrap">
+    <h2>Everything in your control</h2>
+    <p>Deliverability, engagement and bounces, side by side.</p>
+    <div class="gl-metrics">
+      <div class="gl-frame gl-metric--ok"><div class="gl-frame__in gl-metric">
+        <span class="gl-metric__label">Deliverability</span><span class="gl-metric__value">98%</span>
+        <div class="gl-metric__bar" role="img" aria-label="98%"><i style="--v: 98%"></i></div>
+      </div></div>
+      <div class="gl-frame gl-metric--info"><div class="gl-frame__in gl-metric">
+        <span class="gl-metric__label">Engagement</span><span class="gl-metric__value">41%</span>
+        <div class="gl-metric__bar" role="img" aria-label="41%"><i style="--v: 41%"></i></div>
+      </div></div>
+      <div class="gl-frame gl-metric--err"><div class="gl-frame__in gl-metric">
+        <span class="gl-metric__label">Bounce rate</span><span class="gl-metric__value">1.2%</span>
+        <div class="gl-metric__bar" role="img" aria-label="1.2%"><i style="--v: 12%"></i></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="gl-section" aria-labelledby="gamut-h">
+  <div class="gl-wrap">
+    <h2 id="gamut-h">One name, two gamuts</h2>
+    <p>Each swatch reads a single token. Which value it gets depends on the screen, not on the component.</p>
+    <p class="gl-gamut-state"><span class="gl-badge gl-badge--info" data-gl-gamut-state>…</span></p>
+    <ul class="gl-gamut">
+      <li><span class="gl-gamut__chip" style="--chip: var(--green-a9)"></span><span><b>--green-a9</b><code></code></span></li>
+      <li><span class="gl-gamut__chip" style="--chip: var(--red-a9)"></span><span><b>--red-a9</b><code></code></span></li>
+      <li><span class="gl-gamut__chip" style="--chip: var(--blue-a9)"></span><span><b>--blue-a9</b><code></code></span></li>
+      <li><span class="gl-gamut__chip" style="--chip: var(--violet-a9)"></span><span><b>--violet-a9</b><code></code></span></li>
+      <li><span class="gl-gamut__chip" style="--chip: var(--amber-a9)"></span><span><b>--amber-a9</b><code></code></span></li>
+      <li><span class="gl-gamut__chip" style="--chip: var(--slate-a9)"></span><span><b>--slate-a9</b><code></code></span></li>
+    </ul>
+    <div class="light-theme gl-island">
+      <p>.light-theme 孤島：同一組名字、淺色那一組值、照樣分級</p>
+      <span class="gl-badge gl-badge--ok">Delivered</span> <span class="gl-badge gl-badge--err">Bounced</span> <span class="gl-badge gl-badge--info">Opened</span> <span class="gl-badge gl-badge--note">Clicked</span> <span class="gl-badge gl-badge--warn">Delayed</span>
+    </div>
+  </div>
+</section>
+
+<div class="gl-wrap">
+  <blockquote class="gl-quote">
+    “Relay is transforming email for developers. Simple interface, easy integrations, handy templates.”
+    <footer>— Platform lead, Northwind</footer>
+  </blockquote>
+  <footer class="gl-footer"><span>© 2026 Relay</span><span>示範頁：品牌、客戶名與數字皆為虛構</span></footer>
+</div>
+</body>
+</html>

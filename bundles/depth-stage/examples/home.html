@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depth Stage — 首頁</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="ds-shell">
+
+<div class="ds-toolbar">
+  <button class="ds-btn ds-btn--secondary" type="button" id="nav-toggle">選單</button>
+  <span class="ds-label" style="color: var(--ds-on-deep);">Depth Stage</span>
+</div>
+
+<!-- 側出主選單：原站 .main-nav-wrapper 實測 perspective 300px -->
+<nav class="ds-nav-drawer ds-stage-near" aria-label="主選單">
+  <div class="ds-panel ds-panel--deep">
+    <span class="ds-label" style="color: var(--ds-on-deep);">分類</span>
+    <ul style="margin-top: var(--ds-space-xl); list-style: none;">
+      <li style="padding: var(--ds-space-sm) 0;"><a class="ds-link" href="#" style="color: var(--ds-on-deep);">Scale</a></li>
+      <li style="padding: var(--ds-space-sm) 0;"><a class="ds-link" href="#" style="color: var(--ds-on-deep);">Slide</a></li>
+      <li style="padding: var(--ds-space-sm) 0;"><a class="ds-link" href="#" style="color: var(--ds-on-deep);">Rotate</a></li>
+      <li style="padding: var(--ds-space-sm) 0;"><a class="ds-link" href="#" style="color: var(--ds-on-deep);">Flip</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- 入口：原站 .intro 實測 padding 50px + perspective 500px -->
+<main class="ds-intro ds-stage-far">
+
+  <section class="ds-frame ds-panel" id="frame-a">
+    <span class="ds-label ds-label--mute">Depth Stage</span>
+    <h1 style="margin-top: var(--ds-space-sm);">深度是入場的那一下</h1>
+    <p style="max-width: 62ch; margin-top: var(--ds-space-lg); text-transform: none;">
+      這套系統平常是平的。遠近由三階底色撐住 ——
+      最遠的頁面底、中景的內容面板、近景的深色工具列。
+      只有在畫面切換的那一刻，元素才從 Z 軸外飛進來，
+      就位後立刻回到平面。
+    </p>
+
+    <div style="display: flex; gap: var(--ds-space-sm); margin-top: var(--ds-space-xl); flex-wrap: wrap;">
+      <button class="ds-btn" type="button" data-go="frame-b">看看切換</button>
+      <button class="ds-btn ds-btn--secondary" type="button">說明文件</button>
+      <button class="ds-btn ds-btn--round" type="button" aria-label="重播">↻</button>
+    </div>
+  </section>
+
+  <section class="ds-frame ds-panel" id="frame-b" hidden>
+    <span class="ds-label ds-label--mute">已切換</span>
+    <h1 style="margin-top: var(--ds-space-sm);">它剛剛從深處飛進來</h1>
+    <p style="max-width: 62ch; margin-top: var(--ds-space-lg); text-transform: none;">
+      上一片退到 Z 軸負方向並淡出，這一片從 -180px 推進到 0。
+      🔴 終點一律是 translateZ(0)：元素最後是平的。
+      開啟「減少動態」後，位移完全消失而不是變慢。
+    </p>
+    <div style="display: flex; gap: var(--ds-space-sm); margin-top: var(--ds-space-xl);">
+      <button class="ds-btn" type="button" data-go="frame-a">回上一片</button>
+    </div>
+  </section>
+
+</main>
+
+<section style="padding: 0 var(--ds-space-5xl) var(--ds-space-4xl);">
+  <h2 style="margin-bottom: var(--ds-space-xl);">物件網格</h2>
+  <ul class="ds-grid">
+    <li class="ds-grid-item"><span class="ds-label">Scale up</span></li>
+    <li class="ds-grid-item"><span class="ds-label">Scale down</span></li>
+    <li class="ds-grid-item"><span class="ds-label">Slide in</span></li>
+    <li class="ds-grid-item"><span class="ds-label">Slide out</span></li>
+    <li class="ds-grid-item"><span class="ds-label">Rotate</span></li>
+  </ul>
+  <p style="margin-top: var(--ds-space-lg); color: var(--ds-ink-mute); font-size: var(--ds-text-xs); text-transform: none;">
+    實測換版：&lt;768 三欄、768~991 四欄、≥992 五欄。
+  </p>
+</section>
+
+<footer class="ds-footer">
+  拆解自 animista.net — Depth Stage
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  document.getElementById('nav-toggle').addEventListener('click', function () {
+    var shell = document.body;
+    shell.classList.toggle('ds-shell--nav-open');
+  });
+  document.querySelectorAll('[data-go]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      DepthStage.showFrame(document.getElementById(b.dataset.go), { depth: 'near' });
+    });
+  });
+</script>
+</body>
+</html>

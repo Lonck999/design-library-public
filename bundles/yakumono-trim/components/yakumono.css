@@ -1,0 +1,78 @@
+/* ══════════════════════════════════════════════════════════════
+   Yakumono Trim — 🔴 本份識別度：約物（標點）的字身寬度交給 UA ＋ 字型
+   拆解自 design.digital.go.jp/dads/，擷取 2026-10-31。cjk-line-breaking 第 2 份（2/2）。
+
+   第 1 份 cjk-measure（ics.media）管「**一行斷在哪**」（auto-phrase、JIS 禁則）。
+   這份管「**行裡面那些全角標點各佔多寬**」——
+     ①「」（）這種全角括號的字形只畫半邊，另一半是空白
+     ② 放在行首時那半個空白讓整段左緣看起來縮排了半格
+     ③ 兩個標點相鄰（」「、。」）時中間空出一整格
+   傳統做法：作者手動在行首加 margin-left: -.5em、或寫 JS 偵測行首標點、
+           或在「、」後面手塞 &#8203;／半形空白。內容一改全部失效。
+
+   原站的做法是**三條宣告**，而且寫在兩個地方：
+   ══════════════════════════════════════════════════════════════ */
+
+/* ① body：漢字／假名與半角英數之間由 UA 補 1/8em —— 取代手打半形空白
+      原站 body { text-autospace: normal }（Chrome 的初始值是 no-autospace，所以這是真宣告）
+      實測：「庁→API」交界 normal 1.773em vs no-autospace 1.648em（差 0.125em）*/
+body { text-autospace: normal; }
+
+/* 程式碼與輸入欄不要讓 UA 插空白 —— 加法（原站沒有 <code> 規則；kinsoku-clamp 從 zenn 逐字收過同一條）
+   🔴 欄位裡使用者打的字不可以被排版改寬，複製貼上會不一樣 */
+code, kbd, samp, pre, input, textarea {
+  text-autospace: no-autospace;
+  text-spacing-trim: space-all;
+}
+
+/* ② .prose：長文容器 —— 行首括號擠掉半格、相鄰標點擠掉半格、JIS 禁則
+      原站 .prose 一條規則（B27ZN1QL.css）逐字：
+        letter-spacing: .02em; overflow-wrap: anywhere; line-break: strict;
+        text-autospace: normal; text-spacing-trim: trim-start;
+      🔴 寫在容器上靠**繼承**落到每個文字元素：原站首頁 141/141、元件頁 19/19 個 .prose 內文字元素
+         computed 都是 trim-start ＋ strict（scripts/_dads-origin-2026-10-31.mjs ①）。
+         不是每個元件各寫一次 —— 新加的 <li>、<dd> 自動吃到。
+
+      trim-start ＝ 行首的開括號砍半格 ＋ 相鄰的標點砍半格（normal 的行為）＋ 行末**不**砍
+      實測行首「：trim-start 0.52em vs space-all 1.02em；
+      對照：同一個「放在行中，兩種設定都是 1.021em（只砍行首，不是把括號全部變窄）*/
+.ym-prose,
+[data-comp="prose"] {
+  color: var(--ym-ink);
+  font-size: var(--ym-text-16);
+  line-height: var(--ym-lh-16);
+  letter-spacing: var(--ym-ls-16);
+  overflow-wrap: anywhere;
+  line-break: strict;
+  text-autospace: normal;
+  text-spacing-trim: trim-start;
+}
+@media (width >= 48rem) {
+  .ym-prose, [data-comp="prose"] { font-size: var(--ym-text-17); }  /* 原站逐字 */
+}
+
+/* ③ 標題：原站 :where(.prose) > h1～h6 { text-wrap: pretty } —— 末行不留孤字
+      ⚠ pretty 在 CJK 上只有「末行至少兩個字」的效果；balance 才會把兩行拉齊（本份不用）*/
+:where(.ym-prose) > :is(h1, h2, h3, h4) { text-wrap: pretty; }
+
+/* ── 🔴 :lang() 分派：字型決定**哪些標點可以擠** ─────────────────
+   trim 問字型要 halt 資料；同一個「。」」在 PingFang TC 不擠、在 Hiragino Sans 會擠
+   （台灣句號置中、日文句號在左下）。所以字型跟著語言走，不是全站一套。
+   ⚠ 不是用 :lang() 開關 trim —— trim 對兩種語言都開，是**字型**決定哪些字可以擠。 */
+/* 只掛在「帶 lang 屬性的元素」上，子孫靠繼承 —— 寫成裸 :lang(ja) 會打到每個元素，
+   把 code 的等寬字也蓋掉（specificity 0,1,0 > code 的 0,0,1）*/
+[lang]:lang(ja)      { font-family: var(--ym-font-ja); }
+[lang]:lang(zh-Hant) { font-family: var(--ym-font-zh-hant); }
+code, kbd, samp, pre { font-family: var(--ym-font-mono); }
+
+/* 繁中本文行高放鬆一階：方塊字沒有假名的視覺空隙 —— 加法，原站只有日文 */
+:lang(zh-Hant) .ym-prose,
+.ym-prose:lang(zh-Hant) { line-height: 1.8; }
+
+/* ── 不要做的事 ────────────────────────────────────────────────
+   ❌ 行首手動 margin-inline-start: -.5em —— 括號一換位置就錯，而且碰到「不是括號開頭」的行也縮
+   ❌ text-spacing-trim: space-first —— 段落第一行的行首括號不砍，只砍第二行起；
+      而段落開頭正是最常出現「（【 的位置（例頁 11 處行首括號全在第一行）
+   ⚠ trim-both／trim-all 在 Chrome 156 CSS.supports 為 false（被當無效宣告丟掉），不要寫
+   ❌ 用 JS 包 <span class="kakko"> 再調寬 —— 搜尋、複製、螢幕閱讀器都會看到多餘的節點
+   ❌ 全站 * { text-spacing-trim } —— input 裡使用者打的字也被改寬 */

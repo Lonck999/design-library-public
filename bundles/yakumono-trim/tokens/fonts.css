@@ -1,0 +1,44 @@
+/* @no-webfonts */
+/* ══════════════════════════════════════════════════════════════
+   Yakumono Trim — 字型堆疊（依語言分派）
+   拆解自 design.digital.go.jp/dads/，擷取 2026-10-31。
+
+   🔴 本份不內嵌字型（.no-webfonts）。原站用 Google Fonts 的 Noto Sans／Noto Sans JP
+      （外站 fonts.googleapis.com 115KB，G-7：不收外站資源）。
+      改用系統字時，本份的主張有一個**前提**必須自己守住：
+
+   🔴 text-spacing-trim 不是 CSS 自己會擠 —— 它問字型要 halt（半角化）資料。
+      字型沒有 halt，trim 就**什麼都不做，而且不報錯**。
+      本機實測（scripts/_ym-fontprobe-2026-10-31.mjs ＋ fontTools 讀 GPOS）：
+
+        字型                  GPOS 有 halt？   」「 相鄰（space-all → normal）
+        Hiragino Sans         ✅ halt/palt/vhal   2em → 1.5em
+        PingFang TC           ✅ halt             2em → 1.5em
+        Heiti TC              ❌ 沒有             2em → 2em（不擠，靜默）
+
+      ⇒ 堆疊的第一個字型必須帶 halt。Heiti TC 不放進堆疊。
+      ⚠ Windows 的 Meiryo／Microsoft JhengHei 有沒有 halt **本機查不到，未驗證**。
+
+   🔴 繁中不可以拿日文字型畫標點。
+      同一串「。」」在 PingFang TC（zh-Hant）**不擠**（2em → 2em），在 Hiragino Sans 會擠（→ 1.5em）——
+      台灣的句號在字身正中（教育部標點符號手冊），砍掉半個字身就切到字；日文的句號在左下角，右半是空的。
+      決定能不能擠的是**字型對那個字形的 halt 資料**，不是作者 —— 所以字型要跟著 :lang() 走。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --ym-font-ja:
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "BIZ UDPGothic", "Yu Gothic", Meiryo, sans-serif;
+  --ym-font-zh-hant:
+    "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ym-font-mono:
+    ui-monospace, "SF Mono", Menlo, Consolas, monospace;   /* 原站 --font-family-mono 用 Noto Sans Mono（外站），換系統等寬 */
+
+  /* ── 字級：原站把「字級 × 字重 × 行高」綁成一組 utility（.dads-u-std-16N-170 ＝ 16px／Normal／170%）。
+        本份收成同一個形狀的 token：每一階都帶自己的行高與字距，不讓元件自己配。 */
+  --ym-text-45: 2.8125rem; --ym-lh-45: 1.4; --ym-ls-45: 0;      /* std-45B-140 */
+  --ym-text-32: 2rem;      --ym-lh-32: 1.5; --ym-ls-32: .01em;  /* std-32B-150 */
+  --ym-text-24: 1.5rem;    --ym-lh-24: 1.5; --ym-ls-24: .02em;  /* std-24B-150 */
+  --ym-text-20: 1.25rem;   --ym-lh-20: 1.5; --ym-ls-20: .02em;  /* std-20B-150 */
+  --ym-text-17: 1.0625rem; --ym-lh-17: 1.7; --ym-ls-17: .02em;  /* std-17N-170 —— 原站 ≥48rem 的 .prose 本文 */
+  --ym-text-16: 1rem;      --ym-lh-16: 1.7; --ym-ls-16: .02em;  /* std-16N-170 */
+  --ym-text-14: .875rem;   --ym-lh-14: 1.3; --ym-ls-14: 0;      /* dns-14N-130（密排）*/
+}

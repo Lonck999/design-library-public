@@ -1,0 +1,5 @@
+零載入 bundle：原站（grillitype）實測就是系統字體 Helvetica/Arial 堆疊。
+audit-fonts.mjs 不得補 web font，也不得改寫字體堆疊。
+2026-08-29 曾被 --fix 補進 112 個 Inter woff2（4.4MB）並把原站實測的
+Helvetica Neue 堆疊整段換成 Inter —— 那是改掉原站資料，不只是多檔案。
+見 KNOWN-ISSUES「audit-fonts.mjs 對「刻意零載入」的 bundle 補錯方向」。

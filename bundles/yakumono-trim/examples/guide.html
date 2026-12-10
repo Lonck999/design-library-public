@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yakumono Trim — 手続きガイド（日本語）</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="ym-skip" href="#main">本文へ移動</a>
+<header class="ym-header">
+  <div class="ym-container ym-header__inner">
+    <a class="ym-logo" href="/">Yakumono<span>Trim</span></a>
+    <a class="ym-btn ym-btn--outline" href="/search">検索</a>
+  </div>
+</header>
+
+<!-- 🔴 .ym-prose 一個容器，裡面每個 p / li / dt / dd 靠繼承吃到 trim-start ＋ strict。
+     行首的「（【 只佔半格；」「、。」這種相鄰標點擠掉半格；行中的單一括號不動。 -->
+<main class="ym-main ym-container" id="main">
+  <article class="ym-article ym-prose">
+    <p class="ym-meta">最終更新日：2026年10月31日</p>
+    <h1>「マイナンバーカード」の電子証明書を更新する</h1>
+    <p>「電子証明書の有効期限通知書」が届いたら、有効期限の3か月前から更新できます。更新はお住まいの市区町村の窓口で行い、手数料はかかりません。</p>
+    <p>（注）署名用電子証明書と利用者証明用電子証明書は、同時に更新するのが一般的です。片方だけ更新することもできますが、「次回の通知」が別々に届くようになります。</p>
+
+    <h2>持ち物</h2>
+    <ul>
+      <li>「マイナンバーカード」本体</li>
+      <li>【任意】有効期限通知書（届いている場合）</li>
+      <li>（代理人の場合）委任状と代理人の本人確認書類</li>
+    </ul>
+
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>「暗証番号」を忘れてしまいました。</dt>
+      <dd>窓口で再設定できます。本人確認書類をお持ちください。所要時間は約15分です。</dd>
+      <dt>API連携しているサービスへの影響は？</dt>
+      <dd>「公的個人認証サービス」を利用しているアプリは、更新後にもう一度ログインが必要です。e-Taxとマイナポータルも同様です。</dd>
+    </dl>
+
+    <blockquote><p>「デジタル庁」は、誰一人取り残されないデジタル社会の実現を目指しています。</p></blockquote>
+
+    <aside class="ym-note">【お知らせ】年末年始（12月29日〜1月3日）は窓口での更新手続きができません。「コンビニ交付」も一部時間帯で停止します。</aside>
+
+    <h2>手続きの流れ</h2>
+    <ul class="ym-grid">
+      <li><a class="ym-card" href="/step/1"><h3 class="ym-card__title">1. 予約する</h3><p class="ym-card__body">「窓口予約システム」から来庁日時を選びます。予約なしでも受け付けますが、待ち時間が長くなります。</p></a></li>
+      <li><a class="ym-card" href="/step/2"><h3 class="ym-card__title">2. 窓口で更新する</h3><p class="ym-card__body">（所要時間：約20分）カードと暗証番号を確認し、新しい電子証明書を書き込みます。</p></a></li>
+    </ul>
+    <p><a class="ym-btn" href="/reserve">窓口を予約する</a></p>
+  </article>
+</main>
+
+<footer class="ym-footer">
+  <div class="ym-container">本ページの文面はbundleの例示です（原站の本文ではありません）。</div>
+</footer>
+</body>
+</html>

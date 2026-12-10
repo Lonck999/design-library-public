@@ -1,0 +1,113 @@
+/* ══════════════════════════════════════════════════════════════
+   Contrast Yield — 尺標
+   拆解自 designsystem.digital.gov（USWDS），擷取 2026-09-29
+
+   間距基數 **4px**，extract 判定 `baseConfidence: 1`（樣本 8，加權 67）——
+   這是實測出來的，不是猜的。實測尺標：4 8 12 16 32 40 48 64
+   ⚠ 20 / 24 / 56 沒有在實測樣本裡出現，所以這裡**不補進去** ——
+     不插補沒量到的階（G-7：推論就寫推論，量到的才寫實測）。
+
+   圓角 0 與 4px（`baseConfidence: 0.97`），另有 pill。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ---------- 間距（實測階）---------- */
+  --cy-space-3xs: 4px;
+  --cy-space-2xs: 8px;
+  --cy-space-xs:  12px;
+  --cy-space-s:   16px;
+  --cy-space-m:   32px;
+  --cy-space-l:   40px;
+  --cy-space-xl:  48px;
+  --cy-space-2xl: 64px;
+
+  /* ---------- 版心 ---------- */
+  --cy-measure:    66ch;     /* USWDS 的 measure-5 */
+  --cy-container:  1400px;   /* 實測 containerMaxWidth */
+  --cy-gutter:     16px;
+
+  /* ---------- 圓角 ---------- */
+  --cy-radius-0:    0px;
+  --cy-radius:      4px;
+  --cy-radius-pill: 99rem;
+
+  /* ---------- 字級（實測 computed）----------
+     h1 36 / h2 20 / p 16 / li 15.04 / button 12
+     ⚠ h3 實測是 14.08px，比 p 還小 —— 那是首頁卡片標題的特例，
+       不是通用階梯。本 bundle 的 h3 用 USWDS 官方階梯的 20px，
+       並在這裡註明差異（不假裝 14.08 是階梯的一階）。 */
+  --cy-text-3xs: 12px;
+  --cy-text-2xs: 14px;
+  --cy-text-xs:  15px;
+  --cy-text-s:   16px;
+  --cy-text-m:   20px;
+  --cy-text-l:   24px;
+  --cy-text-xl:  32px;
+  --cy-text-2xl: 36px;
+
+  /* ---------- 行高（實測比值）---------- */
+  --cy-lh-tight: 1.2;   /* h2 / button */
+  --cy-lh-head:  1.3;   /* h1，實測 46.8/36 */
+  --cy-lh-snug:  1.4;   /* li */
+  --cy-lh-body:  1.6;   /* p / body，實測 25.6/16 */
+
+  /* ---------- 邊框寬度 ----------
+     🔴 邊框寬度在這一份是**語意載體**，不是裝飾參數。
+        forced-colors 下顏色全塌，粗細是少數還能表達層級的通道。 */
+  --cy-bw-hair:   1px;
+  --cy-bw:        2px;
+  --cy-bw-strong: 4px;
+  --cy-bw-flag:   8px;   /* alert 左側旗標，實測 0.5rem */
+
+  /* ---------- 陰影（實測原站的第一方五階尺標）----------
+     🔴 套用對象是 `.showcase img` / `.preview img` —— **圖片縮圖**，
+        語意是「這是一張圖、它有厚度」，不是通用的 elevation。
+     🔴 而原站的 forced-colors 區塊對陰影的處理是 **0 次**，
+        所以這五階在高對比模式下會**全部靜默消失**。
+        → 本 bundle 只把它們用在圖片上，結構界線一律交給邊框。
+        用 `.cy-elev-*` 的地方必須同時有邊框，否則高對比下會散掉。 */
+  --cy-elev-1: 0 1px 0.25rem rgba(0, 0, 0, 0.1);
+  --cy-elev-2: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+  --cy-elev-3: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+  --cy-elev-4: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.1);
+  --cy-elev-5: 0 1rem 2rem rgba(0, 0, 0, 0.1);
+
+  /* ---------- 斷點（實測 effectiveBreakpoints）----------
+     640px：grid-row 一行欄數 1 → 2
+     1024px：nav 由隱藏變顯示、方向 column → row
+     ⚠ 原站 CSS 另有 480 / 1200 / 1400，但 probe-responsive 量到
+       **實際造成版面改變的只有 640 與 1024**，所以只收這兩個。 */
+  --cy-bp-s: 40em;    /* 640px */
+  --cy-bp-l: 64em;    /* 1024px */
+}
+
+/* ══════════════════════════════════════════════════════════════
+   prefers-reduced-motion —— 全庫 121 處都有，這一份也有，
+   但這裡不是重點（重點是顏色那一軸）。
+   🔴 用 `reduce` 而非把所有動畫 `display:none`：
+      動畫的**終點狀態必須保留**，否則靠動畫顯示的東西會消失。
+   ══════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  :root { --cy-motion: 0.01ms; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+:root { --cy-motion: 200ms; }
+
+/* ══════════════════════════════════════════════════════════════
+   prefers-reduced-data —— 🔴 本 bundle 的擴充，原站沒有
+   ══════════════════════════════════════════════════════════════
+   實測全庫 bundles 0 處、captures 26 處（全部在 nerdy-dev 一站）。
+   ⚠ 這是所有偏好查詢裡支援度最差的一個（Chrome 需開旗標），
+     所以它在這裡是**漸進增強，不是識別度** ——
+     不會有任何驗證項目宣稱它「生效」。
+     （tategaki-column 犯過的錯：把 hanging-punctuation 當成生效的特徵。）
+   ══════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-data: reduce) {
+  :root { --cy-decorative-image: none; }
+}
+:root { --cy-decorative-image: initial; }

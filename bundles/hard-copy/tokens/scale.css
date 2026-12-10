@@ -1,0 +1,23 @@
+/* ══════════════════════════════════════════════════════════════
+   Hard Copy — 字型、字級、間距、圓角
+   原站 Vector 2022：字級全是 em／%（h1 1.8em、h2 150%、h3 1.2em），內文 16px／26px（1.625）。
+   間距 extract「未測得」（候選 6 整除率 0.19）—— 原站是 em 推出來的值（3.2 = 0.2em@16、6.4 = 0.4em@16），
+   不是等差尺標 ⇒ 不編尺標，元件內距照原站寫 em。
+
+   🔴 這支同樣包在 @media screen：紙上的字級是另一套（pt），寫在 components/print.css。
+      字型堆疊**兩邊都要用到**（紙上正文換襯線），所以字型 token 放在外面、不包 screen。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  /* 原站逐字。零 web font：Linux Libertine 只在有裝的機器上生效，其餘退到 Georgia —— 見 .no-webfonts */
+  --hc-serif: "Linux Libertine", Georgia, Times, "Source Serif 4", serif;
+  --hc-sans:  sans-serif;
+  --hc-mono:  monospace, monospace;
+}
+@media screen {
+  :root {
+    --hc-size-body: 16px;   --hc-lh-body: 1.625;   /* 原站 p 16px / 26px */
+    --hc-size-small: 0.875rem;                      /* --font-size-small（工具列） */
+    --hc-radius: 2px;                               /* 原站 border-radius：2px ×16、50% ×2（圓形）、0.875em ×1 —— 元件只用 2px */
+    --hc-measure: 960px;                            /* vector-feature-limited-width：內容區上限 */
+  }
+}

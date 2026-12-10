@@ -1,0 +1,152 @@
+/* ==========================================================
+   Campus Bulletin Design System
+   統一入口 —— 只要 import 這一支
+
+   來源：Yale School of Art（captures/yale-art/，擷取於 2026-09-10）
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/typography.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background-color: var(--color-bg);
+  font-size: var(--base-font-size);
+  line-height: var(--base-leading);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--text-body-font);
+  font-size: var(--text-body);
+  line-height: var(--line-height);
+  letter-spacing: var(--tracking-body);
+}
+
+/* ==========================================================
+   標題 —— 🔴 h3 比 h1/h2 大，這是原站規則不是筆誤
+
+   詳見 tokens/typography.css 的「標題階層」段落。
+   h1/h2/h4 是欄位標籤（襯線 18px 全大寫寬字距），
+   h3 是條目標題（無襯線 24px）。
+   ========================================================== */
+
+h1, h2, h4, h5, h6 {
+  margin: 0 0 var(--space-md);
+  font-family: var(--heading-label-font);
+  font-size: var(--heading-label-size);
+  font-weight: var(--heading-label-weight);
+  line-height: var(--line-height);
+  letter-spacing: var(--heading-label-ls);
+  text-transform: var(--heading-label-case);
+}
+
+h3 {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--heading-item-font);
+  font-size: var(--heading-item-size);
+  font-weight: var(--heading-item-weight);
+  line-height: var(--text-md-lh);
+  letter-spacing: var(--heading-item-ls);
+  text-transform: var(--heading-item-case);
+}
+
+p {
+  margin: 0 0 var(--space-leading);
+  max-width: var(--measure);
+}
+
+/* ==========================================================
+   連結 —— 藍色，底線
+
+   原站 .text-blue 用在 32 個元素，是整站唯一的連結表示法。
+   hover 只換色，0.25s，沒有位移。
+   ========================================================== */
+a {
+  color: var(--color-blue);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  transition: var(--motion-colors);
+}
+a:hover { color: var(--color-ink); }
+
+/* 焦點：原站實測用 currentColor，會自動跟著所在區塊的文字色走 */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+img, video { max-width: 100%; height: auto; border-radius: var(--radius-none); }
+
+/* ==========================================================
+   表格 —— 這是少數會用到框線的地方
+   ========================================================== */
+table { border-collapse: collapse; width: 100%; }
+th, td {
+  border: var(--border-width) solid var(--color-border);
+  padding: var(--space-sm) var(--gutter);
+  text-align: left;
+}
+th {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-heading);
+  font-weight: 400;
+  background: var(--color-surface);
+}
+
+hr {
+  border: none;
+  border-top: var(--border-width) solid var(--color-border);
+  margin: var(--space-2xl) 0;
+}
+
+/* 🔴 跳過導覽連結：未聚焦時也要把顏色設好。
+      平常在畫面外（left:-9999px），目視看不到，
+      只有 audit-render 逐節點量對比才抓得到。
+      前例見 brutalist-raw 的 .ds-skip 註解。 */
+.cb-skip {
+  position: absolute; left: -9999px;
+  color: var(--color-ink);
+  background: var(--color-bg);
+}
+.cb-skip:focus {
+  left: var(--gutter); top: var(--gutter); z-index: 99;
+  padding: var(--space-sm) var(--gutter);
+  background: var(--color-invert-bg);
+  color: var(--color-invert-ink);
+}
+
+/* ==========================================================
+   版面骨架 —— probe-pages 五頁一致的規則
+
+     主欄 935px / 1440px = 65%
+     行寬 626px（五頁全部相同）
+     footer 滿版 1440px
+     header sticky
+
+   ⚠ 768px 以下：容器佔比 96% → 63%（實測），欄數 2 → 1
+   ========================================================== */
+.cb-page {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.cb-main {
+  width: var(--main-ratio);
+  max-width: 935px;
+}
+
+.cb-measure { max-width: var(--measure); }
+
+@media (max-width: 47.999rem) {
+  .cb-main { width: 100%; max-width: none; }
+}

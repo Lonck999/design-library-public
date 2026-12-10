@@ -1,0 +1,386 @@
+{
+  "slug": "omnira-home",
+  "verifiedAt": "2026-10-07T20:13:19.816Z",
+  "source": "Omnira",
+  "baseline": {
+    "frozen": true,
+    "capturedAt": "2026-09-09T03:10:49.417Z",
+    "ageDays": 28,
+    "updateCount": 0
+  },
+  "scores": {
+    "色彩基準": "2/2",
+    "原站主色覆蓋": "5/5",
+    "排版": "4/4（5 項原站無對應樣本，無法驗證）",
+    "圓角": "通過",
+    "特徵CSS": "3/3（1 項為建置器產物，不適用）"
+  },
+  "issues": [],
+  "detail": {
+    "colorChecks": [
+      {
+        "item": "頁面底色",
+        "original": "#000000",
+        "reproduced": "#000000",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "item": "頁面文字色",
+        "original": "#FFFFFF",
+        "reproduced": "#FFFFFF",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "originalColorCoverage": [
+      {
+        "originalColor": "#000000",
+        "nearestToken": "background",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#FFFFFF",
+        "nearestToken": "neutral",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#FFFFFF",
+        "rawValue": "rgba(255, 255, 255, 0.3)",
+        "matchedVia": "raw",
+        "note": "原值 rgba(255, 255, 255, 0.3)，以底色本身（不含 alpha）比對",
+        "nearestToken": "neutral",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#0F1605",
+        "rawValue": "rgba(109, 157, 39, 0.14)",
+        "matchedVia": "composited",
+        "note": "原值 rgba(109, 157, 39, 0.14)，與頁面底色 #000000 合成後比對",
+        "nearestToken": "statusGlow",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#FF9800",
+        "nearestToken": "primary",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "typography": [
+      {
+        "item": "display",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對且字級差距大：原站沒有這個階層的樣本",
+        "original": {
+          "fontSize": "36px",
+          "fontWeight": "600",
+          "lineHeight": 1.22
+        },
+        "reproduced": {
+          "fontSize": "64px",
+          "fontWeight": "700",
+          "lineHeight": 1.05
+        },
+        "fontSizeDiffPct": 77.8,
+        "lineHeightDiff": -0.17,
+        "weightMatch": false,
+        "ok": null
+      },
+      {
+        "item": "h1",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對且字級差距大：原站沒有這個階層的樣本",
+        "original": {
+          "fontSize": "36px",
+          "fontWeight": "600",
+          "lineHeight": 1.22
+        },
+        "reproduced": {
+          "fontSize": "64px",
+          "fontWeight": "700",
+          "lineHeight": 1.05
+        },
+        "fontSizeDiffPct": 77.8,
+        "lineHeightDiff": -0.17,
+        "weightMatch": false,
+        "ok": null
+      },
+      {
+        "item": "h2",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "36px",
+          "fontWeight": "600",
+          "lineHeight": 1.22
+        },
+        "reproduced": {
+          "fontSize": "36px",
+          "fontWeight": "600",
+          "lineHeight": 1.22
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h3",
+        "matchedAgainst": "h3",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "24px",
+          "fontWeight": "600",
+          "lineHeight": 1.33
+        },
+        "reproduced": {
+          "fontSize": "24px",
+          "fontWeight": "600",
+          "lineHeight": 1.33
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h4",
+        "matchedAgainst": "h3",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對且字級差距大：原站沒有這個階層的樣本",
+        "original": {
+          "fontSize": "24px",
+          "fontWeight": "600",
+          "lineHeight": 1.33
+        },
+        "reproduced": {
+          "fontSize": "18px",
+          "fontWeight": "600",
+          "lineHeight": 1.4
+        },
+        "fontSizeDiffPct": -25,
+        "lineHeightDiff": 0.07,
+        "weightMatch": true,
+        "ok": null
+      },
+      {
+        "item": "body-lg",
+        "matchedAgainst": "p",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "內文次級（body-sm/lg）在原站只擷到一種尺寸做代表",
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.5
+        },
+        "reproduced": {
+          "fontSize": "18px",
+          "fontWeight": "400",
+          "lineHeight": 1.6
+        },
+        "fontSizeDiffPct": 12.5,
+        "lineHeightDiff": 0.1,
+        "weightMatch": true,
+        "ok": null
+      },
+      {
+        "item": "body-md",
+        "matchedAgainst": "p",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.5
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.5
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "body-sm",
+        "matchedAgainst": "p",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "內文次級（body-sm/lg）在原站只擷到一種尺寸做代表",
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.5
+        },
+        "reproduced": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": 1.5
+        },
+        "fontSizeDiffPct": -12.5,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": null
+      },
+      {
+        "item": "ui-label",
+        "matchedAgainst": "a",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": null
+        },
+        "reproduced": {
+          "fontSize": "12px",
+          "fontWeight": "500",
+          "lineHeight": 1.33
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": null,
+        "weightMatch": false,
+        "ok": true
+      }
+    ],
+    "radius": {
+      "originalDominant": [
+        "0px",
+        "99px",
+        "pill/full",
+        "2px"
+      ],
+      "reproduced": [
+        "0px"
+      ],
+      "originalAllZero": false,
+      "reproducedAllZero": true,
+      "svgShapedCount": 8,
+      "ok": true,
+      "note": null
+    },
+    "components": [
+      {
+        "item": "button",
+        "reproducedBg": "#FF9800",
+        "nearestOriginalBg": "#FF9800",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "0px"
+      },
+      {
+        "item": "button-hover",
+        "reproducedBg": "#FFFFFF",
+        "nearestOriginalBg": "#FFFFFF",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "radius": "0px"
+      },
+      {
+        "item": "button-secondary",
+        "reproducedBg": "#000000",
+        "nearestOriginalBg": "#FF9800",
+        "deltaE": 66.66,
+        "grade": "完全不同",
+        "ok": false,
+        "radius": "0px"
+      },
+      {
+        "item": "button-ghost",
+        "reproducedBg": "#000000",
+        "nearestOriginalBg": "#FF9800",
+        "deltaE": 66.66,
+        "grade": "完全不同",
+        "ok": false,
+        "radius": "0px"
+      },
+      {
+        "item": "button-primary",
+        "reproducedBg": "#000000",
+        "nearestOriginalBg": "#FF9800",
+        "deltaE": 66.66,
+        "grade": "完全不同",
+        "ok": false,
+        "radius": "0px"
+      }
+    ],
+    "signatureCSS": [
+      {
+        "feature": "box-shadow",
+        "present": null,
+        "applied": null,
+        "ok": null,
+        "note": "DESIGN.md 聲明 builderChrome: framer —— 原站量到的 2 組陰影屬於建置器推廣徽章，不是這個設計的一部分，不列入特徵需求。"
+      },
+      {
+        "feature": "hover/focus 狀態",
+        "present": true,
+        "applied": null,
+        "ok": true
+      },
+      {
+        "feature": "互動位移 transform",
+        "present": true,
+        "applied": null,
+        "ok": true
+      },
+      {
+        "feature": "元件邊框",
+        "present": true,
+        "applied": true,
+        "ok": true
+      }
+    ]
+  },
+  "files": {
+    "probe": "probe.html",
+    "probeScreenshot": "probe.png",
+    "originalScreenshot": "../../captures/omnira-home/viewport.png"
+  }
+}

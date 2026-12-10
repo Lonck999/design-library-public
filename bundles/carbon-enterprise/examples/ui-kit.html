@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon Enterprise — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit-row { margin-block-end: var(--space-2xl); }
+  .kit-flex { display:flex; flex-wrap:wrap; gap:var(--space-md); align-items:flex-start; }
+  .kit-grid { display:grid; gap:var(--space-md); grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); }
+  .kit-note {
+    border-inline-start:3px solid var(--color-accent);
+    padding-inline-start:var(--space-md);
+    color:var(--color-ink-muted);
+    font-size:var(--text-ui);
+    letter-spacing:var(--text-ui-ls);
+    margin-block-start:var(--space-md);
+    max-width:70ch;
+  }
+</style>
+</head>
+<body>
+
+<div id="header"></div>
+
+<main class="ce-container ce-section">
+
+  <h1 class="ce-display">UI Kit</h1>
+  <p class="ce-lead">Carbon Enterprise 的全部元件與 token。</p>
+
+  <div style="margin-block-end:var(--space-2xl)">
+    <button class="ce-btn ce-btn--tertiary ce-btn--compact" id="theme-toggle" type="button">切換深／淺色</button>
+  </div>
+
+  <!-- ========== 色票 ========== -->
+  <section class="kit-row">
+    <h2 class="ce-h2">色彩</h2>
+    <p class="ce-body ce-muted">10 色色票裡 8 色是中性灰階，唯一的彩色是 IBM Blue。這個比例本身就是設計主張。</p>
+    <div class="kit-grid" id="swatches-brand" style="margin-block:var(--space-lg)"></div>
+    <h3 class="ce-h3">中性階梯</h3>
+    <div class="kit-grid" id="swatches-gray" style="margin-block:var(--space-lg)"></div>
+    <h3 class="ce-h3">語意狀態色</h3>
+    <div class="kit-grid" id="swatches-semantic" style="margin-block:var(--space-lg)"></div>
+    <p class="kit-note">
+      ⚠ <code>#8D8D8D</code> 在白底上對比只有 3.32:1，只能當邊框或 disabled 文字。
+      內文的次要色要用 <code>#525252</code>（7.81:1）。
+    </p>
+  </section>
+
+  <!-- ========== 排版 ========== -->
+  <section class="kit-row">
+    <h2 class="ce-h2">排版</h2>
+    <p class="ce-display" style="margin-block-end:var(--space-sm)">Display 53.6px / 300</p>
+    <p class="ce-h2" style="margin-block-end:var(--space-sm)">H2 32px / 400</p>
+    <p class="ce-h3" style="margin-block-end:var(--space-sm)">H3 22px / 400（藍色）</p>
+    <p class="ce-h4" style="margin-block-end:var(--space-sm)">H4 18px / 600</p>
+    <p class="ce-lead">Lead 22px / 400 — 導言段，最寬 60ch。</p>
+    <p class="ce-body">Body 16px / 400 — 內文，最寬 70ch。The quick brown fox jumps over the lazy dog. 中文範例文字。</p>
+    <p class="ce-ui">UI 14px / 400 / letter-spacing 0.16px — 按鈕、標籤、表單。</p>
+    <p class="ce-caption">Caption 12px / letter-spacing 0.32px — 越小的字，字距越開。</p>
+    <p class="kit-note">
+      ⚠ 最容易做錯的一點：h1 是 <code>font-weight: 300</code>。
+      53px 的巨大標題配細體是 Carbon 的排版簽名，改成 600 會立刻變成另一家公司。
+    </p>
+  </section>
+
+  <!-- ========== 按鈕 ========== -->
+  <section class="kit-row">
+    <h2 class="ce-h2">按鈕</h2>
+    <div class="kit-flex" id="buttons"></div>
+    <h3 class="ce-h3">按鈕組（相鄰處有髮絲分隔線）</h3>
+    <div id="button-set"></div>
+    <h3 class="ce-h3">尺寸</h3>
+    <div class="kit-flex" id="button-sizes"></div>
+    <p class="kit-note">
+      ⚠ <code>padding: 12px 63px 12px 15px</code> 左右不對稱是特徵不是 bug。
+      Carbon 的按鈕文字靠左，右側留 63px 給尾隨圖示 —— 沒有圖示時那塊空間也留著。
+      這讓一排按鈕的文字起點對齊，而不是各自置中。
+    </p>
+  </section>
+
+  <!-- ========== 容器 ========== -->
+  <section class="kit-row">
+    <h2 class="ce-h2">容器三層級</h2>
+    <div class="kit-flex" style="align-items:stretch">
+      <div style="flex:1;min-width:220px" id="c-card"></div>
+      <div style="flex:1;min-width:220px" id="c-panel"></div>
+      <div style="flex:1;min-width:220px" id="c-tile"></div>
+    </div>
+    <p class="kit-note">
+      ⚠ 這套系統不用陰影做層次。只有兩個工具：底色疊一階（白 → #F4F4F4 → #E0E0E0）與 1px 髮絲線。
+    </p>
+  </section>
+
+  <!-- ========== 表單 ========== -->
+  <section class="kit-row">
+    <h2 class="ce-h2">表單</h2>
+    <div style="max-width:480px" id="fields"></div>
+    <p class="kit-note">⚠ 只有底線，不是四邊框。加上四邊框會變成 Bootstrap。</p>
+  </section>
+
+  <!-- ========== 標籤 ========== -->
+  <section class="kit-row">
+    <h2 class="ce-h2">標籤</h2>
+    <div class="kit-flex" id="tags"></div>
+    <p class="kit-note">
+      ⚠ 標籤底色在深淺兩套主題下都是「亮色」，所以文字色寫死不吃會反轉的 token
+      —— 否則深色模式會變成亮底亮字（KNOWN-ISSUES #15）。
+    </p>
+  </section>
+
+  <!-- ========== 資料表 ========== -->
+  <section class="kit-row">
+    <h2 class="ce-h2">資料表</h2>
+    <div id="table"></div>
+  </section>
+
+  <!-- ========== 通知 ========== -->
+  <section class="kit-row">
+    <h2 class="ce-h2">通知</h2>
+    <div style="display:grid;gap:var(--space-md);max-width:640px" id="notes"></div>
+    <p class="kit-note">底色維持中性，語意訊息全交給左邊那條 3px 色條。</p>
+  </section>
+
+  <!-- ========== 導覽 ========== -->
+  <section class="kit-row">
+    <h2 class="ce-h2">麵包屑</h2>
+    <div id="crumbs"></div>
+  </section>
+
+  <!-- ========== 骨架 ========== -->
+  <section class="kit-row">
+    <h2 class="ce-h2">骨架載入</h2>
+    <div style="display:grid;gap:var(--space-sm);max-width:480px" id="skeletons"></div>
+    <p class="kit-note">
+      不是常見的左右掃光，是「左右來回抹過去」—— <code>transform-origin</code>
+      在 28% 與 83% 兩個時間點換邊，所以刷子回程時是從另一端收回來的。
+    </p>
+  </section>
+
+  <!-- ========== 圓角 ========== -->
+  <section class="kit-row">
+    <h2 class="ce-h2">圓角</h2>
+    <p class="ce-body">兩個值，分工明確：骨架 <strong>0</strong>，內容元件 <strong>4px</strong>。實測 0px × 403（93%）、4px × 13、2px × 4。</p>
+    <p class="ce-body">那 13 個 4px <strong>全是 IBM 自己的元件</strong>（<code>c4d-button</code>、<code>ibmcom-tile__wrapper</code>、<code>cmp-case-study-card-section__card</code>），不是第三方嵌入 —— 初版的說法已更正。</p>
+    <p class="kit-note">不要在骨架層（區塊、導覽、表格、輸入框）加圓角 —— 那會讓它不像 Carbon。</p>
+  </section>
+
+</main>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var CE = window.CarbonEnterprise;
+  CE.theme.restore();
+
+  document.getElementById('header').innerHTML = CE.Header({
+    brand: 'Carbon Enterprise',
+    links: [{ text: 'UI Kit', href: '#', current: true }, { text: '首頁範例', href: 'home.html' }]
+  });
+
+  document.getElementById('theme-toggle').addEventListener('click', function () {
+    CE.theme.toggle();
+  });
+
+  var sw = function (id, list) {
+    document.getElementById(id).innerHTML = list.map(function (s) {
+      return CE.Swatch({ name: s[0], hex: s[1] });
+    }).join('');
+  };
+  sw('swatches-brand', [
+    ['Blue 60（主色）', '#0F62FE'], ['Blue hover', '#0050E6'],
+    ['Blue 70', '#0043CE'], ['Blue 80（active）', '#002D9C']
+  ]);
+  sw('swatches-gray', [
+    ['White', '#FFFFFF'], ['Gray 10', '#F4F4F4'], ['Gray 20', '#E0E0E0'],
+    ['Gray 40', '#C6C6C6'], ['Gray 50', '#8D8D8D'], ['Gray 70', '#525252'],
+    ['Gray 80', '#393939'], ['Gray 100', '#161616']
+  ]);
+  sw('swatches-semantic', [
+    ['Success', '#24A148'], ['Warning', '#F1C21B'], ['Danger', '#DA1E28']
+  ]);
+
+  document.getElementById('buttons').innerHTML = [
+    { label: 'Primary', variant: 'primary' },
+    { label: 'Secondary', variant: 'secondary' },
+    { label: 'Tertiary', variant: 'tertiary' },
+    { label: 'Ghost', variant: 'ghost' },
+    { label: 'Danger', variant: 'danger' },
+    { label: 'Disabled', variant: 'primary', disabled: true },
+    { label: '帶圖示', variant: 'primary', icon: '→' }
+  ].map(CE.Button).join('');
+
+  document.getElementById('button-set').innerHTML = CE.ButtonSet({
+    items: [
+      { label: '取消', variant: 'secondary' },
+      { label: '儲存', variant: 'primary' }
+    ]
+  });
+
+  document.getElementById('button-sizes').innerHTML = [
+    { label: 'sm 32px', variant: 'tertiary', size: 'sm' },
+    { label: 'md 40px', variant: 'tertiary', size: 'md' },
+    { label: 'lg 48px', variant: 'tertiary', size: 'lg' },
+    { label: 'xl 80px', variant: 'tertiary', size: 'xl' }
+  ].map(CE.Button).join('');
+
+  document.getElementById('c-card').innerHTML = CE.Card({
+    title: 'Card', body: '白底 + 髮絲框。平放在頁面上，不浮起。'
+  });
+  document.getElementById('c-panel').innerHTML = CE.Panel({
+    raw: '<h3 class="ce-card__title">Panel</h3><p class="ce-card__body">#F4F4F4 底，疊一階往上浮一層。</p>'
+  });
+  document.getElementById('c-tile').innerHTML = CE.Tile({
+    title: 'Tile', body: '可點的 panel，hover 再疊一階。', href: '#'
+  });
+
+  document.getElementById('fields').innerHTML =
+    CE.Field({ label: '電子郵件', type: 'email', placeholder: 'user@example.com' }) +
+    CE.Field({ label: '說明', help: '這是輔助說明文字。' }) +
+    CE.Field({ label: '有錯誤的欄位', error: '此欄位為必填。' }) +
+    CE.Field({ label: '停用的欄位', disabled: true, value: '無法編輯' }) +
+    CE.Field({ label: '多行輸入', multiline: true, placeholder: '請描述你的使用情境' });
+
+  document.getElementById('tags').innerHTML = [
+    { label: '預設（藍）' }, { label: 'Gray', variant: 'gray' },
+    { label: 'Green', variant: 'green' }, { label: 'Red', variant: 'red' },
+    { label: 'Yellow', variant: 'yellow' }
+  ].map(CE.Tag).join('');
+
+  document.getElementById('table').innerHTML = CE.DataTable({
+    columns: ['名稱', '類型', '最後更新', '狀態'],
+    rows: [
+      ['okta-prod', 'SAML', '2026-08-27 21:02', CE.Tag({ label: '生效中', variant: 'green' })],
+      ['workday-hr', 'SCIM',  '2026-08-27 18:44', CE.Tag({ label: '離線', variant: 'red' })],
+      ['legacy-ldap', 'LDAP', '2026-08-20 09:15', CE.Tag({ label: '待汰換', variant: 'yellow' })]
+    ]
+  });
+
+  document.getElementById('notes').innerHTML =
+    CE.Notification({ title: 'Info', body: '中性底色，語意交給左邊的色條。' }) +
+    CE.Notification({ variant: 'success', title: 'Success', body: '操作已完成。' }) +
+    CE.Notification({ variant: 'warning', title: 'Warning', body: '有需要注意的地方。' }) +
+    CE.Notification({ variant: 'error',   title: 'Error',   body: '操作失敗，請重試。' });
+
+  document.getElementById('crumbs').innerHTML = CE.Breadcrumb({
+    items: [
+      { text: '首頁', href: '#' },
+      { text: '身分治理', href: '#' },
+      { text: '存取審查' }
+    ]
+  });
+
+  document.getElementById('skeletons').innerHTML =
+    CE.Skeleton({ width: '100%', height: '2rem' }) +
+    CE.Skeleton({ width: '80%',  height: '1rem' }) +
+    CE.Skeleton({ width: '60%',  height: '1rem' });
+
+  CE.initMotion();
+})();
+</script>
+</body>
+</html>

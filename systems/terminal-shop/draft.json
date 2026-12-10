@@ -1,0 +1,220 @@
+{
+  "slug": "terminal-shop",
+  "source": {
+    "url": "https://api.example.com/",
+    "title": "wip: terminal (initial commit)",
+    "capturedAt": "2026-09-09T14:01:43.755Z",
+    "style": "terminal-mono",
+    "note": "2026-08-28 重抓：修正 shadow DOM 穿透與第三方排除後複驗"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-09-11T10:01:49.363Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "dark",
+    "pageBackground": "#000000",
+    "pageBackgroundFrom": "div.font-mono",
+    "pageBackgroundImage": "none",
+    "pageInk": "#E5F2FF",
+    "bodyContrast": 4.32
+  },
+  "palette": [
+    {
+      "hex": "#000000",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 1296,
+      "contrastOnPageBg": 1,
+      "isNeutral": true
+    },
+    {
+      "hex": "#151719",
+      "hsl": {
+        "h": 210,
+        "s": 8.7,
+        "l": 9
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 58,
+      "contrastOnPageBg": 1.17,
+      "isNeutral": true
+    },
+    {
+      "hex": "#E5F2FF",
+      "hsl": {
+        "h": 210,
+        "s": 100,
+        "l": 94.9
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 30,
+      "contrastOnPageBg": 18.48,
+      "isNeutral": false
+    },
+    {
+      "hex": "#E1F0FE",
+      "hsl": {
+        "h": 209,
+        "s": 93.5,
+        "l": 93.9
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 23,
+      "contrastOnPageBg": 18.1,
+      "isNeutral": false
+    },
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 20,
+      "contrastOnPageBg": 21,
+      "isNeutral": true
+    }
+  ],
+  "accentCandidates": [],
+  "typography": {
+    "primaryStack": "geist, geist-fallback, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "monoStack": null,
+    "allStacks": [
+      {
+        "stack": "geist, geist-fallback, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "count": 5
+      }
+    ],
+    "elements": {
+      "h1": {
+        "fontFamily": "geist, geist-fallback, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "letterSpacing": "-0.32px",
+        "textTransform": null,
+        "lineHeightRatio": 2.5
+      },
+      "a": {
+        "fontFamily": "geist, geist-fallback, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "fontSize": "17px",
+        "fontWeight": "500",
+        "lineHeight": "28.8px",
+        "letterSpacing": "-0.15px",
+        "textTransform": null,
+        "lineHeightRatio": 1.69
+      },
+      "body": {
+        "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      }
+    }
+  },
+  "spacing": {
+    "base": 8,
+    "baseConfidence": 1,
+    "steps": [
+      80
+    ],
+    "sampleCount": 1,
+    "sampleWeight": 1,
+    "measured": true,
+    "containerMaxWidth": 576
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 1,
+    "steps": [
+      0
+    ],
+    "sampleCount": 1,
+    "sampleWeight": 26,
+    "measured": true,
+    "hasPill": false,
+    "allZero": true
+  },
+  "components": {
+    "buttons": [],
+    "cards": []
+  },
+  "signature": {
+    "notes": [
+      "原站有 2 組自訂 CSS 動畫（blink, shake）——可完整複製，務必寫進特徵 CSS",
+      "全站圓角為 0，硬邊是刻意的風格選擇"
+    ],
+    "css": {
+      "interactionStates": [
+        {
+          "selector": ".group\\/nav-item:active .group-active\\/nav-item\\:brightness-\\[0\\.95\\]",
+          "declarations": {
+            "filter": "var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var("
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "blink",
+          "css": "@keyframes blink { \n  0%, 25%, 100% { opacity: 1; }\n  50%, 75% { opacity: 0; }\n}"
+        },
+        {
+          "name": "shake",
+          "css": "@keyframes shake { \n  0% { transform: translate(0px); }\n  6.5% { transform: translate(-4px) rotateY(-9deg); }\n  18.5% { transform: translate(3px) rotateY(7deg); }\n  31.5% { transform: translate(-1px) rotateY(-5deg); }\n  43.5% { transform: translate(2px) rotateY(3deg); }\n  50% { transform: translate(0px); }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": ".animate-blink",
+          "animation": "1.45s step-start 0s infinite normal none running blink"
+        },
+        {
+          "selector": ".animate-shake",
+          "animation": "0.52s cubic-bezier(0.36, 0.07, 0.19, 0.97) 0s 1 normal both running shake"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 2,
+      "frameworkKeyframes": 1,
+      "jsLibs": [],
+      "svgCount": 8,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 0,
+    "colorVars": {}
+  },
+  "warnings": [
+    "沒抓到按鈕樣本，按鈕 token 需人工判讀截圖",
+    "沒抓到卡片樣本",
+    "找不到有份量的 accent（#E5F2FF 僅出現在零星文字），判定為純中性色設計"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

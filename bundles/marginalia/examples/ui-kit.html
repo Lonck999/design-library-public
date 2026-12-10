@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!-- ⚠ 刻意不寫 data-theme：讓 CSS 的 prefers-color-scheme 決定初始主題。 -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marginalia — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit-sec { padding: var(--space-xl) 0; border-bottom: 1.5px dashed var(--color-line-soft); }
+  .kit-sec:last-child { border-bottom: none; }
+  .kit-label { font-family: var(--font-hand); font-size: 17px;
+    color: var(--color-ink-3); margin-bottom: var(--space-md); }
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px,1fr));
+    gap: var(--space-sm); }
+  .sw i { display:block; height:54px; border:2px solid var(--color-line);
+    border-radius: var(--wob-sm); margin-bottom:4px; }
+  .sw b { display:block; font-size:13px; font-weight:400; color:var(--color-ink-2); }
+  .sw code { font-size:11px; color:var(--color-ink-3); }
+</style>
+</head>
+<body>
+<a class="ds-skip" href="#main">跳至主要內容</a>
+<div id="topbar"></div>
+
+<main id="main" class="ds-container">
+
+  <section class="kit-sec">
+    <p class="kit-label">字體分工 — 標題手寫，內文文楷</p>
+    <h1>Marginalia 手繪筆記</h1>
+    <h2>Hand-drawn 第二層標題</h2>
+    <h3>第三層標題 Heading</h3>
+    <h4>h4 開始換成內文字體</h4>
+    <p class="ds-lead">導言 19px — 手繪風的可讀性底線：標題可以狂，內文必須乖。</p>
+    <p class="ds-copy">內文 17px 用霞鶩文楷（LXGW WenKai TC）。它是楷體，
+      有手寫的溫度，但字面規整、筆畫清晰，長文閱讀不會累。
+      行書體那種連筆字絕對不能拿來當內文。</p>
+    <p class="ds-small">註記 15px — 標籤與 metadata 用這級。</p>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">配色 — 沒有純黑，也沒有純白</p>
+    <div class="sw" id="swatches"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">按鈕 — 主要按鈕有真的抖動邊線</p>
+    <div class="ds-row" id="btns"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">卡片 — 三組歪邊輪替</p>
+    <div class="ds-cards" id="cards"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">標籤與便利貼</p>
+    <div class="ds-row" id="tags" style="margin-bottom:var(--space-lg)"></div>
+    <div class="ds-row" id="stickies" style="align-items:flex-start"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">旁批、螢光筆、手繪底線</p>
+    <p class="ds-copy">這段話裡有<span class="m-hl">黃色螢光筆標記</span>，
+      也有<span class="m-hl m-hl--green">綠色的</span>和<span class="m-hl m-hl--pink">粉色的</span>。
+      <span id="note1"></span></p>
+    <p class="ds-copy" style="margin-top:var(--space-md)">底線效果：<span id="ul1"></span>
+      　以及<span id="ul2"></span></p>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">引言</p>
+    <div id="quote"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">雙層描邊面板（畫兩次的手感）</p>
+    <div id="panel"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">表單 — 只有底線，像在紙上填空</p>
+    <div class="ds-stack" style="max-width:400px" id="form"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">分隔線與骨架</p>
+    <hr>
+    <div class="ds-stack" id="skel" style="max-width:400px"></div>
+  </section>
+
+</main>
+<div id="footer"></div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var M = Marginalia, $ = function (s) { return document.querySelector(s); };
+
+  $('#topbar').innerHTML = M.Topbar({
+    brand: 'Marginalia',
+    links: [{ text: '筆記', href: '#' }, { text: '書架', href: '#' }, { text: '關於', href: '#' }],
+    action: { text: '開始寫', href: '#' }
+  });
+  document.body.insertAdjacentHTML('beforeend',
+    M.ThemeToggle({ className: 'm-theme-toggle--fixed' }));
+
+  var names = ['bg','surface','surface-hi','surface-alt','ink','ink-2','ink-3',
+               'terracotta','sage','mustard','dusty','line-soft'];
+  $('#swatches').innerHTML = names.map(function (n) {
+    var v = getComputedStyle(document.documentElement)
+              .getPropertyValue('--color-' + n).trim();
+    return '<div><i style="background:' + v + '"></i><b>' + n + '</b><code>' + v + '</code></div>';
+  }).join('');
+
+  $('#btns').innerHTML =
+    M.Button({ label: '開始寫筆記', variant: 'primary' }) +
+    M.Button({ label: '瀏覽書架' }) +
+    M.Button({ label: '虛線按鈕', variant: 'ghost' }) +
+    M.Button({ label: '小顆', size: 'sm' }) +
+    M.Button({ label: '停用', disabled: true });
+
+  $('#cards').innerHTML = [
+    { title: '不對稱歪邊', body: 'border-radius 寫四值加斜線，每個角的水平與垂直半徑不同，框就歪了。一行 CSS，零成本。', tag: '技法一' },
+    { title: 'SVG 真抖動', body: 'feTurbulence 加 feDisplacementMap 讓邊線真的位移。比歪邊更像手畫，但有效能成本。', tag: '技法二', tagVariant: 'sage' },
+    { title: '雙層描邊', body: '::before 與 ::after 各畫一次框，錯開 1.5px 與 0.45 度，就是「描了兩次」的手感。', tag: '技法三', tagVariant: 'dusty' },
+    { title: '紙張紋理', body: 'feTurbulence 即時生成 noise，不是貼圖。檔案大小 0、可無限縮放、換色不用重出圖。', tag: '技法四', tagVariant: 'terra' }
+  ].map(function (c) { return M.Card(c); }).join('');
+
+  $('#tags').innerHTML = M.Tag({ label: '手繪' }) + M.Tag({ label: '紙本', variant: 'sage' }) +
+    M.Tag({ label: '筆記', variant: 'dusty' }) + M.Tag({ label: '重要', variant: 'terra' });
+
+  $('#stickies').innerHTML =
+    M.Sticky({ text: '別忘了：內文絕對不要用行書體，讀三行就累。' }) +
+    M.Sticky({ text: '歪邊值要輪替，不然「歪」會變成規律。', variant: 'sage' }) +
+    M.Sticky({ text: '深色版是黑板，不是反轉的紙。', variant: 'pink' });
+
+  $('#note1').innerHTML = M.Note({ text: '← 這是旁批' });
+  $('#ul1').innerHTML = M.Underline({ text: '紅陶土底線', seed: 0 });
+  $('#ul2').innerHTML = M.Underline({ text: '鼠尾草底線', seed: 2, color: 'var(--color-sage-ink)' });
+
+  $('#quote').innerHTML = M.Quote({
+    text: '手繪風的載體是圖片素材、SVG 形狀、自訂字體，不是 CSS token。所以要嘛放棄，要嘛自己畫。',
+    cite: 'KNOWN-ISSUES.md，2026-08-22'
+  });
+
+  $('#panel').innerHTML = M.Panel({
+    raw: true,
+    content: '<h3 style="margin-top:0">雙層描邊</h3>' +
+      '<p class="ds-copy" style="margin:0">這個框是用兩個偽元素畫的，' +
+      '第二條線旋轉 -0.45 度、位移 1.5px，透明度 0.5。' +
+      '效果比較貴，只給主角區塊用。</p>'
+  });
+
+  $('#form').innerHTML =
+    M.Field({ label: '筆記標題', placeholder: '今天想寫什麼？' }) +
+    M.Field({ label: '內容', multiline: true, placeholder: '隨手記…' }) +
+    M.Button({ label: '收進書架', variant: 'primary', block: true });
+
+  $('#skel').innerHTML = M.Skeleton({ height: '22px', width: '55%' }) +
+    M.Skeleton({ height: '16px' }) + M.Skeleton({ height: '16px', width: '78%' });
+
+  $('#footer').innerHTML = M.Footer({ text: 'Marginalia — 合成款，非拆解自單一網站' });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+/* ══════════════════════════════════════════════════════════════
+   Void Mark — ★ 作廢記號（strike-voided）
+   一條刪除線只說一件事：「這個值／這個選項現在不成立」。
+   兩種作廢：
+     superseded  被取代 —— 舊價格（原站 <s class="price-item--regular">）
+     unavailable 不能成交 —— 售完的規格（原站 pill label，input 帶 .disabled class）
+
+   原站 theme-dawn-demo（Shopify Dawn）：
+     component-price.css                 .price--on-sale .price-item--regular { text-decoration: line-through; color: rgba(var(--color-foreground), .75); font-size: 1.3rem }
+     component-product-variant-picker.css .product-form__input--pill input:disabled + label, … .disabled + label
+                                          { border-color: rgba(fg, .1); color: rgba(fg, .6); text-decoration: line-through }
+   ⇒ 兩條規則各寫一次 line-through、各寫一個透明度；線色、線寬沒有宣告（auto ＝ 跟字色、字型決定）。
+
+   本份：
+   1. 全 bundle 只有一條規則宣告 line-through（.vm-void）。components/ 0 處。
+   2. 兩種作廢只差一個透明度 token；透明度在**讀取端**組（rgb(var(--vm-fg) / var(--vm-void-alpha))）——
+      不在 :root 組好。var() 在宣告處就解析：
+        :root { --vm-void-ink: rgb(var(--vm-fg) / .6) }  ⇒ 深色區塊裡的作廢字還是黑的。
+   3. 透明度是「方案」的 token：accent-2（#334FB4）是中明度底，.6 的白字只有 3.69:1；inverse 的「已選取」pill 是白底配 #242833 .6，4.06:1 —— 那兩個方案自己把透明度拉高。
+   4. 線寬是 token、隨字級走（max(1px, .075em)）：13px 舊價 1px、40px 標題 3px。
+   5. 意思不靠線：每一個 .vm-void 旁邊（或裡面）都有一段 .vm-vh 文字說它是什麼（Regular price／Variant sold out or unavailable）。
+      line-through 是樣式、不進無障礙樹；<s> 在 Chrome 無障礙樹裡的角色見主張 V7 實測，讀屏軟體報不報沒測（不推測）。
+   6. 選取跟作廢不共用通道：選取在 forced-colors 下用框（Highlight），不用 text-decoration ——
+      原站 forced-colors 區塊把 :checked + label 改 underline，但後面的 .disabled + label { line-through } 同權重、後寫的贏，
+      「已選取但售完」的 pill 在高對比模式下底色被強制成 Canvas、底線被蓋掉 ⇒ 看不出選了哪一個（_ds-live 實測）。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --vm-void-line: max(1px, .075em);          /* 線寬；em 跟著被畫線的那個字級 */
+  --vm-void-superseded-alpha: .75;           /* 原站 .price-item--regular */
+  --vm-void-unavailable-alpha: .6;           /* 原站 disabled pill label */
+}
+
+/* 透明度是方案的事（主張 V9 逐對量，三種選取狀態）：
+   accent-2（#334FB4 中明度底）：.6 的白字 3.69:1、已選取（白底配 #334FB4 .6）2.90:1 ⇒ .85
+   inverse（#242833）：未選取白字 .6 沒問題，但「已選取」的 pill 是白底、字讀 #242833 —— .6 只有 4.06:1 ⇒ .7
+   （scheme-1 的已選取是 #121212 底配白字 .6，夠；所以不是「填色底一律拉高」，是每個方案量過才定）*/
+.vm-scheme-accent-2 {
+  --vm-void-unavailable-alpha: .85;
+}
+.vm-scheme-inverse {
+  --vm-void-unavailable-alpha: .7;
+}
+
+/* ── 唯一一條宣告刪除線的規則 ─────────────────────────────── */
+.vm-void {
+  color: rgb(var(--vm-void-on, var(--vm-fg)) / var(--vm-void-alpha, var(--vm-void-superseded-alpha)));
+  text-decoration-line: line-through;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: var(--vm-void-line);
+}
+
+.vm-void--superseded  { --vm-void-alpha: var(--vm-void-superseded-alpha); }
+.vm-void--unavailable { --vm-void-alpha: var(--vm-void-unavailable-alpha); }
+
+/* 字在填色底上（已選取的 pill）：作廢字讀「底」的三元組，不讀前景 */
+:checked + .vm-void { --vm-void-on: var(--vm-bg); }
+
+/* ── 意思寫成文字 ──────────────────────────────────────────── */
+/* 原站 .visually-hidden：position absolute、1px、clip rect(0 0 0 0)、overflow hidden、white-space nowrap */
+.vm-vh {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  word-wrap: normal !important;
+}
+
+/* ── 高對比模式 ───────────────────────────────────────────── */
+@media (forced-colors: active) {
+  /* 「變淡」這個線索會被拉回 CanvasText ⇒ 售完改 GrayText；線保留（線就是作廢本身）*/
+  .vm-void--unavailable { color: GrayText; }
+  /* 被取代的舊價格仍要讀得到 ⇒ 不用 GrayText，只靠線 ＋ 隱藏文字 */
+  .vm-void--superseded { color: CanvasText; }
+}

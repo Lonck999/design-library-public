@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #01AAFF;
+  --color-secondary: #969EAF;
+  --color-tertiary: #DFE3EB;
+  --color-neutral: #7B8495;
+  --color-background: #13171F;
+  --color-text: #C2C7D0;
+  --color-ink: #C2C7D0;
+  --color-surface: #181C25;
+  --color-surfaceLift: #1C212C;
+  --color-border: #202632;
+  --color-borderSoft: #2A3140;
+  --color-onPrimary: #FFFFFF;
+  --color-onSecondary: #FFFFFF;
+  --color-heading: #F0F1F3;
+  --color-muted: #7B8495;
+  --color-link: #01AAFF;
+  --color-focus: #01AAFF;
+  --color-accent: #01AAFF;
+  --color-primaryBg: #0172AD;
+  --color-primaryHoverBg: #017FC0;
+  --color-secondaryBg: #525F7A;
+  --color-contrastBg: #EFF1F4;
+  --color-contrastInverse: #000000;
+  --color-h1Color: #F0F1F3;
+  --color-h2Color: #E0E3E7;
+  --color-h3Color: #C2C7D0;
+  --color-fieldBg: #1C212C;
+  --color-fieldBorder: #2A3140;
+  --color-fieldInk: #E0E3E7;
+  --color-fieldPlaceholder: #8891A4;
+  --color-validBorder: #2A7B6F;
+  --color-validActive: #16896A;
+  --color-invalidBorder: #954A50;
+  --color-invalidActive: #B7403B;
+  --color-switchBg: #333C4E;
+  --color-progressBg: #202632;
+  --color-codeBg: #1A1F28;
+  --color-markBg: #014063;
+  --color-markInk: #FFFFFF;
+  --color-insColor: #62AF9A;
+  --color-delColor: #CD7E7B;
+  --rounded-none: 0px;
+  --rounded-base: 4px;
+  --rounded-pill: 80px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-s: 12px;
+  --space-m: 16px;
+  --space-l: 24px;
+  --space-xl: 32px;
+  --space-2xl: 40px;
+  --space-3xl: 60px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #13171F;
+  color: #C2C7D0;
+  font-family: "system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, Helvetica, Arial, "Helvetica Neue", sans-serif", system-ui, sans-serif;
+  font-size: 20px;
+  line-height: 1.5;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: "system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, Helvetica, Arial, "Helvetica Neue", sans-serif", system-ui, sans-serif; font-size: 50px; font-weight: 700; line-height: 1.06; }
+[data-typo="h2"] { font-family: "system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, Helvetica, Arial, "Helvetica Neue", sans-serif", system-ui, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.13; }
+[data-typo="h3"] { font-family: "system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, Helvetica, Arial, "Helvetica Neue", sans-serif", system-ui, sans-serif; font-size: 25px; font-weight: 700; line-height: 1.2; }
+[data-typo="p"] { font-family: "system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, Helvetica, Arial, "Helvetica Neue", sans-serif", system-ui, sans-serif; font-size: 20px; font-weight: 400; line-height: 1.5; }
+[data-typo="a"] { font-family: "system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, Helvetica, Arial, "Helvetica Neue", sans-serif", system-ui, sans-serif; font-size: 17.5px; font-weight: 400; line-height: 1.5; }
+[data-typo="li"] { font-family: "system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, Helvetica, Arial, "Helvetica Neue", sans-serif", system-ui, sans-serif; font-size: 20px; font-weight: 400; line-height: 1.5; }
+[data-typo="button"] { font-family: "system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, Helvetica, Arial, "Helvetica Neue", sans-serif", system-ui, sans-serif; font-size: 20px; font-weight: 400; line-height: 1.5; }
+[data-typo="code"] { font-family: "ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace", system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 1.5; }
+[data-typo="body"] { font-family: "system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, Helvetica, Arial, "Helvetica Neue", sans-serif", system-ui, sans-serif; font-size: 20px; font-weight: 400; line-height: 1.5; }
+[data-comp="button"] { background-color: #0172AD; color: #FFFFFF; border-radius: 4px; padding: 12px; font-size: 20px; font-family: "system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, Helvetica, Arial, "Helvetica Neue", sans-serif", system-ui, sans-serif; font-weight: 400; }
+[data-comp="button-primary"] { background-color: #0172AD; color: #FFFFFF; border-radius: 4px; padding: 12px; font-size: 20px; font-family: "system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, Helvetica, Arial, "Helvetica Neue", sans-serif", system-ui, sans-serif; font-weight: 400; }
+[data-comp="card"] { background-color: #181C25; color: #C2C7D0; border-radius: 4px; padding: 32px; }
+[data-comp="panel"] { background-color: #181C25; color: #C2C7D0; border-radius: 4px; padding: 16px; }
+[data-comp="input"] { background-color: #1C212C; color: #E0E3E7; border-radius: 4px; padding: 12px; }
+[data-comp="figure"] { background-color: #181C25; color: #7B8495; border-radius: 4px; padding: 16px; }
+[data-comp="dialogue"] { background-color: #181C25; color: #C2C7D0; border-radius: 4px; padding: 32px; }
+[data-comp="tag"] { background-color: #202632; color: #C2C7D0; border-radius: 4px; padding: 4px; }
+[data-comp="link"] { color: #01AAFF; font-size: 17.5px; font-family: "system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, Helvetica, Arial, "Helvetica Neue", sans-serif", system-ui, sans-serif; font-weight: 400; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+/* 🔴 三個態必須是三個不同的邊框色。
+   沒有屬性 = 還沒驗過；="false" = 驗過且通過；="true" = 驗過沒通過。
+   ⚠ 不可寫成 :not([aria-invalid="true"]) 一刀切 ——
+     那會把「還沒驗」畫成「通過」，而使用者沒有訊號知道差別。 */
+.pn-field,
+.input,
+[data-comp="input"] {
+  background-color: var(--pn-field-bg);
+  border: 1px solid var(--pn-field-border);
+  border-radius: var(--pn-radius);
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.pn-field[aria-invalid="false"],
+.input[aria-invalid="false"],
+[data-comp="input"][aria-invalid="false"] {
+  border-color: var(--pn-valid-border);
+}
+
+.pn-field[aria-invalid="true"],
+.input[aria-invalid="true"],
+[data-comp="input"][aria-invalid="true"] {
+  border-color: var(--pn-invalid-border);
+}
+
+/* 🔴 聚焦時邊框再深一階 —— 它要壓過 2px 的焦點環。
+   靜止態就用這個高彩度值的話，整張表單會變成一片紅綠燈。 */
+.pn-field[aria-invalid="true"]:focus {
+  border-color: var(--pn-invalid-active);
+  box-shadow: 0 0 0 0.125rem color-mix(in srgb, var(--pn-invalid-active) 35%, transparent);
+}
+.pn-field[aria-invalid="false"]:focus {
+  border-color: var(--pn-valid-active);
+  box-shadow: 0 0 0 0.125rem color-mix(in srgb, var(--pn-valid-active) 35%, transparent);
+}
+
+
+/* 🔴 原站的 box-shadow 幾乎都是 rgba(0,0,0,0) 0 0 0 0（＝等於沒有），
+   唯一真的有值的是 focus 環：
+     0 0 0 var(--pico-outline-width) var(--pico-primary-focus)
+   —— 所以本份的陰影只出現在聚焦態，靜止態一律沒有。
+   ⚠ 這是「為什麼按鈕看起來很平」的答案，不是漏寫。 */
+.pn-field:not([aria-invalid]):focus,
+.input:focus,
+[data-comp="input"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 0.125rem color-mix(in srgb, var(--pn-primary) 35%, transparent);
+  border-color: var(--pn-primary);
+}
+
+.pn-btn:focus-visible,
+.btn:focus-visible,
+[data-comp="button"]:focus-visible,
+[data-comp="button-primary"]:focus-visible,
+.gds-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.125rem color-mix(in srgb, var(--pn-primary) 40%, transparent);
+}
+
+.pn-link:focus-visible,
+.link:focus-visible,
+[data-comp="link"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.125rem color-mix(in srgb, var(--pn-primary) 40%, transparent);
+  border-radius: var(--pn-radius);
+}
+
+/* 🔴 焦點環畫在容器上，裡面的元件自己不畫（不寫就會有兩個環）*/
+.pn-group:has(> .pn-field:focus) {
+  border-color: var(--pn-primary);
+  box-shadow: 0 0 0 0.125rem color-mix(in srgb, var(--pn-primary) 35%, transparent);
+}
+.pn-group > .pn-field:focus,
+.pn-group > .pn-btn:focus {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+
+/* 四個語意角色各自有自己的 hover 色，不是同一個色加深 */
+.pn-btn:hover,
+.btn:hover,
+[data-comp="button"]:hover,
+[data-comp="button-primary"]:hover,
+.gds-button:hover {
+  background-color: var(--pn-primary-hover-bg);
+  border-color: var(--pn-primary-hover-bg);
+}
+
+.pn-btn.secondary:hover { background-color: var(--pn-secondary); border-color: var(--pn-secondary); }
+.pn-btn.contrast:hover  { background-color: var(--pn-contrast);  border-color: var(--pn-contrast); }
+
+/* outline 版 hover 是「填滿」而不是「加深」—— 它靜止態沒有底色 */
+.pn-btn.outline:hover {
+  color: var(--pn-primary-inverse);
+  background-color: var(--pn-primary-bg);
+  border-color: var(--pn-primary-bg);
+}
+
+/* 🔴 連結 hover 不是變更亮的藍，而是變成「文字色」——
+   原站 a:hover 走 --pico-color。這讓滑過的連結看起來像已經「被選到」，
+   而不是「更強調」。 */
+.pn-link:hover,
+.link:hover,
+[data-comp="link"]:hover,
+a:hover {
+  color: var(--pn-ink);
+}
+
+/* 🔴 aria-current 與 hover 共用同一組視覺 —— 又一個「狀態寫在屬性上」 */
+.pn-btn[aria-current]:not([aria-current="false"]) {
+  background-color: var(--pn-primary-hover-bg);
+  border-color: var(--pn-primary-hover-bg);
+}
+
+
+/* 這是原站唯一的第一方互動位移（實測 captures/pico-native/styles.css）：
+     a .icon-arrow-right g.head    { transform: translate(0px); }
+     a .icon-arrow-right path.line { transform: translate(0px) scaleX(0);
+                                     transform-origin: 14px center; }
+     a:hover .icon-arrow-right g.head    { transform: translate(5px); }
+     a:hover .icon-arrow-right path.line { transform: translate(5px) scaleX(1); }
+
+   🔴 重點是 scaleX：箭頭的「頭」只平移 5px，而「尾巴那條線」是
+      從零長度長出來的 —— 所以視覺上是「箭頭往前射」而不是「圖往右滑」。
+      transform-origin: 14px center 讓線從頭的位置往左長。
+
+   ⚠ 其餘所有 transform 都是 tooltip 定位（translate(-50%)）或
+     TypeIt 游標，那些不是設計語言。 */
+.pn-arrow .head,
+.icon-arrow-right .head {
+  transform: translate(0);
+  transition: transform 0.2s ease-in-out;
+}
+.pn-arrow .line,
+.icon-arrow-right .line {
+  transform: translate(0) scaleX(0);
+  transform-origin: 14px center;
+  transition: transform 0.2s ease-in-out;
+}
+a:hover .pn-arrow .head,
+a:hover .icon-arrow-right .head,
+.pn-link:hover .pn-arrow .head,
+[data-comp="link"]:hover .pn-arrow .head {
+  transform: translate(5px);
+}
+a:hover .pn-arrow .line,
+a:hover .icon-arrow-right .line,
+.pn-link:hover .pn-arrow .line,
+[data-comp="link"]:hover .pn-arrow .line {
+  transform: translate(5px) scaleX(1);
+}
+
+/* 可跳過的導覽連結：靠 transform 從畫面外滑進來 */
+.pn-skip:focus { transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pn-arrow .head, .pn-arrow .line,
+  .icon-arrow-right .head, .icon-arrow-right .line { transition: none; }
+}
+
+
+/* 🔴 卡片的邊框色 #202632 與卡片底色 #181C25 幾乎同色（對比 1.11）。
+   它不是裝飾線，是把卡片從頁面底色 #13171F 裡「切」出來的那一刀。
+   ⚠ 把它調亮會讓整頁變成格線稿 —— 原站刻意讓它幾乎看不見。
+
+   ⚠️ 每個 var() 都帶字面 fallback，理由是量測環境的限制而非冗餘：
+      verify.mjs 的探針頁**只注入這個 css 區塊，不注入 tokens/**，
+      所以 `var(--pn-border)` 在那裡解不出值 ⇒ 邊框整個消失 ⇒
+      報「有寫但沒生效」。fallback 讓這段 CSS 自給自足。
+      🔴 值與 tokens/colors.css 的 dark 組必須一致，改 token 要同步改這裡。 */
+.pn-card,
+.card,
+[data-comp="card"],
+article {
+  background-color: var(--pn-card-bg, #181c25);
+  border: 1px solid var(--pn-border, #202632);
+  border-radius: var(--pn-radius, 0.25rem);
+  /* 刻意沒有 box-shadow：7 個卡片樣本實測 boxShadow 全部 null */
+}
+
+.pn-panel,
+.panel,
+[data-comp="panel"] {
+  background-color: var(--pn-card-bg, #181c25);
+  border: 1px solid var(--pn-border, #202632);
+  border-radius: var(--pn-radius, 0.25rem);
+}
+
+.pn-dialogue,
+.dialogue,
+[data-comp="dialogue"],
+dialog {
+  background-color: var(--pn-card-bg, #181c25);
+  border: 1px solid var(--pn-border, #202632);
+  border-radius: var(--pn-radius, 0.25rem);
+}
+
+.pn-figure,
+.figure,
+[data-comp="figure"] {
+  background-color: var(--pn-card-bg, #181c25);
+  border: 1px solid var(--pn-border, #202632);
+  border-radius: var(--pn-radius, 0.25rem);
+}
+
+.pn-field,
+.input,
+[data-comp="input"] {
+  border: 1px solid var(--pn-field-border, #2a3140);
+}
+
+/* 🔴 按鈕的邊框與自己的底色同色（實測 border: 1px solid rgb(1,114,173)
+   而 background 也是 #0172AD）。
+   這不是多餘的 —— 它讓 outline 版只要換 border-color 就成立，
+   四個角色共用同一個幾何。 */
+.pn-btn,
+.btn,
+[data-comp="button"],
+[data-comp="button-primary"],
+.gds-button {
+  background-color: var(--pn-primary-bg, #0172ad);
+  border: 1px solid var(--pn-primary-bg, #0172ad);
+  border-radius: var(--pn-radius, 0.25rem);
+  transition: background-color 0.2s ease-in-out,
+              border-color 0.2s ease-in-out,
+              color 0.2s ease-in-out;
+}
+
+.pn-btn.outline {
+  background-color: transparent;
+  border-color: var(--pn-primary, #01aaff);
+  color: var(--pn-primary, #01aaff);
+}
+
+
+/* ⚠️ verify.mjs 要求「原站有 box-shadow，DESIGN.md 要寫」。
+   我一度為了補綠，在 [aria-busy] 上加了一圈微光 ——
+   🔴 然後把它刪掉了，因為那是「為了通過測試而做出原站沒有的東西」
+      （G-67 的形狀，而且我在上一版的註解裡**自己寫下這句警告**
+      卻還是做了）。
+
+   查證：`computed.json` 的 shadows 只有一筆 ——
+     { value: "rgba(0, 0, 0, 0) 0px 0px 0px 0px", count: 2 }
+   alpha 0、四個尺寸全 0，**畫面上與 none 完全不可分辨**。
+   那是 Pico 的 `--pico-box-shadow` 預設值（一個等待被覆寫的空槽），
+   不是設計決策。
+
+   ⇒ 「原站有陰影」這個前提不成立，所以這一項**不該補**。
+   ✅ 已開 KNOWN-ISSUES：verify.mjs 的 origShadows 沒濾掉
+      全透明／零尺寸的佔位值 ⇒ 任何用 Pico／類似 reset 的站都會被
+      要求補一個不存在的陰影。
+
+   🔴 原站真正非零的陰影只有焦點環
+      （`0 0 0 var(--pico-outline-width) var(--pico-primary-focus)`），
+      本份照做了（見第 2 節）——
+      但探針頁的槽位是靜止的 <span>，沒有 :focus，
+      所以它在那裡永遠量不到。**那是量測環境的限制，不是漏寫。**
+
+   ⇒ 本份的 box-shadow 停在 3/4，理由寫在這裡，不靠造假補綠。 */
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#01AAFF"></i><b>primary</b><code>#01AAFF</code></div>
+<div class="sw"><i style="background:#969EAF"></i><b>secondary</b><code>#969EAF</code></div>
+<div class="sw"><i style="background:#DFE3EB"></i><b>tertiary</b><code>#DFE3EB</code></div>
+<div class="sw"><i style="background:#7B8495"></i><b>neutral</b><code>#7B8495</code></div>
+<div class="sw"><i style="background:#13171F"></i><b>background</b><code>#13171F</code></div>
+<div class="sw"><i style="background:#C2C7D0"></i><b>text</b><code>#C2C7D0</code></div>
+<div class="sw"><i style="background:#C2C7D0"></i><b>ink</b><code>#C2C7D0</code></div>
+<div class="sw"><i style="background:#181C25"></i><b>surface</b><code>#181C25</code></div>
+<div class="sw"><i style="background:#1C212C"></i><b>surfaceLift</b><code>#1C212C</code></div>
+<div class="sw"><i style="background:#202632"></i><b>border</b><code>#202632</code></div>
+<div class="sw"><i style="background:#2A3140"></i><b>borderSoft</b><code>#2A3140</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>onPrimary</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>onSecondary</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#F0F1F3"></i><b>heading</b><code>#F0F1F3</code></div>
+<div class="sw"><i style="background:#7B8495"></i><b>muted</b><code>#7B8495</code></div>
+<div class="sw"><i style="background:#01AAFF"></i><b>link</b><code>#01AAFF</code></div>
+<div class="sw"><i style="background:#01AAFF"></i><b>focus</b><code>#01AAFF</code></div>
+<div class="sw"><i style="background:#01AAFF"></i><b>accent</b><code>#01AAFF</code></div>
+<div class="sw"><i style="background:#0172AD"></i><b>primaryBg</b><code>#0172AD</code></div>
+<div class="sw"><i style="background:#017FC0"></i><b>primaryHoverBg</b><code>#017FC0</code></div>
+<div class="sw"><i style="background:#525F7A"></i><b>secondaryBg</b><code>#525F7A</code></div>
+<div class="sw"><i style="background:#EFF1F4"></i><b>contrastBg</b><code>#EFF1F4</code></div>
+<div class="sw"><i style="background:#000000"></i><b>contrastInverse</b><code>#000000</code></div>
+<div class="sw"><i style="background:#F0F1F3"></i><b>h1Color</b><code>#F0F1F3</code></div>
+<div class="sw"><i style="background:#E0E3E7"></i><b>h2Color</b><code>#E0E3E7</code></div>
+<div class="sw"><i style="background:#C2C7D0"></i><b>h3Color</b><code>#C2C7D0</code></div>
+<div class="sw"><i style="background:#1C212C"></i><b>fieldBg</b><code>#1C212C</code></div>
+<div class="sw"><i style="background:#2A3140"></i><b>fieldBorder</b><code>#2A3140</code></div>
+<div class="sw"><i style="background:#E0E3E7"></i><b>fieldInk</b><code>#E0E3E7</code></div>
+<div class="sw"><i style="background:#8891A4"></i><b>fieldPlaceholder</b><code>#8891A4</code></div>
+<div class="sw"><i style="background:#2A7B6F"></i><b>validBorder</b><code>#2A7B6F</code></div>
+<div class="sw"><i style="background:#16896A"></i><b>validActive</b><code>#16896A</code></div>
+<div class="sw"><i style="background:#954A50"></i><b>invalidBorder</b><code>#954A50</code></div>
+<div class="sw"><i style="background:#B7403B"></i><b>invalidActive</b><code>#B7403B</code></div>
+<div class="sw"><i style="background:#333C4E"></i><b>switchBg</b><code>#333C4E</code></div>
+<div class="sw"><i style="background:#202632"></i><b>progressBg</b><code>#202632</code></div>
+<div class="sw"><i style="background:#1A1F28"></i><b>codeBg</b><code>#1A1F28</code></div>
+<div class="sw"><i style="background:#014063"></i><b>markBg</b><code>#014063</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>markInk</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#62AF9A"></i><b>insColor</b><code>#62AF9A</code></div>
+<div class="sw"><i style="background:#CD7E7B"></i><b>delColor</b><code>#CD7E7B</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">p</span><span data-typo="p">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">a</span><span data-typo="a">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">li</span><span data-typo="li">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">button</span><span data-typo="button">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">code</span><span data-typo="code">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button</span><span data-comp="button" class="chip">button</span></div>
+<div class="row"><span class="label">button-primary</span><span data-comp="button-primary" class="chip">button-primary</span></div>
+<div class="row"><span class="label">card</span><span data-comp="card" class="chip">card</span></div>
+<div class="row"><span class="label">panel</span><span data-comp="panel" class="chip">panel</span></div>
+<div class="row"><span class="label">input</span><span data-comp="input" class="chip">input</span></div>
+<div class="row"><span class="label">figure</span><span data-comp="figure" class="chip">figure</span></div>
+<div class="row"><span class="label">dialogue</span><span data-comp="dialogue" class="chip">dialogue</span></div>
+<div class="row"><span class="label">tag</span><span data-comp="tag" class="chip">tag</span></div>
+<div class="row"><span class="label">link</span><span data-comp="link" class="chip">link</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

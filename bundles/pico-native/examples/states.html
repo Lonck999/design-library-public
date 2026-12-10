@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<!-- 🔴 刻意不寫 data-theme：寫死它會讓 prefers-color-scheme 整個失效。
+     切換鈕會在使用者點擊時才設這個屬性（手動覆寫 OS 偏好）。 -->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pico Native — 狀態光譜</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 示範頁自己的輔助樣式，不屬於 bundle */
+  .demo-note {
+    padding: 1rem;
+    margin-block-end: 1.5rem;
+    border-inline-start: 0.25rem solid var(--pn-primary);
+    background-color: var(--pn-card-bg);
+    border-radius: var(--pn-radius);
+    font-size: 0.9375rem;
+  }
+  .demo-note strong { color: var(--pn-h2); }
+  .state-row {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 1fr;
+    margin-block-end: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .state-row { grid-template-columns: 12rem 1fr; align-items: start; }
+  }
+  .state-name {
+    font-family: var(--pn-font-mono);
+    font-size: 0.8125rem;
+    color: var(--pn-muted);
+    padding-block-start: 0.75rem;
+  }
+</style>
+</head>
+<body>
+<a href="#content" class="pn-skip">跳到主要內容</a>
+
+<header class="pn-container">
+  <nav>
+    <ul>
+      <li><strong>Pico Native</strong></li>
+    </ul>
+    <ul>
+      <li><a href="ui-kit.html">UI Kit</a></li>
+      <li><a href="settings.html">設定頁</a></li>
+      <li>
+        <button type="button" id="theme" class="pn-btn outline" aria-pressed="true">
+          切換主題
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="content" class="pn-container">
+
+  <h1>狀態光譜</h1>
+
+  <div class="demo-note">
+    <strong>這一頁要看的事：</strong>每個欄位的 <code>class</code> 從頭到尾都是
+    <code>pn-field</code> 沒變過。變的只有 <code>aria-invalid</code> 這個屬性。
+    <br><br>
+    🔴 <strong>三態不是兩態</strong> —— 「沒有這個屬性」（還沒驗過）、
+    <code>aria-invalid="false"</code>（驗過、通過）、
+    <code>aria-invalid="true"</code>（驗過、沒通過）是三件不同的事。
+    少了中間那態，使用者分不出「還沒檢查」與「檢查通過」。
+  </div>
+
+  <h2>① 三態並列</h2>
+
+  <div class="state-row">
+    <div class="state-name">（無屬性）</div>
+    <label class="pn-label">
+      <span>電子郵件</span>
+      <input class="pn-field" type="email" value="" placeholder="還沒輸入過">
+      <small class="pn-help">中性邊框 —— 這個欄位還沒被驗證過</small>
+    </label>
+  </div>
+
+  <div class="state-row">
+    <div class="state-name">aria-invalid="false"</div>
+    <label class="pn-label">
+      <span>電子郵件</span>
+      <input class="pn-field" type="email" value="hello@example.com" aria-invalid="false">
+      <small class="pn-help">綠邊框 —— 伺服器回報這個帳號可以用</small>
+    </label>
+  </div>
+
+  <div class="state-row">
+    <div class="state-name">aria-invalid="true"</div>
+    <label class="pn-label">
+      <span>電子郵件</span>
+      <input class="pn-field" type="email" value="hello@example.com" aria-invalid="true"
+             aria-describedby="email-err">
+      <small class="pn-help" id="email-err">紅邊框 —— 這個 email 已經被註冊了</small>
+    </label>
+  </div>
+
+  <div class="demo-note">
+    🔴 <strong>第三態為什麼只能靠屬性做</strong>：「這個 email 已經被註冊了」
+    瀏覽器不可能知道 —— <code>:user-invalid</code> 只看
+    <code>type="email"</code> 的格式規則，而這個值格式完全正確。
+    <br><br>
+    而用 JS 加 <code>.is-invalid</code> class 的話，螢幕閱讀器讀不到任何東西：
+    <strong>class 不進無障礙樹</strong>。<code>aria-invalid</code> 是唯一
+    同時做到「看得見」與「聽得到」的那一個。
+  </div>
+
+  <h2>② 聚焦時邊框會再深一階</h2>
+
+  <div class="demo-note">
+    用 Tab 鍵走過下面三個欄位。靜止態與聚焦態是
+    <strong>兩組不同的顏色值</strong>（<code>--pn-invalid-border</code> →
+    <code>--pn-invalid-active</code>），因為聚焦時邊框要壓過 2px 的焦點環；
+    靜止時就用高彩度值的話，整張表單會變成一片紅綠燈。
+  </div>
+
+  <div class="pn-grid">
+    <label class="pn-label">
+      <span>還沒驗過</span>
+      <input class="pn-field" type="text" placeholder="點我">
+    </label>
+    <label class="pn-label">
+      <span>通過</span>
+      <input class="pn-field" type="text" value="ok" aria-invalid="false">
+    </label>
+    <label class="pn-label">
+      <span>失敗</span>
+      <input class="pn-field" type="text" value="nope" aria-invalid="true">
+    </label>
+  </div>
+
+  <h2>③ 焦點環畫在容器上，不是元件上</h2>
+
+  <div class="demo-note">
+    點一下輸入框。環出現在<strong>整組</strong>外面，
+    輸入框與按鈕中間沒有兩條貼在一起的線 ——
+    因為容器用 <code>:has(&gt; .pn-field:focus)</code> 自己問
+    「我裡面有東西被聚焦嗎」，而裡面的元件被明確要求不要畫。
+    <br><br>
+    沒有 <code>:has()</code> 的話，這件事要靠 JS 的
+    <code>focusin</code>/<code>focusout</code> 在容器上加減 class。
+  </div>
+
+  <div class="pn-group">
+    <input class="pn-field" type="search" placeholder="搜尋…" aria-label="搜尋">
+    <button type="button" class="pn-btn">搜尋</button>
+  </div>
+
+  <p></p>
+
+  <div class="pn-group">
+    <input class="pn-field" type="email" value="bad@" aria-invalid="true" aria-label="信箱">
+    <button type="button" class="pn-btn secondary">訂閱</button>
+  </div>
+
+  <small class="pn-help">↑ 容器也會讀子元素的驗證態，紅框畫在整組上</small>
+
+  <h2>④ 唯讀不是停用</h2>
+
+  <div class="demo-note">
+    停用的欄位降透明度並擋住游標；<strong>唯讀的欄位不降</strong> ——
+    它的值仍然可以選取複製，降透明度會讓人以為它壞了。
+    唯讀改成拿掉邊框，用「少了可編輯的暗示」來表達。
+  </div>
+
+  <div class="pn-grid">
+    <label class="pn-label">
+      <span>停用</span>
+      <input class="pn-field" type="text" value="不能改也不能選" disabled>
+    </label>
+    <label class="pn-label">
+      <span>唯讀</span>
+      <input class="pn-field" type="text" value="能選取複製" readonly>
+    </label>
+  </div>
+
+  <h2>⑤ 必填星號是推導出來的</h2>
+
+  <div class="demo-note">
+    下面兩個 label 的 HTML 完全一樣，只有 <code>required</code> 的有無不同。
+    星號由 <code>.pn-label:has(.pn-field:required) &gt; span::after</code> 生成 ——
+    <strong>沒有手打任何一個星號</strong>。
+    改掉 required 星號就自己消失，不會留下對不上的標記。
+  </div>
+
+  <label class="pn-label">
+    <span>姓名</span>
+    <input class="pn-field" type="text" required>
+  </label>
+
+  <label class="pn-label">
+    <span>綽號</span>
+    <input class="pn-field" type="text">
+  </label>
+
+  <h2>⑥ 試一次：真的送出表單</h2>
+
+  <div class="demo-note">
+    這個表單的 <code>aria-invalid</code> 由下面那幾行 JS 設定 ——
+    <strong>而 CSS 完全不知道判斷邏輯是什麼</strong>，它只對屬性反應。
+    判斷留給 JS（或後端），顯示留給 CSS，兩邊不耦合。
+  </div>
+
+  <form id="demo-form" novalidate>
+    <label class="pn-label">
+      <span>帳號</span>
+      <input class="pn-field" name="user" type="text" required
+             aria-describedby="user-help">
+      <small class="pn-help" id="user-help">至少 3 個字</small>
+    </label>
+
+    <label class="pn-label">
+      <span>電子郵件</span>
+      <input class="pn-field" name="mail" type="email" required
+             aria-describedby="mail-help">
+      <small class="pn-help" id="mail-help">試試 <code>taken@example.com</code> —— 它會被當成已註冊</small>
+    </label>
+
+    <button type="submit" class="pn-btn">送出</button>
+  </form>
+
+</main>
+
+<footer class="pn-container">
+  <p>Pico Native — 拆解自 picocss.com（Pico CSS v2，MIT），擷取 2026-10-14。</p>
+</footer>
+
+<script>
+  /* 主題切換 —— 原站用 OS 偏好 + data-theme 兩條路，這裡示範後者 */
+  document.getElementById('theme').addEventListener('click', (e) => {
+    const root = document.documentElement;
+    const dark = root.getAttribute('data-theme') !== 'light';
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    e.currentTarget.setAttribute('aria-pressed', String(!dark));
+  });
+
+  /* 🔴 JS 的工作只有「設屬性」，沒有任何顏色或 class 的操作 */
+  const form = document.getElementById('demo-form');
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const user = form.elements.user;
+    const mail = form.elements.mail;
+
+    user.setAttribute('aria-invalid', String(user.value.trim().length < 3));
+
+    const looksLikeMail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail.value);
+    const alreadyTaken = mail.value.trim().toLowerCase() === 'taken@example.com';
+    mail.setAttribute('aria-invalid', String(!looksLikeMail || alreadyTaken));
+    document.getElementById('mail-help').textContent = alreadyTaken
+      ? '這個 email 已經被註冊了 —— 瀏覽器驗不出這件事'
+      : (looksLikeMail ? '可以用' : 'email 格式不對');
+  });
+</script>
+</body>
+</html>

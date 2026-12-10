@@ -1,0 +1,350 @@
+{
+  "light": {
+    "pageBg": "rgb(255, 255, 255)",
+    "pageBgHex": "#FFFFFF",
+    "pageInk": "lch(12.953 10.391 229.55)",
+    "pageInkHex": "#0F242C",
+    "pageContrast": 16.04,
+    "tokens": {
+      "--bg": {
+        "raw": "white",
+        "hex": "#FFFFFF"
+      },
+      "--text": {
+        "raw": "lch(from lch(38.953% 23.391 229.55deg) calc(l - 26) calc(c - 13) h)",
+        "hex": "#0F242C"
+      },
+      "--action": {
+        "raw": "lch(from lch(50.161% 77.603 3.8969deg) calc(l - 20) c h)",
+        "hex": "#A70043"
+      },
+      "--border": {
+        "raw": "lch(from lch(38.953% 23.391 229.55deg) calc(l + 4) calc(c - 13) h)",
+        "hex": "#536972"
+      },
+      "--callout": {
+        "raw": "lch(89% 7 229deg)",
+        "hex": "#D2E3E9"
+      },
+      "--link-focus": {
+        "raw": "lch(from lch(38.953% 23.391 229.55deg) calc(l - 26) calc(c - 13) h)",
+        "hex": "#0F242C"
+      },
+      "--brand-pink": {
+        "raw": "lch(50.161% 77.603 3.8969deg)",
+        "hex": "#E50073"
+      },
+      "--brand-pink-light": {
+        "raw": "lch(from lch(50.161% 77.603 3.8969deg) calc(l + 8) c h)",
+        "hex": "#FF3487"
+      },
+      "--brand-blue": {
+        "raw": "lch(38.953% 23.391 229.55deg)",
+        "hex": "#266478"
+      },
+      "--gray-1": {
+        "raw": "lch(from lch(38.953% 23.391 229.55deg) calc(l + 53) calc(c - 19) h)",
+        "hex": "#E0EAEE"
+      },
+      "--gray-2": {
+        "raw": "lch(from lch(38.953% 23.391 229.55deg) calc(l + 14) calc(c - 19) h)",
+        "hex": "#778084"
+      },
+      "--gray-3": {
+        "raw": "lch(from lch(38.953% 23.391 229.55deg) calc(l + 4) calc(c - 13) h)",
+        "hex": "#536972"
+      },
+      "--gray-4": {
+        "raw": "lch(from lch(38.953% 23.391 229.55deg) calc(l - 13) calc(c - 13) h)",
+        "hex": "#2C4149"
+      },
+      "--gray-5": {
+        "raw": "lch(from lch(38.953% 23.391 229.55deg) calc(l - 26) calc(c - 13) h)",
+        "hex": "#0F242C"
+      }
+    },
+    "allRootVars": {
+      "--brand-blue": "lch(38.953% 23.391 229.55deg)",
+      "--brand-pink": "lch(50.161% 77.603 3.8969deg)",
+      "--brand-orange": "lch(70.149% 72.526 55.336deg)",
+      "--brand-pink-light": "lch(50.161% 85.603 3.8969deg)",
+      "--brand-pink-dark": "lch(50.161% 57.603 3.8969deg)",
+      "--brand-orange-dark": "lch(50.149% 72.526 55.336deg)",
+      "--gray-1": "lch(91% 4.391 229.55deg)",
+      "--gray-2": "lch(52.953% 4.391 229.55deg)",
+      "--gray-3": "lch(42.953% 10.391 229.55deg)",
+      "--gray-4": "lch(25.953% 10.391 229.55deg)",
+      "--gray-5": "lch(12.953% 10.391 229.55deg)",
+      "dark:--action": "var(--brand-pink-light)",
+      "dark:--bg": "var(--gray-5)",
+      "dark:--border": "var(--gray-2)",
+      "dark:--callout": "var(--gray-4)",
+      "dark:--button-text": "var(--text)",
+      "dark:--text": "white"
+    },
+    "samples": [
+      {
+        "label": "button",
+        "sel": "[data-button]",
+        "fg": "rgb(255, 255, 255)",
+        "fgHex": "#FFFFFF",
+        "bg": "lch(42.953 10.391 229.55)",
+        "bgHex": "#536972",
+        "contrast": 5.78,
+        "fontSize": "19.6px",
+        "fontWeight": "700",
+        "border": "3px solid rgba(0, 0, 0, 0)",
+        "radius": "4.9px 9.8px",
+        "padding": "9.8px 19.6px",
+        "boxShadow": null
+      },
+      {
+        "label": "anchor-btn",
+        "sel": "button.anchor",
+        "fg": "rgb(255, 255, 255)",
+        "fgHex": "#FFFFFF",
+        "bg": "lch(50.161 77.603 3.8969)",
+        "bgHex": "#E50073",
+        "contrast": 4.59,
+        "fontSize": "13.3333px",
+        "fontWeight": "700",
+        "border": "1px solid lch(42.953 10.391 229.55)",
+        "radius": "0px",
+        "padding": "6.66667px",
+        "boxShadow": null
+      },
+      {
+        "label": "link",
+        "sel": "main a",
+        "missing": true
+      },
+      {
+        "label": "target",
+        "sel": ".target",
+        "fg": "rgb(255, 255, 255)",
+        "fgHex": "#FFFFFF",
+        "bg": "lch(38.953 23.391 229.55)",
+        "bgHex": "#266478",
+        "contrast": 6.61,
+        "fontSize": "19.6px",
+        "fontWeight": "700",
+        "border": "1px solid lch(42.953 10.391 229.55)",
+        "radius": "0px",
+        "padding": "9.8px",
+        "boxShadow": null
+      },
+      {
+        "label": "code",
+        "sel": "pre",
+        "fg": "lch(12.953 10.391 229.55)",
+        "fgHex": "#0F242C",
+        "bg": "lch(89 7 229)",
+        "bgHex": "#D2E3E9",
+        "contrast": 12.15,
+        "fontSize": "19.6px",
+        "fontWeight": "400",
+        "border": "1px dotted lch(42.953 10.391 229.55)",
+        "radius": "0px",
+        "padding": "19.6px",
+        "boxShadow": null
+      },
+      {
+        "label": "h1",
+        "sel": "h1",
+        "fg": "lch(12.953 10.391 229.55)",
+        "fgHex": "#0F242C",
+        "bg": "rgb(255, 255, 255)",
+        "bgHex": "#FFFFFF",
+        "contrast": 16.04,
+        "fontSize": "48.7px",
+        "fontWeight": "700",
+        "border": "0px none lch(12.953 10.391 229.55)",
+        "radius": "0px",
+        "padding": "0px",
+        "boxShadow": null
+      },
+      {
+        "label": "body-text",
+        "sel": "main p",
+        "missing": true
+      }
+    ],
+    "fontFaces": 24
+  },
+  "dark": {
+    "pageBg": "lch(12.953 10.391 229.55)",
+    "pageBgHex": "#0F242C",
+    "pageInk": "rgb(255, 255, 255)",
+    "pageInkHex": "#FFFFFF",
+    "pageContrast": 16.04,
+    "tokens": {
+      "--bg": {
+        "raw": "lch(from lch(38.953% 23.391 229.55deg) calc(l - 26) calc(c - 13) h)",
+        "hex": "#0F242C"
+      },
+      "--text": {
+        "raw": "white",
+        "hex": "#FFFFFF"
+      },
+      "--action": {
+        "raw": "lch(from lch(50.161% 77.603 3.8969deg) calc(l + 8) c h)",
+        "hex": "#FF3487"
+      },
+      "--border": {
+        "raw": "lch(from lch(38.953% 23.391 229.55deg) calc(l + 14) calc(c - 19) h)",
+        "hex": "#778084"
+      },
+      "--callout": {
+        "raw": "lch(from lch(38.953% 23.391 229.55deg) calc(l - 13) calc(c - 13) h)",
+        "hex": "#2C4149"
+      },
+      "--button-text": {
+        "raw": "white",
+        "hex": "#FFFFFF"
+      },
+      "--link-focus": {
+        "raw": "white",
+        "hex": "#FFFFFF"
+      },
+      "--brand-pink": {
+        "raw": "lch(50.161% 77.603 3.8969deg)",
+        "hex": "#E50073"
+      },
+      "--brand-pink-light": {
+        "raw": "lch(from lch(50.161% 77.603 3.8969deg) calc(l + 8) c h)",
+        "hex": "#FF3487"
+      },
+      "--brand-blue": {
+        "raw": "lch(38.953% 23.391 229.55deg)",
+        "hex": "#266478"
+      },
+      "--gray-1": {
+        "raw": "lch(from lch(38.953% 23.391 229.55deg) calc(l + 53) calc(c - 19) h)",
+        "hex": "#E0EAEE"
+      },
+      "--gray-2": {
+        "raw": "lch(from lch(38.953% 23.391 229.55deg) calc(l + 14) calc(c - 19) h)",
+        "hex": "#778084"
+      },
+      "--gray-3": {
+        "raw": "lch(from lch(38.953% 23.391 229.55deg) calc(l + 4) calc(c - 13) h)",
+        "hex": "#536972"
+      },
+      "--gray-4": {
+        "raw": "lch(from lch(38.953% 23.391 229.55deg) calc(l - 13) calc(c - 13) h)",
+        "hex": "#2C4149"
+      },
+      "--gray-5": {
+        "raw": "lch(from lch(38.953% 23.391 229.55deg) calc(l - 26) calc(c - 13) h)",
+        "hex": "#0F242C"
+      }
+    },
+    "allRootVars": {
+      "--brand-blue": "lch(38.953% 23.391 229.55deg)",
+      "--brand-pink": "lch(50.161% 77.603 3.8969deg)",
+      "--brand-orange": "lch(70.149% 72.526 55.336deg)",
+      "--brand-pink-light": "lch(50.161% 85.603 3.8969deg)",
+      "--brand-pink-dark": "lch(50.161% 57.603 3.8969deg)",
+      "--brand-orange-dark": "lch(50.149% 72.526 55.336deg)",
+      "--gray-1": "lch(91% 4.391 229.55deg)",
+      "--gray-2": "lch(52.953% 4.391 229.55deg)",
+      "--gray-3": "lch(42.953% 10.391 229.55deg)",
+      "--gray-4": "lch(25.953% 10.391 229.55deg)",
+      "--gray-5": "lch(12.953% 10.391 229.55deg)",
+      "dark:--action": "var(--brand-pink-light)",
+      "dark:--bg": "var(--gray-5)",
+      "dark:--border": "var(--gray-2)",
+      "dark:--callout": "var(--gray-4)",
+      "dark:--button-text": "var(--text)",
+      "dark:--text": "white"
+    },
+    "samples": [
+      {
+        "label": "button",
+        "sel": "[data-button]",
+        "fg": "rgb(255, 255, 255)",
+        "fgHex": "#FFFFFF",
+        "bg": "lch(42.953 10.391 229.55)",
+        "bgHex": "#536972",
+        "contrast": 5.78,
+        "fontSize": "19.6px",
+        "fontWeight": "700",
+        "border": "3px solid rgba(0, 0, 0, 0)",
+        "radius": "4.9px 9.8px",
+        "padding": "9.8px 19.6px",
+        "boxShadow": null
+      },
+      {
+        "label": "anchor-btn",
+        "sel": "button.anchor",
+        "fg": "rgb(255, 255, 255)",
+        "fgHex": "#FFFFFF",
+        "bg": "lch(50.161 77.603 3.8969)",
+        "bgHex": "#E50073",
+        "contrast": 4.59,
+        "fontSize": "13.3333px",
+        "fontWeight": "700",
+        "border": "1px solid lch(52.953 4.391 229.55)",
+        "radius": "0px",
+        "padding": "6.66667px",
+        "boxShadow": null
+      },
+      {
+        "label": "link",
+        "sel": "main a",
+        "missing": true
+      },
+      {
+        "label": "target",
+        "sel": ".target",
+        "fg": "rgb(255, 255, 255)",
+        "fgHex": "#FFFFFF",
+        "bg": "lch(38.953 23.391 229.55)",
+        "bgHex": "#266478",
+        "contrast": 6.61,
+        "fontSize": "19.6px",
+        "fontWeight": "700",
+        "border": "1px solid lch(52.953 4.391 229.55)",
+        "radius": "0px",
+        "padding": "9.8px",
+        "boxShadow": null
+      },
+      {
+        "label": "code",
+        "sel": "pre",
+        "fg": "rgb(255, 255, 255)",
+        "fgHex": "#FFFFFF",
+        "bg": "lch(25.953 10.391 229.55)",
+        "bgHex": "#2C4149",
+        "contrast": 10.72,
+        "fontSize": "19.6px",
+        "fontWeight": "400",
+        "border": "1px dotted lch(52.953 4.391 229.55)",
+        "radius": "0px",
+        "padding": "19.6px",
+        "boxShadow": null
+      },
+      {
+        "label": "h1",
+        "sel": "h1",
+        "fg": "rgb(255, 255, 255)",
+        "fgHex": "#FFFFFF",
+        "bg": "lch(12.953 10.391 229.55)",
+        "bgHex": "#0F242C",
+        "contrast": 16.04,
+        "fontSize": "48.7px",
+        "fontWeight": "700",
+        "border": "0px none rgb(255, 255, 255)",
+        "radius": "0px",
+        "padding": "0px",
+        "boxShadow": null
+      },
+      {
+        "label": "body-text",
+        "sel": "main p",
+        "missing": true
+      }
+    ],
+    "fontFaces": 24
+  }
+}

@@ -1,0 +1,26 @@
+/* @no-webfonts */
+/* ══════════════════════════════════════════════════════════════
+   Genko Cell — 字型堆疊
+   拆解自 www.bunshun.co.jp，擷取 2026-11-01。
+
+   原站本身就不載 web font（styles.css 0 個 @font-face），兩組系統字堆疊逐字：
+     內容（直排引文、h1／h2、拉丁大標）＝ Georgia ＋ 游明朝／ヒラギノ明朝
+     介面（導覽、按鈕、列表、直排本文段落）＝ -apple-system ＋ ヒラギノ角ゴ
+   ⇒ 本份 .no-webfonts，照原站。
+
+   🔴 原站把 Georgia 放第一順位：拉丁字（RECRUIT、01–05 編號）走 Georgia，
+      日文字 Georgia 沒有字形，fallback 到游明朝／ヒラギノ明朝。
+      這個順序**在直排裡有副作用**：Georgia 的全形數字「１００」沒有字形 →
+      照樣 fallback 成明朝，所以沒事；但半形「100」會用 Georgia 畫、而且
+      text-orientation: mixed 下**側躺**，一個字吃掉的不是一格 ——
+      見 components/genko.css 的「半形英數會出格」。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --gc-font-serif:
+    Georgia, "游明朝", "Yu Mincho", YuMincho, "Hiragino Mincho ProN", "HGS明朝E", "メイリオ", Meiryo, serif;
+  --gc-font-sans:
+    -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", "Hiragino Kaku Gothic ProN", "ヒラギノ角ゴ ProN W3", Arial, "メイリオ", Meiryo, sans-serif;
+  /* 表單：原站 input／select／textarea 另一組（游ゴシック開頭）逐字 */
+  --gc-font-form:
+    "游ゴシック", "Yu Gothic", Meiryo, Verdana, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, sans-serif;
+}

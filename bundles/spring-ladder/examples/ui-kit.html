@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Ladder — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 例頁專用（不屬於 bundle）*/
+  .kit-head { padding-block: 48px 24px; display: grid; gap: 12px; }
+  .kit-head p, .kit-p { max-inline-size: 68ch; color: var(--sl-ink-soft); }
+  .kit-head code, .kit-p code { white-space: nowrap; font: 12px/1 ui-monospace, Menlo, monospace; background: var(--sl-faint); box-shadow: 0 0 0 1px var(--sl-bebe); padding: 2px 5px; border-radius: 4px; color: var(--sl-ink); }
+  .kit-h { margin: 48px 0 8px; }
+  .kit-p { margin: 0 0 20px; }
+  .kit-stage { padding: 40px 24px; border-radius: var(--sl-r-16); background: var(--sl-sunken); display: grid; gap: 24px; justify-items: center; }
+  .kit-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: center; }
+  .kit-ladder { display: grid; gap: 8px; }
+  .kit-ladder__row { display: grid; grid-template-columns: 5.5rem repeat(4, minmax(0, 1fr)); gap: 8px; align-items: stretch; }
+  .kit-ladder__row--head span { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--sl-ink-soft); padding-inline: 4px; }
+  .kit-ladder__speed { align-self: center; font-weight: 500; }
+  .kit-cell { margin: 0; padding: 8px; border-radius: var(--sl-r-12); background: var(--sl-white); box-shadow: 0 0 0 1px var(--sl-bebe); display: grid; gap: 4px; min-block-size: 96px; }
+  .kit-cell--hole { background: repeating-linear-gradient(135deg, transparent 0 6px, var(--sl-faint) 6px 12px); box-shadow: none; border: 1.5px dashed var(--sl-bobo); align-content: center; justify-items: center; text-align: center; }
+  .kit-cell figcaption { display: grid; gap: 0; font-size: 11px; line-height: 14px; overflow-wrap: anywhere; }
+  .kit-cell figcaption b { font: 500 11px/14px ui-monospace, Menlo, monospace; }
+  .kit-cell figcaption span { color: var(--sl-ink-soft); }
+  .kit-plot { inline-size: 100%; block-size: auto; }
+  .kit-plot__one { stroke: var(--sl-bobo); stroke-width: 1; stroke-dasharray: 3 3; }
+  .kit-plot__line { fill: none; stroke: var(--sl-hof); stroke-width: 1.75; stroke-linejoin: round; }
+  .kit-cell[data-token*="bounce"] .kit-plot__line { stroke: var(--sl-rausch-deep); }
+  .kit-plot__peak { fill: var(--sl-ink); font: 500 9px/1 ui-monospace, Menlo, monospace; }
+  .kit-toggle { border: 1px solid var(--sl-ink); padding: 0 16px; line-height: 34px; border-radius: var(--sl-r-8); background: var(--sl-white); color: var(--sl-ink); font: 500 14px/34px var(--sl-font); cursor: pointer; }
+  .kit-map { position: relative; inline-size: min(100%, 560px); block-size: 220px; border-radius: var(--sl-r-16); background: #E8EEE4; overflow: hidden; }
+  .kit-map > * { position: absolute; }
+  @media (max-width: 743px) { .kit-ladder__row { grid-template-columns: 4rem repeat(4, minmax(0, 1fr)); gap: 4px; } .kit-plot__peak { display: none; } }
+  footer { padding-block: 56px; font-size: var(--sl-small); color: var(--sl-ink-soft); }
+</style>
+</head>
+<body>
+<a class="sl-skip" href="#main">跳至主要內容</a>
+<main id="main" class="sl-container">
+  <!-- C:Header -->
+<header class="sl-head" data-compact="false"><span class="sl-head__logo"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5c-.9 0-1.5.7-2.2 2.2L2.3 11c-.7 1.6.3 3.5 2 3.5 1.1 0 2.2-.8 3.7-2.6 1.5 1.8 2.6 2.6 3.7 2.6 1.7 0 2.7-1.9 2-3.5L10.2 3.7C9.5 2.2 8.9 1.5 8 1.5Zm0 9.4c-.9-1.2-1.5-2.3-1.5-3.1a1.5 1.5 0 0 1 3 0c0 .8-.6 1.9-1.5 3.1Z"/></svg>Spring Ladder</span><nav class="sl-head__tabs" aria-label="分類"><a href="#" aria-current="page">房源</a><a href="#">體驗</a><a href="#">服務</a></nav></header>
+<!-- /C:Header -->
+  <section class="kit-head">
+    <h1>Spring Ladder</h1>
+    <p>速度一根軸、回彈一根軸：每一格都是一組彈簧參數取樣出來的 <code>linear()</code> 曲線，<b>連時長也是算出來的</b>（<code>355.263…ms</code> 不是人挑的數字，是彈簧收尾到靜止的時間）。元件只挑格子的名字，曲線和時長成對使用。拆解自 <a href="https://api.example.com/">airbnb.com</a>（擷取 2026-11-12）。</p>
+  </section>
+
+  <h2 class="kit-h">階梯：5 種速度 × 4 種回彈</h2>
+  <p class="kit-p">黑線不回彈、粉紅線回彈，虛線是終點 1、右下角是峰值。虛框是<b>原站沒有的格子</b>（standard／slow／gentle 沒有 medium）—— 照原樣留著，不補。同一列往右，ζ 從 0.97 降到 0.49；同一欄往下，剛度 ω0 從 27 降到 7。</p>
+  <!-- LADDER:BEGIN -->
+<div class="kit-ladder" role="table" aria-label="速度 × 回彈">
+<div role="row" class="kit-ladder__row kit-ladder__row--head"><span role="columnheader"></span><span role="columnheader">無回彈</span><span role="columnheader">small</span><span role="columnheader">medium</span><span role="columnheader">large</span></div>
+<div role="row" class="kit-ladder__row"><span role="rowheader" class="kit-ladder__speed">snappy</span><figure role="cell" class="kit-cell" data-token="snappy"><svg class="kit-plot" viewBox="0 0 120 80" role="img" aria-label="snappy 曲線，峰值 1.0000"><line x1="8" x2="112" y1="22.8" y2="22.8" class="kit-plot__one"/><polyline points="8.0,69.1 18.4,60.1 28.8,46.9 39.2,36.8 49.6,30.5 60.0,26.8 70.4,24.8 80.8,23.8 91.2,23.2 101.6,22.9 112.0,22.8" class="kit-plot__line"/></svg><figcaption><b>snappy</b><span>294ms</span></figcaption></figure><figure role="cell" class="kit-cell" data-token="snappy-small-bounce"><svg class="kit-plot" viewBox="0 0 120 80" role="img" aria-label="snappy-small-bounce 曲線，峰值 1.0088"><line x1="8" x2="112" y1="22.8" y2="22.8" class="kit-plot__one"/><polyline points="8.0,69.1 19.6,59.4 31.1,44.2 42.7,32.8 54.2,26.3 65.8,23.4 77.3,22.4 88.9,22.4 100.4,22.6 112.0,22.8" class="kit-plot__line"/><text x="112" y="76" text-anchor="end" class="kit-plot__peak">1.0088</text></svg><figcaption><b>snappy-small-bounce</b><span>264ms</span></figcaption></figure><figure role="cell" class="kit-cell" data-token="snappy-medium-bounce"><svg class="kit-plot" viewBox="0 0 120 80" role="img" aria-label="snappy-medium-bounce 曲線，峰值 1.0447"><line x1="8" x2="112" y1="22.8" y2="22.8" class="kit-plot__one"/><polyline points="8.0,69.1 21.0,57.2 34.0,39.1 47.0,27.0 60.0,21.7 73.0,20.7 86.0,21.4 99.0,22.3 112.0,22.8" class="kit-plot__line"/><text x="112" y="76" text-anchor="end" class="kit-plot__peak">1.0447</text></svg><figcaption><b>snappy-medium-bounce</b><span>291ms</span></figcaption></figure><figure role="cell" class="kit-cell" data-token="snappy-large-bounce"><svg class="kit-plot" viewBox="0 0 120 80" role="img" aria-label="snappy-large-bounce 曲線，峰值 1.1620"><line x1="8" x2="112" y1="22.8" y2="22.8" class="kit-plot__one"/><polyline points="8.0,69.1 19.6,50.1 31.1,25.0 42.7,15.3 54.2,17.4 65.8,22.0 77.3,24.2 88.9,24.1 100.4,23.3 112.0,22.8" class="kit-plot__line"/><text x="112" y="76" text-anchor="end" class="kit-plot__peak">1.1620</text></svg><figcaption><b>snappy-large-bounce</b><span>525ms</span></figcaption></figure></div>
+<div role="row" class="kit-ladder__row"><span role="rowheader" class="kit-ladder__speed">fast</span><figure role="cell" class="kit-cell" data-token="fast"><svg class="kit-plot" viewBox="0 0 120 80" role="img" aria-label="fast 曲線，峰值 1.0000"><line x1="8" x2="112" y1="22.8" y2="22.8" class="kit-plot__one"/><polyline points="8.0,69.1 18.4,60.5 28.8,47.5 39.2,37.5 49.6,31.0 60.0,27.2 70.4,25.1 80.8,23.9 91.2,23.3 101.6,23.0 112.0,22.8" class="kit-plot__line"/></svg><figcaption><b>fast</b><span>452ms</span></figcaption></figure><figure role="cell" class="kit-cell" data-token="fast-small-bounce"><svg class="kit-plot" viewBox="0 0 120 80" role="img" aria-label="fast-small-bounce 曲線，峰值 1.0114"><line x1="8" x2="112" y1="22.8" y2="22.8" class="kit-plot__one"/><polyline points="8.0,69.1 18.4,59.6 28.8,44.6 39.2,33.1 49.6,26.4 60.0,23.4 70.4,22.4 80.8,22.3 91.2,22.5 101.6,22.7 112.0,22.8" class="kit-plot__line"/><text x="112" y="76" text-anchor="end" class="kit-plot__peak">1.0114</text></svg><figcaption><b>fast-small-bounce</b><span>355ms</span></figcaption></figure><figure role="cell" class="kit-cell" data-token="fast-medium-bounce"><svg class="kit-plot" viewBox="0 0 120 80" role="img" aria-label="fast-medium-bounce 曲線，峰值 1.0442"><line x1="8" x2="112" y1="22.8" y2="22.8" class="kit-plot__one"/><polyline points="8.0,69.1 17.5,61.1 26.9,46.8 36.4,34.3 45.8,26.2 55.3,22.1 64.7,20.8 74.2,20.9 83.6,21.5 93.1,22.1 102.5,22.6 112.0,22.8" class="kit-plot__line"/><text x="112" y="76" text-anchor="end" class="kit-plot__peak">1.0442</text></svg><figcaption><b>fast-medium-bounce</b><span>381ms</span></figcaption></figure><figure role="cell" class="kit-cell" data-token="fast-large-bounce"><svg class="kit-plot" viewBox="0 0 120 80" role="img" aria-label="fast-large-bounce 曲線，峰值 1.1572"><line x1="8" x2="112" y1="22.8" y2="22.8" class="kit-plot__one"/><polyline points="8.0,69.1 18.4,54.4 28.8,31.6 39.2,18.1 49.6,15.5 60.0,18.5 70.4,21.9 80.8,23.7 91.2,23.8 101.6,23.3 112.0,22.8" class="kit-plot__line"/><text x="112" y="76" text-anchor="end" class="kit-plot__peak">1.1572</text></svg><figcaption><b>fast-large-bounce</b><span>605ms</span></figcaption></figure></div>
+<div role="row" class="kit-ladder__row"><span role="rowheader" class="kit-ladder__speed">standard</span><figure role="cell" class="kit-cell" data-token="standard"><svg class="kit-plot" viewBox="0 0 120 80" role="img" aria-label="standard 曲線，峰值 1.0000"><line x1="8" x2="112" y1="22.8" y2="22.8" class="kit-plot__one"/><polyline points="8.0,69.1 17.5,61.8 26.9,49.9 36.4,39.9 45.8,33.0 55.3,28.6 64.7,26.0 74.2,24.5 83.6,23.6 93.1,23.2 102.5,22.9 112.0,22.8" class="kit-plot__line"/></svg><figcaption><b>standard</b><span>584ms</span></figcaption></figure><figure role="cell" class="kit-cell" data-token="standard-small-bounce"><svg class="kit-plot" viewBox="0 0 120 80" role="img" aria-label="standard-small-bounce 曲線，峰值 1.0107"><line x1="8" x2="112" y1="22.8" y2="22.8" class="kit-plot__one"/><polyline points="8.0,69.1 18.4,59.7 28.8,44.8 39.2,33.3 49.6,26.6 60.0,23.5 70.4,22.4 80.8,22.3 91.2,22.5 101.6,22.7 112.0,22.8" class="kit-plot__line"/><text x="112" y="76" text-anchor="end" class="kit-plot__peak">1.0107</text></svg><figcaption><b>standard-small-bounce</b><span>456ms</span></figcaption></figure><figure role="cell" class="kit-cell kit-cell--hole" data-token="standard-medium-bounce"><figcaption><b>standard-medium-bounce</b><span>原站沒有</span></figcaption></figure><figure role="cell" class="kit-cell" data-token="standard-large-bounce"><svg class="kit-plot" viewBox="0 0 120 80" role="img" aria-label="standard-large-bounce 曲線，峰值 1.1624"><line x1="8" x2="112" y1="22.8" y2="22.8" class="kit-plot__one"/><polyline points="8.0,69.1 19.6,50.1 31.1,25.0 42.7,15.3 54.2,17.4 65.8,22.0 77.3,24.2 88.9,24.1 100.4,23.3 112.0,22.8" class="kit-plot__line"/><text x="112" y="76" text-anchor="end" class="kit-plot__peak">1.1624</text></svg><figcaption><b>standard-large-bounce</b><span>829ms</span></figcaption></figure></div>
+<div role="row" class="kit-ladder__row"><span role="rowheader" class="kit-ladder__speed">slow</span><figure role="cell" class="kit-cell" data-token="slow"><svg class="kit-plot" viewBox="0 0 120 80" role="img" aria-label="slow 曲線，峰值 1.0000"><line x1="8" x2="112" y1="22.8" y2="22.8" class="kit-plot__one"/><polyline points="8.0,69.1 18.4,61.1 28.8,48.7 39.2,38.7 49.6,32.0 60.0,27.9 70.4,25.5 80.8,24.1 91.2,23.4 101.6,23.0 112.0,22.8" class="kit-plot__line"/></svg><figcaption><b>slow</b><span>746ms</span></figcaption></figure><figure role="cell" class="kit-cell" data-token="slow-small-bounce"><svg class="kit-plot" viewBox="0 0 120 80" role="img" aria-label="slow-small-bounce 曲線，峰值 1.0132"><line x1="8" x2="112" y1="22.8" y2="22.8" class="kit-plot__one"/><polyline points="8.0,69.1 18.4,60.0 28.8,45.2 39.2,33.6 49.6,26.7 60.0,23.4 70.4,22.3 80.8,22.2 91.2,22.4 101.6,22.6 112.0,22.8" class="kit-plot__line"/><text x="112" y="76" text-anchor="end" class="kit-plot__peak">1.0132</text></svg><figcaption><b>slow-small-bounce</b><span>583ms</span></figcaption></figure><figure role="cell" class="kit-cell kit-cell--hole" data-token="slow-medium-bounce"><figcaption><b>slow-medium-bounce</b><span>原站沒有</span></figcaption></figure><figure role="cell" class="kit-cell" data-token="slow-large-bounce"><svg class="kit-plot" viewBox="0 0 120 80" role="img" aria-label="slow-large-bounce 曲線，峰值 1.1713"><line x1="8" x2="112" y1="22.8" y2="22.8" class="kit-plot__one"/><polyline points="8.0,69.1 17.5,50.2 26.9,24.8 36.4,14.9 45.8,17.0 55.3,21.8 64.7,24.2 74.2,24.1 83.6,23.2 93.1,22.7 102.5,22.7 112.0,22.8" class="kit-plot__line"/><text x="112" y="76" text-anchor="end" class="kit-plot__peak">1.1713</text></svg><figcaption><b>slow-large-bounce</b><span>1317ms</span></figcaption></figure></div>
+<div role="row" class="kit-ladder__row"><span role="rowheader" class="kit-ladder__speed">gentle</span><figure role="cell" class="kit-cell" data-token="gentle"><svg class="kit-plot" viewBox="0 0 120 80" role="img" aria-label="gentle 曲線，峰值 1.0000"><line x1="8" x2="112" y1="22.8" y2="22.8" class="kit-plot__one"/><polyline points="8.0,69.1 18.4,61.1 28.8,48.7 39.2,38.7 49.6,32.0 60.0,27.9 70.4,25.5 80.8,24.1 91.2,23.4 101.6,23.0 112.0,22.8" class="kit-plot__line"/></svg><figcaption><b>gentle</b><span>746ms</span></figcaption></figure><figure role="cell" class="kit-cell" data-token="gentle-small-bounce"><svg class="kit-plot" viewBox="0 0 120 80" role="img" aria-label="gentle-small-bounce 曲線，峰值 1.0119"><line x1="8" x2="112" y1="22.8" y2="22.8" class="kit-plot__one"/><polyline points="8.0,69.1 18.4,60.1 28.8,45.5 39.2,33.9 49.6,27.0 60.0,23.6 70.4,22.4 80.8,22.3 91.2,22.4 101.6,22.6 112.0,22.8" class="kit-plot__line"/><text x="112" y="76" text-anchor="end" class="kit-plot__peak">1.0119</text></svg><figcaption><b>gentle-small-bounce</b><span>768ms</span></figcaption></figure><figure role="cell" class="kit-cell kit-cell--hole" data-token="gentle-medium-bounce"><figcaption><b>gentle-medium-bounce</b><span>原站沒有</span></figcaption></figure><figure role="cell" class="kit-cell" data-token="gentle-large-bounce"><svg class="kit-plot" viewBox="0 0 120 80" role="img" aria-label="gentle-large-bounce 曲線，峰值 1.1574"><line x1="8" x2="112" y1="22.8" y2="22.8" class="kit-plot__one"/><polyline points="8.0,69.1 19.6,50.4 31.1,25.5 42.7,15.5 54.2,17.3 65.8,21.7 77.3,24.0 88.9,24.0 100.4,23.3 112.0,22.8" class="kit-plot__line"/><text x="112" y="76" text-anchor="end" class="kit-plot__peak">1.1574</text></svg><figcaption><b>gentle-large-bounce</b><span>1421ms</span></figcaption></figure></div>
+</div>
+<!-- LADDER:END -->
+
+  <h2 class="kit-h">搜尋膠囊：選取塊的兩條邊走不同曲線</h2>
+  <p class="kit-p">依序點「地點 → 時間 → 客人」再點回「地點」。往右時右緣（前緣）用 <code>fast-bounce</code> 先到，左緣（後緣）用 <code>slow-bounce</code>、晚 50ms 才出發 —— 途中拉長、到了縮回，兩條邊各自過衝一次。往回走時兩條邊對調。</p>
+  <div class="kit-stage">
+    <!-- C:SearchBar -->
+<div class="sl-search" role="search" style="--sl-segs:3"><span class="sl-search__pick" aria-hidden="true"></span><button type="button" class="sl-search__seg" aria-pressed="false" data-i="0"><b>地點</b><span>搜尋目的地</span></button><button type="button" class="sl-search__seg" aria-pressed="false" data-i="1"><b>時間</b><span>新增日期</span></button><button type="button" class="sl-search__seg" aria-pressed="false" data-i="2"><b>客人</b><span>新增人數</span></button><button type="button" class="sl-search__go" aria-label="搜尋"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg></button></div>
+<!-- /C:SearchBar -->
+  </div>
+
+  <h2 class="kit-h">地圖價格標記：寬度回彈</h2>
+  <p class="kit-p">滑過或點一下圓點，價格長出來。寬度用 <code>slow-bounce</code>（762ms、峰值 1.0442）—— 這是原站可見元素上<b>實測到的</b>回彈（台北搜尋結果頁的地圖）。底色換色不回彈。</p>
+  <div class="kit-stage">
+    <div class="kit-map" aria-label="示意地圖">
+      <!-- C:Markers -->
+<button type="button" class="sl-marker" aria-pressed="false" aria-label="大安區套房，$3,120" style="inset-inline-start:14%;inset-block-start:22%;--sl-price-w:6.5ch"><span class="sl-marker__dot" aria-hidden="true"></span><span class="sl-marker__price" aria-hidden="true">$3,120</span></button>
+      <button type="button" class="sl-marker" aria-pressed="true" aria-label="中山區公寓，$2,480" style="inset-inline-start:52%;inset-block-start:48%;--sl-price-w:6.5ch"><span class="sl-marker__dot" aria-hidden="true"></span><span class="sl-marker__price" aria-hidden="true">$2,480</span></button>
+      <button type="button" class="sl-marker" aria-pressed="false" aria-label="信義區整層，$5,900" style="inset-inline-start:30%;inset-block-start:70%;--sl-price-w:6.5ch"><span class="sl-marker__dot" aria-hidden="true"></span><span class="sl-marker__price" aria-hidden="true">$5,900</span></button>
+<!-- /C:Markers -->
+    </div>
+  </div>
+
+  <h2 class="kit-h">切換開關與縮小的頁首</h2>
+  <p class="kit-p">圓鈕位移 <code>medium-bounce</code>；勾勾淡入用 <code>linear</code>（opacity 不回彈）。下面的按鈕切換頁首的緊湊模式：字級、行高、間距、內距一起用 <code>fast</code> 縮，<b>版面屬性不回彈</b>。</p>
+  <div class="kit-stage">
+    <div class="kit-row">
+      <!-- C:Switches -->
+<button type="button" class="sl-switch" role="switch" aria-checked="true"><span class="sl-switch__track" aria-hidden="true"><span class="sl-switch__thumb"><svg class="sl-switch__check" viewBox="0 0 12 12"><path d="m2 6.5 2.5 2.5L10 3.5"/></svg></span></span><span>顯示總價</span></button>
+      <button type="button" class="sl-switch" role="switch" aria-checked="false"><span class="sl-switch__track" aria-hidden="true"><span class="sl-switch__thumb"><svg class="sl-switch__check" viewBox="0 0 12 12"><path d="m2 6.5 2.5 2.5L10 3.5"/></svg></span></span><span>只看可即時預訂</span></button>
+<!-- /C:Switches -->
+      <button type="button" class="kit-toggle" id="kit-compact">切換頁首緊湊</button>
+    </div>
+  </div>
+
+  <footer>Spring Ladder — design-library bundle。字型改用系統字（原站 Airbnb Cereal 為自有字型）。曲線與時長逐字取自原站 <code>:root</code>。</footer>
+</main>
+<script src="../components/components.bundle.js"></script>
+<script>
+  SpringLadder.wire(document);
+  document.getElementById("kit-compact").addEventListener("click", function () {
+    var h = document.querySelector(".sl-head"); h.dataset.compact = String(h.dataset.compact !== "true");
+  });
+</script>
+</body>
+</html>

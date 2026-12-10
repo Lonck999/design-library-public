@@ -1,0 +1,31 @@
+/* ==========================================================
+   Fourfold Page — Fonts
+   🔴 本 bundle 刻意不載入任何 web font。見 .no-webfonts。
+
+   原站（oddbird.net）用的是 Adobe Typekit 託管的
+   freight-text-pro（內文襯線）與 freight-sans-pro（標題無襯線），
+   實測載入自 use.typekit.net/slx1xnq.css。
+
+   那是**授權字體**，kit 綁在原站網域上，抓下來內嵌等於再散布。
+   所以這裡用的是**原站自己寫在 font-family 裡的 fallback 堆疊** ——
+   不是我另外挑的替代品：
+
+     freight-text-pro, Baskerville, Palatino, Cambria, Georgia, serif
+                       └────────── 本 bundle 從這裡開始用 ──────────┘
+
+   ⚠ 視覺會有差（Freight 的字腔比 Baskerville 開），
+     但**結構關係是對的**：內文襯線、標題無襯線、兩者對比強烈。
+     那組對比才是這個系統的識別度來源，不是 Freight 本身。
+   ========================================================== */
+
+:root {
+  /* 內文：襯線。原站的 fallback 原文，順序未改。 */
+  --font-serif: Baskerville, Palatino, Cambria, Georgia, serif;
+
+  /* 標題／UI：無襯線。原站的 fallback 原文，順序未改。 */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+
+  /* ⚠ 原站 monoStack 實測是 null —— 它整站沒有等寬字。
+     這裡補一組給程式碼用，並標明**這是本 bundle 加的，原站沒有**。 */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

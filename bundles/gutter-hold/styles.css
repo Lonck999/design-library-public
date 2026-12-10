@@ -1,0 +1,41 @@
+/* ══════════════════════════════════════════════════════════════
+   Gutter Hold — 單一入口
+   拆解自 ant.design（Ant Design 官方文件站），擷取 2026-10-16。
+   風格分類 scroll-boundary —— 第 2 份（2/2）
+
+   > 捲軸出現的時候版面不要橫跳、左右滑的時候不要被瀏覽器拿去上一頁 ——
+   > 這兩件事由 CSS 宣告，而且**分軸處理**。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css          色彩（含捲軸的三個 token、雙主題）
+   2. tokens/scale.css           尺標 / 圓角 / 動態 / 字體
+   3. components/layout.css      基礎元素與版面（不碰邊界）
+   4. components/components.css  元件基線（不碰邊界）
+   5. tokens/boundary.css        邊界行為
+
+   ⚠️ **「boundary.css 必須最後載入」是一個已查證為冗餘的主張。**
+      第一版我在這裡寫了「必須最後載入，否則規則還在 CSSOM 裡但不生效
+      （G-121 的形狀）」—— 聽起來很有道理，但**我沒查**。
+      實測（`python3 scripts/_tmp-gh-import-order.py`）：
+        boundary 的 16 個選擇器與 components(26) / layout(18)
+        **零交集** —— 沒有任何一個選擇器在兩邊寫同一個屬性。
+      ⇒ 把 boundary.css 移到最前面，`_gh-claims` 仍然 24/24 全綠，
+        而那**不是斷言不夠，是那條規則本來就沒有東西可以蓋**。
+
+   🔴 所以現在靠的是**結構性保證**而不是順序：
+      邊界屬性（overscroll-behavior / scrollbar-* / scroll-margin /
+      overflow-anchor）**只准出現在 boundary.css**。
+      這條由 `scripts/_gh-claims-2026-10-16.mjs` 的主張群 ⑥ 守著，
+      它是可驗的 —— 違反時會紅，順序卻不會。
+      ⚠️ 兩者的差別：順序是「希望不要被蓋掉」，
+         單一來源是「不可能被蓋掉」。
+
+   ⚠️ 本 bundle 的驗證腳本量的是 **computed 值 ＋ 該元素是否真的可捲**，
+      不是「規則是否存在」。見 scripts/_gh-claims-2026-10-16.mjs。
+   ══════════════════════════════════════════════════════════════ */
+
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("components/components.css");
+@import url("tokens/boundary.css");

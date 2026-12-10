@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typeset Flow — 元件庫</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .kit-sec {
+    margin-bottom: var(--tf-space-2xl);
+    padding-bottom: var(--tf-space-l);
+    border-bottom: var(--tf-rule-width) solid var(--tf-rule);
+  }
+  .kit-label {
+    font-family: var(--tf-font-sans);
+    font-size: var(--tf-size-tiny);
+    font-variant-caps: small-caps;
+    letter-spacing: 0.08em;
+    color: var(--tf-sidenote-ink);
+    display: block;
+    margin-bottom: var(--tf-space-3xs);
+  }
+  .kit-row {
+    display: flex;
+    gap: var(--tf-space-s);
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: var(--tf-space-xs);
+  }
+  .kit-swatches { display: flex; flex-wrap: wrap; gap: var(--tf-space-2xs); }
+  .kit-swatch {
+    width: 7.5rem;
+    border: var(--tf-rule-width) solid var(--tf-rule);
+  }
+  .kit-chip { height: 3.2rem; }
+  .kit-swatch p {
+    font-family: var(--tf-font-sans);
+    font-size: var(--tf-size-tiny);
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+    padding: 0.3em 0.45em;
+    text-indent: 0;
+    border-top: var(--tf-rule-width) solid var(--tf-rule);
+  }
+  .kit-compare {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--tf-space-xs);
+  }
+  .kit-compare > div {
+    border: var(--tf-rule-width) solid var(--tf-rule);
+    padding: var(--tf-space-2xs);
+  }
+  .kit-big { font-size: 2rem; line-height: 1.3; }
+</style>
+</head>
+<body>
+
+<div class="tf-page">
+
+  <header style="border-bottom:2px solid var(--tf-ink); margin-bottom:var(--tf-space-l); padding-bottom:var(--tf-space-2xs);">
+    <h1>Typeset Flow — 元件庫</h1>
+    <p class="tf-meta">拆解自 gwern.net · 擷取於 2026-09-20 · 風格分類 typeset-flow</p>
+  </header>
+
+  <main>
+
+    <!-- ============ OpenType 特性對照 ============ -->
+    <section class="kit-sec">
+      <h2>OpenType 特性對照</h2>
+      <p style="text-indent:0">
+        這一節是本 bundle 的核心。<strong>如果下面兩欄看起來一模一樣，
+        表示字型的排版特性沒生效</strong> ——
+        那正是 Google Fonts subset 會造成的靜默失效。
+      </p>
+
+      <div class="kit-compare">
+        <div>
+          <span class="kit-label">舊體數字 oldstyle-nums</span>
+          <div class="kit-big tf-nums-oldstyle">0123456789</div>
+          <p style="text-indent:0; font-size:var(--tf-size-tiny)">
+            高度參差，<span class="tf-nums-oldstyle">3</span>
+            <span class="tf-nums-oldstyle">4</span>
+            <span class="tf-nums-oldstyle">5</span>
+            <span class="tf-nums-oldstyle">7</span>
+            <span class="tf-nums-oldstyle">9</span> 有下伸部
+          </p>
+        </div>
+        <div>
+          <span class="kit-label">等高數字 lining-nums</span>
+          <div class="kit-big tf-nums-lining">0123456789</div>
+          <p style="text-indent:0; font-size:var(--tf-size-tiny)">
+            全部齊高，與大寫字母同高
+          </p>
+        </div>
+        <div>
+          <span class="kit-label">小型大寫 small-caps</span>
+          <div class="kit-big tf-smallcaps">Typeset Flow</div>
+          <p style="text-indent:0; font-size:var(--tf-size-tiny)">
+            筆畫粗細與小寫一致
+          </p>
+        </div>
+        <div>
+          <span class="kit-label">一般大寫（對照組）</span>
+          <div class="kit-big" style="text-transform:uppercase">Typeset Flow</div>
+          <p style="text-indent:0; font-size:var(--tf-size-tiny)">
+            縮放的大寫，筆畫偏細
+          </p>
+        </div>
+      </div>
+
+      <div class="kit-row" style="margin-top:var(--tf-space-xs)">
+        <div>
+          <span class="kit-label">連字 ligatures</span>
+          <span class="kit-big">fi fl ffi ffl</span>
+        </div>
+        <div>
+          <span class="kit-label">分數 diagonal-fractions</span>
+          <span class="kit-big tf-nums-frac">1/2 3/4 7/8</span>
+        </div>
+        <div>
+          <span class="kit-label">上下標 variant-position</span>
+          <span class="kit-big">H<sub>2</sub>O · x<sup>2</sup></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 字級尺標 ============ -->
+    <section class="kit-sec">
+      <h2>字級尺標</h2>
+      <p style="text-indent:0">
+        <span class="tf-nums-tabular">h1</span> 與正文為實測值
+        （<span class="tf-nums-tabular">30px</span> /
+        <span class="tf-nums-tabular">20px</span>），
+        <span class="tf-nums-tabular">h2</span>–<span class="tf-nums-tabular">h4</span>
+        為補值 —— 原站首頁只有兩級。
+      </p>
+      <h1 style="margin:var(--tf-space-2xs) 0">H1 標題 1436</h1>
+      <h2 style="margin:var(--tf-space-2xs) 0; border:none; padding:0">H2 章節標題</h2>
+      <h3 style="margin:var(--tf-space-2xs) 0">H3 小節標題</h3>
+      <h4 style="margin:var(--tf-space-2xs) 0">H4 段落標題</h4>
+      <p style="text-indent:0">正文 — Source Serif 4，20px，行高 1.6。</p>
+      <p class="tf-meta">Metadata — Source Sans 3，小型大寫，等寬數字 2026-09-20</p>
+    </section>
+
+    <!-- ============ 色票 ============ -->
+    <section class="kit-sec">
+      <h2>色票</h2>
+      <p style="text-indent:0">
+        原站 <span class="tf-nums-tabular">205</span> 個變數裡只有
+        <strong>一個</strong>非中性色。這份系統的識別度不在顏色上。
+      </p>
+      <div class="kit-swatches">
+        <div class="kit-swatch"><div class="kit-chip" style="background:#FFFFFF"></div><p>paper #FFFFFF</p></div>
+        <div class="kit-swatch"><div class="kit-chip" style="background:#F8F8F8"></div><p>tinted #F8F8F8</p></div>
+        <div class="kit-swatch"><div class="kit-chip" style="background:#E6E6E6"></div><p>tinted-2 #E6E6E6</p></div>
+        <div class="kit-swatch"><div class="kit-chip" style="background:#CCCCCC"></div><p>rule #CCCCCC</p></div>
+        <div class="kit-swatch"><div class="kit-chip" style="background:#666666"></div><p>visited #666666</p></div>
+        <div class="kit-swatch"><div class="kit-chip" style="background:#595959"></div><p>hover #595959</p></div>
+        <div class="kit-swatch"><div class="kit-chip" style="background:#333333"></div><p>link #333333</p></div>
+        <div class="kit-swatch"><div class="kit-chip" style="background:#000000"></div><p>ink #000000</p></div>
+        <div class="kit-swatch"><div class="kit-chip" style="background:#BF1722"></div><p>alert #BF1722</p></div>
+      </div>
+    </section>
+
+    <!-- ============ 按鈕 ============ -->
+    <section class="kit-sec">
+      <h2>按鈕與輸入</h2>
+      <div class="kit-row">
+        <button class="tf-btn">預設按鈕</button>
+        <button class="tf-btn tf-btn--primary">主要按鈕</button>
+        <a class="tf-btn" href="#">連結按鈕</a>
+        <button class="tf-btn tf-nums-tabular">1,048,576</button>
+      </div>
+      <div class="kit-row">
+        <input class="tf-input" type="text" placeholder="文字輸入">
+        <input class="tf-input tf-nums-tabular" type="text" value="2026-09-20">
+      </div>
+    </section>
+
+    <!-- ============ 引文與摘要 ============ -->
+    <section class="kit-sec">
+      <h2>引文、摘要、碼區</h2>
+
+      <blockquote>
+        <p>第一層引文。背景 tinted，左邊 3px 灰線。</p>
+        <blockquote>
+          <p>第二層引文自動加深一階 —— 原站的 level-one / level-two 做法。</p>
+        </blockquote>
+      </blockquote>
+
+      <div class="tf-abstract">
+        <p>摘要區。字級縮小、行高收緊、邊框比引文淡一階。
+        段落之間用空行而非縮排，因為摘要通常很短。</p>
+        <p>第二段。</p>
+      </div>
+
+      <pre><code>/* 碼區：連字關閉、ss01 帶斜槓的零 */
+const zero = 0;      // 0 vs O
+if (a !== b &amp;&amp; c === d) {
+  console.log(0xFF, 1_048_576);
+}</code></pre>
+
+      <p style="text-indent:0">
+        行內 <code>font-variant-numeric</code> 也是等寬字型，
+        並關閉連字讓 <code>!==</code> 保持三個獨立字元。
+      </p>
+    </section>
+
+    <!-- ============ 表格 ============ -->
+    <section class="kit-sec">
+      <h2>表格</h2>
+      <table>
+        <caption>表頭用小型大寫，數字欄靠右並使用等寬數字。</caption>
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th class="tf-num-col">數量</th>
+            <th class="tf-num-col">單價</th>
+            <th class="tf-num-col">小計</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Source Serif 4</td><td class="tf-num-col">2</td><td class="tf-num-col">244,392</td><td class="tf-num-col">451,160</td></tr>
+          <tr><td>Source Sans 3</td><td class="tf-num-col">2</td><td class="tf-num-col">104,840</td><td class="tf-num-col">190,964</td></tr>
+          <tr><td>IBM Plex Mono</td><td class="tf-num-col">3</td><td class="tf-num-col">20,452</td><td class="tf-num-col">64,432</td></tr>
+          <tr><td><strong>合計</strong></td><td class="tf-num-col"><strong>7</strong></td><td class="tf-num-col">—</td><td class="tf-num-col"><strong>706,556</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ============ 清單 ============ -->
+    <section class="kit-sec">
+      <h2>清單</h2>
+
+      <span class="kit-label">有序清單（等寬編號）</span>
+      <ol>
+        <li>第一項</li>
+        <li>第二項</li>
+        <li>第三項</li>
+      </ol>
+
+      <span class="kit-label">定義清單（小型大寫詞頭）</span>
+      <dl>
+        <dt>Oldstyle figures</dt>
+        <dd>舊體數字。高度參差，融進小寫字母的節奏，用於正文。</dd>
+        <dt>Tabular figures</dt>
+        <dd>等寬數字。每個字寬度一致，用於表格與數據。</dd>
+      </dl>
+
+      <span class="kit-label">多欄清單（每項要短）</span>
+      <ul class="tf-columns tf-columns--rule">
+        <li>Bringhurst</li>
+        <li>Tschichold</li>
+        <li>Warde</li>
+        <li>Morison</li>
+        <li>Gill</li>
+        <li>Zapf</li>
+        <li>Frutiger</li>
+        <li>Carter</li>
+      </ul>
+    </section>
+
+    <!-- ============ 目錄 ============ -->
+    <section class="kit-sec tf-clear">
+      <h2>目錄與側註</h2>
+      <div class="tf-prose tf-clear">
+        <nav class="tf-toc">
+          <ul>
+            <li><a href="#">第一章：字型的載入</a></li>
+            <li><a href="#">第二章：特性的驗證</a></li>
+            <li><a href="#">第三章：正文的流動</a></li>
+            <li><a href="#">第四章：紙上的樣子</a></li>
+          </ul>
+        </nav>
+        <aside class="tf-sidenote">
+          側註浮在版心外側，正文會繞著它流。
+          視窗小於 <span class="tf-nums-tabular">1180px</span> 時
+          自動變回正文內的區塊。
+        </aside>
+        <p>目錄 float 在左、側註 float 在右，正文在中間繼續流動。
+        這是 float 現在仍然不可替代的用途 —— grid 與 flex 都無法讓
+        文字繞著一個元素排列。</p>
+        <p>版心之外的空間不是「浪費掉的留白」，而是側註的欄位。
+        這是書籍的版面邏輯：正文有固定的行長，註解放在頁緣。</p>
+      </div>
+    </section>
+
+    <!-- ============ 旋鈕 ============ -->
+    <section class="kit-sec">
+      <h2>token 旋鈕</h2>
+      <p style="text-indent:0">
+        改下面任何一個變數，全站的排版行為會整批改變，不必碰選擇器。
+      </p>
+      <pre><code>--tf-numerals-body:  oldstyle-nums proportional-nums;
+--tf-caps-small:     small-caps;
+--tf-ligatures-text: common-ligatures contextual;
+--tf-text-indent:    1.75em;
+--tf-hyphenation:    auto;
+--tf-measure:        70ch;</code></pre>
+    </section>
+
+  </main>
+
+  <footer style="margin-top:var(--tf-space-2xl); padding-top:var(--tf-space-xs); border-top:var(--tf-rule-width) solid var(--tf-rule)">
+    <p class="tf-meta">Typeset Flow · 字型 SIL OFL 1.1 ·
+      驗證：scripts/verify-otf-features.py</p>
+  </footer>
+
+</div>
+
+</body>
+</html>

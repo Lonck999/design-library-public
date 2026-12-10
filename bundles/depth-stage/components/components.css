@@ -1,0 +1,182 @@
+/* Depth Stage — 元件
+ *
+ * 來源：animista.net 實測按鈕 6 個（captures/animista/computed.json）
+ *
+ * 🔴 已排除的第三方：`.cc-*` 是 cookieconsent 函式庫（被打包進原站
+ *    style.*.css，所以看起來像第一方）。interactionStates 40 條裡有 4 條
+ *    是它的，本 bundle 一條都不收（G-7）。
+ */
+
+/* ── 按鈕 ──
+ * 實測三種形狀，且它們**不是大中小**，是三個不同角色：
+ *   1. 方形小按鈕  radius 2px / 12~14px / uppercase / ls 1~1.2px
+ *   2. 圓形控制鈕  radius 50% / 42×42 或 108×108 / 純圖示
+ *   3. 深色次要鈕  bg #3E3E3E（Copy Class 實測）
+ * 🔴 原站按鈕 box-shadow 全部是 none —— 這個系統不用陰影做按鈕層級。
+ */
+/* 🔴 預設按鈕用 --ds-accent-strong 而不是原站的 --ds-accent：
+ *    原站按鈕是 12px 小字白字 on #FF6060，實測對比 2.96 ✗AA。
+ *    本 bundle 的按鈕就是 12px，若照抄原色，交付出去的每個按鈕都不達標
+ *    ——而 colors.css 自己寫著「#FF6060 僅限 ≥24px」，照抄等於自打嘴巴。
+ *    要原站那個顏色請用 .ds-btn--accent（見下），並自行確保字夠大。 */
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 var(--ds-space-lg);
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-accent-strong);
+  color: var(--ds-accent-on);
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-text-xs);
+  font-weight: var(--ds-weight-bold);
+  letter-spacing: var(--ds-ls-button);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background 0.12s ease-out;
+}
+.ds-btn:hover,
+.ds-btn:focus-visible { background: var(--ds-accent); }
+.ds-btn:active { transform: translateY(1px); }
+
+/* 原站的識別紅 —— ⚠ 白字實測 2.96，只在 ≥24px 或 ≥19px 粗體時可用。
+ * 小字請用預設的 .ds-btn。 */
+.ds-btn--accent { background: var(--ds-accent); }
+.ds-btn--accent:hover,
+.ds-btn--accent:focus-visible { background: var(--ds-accent-strong); }
+
+/* 次要：深色底（原站 Copy Class 實測 bg #3E3E3E / 白字 10.70 ✓AAA）*/
+.ds-btn--secondary { background: var(--ds-surface-deep); color: var(--ds-on-deep); }
+.ds-btn--secondary:hover,
+.ds-btn--secondary:focus-visible { background: var(--ds-surface-deep-2); }
+
+/* 圓形控制鈕（原站 Replay 42×42、分類鈕 108×108）*/
+.ds-btn--round {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: var(--ds-radius-pill);
+  font-size: var(--ds-text-base);
+  letter-spacing: normal;
+  text-transform: none;
+  transition: transform 0.15s;
+}
+.ds-btn--round:hover { transform: scale(1.08); }
+.ds-btn--round-lg { width: 108px; height: 108px; }
+
+.ds-btn:disabled,
+.ds-btn[aria-disabled="true"] {
+  background: var(--ds-surface-alt);
+  color: var(--ds-ink-faint);   /* ⚠ 4.06 —— disabled 本來就該弱，見 colors.css */
+  cursor: not-allowed;
+}
+
+/* ── 標籤（本系統的分層主力）──
+ * 🔴 全大寫 ＋ 字距 ＋ 小字：這是 animista 用來區分層級的手段，
+ *    而不是把字放大。實測 h4 12px / ls 1.44px / uppercase。 */
+.ds-label {
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-lh-tight);
+  letter-spacing: var(--ds-ls-label);
+  text-transform: uppercase;
+  color: var(--ds-ink);
+}
+.ds-label--mute { color: var(--ds-ink-mute); }
+
+/* 分區標題（原站 legend 實測 13px / ls 0.06em / 白底）*/
+.ds-legend {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: var(--ds-space-3xs) 0 8px;
+  background: var(--ds-surface);
+  color: var(--ds-ink-mute);
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-weight-bold);
+  line-height: 1;
+  letter-spacing: var(--ds-ls-legend);
+  text-align: left;
+  text-transform: uppercase;
+}
+
+/* ── 面板 ──
+ * 🔴 原站卡片樣本實測 0 個 —— 這個系統沒有「卡片」這個元件。
+ *    它的容器是**整片面板**（.frame / .anim-presentation），
+ *    靠底色階與滿版分割來分區，不是靠圓角方塊。
+ *    本 bundle 照實提供 panel 而非 card（G-7：不補原站沒有的東西）。 */
+.ds-panel {
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow-sm);
+  border-radius: var(--ds-radius-0);   /* 直角：實測 185 次 0px */
+  padding: var(--ds-space-xl);
+}
+.ds-panel--alt  { background: var(--ds-surface-alt); }
+/* 🔴 面板底是 --ds-surface(#DFDFDF) 時，連結要換色：
+ *    #C62828 on #DFDFDF 只有 4.22 ✗，#B71C1C 為 4.93 ✓AA。 */
+.ds-panel .ds-link,
+.ds-panel--alt .ds-link { color: var(--ds-link-on-surface); }
+/* Links on dark panels use --ds-on-deep (white on #3E3E3E = 10.70 AAA).
+   Do NOT use --ds-accent: #FF6060 on #3E3E3E measures 3.61, fails AA. */
+.ds-panel--deep .ds-link,
+.ds-nav-drawer .ds-link { color: var(--ds-on-deep); }
+.ds-panel--deep { background: var(--ds-surface-deep); color: var(--ds-on-deep); }
+
+/* ── 輸入框：原站用 inset 陰影做「凹下去」的內縮邊 ── */
+.ds-input {
+  width: 100%;
+  padding: var(--ds-space-sm) var(--ds-space-lg);
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-stage);
+  color: var(--ds-ink);
+  font-family: var(--ds-font-body);
+  font-size: var(--ds-text-base);
+  box-shadow: var(--ds-shadow-inset);
+}
+.ds-input:focus-visible {
+  outline: 2px solid var(--ds-ink);
+  outline-offset: 1px;
+}
+
+/* ── 連結（原站 link-back 的下劃線由 ::after 展開）── */
+.ds-link {
+  position: relative;
+  color: var(--ds-link);   /* 🔴 用 link 不用 accent：#FF6060 當文字色只有 2.96 */
+  text-decoration: none;
+}
+.ds-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.2s ease;
+}
+.ds-link:hover::after,
+.ds-link:focus-visible::after { transform: scaleX(1); }
+
+/* ── 焦點 ──
+ * ⚠ 原站把 a 的 outline 設成 0 且沒有替代焦點樣式（實測
+ *   `a, a:active, a:focus, a:hover, a:visited { outline-width: 0 }`）。
+ *   🔴 本 bundle **不照抄這一條** —— 那是無障礙缺陷，不是設計特徵。 */
+:where(.ds-btn, .ds-link):focus-visible {
+  outline: 2px solid var(--ds-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-btn,
+  .ds-btn--round,
+  .ds-link::after { transition: none; }
+  .ds-btn--round:hover { transform: none; }
+}

@@ -1,0 +1,17 @@
+/* ============================================================
+   Scroll Cinema
+   捲動驅動動畫的設計系統 —— 動態由「捲到哪裡」決定，不由「過了多久」決定。
+
+   拆解自 https://api.example.com/（2026-09-16 擷取）
+   風格分類：scroll-linked
+
+   匯入順序有意義：token → 版面 → 元件 → 動態。
+   動態層放最後，因為它覆蓋的是前面三層定義好的靜態樣態。
+   ============================================================ */
+
+@import url('tokens/colors.css');
+@import url('tokens/fonts.css');
+@import url('tokens/scale.css');
+@import url('components/layout.css');
+@import url('components/components.css');
+@import url('components/motion.css');

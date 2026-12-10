@@ -1,0 +1,36 @@
+/* ══════════════════════════════════════════════════════════════
+   Clamp Shelf — 間距、圓角、字級、🔴 行數
+   原站 token 逐字：--space-N（rem，N＝px 數）、--body-*-font-size（clamp 流體）、--body-*-line-height。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  /* 間距：原站 --space-4 … --space-96，名字就是 px 數 */
+  --cs-space-4: .25rem;  --cs-space-8: .5rem;  --cs-space-12: .75rem; --cs-space-16: 1rem;
+  --cs-space-24: 1.5rem; --cs-space-32: 2rem;  --cs-space-48: 3rem;   --cs-space-64: 4rem;
+
+  /* 圓角：按鈕 8（--border-radius-base）、卡片 15（draft cards 實測 15px）、膠囊 9999 */
+  --cs-radius-sm: 6px; --cs-radius: 8px; --cs-radius-card: 15px; --cs-radius-full: 9999px;
+
+  /* 字級：原站 body-* 四階逐字（含 clamp 流體）＋ letter-spacing */
+  --cs-body-base-font-size: clamp(1.0625rem, 1.0156rem + .1563vw, 1.125rem);
+  --cs-body-base-line-height: 1.75;  --cs-body-base-letter-spacing: .005em;
+  --cs-body-sm-font-size: clamp(.9688rem, .9453rem + .0781vw, 1rem);
+  --cs-body-sm-line-height: 1.6;     --cs-body-sm-letter-spacing: .01em;
+  --cs-body-xs-font-size: clamp(.875rem, .8516rem + .0781vw, .9063rem);
+  --cs-body-xs-line-height: 1.5;     --cs-body-xs-letter-spacing: .0125em;
+  --cs-body-2xs-font-size: .75rem;
+  --cs-body-2xs-line-height: 1.5;    --cs-body-2xs-letter-spacing: .025em;
+
+  /* 字型：原站 Inter／Graphik 自家托管、Graphik 是商用字型 ⇒ 不內嵌（.no-webfonts），
+     用原站堆疊自己寫的退路 "Helvetica Neue", Helvetica, Arial */
+  --cs-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* ══ 🔴 本份識別度：行數是 token，不是散落在元件裡的 2／3／4 ══
+     原站 9 條多行規則裡有 2 條已經這樣寫（._highlightedExcerpt { --lines: 5 }、
+     ._FeatureCard { --line-clamp-count: 4 } h3 { --line-clamp-count: 1 }），
+     其餘 7 條是寫死的 -webkit-line-clamp: 2／3。本份全部收斂成「內容角色 → 行數」： */
+  --cs-lines-label:   1;  /* 卡片標題、選單項、任務名稱 —— 讀者靠它辨認，一行就夠 */
+  --cs-lines-blurb:   2;  /* 整合工具說明、部落格摘要 —— 卡片並排時要等高 */
+  --cs-lines-summary: 3;  /* 範本描述、設定步驟說明 */
+  --cs-lines-feature: 4;  /* 功能卡內文（原站 --line-clamp-count: 4 逐字）*/
+  --cs-lines-excerpt: 5;  /* 文章節錄，附「展開」（原站 --lines: 5 逐字）*/
+}

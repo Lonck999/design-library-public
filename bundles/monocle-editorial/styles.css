@@ -1,0 +1,57 @@
+/**
+ * Monocle Editorial — Design System
+ * 
+ * 統一入口，順序固定：字型 → 色彩 → 字級 → 間距 → 動畫
+ */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/typography.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/motion.css');
+
+/* 基礎重設 */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+}
+
+/* 連結基礎樣式 */
+a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  transition: color var(--motion-duration-fast) var(--motion-ease-default);
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+/* 焦點樣式 */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* 圖片 */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}

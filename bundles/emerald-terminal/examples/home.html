@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- ⚠ 刻意不寫 data-theme：讓 CSS 的 prefers-color-scheme 決定初始主題。
+     寫死 data-theme="dark" 會讓系統偏好淺色的使用者永遠看不到淺色版。 -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emerald Terminal — 首頁範例</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .hero { padding: var(--space-4xl) 0 var(--space-3xl); }
+  .hero-grid { display: grid; gap: var(--space-xxl); align-items: start; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.1fr 1fr; } }
+  .hero h1 { margin-bottom: var(--space-lg); }
+  .logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg);
+    padding: var(--space-xl) 0; color: var(--color-ink-3);
+    font-family: var(--font-display); font-weight: 600; }
+  @media (min-width: 768px) { .logos { grid-template-columns: repeat(6, 1fr); } }
+</style>
+</head>
+<body>
+<a class="ds-skip" href="#main">跳至主要內容</a>
+<div id="topbar"></div>
+
+<main id="main">
+  <section class="hero ds-container">
+    <div class="hero-grid">
+      <div>
+        <div id="hero-title"></div>
+        <div class="ds-row" id="hero-cta"></div>
+      </div>
+      <p class="ds-lead">
+        Start your project with a Postgres database.<br>
+        Add Authentication, Data APIs, Edge Functions,<br>
+        Realtime Data, Storage, and Vector embeddings.
+      </p>
+    </div>
+  </section>
+
+  <section class="ds-container">
+    <p class="ds-small">Trusted by fast-growing companies worldwide</p>
+    <div class="logos">
+      <span>Lovable</span><span>mozilla</span><span>pwc</span>
+      <span>Figma</span><span>bolt</span><span>GitHub</span>
+    </div>
+  </section>
+
+  <section class="ds-section ds-container">
+    <div id="feat-title"></div>
+    <div class="ds-cards" id="features" style="margin-top:var(--space-xl)"></div>
+  </section>
+
+  <section class="ds-section ds-container">
+    <div id="code-title"></div>
+    <div id="code" style="margin-top:var(--space-xl)"></div>
+  </section>
+</main>
+
+<div id="footer"></div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var E = EmeraldTerminal, $ = function (s) { return document.querySelector(s); };
+
+  $('#topbar').innerHTML = E.Topbar({
+    brand: 'emerald',
+    links: [{ text: 'Product', href: '#' }, { text: 'Developers', href: '#' },
+            { text: 'Pricing', href: '#' }, { text: 'Docs', href: '#' }],
+    action: { text: 'Start your project', href: '#' }
+  });
+
+  document.body.insertAdjacentHTML('beforeend',
+    E.ThemeToggle({ className: 'et-theme-toggle--fixed' }));
+
+  $('#hero-title').innerHTML = E.Headline({
+    level: 1, lead: 'Build in a weekend', main: 'Scale to millions', variant: 'brand'
+  });
+  $('#hero-cta').innerHTML =
+    E.Button({ label: 'Start your project', variant: 'primary', href: '#' }) +
+    E.Button({ label: 'Request a demo', href: '#' });
+
+  $('#feat-title').innerHTML = E.Headline({
+    level: 2, lead: 'Use one or all.', main: 'Best of breed products. Integrated as a platform.'
+  });
+
+  $('#features').innerHTML = [
+    { title: 'Postgres Database', body: '每個專案都是一個完整的 Postgres 資料庫，世界上最受信任的關聯式資料庫。', tag: 'Database' },
+    { title: 'Authentication', body: '加上註冊與登入，用 Row Level Security 保護你的資料。', tag: 'Auth' },
+    { title: 'Edge Functions', body: '寫自訂邏輯，不用部署也不用擴充伺服器。', tag: 'Compute', tagVariant: 'brand' },
+    { title: 'Realtime', body: '用資料同步建立多人協作體驗。', tag: 'Sync' },
+    { title: 'Storage', body: '儲存、整理並提供任何大小的檔案，從影片到圖片。', tag: 'Files' },
+    { title: 'Vector', body: '整合你慣用的 ML 模型，儲存、索引與搜尋向量嵌入。', tag: 'AI', tagVariant: 'brand' }
+  ].map(function (c) { return E.Card(c); }).join('');
+
+  $('#code-title').innerHTML = E.Headline({
+    level: 2, lead: 'Use any framework.', main: 'Ship in minutes, not months.'
+  });
+
+  $('#code').innerHTML = E.CodeBlock({
+    code: "import { createClient } from '@supabase/supabase-js'\n\n// 建立連線\nconst db = createClient(URL, ANON_KEY)\n\n// 讀取一張表\nconst { data, error } = await db\n  .from('todos')\n  .select('id, title, done')\n  .eq('done', false)",
+    tokens: [
+      { text: 'import', type: 'keyword' }, { text: 'const', type: 'keyword' },
+      { text: 'await', type: 'keyword' },
+      { text: "'@supabase/supabase-js'", type: 'string' },
+      { text: "'todos'", type: 'string' }, { text: "'id, title, done'", type: 'string' },
+      { text: "'done'", type: 'string' },
+      { text: 'createClient', type: 'fn' },
+      { text: '// 建立連線', type: 'comment' }, { text: '// 讀取一張表', type: 'comment' }
+    ]
+  });
+
+  $('#footer').innerHTML = E.Footer({ text: 'Emerald Terminal — 拆解自 supabase.com（2026-08-22）' });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+/* ==========================================================
+   Oat Punk — Typography
+
+   ⚠ 字重永遠 400。
+
+     Archivo Black 本身就是超粗體。再加 font-weight: 700
+     瀏覽器會合成假粗體，邊緣糊掉。
+     粗細對比靠「換字體」（Archivo Black ↔ Archivo），不靠字重。
+
+   ⚠ 標籤與導覽用全大寫 + 字距放寬。
+
+     像商品包裝上的標示，不像網站導覽。這是這套系統
+     「把包裝盒搬到網頁上」的直接體現。
+   ========================================================== */
+
+:root {
+  /* ---------- 字級 ----------
+     原站實測（capture 的 `字級實測`，1440px 視窗）：
+       h1     29.8947px / lh 29.8947px（= 1.0）/ uppercase
+       h2     16px / lh 19.2px（= 1.2）/ uppercase
+       a      16px / lh 19.2px / uppercase
+       button 16px / lh 19.2px / uppercase
+       li     16px / lh 19.2px / uppercase
+       body   16px / lh 20.8px（= 1.3）/ **none**（唯一不大寫的）
+
+     ⚠ 兩件事值得注意：
+       1. **除了 body，全部 uppercase。** 連 `li` 和 `a` 都是。
+          這不是「標籤才大寫」，是整個介面層都大寫。
+       2. **h2 跟內文同為 16px。** 原站的 h2 靠「大寫 + 字體」分層，
+          不靠字級 —— 字級階層比看起來扁平得多。
+
+     ⚠ 但 probe-pages 掃五個頁面量到的 h2 是 **27px**，
+       跟 capture 的 16px 不同。兩者不衝突：
+       capture 取的是「文件裡第一個 h2」，probe-pages 取的是
+       頁面主要區塊的 h2。**原站的 h2 有兩種用法。**
+       本 bundle 的 --text-h2: 24px 落在兩者之間，是折衷值，不是實測值。
+
+     ⚠ h1 的 line-height 是 1.0（= 字級本身）。
+       Archivo Black 這種超粗字配 1.0 行高才有「海報標題」的密度感，
+       用 1.2 會鬆掉。 */
+  --text-display: 48px; --text-display-lh: 1;
+  --text-h1: 30px;  --text-h1-lh: 1;      /* 原站 29.8947px / lh 1.0，取整 */
+  --text-h2: 24px;  --text-h2-lh: 1.1;    /* ⚠ 折衷值，見上方說明 */
+  --text-h3: 20px;  --text-h3-lh: 1.2;
+
+  --text-lg:   19px; --text-lg-lh: 1.4;   /* 原站按鈕 19.4737px */
+  --text-body: 16px; --text-body-lh: 1.4; /* 原站 16px / lh 20.8px = 1.3 */
+  --text-sm:   14px; --text-sm-lh: 1.4;
+  --text-xs:   12px; --text-xs-lh: 1.3;
+
+  --text-ui:   19px;   /* 按鈕。原站實測 19.4737px（tertiary 與 Show more 兩顆） */
+  --text-nav:  16px;   /* 導覽。原站實測 16px（NavigationLink） */
+
+  /* 原站實測的行高，供需要精確對齊時使用 */
+  --site-lh-tight:  1.2;   /* 19.2 / 16 —— h2 / a / button / li */
+  --site-lh-body:   1.3;   /* 20.8 / 16 —— body。原站 --line-height-regular 也是 1.3 */
+
+  /* ⚠ 全大寫的字距一定要放寬，否則字會擠在一起。
+     ⚠ 原站實測 letterSpacing 全部是 `normal`（0）——
+        這 .06em 是本 bundle 補的。原站用的是 Margo Pro，
+        那支字本身的字腔就夠開；換成 Archivo 之後不補字距會擠。 */
+  --tracking-caps: .06em;
+}
+
+h1, .ds-h1, h2, .ds-h2, h3, .ds-h3, .ds-display {
+  font-family: var(--font-display);
+  font-weight: 400;              /* ⚠ 不是 700 */
+  color: var(--color-ink);
+}
+
+.ds-display { font-size: var(--text-display); line-height: var(--text-display-lh);
+  margin: 0 0 var(--space-lg); }
+h1, .ds-h1 { font-size: var(--text-h1); line-height: var(--text-h1-lh);
+  margin: 0 0 var(--space-md); }
+h2, .ds-h2 { font-size: var(--text-h2); line-height: var(--text-h2-lh);
+  margin: 0 0 var(--space-sm); }
+h3, .ds-h3 { font-size: var(--text-h3); line-height: var(--text-h3-lh);
+  margin: 0 0 var(--space-xs); }
+
+h4, .ds-h4 {
+  /* h4 換回內文字體 —— 這裡是「標題」與「內容」的分界 */
+  font-family: var(--font-body);
+  font-size: var(--text-body); font-weight: 600;
+  text-transform: uppercase; letter-spacing: var(--tracking-caps);
+  color: var(--color-ink); margin: 0 0 var(--space-xs);
+}
+
+p { margin: 0 0 var(--space-md); }
+.ds-lead  { font-size: var(--text-lg); line-height: var(--text-lg-lh); color: var(--color-ink); }
+.ds-copy  { font-size: var(--text-body); line-height: var(--text-body-lh); color: var(--color-ink); }
+.ds-small { font-size: var(--text-sm); line-height: var(--text-sm-lh); color: var(--color-ink-2); }
+
+/* 商品標籤式的全大寫小字 */
+.ds-caps {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--color-ink-2);
+}
+
+a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+/* ⚠ 連結 hover 不換色 —— 這套系統只有黑白，
+   換色會引入第三個結構色。改成加粗底線。 */
+a:hover { text-decoration-thickness: 4px; }
+
+code, kbd, samp { font-family: var(--font-mono); font-size: .92em; }
+
+/* ==========================================================
+   原站唯一的實測換版斷點：768px 交界，h1 28px → 32px
+   （probe-responsive：767px 與 768px 前後 1px 都量到變化）
+
+   ⚠ 必須放在這支檔案的**最後面**。
+      styles.css 的 import 順序是 spacing → typography，
+      如果寫在 spacing.css 裡，會被 typography 的 `:root` 蓋掉。
+      這是 KNOWN-ISSUES #13 的變形：不是選擇器特異性打架，
+      是**同特異性下的載入順序**。
+
+   ⚠ 這裡用 --text-h1（原站的 h1）。
+      本 bundle 的 --text-display 另有一套縮放，在 components.css 的
+      640px 區塊，兩者刻意不同 —— 見 spacing.css 的斷點說明。
+   ========================================================== */
+@media (max-width: 767px) {
+  :root { --text-h1: 28px; }   /* 原站實測值 */
+}

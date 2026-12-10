@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transit Sequence — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .kit-section { margin-block: 4rem; }
+  .kit-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .kit-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
+  .kit-swatch { border-radius: var(--ts-radius-sm); padding: 1rem; border: 1px solid var(--ts-hairline); }
+  .kit-swatch code { font-size: .75rem; display: block; margin-top: .5rem; }
+  .kit-scale-bar { background: var(--ts-ink); height: 12px; border-radius: 2px; }
+  table.kit { width: 100%; font-size: .9rem; }
+</style>
+</head>
+<body>
+<div class="ts-content">
+
+  <header class="ts-header">
+    <div class="ts-title">
+      <a class="ts-site-title" href="./home.html">Transit&nbsp;Sequence</a>
+    </div>
+  </header>
+
+  <h1>UI Kit</h1>
+  <p class="ts-meta">所有數值皆為 chriscoyier.net 實測（擷取 2026-09-25）</p>
+
+  <!-- ================= 字級 ================= -->
+  <section class="kit-section">
+    <h2>字級與字族</h2>
+    <p>
+      三組字族各有分工：<strong>DM Sans</strong>（內文與 UI，152 處）、
+      <strong>Instrument Serif</strong>（只有標題，6 處）、
+      <strong>Times New Roman</strong>（只有頁尾法務區塊，7 處）。
+    </p>
+    <div style="font-size:4rem;font-family:var(--ts-font-serif);line-height:1.1;letter-spacing:var(--ts-ls-title)">h1 · 4rem</div>
+    <div style="font-size:2.5rem;font-family:var(--ts-font-serif);line-height:1.1;letter-spacing:var(--ts-ls-title)">h2 · 2.5rem</div>
+    <div style="font-size:2rem;font-family:var(--ts-font-serif);line-height:1.1">h3 · 2rem</div>
+    <div style="font-size:1.5rem;font-family:var(--ts-font-serif);line-height:1.1">h4 · 1.5rem</div>
+    <p>內文 1rem／行高 1.5。標題行高是 1.1 —— 這個差距是這個站排版的性格。</p>
+    <p class="ts-meta">meta 標籤 · 0.8rem · 大寫 · 字距 0.2rem</p>
+    <p class="ts-legal">法務區塊用系統襯線字，刻意與其他內容切開。</p>
+  </section>
+
+  <!-- ================= 色票 ================= -->
+  <section class="kit-section">
+    <h2>色票</h2>
+    <p>
+      🔴 原站 72 個 CSS 變數裡只有 8 個是第一方的，
+      其餘 64 個是 WordPress 核心的 <code>--wp--preset--*</code>。
+      本系統只收那 8 個。
+    </p>
+    <div class="kit-swatches">
+      <div class="kit-swatch" style="background:var(--ts-surface)">
+        卡片底<code>--ts-surface</code></div>
+      <div class="kit-swatch" style="background:var(--ts-page-warm)">
+        頁頂暖帶<code>--ts-page-warm</code></div>
+      <div class="kit-swatch" style="background:var(--ts-accent);color:#000">
+        原站 accent<code>--ts-accent</code></div>
+      <div class="kit-swatch" style="background:var(--ts-focus);color:#000">
+        焦點環（調過）<code>--ts-focus</code></div>
+      <div class="kit-swatch" style="background:var(--ts-code-1);color:#000">
+        code-1<code>#ffb100</code></div>
+      <div class="kit-swatch" style="background:var(--ts-code-2);color:#000">
+        code-2<code>#a4bb98</code></div>
+      <div class="kit-swatch" style="background:var(--ts-code-3);color:#000">
+        code-3<code>#fbc254</code></div>
+      <div class="kit-swatch" style="background:var(--ts-code-4);color:#000">
+        code-4<code>#fe7032</code></div>
+    </div>
+    <p style="margin-top:1rem">
+      連結色：<a href="#">這是一個連結</a>。
+      原站的 <code>oklch(0.68 0.17 228)</code> 在淺色主題下只有 2.30 對比（需 4.5），
+      本系統把<strong>淺色主題</strong>的明度降到 0.493（色相與彩度不動）。
+      深色主題維持原值。
+    </p>
+  </section>
+
+  <!-- ================= 間距 ================= -->
+  <section class="kit-section">
+    <h2>間距尺標</h2>
+    <p>基數 8（信心 0.78）。小數階是 rem×0.1 的產物，刻意不進位。</p>
+    <table class="kit">
+      <tr><td>--ts-space-3xs</td><td>4.8px</td><td><div class="kit-scale-bar" style="width:4.8px"></div></td></tr>
+      <tr><td>--ts-space-2xs</td><td>5.6px</td><td><div class="kit-scale-bar" style="width:5.6px"></div></td></tr>
+      <tr><td>--ts-space-xs</td><td>6.4px</td><td><div class="kit-scale-bar" style="width:6.4px"></div></td></tr>
+      <tr><td>--ts-space-sm</td><td>7.2px</td><td><div class="kit-scale-bar" style="width:7.2px"></div></td></tr>
+      <tr><td>--ts-space-md</td><td>8px</td><td><div class="kit-scale-bar" style="width:8px"></div></td></tr>
+      <tr><td>--ts-space-lg</td><td>12px</td><td><div class="kit-scale-bar" style="width:12px"></div></td></tr>
+      <tr><td>--ts-space-xl</td><td>16px</td><td><div class="kit-scale-bar" style="width:16px"></div></td></tr>
+      <tr><td>--ts-space-2xl</td><td>19.2px</td><td><div class="kit-scale-bar" style="width:19.2px"></div></td></tr>
+      <tr><td>--ts-space-3xl</td><td>32px</td><td><div class="kit-scale-bar" style="width:32px"></div></td></tr>
+    </table>
+  </section>
+
+  <!-- ================= 轉場尺標 ================= -->
+  <section class="kit-section">
+    <h2>轉場節奏</h2>
+    <p>
+      🔴 時間長短對應<strong>移動距離</strong>，不是重要性。
+      照抄數字而不照抄這個關係的話，轉場會變成「每個都 0.3s」的平均值。
+    </p>
+    <table class="kit">
+      <tr><th>token</th><th>值</th><th>用在哪</th></tr>
+      <tr><td>--ts-dur-press</td><td>0.1s</td><td>按鈕按壓（只動 3%）</td></tr>
+      <tr><td>--ts-dur-tap</td><td>0.15s</td><td>標題縮放</td></tr>
+      <tr><td>--ts-dur-tint</td><td>0.35s</td><td>濾鏡／底色</td></tr>
+      <tr><td>--ts-dur-morph</td><td>0.45s</td><td>🔴 跨文件：站名變形（移動半個螢幕）</td></tr>
+      <tr><td>--ts-dur-reflow</td><td>0.65s</td><td>🔴 跨文件：整片格線重排</td></tr>
+      <tr><td>--ts-dur-drift</td><td>0.8s</td><td>捲動進場</td></tr>
+    </table>
+  </section>
+
+  <!-- ================= 元件 ================= -->
+  <section class="kit-section">
+    <h2>按鈕</h2>
+    <div class="kit-row">
+      <button class="ts-button">一般按鈕</button>
+      <a class="ts-button" href="#">連結型</a>
+      <div class="ts-split">
+        <button type="button" class="ts-button ts-split__main">分裂按鈕</button>
+        <button type="button" class="ts-button ts-split__toggle"
+                popovertarget="kit-menu" aria-haspopup="menu" aria-label="更多">▾</button>
+        <div popover id="kit-menu" role="menu" class="ts-split__menu">
+          <button class="ts-split__item" role="menuitem" type="button">選項一</button>
+          <button class="ts-split__item" role="menuitem" type="button">選項二</button>
+        </div>
+      </div>
+    </div>
+    <p>按住看看：hover <code>scaleY(0.9)</code>、active <code>scaleY(0.85)</code>，原點在底部。顏色不變。</p>
+  </section>
+
+  <section class="kit-section">
+    <h2>卡片</h2>
+    <div class="ts-grid">
+      <article class="ts-cell">
+        <p class="ts-meta">meta</p>
+        <h2>標準卡片</h2>
+        <p>padding 32px 四邊等距，radius 6.4px，兩層陰影。</p>
+      </article>
+      <article class="ts-cell">
+        <h2>巢狀</h2>
+        <p>裡面再放一張：</p>
+        <article class="ts-cell"><p>陰影較淺、內距較小。</p></article>
+      </article>
+    </div>
+  </section>
+
+  <section class="kit-section">
+    <h2>引文</h2>
+    <blockquote class="ts-quote">
+      <p>等寬字、0.8rem、font-variation-settings "wght" 300。角色是「原文照錄」。</p>
+      <cite>出處行用 "wght" 700, "slnt" -1</cite>
+    </blockquote>
+  </section>
+
+  <section class="kit-section">
+    <h2>搜尋框</h2>
+    <search class="ts-search">
+      <label class="ts-visually-hidden" for="kit-search">搜尋</label>
+      <input class="ts-search__input" id="kit-search" type="search" placeholder="點一下">
+      <button class="ts-search__icon" type="submit" aria-label="搜尋">&#128269;</button>
+    </search>
+  </section>
+
+  <section class="kit-section">
+    <h2>對話框</h2>
+    <button class="ts-button" data-ts-dialog="kit-dialog">開啟對話框</button>
+    <dialog class="ts-dialog" id="kit-dialog">
+      <h2 class="ts-dialog__title">原生 dialog</h2>
+      <button class="ts-dialog__close" type="button" aria-label="關閉" data-ts-close>&#10005;</button>
+      <p>
+        用 <code>transition-behavior: allow-discrete</code> ＋
+        <code>@starting-style</code>，所以它是淡入不是瞬間出現。
+        背景有 4px 模糊。
+      </p>
+    </dialog>
+  </section>
+
+  <section class="kit-section">
+    <h2>程式碼</h2>
+    <pre>@view-transition {
+  navigation: auto;
+}
+
+.ts-site-title {
+  view-transition-name: ts-site-title;
+}</pre>
+    <p>程式碼區塊在<strong>兩個主題下都是黑底</strong> —— 它被當成另一個媒介。</p>
+  </section>
+
+  <footer class="ts-footer">
+    <p class="ts-legal">
+      Transit Sequence｜拆解自 chriscoyier.net，擷取 2026-09-25。
+    </p>
+  </footer>
+
+</div>
+<script src="../components/components.bundle.js"></script>
+<script>TransitSequence.enhance();</script>
+</body>
+</html>

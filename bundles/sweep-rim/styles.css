@@ -1,0 +1,18 @@
+/* ══════════════════════════════════════════════════════════════
+   Sweep Rim — 單一入口
+   拆解自 sentry.io（Sentry 首頁），擷取 2026-12-05（深色；原站只有深色頁，淺色表面來自下拉面板與 *-light 變體）。
+   風格分類 mask-ringed —— 第 2 份（滿額 2/2）。capture slug sentry-ring。
+
+   > 環與掃入讀同一組顏料 token；顏料是「語意角色」（near／far），由所在表面指派。
+   > hover 時環淡出、另一個角色的顏料從左掃入。全 bundle 只有一條挖空遮罩宣告。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/fonts.css    Rubik（OFL，內嵌可變字型）
+   2. tokens/roles.css    原站 :root 色票（逐字）、表面的底／字色
+   3. tokens/rim.css      ★ 顏料色標、表面→角色指派、唯一一條挖空遮罩、掃入、變體
+   4. components/site.css 頁首、下拉面板、hero、角色表、卡片、換表面示範、頁尾
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/fonts.css");
+@import url("tokens/roles.css");
+@import url("tokens/rim.css");
+@import url("components/site.css");

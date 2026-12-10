@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay Passage — 內頁</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<a class="rp-skip" href="#main">跳至內容</a>
+
+<header class="rp-header">
+  <div class="rp-header-left">
+    <a class="rp-brand" href="./home.html">Relay&nbsp;Passage</a>
+  </div>
+  <div class="rp-header-right">
+    <input class="rp-search" type="search" placeholder="搜尋…" aria-label="搜尋">
+    <nav class="rp-nav" aria-label="主導覽">
+      <a href="./home.html">首頁</a>
+      <a href="./article.html">文章</a>
+      <a href="./ui-kit.html">元件</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="rp-post">
+
+  <!-- 🔴 這兩個元素帶著與首頁第一張卡片**相同的 slug**。
+       名字由 RelayPassage.names('relay-passage-demo') 產生：
+         relay-passage-demo-img    ← 掛在下面那張圖上
+         relay-passage-demo-title  ← 掛在下面那個 h1 上
+       首頁那張卡片上也是這兩個名字，所以瀏覽器知道它們是同一個東西。
+
+       ⚠ 原站的做法是把 name 直接寫在 inline style
+         （style="view-transition-name: contrast-color-img"），
+         因為值來自模板變數。本 bundle 改用 data-rp-slug + JS 掛上，
+         好處是名字規則只有一份（見 components.bundle.js 的 names()）——
+         兩邊各寫一次字串拼接早晚會不一致，而不一致的症狀是
+         「轉場就是沒發生」，沒有任何錯誤訊息。 -->
+
+  <figure class="rp-post-figure" data-rp-slug="relay-passage-demo">
+    <img src="../assets/demo-thumb.svg" alt="">
+  </figure>
+
+  <h1 class="rp-post-headline" data-rp-slug="relay-passage-demo">
+    清單上的那一則，就是內頁的標題本身
+  </h1>
+
+  <p>
+    <time class="rp-card-date" datetime="2026-09-26">2026 年 9 月 26 日</time>
+    <span class="rp-tag">view-transitioned</span>
+  </p>
+
+  <p>
+    這一份與同分類的第一份（Transit Sequence）講的不是同一件事。
+    那一份讓<strong>每一頁都有的東西</strong>在頁間移動 —— 站名、頁首按鈕。
+    這一份讓<strong>清單裡的一項</strong>與它點進去的那一頁互為同一個物件。
+  </p>
+
+  <h2>差別在生命週期，不在風格</h2>
+
+  <p>
+    框架元素每一頁都存在，所以名字可以寫死在 CSS 裡。
+    內容項目不是 —— 首頁上有幾則、分別是哪幾則，都由資料決定。
+    所以名字必須由資料生成，而這件事會連帶決定三件事：
+  </p>
+
+  <ul>
+    <li>名字只能寫在 inline style（CSS 裡寫不出動態值）</li>
+    <li>轉場參數只能靠 <code>view-transition-class</code> 分類套用</li>
+    <li>清單頁與內頁必須共用同一套名字規則，否則靜默失效</li>
+  </ul>
+
+  <h2>三個機制，都不會報錯</h2>
+
+  <p>
+    第一是開關 <code>@view-transition { navigation: auto }</code>。
+    沒有它，下面全部不會發生 —— 而且不會報錯，只是安靜地變回普通換頁。
+  </p>
+
+  <pre><code>@media not (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: auto;
+  }
+}</code></pre>
+
+  <p>
+    第二是 <code>view-transition-name</code>，給元素一個跨頁身分。
+    <strong>同一頁內必須唯一</strong> —— 撞名的話整個轉場被放棄，同樣靜默。
+    而且必須兩頁都有同一個名字才配得起來；只有一邊有的會被當成新增或移除。
+  </p>
+
+  <p>
+    第三是「形狀會變的用變形、只有位置變的保留淡化」。
+    這張頭圖從 180×161 變成滿版，長寬比與尺寸都變，
+    所以要關掉預設的交叉淡化（<code>animation: none</code>），
+    讓它是一張圖在長大，不是兩張圖互換。
+  </p>
+
+  <h2>一個容易寫錯的細節</h2>
+
+  <p>
+    文字在變形時基線會漂。兩張快照是點陣圖，拉伸時若對齊中心，
+    讀者會看到字先往上飄再落下。這裡用
+    <code>object-position: left top</code> 讓兩張快照始終貼齊左上角，
+    於是第一個字的位置是連續的。
+  </p>
+
+  <p>
+    ⚠ Transit Sequence 用的是 <code>left bottom</code> ——
+    那裡是單行站名，基線在底部；這裡是可能換行的標題，第一行的頂才是錨點。
+    <strong>同一個機制，錨點不同。</strong>
+  </p>
+
+  <p><a href="./home.html">← 回首頁（再看一次轉場，這次是反方向）</a></p>
+
+</main>
+
+<footer class="rp-footer">
+  <p>Relay Passage — 拆解自 una.im，擷取 2026-09-26</p>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

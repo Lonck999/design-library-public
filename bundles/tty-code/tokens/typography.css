@@ -1,0 +1,138 @@
+/* ========================================
+   TTY Code — 字型排版
+   ========================================
+   
+   原站實測：
+   - 字體全部是 Geist Mono（等寬）
+   - 基礎字級：16px
+   - 行高：1.5（24px）或特殊用途的 40px
+   - 字距：-0.32px 到 -0.15px（微緊縮）
+   
+   這套系統沒有「標題大小」的概念。
+   所有文字都是同一個尺寸，用「粗細」和「顏色」區分層級。
+   這是 terminal 的核心特徵：固定寬度、固定行高、對齊的行號。
+*/
+
+:root {
+  /* 基礎字級 */
+  --text-base: 16px;
+  --text-sm: 14px;
+  --text-xs: 12px;
+  
+  /* 行高（terminal 風格通常比較寬鬆，方便閱讀長輸出） */
+  --leading-normal: 1.6;
+  --leading-tight: 1.4;
+  --leading-code: 1.5;  /* 程式碼專用 */
+  
+  /* 字距（等寬字通常不需要調整，但原站有微調） */
+  --tracking-normal: -0.02em;
+  --tracking-tight: -0.01em;
+  
+  /* 字重 */
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+}
+
+/* 基礎排版 */
+body {
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-normal);
+  font-weight: var(--weight-normal);
+  color: var(--color-ink);
+  background: var(--color-bg);
+  
+  /* 關閉文字渲染的抗鋸齒，讓等寬字更銳利 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* 標題：同樣大小，用粗細區分 */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  font-weight: var(--weight-medium);
+  color: var(--color-ink);
+  margin: 0;
+}
+
+/* 如果真的需要「大標題」，用這個
+   但這不是 terminal 風格的常態 */
+.tc-display {
+  font-size: 24px;
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+}
+
+/* 程式碼區塊 */
+code, pre, kbd, samp {
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  line-height: var(--leading-code);
+}
+
+pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-x: auto;
+}
+
+/* 行號樣式 */
+.tc-line-number {
+  color: var(--color-line-number);
+  user-select: none;
+  text-align: right;
+  padding-right: 1rem;
+  min-width: 2.5rem;
+  display: inline-block;
+}
+
+/* 註解樣式（以 # 開頭的文字） */
+.tc-comment {
+  color: var(--color-ink-muted);
+}
+
+/* 命令樣式（粗體白色） */
+.tc-command {
+  color: var(--color-ink);
+  font-weight: var(--weight-medium);
+}
+
+/* 連結 */
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* 小字 */
+small, .tc-small {
+  font-size: var(--text-sm);
+}
+
+/* 極小字（用於次要資訊） */
+.tc-xs {
+  font-size: var(--text-xs);
+}
+
+/* 行動版微調 */
+@media (max-width: 640px) {
+  :root {
+    --text-base: 14px;
+    --text-sm: 12px;
+    --text-xs: 10px;
+  }
+}

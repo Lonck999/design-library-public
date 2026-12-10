@@ -1,0 +1,49 @@
+/* ══════════════════════════════════════════════════════════════
+   Rim Cut — 角色與尺標（原站 :root 的 --grey-*／--rounding-*／--spacing-* 逐字抄，名字加 rc 前綴）
+   原站單一深色主題（theme-modes.json dualTheme:false），本份也只有深色。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  color-scheme: dark;
+
+  /* 灰階（原站 --grey-50…900） */
+  --rc-grey-50: #e6e6e6;  --rc-grey-100: #cdcece; --rc-grey-200: #9c9c9d; --rc-grey-300: #6a6b6c;
+  --rc-grey-400: #434345; --rc-grey-500: #2f3031; --rc-grey-600: #1b1c1e; --rc-grey-700: #111214;
+  --rc-grey-800: #0c0d0f; --rc-grey-900: #07080a;
+  --rc-ink-rgb: 255, 255, 255;              /* 原站 --font-color-rgb：rgba(var(--font-color-rgb), .05) 這種寫法 */
+
+  /* 角色 */
+  --rc-bg: var(--rc-grey-900);
+  --rc-text: #fff;
+  --rc-muted: var(--rc-grey-200);           /* 7.3:1 */
+  --rc-faint: var(--rc-grey-300);           /* 3.75:1 —— 只給 ≥18px 或非文字 */
+  --rc-tile: rgba(var(--rc-ink-rgb), .05);  /* 原站 .story / .templateCard 底 */
+  --rc-tile-hover: rgba(var(--rc-ink-rgb), .08);
+  --rc-line: rgba(var(--rc-ink-rgb), .05);  /* 原站 .story 實心框 */
+  --rc-card: rgba(255, 255, 255, .02);      /* 原站 .card 底 */
+  --rc-panel: linear-gradient(rgba(17, 18, 23, .96), rgba(17, 18, 23, .98)); /* 原站命令面板（color(srgb .0667 .0706 .0902)） */
+  --rc-accent: #ff6363;                     /* 原站唯一彩色 */
+  --rc-action: var(--rc-grey-50);
+  --rc-on-action: var(--rc-grey-500);       /* 10.6:1（原站 Download 鈕） */
+  --rc-pill: #130d0e;
+  --rc-focus: #ff6363;
+
+  /* 字 */
+  --rc-font: Inter, "Inter Fallback", system-ui, sans-serif;
+  --rc-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --rc-track: .2px;                         /* 原站正文字距 */
+
+  /* 圓角（原站 --rounding-*） */
+  --rc-r-xs: 4px; --rc-r-sm: 6px; --rc-r-normal: 8px; --rc-r-md: 12px; --rc-r-lg: 16px;
+  --rc-r-xl: 20px; --rc-r-xxl: 24px; --rc-r-full: 9999px;
+  --rc-r-surface: 18px;                     /* 原站 .surface */
+  --rc-r-panel: 26px;                       /* 原站命令面板 */
+  --rc-r-card: 30px;                        /* 原站 .card --card-radius（窄層 20px） */
+
+  /* 間距（原站 --spacing-*：8 為一階，另有 0.5／1.5／2.5） */
+  --rc-s-0-5: 4px; --rc-s-1: 8px; --rc-s-1-5: 12px; --rc-s-2: 16px; --rc-s-2-5: 20px; --rc-s-3: 24px;
+  --rc-s-4: 32px; --rc-s-5: 40px; --rc-s-6: 48px; --rc-s-8: 64px; --rc-s-10: 96px;
+
+  /* 陰影（原站逐字） */
+  --rc-shadow-action: rgba(0, 0, 0, .5) 0 0 0 2px, rgba(255, 255, 255, .19) 0 0 14px 0, rgba(0, 0, 0, .2) 0 -1px .4px 0 inset, #fff 0 1px .4px 0 inset;
+  --rc-shadow-panel: rgba(0, 0, 0, .2) 0 16px 48px 8px, rgba(0, 0, 0, .75) 0 0 0 .5px, rgba(0, 0, 0, .4) 0 4px 8px 0, rgba(0, 0, 0, .8) 0 12px 32px 0;
+}

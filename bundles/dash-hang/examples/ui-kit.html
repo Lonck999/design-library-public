@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dash Hang — UI kit</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body data-guide="off">
+<header class="dh-head">
+  <a class="dh-head__name" href="#top">Dash Hang</a>
+  <nav aria-label="Sections">
+    <ul class="dh-head__nav" data-list="plain" role="list">
+      <li><a href="#lists">Lists</a></li>
+      <li><a href="#links">Link lists</a></li>
+      <li><a href="#notes">Notes</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="dh-main" id="top">
+  <div class="dh-col">
+    <h1 class="dh-title">Marks = Margins</h1>
+    <div class="dh-prose">
+      <p class="dh-lede">A list marker is a typographic decision, not a browser default. Here every unordered item starts with one en dash, and that dash sits exactly on the left edge of the paragraph above it.</p>
+
+      <div class="dh-actions">
+        <button class="dh-btn" type="button" data-guide-toggle aria-pressed="false">Show alignment guide</button>
+        <a class="dh-btn dh-btn--quiet" href="#tokens">See the tokens</a>
+      </div>
+
+      <h2 id="lists">One dash, one width</h2>
+      <p>The margin of a list is the width of its marker. Nothing else decides where the text of an item begins:</p>
+      <ul id="ul-main">
+        <li>The marker string lives in a single token</li>
+        <li>Its measured width is the list’s only indent</li>
+        <li>When an item runs long enough to wrap onto a second line, the second line lines up with the first line’s text, not with the dash</li>
+        <li>Marker colour follows the text unless a token says otherwise</li>
+        <li>Components never touch list margins</li>
+      </ul>
+      <p>Ordered lists keep their numbers. Numbers align on their right edge, so a single digit hangs to the paragraph edge and the tenth item reaches a little further into the margin:</p>
+      <ol id="ol-main">
+        <li>Write the paragraph</li>
+        <li>Count the marker</li>
+        <li>Measure it in the font you ship</li>
+        <li>Put the width next to the string</li>
+        <li>Read the width as margin</li>
+        <li>Check the left edge in pixels</li>
+        <li>Switch to the dark scheme</li>
+        <li>Check again</li>
+        <li>Narrow the window to a phone</li>
+        <li>Check the tenth number</li>
+        <li>And the eleventh</li>
+      </ol>
+      <p>After the list, the paragraph continues on the same edge as before.<sup><a href="#fn-1" id="fnref-1">1</a></sup></p>
+    </div>
+
+    <div class="dh-prose">
+      <h2 id="links">Lists without marks</h2>
+      <p>Navigation and link lists drop the dash but stay lists. These cards sit inside the same prose block as the dashed list above.<sup><a href="#fn-2" id="fnref-2">2</a></sup></p>
+    <div class="dh-cards">
+      <section class="dh-card" aria-labelledby="c1">
+        <h3 class="dh-card__title" id="c1">Writing</h3>
+        <ul data-list="plain" role="list">
+          <li><a href="#top">Focus mode</a></li>
+          <li><a href="#top">Syntax highlight</a></li>
+          <li><a href="#top">Style check</a></li>
+        </ul>
+      </section>
+      <section class="dh-card" aria-labelledby="c2">
+        <h3 class="dh-card__title" id="c2">Structure</h3>
+        <ul data-list="plain" role="list">
+          <li><a href="#top">Tables</a></li>
+          <li><a href="#top">Charts</a></li>
+        </ul>
+      </section>
+    </div>
+    </div>
+
+    <div class="dh-prose">
+      <h2 id="tokens">Tokens</h2>
+    </div>
+    <div class="dh-scroll">
+      <table class="dh-tokens">
+        <thead><tr><th>Token</th><th>Value</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td><code>--dh-marker-ul</code></td><td><code>"– "</code></td><td>en dash and a space</td></tr>
+          <tr><td><code>--dh-hang</code></td><td><code>1.05em</code></td><td>width of that string in iA Writer Quattro</td></tr>
+          <tr><td><code>--dh-hang-ol</code></td><td><code>1.65em</code></td><td>width of “1. ”</td></tr>
+          <tr><td><code>--dh-marker-ink</code></td><td><code>currentColor</code></td><td>marks share the text colour</td></tr>
+          <tr><td><code>--dh-note-hang</code></td><td><code>1.25em</code></td><td>footnote number column</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="dh-notes" id="notes" aria-labelledby="notes-h">
+      <h2 id="notes-h">Notes</h2>
+      <ol>
+        <li id="fn-1"><p>The original site sets its list margin to 1.1em by hand, which is a little wider than its dash, so its marks sit a few pixels inside the paragraph edge. <a href="#fnref-1" aria-label="Back to reference 1">↩︎</a></p></li>
+        <li id="fn-2"><p>They keep <code>role="list"</code> so that screen readers still announce the number of items. <a href="#fnref-2" aria-label="Back to reference 2">↩︎</a></p></li>
+      </ol>
+    </section>
+  </div>
+</main>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

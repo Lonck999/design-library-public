@@ -1,0 +1,166 @@
+/**
+ * clipboard-glass / components
+ * ============================
+ */
+
+/* ═══════════════════════════════════════════════════════
+   按鈕
+   ═══════════════════════════════════════════════════════ */
+.cg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cg-btn:hover {
+  transform: translateY(-1px);
+}
+
+.cg-btn:active {
+  transform: translateY(0);
+}
+
+/* Primary：黑底白字，大圓角 */
+.cg-btn--primary {
+  background: var(--color-btn-primary-bg);
+  color: var(--color-btn-primary-text);
+  padding: 15px 30px;
+  border-radius: var(--radius-xl);
+}
+
+.cg-btn--primary:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Secondary：白底黑字 */
+.cg-btn--secondary {
+  background: var(--color-btn-secondary-bg);
+  color: var(--color-btn-secondary-text);
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+}
+
+/* Icon 按鈕（圓形） */
+.cg-btn--icon {
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-900);
+  padding: var(--space-sm);
+  border-radius: var(--radius-2xl);
+  width: fit-content;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   玻璃卡片
+   ═══════════════════════════════════════════════════════ */
+.cg-card {
+  position: relative;
+  padding: var(--space-md);
+  border-radius: var(--radius-2xl);
+}
+
+.cg-card.cg-glass {
+  /* 繼承 .cg-glass 的效果 */
+}
+
+/* ═══════════════════════════════════════════════════════
+   導覽列（玻璃浮動）
+   ═══════════════════════════════════════════════════════ */
+.cg-nav {
+  position: fixed;
+  top: var(--space-md);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.cg-nav.cg-glass {
+  /* 使用玻璃效果 */
+}
+
+.cg-nav__link {
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-neutral-900);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.cg-nav__link:hover {
+  opacity: 0.7;
+}
+
+/* ═══════════════════════════════════════════════════════
+   徽章（帶光澤動畫）
+   ═══════════════════════════════════════════════════════ */
+.cg-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.cg-badge::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%) rotate(45deg);
+}
+
+.cg-badge:hover::after {
+  animation: cg-shine-sweep 1s ease-out;
+}
+
+/* ═══════════════════════════════════════════════════════
+   Skip link（可及性）
+   ═══════════════════════════════════════════════════════ */
+.cg-skip {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  z-index: 9999;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-neutral-900);
+  color: var(--color-neutral-100);
+  font-size: 14px;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+}
+
+.cg-skip:focus {
+  left: var(--space-md);
+  top: var(--space-md);
+  width: auto;
+  height: auto;
+}

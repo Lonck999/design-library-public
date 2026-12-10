@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press Block — Home</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  body { margin: 0; }
+  .hero { padding: var(--space-10) 0; }
+  .hero h1 { margin-bottom: var(--space-6); }
+  .hero p { max-width: 60ch; }
+  section { padding-block: var(--space-9); }
+  .stack { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: center; }
+  footer { border-top: var(--border-width) solid var(--border); padding-block: var(--space-7); }
+</style>
+</head>
+<body class="pb-graph-paper">
+
+<nav class="pb-nav">
+  <strong style="font-size:var(--text-h3)">PRESS BLOCK</strong>
+  <div style="display:flex;gap:var(--space-3);margin-left:auto">
+    <a href="#components" class="pb-btn pb-btn--bare">Components</a>
+    <a href="ui-kit.html" class="pb-btn pb-btn--bare">UI Kit</a>
+    <button type="button" class="pb-btn pb-theme-toggle">Toggle theme</button>
+  </div>
+</nav>
+
+<div class="pb-marquee">
+  <span>2px 黑框 ・ 4px 硬陰影 ・ 按下去會位移 ・&nbsp;</span>
+  <span>2px 黑框 ・ 4px 硬陰影 ・ 按下去會位移 ・&nbsp;</span>
+</div>
+
+<div class="pb-container">
+
+  <header class="hero">
+    <h1>把介面當成<br>實體按鍵來做</h1>
+    <p>陰影不模糊、邊框不變細、hover 時元件往右下壓進自己的陰影裡。
+       位移量與陰影偏移量共用同一組變數，所以永遠對得齊。</p>
+    <div class="stack" style="margin-top:var(--space-8)">
+      <a href="#components" class="pb-btn pb-btn--main">Get started</a>
+      <a href="ui-kit.html" class="pb-btn">看全部元件</a>
+      <span class="pb-badge">5.3k</span>
+    </div>
+  </header>
+
+  <section id="components">
+    <h2 style="margin-bottom:var(--space-8)">三個原則</h2>
+    <div class="pb-grid pb-grid-3">
+      <div class="pb-card press">
+        <h3 class="pb-card__title">邊框永遠 2px</h3>
+        <p class="pb-card__body">實測 14 顆按鈕全部是 2px，沒有 1px 也沒有 3px。
+           降到 1px 就會變成一般 UI。</p>
+      </div>
+      <div class="pb-card press">
+        <h3 class="pb-card__title">陰影零模糊</h3>
+        <p class="pb-card__body">4px 4px 0 0，模糊與擴散都是 0。
+           顏色直接讀 --border，所以永遠是純黑。</p>
+      </div>
+      <div class="pb-card--main pb-card press">
+        <h3 class="pb-card__title">深色模式不換框</h3>
+        <p class="pb-card__body">--main 與 --border 在 .dark 區塊裡沒有被重新定義。
+           識別來自框與陰影，不是顏色深淺。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="margin-bottom:var(--space-8)">彩色變體</h2>
+    <div class="stack">
+      <button type="button" class="pb-btn pb-btn--main">Main</button>
+      <button type="button" class="pb-btn pb-btn--orange">Orange</button>
+      <button type="button" class="pb-btn pb-btn--green">Green</button>
+      <button type="button" class="pb-btn pb-btn--purple">Purple</button>
+    </div>
+    <p style="margin-top:var(--space-6);font-size:var(--text-btn)">
+      全部搭黑字。實測對比 7.04 / 9.42 / 13.87 / 9.82，皆達 AAA。
+    </p>
+  </section>
+
+  <section>
+    <h2 style="margin-bottom:var(--space-8)">常見問題</h2>
+    <div class="pb-accordion">
+      <div>
+        <button type="button" class="pb-accordion__trigger"
+                aria-expanded="true" aria-controls="faq-1">
+          <span>這些元件無障礙嗎？</span><span aria-hidden="true">−</span>
+        </button>
+        <div class="pb-accordion__panel" id="faq-1" role="region">
+          對焦環讀 --ring，那是唯一在深色模式換成白色的變數 ——
+          因為黑框在深色底上看不見。
+        </div>
+      </div>
+      <div>
+        <button type="button" class="pb-accordion__trigger"
+                aria-expanded="false" aria-controls="faq-2">
+          <span>可以改 4px 這個數字嗎？</span><span aria-hidden="true">+</span>
+        </button>
+        <div class="pb-accordion__panel" id="faq-2" role="region" hidden>
+          可以，但要四個變數一起改（--box-shadow-x/y 與 --reverse-box-shadow-x/y），
+          否則按下去會對不齊、露出殘影。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="pb-alert pb-alert--main">
+      <strong>！</strong>
+      <div>減少動態偏好開啟時，位移動畫會自動停用，只保留顏色變化。</div>
+    </div>
+  </section>
+
+  <footer>
+    <p style="font-size:var(--text-btn);margin:0">
+      拆解自 neobrutalism.dev — Press Block design system
+    </p>
+  </footer>
+
+</div>
+
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

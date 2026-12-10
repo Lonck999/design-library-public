@@ -1,0 +1,29 @@
+/* ══════════════════════════════════════════════════════════════
+   Paper Trail — 間距、圓角、字級、字型
+   原站 html { font-size: 62.5% } ⇒ 1rem = 10px；字級 token 用 rem（--rpl-type-size-2: 1.6rem ＝ 16px），
+   間距 token 用 px（--rpl-sp-4: 16px）。兩套單位是原站逐字的分工，不統一。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  /* 間距：原站 4px 一階（--rpl-sp-1 … --rpl-sp-14） */
+  --pt-sp-1: 4px;  --pt-sp-2: 8px;   --pt-sp-3: 12px;  --pt-sp-4: 16px;
+  --pt-sp-5: 20px; --pt-sp-6: 24px;  --pt-sp-8: 32px;  --pt-sp-10: 48px;
+  --pt-sp-12: 64px; --pt-sp-13: 80px;
+  /* 圓角 */
+  --pt-radius-1: 2px; --pt-radius-2: 4px; --pt-radius-3: 8px; --pt-radius-full: 999px;
+  /* 邊框粗細 */
+  --pt-border-1: 1px; --pt-border-2: 2px; --pt-border-3: 4px;
+  /* 字級／行高（原站 type-size-N 與 type-lh-N 成對） */
+  --pt-size-1: 1.4rem; --pt-lh-1: 2rem;     /* 14 / 20 */
+  --pt-size-2: 1.6rem; --pt-lh-2: 2.4rem;   /* 16 / 24 */
+  --pt-size-3: 2rem;   --pt-lh-3: 2.8rem;   /* 20 / 28 */
+  --pt-size-4: 2.4rem; --pt-lh-4: 3.2rem;   /* 24 / 32 */
+  --pt-size-6: 3.2rem; --pt-lh-6: 4rem;     /* 32 / 40 */
+  --pt-size-8: 5.6rem; --pt-lh-8: 6rem;     /* 56 / 60（h1 實測） */
+  /* 🔴 零 web font：原站正式字型 VIC 從自家網域 /assets/fonts/VIC-*.woff2 載入，
+     查不到公開授權（未見 OFL／授權檔）⇒ 不內嵌；直接用原站堆疊的退路 Arial —— 見 .no-webfonts */
+  --pt-font: Arial, Helvetica, sans-serif;
+  --pt-tracking: .0192em;   /* 原站內文 letter-spacing 0.3072px @16px */
+  /* 🔴 列印時補在相對路徑前面的網域（見 components/print.css ③）。
+     換站就改這一個值 —— 字串，不是 url()，因為它要跟 attr(href) 串在 content 裡 */
+  --pt-print-host: "vic.gov.au";
+}

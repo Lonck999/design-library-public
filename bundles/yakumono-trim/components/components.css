@@ -1,0 +1,83 @@
+/* ══════════════════════════════════════════════════════════════
+   Yakumono Trim — 元件（原站逐字的形狀；探針槽位用雙選擇器）
+   ══════════════════════════════════════════════════════════════ */
+
+/* 按鈕：原站 .dads-button[data-type="solid-fill"] ——
+   border 4px double transparent（forced-colors 下會變成看得見的雙框；一般模式透明不佔色）、
+   字重 700、行高 1、hover 換深一階藍＋底線 */
+.ym-btn,
+[data-comp="button"] {
+  display: inline-flex; align-items: center; justify-content: center; gap: .25rem;
+  min-block-size: 3rem; min-inline-size: 3.5rem;
+  padding: .75rem 1rem;
+  border: 4px double transparent;
+  border-radius: var(--ym-radius-m);
+  background-color: var(--ym-brand);
+  color: var(--ym-on-brand);
+  font: inherit; font-size: 1rem; font-weight: 700; line-height: 1; letter-spacing: .02em;
+  text-decoration: none; text-underline-offset: .1875rem;
+  cursor: pointer;
+}
+.ym-btn:hover, [data-comp="button"]:hover { background-color: var(--ym-brand-hover); text-decoration: underline .0625rem; }
+.ym-btn:active, [data-comp="button"]:active { background-color: var(--ym-brand-active); text-decoration: underline; }
+.ym-btn:disabled, .ym-btn[aria-disabled="true"] { background-color: var(--ym-disabled-bg); color: var(--ym-disabled-fg); text-decoration: none; cursor: default; }
+
+/* 外框按鈕：原站 data-type="outline"（白底、1px 藍框、藍字）*/
+.ym-btn--outline { background-color: var(--ym-surface); color: var(--ym-brand); border: 1px solid var(--ym-brand); }
+.ym-btn--outline:hover { background-color: #c5d7fb; color: var(--ym-brand-hover); }  /* --button-outline-hover-bg-color = blue-200 */
+
+/* 卡片：原站 .card__link —— 1px gray-420 框、圓角 1rem、padding 1.5rem、標題藍 1000 加底線 */
+.ym-card,
+.card,
+[data-comp="card"] {
+  display: block; block-size: 100%;
+  padding: var(--ym-space-24);
+  border: 1px solid var(--ym-line);
+  border-radius: var(--ym-radius-l);
+  background-color: var(--ym-surface);
+  color: inherit; text-decoration: none;
+  /* 🔴 卡片內文也吃 trim —— 卡片摘要常以「」開頭（引用條文名稱）*/
+  line-break: strict;
+  text-spacing-trim: trim-start;
+}
+.ym-card:hover { box-shadow: var(--ym-elevation-1); }  /* --elevation-1 逐字；原站卡片無陰影，hover 加深是加法 */
+.ym-card__title {
+  margin: 0 0 var(--ym-space-16);
+  color: var(--ym-link);
+  font-size: var(--ym-text-20); font-weight: 700; line-height: var(--ym-lh-20); letter-spacing: .02em;
+  text-decoration: underline .0625rem; text-underline-offset: .25rem;
+  text-wrap: pretty;
+}
+.ym-card:hover .ym-card__title { text-decoration-thickness: .1875rem; }
+.ym-card__body { font-size: var(--ym-text-16); line-height: var(--ym-lh-16); }
+
+/* 註記：本份加法 —— 示範「（」「【」開頭的行在窄欄的效果 */
+.ym-note {
+  padding: var(--ym-space-16) var(--ym-space-24);
+  border-inline-start: .25rem solid var(--ym-brand);
+  background: var(--ym-tint);
+  border-radius: 0 var(--ym-radius-m) var(--ym-radius-m) 0;
+  /* 🔴 註記常以【】（）開頭，而且常被放在 .ym-prose 外面（側欄、頁首公告）——
+        靠繼承會漏，元件自己帶（_ym-claims ② 在 ui-kit 抓到：【 1.021em）*/
+  line-break: strict;
+  text-spacing-trim: trim-start;
+}
+
+/* 對照用：同一段文字關掉 trim（例頁的「before / after」並排）
+   🔴 要寫成 .ym-compare .ym-raw（0,2,0）：yakumono.css 排在後面，.ym-prose（0,1,0）同權重會蓋掉它 */
+.ym-compare .ym-raw { text-spacing-trim: space-all; text-autospace: no-autospace; line-break: auto; }
+.ym-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: var(--ym-space-24); }
+.ym-compare > figure { margin: 0; padding: var(--ym-space-16); border: 1px solid var(--ym-line-soft); border-radius: var(--ym-radius-m); }
+.ym-compare figcaption { font-family: var(--ym-font-mono); font-size: var(--ym-text-14);  /* 標籤是 CSS 值，用等寬字：中文字型把 - 畫成 en dash（Claude 看圖抓到）*/ color: var(--ym-ink-2); margin-block-end: var(--ym-space-8); font-weight: 700; }
+/* 對照框字放大到 1.5rem：16px 時行首差 8px，縮圖上看不出來（Claude 看預覽圖說「看不出差別」，
+   實測 glyph 寬 17.34 → 8.84px，機制是對的、例頁太小）*/
+.ym-compare p { inline-size: 100%; font-size: 1.5rem; line-height: 1.6; border-inline-start: 2px dashed var(--ym-line); padding-inline-start: 0; }
+
+/* 輸入欄：原站 .dads-input-text 的框（gray-420、圓角 8px）。⚠ 初版寫在例頁行內 style ⇒ forced-colors 接管不了 */
+.ym-input { font: inherit; padding: .5rem .75rem; border: 1px solid var(--ym-line); border-radius: var(--ym-radius-m); background: var(--ym-surface); color: var(--ym-ink); }
+.ym-row { display: flex; gap: var(--ym-space-16); flex-wrap: wrap; align-items: center; }
+
+@media (forced-colors: active) {
+  .ym-btn, [data-comp="button"] { border-color: ButtonText; }
+  .ym-note { border-inline-start-color: CanvasText; }
+}

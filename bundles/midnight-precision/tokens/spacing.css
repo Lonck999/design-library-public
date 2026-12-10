@@ -1,0 +1,102 @@
+/* ==========================================================
+   Midnight Precision — Spacing, Radius, Shadow, Motion
+
+   ⚠ 這套系統的分層主力是「1px inset 描邊」，不是陰影。
+
+     inset 0 0 0 1px 不佔 box model，
+     所以 hover 切換顏色時不會造成版面位移抖動。
+   ========================================================== */
+
+:root {
+  /* ---------- 間距 ----------
+     原站實測基數 4px（信心 0.83） */
+  --space-xxs: 2px;
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  12px;
+  --space-lg:  16px;
+  --space-xl:  24px;
+  --space-xxl: 32px;
+  --space-3xl: 48px;
+  --space-4xl: 64px;
+  --space-5xl: 128px;   /* 原站區塊間距 */
+
+  --container-max: 1120px;
+  --container-wide: 1440px;   /* 原站 1436px */
+
+  /* ---------- 圓角：七階，用途分明 ----------
+     ⚠ 2026-08-29 對照原站的具名 token（styles.css）：
+         --radius-4 4px / --radius-6 6px / --radius-8 8px / --radius-12 12px
+         --radius-16 16px / --radius-24 24px / --radius-32 32px
+         --radius-rounded 9999px / --radius-circle 50%
+         --app-radius 12px（產品 UI 外框）
+       本 bundle 的 2px / 22px 兩階**不在原站的具名尺標裡**：
+         2px  → 圓角分佈實測有 7 個，保留（頁面上真的用到）
+         22px → 圓角分佈實測**沒有 22px 這一階**（分佈是
+                0px 2739 / pill 111 / 8px 30 / 12px 26 / 4px 21 /
+                9px 18 / 6px 13 / 2px 7）。
+                styles.css 裡的 13 個 22px 有 12 個是尺寸／行高／間距，
+                只有 1 個是 border-radius（一個遮罩容器）。
+                **保留但改名註記：這是「大面板」的補值，不是通用尺標。**
+       實測補上的一階：**9px**（卡片，18 次，是原站卡片的真實圓角）。 */
+  --radius-none: 0;
+  --radius-xs:  2px;    /* 實測 7 次 */
+  --radius-sm:  4px;    /* 標籤、小徽章；原站 --radius-4，實測 21 次 */
+  --radius-md:  6px;    /* 原站 --radius-6，實測 13 次 */
+  --radius-lg:  8px;    /* 按鈕、輸入框；原站 --radius-8，實測 30 次 */
+  --radius-card: 9px;   /* ⬅ 卡片實測值（18 次）。原站卡片用的就是這個 */
+  --radius-xl:  12px;   /* 面板；原站 --radius-12 / --app-radius，實測 26 次 */
+  --radius-xxl: 22px;   /* 大面板／截圖容器。⚠ 補的，不在原站圓角分佈裡 */
+  --radius-pill: 9999px; /* 主要 CTA；原站 --radius-rounded，實測 111 次 */
+
+  /* ---------- 描邊與陰影（原站實測值） ---------- */
+  --ring:        inset 0 0 0 1px var(--color-border);
+  --ring-hover:  inset 0 0 0 1px var(--color-border-hover);
+  --ring-focus:  inset 0 0 0 1px var(--color-border-focus);
+  --ring-outer:  0 0 0 1px rgba(0, 0, 0, 0.2);
+
+  --shadow-hairline: 0 1.2px 0 rgba(0, 0, 0, 0.03);   /* 極淡下緣線 */
+  --shadow-pop:      0 2px 4px rgba(0, 0, 0, 0.4);    /* 唯一的真陰影，用於浮層 */
+  --shadow-vignette: inset 0 0 12px rgba(0, 0, 0, 0.2); /* 內部暗角 */
+
+  /* ---------- 動效 ----------
+     原站實測：easeOutQuad，起步快收尾慢，沒有回彈。
+     時間 .1s ~ .16s，快到幾乎察覺不到。 */
+  --easing:        cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --motion-fast:   0.1s ease;
+  --motion-normal: 0.16s var(--easing);
+  --motion-slow:   0.4s ease-out;
+
+  --touch-min: 40px;
+}
+
+/* ==========================================================
+   版面
+   ========================================================== */
+.ds-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-xl);
+}
+.ds-container--wide { max-width: var(--container-wide); }
+
+.ds-stack { display: grid; gap: var(--space-xl); }
+.ds-row {
+  display: flex; align-items: center;
+  gap: var(--space-md); flex-wrap: wrap;
+}
+
+/* 區塊間距：原站用 128px，非常寬鬆 */
+/* ⚠ 只設上下 padding，不要用 `padding: X 0` 簡寫。
+   簡寫會把左右內距一併設成 0 —— 同時掛 .ds-section 與 .ds-container
+   的元素，container 的左右內距會被覆蓋，內容直接貼到視窗邊緣。 */
+.ds-section { padding-top: var(--space-5xl); padding-bottom: var(--space-5xl); }
+
+@media (max-width: 640px) {
+  :root { --space-5xl: 64px; }
+  .ds-container { padding: 0 var(--space-lg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

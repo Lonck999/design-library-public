@@ -1,0 +1,28 @@
+/* ══════════════════════════════════════════════════════════════
+   Kinsoku Clamp — 間距、圓角、字型、🔴 行數
+   原站 token 逐字：--rounded-*、--font-base；行數從 styles.css 的 -webkit-line-clamp 實測分布收斂。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --kc-space-4: .25rem; --kc-space-8: .5rem; --kc-space-12: .75rem; --kc-space-16: 1rem;
+  --kc-space-24: 1.5rem; --kc-space-32: 2rem; --kc-space-48: 3rem;
+
+  /* 圓角：原站 --rounded-xxs 2／xs 4／sm 7／md 10／lg 14／full 99rem 逐字 */
+  --kc-radius-xxs: 2px; --kc-radius-xs: 4px; --kc-radius-sm: 7px;
+  --kc-radius-md: 10px; --kc-radius-lg: 14px; --kc-radius-full: 99rem;
+
+  /* 字型：原站 --font-base 逐字（日文優先的系統字堆疊；不內嵌 ⇒ .no-webfonts）。
+     🔴 繁中頁不能沿用：Hiragino Kaku Gothic 會用日本字形畫漢字（「骨」「這」的筆畫不同）——
+        所以字型也跟著 :lang() 分派（見 components/layout.css），不是全站一套。 */
+  --kc-font-ja: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif, "Segoe UI Emoji";
+  --kc-font-zh-hant: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif, "Segoe UI Emoji";
+
+  /* ══ 🔴 行數 token ══
+     原站 styles.css 第一方 -webkit-line-clamp 實測：3 行 ×10 條（文章標題、出版物名、目錄）、2 行 ×14 條（書名、書摘、活動名、橫幅）、
+     4 行 ×1 條（@media (max-width:400px) 的 .iiLVnq_title —— 欄變窄時「加」行數）。全部寫死，沒有一條是 var()。
+     本份收斂成內容角色： */
+  --kc-lines-title:   3;  /* 文章標題（原站 ._0jl3Vq_title／.IpgaxW_title／.TJKRFq_articleTitle 都是 3）*/
+  --kc-lines-book:    2;  /* 書名（.TJKRFq_bookTitle 2）*/
+  --kc-lines-summary: 2;  /* 書摘、活動說明（.TJKRFq_bookSummary／.yaM-xW_event 2）*/
+  --kc-lines-title-narrow: 4;  /* 🔴 窄卡的標題：一行塞得下的字變少 ⇒ 同樣的內容要更多行才講得完（原站 .iiLVnq_title 在 ≤400px 由 3 → 4）*/
+  --kc-lines-excerpt: 4;  /* 節錄，附「展開」*/
+}

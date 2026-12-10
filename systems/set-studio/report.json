@@ -1,0 +1,387 @@
+{
+  "slug": "set-studio",
+  "verifiedAt": "2026-10-07T20:13:40.290Z",
+  "source": "Set.Studio",
+  "baseline": {
+    "frozen": false,
+    "capturedAt": "2026-09-10T19:08:06.220Z",
+    "ageDays": 27,
+    "updateCount": 0
+  },
+  "scores": {
+    "色彩基準": "2/2",
+    "原站主色覆蓋": "2/2",
+    "排版": "11/11",
+    "圓角": "通過",
+    "特徵CSS": "2/2"
+  },
+  "issues": [],
+  "detail": {
+    "colorChecks": [
+      {
+        "item": "頁面底色",
+        "original": "#F8F3EC",
+        "reproduced": "#F8F3EC",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "item": "頁面文字色",
+        "original": "#2B2B2B",
+        "reproduced": "#2B2B2B",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "inkOverride": "#2B2B2B",
+        "note": "原站基準由 DESIGN.md 的 inkOverride 指定為 #2B2B2B（自動判定在這站無解，四個判準全否決 —— 見 KNOWN-ISSUES）。理由：原 ink 判定連帶受上述 sticky footer 影響：底色被判成紅色後，verify 依對比規則挑走了紅底上的淺字 #F8F3EC 當內文色。實際上 computed.json 的 texts 面積權重是 rgb(43,43,43) 148 次 vs #F8F3EC 7 次，且原站 --color-global-text: #2b2b2b，h1/h2/h3/p/li 全部量到 rgb(43,43,43)。"
+      }
+    ],
+    "originalColorCoverage": [
+      {
+        "originalColor": "#F8F3EC",
+        "nearestToken": "background",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#E01616",
+        "nearestToken": "primary",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "typography": [
+      {
+        "item": "h1",
+        "matchedAgainst": "h1",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "272.107px",
+          "fontWeight": "700",
+          "lineHeight": 1
+        },
+        "reproduced": {
+          "fontSize": "272.107px",
+          "fontWeight": "700",
+          "lineHeight": 1
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h2",
+        "matchedAgainst": "h2",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "62.88px",
+          "fontWeight": "700",
+          "lineHeight": 1.09
+        },
+        "reproduced": {
+          "fontSize": "62.88px",
+          "fontWeight": "700",
+          "lineHeight": 1.09
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "h3",
+        "matchedAgainst": "h3",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "62.88px",
+          "fontWeight": "700",
+          "lineHeight": 1.09
+        },
+        "reproduced": {
+          "fontSize": "62.88px",
+          "fontWeight": "700",
+          "lineHeight": 1.09
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "body",
+        "matchedAgainst": "body",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "24px",
+          "fontWeight": "400",
+          "lineHeight": 1.45
+        },
+        "reproduced": {
+          "fontSize": "24px",
+          "fontWeight": "400",
+          "lineHeight": 1.45
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "p",
+        "matchedAgainst": "p",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "20.4163px",
+          "fontWeight": "400",
+          "lineHeight": 1.45
+        },
+        "reproduced": {
+          "fontSize": "20.4163px",
+          "fontWeight": "400",
+          "lineHeight": 1.45
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "a",
+        "matchedAgainst": "a",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "24px",
+          "fontWeight": "400",
+          "lineHeight": 1.45
+        },
+        "reproduced": {
+          "fontSize": "24px",
+          "fontWeight": "400",
+          "lineHeight": 1.45
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "code",
+        "matchedAgainst": "code",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "15.6114px",
+          "fontWeight": "400",
+          "lineHeight": 1.45
+        },
+        "reproduced": {
+          "fontSize": "15.6114px",
+          "fontWeight": "400",
+          "lineHeight": 1.45
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "li",
+        "matchedAgainst": "li",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "20.4163px",
+          "fontWeight": "400",
+          "lineHeight": 1.45
+        },
+        "reproduced": {
+          "fontSize": "20.4163px",
+          "fontWeight": "400",
+          "lineHeight": 1.45
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "blockquote",
+        "matchedAgainst": "blockquote",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "20.4163px",
+          "fontWeight": "400",
+          "lineHeight": 1.45
+        },
+        "reproduced": {
+          "fontSize": "20.4163px",
+          "fontWeight": "400",
+          "lineHeight": 1.45
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "small",
+        "matchedAgainst": "small",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": 1.36
+        },
+        "reproduced": {
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": 1.36
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": true,
+        "ok": true
+      },
+      {
+        "item": "ui-label",
+        "matchedAgainst": "button",
+        "fuzzyMatch": true,
+        "matchedSample": {
+          "from": "buttons[]（原站實測實例，非單一代表值）",
+          "text": "Get in touch",
+          "fontSize": "20.4163px",
+          "origButtonSizes": [
+            "20.4163px"
+          ]
+        },
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "20.4163px",
+          "fontWeight": "700",
+          "lineHeight": null
+        },
+        "reproduced": {
+          "fontSize": "20.4163px",
+          "fontWeight": "700",
+          "lineHeight": 1
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": null,
+        "weightMatch": true,
+        "ok": true
+      }
+    ],
+    "radius": {
+      "originalDominant": [
+        "0px",
+        "15.3122px",
+        "51.269px",
+        "51.2706px"
+      ],
+      "reproduced": [
+        "47.8019px",
+        "51.269px",
+        "0px",
+        "24px",
+        "48px"
+      ],
+      "originalAllZero": false,
+      "reproducedAllZero": false,
+      "svgShapedCount": 0,
+      "ok": true,
+      "note": null
+    },
+    "components": [
+      {
+        "item": "button",
+        "reproducedBg": "#BC1A1A",
+        "nearestOriginalBg": "#E01616",
+        "deltaE": 7.48,
+        "grade": "明顯偏移",
+        "ok": false,
+        "radius": "47.8019px"
+      },
+      {
+        "item": "button-primary",
+        "reproducedBg": "#BC1A1A",
+        "nearestOriginalBg": "#E01616",
+        "deltaE": 7.48,
+        "grade": "明顯偏移",
+        "ok": false,
+        "radius": "47.8019px"
+      },
+      {
+        "item": "button-secondary",
+        "reproducedBg": "#000000",
+        "nearestOriginalBg": "#E01616",
+        "deltaE": 45.37,
+        "grade": "完全不同",
+        "ok": false,
+        "radius": "51.269px"
+      }
+    ],
+    "signatureCSS": [
+      {
+        "feature": "hover/focus 狀態",
+        "present": true,
+        "applied": null,
+        "ok": true
+      },
+      {
+        "feature": "元件邊框",
+        "present": true,
+        "applied": true,
+        "ok": true
+      }
+    ]
+  },
+  "files": {
+    "probe": "probe.html",
+    "probeScreenshot": "probe.png",
+    "originalScreenshot": "../../captures/set-studio/viewport.png"
+  }
+}

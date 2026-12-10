@@ -1,0 +1,427 @@
+/* ==========================================================
+   Wobble Orchard — Components
+
+   🔴🔴 這份檔案最重要的一句話：
+        **按鈕的外形不是 CSS 畫的，是 SVG 畫的。**
+
+   ── 為什麼（這不是風格偏好，是技術必然）──
+
+     innocent 的按鈕是「手畫的膠囊」：左右兩端的圓弧半徑不一樣、
+     上下邊線微微起伏、四個角不對稱。
+
+     `border-radius` **在數學上畫不出這個東西** ——
+     它只能畫規則的橢圓角。就算用 border-radius 的八值語法
+     （`border-radius: 30% 70% 60% 40% / 50% 40% 60% 50%`），
+     得到的仍是「平滑的變形橢圓」，不是「筆畫的抖動」。
+
+     所以原站的作法是在 <a> 裡塞一張 SVG：
+
+       <a class="cmp-button">
+         <span class="cmp-button__text">the full story</span>
+         <svg class="button-background" preserveAspectRatio="none">
+           <path d="M132.92 1.5q5.36 0 11.41.11a19.5 19.5 0 0119.17 19.5…"/>
+         </svg>
+       </a>
+
+     `<a>` 本身：background 透明、border 0、border-radius 0。
+     視覺**全部**在那個 path 的 fill / stroke 上。
+
+   ── 這件事害擷取器漏掉 33 個按鈕（2026-08-30 實際發生）──
+
+     capture.mjs 判斷「像不像按鈕」看的是
+     backgroundColor / borderTopWidth / boxShadow ——
+     這三個在 innocent 的按鈕上**全是空的**。
+     33 個真按鈕全滅，只抽到 footer 一顆社群 icon。
+
+     已修（新增 SVG fill/stroke 偵測），但教訓要留下：
+     **「CSS 畫不出來的形狀」一定會走 SVG，
+       而所有基於 computed style 的檢查對它結構性失明。**
+     手繪風、有機風幾乎必然中招 —— 那正是 organic-handdrawn 的定義。
+
+   ── 本 bundle 的重現方式 ──
+
+     用**同一條 path**（原站實測，412 字元，完整保留）
+     當 CSS mask / background，兩種模式：
+
+       實心按鈕 → background-image 放填色 SVG
+       外框按鈕 → background-image 放描邊 SVG（stroke-width 3）
+
+     ⚠ 用 background-image 而非內嵌 <svg>，是為了讓元件保持
+       單一標籤、可用 <button> 也可用 <a>，不必強制 DOM 結構。
+   ========================================================== */
+
+:root {
+  /* 🔴 原站實測的手繪膠囊 path（viewBox 0 0 165 43.57）
+     ⚠ 不要「順手把它整理乾淨」—— 那些不對稱的控制點就是手繪感本身。 */
+  --wobble-path: "M132.92 1.5q5.36 0 11.41.11a19.5 19.5 0 0119.17 19.5h0v1.18a19.5 19.5 0 01-19 19.5q-10.47.27-16.08.28h-.63c-2.09 0-3.62 0-4.57-.1-3.81-.26-11.8-.35-21.26-.36h-2.68c-12.09 0-26.08.14-36.65.24-6.32.06-11.43.11-14.17.12h-.85q-7.35 0-27-.39A19.5 19.5 0 011.5 22.08 19.84 19.84 0 017.1 8.13a19.06 19.06 0 0113.64-5.72c12.69.08 22.1 0 28.37-.25 5.81-.23 14 0 23 .16 12.66.29 26.71.61 37.28-.16q8.66-.65 21.91-.66h1.63z";
+}
+
+/* ==========================================================
+   🔴🔴 全站 border-radius 一律 0 —— 這是實測結論，不是風格選擇
+
+   對整站 379 個可見元素量 computed borderTopLeftRadius
+   （排除 OneTrust 後）：
+
+     0px  →  379 個   （100%）
+
+   **一個非零的圓角都沒有。**
+
+   原站 CSS 裡確實有 border-radius: 20px / 25px / 50px 等宣告，
+   但逐條查過，它們掛在 .t-mask-curvy 的**圖片遮罩**與一個
+   :hover 狀態上 —— 首頁沒有元素套用到。
+
+   ⚠ 所以「innocent 看起來很圓」與「它的 border-radius 是 0」
+     同時成立，而且不矛盾：**圓的部分全是 SVG 畫的。**
+
+   → 因此本 bundle 的容器類元件也一律用 SVG 描邊，
+     border-radius 保持 0。用 border-radius 做「近似的手繪框」
+     會同時失去兩件事：真實性（原站沒有）與識別度（規則的圓 ≠ 手畫的線）。
+   ========================================================== */
+
+:root {
+  /* 手繪矩形外框：四個角弧度不一樣、邊線微微起伏。
+     ⚠ preserveAspectRatio="none" 讓它跟著元件尺寸拉伸 ——
+        這正是原站對按鈕做的事（拉伸造成的變形是手繪感的一部分）。 */
+  --frame-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23212721' stroke-width='3' d='M24 6q126-4 252 1 19 2 18 23l-1 140q1 21-20 23-124 4-248-1-20-1-19-22L5 30Q4 9 24 6Z'/%3E%3C/svg%3E");
+  --frame-ink-thin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23212721' stroke-width='2' d='M24 6q126-4 252 1 19 2 18 23l-1 140q1 21-20 23-124 4-248-1-20-1-19-22L5 30Q4 9 24 6Z'/%3E%3C/svg%3E");
+  --frame-cream-thin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23FFFDF1' stroke-width='2' d='M24 6q126-4 252 1 19 2 18 23l-1 140q1 21-20 23-124 4-248-1-20-1-19-22L5 30Q4 9 24 6Z'/%3E%3C/svg%3E");
+  --frame-cream: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23FFFDF1' stroke-width='3' d='M24 6q126-4 252 1 19 2 18 23l-1 140q1 21-20 23-124 4-248-1-20-1-19-22L5 30Q4 9 24 6Z'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================
+   Button
+
+   原站實測的三種變體（全部第一方 AEM 元件，非第三方污染）：
+
+     the full story  fill #527525            白字 19px   ← 實心
+     find out more   fill #fff stroke #fff   墨字 19px   ← 淺底實心
+     get in touch    fill 透明 stroke #527525 墨字 19px  ← 外框
+
+   ⚠ 按鈕字級 19px，比內文 16px 大 —— 見 typography.css 的說明。
+   ⚠ padding 8px 15px 是原站實測值。
+   ========================================================== */
+
+.wo-btn, [data-comp="button"] {
+  /* 版面 */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  min-height: 44px;            /* 觸控目標下限 */
+
+  /* 排版 */
+  font-family: var(--font-button);
+  font-size: var(--text-lg);   /* 19px */
+  font-weight: var(--weight-strong);
+  line-height: var(--lh-ui);
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+
+  /* 🔴 外形交給 SVG，這裡一律歸零 */
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+
+  color: var(--color-ink);
+  cursor: pointer;
+
+  /* 手繪外框（描邊版）—— 預設樣式 */
+  background-image: var(--wobble-outline);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  transition: var(--transition-wobble);
+}
+
+/* ⚠ 這裡的 stroke 顏色寫死 currentColor 沒有用（SVG 在 data-uri 裡
+   讀不到 CSS 變數），所以每個變體各自帶一張自己的 SVG。
+   這是 data-uri 的固有限制，不是偷懶。 */
+:root {
+  --wobble-outline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 165 43.57' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23527525' stroke-width='3' d='M132.92 1.5q5.36 0 11.41.11a19.5 19.5 0 0119.17 19.5h0v1.18a19.5 19.5 0 01-19 19.5q-10.47.27-16.08.28h-.63c-2.09 0-3.62 0-4.57-.1-3.81-.26-11.8-.35-21.26-.36h-2.68c-12.09 0-26.08.14-36.65.24-6.32.06-11.43.11-14.17.12h-.85q-7.35 0-27-.39A19.5 19.5 0 011.5 22.08 19.84 19.84 0 017.1 8.13a19.06 19.06 0 0113.64-5.72c12.69.08 22.1 0 28.37-.25 5.81-.23 14 0 23 .16 12.66.29 26.71.61 37.28-.16q8.66-.65 21.91-.66h1.63z'/%3E%3C/svg%3E");
+  --wobble-fill-grass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 165 43.57' preserveAspectRatio='none'%3E%3Cpath fill='%23527525' d='M132.92 1.5q5.36 0 11.41.11a19.5 19.5 0 0119.17 19.5h0v1.18a19.5 19.5 0 01-19 19.5q-10.47.27-16.08.28h-.63c-2.09 0-3.62 0-4.57-.1-3.81-.26-11.8-.35-21.26-.36h-2.68c-12.09 0-26.08.14-36.65.24-6.32.06-11.43.11-14.17.12h-.85q-7.35 0-27-.39A19.5 19.5 0 011.5 22.08 19.84 19.84 0 017.1 8.13a19.06 19.06 0 0113.64-5.72c12.69.08 22.1 0 28.37-.25 5.81-.23 14 0 23 .16 12.66.29 26.71.61 37.28-.16q8.66-.65 21.91-.66h1.63z'/%3E%3C/svg%3E");
+  --wobble-fill-berry: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 165 43.57' preserveAspectRatio='none'%3E%3Cpath fill='%23C32439' d='M132.92 1.5q5.36 0 11.41.11a19.5 19.5 0 0119.17 19.5h0v1.18a19.5 19.5 0 01-19 19.5q-10.47.27-16.08.28h-.63c-2.09 0-3.62 0-4.57-.1-3.81-.26-11.8-.35-21.26-.36h-2.68c-12.09 0-26.08.14-36.65.24-6.32.06-11.43.11-14.17.12h-.85q-7.35 0-27-.39A19.5 19.5 0 011.5 22.08 19.84 19.84 0 017.1 8.13a19.06 19.06 0 0113.64-5.72c12.69.08 22.1 0 28.37-.25 5.81-.23 14 0 23 .16 12.66.29 26.71.61 37.28-.16q8.66-.65 21.91-.66h1.63z'/%3E%3C/svg%3E");
+  --wobble-fill-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 165 43.57' preserveAspectRatio='none'%3E%3Cpath fill='%23FFFFFF' d='M132.92 1.5q5.36 0 11.41.11a19.5 19.5 0 0119.17 19.5h0v1.18a19.5 19.5 0 01-19 19.5q-10.47.27-16.08.28h-.63c-2.09 0-3.62 0-4.57-.1-3.81-.26-11.8-.35-21.26-.36h-2.68c-12.09 0-26.08.14-36.65.24-6.32.06-11.43.11-14.17.12h-.85q-7.35 0-27-.39A19.5 19.5 0 011.5 22.08 19.84 19.84 0 017.1 8.13a19.06 19.06 0 0113.64-5.72c12.69.08 22.1 0 28.37-.25 5.81-.23 14 0 23 .16 12.66.29 26.71.61 37.28-.16q8.66-.65 21.91-.66h1.63z'/%3E%3C/svg%3E");
+  --wobble-fill-lime: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 165 43.57' preserveAspectRatio='none'%3E%3Cpath fill='%23A1D884' d='M132.92 1.5q5.36 0 11.41.11a19.5 19.5 0 0119.17 19.5h0v1.18a19.5 19.5 0 01-19 19.5q-10.47.27-16.08.28h-.63c-2.09 0-3.62 0-4.57-.1-3.81-.26-11.8-.35-21.26-.36h-2.68c-12.09 0-26.08.14-36.65.24-6.32.06-11.43.11-14.17.12h-.85q-7.35 0-27-.39A19.5 19.5 0 011.5 22.08 19.84 19.84 0 017.1 8.13a19.06 19.06 0 0113.64-5.72c12.69.08 22.1 0 28.37-.25 5.81-.23 14 0 23 .16 12.66.29 26.71.61 37.28-.16q8.66-.65 21.91-.66h1.63z'/%3E%3C/svg%3E");
+  --wobble-outline-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 165 43.57' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23212721' stroke-width='3' d='M132.92 1.5q5.36 0 11.41.11a19.5 19.5 0 0119.17 19.5h0v1.18a19.5 19.5 0 01-19 19.5q-10.47.27-16.08.28h-.63c-2.09 0-3.62 0-4.57-.1-3.81-.26-11.8-.35-21.26-.36h-2.68c-12.09 0-26.08.14-36.65.24-6.32.06-11.43.11-14.17.12h-.85q-7.35 0-27-.39A19.5 19.5 0 011.5 22.08 19.84 19.84 0 017.1 8.13a19.06 19.06 0 0113.64-5.72c12.69.08 22.1 0 28.37-.25 5.81-.23 14 0 23 .16 12.66.29 26.71.61 37.28-.16q8.66-.65 21.91-.66h1.63z'/%3E%3C/svg%3E");
+}
+
+/* ---------- 變體 ---------- */
+
+/* 實心主要按鈕：grass 底 + 白字（對比 5.34 ✓） */
+.wo-btn--primary, [data-comp="button-primary"] {
+  background-image: var(--wobble-fill-grass);
+  color: #FFFFFF;
+}
+
+/* 實心強調按鈕：壓暗版 berry + 白字（對比 5.93 ✓）
+   ⚠ 原站用 #E03E52 配白字只有 4.22，不到 AA。這裡用壓暗版。 */
+.wo-btn--accent {
+  background-image: var(--wobble-fill-berry);
+  color: #FFFFFF;
+}
+
+/* 淺底實心：白底 + 墨字（對比 15.25 ✓）—— 用在彩色區塊上 */
+.wo-btn--light {
+  background-image: var(--wobble-fill-white);
+  color: var(--color-ink);
+}
+
+/* 外框按鈕：透明底 + grass 描邊 + 墨字 */
+.wo-btn--outline {
+  background-image: var(--wobble-outline);
+  color: var(--color-ink);
+}
+
+/* ---------- 互動 ----------
+   🔴 招牌就在這裡：hover 時整顆按鈕**微微長大並抬起**，
+      用的是會過衝的 --ease-wobble。
+      換成 ease 之後動作還在，但「果凍感」會消失。 */
+.wo-btn:hover, [data-comp="button"]:hover {
+  transform: translateY(-2px) scale(1.03) rotate(-.6deg);
+}
+.wo-btn:active, [data-comp="button"]:active {
+  transform: translateY(1px) scale(.98) rotate(.3deg);
+  transition: var(--transition-press);
+}
+
+.wo-btn:disabled, .wo-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: .5;
+  transform: none;
+}
+
+.wo-btn--sm { font-size: var(--text-body); min-height: 36px; padding: var(--space-2) var(--space-4); }
+.wo-btn--block { display: flex; width: 100%; }
+
+/* 深色主題：外框與實心都要換色，否則 grass 在深底上會沉下去 */
+[data-theme="dark"] .wo-btn--primary { background-image: var(--wobble-fill-lime); color: #1A1F17; }
+[data-theme="dark"] .wo-btn--outline,
+[data-theme="dark"] .wo-btn         { background-image: var(--wobble-outline-ink); color: var(--color-ink); }
+[data-theme="dark"] .wo-btn--light  { background-image: var(--wobble-fill-white); color: #212721; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .wo-btn--primary { background-image: var(--wobble-fill-lime); color: #1A1F17; }
+  :root:not([data-theme="light"]) .wo-btn--outline,
+  :root:not([data-theme="light"]) .wo-btn          { background-image: var(--wobble-outline-ink); color: #FFFDF1; }
+  :root:not([data-theme="light"]) .wo-btn--light   { background-image: var(--wobble-fill-white); color: #212721; }
+}
+
+/* ==========================================================
+   Card
+
+   ⚠ 原站首頁**沒有抓到卡片樣本**（cards: 0）——
+     它的內容區塊是整片的手繪色塊，不是「卡片」。
+
+   🔴 所以這個 Card 是**本 bundle 設計的**，不是原站實測的。
+      這一點必須誠實標示（G-7：不要拿推論冒充實測）。
+
+      設計依據來自原站真的有的東西：
+        · 手繪外框（同一條 path 的矩形版）
+        · 奶油白 / 白 的雙層底色關係
+        · 3px 描邊
+   ========================================================== */
+
+.wo-card, [data-comp="card"] {
+  display: block;
+  position: relative;
+  padding: var(--space-6);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  text-decoration: none;
+  /* 🔴 手繪外框由 SVG 畫，border-radius 保持 0（原站實測 100% 是 0） */
+  border: none;
+  border-radius: 0;
+  background-image: var(--frame-ink);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  transition: var(--transition-wobble);
+}
+[data-theme="dark"] .wo-card, [data-theme="dark"] [data-comp="card"] {
+  background-image: var(--frame-cream);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .wo-card,
+  :root:not([data-theme="light"]) [data-comp="card"] { background-image: var(--frame-cream); }
+}
+
+.wo-card--interactive:hover {
+  transform: translateY(-4px) rotate(-.5deg);
+}
+
+.wo-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  line-height: var(--lh-heading);
+  font-weight: var(--weight-strong);
+  margin: 0 0 var(--space-2);
+  color: var(--color-ink);
+}
+
+.wo-card__body {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  line-height: var(--lh-body);
+  margin: 0;
+  color: var(--color-ink);
+}
+
+/* ==========================================================
+   Panel —— 大面積的手繪色塊（原站的主要版面單位）
+   ========================================================== */
+.wo-panel, [data-comp="panel"] {
+  padding: var(--space-8);
+  background-color: var(--color-tint);
+  color: var(--color-on-tint);
+  border-radius: 0;   /* 🔴 原站實測全站 0，區塊的形狀靠 .ds-blob 遮罩做 */
+}
+
+/* ==========================================================
+   Tag —— 水果標籤
+
+   ⚠ 每個標籤可以是不同水果色，這是原站的作法
+     （產品頁的口味標籤各有各的顏色）。
+     淺色水果一律配墨字，見 colors.css 的配對表。
+   ========================================================== */
+.wo-tag, [data-comp="tag"] {
+  display: inline-block;
+  padding: 4px var(--space-3);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  color: var(--ink-on-tint);               /* ⚠ 兩套主題都是墨字，見 colors.css */
+  background-color: var(--tint-bud);
+  border-radius: 0;   /* 🔴 見檔頭：原站 379 個元素全是 0 */
+}
+.wo-tag--banana { background-color: var(--tint-banana); }
+.wo-tag--sky    { background-color: var(--tint-sky); }
+.wo-tag--peach  { background-color: var(--tint-peach); }
+.wo-tag--mango  { background-color: var(--tint-mango); }
+.wo-tag--oat    { background-color: var(--tint-oat); }
+
+/* ⚠ 這裡**刻意沒有** [data-theme="dark"] 覆蓋。
+   --tint-* 與 --ink-on-tint 兩套主題都不變，所以不需要覆蓋 ——
+   需要覆蓋才對，代表 token 層一開始就設計錯了。 */
+
+/* ==========================================================
+   Input / Field
+
+   ⚠ 原站首頁沒有表單（OneTrust 的那個不算，已依 G-7 排除）。
+     這組同樣是**本 bundle 設計的**，沿用手繪描邊語彙。
+   ========================================================== */
+.wo-input, [data-comp="input"] {
+  display: block;
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+  border: none;
+  border-radius: 0;
+  background-image: var(--frame-ink-thin);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  transition: none;
+}
+.wo-input::placeholder { color: var(--color-ink-dim); opacity: 1; }
+.wo-input:focus {
+  outline: var(--stroke-w) solid var(--color-primary);
+  outline-offset: 2px;
+  border-color: var(--color-primary);
+}
+.wo-input:disabled { opacity: .5; cursor: not-allowed; }
+
+.wo-field { margin-bottom: var(--space-4); }
+.wo-label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-ink);
+}
+
+/* ==========================================================
+   Topbar / Footer
+   ========================================================== */
+.wo-topbar {
+  padding-block: var(--space-4);
+  background-color: var(--color-bg);
+}
+.wo-topbar__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-6);
+  max-width: var(--container); margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.wo-brand {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-strong);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.wo-nav { display: flex; align-items: center; gap: var(--space-5); }
+.wo-nav__link {
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: color var(--dur-base) ease;
+}
+.wo-nav__link:hover { color: var(--color-primary); }
+
+.wo-footer {
+  padding-block: var(--space-12);
+  background-color: var(--color-tint);
+  color: var(--color-on-tint);
+}
+
+/* ==========================================================
+   Figure / Dialogue（verify.mjs 的探針頁會檢查這兩個）
+   ========================================================== */
+.wo-figure, [data-comp="figure"] {
+  margin: 0;
+  padding: var(--space-3);
+  background-color: var(--color-surface);
+  border: none;
+  border-radius: 0;
+  background-image: var(--frame-ink-thin);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.wo-dialogue, [data-comp="dialogue"] {
+  position: relative;
+  display: inline-block;
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--tint-magnolia);
+  color: var(--ink-on-tint);            /* ⚠ 底色兩套主題都不變 → 文字色也不變 */
+  border: none;
+  border-radius: 0;
+  background-image: var(--frame-ink-thin);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* ==========================================================
+   Skeleton
+   ========================================================== */
+.wo-skeleton {
+  background: linear-gradient(90deg,
+    var(--color-grey) 25%, var(--color-surface) 50%, var(--color-grey) 75%);
+  background-size: 200% 100%;
+  border-radius: 0;
+  animation: wo-shimmer 1.6s ease-in-out infinite;
+}
+@keyframes wo-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

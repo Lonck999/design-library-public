@@ -1,0 +1,41 @@
+/* ══════════════════════════════════════════════════════════════
+   Tail Cast — 色彩
+   拆解自 Spectrum CSS（opensource.adobe.com/spectrum-css，Popover docs），擷取 2026-11-09。
+   每個值都是 `.spectrum--light` 線上 computed（scripts/_tc-live-2026-11-09.mjs <url> "<js 運算式>"，見 README「原站實測」）。
+
+   單一淺色主題：capture 的 theme-modes `dualTheme: false`、無 prefers-color-scheme 規則。
+   Spectrum 本身有 dark 主題 class，但這份 capture 沒抓到 ⇒ 不捏造。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  /* 灰階：--spectrum-gray-50 … 900（light） */
+  --tc-gray-50:  #F8F8F8;
+  --tc-gray-75:  #F3F3F3;
+  --tc-gray-100: #E9E9E9;
+  --tc-gray-200: #E1E1E1;
+  --tc-gray-300: #DADADA;
+  --tc-gray-400: #C6C6C6;   /* popover 邊框、尖角 stroke */
+  --tc-gray-500: #8F8F8F;
+  --tc-gray-600: #717171;
+  --tc-gray-700: #505050;   /* neutral-subdued-content */
+  --tc-gray-800: #292929;   /* body、menu item 字 */
+  --tc-gray-900: #131313;   /* heading、menu item hover 字 */
+
+  --tc-blue-800:  #4B75FF;  /* focus indicator（對白 3.97 ≥3，非文字用）*/
+  --tc-blue-900:  #3B63FB;  /* accent-content（對白 4.81，連結字用這個）*/
+  --tc-blue-1000: #274DEA;
+
+  /* 語意 */
+  --tc-bg:          #FFFFFF;  /* background-base */
+  --tc-bg-layer-1:  var(--tc-gray-50);
+  --tc-bg-layer-2:  #FFFFFF;  /* 浮層底（popover-background-color）*/
+  --tc-ink:         var(--tc-gray-800);
+  --tc-heading:     var(--tc-gray-900);
+  --tc-subdued:     var(--tc-gray-700);
+  --tc-border:      var(--tc-gray-400);
+  --tc-accent-ink:  var(--tc-blue-900);
+  --tc-focus:       var(--tc-blue-800);
+  --tc-hover-wash:  rgb(0 0 0 / .12);   /* menu-item-background-color-hover／down／key-focus 同值 */
+
+  /* 影子色：--spectrum-drop-shadow-color */
+  --tc-shadow-color: rgb(0 0 0 / .12);
+}

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Reel — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 僅示範頁用的輔助樣式，不屬於 bundle */
+  .ar-support { width: 100%; border-collapse: collapse; font-size: var(--ar-text-xs); }
+  .ar-support th, .ar-support td {
+    text-align: start; padding: var(--ar-space-2xs) var(--ar-space-xs);
+    border-block-end: 1px solid var(--ar-gray-200); vertical-align: top;
+  }
+  .ar-support th { font-weight: var(--ar-weight-semibold); color: var(--ar-ink-muted); }
+  .ar-support code { font-family: var(--ar-font-mono); font-size: .85em; }
+  .kit-note {
+    font-size: var(--ar-text-xs); color: var(--ar-ink-light);
+    max-inline-size: var(--ar-measure);
+  }
+</style>
+</head>
+<body>
+<a class="ar-skip" href="#main">跳至主要內容</a>
+
+<header class="ar-sticky" data-comp="sticky">
+  <div class="ar-sticky-inner ar-container" data-comp="sticky-inner">
+    <div class="ar-header-inner">
+      <a class="ar-logo" href="#main">Agent Reel</a>
+      <nav class="ar-nav" data-comp="nav" aria-label="示範導覽">
+        <a class="ar-nav-link is-current" data-comp="nav-link" href="#main" aria-current="page">總覽</a>
+        <a class="ar-nav-link" data-comp="nav-link" href="#reel">捲動控件</a>
+        <a class="ar-nav-link" data-comp="nav-link" href="#disclosure">展開</a>
+        <a class="ar-nav-link" data-comp="nav-link" href="#basics">基本元件</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<div class="ar-container">
+<main id="main">
+
+  <section class="ar-section">
+    <h1 class="ar-h1">控件不是寫出來的，是溢出的東西長出來的</h1>
+    <p class="ar-lede">
+      拆解自 <a class="ar-link" data-comp="link" href="https://api.example.com/">utilitybend.com</a>。
+      這一份的識別度不在配色，在<strong>誰擁有狀態</strong>。
+    </p>
+    <p class="ar-prose">
+      一般輪播會在 HTML 裡放兩顆 <code>&lt;button class="prev/next"&gt;</code>，
+      用 JS 監聽 <code>scroll</code> 算 <code>scrollLeft</code>，
+      到頭了就加上 <code>disabled</code>。
+      那表示「現在能不能往左捲」這個事實<strong>被複製了一份</strong>到 JS 狀態裡 ——
+      真實狀態在 <code>scrollLeft</code>，而 <code>disabled</code> 是它的副本。
+      兩邊靠程式碼保持同步，而<strong>同步失敗不會有錯誤訊息</strong>，
+      只會有一顆看起來能按、按了沒反應的按鈕。
+    </p>
+    <p class="ar-prose">
+      這一份的六個機制每一個都在做同一件事：
+      <strong>把一個事實的唯一真相交還給瀏覽器。</strong>
+    </p>
+  </section>
+
+  <!-- ══════════════ 支援度 ══════════════ -->
+  <section class="ar-section">
+    <h2 class="ar-h2">這個瀏覽器支援哪幾個機制</h2>
+    <p class="ar-prose">
+      下面這張表讀的是 <code>CSS.supports()</code> 實際的回答。
+      <strong>「不支援」與「支援但這頁沒用到」是兩件事</strong> ——
+      所以每一列印的是偵測式的結果，不是「有沒有看到效果」。
+    </p>
+    <div class="ar-panel" data-comp="panel" id="support-panel"></div>
+    <p class="kit-note" style="margin-block-start: var(--ar-space-s)">
+      ⚠ 最後一欄是<strong>退路</strong>。六個機制全部包在 <code>@supports</code> 裡 ——
+      不支援時拿到的是一個可用的版面，不是壞掉的畫面。
+      那一點是這一份與「規格示範頁」的分界。
+    </p>
+  </section>
+
+  <!-- ══════════════ ① 捲動控件 ══════════════ -->
+  <section class="ar-section" id="reel">
+    <h2 class="ar-h2">① 捲動控件由溢出生成</h2>
+    <p class="ar-prose">
+      下面這個容器裡<strong>沒有任何 &lt;button&gt;</strong>。
+      左右兩顆圓形箭頭是 <code>::scroll-button(inline-start / inline-end)</code>，
+      由瀏覽器在「這個容器真的有溢出」時生成。
+    </p>
+    <p class="ar-prose">
+      🔴 把它捲到最左邊，左箭頭會自己變淡 ——
+      那個 <code>:disabled</code> <strong>不是這頁的 CSS 或 JS 設的</strong>，
+      是 UA 從 <code>scrollWidth</code> 與 <code>scrollLeft</code> 直接算出來的。
+      所以它不可能跟真實的捲動位置不一致。
+    </p>
+    <div id="reel-demo"></div>
+    <p class="kit-note">
+      ⚠ 邊緣的漸層遮罩只在「那一邊真的還能捲」時出現 ——
+      那是機制 ⑤（<code>@container scroll-state(scrollable: left / right)</code>），
+      不是 JS 算的。
+    </p>
+
+    <h3 class="ar-h3">少於兩張時不會有控件</h3>
+    <p class="ar-prose">
+      下面只放一張卡片。<strong>沒有控件出現，那不是 bug</strong> ——
+      沒有溢出就不該有「下一張」。這是把判斷交給瀏覽器才會自動對的情況。
+    </p>
+    <div id="reel-single"></div>
+  </section>
+
+  <!-- ══════════════ ④ 展開 ══════════════ -->
+  <section class="ar-section" id="disclosure">
+    <h2 class="ar-h2">④ 展開後的高度由瀏覽器量</h2>
+    <p class="ar-prose">
+      這是原生 <code>&lt;details&gt;</code>。高度動畫靠
+      <code>interpolate-size: allow-keywords</code> 讓
+      <code>block-size: 0 → auto</code> 可以內插 ——
+      那個 <code>auto</code> 的實際值是瀏覽器量的，
+      <strong>沒有任何一行 JS 讀過 scrollHeight</strong>。
+    </p>
+    <div class="ar-stack" id="disclosure-demo"></div>
+    <p class="kit-note">
+      ⚠ <code>allow-discrete</code> 讓 <code>content-visibility</code> 一起離散過渡。
+      少了它，內容會在動畫開始的那一瞬間整塊出現（而且不會報錯）。
+    </p>
+  </section>
+
+  <!-- ══════════════ ②③ 錨定 ══════════════ -->
+  <section class="ar-section">
+    <h2 class="ar-h2">②③ 位置由錨定關係算出</h2>
+    <p class="ar-prose">
+      把滑鼠移到頁首的導覽上 —— 那顆膠囊會滑過去。
+      它<strong>不知道有幾個項目、也不知道它們多寬</strong>：
+      作用中（或 hover 中）的那一項掛上 <code>anchor-name: --ar-pill</code>，
+      膠囊用 <code>inset: anchor(top) anchor(right) anchor(bottom) anchor(left)</code>
+      把自己貼過去，位置與尺寸一次解決。
+    </p>
+    <p class="ar-prose">
+      右邊的目錄是同一個機制換一個軸。而「現在讀到哪一節」是
+      <code>:target-current</code> —— 由 <code>scroll-target-group</code> 下的
+      瀏覽器判定，取代 <code>IntersectionObserver</code>
+      （那需要自己決定 rootMargin 與 threshold，而那些參數沒有正確答案）。
+    </p>
+    <div class="ar-layout">
+      <div class="ar-panel" data-comp="panel">
+        <p class="ar-prose" style="margin:0">
+          ⚠ 本示範頁的目錄是靜態的（內容不夠長，捲不出 <code>:target-current</code>）。
+          真正的行為要在有長文的頁面上才看得到 ——
+          <strong>這一點必須講明，不能讓截圖看起來像驗證過了。</strong>
+        </p>
+      </div>
+      <aside class="ar-aside" id="toc-demo"></aside>
+    </div>
+  </section>
+
+  <!-- ══════════════ 基本元件 ══════════════ -->
+  <section class="ar-section" id="basics">
+    <h2 class="ar-h2">基本元件</h2>
+    <p class="ar-prose">
+      形狀語言是<strong>缺一角</strong>，不是「圓角多大」：
+      按鈕 <code>100vw 100vw 100vw 0</code>（三圓一方）、
+      卡片 <code>22px 22px 22px 4px</code>（缺左下）、
+      鏡像卡缺左上。成對出現時看起來像一組。
+    </p>
+
+    <h3 class="ar-h3">按鈕</h3>
+    <div class="ar-row" id="buttons-demo"></div>
+    <p class="kit-note">
+      ⚠ 漸層的兩個 stop 與角度都是 <code>@property</code> 宣告過的自訂屬性 ——
+      hover 時過渡的是<strong>屬性本身</strong>，不是
+      <code>background-image</code>（後者不可內插）。
+    </p>
+
+    <h3 class="ar-h3">卡片與面板</h3>
+    <div class="ar-grid" id="cards-demo"></div>
+
+    <h3 class="ar-h3">警示</h3>
+    <div class="ar-stack" id="alerts-demo"></div>
+    <p class="kit-note">
+      ⚠ 警示元件是<strong>本份補寫的</strong>：原站 CSS 有
+      <code>--p-color-alert-*</code> 那一組顏色（所以顏色不是編的），
+      但首頁沒有渲染警示元件，「用在哪」是本份的安排。
+    </p>
+
+    <h3 class="ar-h3">表單</h3>
+    <form id="form-demo" novalidate></form>
+    <p class="kit-note">
+      ⚠ 表單狀態樣式<strong>不是實測值</strong>：原站首頁沒有表單控制項
+      （只有一個搜尋框）。這組 <code>:user-invalid</code> /
+      <code>:focus-visible</code> 是依本份「狀態由瀏覽器判定」的立場延伸寫的，
+      驗證腳本不對它做任何主張。
+      真正要拆表單狀態的那個維度是 <code>form-stateful</code>，不是這裡。
+    </p>
+
+    <h3 class="ar-h3">連結與對話框</h3>
+    <p class="ar-prose">
+      行內的 <span id="link-demo"></span> 與下面的對話框。
+    </p>
+    <div class="ar-dialogue" data-comp="dialogue">
+      <h3 class="ar-h3" style="margin-block-start:0">對話框</h3>
+      <p class="ar-prose" style="margin-block-end:0">
+        這裡用 <code>div</code> 示範樣式；真正用的時候是
+        <code>&lt;dialog&gt;</code>，<code>::backdrop</code> 已經有樣式。
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════ 不做的事 ══════════════ -->
+  <section class="ar-section">
+    <h2 class="ar-h2">這一份刻意不做的事</h2>
+    <div class="ar-stack" id="nots-demo"></div>
+  </section>
+
+</main>
+</div>
+
+<footer class="ar-footer">
+  <div class="ar-container">
+    <p class="ar-prose" style="margin:0">
+      Agent Reel — 拆解自 utilitybend.com，擷取 2026-10-02。
+      風格分類 <code>ua-generated-ui</code>（新分類第 1 份）。
+    </p>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var A = window.AgentReel;
+  var $ = function (id) { return document.getElementById(id); };
+
+  $('support-panel').innerHTML = A.SupportPanel();
+
+  $('reel-demo').innerHTML = A.Reel({
+    label: '六個機制',
+    items: [
+      { title: '① 捲動控件', body: '::scroll-button 由溢出生成，:disabled 由 UA 算。', meta: 'scroll-button' },
+      { title: '② 錨定膠囊', body: '誰是作用中誰就是錨點，膠囊貼過去。', meta: 'anchor()' },
+      { title: '③ 讀到哪一節', body: ':target-current，不是 IntersectionObserver。', meta: 'target-current' },
+      { title: '④ 展開高度', body: 'interpolate-size 讓 auto 可以內插。', meta: 'interpolate-size' },
+      { title: '⑤ 黏住了沒', body: '@container scroll-state(stuck: top)。', meta: 'scroll-state' },
+      { title: '⑥ 淺還是深', body: 'color-scheme ＋ light-dark()，零 prefers-color-scheme。', meta: 'light-dark()' }
+    ]
+  });
+
+  $('reel-single').innerHTML = A.Reel({
+    label: '只有一張',
+    items: [{ title: '只有這一張', body: '沒有溢出，所以沒有控件 —— 那是對的。' }]
+  });
+
+  $('disclosure-demo').innerHTML =
+    A.Disclosure({
+      summary: '為什麼不用 JS 量高度？',
+      html: '<p class="ar-prose">因為那個數字在內容變化（圖片載入、字型換、視窗縮放）之後就錯了，' +
+            '而且 <code>max-height</code> 的動畫在內容比預期短時會留一段空白延遲。' +
+            '交給瀏覽器就沒有「過期的量測」這件事。</p>'
+    }) +
+    A.Disclosure({
+      summary: '@starting-style 是做什麼的？',
+      html: '<p class="ar-prose">給「剛被開啟那一瞬間」的起始值。沒有它，' +
+            '<strong>第一次</strong>展開不會有動畫、之後才有 —— ' +
+            '那種不一致很難 debug，因為重現它要先重新整理頁面。</p>'
+    }) +
+    A.Disclosure({
+      summary: '不支援 ::details-content 的瀏覽器呢？',
+      open: true,
+      html: '<p class="ar-prose">拿到原生的瞬間展開。可用，只是沒有動畫 —— ' +
+            '這就是為什麼整段包在 <code>@supports selector(::details-content)</code> 裡。</p>'
+    });
+
+  $('toc-demo').innerHTML = A.Toc({
+    title: '本頁目錄', label: '本頁目錄',
+    items: [
+      { text: '總覽', href: '#main' },
+      { text: '支援度', href: '#main' },
+      { text: '① 捲動控件', href: '#reel' },
+      { text: '④ 展開', href: '#disclosure' },
+      { text: '基本元件', href: '#basics' }
+    ]
+  });
+
+  $('buttons-demo').innerHTML =
+    A.Button({ text: '預設按鈕' }) +
+    A.Button({ text: '主要按鈕', variant: 'primary' }) +
+    A.Button({ text: '外框按鈕', variant: 'outline' }) +
+    A.Button({ text: '停用', disabled: true }) +
+    A.Button({ text: '連結樣按鈕', href: '#basics' });
+
+  $('cards-demo').innerHTML =
+    A.Card({ title: '卡片', body: '缺左下角。半透明底，疊在版面底色上。' }) +
+    A.Card({ title: '鏡像卡片', body: '缺左上角。跟上面那張成一組。', mirror: true }) +
+    A.Panel({ html: '<h3 class="ar-h3" style="margin-block-start:0">面板</h3>' +
+                    '<p class="ar-prose" style="margin:0">四角都是 24px，不缺角 —— ' +
+                    '面板是容器不是物件。</p>' });
+
+  $('alerts-demo').innerHTML =
+    A.Alert({ text: '一般訊息：左邊那條是 3px 的語意色。' }) +
+    A.Alert({ text: '警告：語意由顏色＋位置共同表達。', variant: 'warning' }) +
+    A.Alert({ text: '錯誤：role 是 alert 不是 status。', variant: 'error' });
+
+  $('form-demo').innerHTML =
+    A.Field({ label: '電子郵件（必填，離開欄位才會驗）', type: 'email', required: true,
+              placeholder: 'you@example.com' }) +
+    A.Field({ label: '暱稱', placeholder: '隨便寫' }) +
+    A.Button({ text: '送出', variant: 'primary', type: 'submit' });
+
+  $('link-demo').innerHTML = A.Link({ text: '這是一個連結', href: '#main' });
+
+  var NOTS = [
+    ['::scroll-marker 圓點指示器',
+     '原站 CSS 0 處、實測渲染 0 個 —— 它只用了 ::scroll-button 那一半。' +
+     '本份補上（.ar-reel--dots）是因為那是同一個機制的另一半，但驗證腳本不對它做主張。'],
+    ['MPA view transitions',
+     '原站有（18 組 keyframes 裡 7 組是 vt-*），但那是 view-transitioned 分類的題目（已 2/2 滿額）。'],
+    ['窄螢幕的 popover 抽屜',
+     '原站用 &lt;nav popover="auto"&gt;，也是「原生元件取代 JS」的一例，' +
+     '但屬於 anchored-overlay 分類。本份只保留 nav 的隱藏／顯示。'],
+    ['中文字型',
+     '原站是純 latin subset 的英文站。補一套 CJK 會讓 bundle 從 ~340KB 變 ~8MB，' +
+     '而原站根本沒有這個設計決策可以拆。本頁的中文 fallback 到系統字體。'],
+    ['在 JS 裡複製瀏覽器已有的狀態',
+     'components.bundle.js 的 assertNoShadowState() 在載入時掃描自己的原始碼並 throw ——' +
+     '九種禁用寫法（監聽 scroll、讀 scrollLeft/scrollWidth/scrollHeight、IntersectionObserver、' +
+     'matchMedia、設 disabled、max-height）任何一個出現就不給載入。' +
+     '負向控制 bash scripts/_ar-shadow-negative-2026-10-02.sh 實測 10/10。']
+  ];
+  var html = '';
+  for (var i = 0; i < NOTS.length; i++) {
+    html += A.Disclosure({ summary: NOTS[i][0], html: '<p class="ar-prose">' + NOTS[i][1] + '</p>' });
+  }
+  $('nots-demo').innerHTML = html;
+
+  /* 表單示範：阻止真的送出（示範頁用，不屬於 bundle 的機制） */
+  $('form-demo').addEventListener('submit', function (e) { e.preventDefault(); });
+})();
+</script>
+</body>
+</html>

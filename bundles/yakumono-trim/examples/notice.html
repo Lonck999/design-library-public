@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yakumono Trim — 公告（繁體中文）</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="ym-skip" href="#main">跳到主要內容</a>
+<header class="ym-header">
+  <div class="ym-container ym-header__inner">
+    <a class="ym-logo" href="/">Yakumono<span>Trim</span></a>
+    <a class="ym-btn ym-btn--outline" href="/search">搜尋</a>
+  </div>
+</header>
+
+<!-- 同一套規則換成繁中：trim 一樣開著，但字型換 PingFang TC ——
+     置中的「。」「，」字型不給 halt 就不擠（實測 2em → 2em），開括號「（照擠。
+     作者不用為兩種語言各寫一套標點規則，差別由字型決定。 -->
+<main class="ym-main ym-container" id="main">
+  <article class="ym-article ym-prose">
+    <p class="ym-meta">更新日期：2026年10月31日</p>
+    <h1>「自然人憑證」線上展期說明</h1>
+    <p>「自然人憑證」有效期限為5年，到期前3個月可以線上展期。展期需要讀卡機與PIN碼，費用新臺幣250元。</p>
+    <p>（說明）若憑證已經過期，就不能線上展期，必須攜帶身分證到戶政事務所重新申請。「臨櫃申請」與「線上展期」的費用相同。</p>
+
+    <h2>需要準備</h2>
+    <ul>
+      <li>「自然人憑證」IC卡</li>
+      <li>【必要】晶片讀卡機（ATM卡讀卡機也可以）</li>
+      <li>（選用）信用卡，供線上繳費</li>
+    </ul>
+
+    <h2>常見問題</h2>
+    <dl>
+      <dt>「PIN碼」鎖住了怎麼辦？</dt>
+      <dd>連續輸錯3次會鎖卡，請到戶政事務所解鎖。解鎖免費，約10分鐘。</dd>
+      <dt>用API串接報稅軟體會受影響嗎？</dt>
+      <dd>「HiCOS卡片管理工具」更新到3.2版以上即可，報稅與健保快易通都不必重新設定。</dd>
+    </dl>
+
+    <aside class="ym-note">【停機公告】12月31日22:00至隔日06:00系統維護，「線上展期」與「憑證查詢」暫停服務。</aside>
+
+    <h2>對照：同一段文字</h2>
+    <div class="ym-compare">
+      <figure><figcaption>space-all（關掉）</figcaption><p class="ym-prose ym-raw">「線上展期」、「臨櫃申請」，二擇一。（費用相同）</p></figure>
+      <figure><figcaption>trim-start（本份）</figcaption><p class="ym-prose">「線上展期」、「臨櫃申請」，二擇一。（費用相同）</p></figure>
+    </div>
+
+    <p><a class="ym-btn" href="/renew">開始線上展期</a></p>
+  </article>
+</main>
+
+<footer class="ym-footer">
+  <div class="ym-container">本頁文字為bundle範例，非原站內容。</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelly Block — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* ⚠ 以下是這個展示頁專用的版面樣式，不是設計系統的一部分。 */
+  .demo-section { padding-block: 3rem; }
+  .demo-section + .demo-section { border-top: 1px solid var(--kb-border-color); }
+  .demo-title {
+    font-size: var(--kb-size-caption);
+    letter-spacing: var(--kb-ls-caption);
+    text-transform: uppercase;
+    color: var(--kb-text-color-tinted);
+    margin: 0 0 1.5rem;
+  }
+  .demo-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  .demo-stack > * + * { margin-top: 1rem; }
+  .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+  .swatch { border: 1px solid var(--kb-border-color); }
+  .swatch__chip { height: 72px; }
+  .swatch__meta { padding: 0.5rem 0.75rem; font-size: 0.8125rem; line-height: 1.4; }
+  .swatch__meta code { font-size: 0.75rem; color: var(--kb-text-color-tinted); }
+  .scheme-demo { display: grid; gap: 0; }
+  .scheme-demo > div { padding: 2rem; }
+  .type-row { display: flex; align-items: baseline; gap: 1.5rem; flex-wrap: wrap; }
+  .type-row code { font-size: 0.75rem; color: var(--kb-text-color-tinted); white-space: nowrap; }
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.75rem 0;
+    /* ⚠ 用變數不要寫死顏色 —— 寫死的話切到另一個主題時這條 bar 會留在舊色 */
+    background: var(--kb-page-bg);
+    border-bottom: 1px solid var(--kb-border-color);
+  }
+  .kb-block { min-height: auto; }
+</style>
+</head>
+<body>
+<a class="kb-skip-link" href="#main">跳到主要內容</a>
+
+<div class="kb-container">
+  <header class="topbar">
+    <strong class="kb-label">Kelly Block · UI Kit</strong>
+    <button class="kb-btn" data-comp="button" type="button" id="theme-toggle"
+            style="font-size:1rem">
+      <span class="kb-btn__text">切換明暗</span>
+    </button>
+  </header>
+</div>
+
+<main id="main" tabindex="-1">
+
+<!-- ========== 區塊色彩系統 ========== -->
+<section class="demo-section">
+  <div class="kb-container">
+    <p class="demo-title">01 · 區塊色彩系統（這套設計的核心機制）</p>
+    <p style="max-width:44rem">
+      主題在<strong>區塊</strong>層不在頁面層。綠區塊與黑區塊會同時出現在同一頁上。
+      下面三個區塊用的是同一組元件程式碼，顏色由區塊自己宣告的變數決定。
+    </p>
+  </div>
+  <div class="scheme-demo" style="margin-top:2rem">
+    <div data-scheme="kelly">
+      <h3 style="margin-bottom:1rem">Kelly 區塊</h3>
+      <p style="margin:0 0 1.5rem">綠底一律黑字。對比 9.9:1，通過 AAA。</p>
+      <div class="demo-row" id="row-kelly"></div>
+    </div>
+    <div data-scheme="black">
+      <h3 style="margin-bottom:1rem">Black 區塊</h3>
+      <p style="margin:0 0 1.5rem">深色區塊上的文字是 #E2E2E2，不是純白。</p>
+      <div class="demo-row" id="row-black"></div>
+    </div>
+    <div data-scheme="white">
+      <h3 style="margin-bottom:1rem">White 區塊（本 bundle 補的）</h3>
+      <p style="margin:0 0 1.5rem">原站沒有，補給長篇內文用。</p>
+      <div class="demo-row" id="row-white"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 色票 ========== -->
+<section class="demo-section">
+  <div class="kb-container">
+    <p class="demo-title">02 · 色票</p>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch__chip" style="background:#24CB71"></div>
+        <div class="swatch__meta">Kelly Green<br><code>#24CB71</code></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch__chip" style="background:#000000"></div>
+        <div class="swatch__meta">Black<br><code>#000000</code></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch__chip" style="background:#E2E2E2"></div>
+        <div class="swatch__meta">Off White<br><code>#E2E2E2</code></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch__chip" style="background:#FFFFFF"></div>
+        <div class="swatch__meta">White<br><code>#FFFFFF</code></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch__chip" style="background:#5C5C5C"></div>
+        <div class="swatch__meta">Tinted（淺底）<br><code>#5C5C5C</code></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch__chip" style="background:#A1A1A1"></div>
+        <div class="swatch__meta">Tinted（深底）<br><code>#A1A1A1</code></div>
+      </div>
+    </div>
+    <p style="margin-top:1.5rem;max-width:44rem;font-size:0.875rem;color:var(--kb-text-color-tinted)">
+      綠色只當底色。白字在綠底上只有 2.1:1，綠字在白底上同樣是 2.1:1 ——
+      這套系統裡沒有任何一處是「綠色的文字」。
+    </p>
+  </div>
+</section>
+
+<!-- ========== 字級 ========== -->
+<section class="demo-section">
+  <div class="kb-container">
+    <p class="demo-title">03 · 字級（全部 font-weight: 400）</p>
+    <div class="demo-stack">
+      <div class="type-row"><h1 style="margin:0">硬邊．螢光．無陰影</h1><code>h1 · 38/48/56px · lh 0.95 · -0.03em</code></div>
+      <div class="type-row"><h2 style="margin:0">分層靠整塊換色</h2><code>h2 · 36/40/44px · lh 1</code></div>
+      <div class="type-row"><h3 style="margin:0">壓窄到 90% 製造密度</h3><code>h3–h6 · 30/34/38px · lh 1</code></div>
+      <div class="type-row"><p style="margin:0;max-width:32rem">內文從頭到尾 16px，三個斷點都不變。放大的只有標題，所以視窗越寬層級落差越大。</p><code>body · 16px · lh 1.35 · -0.02em</code></div>
+      <div class="type-row"><span class="kb-caption">說明文字與時間標記</span><code>caption · 14px · lh 1.1</code></div>
+      <div class="type-row"><span class="kb-label">Navigation Label</span><code>label · uppercase</code></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Button ========== -->
+<section class="demo-section">
+  <div class="kb-container">
+    <p class="demo-title">04 · Button（滑過看變化）</p>
+    <p style="max-width:44rem;margin-bottom:1.5rem">
+      預設變體靜止時只是一段加了底線的文字，hover 才整塊亮成螢光綠。
+      底線是偽元素畫的，左右各內縮 2px。
+    </p>
+    <div class="demo-row" id="buttons"></div>
+  </div>
+</section>
+
+<!-- ========== IconButton / Tag ========== -->
+<section class="demo-section">
+  <div class="kb-container">
+    <p class="demo-title">05 · IconButton（全站唯一的圓角）與 Tag</p>
+    <div class="demo-row" id="icons"></div>
+    <div class="demo-row" style="margin-top:1.5rem" id="tags"></div>
+    <p style="margin-top:1rem;max-width:44rem;font-size:0.875rem;color:var(--kb-text-color-tinted)">
+      IconButton 的 hover 邏輯與一般按鈕相反：它是描邊變綠、底色不動。
+      因為只有 28px，填滿會變成一個看不出是什麼的綠點。
+    </p>
+  </div>
+</section>
+
+<!-- ========== Panel ========== -->
+<section class="demo-section">
+  <div class="kb-container">
+    <p class="demo-title">06 · Panel 與 Row</p>
+    <div id="panel"></div>
+    <p style="margin-top:1rem;max-width:44rem;font-size:0.875rem;color:var(--kb-text-color-tinted)">
+      Row 的上邊框是整套系統唯一使用邊框的地方，而且只有上邊 ——
+      它在分隔，不是在框住東西。
+    </p>
+  </div>
+</section>
+
+<!-- ========== Field ========== -->
+<section class="demo-section">
+  <div class="kb-container">
+    <p class="demo-title">07 · Field</p>
+    <div style="max-width:26rem" id="fields"></div>
+  </div>
+</section>
+
+<!-- ========== Marquee ========== -->
+<section class="demo-section">
+  <div class="kb-container">
+    <p class="demo-title">08 · Marquee（原站沒有，本 bundle 補的）</p>
+  </div>
+  <div id="marquee"></div>
+  <div class="kb-container">
+    <p style="margin-top:1rem;max-width:44rem;font-size:0.875rem;color:var(--kb-text-color-tinted)">
+      這是 bundle 裡唯一有持續動畫的元件。prefers-reduced-motion 時完全停止，
+      不是加速播完。
+    </p>
+  </div>
+</section>
+
+</main>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var KB = window.KellyBlock;
+  KB.theme.restore();
+
+  document.getElementById('theme-toggle')
+    .addEventListener('click', function () { KB.theme.toggle(); });
+
+  function trio() {
+    return [
+      KB.Button({ text: '主要行動', variant: 'primary' }),
+      KB.Button({ text: '次要', variant: 'secondary' }),
+      KB.Button({ text: '文字按鈕', arrow: true })
+    ].join('');
+  }
+  document.getElementById('row-kelly').innerHTML = trio();
+  document.getElementById('row-black').innerHTML = trio();
+  document.getElementById('row-white').innerHTML = trio();
+
+  document.getElementById('buttons').innerHTML = [
+    KB.Button({ text: '文字按鈕' }),
+    KB.Button({ text: '帶箭頭', arrow: true }),
+    KB.Button({ text: '主要', variant: 'primary' }),
+    KB.Button({ text: '次要', variant: 'secondary' }),
+    KB.Button({ text: '連結型', href: '#main' }),
+    KB.Button({ text: '停用', disabled: true })
+  ].join('');
+
+  document.getElementById('icons').innerHTML = [
+    KB.IconButton({ glyph: '+', label: '新增' }),
+    KB.IconButton({ glyph: '×', label: '關閉' }),
+    KB.IconButton({ glyph: '↑', label: '回到頂端' }),
+    KB.IconButton({ glyph: '?', label: '說明' })
+  ].join('');
+
+  document.getElementById('tags').innerHTML = [
+    KB.Tag('報名中'),
+    KB.Tag({ text: '線上場' }),
+    KB.Tag({ text: '已額滿', variant: 'outline' })
+  ].join('');
+
+  document.getElementById('panel').innerHTML = KB.Panel({
+    body: 'Config 2026 已經結束。明年的場次將移師台北，' +
+          '報名與議程會在三月公開，現在可以先加入候補名單。',
+    rows: [
+      { title: 'CONFIG 台北', meta: ['2027 年 6 月 23–25 日', '報名尚未開放'], href: '#main' },
+      { title: 'CONFIG 線上', meta: ['2027 年 10 月 15 日'], href: '#main' }
+    ],
+    actions: [{ text: '加入候補名單', variant: 'primary' }]
+  });
+
+  document.getElementById('fields').innerHTML = [
+    KB.Field({ label: '姓名', placeholder: '王小明' }),
+    KB.Field({ label: '電子信箱', type: 'email', value: 'not-an-email',
+               error: '請輸入完整的信箱，例如 name@example.com' })
+  ].join('');
+
+  document.getElementById('marquee').innerHTML = KB.Marquee({
+    items: ['CONFIG 2027', '·', '台北', '·', '6 月 23–25 日', '·', '報名三月開放', '·']
+  });
+})();
+</script>
+</body>
+</html>

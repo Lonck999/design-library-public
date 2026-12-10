@@ -1,0 +1,95 @@
+/* ══════════════════════════════════════════════════════════════
+   Agent Reel — 基底
+   拆解自 utilitybend.com（Brecht De Ruyte 個人站）
+   擷取 2026-10-02。風格分類 ua-generated-ui —— 新分類第 1 份（1/2）
+
+   主張：**控件不是寫出來的，是溢出的東西長出來的。**
+
+   一般輪播：HTML 放兩顆 <button>，JS 監聽 scroll 算 scrollLeft，
+   到頭了加 disabled。
+   🔴 「能不能往左捲」這個事實被複製了一份到 JS 狀態裡，
+      兩邊靠程式碼同步，而同步失敗沒有錯誤訊息 ——
+      只會有一顆看起來能按、按了沒反應的按鈕。
+
+   本份：按鈕不在 HTML 裡。
+
+     .ar-reel::scroll-button(inline-end) { content: "" / "slide next"; }
+     .ar-reel::scroll-button(inline-end):disabled { opacity: .35; }
+                                        ^^^^^^^^^ UA 算的，不是作者設的
+
+   同一個想法在這份 bundle 裡出現**六次**，每一次都是把一個
+   本來要在 JS 裡追蹤的事實交還給瀏覽器：
+
+   ┌───┬────────────────────┬──────────────────────┬─────────────────────────┐
+   │ # │ 要追蹤的事實        │ 一般做法              │ 本份做法                 │
+   ├───┼────────────────────┼──────────────────────┼─────────────────────────┤
+   │ ① │ 能不能往左／右捲    │ scroll 事件算         │ ::scroll-button:disabled│
+   │ ② │ 導覽哪一項作用中    │ 搬 transform          │ anchor-name ＋ anchor() │
+   │ ③ │ 現在讀到哪一節      │ IntersectionObserver  │ :target-current         │
+   │ ④ │ 展開後高度多少      │ JS 量 scrollHeight    │ interpolate-size        │
+   │ ⑤ │ 黏頭黏住了沒        │ scroll 事件比 top     │ scroll-state(stuck:top) │
+   │ ⑥ │ 使用者要淺色還深色  │ JS 讀 matchMedia      │ color-scheme/light-dark │
+   └───┴────────────────────┴──────────────────────┴─────────────────────────┘
+
+   🔴 六個機制全部包在 @supports 裡。不支援時拿到的是
+      **一個可用的捲動容器**，不是壞掉的版面 ——
+      這一點是本份與「規格示範頁」型來源的分界。
+
+   ── 實測（全部可重跑）──────────────────────────────────
+     node scripts/_ub-live-2026-10-02.mjs https://api.example.com/
+       → ::scroll-button 真的渲染 8 個；容器溢出 3616/1312 與 3729/1312
+     node scripts/_ub-theme-2026-10-02.mjs
+       → 13 欄位 8 個真的變；usedColorScheme `light dark` → `dark only`
+     node scripts/_ub-tokens-2026-10-02.mjs
+       → 兩種 scheme 下 37 個 token 的解析值
+     bash  scripts/_gap-2026-10-02.sh
+       → 缺席維度的證據（54 bundle / 65 capture）
+
+   ⚠ 本 bundle 的 @import 不放進 @layer —— 放進去會讓使用者無法
+     用自己的 layer 順序覆寫（那是 cascade-layered 分類的題目）。
+   ══════════════════════════════════════════════════════════════ */
+
+@import url("./tokens/colors.css");
+@import url("./tokens/scale.css");
+@import url("./tokens/fonts.css");
+@import url("./components/layout.css");
+@import url("./components/components.css");
+
+/* ══════════════════════════════════════════════════════════════
+   關於這一份「不做」的事
+   ══════════════════════════════════════════════════════════════
+
+   · **::scroll-marker 圓點指示器** —— 原站 CSS **0 處**、實測渲染 **0 個**。
+     它只用了 ::scroll-button 的那一半。
+     本份補上（`.ar-reel--dots`）是因為那是同一個機制的另一半，
+     🔴 但 README 與驗證腳本都標明原站沒有，不對它做主張。
+
+   · **表單狀態色** —— 原站首頁沒有表單控制項（只有一個搜尋框）。
+     `.ar-field` 的 :user-invalid / :focus-visible 是依本份立場延伸寫的。
+     真正要拆表單狀態的維度是 `form-stateful`，不是這裡。
+
+   · **.ar-btn:disabled** —— 原站只有 ::scroll-button:disabled 有規則。
+     延伸過來的，標明是補寫。
+
+   · **forced-colors 區塊** —— 原站沒有。本份補，理由不是「順手加無障礙」，
+     是①的控件是偽元素、箭頭是 SVG 背景圖，在該模式下顏色不受系統色控制，
+     會變成一個看不見的深灰箭頭。那是本份**特有的**風險。
+
+   · **prefers-reduced-motion 的覆蓋範圍** —— 原站有寫但只蓋 view-transition
+     與 atmosphere 動畫。本份擴及六個機制的全部 transition（立場延伸）。
+
+   · **MPA view transitions** —— 原站有（18 組 keyframes 裡 7 組是 vt-*），
+     但那是 `view-transitioned` 分類的題目（已 2/2 滿額），
+     不在本份的主張裡，不搬。
+
+   · **窄螢幕的 popover 抽屜** —— 原站用 `<nav popover="auto">`（實測 1 個），
+     那也是「原生元件取代 JS」的一例，但屬於 `anchored-overlay`
+     分類（已 1/2，而那一格另有原因卡著）。本份只保留 nav 的隱藏／顯示。
+
+   · **Bluesky feed 與照片牆的內容** —— 他的個人資料，不搬。
+     只保留承載它們的 reel 機制。
+
+   · **中文字型** —— 原站是純 latin subset 的英文站。
+     補一套 CJK 會讓 bundle 從 ~300KB 變 ~8MB，
+     而原站根本沒有這個設計決策可以拆。示範頁的中文 fallback 到系統字體。
+   ══════════════════════════════════════════════════════════════ */

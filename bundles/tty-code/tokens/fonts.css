@@ -1,0 +1,47 @@
+/* ========================================
+   TTY Code — 字型定義
+   ======================================== 
+   
+   這套系統只用等寬字型，沒有例外。
+   
+   原站用 Geist Mono（Vercel 的等寬字型），但它是 OFL 授權，
+   可以免費使用。為了離線可用，本 bundle 改用 JetBrains Mono
+   （同為 OFL，識別度更高），並用 ui-monospace 作為系統 fallback。
+   
+   ⚠ 不要在這套系統裡混入非等寬字型。
+   一旦混入，行號對齊會跑掉，整個 terminal 質感就破功了。
+*/
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/jetbrains-mono/JetBrainsMono-Medium.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/jetbrains-mono/JetBrainsMono-Bold.woff2') format('woff2');
+}
+
+:root {
+  /* 唯一的字體堆疊：等寬字，沒有第二種 */
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Cascadia Mono', 
+               'Segoe UI Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+  
+  /* 中文等寬 fallback（繁體環境）
+     ⚠ 不要載入中文等寬字型，那會很大。
+     讓系統用 PingFang TC / Noto Sans Mono CJK 自動處理。 */
+}

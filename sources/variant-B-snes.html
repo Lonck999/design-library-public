@@ -1,0 +1,1131 @@
+<html lang="zh-Hant-TW" data-theme="dark"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIXEL DEV LOG — 超任 16-bit 風格技術部落格</title>
+<style>
+/* =========================================================
+   字體策略
+   介面文字（導覽 / 標題 / 按鈕 / 標籤 / 頁尾）→ 像素字 Cubic 11
+   文章內文與程式碼 → 一般易讀字體，確保長文可讀性
+   ========================================================= */
+@font-face {
+  font-family: 'Cubic 11';
+  src: url('assets/Cubic_11.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 像素字專用：關閉抗鋸齒，保持硬邊 */
+.px, .px * {
+  font-family: 'Cubic 11', 'Courier New', monospace;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: none;
+  font-smooth: never;
+  image-rendering: pixelated;
+  letter-spacing: 0.02em;
+}
+
+/* =========================================================
+   設計 token（深色 / 淺色皆以 CSS variables 驅動）
+   SFC/SNES 質感：多階色做立體感，硬邊、無圓角
+   ========================================================= */
+:root {
+  --font-body: system-ui, -apple-system, "PingFang TC", "Noto Sans TC",
+               "Microsoft JhengHei", "Helvetica Neue", sans-serif;
+  --font-code: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK TC", monospace;
+
+  --measure: 40em;      /* 內文寬度：約 65–75 字元 */
+  --unit: 4px;          /* 像素格線單位 */
+  --nav-h: 64px;
+}
+
+/* ---------- 深色：SFC 夜晚的城堡地下層 ---------- */
+html[data-theme="dark"] {
+  --bg:        #16102b;
+  --bg-2:      #1e1738;
+  --bg-grid:   rgba(255,255,255,0.028);
+
+  --panel-hi:  #3b2f63;
+  --panel:     #2b2150;
+  --panel-lo:  #211a41;
+
+  --edge-out:  #0a0716;
+  --edge-lite: #6d5aa8;
+  --edge-dark: #14102a;
+
+  --ink:       #f2ecdd;
+  --ink-soft:  #bfb3d6;
+  --ink-dim:   #8a7fa8;
+
+  --gold:      #f5c542;
+  --gold-hi:   #ffe27a;
+  --gold-lo:   #a3761a;
+
+  --accent:    #59c9e8;
+  --accent-lo: #1f6f96;
+  --green:     #7fd06a;
+  --red:       #e8637a;
+  --violet:    #b98af0;
+
+  --code-bg:   #140f28;
+  --code-edge: #3a2f66;
+  --drop:      rgba(0,0,0,0.55);
+}
+
+/* ---------- 淺色：白天的羊皮紙地圖 ---------- */
+html[data-theme="light"] {
+  --bg:        #efe1c1;
+  --bg-2:      #f7ecd4;
+  --bg-grid:   rgba(90,60,20,0.035);
+
+  --panel-hi:  #fffaee;
+  --panel:     #f6e9cf;
+  --panel-lo:  #e6d3ae;
+
+  --edge-out:  #4a3419;
+  --edge-lite: #fffdf6;
+  --edge-dark: #b39463;
+
+  --ink:       #3c2c14;
+  --ink-soft:  #6d5734;
+  --ink-dim:   #93805c;
+
+  --gold:      #c98a12;
+  --gold-hi:   #f4cf6a;
+  --gold-lo:   #86590a;
+
+  --accent:    #1f7fa6;
+  --accent-lo: #b9dcea;
+  --green:     #3f8b34;
+  --red:       #bf3a52;
+  --violet:    #7b4fb5;
+
+  --code-bg:   #2a2140;
+  --code-edge: #6a5a3a;
+  --drop:      rgba(74,52,25,0.32);
+}
+
+* { box-sizing: border-box; }
+
+/* 溢出防護：避免任何子項把版面撐得比視窗寬（手機必備） */
+html, body { max-width: 100%; overflow-x: hidden; }
+.layout > *, .side, .post-list { min-width: 0; }
+.post-card h3, .post-excerpt, article.prose p, article.prose li,
+.pager b, .brand-name, .code-name {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+article.prose { text-wrap: pretty; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  /* 極淡的像素格線，模擬 SFC 背景圖層 */
+  background-image:
+    linear-gradient(var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(180deg, var(--bg-2), var(--bg) 55%);
+  background-size: 16px 16px, 16px 16px, 100% 100%;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  transition: background-color .18s steps(3), color .18s steps(3);
+}
+
+/* =========================================================
+   SNES 視窗面板：外黑框 + 內亮邊 + 漸層填色 + 落影
+   ========================================================= */
+.panel {
+  position: relative;
+  background: linear-gradient(180deg, var(--panel-hi) 0%, var(--panel) 42%, var(--panel-lo) 100%);
+  border: 2px solid var(--edge-out);
+  box-shadow:
+    inset 2px 2px 0 0 var(--edge-lite),
+    inset -2px -2px 0 0 var(--edge-dark),
+    0 4px 0 0 var(--drop);
+}
+
+/* 對話框：RPG 文字視窗（雙層框 + 右下三角提示） */
+.dialogue {
+  position: relative;
+  padding: 18px 20px 20px;
+  background: linear-gradient(180deg, var(--panel-hi), var(--panel-lo));
+  border: 2px solid var(--edge-out);
+  box-shadow:
+    inset 0 0 0 2px var(--gold-lo),
+    inset 2px 2px 0 4px var(--edge-lite),
+    inset -2px -2px 0 4px var(--edge-dark),
+    0 5px 0 var(--drop);
+}
+.dialogue::after {
+  content: "";
+  position: absolute; right: 12px; bottom: 8px;
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--gold);
+  animation: blink 1.1s steps(2, jump-none) infinite;
+}
+@keyframes blink { 50% { opacity: 0; transform: translateY(3px); } }
+
+/* =========================================================
+   導覽列
+   ========================================================= */
+header.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: linear-gradient(180deg, var(--panel-hi), var(--panel) 60%, var(--panel-lo));
+  border-bottom: 4px solid var(--edge-out);
+  box-shadow: 0 4px 0 var(--drop), inset 0 2px 0 var(--edge-lite);
+}
+.topbar-inner {
+  max-width: 1180px; margin: 0 auto;
+  min-height: var(--nav-h);
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer; background: none; border: none; padding: 0; color: inherit;
+}
+/* 站徽：CSS 畫的像素寶石 */
+.gem {
+  width: 26px; height: 26px; flex: none;
+  background:
+    linear-gradient(135deg, var(--gold-hi) 0 38%, var(--gold) 38% 70%, var(--gold-lo) 70%);
+  border: 2px solid var(--edge-out);
+  box-shadow: inset 2px 2px 0 rgba(255,255,255,.55), inset -2px -2px 0 rgba(0,0,0,.35);
+  transform: rotate(45deg);
+}
+.brand-name { font-size: 22px; color: var(--gold); text-shadow: 0 2px 0 var(--edge-out); }
+.brand-sub  { font-size: 11px; color: var(--ink-dim); margin-top: 2px; }
+
+nav.mainnav { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+
+/* =========================================================
+   SNES 按鈕：實體按鍵，按下會下沉
+   ========================================================= */
+.btn {
+  font-family: 'Cubic 11', monospace;
+  -webkit-font-smoothing: none; font-smooth: never;
+  font-size: 16px; line-height: 1;
+  color: var(--ink);
+  padding: 10px 14px;
+  min-height: 40px;
+  background: linear-gradient(180deg, var(--panel-hi), var(--panel) 55%, var(--panel-lo));
+  border: 2px solid var(--edge-out);
+  box-shadow:
+    inset 2px 2px 0 var(--edge-lite),
+    inset -2px -2px 0 var(--edge-dark),
+    0 4px 0 var(--edge-out);
+  cursor: pointer;
+  transition: transform .06s steps(2), box-shadow .06s steps(2), filter .1s;
+  user-select: none;
+}
+.btn:hover { filter: brightness(1.12); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn:active, .btn.is-pressed {
+  transform: translateY(4px);
+  box-shadow:
+    inset 2px 2px 0 var(--edge-dark),
+    inset -2px -2px 0 var(--edge-lite),
+    0 0 0 var(--edge-out);
+}
+.btn.gold {
+  color: #2a1c04;
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, var(--gold-lo));
+  box-shadow:
+    inset 2px 2px 0 rgba(255,255,255,.6),
+    inset -2px -2px 0 rgba(0,0,0,.3),
+    0 4px 0 var(--edge-out);
+}
+.btn.gold:active, .btn.gold.is-pressed { transform: translateY(4px); box-shadow: inset 2px 2px 0 rgba(0,0,0,.3), 0 0 0 var(--edge-out); }
+.btn[aria-current="true"] { color: var(--gold); }
+.btn[aria-current="true"]::before { content: "▶ "; }
+.btn.sm { font-size: 12px; padding: 7px 10px; min-height: 32px; }
+
+/* 狀態列（RPG HP/MP 條）— 裝飾 */
+.statusbar {
+  max-width: 1180px; margin: 0 auto;
+  padding: 6px 16px 10px;
+  display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
+  font-size: 11px; color: var(--ink-soft);
+}
+.meter { display: flex; align-items: center; gap: 6px; }
+.meter-track {
+  width: 92px; height: 10px;
+  background: var(--edge-out);
+  border: 2px solid var(--edge-out);
+  box-shadow: inset -1px -1px 0 rgba(255,255,255,.15);
+}
+.meter-fill { height: 100%; }
+.meter-fill.hp { background: linear-gradient(180deg, #9bef7f, var(--green) 60%, #2f6c26); }
+.meter-fill.mp { background: linear-gradient(180deg, #8fe0f7, var(--accent) 60%, var(--accent-lo)); }
+
+/* =========================================================
+   版面
+   ========================================================= */
+main { max-width: 1180px; margin: 0 auto; padding: 26px 16px 60px; }
+.screen { display: none; }
+.screen.active { display: block; animation: fadein .18s steps(4); }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 268px;
+  gap: 26px;
+  align-items: start;
+}
+
+/* ---------- 首頁：文章列表 ---------- */
+.section-title {
+  font-size: 22px; color: var(--gold);
+  margin: 0 0 14px;
+  text-shadow: 0 2px 0 var(--edge-out);
+  display: flex; align-items: center; gap: 8px;
+}
+.section-title::before {
+  content: ""; width: 12px; height: 12px; flex: none;
+  background: var(--gold);
+  box-shadow: inset -2px -2px 0 var(--gold-lo);
+  transform: rotate(45deg);
+}
+
+.post-list { display: grid; gap: 16px; }
+
+.post-card {
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: transform .08s steps(2), filter .12s;
+}
+.post-card:hover { transform: translateY(-3px); filter: brightness(1.08); }
+.post-card:active { transform: translateY(2px); }
+.post-card h3 {
+  font-family: 'Cubic 11', monospace;
+  -webkit-font-smoothing: none; font-smooth: never;
+  font-size: 22px; line-height: 1.35;
+  margin: 0 0 8px; color: var(--ink);
+}
+.post-card:hover h3 { color: var(--gold-hi); }
+.post-meta {
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  font-family: 'Cubic 11', monospace; -webkit-font-smoothing: none;
+  font-size: 12px; color: var(--ink-dim); margin-bottom: 10px;
+}
+.post-excerpt { font-size: 15px; color: var(--ink-soft); margin: 0; line-height: 1.75; }
+
+.tag {
+  font-family: 'Cubic 11', monospace; -webkit-font-smoothing: none; font-smooth: never;
+  font-size: 12px; padding: 3px 8px;
+  border: 2px solid var(--edge-out);
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,.35), inset -1px -1px 0 rgba(0,0,0,.3);
+  color: #1a1206;
+}
+.tag[data-t="技術"] { background: linear-gradient(180deg, #8fe0f7, var(--accent)); }
+.tag[data-t="筆記"] { background: linear-gradient(180deg, #9bef7f, var(--green)); }
+.tag[data-t="雜記"] { background: linear-gradient(180deg, #d9b6ff, var(--violet)); }
+
+/* ---------- 側欄 ---------- */
+.side { display: grid; gap: 18px; position: sticky; top: calc(var(--nav-h) + 26px); }
+.side-box { padding: 14px 16px; }
+.side-box h4 {
+  font-family: 'Cubic 11', monospace; -webkit-font-smoothing: none;
+  font-size: 16px; margin: 0 0 12px; color: var(--gold);
+}
+.filter-list { display: grid; gap: 8px; }
+.count { margin-left: auto; color: var(--ink-dim); font-size: 11px; }
+.filter-list .btn { display: flex; align-items: center; gap: 8px; text-align: left; width: 100%; }
+
+/* 寶箱（CSS 繪製，純裝飾） */
+.chest { width: 84px; height: 66px; margin: 6px auto 10px; position: relative; }
+.chest .lid {
+  position: absolute; inset: 0 0 auto 0; height: 26px;
+  background: linear-gradient(180deg, #d9a04a, #a56a22 60%, #7a4a12);
+  border: 2px solid var(--edge-out);
+  box-shadow: inset 2px 2px 0 rgba(255,255,255,.45);
+}
+.chest .body {
+  position: absolute; inset: 24px 0 0 0;
+  background: linear-gradient(180deg, #c08a3c, #8d5a1c 55%, #5f3a0e);
+  border: 2px solid var(--edge-out);
+  box-shadow: inset 2px 2px 0 rgba(255,255,255,.3), inset -2px -2px 0 rgba(0,0,0,.4);
+}
+.chest .band {
+  position: absolute; left: 50%; top: 6px; width: 14px; height: 54px; margin-left: -7px;
+  background: linear-gradient(90deg, var(--gold-hi), var(--gold) 50%, var(--gold-lo));
+  border: 2px solid var(--edge-out);
+}
+.chest .lock {
+  position: absolute; left: 50%; top: 26px; width: 18px; height: 16px; margin-left: -9px;
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold-lo));
+  border: 2px solid var(--edge-out);
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,.25);
+}
+.sparkle {
+  position: absolute; top: -8px; right: 2px; width: 8px; height: 8px;
+  background: var(--gold-hi);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: twinkle 1.6s steps(3) infinite;
+}
+@keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.7);} 50% { opacity: 1; transform: scale(1.15);} }
+
+/* =========================================================
+   文章頁
+   ========================================================= */
+.crumbs {
+  font-family: 'Cubic 11', monospace; -webkit-font-smoothing: none; font-smooth: never;
+  font-size: 13px; color: var(--ink-dim); margin-bottom: 16px;
+}
+.crumbs a { color: var(--accent); text-decoration: none; cursor: pointer; }
+.crumbs a:hover { color: var(--gold); text-decoration: underline; }
+
+.article-head { padding: 20px 22px; margin-bottom: 20px; }
+.article-head h1 {
+  font-family: 'Cubic 11', monospace; -webkit-font-smoothing: none; font-smooth: never;
+  font-size: 33px; line-height: 1.35; margin: 0 0 12px; color: var(--gold);
+  text-shadow: 0 2px 0 var(--edge-out);
+}
+
+article.prose { max-width: var(--measure); font-size: 17px; line-height: 1.8; color: var(--ink); }
+article.prose h2 {
+  font-family: 'Cubic 11', monospace; -webkit-font-smoothing: none; font-smooth: never;
+  font-size: 26px; margin: 44px 0 14px; color: var(--gold);
+  padding-bottom: 8px; border-bottom: 3px solid var(--edge-out);
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+article.prose h3 {
+  font-family: 'Cubic 11', monospace; -webkit-font-smoothing: none; font-smooth: never;
+  font-size: 20px; margin: 30px 0 10px; color: var(--ink);
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+article.prose p { margin: 0 0 18px; }
+article.prose ul, article.prose ol { margin: 0 0 18px; padding-left: 1.4em; }
+article.prose li { margin-bottom: 8px; }
+article.prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+article.prose a:hover { color: var(--gold); }
+article.prose strong { color: var(--gold-hi); }
+html[data-theme="light"] article.prose strong { color: var(--gold-lo); }
+article.prose code:not(pre code) {
+  font-family: var(--font-code); font-size: .9em;
+  background: var(--panel-lo); border: 2px solid var(--edge-out);
+  padding: 1px 5px; color: var(--gold-hi);
+}
+html[data-theme="light"] article.prose code:not(pre code) { color: var(--gold-lo); }
+
+/* 引言：做成 RPG 對話框 */
+.prose blockquote {
+  margin: 24px 0; padding: 16px 18px;
+  background: linear-gradient(180deg, var(--panel-hi), var(--panel-lo));
+  border: 2px solid var(--edge-out);
+  box-shadow: inset 0 0 0 2px var(--gold-lo), 0 4px 0 var(--drop);
+  color: var(--ink-soft); font-style: normal;
+}
+.prose blockquote p:last-child { margin: 0; }
+
+/* ---------- 程式碼區塊 ---------- */
+.codeblock { margin: 24px 0; border: 2px solid var(--edge-out); box-shadow: 0 4px 0 var(--drop); }
+.code-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 10px;
+  background: linear-gradient(180deg, var(--panel-hi), var(--panel-lo));
+  border-bottom: 2px solid var(--edge-out);
+}
+.code-name {
+  font-family: 'Cubic 11', monospace; -webkit-font-smoothing: none; font-smooth: never;
+  font-size: 13px; color: var(--ink);
+}
+.code-dots { display: flex; gap: 4px; }
+.code-dots i { width: 9px; height: 9px; display: block; border: 1px solid var(--edge-out); }
+.code-dots i:nth-child(1) { background: var(--red); }
+.code-dots i:nth-child(2) { background: var(--gold); }
+.code-dots i:nth-child(3) { background: var(--green); }
+.copy-btn { margin-left: auto; }
+.codeblock pre {
+  margin: 0; padding: 16px;
+  background: var(--code-bg);
+  overflow-x: auto;
+  font-family: var(--font-code);
+  font-size: 14px; line-height: 1.7;
+  color: #d8d2e8;
+}
+/* 手寫語法高亮（SFC 調色盤） */
+.k  { color: #ff9ec4; }   /* 關鍵字 */
+.f  { color: #7fd8ff; }   /* 函式 */
+.s  { color: #b6e88a; }   /* 字串 */
+.n  { color: #ffc86b; }   /* 數字 */
+.c  { color: #7d7499; font-style: italic; }  /* 註解 */
+.t  { color: #d7a8ff; }   /* 型別 */
+.p  { color: #9c93b8; }   /* 標點 */
+.a  { color: #ffe27a; }   /* 屬性 */
+
+/* ---------- TOC 卷軸 ---------- */
+.scroll-toc { position: relative; padding: 0; }
+.scroll-toc .roll {
+  height: 14px;
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold) 45%, var(--gold-lo));
+  border: 2px solid var(--edge-out);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.5);
+}
+.scroll-body {
+  padding: 14px 14px 16px;
+  background: linear-gradient(180deg, var(--panel-hi), var(--panel-lo));
+  border-left: 2px solid var(--edge-out);
+  border-right: 2px solid var(--edge-out);
+}
+.toc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.toc-list a {
+  display: block; padding: 6px 8px;
+  font-family: 'Cubic 11', monospace; -webkit-font-smoothing: none; font-smooth: never;
+  font-size: 14px; color: var(--ink-soft); text-decoration: none; cursor: pointer;
+  border: 2px solid transparent;
+}
+.toc-list a:hover { color: var(--gold-hi); background: rgba(255,255,255,.06); border-color: var(--edge-out); }
+.toc-list a.lv3 { padding-left: 20px; font-size: 13px; }
+.toc-list a.on { color: var(--gold); }
+.toc-list a.on::before { content: "▶ "; }
+
+/* ---------- 上一篇 / 下一篇 ---------- */
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 44px; max-width: var(--measure); }
+.pager .panel { padding: 14px; cursor: pointer; }
+.pager .panel:hover { filter: brightness(1.1); }
+.pager small {
+  font-family: 'Cubic 11', monospace; -webkit-font-smoothing: none;
+  color: var(--ink-dim); font-size: 12px; display: block; margin-bottom: 6px;
+}
+.pager b {
+  font-family: 'Cubic 11', monospace; -webkit-font-smoothing: none; font-smooth: never;
+  font-size: 15px; font-weight: normal; line-height: 1.5; color: var(--ink);
+}
+.pager .next { text-align: right; }
+
+/* ---------- 頁尾 ---------- */
+footer.foot {
+  border-top: 4px solid var(--edge-out);
+  background: linear-gradient(180deg, var(--panel), var(--panel-lo));
+  box-shadow: inset 0 2px 0 var(--edge-lite);
+  margin-top: 40px;
+}
+.foot-inner {
+  max-width: 1180px; margin: 0 auto; padding: 22px 16px 30px;
+  display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  font-family: 'Cubic 11', monospace; -webkit-font-smoothing: none; font-smooth: never;
+  font-size: 13px; color: var(--ink-soft);
+}
+.foot-inner a { color: var(--accent); text-decoration: none; }
+.foot-inner a:hover { color: var(--gold); }
+.hearts { color: var(--red); letter-spacing: 2px; }
+
+/* ---------- 響應式 ---------- */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { position: static; }
+  .article-head h1 { font-size: 24px; }
+  article.prose { font-size: 16px; }
+  article.prose h2 { font-size: 22px; }
+}
+@media (max-width: 560px) {
+  .topbar-inner { gap: 8px; }
+  nav.mainnav { width: 100%; margin-left: 0; gap: 5px; }
+  /* min-width:0 讓 flex 子項可以縮到比內容窄，避免整列撐爆視窗 */
+  nav.mainnav .btn { flex: 1 1 0; min-width: 0; font-size: 13px; padding: 9px 4px; }
+  .brand-name { font-size: 18px; }
+  .brand-sub { font-size: 10px; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { text-align: left; }
+  .statusbar { font-size: 10px; gap: 8px; padding: 4px 12px 8px; }
+  .meter-track { width: 60px; }
+  main { padding: 18px 12px 40px; }
+  .post-card, .side-box, .article-head { padding-left: 13px; padding-right: 13px; }
+  .codeblock pre { font-size: 12.5px; padding: 12px; }
+}
+
+/* 無障礙：跳至主要內容 */
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 8px; top: 8px; z-index: 99; }
+</style>
+</head>
+<body>
+
+<a class="skip btn px" href="#main">跳至主要內容</a>
+
+<!-- ===================== 導覽列 ===================== -->
+<header class="topbar px">
+  <div class="topbar-inner">
+    <button class="brand" id="brandBtn" aria-label="回到首頁">
+      <span class="gem" aria-hidden="true"></span>
+      <span style="text-align:left">
+        <span class="brand-name">PIXEL DEV LOG</span>
+        <span class="brand-sub">像素開發日誌 ・ 前端手記</span>
+      </span>
+    </button>
+
+    <nav class="mainnav" aria-label="主要導覽">
+      <button class="btn" data-nav="home" aria-current="true">首頁</button>
+      <button class="btn" data-nav="post">文章</button>
+      <button class="btn" id="soundBtn" aria-pressed="false" title="音效開關（預設關閉）">♪ 音效：OFF</button>
+      <button class="btn gold" id="themeBtn" title="切換到淺色">☾ 夜間</button>
+    </nav>
+  </div>
+
+  <!-- 裝飾用狀態列 -->
+  <div class="statusbar px" aria-hidden="true">
+    <span>LV.7 前端工程師</span>
+    <span class="meter">HP<span class="meter-track"><span class="meter-fill hp" style="width:78%"></span></span>78/100</span>
+    <span class="meter">MP<span class="meter-track"><span class="meter-fill mp" style="width:54%"></span></span>54/100</span>
+    <span>經驗值 12,480 ・ 下一級還差 520</span>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ===================== 畫面 A：首頁 ===================== -->
+<section class="screen active" id="screen-home">
+
+  <div class="dialogue px" style="margin-bottom:24px">
+    <p style="margin:0;font-size:15px;line-height:1.9">
+      歡迎來到像素開發日誌。<br>
+      這裡記錄 Vue 3 與 Nuxt 的實戰筆記、CSS 新特性，偶爾寫點生活雜記。
+    </p>
+  </div>
+
+  <div class="layout">
+    <div>
+      <h2 class="section-title px" id="listTitle">最新文章</h2>
+      <div class="post-list" id="postList"><article class="post-card panel" data-nav="post" tabindex="0"><h3>從 Options API 搬到 Composition API 的實戰筆記</h3><div class="post-meta"><span class="tag" data-t="技術">技術</span><span>2026-08-12</span></div><p class="post-excerpt">把三年前的 Vue 2 專案整包搬過來，中間走了不少冤枉路。重點不是 Composition API 有多好，而是什麼時候該搬、什麼時候根本不必搬。</p></article><article class="post-card panel" data-nav="post" tabindex="0"><h3>Nuxt 3 SSR 水合錯誤，我踩過的五個坑</h3><div class="post-meta"><span class="tag" data-t="技術">技術</span><span>2026-07-30</span></div><p class="post-excerpt">Hydration mismatch 的錯誤訊息幾乎等於沒說。整理五個最常見的成因：時間格式、隨機值、瀏覽器 API、v-if 條件不一致，還有最陰險的第三方套件。</p></article><article class="post-card panel" data-nav="post" tabindex="0"><h3>CSS 容器查詢：元件終於能自己決定長相</h3><div class="post-meta"><span class="tag" data-t="技術">技術</span><span>2026-07-18</span></div><p class="post-excerpt">媒體查詢問的是「視窗多大」，容器查詢問的是「我被放在多大的地方」。這個差別讓元件庫的斷點設計整個改觀。</p></article><article class="post-card panel" data-nav="post" tabindex="0"><h3>TypeScript 型別體操：從看不懂到寫得出來</h3><div class="post-meta"><span class="tag" data-t="技術">技術</span><span>2026-06-29</span></div><p class="post-excerpt">條件型別、映射型別、infer 這三個東西單看都不難，難的是組在一起。用一個實際的 API 回傳型別推導當例子拆解。</p></article><article class="post-card panel" data-nav="post" tabindex="0"><h3>Vite 打包優化：把首屏從 2.4s 壓到 0.9s</h3><div class="post-meta"><span class="tag" data-t="技術">技術</span><span>2026-06-11</span></div><p class="post-excerpt">先量再改。用 rollup-plugin-visualizer 找出真正肥的那幾包，動態載入路由、拆 vendor chunk、砍掉沒在用的 locale 檔。</p></article><article class="post-card panel" data-nav="post" tabindex="0"><h3>Git rebase 實戰：把混亂的分支整理成能看的歷史</h3><div class="post-meta"><span class="tag" data-t="筆記">筆記</span><span>2026-05-24</span></div><p class="post-excerpt">interactive rebase 的 squash、fixup、reword 各自的時機，以及什麼情況下絕對不要 rebase。附一份自己在用的流程。</p></article><article class="post-card panel" data-nav="post" tabindex="0"><h3>在台北當前端的第五年</h3><div class="post-meta"><span class="tag" data-t="雜記">雜記</span><span>2026-05-02</span></div><p class="post-excerpt">從切版仔到能決定技術選型，中間最有用的能力其實不是寫程式，是把問題講清楚。一些不太技術的碎念。</p></article><article class="post-card panel" data-nav="post" tabindex="0"><h3>讀《重構》第二版的一些筆記</h3><div class="post-meta"><span class="tag" data-t="筆記">筆記</span><span>2026-04-15</span></div><p class="post-excerpt">第二版把範例換成 JavaScript，讀起來親切很多。整理幾個在日常 code review 裡真的用得上的重構手法。</p></article></div>
+    </div>
+
+    <aside class="side">
+      <div class="side-box panel">
+        <h4 class="px">標籤篩選</h4>
+        <div class="filter-list" id="filterList"><button class="btn sm" data-tag="全部" aria-current="true"><span>全部</span><span class="count">8</span></button><button class="btn sm" data-tag="技術"><span>技術</span><span class="count">5</span></button><button class="btn sm" data-tag="筆記"><span>筆記</span><span class="count">2</span></button><button class="btn sm" data-tag="雜記"><span>雜記</span><span class="count">1</span></button></div>
+      </div>
+
+      <div class="side-box panel" style="text-align:center">
+        <h4 class="px">今日寶箱</h4>
+        <div class="chest" aria-hidden="true">
+          <span class="sparkle"></span>
+          <span class="lid"></span>
+          <span class="body"></span>
+          <span class="band"></span>
+          <span class="lock"></span>
+        </div>
+        <p class="px" style="font-size:12px;color:var(--ink-soft);margin:0;line-height:1.8">
+          取得道具：<br><span style="color:var(--gold)">「容器查詢之書」</span>
+        </p>
+      </div>
+
+      <div class="side-box panel">
+        <h4 class="px">關於作者</h4>
+        <p style="font-size:14px;color:var(--ink-soft);margin:0;line-height:1.8">
+          台北前端工程師，寫 Vue 3 和 Nuxt 過日子。喜歡把踩過的坑寫下來，免得下次再踩。
+        </p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===================== 畫面 B：文章頁 ===================== -->
+<section class="screen" id="screen-post">
+
+  <p class="crumbs px">
+    <a data-nav="home">首頁</a> ／ <a data-nav="home">技術</a> ／ 從 Options API 搬到 Composition API
+  </p>
+
+  <div class="layout">
+    <div>
+      <header class="article-head panel">
+        <h1 class="px">從 Options API 搬到 Composition API 的實戰筆記</h1>
+        <div class="post-meta px" style="margin:0">
+          <span class="tag" data-t="技術">技術</span>
+          <span>2026-08-12</span><span>・</span>
+          <span>約 12 分鐘</span><span>・</span>
+          <span>Vue 3</span>
+        </div>
+      </header>
+
+      <article class="prose" id="articleBody">
+
+        <p>去年把一個三年前的 Vue 2 專案整包搬到 Vue 3，中間走了不少冤枉路。這篇把過程中比較有價值的判斷寫下來，重點不是「Composition API 有多好」，而是<strong>什麼時候該搬、什麼時候不必搬</strong>。</p>
+
+        <blockquote>
+          <p>先說結論：如果一個元件的 <code>&lt;script&gt;</code> 不到 80 行、邏輯也沒有要共用，維持 Options API 完全沒問題。硬要重寫只是在製造 code review 的負擔。</p>
+        </blockquote>
+
+        <h2 id="s1">為什麼要搬</h2>
+        <p>舊專案裡有一個訂單列表頁，光是 <code>methods</code> 就塞了二十幾個函式，篩選、分頁、匯出、輪詢全混在一起。要改一個篩選條件，得在四個生命週期鉤子之間跳來跳去。這種檔案才是 Composition API 真正要解決的問題——<strong>把同一件事的程式碼放在一起</strong>。</p>
+
+        <h3 id="s1-1">判斷標準</h3>
+        <ul>
+          <li>同一個功能的程式碼被拆散在三個以上的 option 區塊</li>
+          <li>有邏輯需要跨元件共用，而目前是用 mixin 硬湊</li>
+          <li>需要比較精準的 TypeScript 型別推導</li>
+          <li>元件超過 300 行，讀起來已經要靠搜尋</li>
+        </ul>
+        <p>如果一條都沒中，那就先放著。技術債要挑有利息的還。</p>
+
+        <h2 id="s2">把邏輯抽成 composable</h2>
+        <p>最實際的第一步，是把「有狀態的重複邏輯」抽成 composable。以下是專案裡最常用的一個，處理列表分頁：</p>
+
+        <div class="codeblock">
+          <div class="code-bar">
+            <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="code-name">composables/usePagination.ts</span>
+            <button class="btn sm copy-btn" data-copy="c1">複製</button>
+          </div>
+<pre id="c1"><span class="k">import</span> { ref, computed, watch } <span class="k">from</span> <span class="s">'vue'</span>
+
+<span class="c">// 泛型讓呼叫端能保留原本的資料型別</span>
+<span class="k">export function</span> <span class="f">usePagination</span>&lt;<span class="t">T</span>&gt;(
+  <span class="a">fetcher</span>: (<span class="a">page</span>: <span class="t">number</span>) =&gt; <span class="t">Promise</span>&lt;{ items: <span class="t">T</span>[]; total: <span class="t">number</span> }&gt;,
+  <span class="a">pageSize</span> = <span class="n">20</span>
+) {
+  <span class="k">const</span> page    = <span class="f">ref</span>(<span class="n">1</span>)
+  <span class="k">const</span> items   = <span class="f">ref</span>&lt;<span class="t">T</span>[]&gt;([])
+  <span class="k">const</span> total   = <span class="f">ref</span>(<span class="n">0</span>)
+  <span class="k">const</span> loading = <span class="f">ref</span>(<span class="k">false</span>)
+
+  <span class="k">const</span> totalPages = <span class="f">computed</span>(() =&gt;
+    <span class="t">Math</span>.<span class="f">ceil</span>(total.value / pageSize) || <span class="n">1</span>
+  )
+
+  <span class="k">async function</span> <span class="f">load</span>() {
+    loading.value = <span class="k">true</span>
+    <span class="k">try</span> {
+      <span class="k">const</span> res = <span class="k">await</span> <span class="f">fetcher</span>(page.value)
+      items.value = res.items
+      total.value = res.total
+    } <span class="k">finally</span> {
+      loading.value = <span class="k">false</span>
+    }
+  }
+
+  <span class="c">// page 一變就重新抓，呼叫端不用自己記得</span>
+  <span class="f">watch</span>(page, load, { <span class="a">immediate</span>: <span class="k">true</span> })
+
+  <span class="k">return</span> { page, items, total, loading, totalPages, <span class="a">reload</span>: load }
+}</pre>
+        </div>
+
+        <p>重點在最後那個 <code>watch(page, load, { immediate: true })</code>。把「換頁就重抓」的責任收進 composable 裡，呼叫端只要改 <code>page.value</code>，剩下的不用管。這種<strong>把副作用封裝在邊界內</strong>的寫法，是 Composition API 最值錢的地方。</p>
+
+        <h3 id="s2-1">呼叫端變得很短</h3>
+        <p>元件本身只剩下版面和一行呼叫，讀起來輕鬆很多：</p>
+
+        <div class="codeblock">
+          <div class="code-bar">
+            <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="code-name">pages/orders/index.vue</span>
+            <button class="btn sm copy-btn" data-copy="c2">複製</button>
+          </div>
+<pre id="c2"><span class="p">&lt;</span><span class="k">script</span> <span class="a">setup</span> <span class="a">lang</span>=<span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="k">import</span> { usePagination } <span class="k">from</span> <span class="s">'~/composables/usePagination'</span>
+<span class="k">import type</span> { <span class="t">Order</span> } <span class="k">from</span> <span class="s">'~/types/order'</span>
+
+<span class="k">const</span> { page, items, loading, totalPages } =
+  <span class="f">usePagination</span>&lt;<span class="t">Order</span>&gt;(<span class="a">p</span> =&gt; $fetch(<span class="s">'/api/orders'</span>, { <span class="a">query</span>: { <span class="a">page</span>: p } }))
+<span class="p">&lt;/</span><span class="k">script</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="k">template</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="k">OrderTable</span> <span class="a">:items</span>=<span class="s">"items"</span> <span class="a">:loading</span>=<span class="s">"loading"</span> <span class="p">/&gt;</span>
+  <span class="p">&lt;</span><span class="k">Pager</span> <span class="a">v-model</span>=<span class="s">"page"</span> <span class="a">:total</span>=<span class="s">"totalPages"</span> <span class="p">/&gt;</span>
+<span class="p">&lt;/</span><span class="k">template</span><span class="p">&gt;</span></pre>
+        </div>
+
+        <h2 id="s3">踩到的三個坑</h2>
+        <ol>
+          <li><strong>解構就失去響應性。</strong> 從 <code>reactive</code> 物件解構出來的值是死的，要嘛用 <code>toRefs</code>，要嘛乾脆全部用 <code>ref</code>。我後來的規則是：composable 一律回傳 <code>ref</code>，不回傳 <code>reactive</code>。</li>
+          <li><strong><code>ref</code> 在 <code>&lt;template&gt;</code> 裡會自動解包，在 <code>&lt;script&gt;</code> 裡不會。</strong> 這件事寫久了會習慣，但新人幾乎百分之百踩一次。</li>
+          <li><strong>生命週期只能在 setup 同步階段註冊。</strong> 放在 <code>await</code> 之後的 <code>onMounted</code> 不會生效，而且不會報錯，超難查。</li>
+        </ol>
+
+        <h2 id="s4">遷移節奏</h2>
+        <p>我們沒有停下來做「大重構」，而是訂了兩條規則：新元件一律 <code>&lt;script setup&gt;</code>；舊元件<strong>只有在本來就要改它</strong>的時候才順手轉。半年後大概八成的活躍檔案自然就換完了，剩下兩成是沒人動過的頁面——那些不動也沒差。</p>
+        <p>相關的官方說明可以看 <a href="#" onclick="return false">Vue 3 遷移指南</a>，不過實務上還是自己專案的狀況最準。</p>
+
+        <h2 id="s5">小結</h2>
+        <ul>
+          <li>Composition API 解決的是<strong>邏輯組織</strong>，不是效能</li>
+          <li>先抽 composable，再談整包遷移</li>
+          <li>用「反正要改它」當作遷移的觸發點，成本最低</li>
+        </ul>
+      </article>
+
+      <nav class="pager px" aria-label="文章導覽">
+        <div class="panel prev" data-nav="post">
+          <small>◀ 上一篇</small>
+          <b>Vite 打包優化：把首屏從 2.4s 壓到 0.9s</b>
+        </div>
+        <div class="panel next" data-nav="post">
+          <small>下一篇 ▶</small>
+          <b>Nuxt 3 SSR 水合錯誤，我踩過的五個坑</b>
+        </div>
+      </nav>
+    </div>
+
+    <!-- 側邊目錄：卷軸造型 -->
+    <aside class="side">
+      <div class="scroll-toc">
+        <div class="roll"></div>
+        <div class="scroll-body">
+          <h4 class="px" style="margin:0 0 10px;font-size:16px;color:var(--gold)">目錄</h4>
+          <ul class="toc-list px" id="tocList">
+            <li><a data-to="s1">為什麼要搬</a></li>
+            <li><a class="lv3" data-to="s1-1">判斷標準</a></li>
+            <li><a data-to="s2">把邏輯抽成 composable</a></li>
+            <li><a class="lv3" data-to="s2-1">呼叫端變得很短</a></li>
+            <li><a data-to="s3">踩到的三個坑</a></li>
+            <li><a data-to="s4">遷移節奏</a></li>
+            <li><a data-to="s5">小結</a></li>
+          </ul>
+        </div>
+        <div class="roll"></div>
+      </div>
+
+      <div class="side-box panel">
+        <h4 class="px">存檔點</h4>
+        <p style="font-size:14px;color:var(--ink-soft);margin:0 0 12px;line-height:1.8">讀到一半？這裡假裝可以存檔。</p>
+        <button class="btn sm gold" style="width:100%">儲存進度</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== 頁尾 ===================== -->
+<footer class="foot px">
+  <div class="foot-inner">
+    <span>© 2026 PIXEL DEV LOG ・ 用 <span class="hearts">♥♥♥</span> 與太多咖啡寫成</span>
+    <span><a href="#" onclick="return false">RSS</a> ・ <a href="#" onclick="return false">GitHub</a> ・ <a href="#" onclick="return false">聯絡我</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =======================================================
+     1. 假文章資料
+     ======================================================= */
+  const POSTS = [
+    { title: '從 Options API 搬到 Composition API 的實戰筆記', date: '2026-08-12', tag: '技術',
+      excerpt: '把三年前的 Vue 2 專案整包搬過來，中間走了不少冤枉路。重點不是 Composition API 有多好，而是什麼時候該搬、什麼時候根本不必搬。' },
+    { title: 'Nuxt 3 SSR 水合錯誤，我踩過的五個坑', date: '2026-07-30', tag: '技術',
+      excerpt: 'Hydration mismatch 的錯誤訊息幾乎等於沒說。整理五個最常見的成因：時間格式、隨機值、瀏覽器 API、v-if 條件不一致，還有最陰險的第三方套件。' },
+    { title: 'CSS 容器查詢：元件終於能自己決定長相', date: '2026-07-18', tag: '技術',
+      excerpt: '媒體查詢問的是「視窗多大」，容器查詢問的是「我被放在多大的地方」。這個差別讓元件庫的斷點設計整個改觀。' },
+    { title: 'TypeScript 型別體操：從看不懂到寫得出來', date: '2026-06-29', tag: '技術',
+      excerpt: '條件型別、映射型別、infer 這三個東西單看都不難，難的是組在一起。用一個實際的 API 回傳型別推導當例子拆解。' },
+    { title: 'Vite 打包優化：把首屏從 2.4s 壓到 0.9s', date: '2026-06-11', tag: '技術',
+      excerpt: '先量再改。用 rollup-plugin-visualizer 找出真正肥的那幾包，動態載入路由、拆 vendor chunk、砍掉沒在用的 locale 檔。' },
+    { title: 'Git rebase 實戰：把混亂的分支整理成能看的歷史', date: '2026-05-24', tag: '筆記',
+      excerpt: 'interactive rebase 的 squash、fixup、reword 各自的時機，以及什麼情況下絕對不要 rebase。附一份自己在用的流程。' },
+    { title: '在台北當前端的第五年', date: '2026-05-02', tag: '雜記',
+      excerpt: '從切版仔到能決定技術選型，中間最有用的能力其實不是寫程式，是把問題講清楚。一些不太技術的碎念。' },
+    { title: '讀《重構》第二版的一些筆記', date: '2026-04-15', tag: '筆記',
+      excerpt: '第二版把範例換成 JavaScript，讀起來親切很多。整理幾個在日常 code review 裡真的用得上的重構手法。' }
+  ];
+
+  const $  = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+
+  /* =======================================================
+     2. 深色 / 淺色切換（CSS variables + localStorage）
+     ======================================================= */
+  const themeBtn = $('#themeBtn');
+
+  function applyTheme(mode) {
+    document.documentElement.setAttribute('data-theme', mode);
+    themeBtn.textContent = mode === 'dark' ? '☾ 夜間' : '☀ 白天';
+    themeBtn.setAttribute('title', mode === 'dark' ? '切換到淺色' : '切換到深色');
+    try { localStorage.setItem('snes-theme', mode); } catch (e) {}
+  }
+
+  let savedTheme = 'dark';
+  try { savedTheme = localStorage.getItem('snes-theme') || 'dark'; } catch (e) {}
+  applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+  themeBtn.addEventListener('click', function () {
+    const now = document.documentElement.getAttribute('data-theme');
+    applyTheme(now === 'dark' ? 'light' : 'dark');
+    sfx.click();
+  });
+
+  /* =======================================================
+     3. 音效：Web Audio API 即時合成 16-bit 音色
+        比 8-bit 柔和飽滿：三角波打底 + 方波泛音 + 短 envelope
+        預設關閉
+     ======================================================= */
+  const sfx = (function () {
+    let ctx = null;
+    let enabled = false;
+    let lastHover = 0;
+
+    function ensureCtx() {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+      }
+      if (ctx.state === 'suspended') { ctx.resume(); }
+      return ctx;
+    }
+
+    // 單一音符：type 波形、freq 頻率、dur 長度、vol 音量、delay 延遲
+    function note(type, freq, dur, vol, delay, glideTo) {
+      const c = ensureCtx();
+      if (!c) return;
+      const t0 = c.currentTime + (delay || 0);
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      const filter = c.createBiquadFilter();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      if (glideTo) { osc.frequency.exponentialRampToValueAtTime(glideTo, t0 + dur); }
+
+      // 低通濾波讓音色圓潤，這是 16-bit 相對 8-bit 的關鍵
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(3200, t0);
+      filter.Q.value = 0.8;
+
+      // envelope：快速 attack、指數 decay
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+      osc.connect(filter); filter.connect(gain); gain.connect(c.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.03);
+    }
+
+    return {
+      isOn: function () { return enabled; },
+      toggle: function () {
+        enabled = !enabled;
+        if (enabled) { ensureCtx(); this.click(); }
+        return enabled;
+      },
+      // hover：輕短的一聲，加 20ms 節流避免掃過去炸掉
+      hover: function () {
+        if (!enabled) return;
+        const now = Date.now();
+        if (now - lastHover < 60) return;
+        lastHover = now;
+        note('triangle', 880, 0.07, 0.055, 0);
+        note('square',  1760, 0.05, 0.014, 0);
+      },
+      // click：兩段上行確認音，三角波打底 + 方波泛音疊加
+      click: function () {
+        if (!enabled) return;
+        note('triangle', 659.25, 0.09, 0.10, 0);      // E5
+        note('square',   659.25, 0.07, 0.025, 0);
+        note('triangle', 987.77, 0.16, 0.10, 0.075);  // B5
+        note('square',   987.77, 0.12, 0.025, 0.075);
+      },
+      // 切換畫面時的小滑音
+      swoosh: function () {
+        if (!enabled) return;
+        note('triangle', 392, 0.22, 0.07, 0, 784);
+      }
+    };
+  })();
+
+  const soundBtn = $('#soundBtn');
+  soundBtn.addEventListener('click', function () {
+    const on = sfx.toggle();
+    soundBtn.textContent = on ? '♪ 音效：ON' : '♪ 音效：OFF';
+    soundBtn.setAttribute('aria-pressed', String(on));
+  });
+
+  /* =======================================================
+     4. 全域互動音效綁定
+     ======================================================= */
+  document.addEventListener('mouseover', function (e) {
+    const t = e.target.closest('.btn, .post-card, .toc-list a, .pager .panel');
+    if (t && t !== soundBtn) sfx.hover();
+  });
+  document.addEventListener('click', function (e) {
+    const t = e.target.closest('.btn, .post-card, .toc-list a, .pager .panel, .brand');
+    if (t && t !== soundBtn && t !== themeBtn) sfx.click();
+  });
+
+  // 鍵盤操作也要有下沉感
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList &&
+        e.target.classList.contains('btn')) {
+      e.target.classList.add('is-pressed');
+    }
+  });
+  document.addEventListener('keyup', function (e) {
+    if (e.target.classList && e.target.classList.contains('btn')) {
+      e.target.classList.remove('is-pressed');
+    }
+  });
+
+  /* =======================================================
+     5. 畫面切換（首頁 / 文章頁，同一份 HTML）
+     ======================================================= */
+  function showScreen(name) {
+    $$('.screen').forEach(function (s) { s.classList.remove('active'); });
+    const el = $('#screen-' + name);
+    if (el) el.classList.add('active');
+    $$('nav.mainnav .btn[data-nav]').forEach(function (b) {
+      b.setAttribute('aria-current', String(b.getAttribute('data-nav') === name));
+    });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    sfx.swoosh();
+  }
+
+  document.addEventListener('click', function (e) {
+    const nav = e.target.closest('[data-nav]');
+    if (nav) { showScreen(nav.getAttribute('data-nav')); }
+  });
+  $('#brandBtn').addEventListener('click', function () { showScreen('home'); });
+
+  /* =======================================================
+     6. 首頁：文章列表 + 標籤篩選
+     ======================================================= */
+  const listEl = $('#postList');
+  const filterEl = $('#filterList');
+  let currentTag = '全部';
+
+  function renderList() {
+    const rows = POSTS.filter(function (p) {
+      return currentTag === '全部' || p.tag === currentTag;
+    });
+
+    listEl.innerHTML = rows.map(function (p) {
+      return '<article class="post-card panel" data-nav="post" tabindex="0">' +
+               '<h3>' + p.title + '</h3>' +
+               '<div class="post-meta">' +
+                 '<span class="tag" data-t="' + p.tag + '">' + p.tag + '</span>' +
+                 '<span>' + p.date + '</span>' +
+               '</div>' +
+               '<p class="post-excerpt">' + p.excerpt + '</p>' +
+             '</article>';
+    }).join('');
+
+    $('#listTitle').textContent = currentTag === '全部'
+      ? '最新文章'
+      : '標籤：' + currentTag + '（' + rows.length + ' 篇）';
+  }
+
+  function renderFilters() {
+    const counts = { '全部': POSTS.length };
+    POSTS.forEach(function (p) { counts[p.tag] = (counts[p.tag] || 0) + 1; });
+
+    filterEl.innerHTML = Object.keys(counts).map(function (t) {
+      return '<button class="btn sm" data-tag="' + t + '"' +
+             (t === currentTag ? ' aria-current="true"' : '') + '>' +
+             '<span>' + t + '</span><span class="count">' + counts[t] + '</span></button>';
+    }).join('');
+  }
+
+  filterEl.addEventListener('click', function (e) {
+    const b = e.target.closest('[data-tag]');
+    if (!b) return;
+    currentTag = b.getAttribute('data-tag');
+    renderFilters();
+    renderList();
+  });
+
+  // 文章卡片支援鍵盤 Enter
+  listEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.closest('.post-card')) {
+      showScreen('post'); sfx.click();
+    }
+  });
+
+  renderFilters();
+  renderList();
+
+  /* =======================================================
+     7. 文章頁：TOC 點擊跳轉 + 捲動highlight
+     ======================================================= */
+  const tocLinks = $$('#tocList a');
+
+  tocLinks.forEach(function (a) {
+    a.addEventListener('click', function () {
+      const target = document.getElementById(a.getAttribute('data-to'));
+      if (!target) return;
+      const offset = ($('.topbar').offsetHeight || 64) + 16;
+      const y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+  });
+
+  // 捲動時標示目前段落
+  let ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      ticking = false;
+      if (!$('#screen-post').classList.contains('active')) return;
+      const line = ($('.topbar').offsetHeight || 64) + 40;
+      let active = null;
+      tocLinks.forEach(function (a) {
+        const el = document.getElementById(a.getAttribute('data-to'));
+        if (el && el.getBoundingClientRect().top <= line) active = a;
+      });
+      tocLinks.forEach(function (a) { a.classList.toggle('on', a === active); });
+    });
+  }, { passive: true });
+
+  /* =======================================================
+     8. 程式碼複製按鈕
+     ======================================================= */
+  $$('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const pre = document.getElementById(btn.getAttribute('data-copy'));
+      if (!pre) return;
+      const text = pre.innerText;
+      const done = function () {
+        const old = btn.textContent;
+        btn.textContent = '已複製 ✓';
+        setTimeout(function () { btn.textContent = old; }, 1400);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+      function fallback() {
+        // file:// 開啟時 clipboard API 可能不可用，用 textarea 兜底
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch (err) { btn.textContent = '複製失敗'; }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* =======================================================
+     9. 字體載入檢查（開發用，載不到會在 console 提示）
+     ======================================================= */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      const ok = document.fonts.check("16px 'Cubic 11'");
+      if (!ok) {
+        console.warn('[PIXEL DEV LOG] Cubic 11 尚未載入，請確認 assets/Cubic_11.ttf 是否存在於同層 assets 資料夾。');
+      }
+    });
+  }
+})();
+</script>
+
+
+</body></html>

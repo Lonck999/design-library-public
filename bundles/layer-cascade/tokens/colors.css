@@ -1,0 +1,197 @@
+/* ============================================================
+   Layer Cascade — 色彩 token
+   拆解自 daisyui.com（2026-09-18 擷取）
+   風格分類：cascade-layered
+
+   🔴 這一層的重點不是「有哪些顏色」，而是
+   **顏色如何被推導**。原站 843 處 oklch()、176 處 color-mix()，
+   每個角色只定義「基色 + 其上的文字色」兩個值，
+   邊框、陰影、hover、disabled 全部由 color-mix() 從基色算出來。
+
+   所以這裡刻意**不列舉** border/hover 色 ——
+   列舉就違背了這套系統的識別度（見 README「為什麼不給 hover 色」）。
+
+   ============================================================
+   對比校正（G-3：原站不合格的不照抄）
+
+   下表由 `scripts/_daisy-contrast.js` 實算
+   （oklch → sRGB 依 CSS Color 4 規範，再算 WCAG 2.x 相對亮度），
+   不是估的：
+
+   | 角色      | 原站前景/背景      | 原站對比 | 本 bundle        | 對比 |
+   |---|---|---|---|---|
+   | primary   | #E0E7FF on #422AD5 | 6.76  | 原樣保留          | 6.76 |
+   | secondary | #F9E4F0 on #F43098 | 3.05 ✗| #291A23 on #F43098| 4.53 |
+   | accent    | #084D49 on #00D3BB | 5.08  | 原樣保留          | 5.08 |
+   | neutral   | #E4E4E7 on #09090B | 15.71 | 原樣保留          | 15.71 |
+   | info      | #042E49 on #00BAFE | 6.31  | 原樣保留          | 6.31 |
+   | success   | #004C39 on #00D390 | 5.09  | 原樣保留          | 5.09 |
+   | warning   | #793205 on #FCB700 | 5.24  | 原樣保留          | 5.24 |
+   | error     | #4D0218 on #FF627D | 5.47  | 原樣保留          | 5.47 |
+
+   只有 secondary 一個不合格（draft.json 也報「1 個按鈕文字對比低於
+   WCAG AA 4.5:1」，兩邊一致）。修法是**只降 content 的明度 L
+   0.94 → 0.240，色相 354.308 與彩度 0.028 完全不動** ——
+   粉紅的識別度來自色相，不是來自那個很淡的文字色。
+   原始值以 `--lc-secondary-content-raw` 留存。
+   ============================================================ */
+
+/* 🔴 層序宣告：這一行決定整個 bundle 的覆蓋權。
+   後面的層贏，跟選擇器寫得多精確無關。
+   完整說明見 styles.css 檔頭。 */
+@layer lc.reset, lc.tokens, lc.base, lc.layout, lc.components, lc.variants, lc.states, lc.utilities;
+
+@layer lc.tokens {
+  :root {
+    color-scheme: light;
+
+    /* ---- 表面階（三階，明度遞減）---- */
+    --lc-base-100: oklch(100% 0 0);
+    --lc-base-200: oklch(98% 0 0);
+    --lc-base-300: oklch(95% 0 0);
+    --lc-base-content: oklch(21% 0.006 285.885);
+
+    /* ---- 語意角色：每個只有「基色 + 其上文字色」兩個值 ----
+       其餘一切（邊框、陰影、hover、focus、disabled）
+       都由 color-mix() 從這兩個值推導。 */
+    --lc-primary: oklch(45% 0.24 277.023);
+    --lc-primary-content: oklch(93% 0.034 272.788);
+
+    /* secondary-content 已校正：L 0.94 → 0.24（對比 3.05 → 4.53） */
+    --lc-secondary: oklch(65% 0.241 354.308);
+    --lc-secondary-content: oklch(24% 0.028 354.308);
+    --lc-secondary-content-raw: oklch(94% 0.028 342.258); /* 原站值，對比 3.05，僅供裝飾用途 */
+
+    --lc-accent: oklch(77% 0.152 181.912);
+    --lc-accent-content: oklch(38% 0.063 188.416);
+
+    --lc-neutral: oklch(14% 0.005 285.823);
+    --lc-neutral-content: oklch(92% 0.004 286.32);
+
+    --lc-info: oklch(74% 0.16 232.661);
+    --lc-info-content: oklch(29% 0.066 243.157);
+
+    --lc-success: oklch(76% 0.177 163.223);
+    --lc-success-content: oklch(37% 0.077 168.94);
+
+    --lc-warning: oklch(82% 0.189 84.429);
+    --lc-warning-content: oklch(41% 0.112 45.904);
+
+    --lc-error: oklch(71% 0.194 13.428);
+    --lc-error-content: oklch(27% 0.105 12.094);
+
+    /* ---- 🔴 兩個數值旋鈕（這套系統最特殊的地方）----
+       --depth 與 --noise 不是顏色，是**無單位的數字**。
+       它們被乘進 color-mix() 的百分比與 oklch 的 alpha，
+       所以改一個數字就能整批調整「立體感」與「顆粒感」，
+       不必碰任何一個顏色值。
+
+       原站實測：--depth 有 0 與 1 兩種、--noise 有 0 與 1 兩種。
+       depth: 0 = 全平（無陰影無內光無邊框加深）
+       depth: 1 = 立體（陰影 + 內光 + 邊框壓深 5%）
+
+       這是 DESIGN.md 的 schema 表達不了的東西 ——
+       schema 只能記「陰影是什麼值」，記不了「陰影由一個旋鈕算出來」。 */
+    --lc-depth: 1;
+    --lc-noise: 0;
+
+    /* ---- 圓角尺標：按語意角色命名，不按尺寸命名 ----
+       原站是 --radius-selector / --radius-field / --radius-box：
+       選擇器（radio/checkbox/toggle）、輸入類、盒子類。
+       實測值 selector .5rem / field .25rem / box .5rem。
+       ⚠ 這跟 sm/md/lg 的差別是：換主題時三者可以各自變，
+       而 sm/md/lg 是綁在一起的。 */
+    --lc-radius-selector: 0.5rem;
+    --lc-radius-field: 0.25rem;
+    --lc-radius-box: 0.5rem;
+    --lc-radius-pill: 9999px;
+
+    /* ---- 邊框寬度（原站實測只有 1px 與 2px 兩種）---- */
+    --lc-border: 1px;
+
+    /* ---- 元件內距的兩個尺寸旋鈕（原站 --size-field / --size-selector）---- */
+    --lc-size-field: 0.25rem;
+    --lc-size-selector: 0.25rem;
+  }
+
+  /* 🔴 雙主題：同一組 token 名稱，換一組值。
+     原站用 `:is(:root:has(input.theme-controller[value="dark"]:checked),
+     [data-theme="dark"])` —— 兩條路：JS-free 的 radio 勾選，或屬性切換。
+     本 bundle 兩條都保留。
+
+     ⚠ 原站**沒有**用 light-dark()（實測 0 處），它用的是
+     「兩組完整 token 值 + 選擇器切換」。這裡照原站做法，
+     不改成 light-dark() —— 因為 light-dark() 無法表達 35 個具名主題。
+
+     🔴 **淺色必須也能「明確指定」，不能只靠「沒指定就是淺色」**
+     （2026-09-18 實測踩到）：原本只寫了 dark 這一路，於是在
+     作業系統偏好深色的環境（headless Chrome 預設就是）下，
+     使用者**沒有任何辦法切回淺色** —— 深色來自 prefers-color-scheme，
+     而我沒有任何選擇器能蓋掉它。
+     ⚠ 症狀是「切換無效」，很容易誤判成 :has() 不支援。
+     原站本來就有這一路（`[data-theme="light"]` 與 value="light"），
+     是我漏抄。 */
+
+  :is(
+    :root:has(input.lc-theme-controller[value="dark"]:checked),
+    [data-theme="dark"]
+  ) {
+    color-scheme: dark;
+
+    --lc-base-100: oklch(25.33% 0.016 252.42);
+    --lc-base-200: oklch(23.26% 0.014 253.1);
+    --lc-base-300: oklch(21.15% 0.012 254.09);
+    --lc-base-content: oklch(97.807% 0.029 256.847);
+
+    /* primary 在暗底要提亮才看得見（原站 45% → 58%）。
+       🔴 但原站的 58% 配 96% 文字色只有對比 **4.13，不合格**
+       （2026-09-18 從渲染畫素實算，見 scripts/_lc-render-check.mjs）。
+       G-3：原站不合格的不照抄 → 壓到 55%（實測 4.51 於 56%，
+       取 55% 留餘裕），色相 277.117 與彩度 0.233 完全不動。
+       原始值以 --lc-primary-raw 留存。 */
+    --lc-primary: oklch(55% 0.233 277.117);
+    --lc-primary-raw: oklch(58% 0.233 277.117); /* 原站值，對比 4.13，僅供裝飾用途 */
+    --lc-primary-content: oklch(96% 0.018 272.314);
+
+    /* ⚠ secondary 的校正在暗底同樣適用：
+       #291A23 on #F43098 的對比不隨頁面底色改變
+       （前景與背景都是這顆按鈕自己的，跟頁面無關）。 */
+    --lc-secondary: oklch(65% 0.241 354.308);
+    --lc-secondary-content: oklch(24% 0.028 354.308);
+
+    --lc-accent: oklch(77% 0.152 181.912);
+    --lc-accent-content: oklch(38% 0.063 188.416);
+
+    --lc-neutral: oklch(14% 0.005 285.823);
+    --lc-neutral-content: oklch(92% 0.004 286.32);
+  }
+
+  /* 系統偏好：沒有明確指定主題時跟隨作業系統 */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]):not(:has(input.lc-theme-controller:checked)) {
+      color-scheme: dark;
+
+      --lc-base-100: oklch(25.33% 0.016 252.42);
+      --lc-base-200: oklch(23.26% 0.014 253.1);
+      --lc-base-300: oklch(21.15% 0.012 254.09);
+      --lc-base-content: oklch(97.807% 0.029 256.847);
+      /* ⚠ G-12：同一個對比修正必須也落在這個區塊 ——
+         只改 [data-theme="dark"] 的話，「跟隨系統偏好」那條路
+         會用回不合格的 58%，而且完全沒有訊號。 */
+      --lc-primary: oklch(55% 0.233 277.117);
+      --lc-primary-content: oklch(96% 0.018 272.314);
+      --lc-secondary: oklch(65% 0.241 354.308);
+      --lc-secondary-content: oklch(24% 0.028 354.308);
+    }
+  }
+
+  /* ---- 平面主題：只改兩個旋鈕，不改任何顏色 ----
+     🔴 這是 --depth/--noise 存在的理由。
+     整組陰影、內光、邊框加深會一起消失，因為它們都乘以 --lc-depth。 */
+  [data-depth="flat"] {
+    --lc-depth: 0;
+  }
+  [data-depth="raised"] {
+    --lc-depth: 1;
+  }
+}

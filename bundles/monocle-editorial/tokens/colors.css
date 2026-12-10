@@ -1,0 +1,99 @@
+/**
+ * Monocle Editorial — Color Tokens
+ * 
+ * 黑白金三色系統。金黃是唯一強調色，沒有次要彩色。
+ * 深色模式是補的（原站沒有），用暖灰底保留雜誌紙感。
+ */
+
+:root {
+  /* 背景 */
+  --color-bg: #FFFFFF;
+  --color-surface: #F5F5F5;         /* 淺灰區塊 */
+  --color-surface-dark: #2A2929;    /* 深色區塊（Radio 面板等） */
+  
+  /* 文字 */
+  --color-ink: #000000;
+  --color-ink-muted: #6E6E6E;       /* 次要文字，白底對比 5.10 ✓ */
+  /* 🔴 --color-ink-dim 對比 2.10（白底）/ 1.92（#F5F5F5），遠低於 AA。
+     原站確實這樣用，但**本 bundle 限定它只能用於非文字元素**
+     （分隔線、外框、圖示描邊）—— WCAG 1.4.3 不管非文字內容。
+
+     ⚠ 2026-09-09 發現有兩處違規拿它當文字色：
+       .me-card__meta（「3 min read」，是可讀資訊）
+       article.html 的 .me-caption
+     兩處已改用 --color-ink-muted。若日後又有文字用到它，那就是這條被忘了。 */
+  --color-ink-dim: #B3B3B3;         /* ⚠ 僅限裝飾，不可用於文字 */
+  --color-ink-inverse: #FFFFFF;     /* 深色底上的白字，on #2A2929 = 14.51 */
+  /* 🔴 補一階：深色區塊上的**次要**文字。
+     --color-surface-dark (#2A2929) 是淺色主題裡的深色反轉區塊（頁尾、Radio 面板），
+     它不隨主題切換，所以 --color-ink-muted（#6E6E6E，白底用）放上去只有 2.84。
+     2026-09-09 實際踩到：article.html 頁尾的 caption 就是這樣不合格的。
+     ⚠ 深色區塊要用這一階，不要用 ink-muted。 */
+  --color-ink-inverse-muted: #A0A0A0;  /* on #2A2929 = 5.55 */
+  
+  /* 強調色 */
+  --color-accent: #FFC500;          /* 金黃——唯一彩色 */
+  --color-accent-text: #000000;     /* accent 底上的文字 */
+  --color-accent-surface: #FFC500;  /* 按鈕底色 */
+  
+  /* 邊框 */
+  --color-border: #000000;
+  --color-border-light: #E0E0E0;    /* 淺分隔線 */
+  
+  /* 狀態 */
+  --color-focus: #64D5FF;           /* 焦點環（原站 Radio 用的藍） */
+}
+
+/* ⚠ 原站沒有深色模式（實測 prefersColorScheme: false）。
+     這是為了 bundle 完整性補的，不是原站行為。
+     底色用 #1A1A1A 而非純黑，保留紙張的溫度感。 */
+
+[data-theme="dark"] {
+  --color-bg: #1A1A1A;
+  --color-surface: #252525;
+  --color-surface-dark: #2A2929;
+  
+  --color-ink: #FFFFFF;
+  --color-ink-muted: #A0A0A0;
+  /* 同淺色：僅限裝飾。#666666 對 #1A1A1A 只有 3.03。 */
+  --color-ink-dim: #666666;         /* ⚠ 僅限裝飾，不可用於文字 */
+  /* 🔴 不要在深色主題把這個翻成黑色。
+     命名容易誤導：ink-inverse 不是「ink 的相反色」，而是
+     **配 --color-surface-dark 的文字色**，而 surface-dark (#2A2929)
+     在兩個主題裡都是深的（它是「反轉區塊」，不是「會反轉的區塊」）。
+     翻成 #000000 會得到黑字配深灰底 = 對比 1.45（2026-09-09 實際踩到，
+     article.html 頁尾的 MONOCLE 標題）。 */
+  --color-ink-inverse: #FFFFFF;     /* on #2A2929 = 14.51，與淺色主題相同 */
+  
+  /* 金黃在深色底要壓暗一點，避免刺眼 */
+  --color-accent-surface: #D4A300;
+  
+  --color-border: #404040;
+  --color-border-light: #333333;
+}
+
+/* 系統偏好自動跟隨（未手動設定時） */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #1A1A1A;
+    --color-surface: #252525;
+    --color-surface-dark: #2A2929;
+    
+    --color-ink: #FFFFFF;
+    --color-ink-muted: #A0A0A0;
+    /* 同淺色：僅限裝飾。#666666 對 #1A1A1A 只有 3.03。 */
+  --color-ink-dim: #666666;         /* ⚠ 僅限裝飾，不可用於文字 */
+    /* 🔴 不要在深色主題把這個翻成黑色。
+     命名容易誤導：ink-inverse 不是「ink 的相反色」，而是
+     **配 --color-surface-dark 的文字色**，而 surface-dark (#2A2929)
+     在兩個主題裡都是深的（它是「反轉區塊」，不是「會反轉的區塊」）。
+     翻成 #000000 會得到黑字配深灰底 = 對比 1.45（2026-09-09 實際踩到，
+     article.html 頁尾的 MONOCLE 標題）。 */
+  --color-ink-inverse: #FFFFFF;     /* on #2A2929 = 14.51，與淺色主題相同 */
+    
+    --color-accent-surface: #D4A300;
+    
+    --color-border: #404040;
+    --color-border-light: #333333;
+  }
+}

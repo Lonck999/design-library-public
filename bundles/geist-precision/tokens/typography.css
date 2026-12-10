@@ -1,0 +1,115 @@
+/* ==========================================================
+   Geist Precision — Typography
+
+   最具識別度的是「字距」：
+   h1 64px 搭配 letter-spacing -0.06em，字母幾乎黏在一起。
+   這是刻意製造「精密機械」的密度感。
+
+   ⚠ 字重克制：標題只用 400/450，不用 700。
+     靠尺寸和字距建立層級，不靠粗體。
+     用了 700 就變成一般的科技公司網站。
+   ========================================================== */
+
+:root {
+  /* ---------- 標題 ---------- */
+  --text-h1:      4rem;      /* 64px */
+  --text-h1-lh:   1;
+  --text-h1-ls:   -0.06em;
+  --text-h1-w:    400;
+
+  --text-h2:      3.5rem;    /* 56px */
+  --text-h2-lh:   1;
+  --text-h2-ls:   -0.06em;
+  --text-h2-w:    450;
+
+  --text-h3:      1.5rem;    /* 24px */
+  --text-h3-lh:   1.2;
+  --text-h3-ls:   -0.03em;
+  --text-h3-w:    500;
+
+  /* ---------- 內文 ---------- */
+  --text-body:      0.875rem;  /* 14px — 說明文字 */
+  --text-body-lh:   1.43;
+  --text-body-lg:   1rem;      /* 16px — 主要內文 */
+  --text-body-lg-lh: 1.5;
+  --text-body-sm:   0.75rem;   /* 12px — meta */
+  --text-body-sm-lh: 1.33;
+
+  /* ---------- 介面 ---------- */
+  --text-ui:      1rem;
+  --text-ui-lh:   1.5;
+  --text-ui-w:    500;
+
+  /* ---------- 程式碼 ---------- */
+  --text-code:    0.875rem;
+  --text-code-lh: 1.43;
+
+  --measure:      42rem;   /* 內文欄寬 */
+}
+
+/* ==========================================================
+   排版樣式
+   ========================================================== */
+
+.ds-h1 {
+  font-family: var(--font-sans);
+  font-size: var(--text-h1);
+  line-height: var(--text-h1-lh);
+  letter-spacing: var(--text-h1-ls);
+  font-weight: var(--text-h1-w);
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.ds-h2 {
+  font-family: var(--font-sans);
+  font-size: var(--text-h2);
+  line-height: var(--text-h2-lh);
+  letter-spacing: var(--text-h2-ls);
+  font-weight: var(--text-h2-w);
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.ds-h3 {
+  font-family: var(--font-sans);
+  font-size: var(--text-h3);
+  line-height: var(--text-h3-lh);
+  letter-spacing: var(--text-h3-ls);
+  font-weight: var(--text-h3-w);
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.ds-prose {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-lg);
+  line-height: var(--text-body-lg-lh);
+  color: var(--color-ink);
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.ds-prose p { margin: 0 0 var(--space-lg); }
+
+/* 連結：灰轉白，不用藍色也不加底線
+   （整站純中性，藍色會破壞一致性） */
+.ds-prose a {
+  color: var(--color-ink-muted);
+  text-decoration: none;
+  transition: color .1s cubic-bezier(.4,0,.2,1);
+}
+.ds-prose a:hover { color: var(--color-ink); }
+
+.ds-prose code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+  color: var(--color-ink);
+}
+
+.ds-muted { color: var(--color-ink-muted); }
+.ds-subtle { color: var(--color-ink-subtle); font-size: var(--text-body-sm); }

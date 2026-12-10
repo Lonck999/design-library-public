@@ -1,0 +1,21 @@
+/* ══════════════════════════════════════════════════════════════
+   Subject Hold — 色票（theme-ritual-demo.myshopify.com computed，擷取 2026-11-30，淺色）
+   來源：captures/ritual-focal/theme-modes.json 的 :root 變數（--color-*）＋ computed.json 的底色取樣
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --sh-bg: #FFFFFF;            /* --color-background */
+  --sh-ink: #000000;           /* --color-foreground：標題、內文、框線 */
+  --sh-muted: #595959;         /* 原站 --color-foreground-muted ＝ 黑 × 0.6 疊白底 ≈ #666（5.74:1）；本份取 #595959（7.0:1）給 12px 說明字 */
+  --sh-line: rgb(0 0 0 / 0.1); /* computed borders 最常見：卡片之間 */
+  --sh-action: #000000;        /* --color-primary-button-background */
+  --sh-on-action: #FFFFFF;     /* --color-primary-button-text */
+  --sh-action-hover: #262626;  /* --color-primary-button-hover-background */
+  --sh-ghost-hover: #F2F2F2;   /* --color-secondary-button-hover-background */
+  --sh-clay: #C9584C;          /* --color-variant-background ＝ 首屏 section-background（取樣 842400 權重第一）*/
+  --sh-on-clay: #000000;       /* 首屏內文：黑在 #C9584C 4.98:1 */
+  --sh-stone: #CAC8C6;         /* topBackgrounds 第 2 */
+  --sh-mist: #DEDEDE;          /* topBackgrounds 第 4：圖片佔位底 */
+  --sh-night: #202020;         /* topBackgrounds 第 5：頁尾 */
+  --sh-on-night: #FFFFFF;
+  --sh-focus-ring: #000000;    /* --color-primary-button-focus-outline */
+}

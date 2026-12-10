@@ -1,0 +1,184 @@
+/* ============================================================
+   LaTeX Manuscript — 字型與排版行為 token（🔴 本系統的核心）
+   拆解自 https://latex.vercel.app/（LaTeX.css，2026-09-21 擷取）
+
+   ============================================================
+   🔴 字型：為什麼不用原站自己的 woff2
+
+   原站 @font-face 指向 ./fonts/Libertinus-regular.woff2。
+   實測那個檔案的 GSUB feature（scripts/_lx-font-features.py）：
+
+       cpsp kern mark mkmk        ← 就這四個
+
+   **smcp 不在裡面。**
+   而原站 style.css 第 557 行寫著：
+
+       .author { font-variant-caps: small-caps; }
+
+   宣告完全合法、瀏覽器不報錯、畫面也「有變化」——
+   因為瀏覽器會用**縮小的大寫字母合成假小型大寫**。
+   合成版的筆畫比周圍正文細、字腔比例不對，
+   而且沒有任何一關會告訴你這件事。
+
+   上游 Libertinus 7.051 OTF 實測（同一支腳本）：
+       smcp✓ c2sc✓ onum✓ tnum✓ lnum✓ pnum✓ liga✓ dlig✓ kern✓ frac✓
+       ss01 ss02 ss03 ss04 ss05 ss06 ss07 case sups subs zero frac…
+
+   → 本 bundle 從上游 OTF 自行 subset，
+     `--layout-features` 明確保留（scripts/_subset-latex-fonts.sh）。
+
+   subset 後複驗（同一支腳本，bundles/latex-manuscript/assets/fonts/）：
+       LibertinusSerif-Regular.woff2   1781 glyphs  smcp✓ onum✓ tnum✓ …
+       LibertinusSerif-Italic.woff2    1740 glyphs  smcp✓ onum✓ tnum✓ …
+
+   ⚠️ 這是**第二次**踩到同一個坑（gwern-net 那次是 Google Fonts
+   拿掉 onum/smcp）。兩次的失效方式一模一樣：CSS 對、字型缺、
+   靜默無感。→ 判準已固化：**凡是宣告 font-variant-* 或
+   font-feature-settings 的 bundle，字型檔都要讀 GSUB 表驗過。**
+   驗證：`scripts/verify-otf-features.py bundles/latex-manuscript/assets/fonts`
+
+   ============================================================
+   🔴 排版行為 token —— 這一份跟 typeset-flow 的分工
+
+   兩份都屬 typeset-flow 分類，但抓的是這個分類的不同半邊：
+
+   | | typeset-flow（gwern） | 本份（LaTeX.css）|
+   |---|---|---|
+   | 核心機制 | OpenType 特性（onum/smcp/ss01）| **斷行與對齊**（justify + hyphens）|
+   | 版面錨點 | --tf-measure 70ch | --lx-measure 80ch |
+   | 段落區隔 | 首行縮排 1.75em | 首行縮排 1.463em（LaTeX 12pt 原值）|
+   | 側註 | float，凸出正文右緣 | float 到**版心外** -20vw，窄螢幕折成可展開 |
+   | 特有 | 舊體數字、小型大寫全站切換 | **定理/定義/證明環境**（counter + ::before）|
+
+   實測互補性（本 repo 全庫）：
+       text-align: justify 的 bundle → 0 個
+       hyphens: auto 的 bundle       → 0 個
+   `grep -rl "hyphens: *auto" bundles --include='*.css'` 一行可重跑。
+
+   ============================================================
+   🔴 四個旋鈕：改一個變數，全文的排版行為整批換
+
+       --lx-justify      兩端對齊還是左對齊
+       --lx-hyphens      要不要自動斷字
+       --lx-indent       段落首行縮排多少
+       --lx-measure      一行多少字
+
+   ⚠️ `--lx-justify` 與 `--lx-hyphens` 是**一組的，不要只開一個**：
+   兩端對齊而不斷字 → 長單字撐開字距，出現「河流」（白色縫隙）。
+   斷字而不對齊 → 右緣本來就參差，斷字只是徒增閱讀成本。
+   LaTeX 之所以看起來整齊，正是因為兩件事一起做。
+   → 本 bundle 預設兩個都開；要關就兩個一起關（見 README）。
+   ============================================================ */
+
+/* ---------- 字型檔 ---------- */
+
+@font-face {
+  font-family: 'Libertinus Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/LibertinusSerif/LibertinusSerif-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Libertinus Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/LibertinusSerif/LibertinusSerif-Italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Libertinus Serif';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/LibertinusSerif/LibertinusSerif-Semibold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Libertinus Serif';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/LibertinusSerif/LibertinusSerif-SemiboldItalic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Libertinus Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/LibertinusMono/LibertinusMono-Regular.woff2') format('woff2');
+}
+
+/* ⚠️ 只有 Regular 與 Semibold 兩個字重。
+   Libertinus 沒有 Bold 之外的更粗字重，而 LaTeX 文稿本來就
+   只用「正體／義大利／粗體」三態 —— 不要為了做視覺層級硬加字重，
+   這套系統的層級靠**字級與留白**，不靠字重。
+
+   🔴 font-synthesis 明確關掉：
+   缺字重時瀏覽器會自己「加粗」（描邊變胖），那不是這份字型的粗體，
+   會跟真的 Semibold 混在一起且看不出來。寧可沒有，不要假的。 */
+
+/* ---------- 字型堆疊 ---------- */
+
+:root {
+  --lx-font-serif: 'Libertinus Serif', 'Latin Modern', Georgia, Cambria,
+                   'Times New Roman', Times, serif;
+  --lx-font-mono:  'Libertinus Mono', Menlo, Monaco, Consolas,
+                   'Liberation Mono', 'Courier New', monospace;
+
+  /* ---------- 🔴 四個排版行為旋鈕 ---------- */
+
+  /* 兩端對齊。改成 left 可關掉（要跟 --lx-hyphens 一起關）*/
+  --lx-justify: justify;
+
+  /* 自動斷字。改成 none 可關掉 */
+  --lx-hyphens: auto;
+
+  /* 段落首行縮排。
+     1.463rem 是原站實值 —— 那是 LaTeX article 類別 12pt 的
+     \parindent 換算（原站註解寫明）。不是隨便挑的整數。 */
+  --lx-indent: 1.463rem;
+
+  /* 🔴 版心＝行長，不是像素寬。
+     80ch 是原站實值。換字型或改字級時，每行的字數不變，
+     版面寬度自己跟著調 —— 這是「行長驅動版面」的意思。 */
+  --lx-measure: 80ch;
+
+  /* 斷字的細節控制（避免行首行尾留孤兒音節）*/
+  --lx-hyphenate-limit: 3 3 2;   /* 字長3 / 前留3 / 後留2 */
+
+  /* ---------- 數字與大寫型態 ---------- */
+  /* 正文數字：舊體（隨行高起伏，混在文字裡不突兀）*/
+  --lx-numerals-body:  oldstyle-nums proportional-nums;
+  /* 表格數字：等高等寬（縱向對得齊）*/
+  --lx-numerals-table: lining-nums tabular-nums;
+  /* 小型大寫（作者名、定理標題）*/
+  --lx-caps-small: small-caps;
+  /* 連字：標準開、花式關（fi/fl 要，st/ct 太花）*/
+  --lx-ligatures: common-ligatures no-discretionary-ligatures;
+
+  /* ---------- 字級（rem，1rem = 16px）---------- */
+  /* 實測自 draft.json typography.elements */
+  --lx-size-h1:    2.5rem;    /* 40px   */
+  --lx-size-h2:    1.7rem;    /* 27.2px */
+  --lx-size-h3:    1.4rem;    /* 22.4px */
+  --lx-size-h4:    1.2rem;    /* 19.2px */
+  --lx-size-body:  1rem;      /* 16px   */
+  --lx-size-small: 0.85rem;   /* 腳註、圖說（原站 85%）*/
+  --lx-size-side:  0.8rem;    /* 側註（原站實值）*/
+  --lx-size-code:  0.85rem;   /* 原站 code 85% */
+
+  /* ---------- 行高 ---------- */
+  /* 🔴 1.8 是原站實值，比一般網頁的 1.5-1.6 高很多。
+     兩端對齊＋斷字的文字塊密度高，行高不夠會糊成一片。
+     改 --lx-justify 為 left 時可以降到 1.6。*/
+  --lx-leading-body:  1.8;
+  --lx-leading-head:  1.2;
+  --lx-leading-small: 1.5;   /* 原站腳註實值 */
+}
+
+/* 🔴 font-synthesis 關掉的實作（見上面說明）*/
+:root {
+  font-synthesis-weight: none;
+  font-synthesis-style: none;
+  font-synthesis-small-caps: none;
+}

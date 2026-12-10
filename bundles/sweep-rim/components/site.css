@@ -1,0 +1,153 @@
+/* ══════════════════════════════════════════════════════════════
+   Sweep Rim — 元件（0 條 mask、0 個顏色字面值寫在漸層裡；環與掃入全在 tokens/rim.css）
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--sw-font);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.sw-wrap { max-width: 1152px; margin-inline: auto; padding-inline: var(--sw-s-6); }
+
+/* ── 按鈕（原站 .btn-new：40px 高、0.75rem 1rem、14px／500、大寫、0.2px 字距） ── */
+.sw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sw-s-1);
+  height: 2.5rem;
+  padding: .75rem 1rem;
+  border-radius: var(--sw-r-btn);
+  font: 500 .875rem/1 var(--sw-font);
+  letter-spacing: .2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sw-btn:focus-visible { outline: var(--sw-rim-w) solid var(--sw-focus); outline-offset: var(--sw-rim-w); }
+.sw-btn--silent {
+  border: var(--sw-rim-w) solid transparent;
+  background: transparent;
+  color: inherit;
+  transition: background-color var(--sw-dur);
+}
+.sw-btn--silent:hover { background-color: rgba(121, 98, 140, .075); }   /* 原站 .btn-new.silent:hover */
+
+/* ── 頁首 ─────────────────────────────────────────────── */
+.sw-head { position: relative; z-index: 2; border-bottom: 1px solid var(--sw-line); }
+.sw-head .sw-wrap { display: flex; align-items: center; gap: var(--sw-s-2); min-height: 72px; }
+.sw-logo { font-weight: 700; font-size: 20px; letter-spacing: -.02em; margin-inline-end: var(--sw-s-4); text-decoration: none; }
+.sw-nav { display: flex; gap: var(--sw-s-1); flex: 1; }
+.sw-actions { display: flex; gap: var(--sw-s-2); }
+
+/* 下拉面板：淺色表面，嵌在深色頁裡（原站 Platform 下拉：白底、12px、陰影） */
+.sw-menu { position: relative; }
+.sw-menu > summary { list-style: none; }
+.sw-menu > summary::-webkit-details-marker { display: none; }
+.sw-menu-panel {
+  position: absolute;
+  inset-block-start: calc(100% + var(--sw-s-2));
+  inset-inline-start: 0;
+  width: 340px;
+  padding: var(--sw-s-4);
+  border: 1px solid var(--sw-line);
+  border-radius: var(--sw-r-panel);
+  box-shadow: rgba(0, 0, 0, .1) 0 10px 15px -3px, rgba(0, 0, 0, .1) 0 4px 6px -4px;
+}
+.sw-menu-panel ul { list-style: none; margin: 0 0 var(--sw-s-4); padding: 0; }
+.sw-menu-panel li { padding: var(--sw-s-2) 0; border-bottom: 1px solid var(--sw-line); font-size: 14px; }
+.sw-menu-panel li b { display: block; font-weight: 500; }
+.sw-menu-panel li span { color: var(--sw-ink-2); font-size: 13px; }
+
+/* ── Hero ───────────────────────────────────────────── */
+.sw-hero { padding-block: var(--sw-s-16) 96px; text-align: center; }
+.sw-pill {
+  display: inline-flex;
+  padding: .5rem .75rem;
+  border-radius: var(--sw-r-btn);
+  background: var(--color-blurple);          /* 原站 .btn-new.snackbar */
+  color: var(--color-white);
+  font-size: .875rem;
+  line-height: 1rem;
+  text-decoration: none;
+  transition: background-color var(--sw-dur) ease-out;
+}
+.sw-pill:hover { background-color: #554c9a; }
+.sw-h1 { margin: var(--sw-s-6) auto var(--sw-s-4); max-width: 14ch; font-size: 88px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
+.sw-h1 em { font-style: normal; color: var(--color-lt-pink); }
+.sw-lede { margin: 0 auto var(--sw-s-10); max-width: 52ch; color: var(--sw-ink-2); }
+.sw-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--sw-s-3); }
+.sw-cta--after { margin-block-start: var(--sw-s-10); }
+
+/* ── 區塊標題 ─────────────────────────────────────────── */
+.sw-section { padding-block: 80px; }
+.sw-h2 { margin: 0 0 var(--sw-s-4); font-size: 60px; line-height: 1.1; font-weight: 500; letter-spacing: -.01em; }
+.sw-h3 { margin: 0 0 var(--sw-s-2); font-size: 24px; line-height: 1.25; font-weight: 500; }
+.sw-kicker { margin: 0 0 var(--sw-s-2); font: 500 12px/1.4 var(--sw-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--sw-ink-2); }
+
+/* ── 顏料角色表：兩個表面並排，色條讀 near／far（不寫死顏色） ── */
+.sw-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sw-s-4); margin-block-start: var(--sw-s-6); }
+.sw-role { padding: var(--sw-s-6); border-radius: var(--sw-r-card); border: 1px solid var(--sw-line); }
+.sw-role dl { display: grid; grid-template-columns: 7rem 1fr; gap: var(--sw-s-3) var(--sw-s-4); align-items: center; margin: 0 0 var(--sw-s-6); }
+.sw-role dt { font: 13px/1.3 var(--sw-font-mono); }
+.sw-role dd { margin: 0; height: 14px; border-radius: 7px; }
+.sw-chip-near { background: linear-gradient(90deg, var(--sw-near)); }
+.sw-chip-far  { background: linear-gradient(90deg, var(--sw-far)); }
+.sw-role .sw-cta { justify-content: flex-start; }
+
+/* ── 卡片（原站 .rounded-[0.6625rem]：#150F23 底、10.6px） ── */
+.sw-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sw-s-4); margin-block-start: var(--sw-s-6); }
+.sw-card { padding: var(--sw-s-6); border-radius: var(--sw-r-card); background: var(--sw-bg-2); border: 1px solid var(--sw-line); }
+.sw-card p { margin: 0; color: var(--sw-ink-2); font-size: 15px; }
+.sw-code {
+  margin: var(--sw-s-4) 0 0;
+  padding: var(--sw-s-3) var(--sw-s-4);
+  border-radius: var(--sw-r-btn);
+  background: var(--color-utility-black);
+  color: #e1e4e8;
+  font: 13px/1.7 var(--sw-font-mono);
+  overflow-x: auto;
+}
+.sw-code .k { color: #f97583; }
+.sw-code .s { color: #9ecbff; }
+
+/* ── 換表面示範：同一段 markup，JS 只切 data-surface ── */
+.sw-swap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sw-s-6); align-items: center; padding: var(--sw-s-10); border-radius: var(--sw-r-card); border: 1px solid var(--sw-line); transition: background-color var(--sw-dur), color var(--sw-dur); }
+.sw-swap p { margin: 0; color: var(--sw-ink-2); }
+.sw-switch { display: inline-flex; align-items: center; gap: var(--sw-s-3); margin-block-start: var(--sw-s-4); padding: var(--sw-s-1); border: 0; background: none; color: inherit; font: 500 14px/1 var(--sw-font); cursor: pointer; }
+.sw-switch:focus-visible { outline: var(--sw-rim-w) solid var(--sw-focus); outline-offset: var(--sw-rim-w); border-radius: var(--sw-r-btn); }
+/* 軌道與圓鈕：原站 Marketing Mode 開關 .toggle-track／.toggle-thumb 逐字。
+   原站 OFF 狀態的軌道改成 #36166B 12% —— 在深色表面上看不見 ⇒ 本份兩態都用 ON 的軌道，只移動圓鈕（狀態另有文字） */
+.sw-switch-track { position: relative; display: block; flex: none; width: 3.25rem; height: 1.625rem; border: .0625rem solid var(--color-md-violet); border-radius: .8125rem; background-color: var(--color-lt-violet); box-shadow: inset 0 .0625rem .1875rem #0000001a; }
+.sw-switch-thumb { position: absolute; top: .125rem; left: .125rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; background-color: var(--color-white); box-shadow: 0 .0625rem .1875rem #0003; transition: left .2s ease-in-out; }
+.sw-switch[aria-checked="true"] .sw-switch-thumb { left: 1.8125rem; }
+@media (forced-colors: active) {
+  .sw-switch-track { border-color: ButtonText; }
+  .sw-switch-thumb { background-color: ButtonText; }
+}
+
+/* ── 頁尾 CTA 與頁尾 ─────────────────────────────────── */
+.sw-end { text-align: center; padding-block: 96px; }
+.sw-foot { padding-block: var(--sw-s-10); border-top: 1px solid var(--sw-line); font-size: 14px; color: var(--sw-ink-2); }
+.sw-foot .sw-wrap { display: flex; justify-content: space-between; gap: var(--sw-s-4); flex-wrap: wrap; }
+
+/* ── 窄螢幕（原站 h1 768 以下 50px；按鈕整列） ── */
+@media (max-width: 767px) {
+  .sw-nav { display: none; }
+  .sw-menu { display: none; }
+  .sw-actions .sw-btn--secondary { display: none; }
+  .sw-hero { padding-block: var(--sw-s-10) var(--sw-s-16); }
+  .sw-h1 { font-size: 50px; }
+  .sw-h2 { font-size: 36px; }
+  .sw-cta .sw-btn { width: 100%; }
+  .sw-roles, .sw-grid3, .sw-swap { grid-template-columns: minmax(0, 1fr); }
+  .sw-swap { padding: var(--sw-s-6); }
+  .sw-section, .sw-end { padding-block: var(--sw-s-16); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sw-btn--silent, .sw-pill, .sw-swap, .sw-switch-thumb { transition: none; }
+}

@@ -1,0 +1,60 @@
+/* ══════════════════════════════════════════════════════════════
+   Headroom Rung — 高度斷點尺標與開關 token（🔴 本份識別度；全 bundle 唯一有「高度」@media 的檔）
+
+   夠高才釘：高度斷點是一組跟寬度斷點分開的設計系統尺標，
+   元件用修飾類宣告「我要至少多高的視窗才釘」（.hd-m-sticky-top-on-md-height），
+   頁面不必自己找地板 —— 這是跟 height-gated 第 1 份（pin-yield，單頁地板、max-height 放棄）的分工。
+
+   規則（原站 PatternFly v6 的做法，_rr-orig-2026-11-26 量）：
+   1. 尺標：sm 0／md 40rem／lg 48rem／xl 60rem／2xl 80rem（--pf-t--global--breakpoint--height--*）。
+      寬度那組是 576／768／992／1200／1450 —— 同名不同數，兩組互不推導。
+   2. mobile-first：門檻寫 min-height，「夠高才獲得」釘住；比門檻矮就是一般區塊，不必另寫放棄分支。
+      原站 1440×640 釘、1440×639 不釘；1024／390 寬同一個門檻（高度層與寬度無關）。
+   3. 🔴 每一層一條 @media，裡面只換 :root 的開關 token（--hd-room-*：0／1、--hd-pin-*：static／sticky、
+      --hd-vis-*／--hd-hid-*：none／flex）。原站把 6 條宣告 × 6 種區塊 × 5 層 × 上／下兩側全部展開
+      （styles.css 4219–4238 行，每條規則重寫一次 position／inset／z-index／背景／邊框／陰影）；
+      本份元件只讀開關，修飾類只挑「讀哪一層」，兩者都沒有 @media（_hd-claims H1、H3）。
+   4. 釘住時才有的裝飾 —— 陰影、breadcrumb 的下方內距 16px、z-index 300 —— 跟同一個開關走：
+      數字 × --hd-room（0 或 1）。原站不釘時 padding-block-end 0、box-shadow none（_rr-orig 1440×639）。
+   5. sm＝0rem：min-height: 0 永遠成立 ⇒ 直接寫在 :root 預設，不另開 @media（原站有一條 @media (min-height: 0)）。
+   6. 🔴 @media 裡不能用 var() ⇒ 門檻數字寫兩次（--hd-h-* 與 @media）—— _hd-claims H2 逐層比對。
+   7. 🔴 JS 不算高度斷點。原站 React Page 另用 resize observer 在 .pf-v6-c-page 寫 pf-m-height-breakpoint-{sm,md,lg}
+      （1440×767 → md、×768 → lg、×639 → sm），同一組門檻在 CSS 與 JS 各算一次，而 styles.css 裡 0 條規則吃那個 class。
+      本份元件 JS 不收高度參數、不讀 innerHeight（H8）。
+
+   ⚠ 門檻看的是「視窗」高度，sticky 真正分到的是捲動容器（main-container 裡的 .hd-main）：
+      1440×640 時容器只剩 539px（640 − masthead 69 − 外距 24 − 邊框 8），breadcrumb 53px 佔 9.8%。
+      尺標數字要用「視窗 − 外框」去想，_hd-claims H6 量這個預算。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  /* 尺標（寫一次；@media 的數字要跟這裡一致） */
+  --hd-h-sm: 0rem;
+  --hd-h-md: 40rem;
+  --hd-h-lg: 48rem;
+  --hd-h-xl: 60rem;
+  --hd-h-2xl: 80rem;
+
+  /* 開關：每一層四個。sm 永遠開 */
+  --hd-room-sm: 1;  --hd-pin-sm: sticky;  --hd-vis-sm: flex;  --hd-hid-sm: none;
+  --hd-room-md: 0;  --hd-pin-md: static;  --hd-vis-md: none;  --hd-hid-md: flex;
+  --hd-room-lg: 0;  --hd-pin-lg: static;  --hd-vis-lg: none;  --hd-hid-lg: flex;
+  --hd-room-xl: 0;  --hd-pin-xl: static;  --hd-vis-xl: none;  --hd-hid-xl: flex;
+  --hd-room-2xl: 0; --hd-pin-2xl: static; --hd-vis-2xl: none; --hd-hid-2xl: flex;
+
+  /* 釘住時的裝飾量（× --hd-room） */
+  --hd-stuck-z: 300;            /* --pf-t--global--z-index--md */
+  --hd-stuck-pad-end: 16px;     /* --pf-v6-c-page__main-breadcrumb--m-sticky-top--PaddingBlockEnd（spacer--md） */
+  --hd-stuck-shadow-a: .2;      /* box-shadow--X--400：rgba(41,41,41,.2) 0 4px 6px -4px */
+}
+@media (min-height: 40rem) {
+  :root { --hd-room-md: 1; --hd-pin-md: sticky; --hd-vis-md: flex; --hd-hid-md: none; }
+}
+@media (min-height: 48rem) {
+  :root { --hd-room-lg: 1; --hd-pin-lg: sticky; --hd-vis-lg: flex; --hd-hid-lg: none; }
+}
+@media (min-height: 60rem) {
+  :root { --hd-room-xl: 1; --hd-pin-xl: sticky; --hd-vis-xl: flex; --hd-hid-xl: none; }
+}
+@media (min-height: 80rem) {
+  :root { --hd-room-2xl: 1; --hd-pin-2xl: sticky; --hd-vis-2xl: flex; --hd-hid-2xl: none; }
+}

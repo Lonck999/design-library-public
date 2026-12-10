@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-user-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluid Measure — 首頁範例</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .site-head {
+    display: flex; flex-wrap: wrap; gap: var(--fm-space-m);
+    align-items: baseline; justify-content: space-between;
+    padding-block: var(--fm-space-m);
+    border-block-end: var(--fm-border-width) solid var(--fm-border);
+  }
+  .site-nav { display: flex; flex-wrap: wrap; gap: var(--fm-space-m); }
+  .site-nav a { font-family: var(--fm-font-display); font-size: var(--fm-step--1); }
+  .brand { font-family: var(--fm-font-display); font-weight: 700; font-size: var(--fm-step-1); }
+  .hero { padding-block: var(--fm-space-3xl); }
+  .site-foot {
+    padding-block: var(--fm-space-xl);
+    border-block-start: var(--fm-border-width) solid var(--fm-border);
+    color: var(--fm-ink-subtle); font-size: var(--fm-step--1);
+  }
+  .demo-note {
+    padding: var(--fm-space-s) var(--fm-space-m);
+    border-inline-start: 2px solid var(--fm-primary);
+    color: var(--fm-ink-subtle); font-size: var(--fm-step--1);
+  }
+</style>
+</head>
+<body>
+
+<div class="fm-wrapper">
+
+  <header class="site-head">
+    <span class="brand">Fluid Measure</span>
+    <nav class="site-nav">
+      <a href="#articles">文章</a>
+      <a href="#topics">主題</a>
+      <a href="#about">關於</a>
+    </nav>
+  </header>
+
+  <!-- Hero：側欄版型，沒有任何 media query -->
+  <section class="hero">
+    <div class="fm-sidebar" style="--fm-sidebar-width:22rem">
+      <div class="fm-container--media fm-media">
+        <div class="fm-media__decoration"
+             style="aspect-ratio:4/3;background:linear-gradient(135deg,var(--fm-primary),var(--fm-secondary-glare))"></div>
+      </div>
+      <div class="fm-flow">
+        <h1>把版面交給空間，不是交給螢幕</h1>
+        <p class="fm-prose fm-lede">
+          字級與間距用 <code>clamp()</code> 連續縮放，
+          元件用 <code>@container</code> 依自身寬度換版型。
+          整份設計系統<strong class="fm-mark">沒有一條</strong>以裝置寬度為條件的斷點。
+        </p>
+        <div class="fm-cluster">
+          <a class="fm-button--primary" href="#articles">開始閱讀</a>
+          <a class="fm-button--ghost" href="#topics">瀏覽主題</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 容器查詢示範：同一份標記，兩個寬度 -->
+  <section class="fm-region fm-flow">
+    <h2>同一個元件，兩種樣子</h2>
+    <p class="demo-note">
+      下面兩塊的 HTML 完全一樣，沒有任何修飾 class。
+      左邊在窄容器裡（直向堆疊），右邊在寬容器裡（橫向排列）。
+      把視窗拉寬拉窄，它們各自依「自己有多寬」翻轉，互不影響。
+    </p>
+    <div class="fm-sidebar" style="--fm-sidebar-width:19rem">
+      <div class="fm-container--advert fm-advert">
+        <div class="fm-advert__inner" style="display:flex;gap:var(--fm-space-s)">
+          <span class="fm-badge">新刊</span>
+          <p style="margin:0">內在式版面的實作筆記。</p>
+          <a class="fm-button--primary" href="#">閱讀</a>
+        </div>
+      </div>
+      <div class="fm-container--advert fm-advert">
+        <div class="fm-advert__inner" style="display:flex;gap:var(--fm-space-s)">
+          <span class="fm-badge">新刊</span>
+          <p style="margin:0">內在式版面的實作筆記。</p>
+          <a class="fm-button--primary" href="#">閱讀</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 內在式格線 -->
+  <section id="topics" class="fm-region fm-flow">
+    <h2>主題</h2>
+    <p class="demo-note">
+      <code>auto-fit + minmax</code>：欄數由容器裝得下幾個決定。
+      慢慢縮視窗會看到 3 欄 → 2 欄 → 1 欄，但 CSS 裡沒有任何斷點。
+    </p>
+    <div class="fm-grid">
+      <article class="fm-card">
+        <h3>流體尺標</h3>
+        <p class="fm-prose">一個 token 從手機到桌機連續變化，兩端各自夾住。</p>
+        <a class="fm-link" href="#">閱讀更多</a>
+      </article>
+      <article class="fm-card">
+        <h3>容器查詢</h3>
+        <p class="fm-prose">元件問「我這個盒子多大」，不問「螢幕多大」。</p>
+        <a class="fm-link" href="#">閱讀更多</a>
+      </article>
+      <article class="fm-card">
+        <h3>行長控制</h3>
+        <p class="fm-prose">用 <code>ch</code> 而非 px，字級變大時行長自動跟著調整。</p>
+        <a class="fm-link" href="#">閱讀更多</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 文章列：唯一有分隔線的元件 -->
+  <section id="articles" class="fm-region fm-flow">
+    <h2>最新文章</h2>
+    <div class="fm-flow">
+      <article class="fm-post">
+        <div class="fm-cluster">
+          <span class="fm-badge">CSS</span>
+          <span class="fm-subtle">2026-09-08</span>
+        </div>
+        <h3>為什麼斷點也應該是流體的</h3>
+        <p class="fm-prose">
+          容器查詢的 <code>em</code> 以容器自己的字級為基準。
+          當字級本身是 <code>clamp()</code> 時，門檻的實際像素值會跟著移動 ——
+          實測 30em 在此為 618.7px，而不是想當然的 480px。
+        </p>
+      </article>
+      <article class="fm-post">
+        <div class="fm-cluster">
+          <span class="fm-badge">版面</span>
+          <span class="fm-subtle">2026-09-08</span>
+        </div>
+        <h3>沒有盒子的卡片</h3>
+        <p class="fm-prose">
+          原站的卡片沒有底色、沒有邊框、沒有陰影。
+          分層語彙是留白與線條 —— 全站陰影數為 0，圓角 436/442 是 0px。
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 訂閱 -->
+  <section id="about" class="fm-region">
+    <div class="fm-card--filled">
+      <div class="fm-flow">
+        <h3>訂閱電子報</h3>
+        <p class="fm-prose">每週一封，談 CSS 與版面。</p>
+        <label style="display:block">
+          <span class="fm-subtle">電子郵件</span>
+          <input class="fm-input" type="email" placeholder="you@example.com">
+        </label>
+        <button class="fm-button" type="button">訂閱</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <p style="margin:0">
+      Fluid Measure — 拆解自 piccalil.li，2026-09-08。
+      色彩為 display-p3 轉 sRGB 後的實測值，字體已替換為系統堆疊。
+    </p>
+  </footer>
+
+</div>
+</body>
+</html>

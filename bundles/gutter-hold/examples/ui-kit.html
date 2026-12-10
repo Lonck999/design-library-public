@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-prefers-color="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gutter Hold — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 示範頁自己的輔助樣式（不屬於 bundle） */
+  .demo-note { color: var(--gh-ink-muted); font-size: var(--gh-text-sm); margin: 0 0 12px; }
+  .demo-section { margin-block: 40px; }
+  .demo-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .demo-box { border: 1px dashed var(--gh-border-strong); padding: 8px; }
+  .demo-side { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 767px) { .demo-side { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="gh-header">
+  <strong>Gutter&nbsp;Hold</strong>
+  <span class="gh-btn gh-btn--sm gh-btn--pill">UI Kit</span>
+  <nav class="gh-row" style="margin-inline-start:auto">
+    <a href="home.html">回首頁</a>
+    <button type="button" class="gh-btn gh-btn--sm" data-theme-set="light">淺色</button>
+    <button type="button" class="gh-btn gh-btn--sm" data-theme-set="dark">深色</button>
+  </nav>
+</header>
+
+<div class="gh-container">
+<main class="gh-main">
+
+  <h1 id="top">UI Kit</h1>
+  <p class="demo-note">
+    所有元件與 token。本份的識別度在「邊界」——
+    捲軸的顏色、捲軸槽的預留、左右滑手勢的歸屬，全部由 CSS 宣告。
+  </p>
+
+  <!-- ══ ① 捲軸槽預留（本份的主角）══ -->
+  <section class="demo-section">
+    <h2 id="gutter">① 捲軸槽預留 <code>scrollbar-gutter: stable</code></h2>
+    <p class="demo-note">
+      原站 7 條宣告 / 5 個相異選擇器，實測 computed = <code>stable</code>。
+      🔴 <b>不是全域開的</b> —— 只開在「內容長度會變、捲軸會忽然出現」的容器上。
+      下面左右兩格的內容一樣，差別只有 <code>scrollbar-gutter</code>：
+      <b>按「加內容」看哪一格的文字會橫跳。</b>
+    </p>
+    <div class="demo-side">
+      <div>
+        <p class="demo-note"><b>auto</b>（瀏覽器預設）—— 捲軸出現時內容被壓窄</p>
+        <div class="demo-box">
+          <div id="pane-auto" style="max-height:120px;overflow-y:auto">
+            <p style="margin:0">這一格沒有預留捲軸槽。</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="demo-note"><b>stable</b>（本份）—— 槽先留著，內容寬度不變</p>
+        <div class="demo-box">
+          <div id="pane-stable" data-gh-gutter="stable"
+               style="max-height:120px;overflow-y:auto">
+            <p style="margin:0">這一格預留了捲軸槽。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="demo-row" style="margin-top:12px">
+      <button type="button" class="gh-btn gh-btn--primary" id="btn-grow">加內容</button>
+      <button type="button" class="gh-btn" id="btn-reset">清空</button>
+      <span class="demo-note" id="grow-state">0 段</span>
+    </p>
+  </section>
+
+  <!-- ══ ② 單軸截斷 ══ -->
+  <section class="demo-section">
+    <h2 id="axis">② 單軸截斷 <code>overscroll-behavior-x: contain</code></h2>
+    <p class="demo-note">
+      🔴 原站的 <code>html</code> 上<b>只做橫軸</b>（實測 <code>ob-x=contain / ob-y=auto</code>）。
+      橫軸截斷擋掉觸控板左右滑觸發「上一頁」；縱軸刻意留 <code>auto</code>，
+      <b>保留</b> Android 下拉更新與 macOS 橡皮筋。
+      兩軸一起 <code>contain</code> 會把後者一起關掉，而在桌機上完全看不出差別。
+    </p>
+    <div class="gh-table-scroll" style="max-width:100%">
+      <table class="gh-table">
+        <thead><tr>
+          <th>屬性</th><th>原站宣告數</th><th>相異選擇器</th><th>值</th>
+          <th>computed 實測</th><th>該元素可捲</th><th>結論</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>overscroll-behavior-x</td><td>1（html）</td><td>1</td><td>contain</td>
+              <td>contain</td><td>✅ 3975/813</td><td>真的生效</td></tr>
+          <tr><td>overscroll-behavior-y</td><td>0（html）</td><td>—</td><td>（未宣告）</td>
+              <td>auto</td><td>✅</td><td>🔴 刻意留給瀏覽器</td></tr>
+          <tr><td>overscroll-behavior</td><td>6</td><td>5</td><td>contain</td>
+              <td>contain</td><td>✅ toast 容器</td><td>兩軸一起（覆蓋層）</td></tr>
+          <tr><td>scrollbar-gutter</td><td>7</td><td>5</td><td>stable</td>
+              <td>stable</td><td>✅ 1135/928</td><td>本份的主角</td></tr>
+          <tr><td>scrollbar-width</td><td>16</td><td>14</td><td>thin×12 / none×2</td>
+              <td>thin</td><td>✅</td><td>收斂成 token</td></tr>
+          <tr><td>overflow-anchor</td><td>0</td><td>0</td><td>—</td>
+              <td>auto</td><td>—</td><td>🔴 原站沒用，不假裝有</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="demo-note">↑ 這張表超過容器寬度，橫捲到底不會被瀏覽器拿去上一頁。</p>
+  </section>
+
+  <!-- ══ ③ 捲軸外觀 token ══ -->
+  <section class="demo-section">
+    <h2 id="scrollbar">③ 捲軸外觀收斂成 token</h2>
+    <p class="demo-note">
+      原站 <code>scrollbar-width</code> 16 條 / 14 個選擇器、
+      <code>scrollbar-color</code> 5 條 —— 元件只讀 token，不各自挑值。
+      切主題時捲軸顏色跟著換。
+    </p>
+    <div class="demo-side">
+      <div>
+        <p class="demo-note">程式碼區塊（<code>.gh-code-scroll</code>）</p>
+        <pre class="gh-pre gh-code-scroll" style="max-height:140px">html {
+  scrollbar-width: var(--gh-scrollbar-width);
+  scrollbar-color: var(--gh-scrollbar-thumb) var(--gh-scrollbar-track);
+  overscroll-behavior-x: contain;   /* 🔴 單軸 */
+}
+
+.gh-table-scroll {
+  overflow: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior-x: contain;
+}</pre>
+      </div>
+      <div>
+        <p class="demo-note">虛擬清單（<code>.gh-listbox</code>，兩軸 contain）</p>
+        <div class="gh-dropdown">
+          <div class="gh-listbox" id="listbox" role="listbox" aria-label="選項">
+            <button type="button" class="gh-option" role="option" aria-selected="true">Option 1</button>
+            <button type="button" class="gh-option" role="option" aria-selected="false">Option 2</button>
+            <button type="button" class="gh-option" role="option" aria-selected="false">Option 3</button>
+            <button type="button" class="gh-option" role="option" aria-selected="false">Option 4</button>
+            <button type="button" class="gh-option" role="option" aria-selected="false">Option 5</button>
+            <button type="button" class="gh-option" role="option" aria-selected="false">Option 6</button>
+            <button type="button" class="gh-option" role="option" aria-selected="false">Option 7</button>
+            <button type="button" class="gh-option" role="option" aria-selected="false">Option 8</button>
+            <button type="button" class="gh-option" role="option" aria-selected="false">Option 9</button>
+            <button type="button" class="gh-option" role="option" aria-selected="false">Option 10</button>
+          </div>
+        </div>
+        <p class="demo-note">捲到底之後滑鼠滾輪不會帶動整頁。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 按鈕 ══ -->
+  <section class="demo-section">
+    <h2 id="buttons">按鈕</h2>
+    <p class="demo-note">
+      實測：高 32px（大 40 / 小 24）、水平 padding 15px（小 7px）、
+      圓角 8px（小 4px）、字級 14px、<code>touch-action: manipulation</code>。
+    </p>
+    <div class="demo-row">
+      <button type="button" class="gh-btn gh-btn--primary">Primary</button>
+      <button type="button" class="gh-btn gh-btn--default">Default</button>
+      <button type="button" class="gh-btn gh-btn--danger">Danger</button>
+      <button type="button" class="gh-btn gh-btn--primary gh-btn--pill">Pill</button>
+      <button type="button" class="gh-btn gh-btn--lg gh-btn--primary">Large</button>
+      <button type="button" class="gh-btn gh-btn--sm gh-btn--default">Small</button>
+      <button type="button" class="gh-btn gh-btn--default" disabled>Disabled</button>
+    </div>
+  </section>
+
+  <!-- ══ 卡片 ══ -->
+  <section class="demo-section">
+    <h2 id="cards">卡片</h2>
+    <p class="demo-note">
+      實測：底色 #141414、邊框 1px #303030、圓角 8px、
+      padding 20/24、<code>backdrop-filter: blur(8px)</code>。
+    </p>
+    <div class="gh-grid">
+      <article class="gh-card">
+        <h3 class="gh-ct">邊界由宣告決定</h3>
+        <p class="gh-cb">不是用 JS 攔 wheel 與 touchmove。</p>
+      </article>
+      <article class="gh-card">
+        <h3 class="gh-ct">捲軸槽先留著</h3>
+        <p class="gh-cb">內容長度會變的容器才開，不是全域預設。</p>
+      </article>
+      <article class="gh-card">
+        <h3 class="gh-ct">分軸處理</h3>
+        <p class="gh-cb">橫軸截斷、縱軸交回瀏覽器。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ══ Toast 覆蓋層 ══ -->
+  <section class="demo-section">
+    <h2 id="toast">Toast 覆蓋層</h2>
+    <p class="demo-note">
+      原站 <code>.ant-message-list</code> 的做法：兩軸 <code>contain</code> ＋
+      <code>scrollbar-width: none</code>（藏捲軸）＋
+      <code>pointer-events: none</code> 在容器、<code>auto</code> 在卡片上。
+      🔴 少了最後那組，整個畫面會被這層不可見的覆蓋層吃掉點擊。
+    </p>
+    <div class="demo-row">
+      <button type="button" class="gh-btn gh-btn--primary" id="btn-toast">丟一個 toast</button>
+      <span class="demo-note">它上面是可以點的 —— 試著點背後的按鈕，也還能點。</span>
+    </div>
+  </section>
+
+  <p><a href="#top">回頂端</a>（anchor 落點有 80px 補償，不會被 sticky 頁首蓋住）</p>
+</main>
+</div>
+
+<ul class="gh-toast-layer" id="toast-layer" aria-live="polite"></ul>
+
+<script>
+/* 主題切換：保留原站的屬性機制 data-prefers-color */
+document.querySelectorAll("[data-theme-set]").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.documentElement.setAttribute("data-prefers-color", b.dataset.themeSet);
+  });
+});
+
+/* ① 捲軸槽示範：兩格同時加內容，看哪一格的文字橫跳 */
+let n = 0;
+const panes = [document.getElementById("pane-auto"), document.getElementById("pane-stable")];
+const state = document.getElementById("grow-state");
+document.getElementById("btn-grow").addEventListener("click", () => {
+  n += 1;
+  for (const p of panes) {
+    const el = document.createElement("p");
+    el.style.margin = "0";
+    el.textContent = `第 ${n} 段：捲軸出現的那一刻，左邊的文字會往左縮一條捲軸寬。`;
+    p.appendChild(el);
+  }
+  state.textContent = `${n} 段`;
+});
+document.getElementById("btn-reset").addEventListener("click", () => {
+  n = 0;
+  panes[0].innerHTML = '<p style="margin:0">這一格沒有預留捲軸槽。</p>';
+  panes[1].innerHTML = '<p style="margin:0">這一格預留了捲軸槽。</p>';
+  state.textContent = "0 段";
+});
+
+/* Toast */
+let t = 0;
+document.getElementById("btn-toast").addEventListener("click", () => {
+  t += 1;
+  const li = document.createElement("li");
+  li.className = "gh-toast gh-toast--success";
+  li.innerHTML = '<span class="gh-toast__dot"></span>';
+  li.append(document.createTextNode(`訊息 ${t} —— 覆蓋層兩軸 contain`));
+  const layer = document.getElementById("toast-layer");
+  layer.appendChild(li);
+  setTimeout(() => li.remove(), 4000);
+});
+</script>
+</body>
+</html>

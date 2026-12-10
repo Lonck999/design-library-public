@@ -1,0 +1,17 @@
+/* ══════════════════════════════════════════════════════════════
+   Cutout Lift — 單一入口
+   拆解自 dropbox.com 首頁（zh_TW），擷取 2026-11-10。
+   風格分類 silhouette-shadow —— 第 2 份。
+
+   > 影子畫在圖的剪影上，不是畫在圖的框上。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css       原站 :root 色彩變數
+   2. tokens/scale.css        系統字堆疊（原站商用字型不散布，見 .no-webfonts）、尺標
+   3. components/layout.css   plank、按鈕、文字
+   4. tokens/silhouette.css   🔴 本份識別度：包住去背媒體那層的 filter: drop-shadow（必須最後）
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("tokens/silhouette.css");

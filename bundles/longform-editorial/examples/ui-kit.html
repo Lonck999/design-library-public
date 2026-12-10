@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longform Editorial — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit-section { padding: 40px 0; border-bottom: 1px solid var(--color-border); }
+  .kit-section:last-child { border-bottom: 0; }
+  .kit-h { font-family: var(--font-ui); font-size: 12px; letter-spacing: .1em;
+           text-transform: uppercase; color: var(--color-ink-dim); margin: 0 0 20px; }
+  .kit-label { font-family: var(--font-ui); font-size: 12px;
+               color: var(--color-ink-dim); margin: 0 0 12px; }
+  .kit-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .kit-swatch { width: 76px; }
+  .kit-chip { height: 52px; border: 1px solid var(--color-border); margin-bottom: 6px; }
+  .kit-code { font-family: var(--font-mono); font-size: 11px; color: var(--color-ink-dim); }
+</style>
+</head>
+<body>
+
+<div class="le-container">
+
+  <header style="padding:32px 0 8px">
+    <div class="kit-h">Longform Editorial</div>
+    <h1 class="le-h1">雜誌式長文排版</h1>
+    <p class="le-dek" style="margin-top:12px">全站襯線、20px 內文、紅色是唯一的顏色</p>
+    <div style="margin-top:20px">
+      <button class="le-btn le-btn--ghost le-btn--sm" id="themeBtn">切換深色模式</button>
+    </div>
+  </header>
+
+  <!-- Nav -->
+  <section class="kit-section">
+    <div class="kit-h">Nav</div>
+    <p class="kit-label">⚠ 導覽用斜體襯線 —— 換成無襯線立刻變成一般部落格</p>
+    <div id="navBox"></div>
+  </section>
+
+  <!-- Colors -->
+  <section class="kit-section">
+    <div class="kit-h">Colors</div>
+    <p class="kit-label">紅色是唯一的顏色，其餘全是黑白灰</p>
+    <div class="kit-row" id="colorBox"></div>
+  </section>
+
+  <!-- Typography -->
+  <section class="kit-section">
+    <div class="kit-h">Typography</div>
+    <p class="kit-label">內文 20px / 行高 1.6 / 行寬 40rem —— 這三個數字是核心</p>
+    <div class="le-display">Display 44px</div>
+    <div class="le-h1" style="margin-top:16px">Heading 1 — 36px</div>
+    <div class="le-h2" style="margin-top:16px">Heading 2 — 28px</div>
+    <div class="le-h3" style="margin-top:16px">Heading 3 — 24px</div>
+    <div class="le-prose" style="margin-top:20px">
+      <p>內文 20px，行高 1.6。比一般網站大 25%，配合 40rem 行寬，
+         一行約 68 字元——那是印刷排版累積出來的閱讀舒適區。
+         The quick brown fox jumps over the lazy dog.</p>
+    </div>
+    <p class="le-dek" style="margin-top:16px">導讀用斜體襯線，不換字體只換 style</p>
+    <p class="le-byline" style="margin-top:8px">by 小笨狗</p>
+  </section>
+
+  <!-- Buttons -->
+  <section class="kit-section">
+    <div class="kit-h">Button</div>
+    <div class="kit-row" id="btnBox"></div>
+  </section>
+
+  <!-- Tags -->
+  <section class="kit-section">
+    <div class="kit-h">Tag</div>
+    <div class="kit-row" id="tagBox"></div>
+  </section>
+
+  <!-- Input -->
+  <section class="kit-section">
+    <div class="kit-h">Input</div>
+    <div style="max-width:420px" id="inputBox"></div>
+  </section>
+
+  <!-- Pull quote -->
+  <section class="kit-section">
+    <div class="kit-h">Pull Quote</div>
+    <div id="pqBox"></div>
+  </section>
+
+  <!-- Cards -->
+  <section class="kit-section">
+    <div class="kit-h">Card</div>
+    <p class="kit-label">文章卡沒有邊框、沒有陰影 —— 分隔靠留白</p>
+    <div id="cardBox"></div>
+  </section>
+
+  <!-- Overlay -->
+  <section class="kit-section">
+    <div class="kit-h">Overlay</div>
+    <p class="kit-label">全站唯一用陰影的地方</p>
+    <div class="le-overlay" data-comp="panel" style="max-width:380px">
+      <div class="le-h3">燈箱標題</div>
+      <p class="le-dek" style="font-size:16px;margin-top:8px">
+        內容區塊完全不用陰影，只有彈出層才有。</p>
+    </div>
+  </section>
+
+  <!-- Search / Lightbox：probe-interactive 複驗後的真實互動語彙 -->
+  <section class="kit-section">
+    <div class="kit-h">Search / Lightbox</div>
+    <p class="kit-label">
+      搜尋是<strong>就地展開</strong>（visibility 切換），不是浮層 ——
+      實測 300×42、邊框 1px #111111、圓角 0。
+      燈箱是全站唯一有陰影的元件。
+    </p>
+    <div id="searchBox"></div>
+    <div style="margin-top:20px">
+      <button class="le-btn le-btn--sm" id="lbBtn">開啟燈箱</button>
+    </div>
+  </section>
+
+</div>
+
+<div id="lbBox"></div>
+
+<!-- Hero 放最後，因為它是滿版黑底 -->
+<div id="heroBox" style="margin-top:40px"></div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var L = window.LongformEditorial;
+  var $ = function (s) { return document.querySelector(s); };
+
+  $('#navBox').innerHTML = L.Nav({
+    brand: 'LONGREADS',
+    links: [
+      { text: "Editors' Picks" }, { text: 'Features' },
+      { text: 'Reading Lists' }, { text: 'Best of' }
+    ],
+    action: { text: 'Support Us' }
+  });
+
+  var colors = [
+    ['primary', 'var(--color-primary)'],
+    ['primary-dark', 'var(--color-primary-dark)'],
+    ['ink', 'var(--color-ink)'],
+    ['ink-muted', 'var(--color-ink-muted)'],
+    ['surface', 'var(--color-surface)'],
+    ['surface-2', 'var(--color-surface-2)'],
+    ['border', 'var(--color-border)'],
+    ['hero', 'var(--color-hero)']
+  ];
+  $('#colorBox').innerHTML = colors.map(function (c) {
+    return '<div class="kit-swatch"><div class="kit-chip" style="background:' + c[1] + '"></div>'
+      + '<div class="kit-code">' + c[0] + '</div></div>';
+  }).join('');
+
+  $('#btnBox').innerHTML =
+      L.Button({ text: 'Help Us Fund More Stories' })
+    + L.Button({ text: 'Read More', variant: 'ghost' })
+    + L.Button({ text: 'Subscribe', size: 'sm' });
+
+  $('#tagBox').innerHTML = ['Essays', 'Interviews', 'Nonfiction', 'Reading Lists']
+    .map(function (t) { return L.Tag(t); }).join('');
+
+  $('#inputBox').innerHTML = L.Input({ placeholder: '搜尋文章…' });
+
+  $('#pqBox').innerHTML = L.PullQuote(
+    '它假設你是來讀東西的，不是來瀏覽的。',
+    'Longform Editorial');
+
+  /* Search：就地展開，不是浮層 */
+  $('#searchBox').innerHTML = L.Search({ label: 'Search', placeholder: 'Search Longreads' });
+  var searchEl = document.querySelector('.le-search');
+  searchEl.querySelector('.le-search__toggle').addEventListener('click', function () {
+    var open = searchEl.classList.toggle('is-open');
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  searchEl.querySelector('.le-search__form').addEventListener('submit', function (e) {
+    e.preventDefault();   /* UI Kit 不真的送出 */
+  });
+
+  /* Lightbox：全站唯一有陰影的元件 */
+  $('#lbBox').innerHTML = L.Lightbox({
+    title: '燈箱標題',
+    html: '<p class="le-dek" style="font-size:16px">'
+        + '底 #FFFFFF、圓角 6px、陰影 rgba(0,0,0,.1) 0 0 20px 10px。'
+        + '點背景關閉。</p>'
+  });
+  var lb = document.querySelector('.le-lightbox');
+  $('#lbBtn').addEventListener('click', function () {
+    lb.classList.add('is-open');
+    lb.setAttribute('aria-hidden', 'false');
+  });
+  lb.addEventListener('click', function (e) {
+    if (e.target !== lb) return;
+    lb.classList.remove('is-open');
+    lb.setAttribute('aria-hidden', 'true');
+  });
+
+  $('#cardBox').innerHTML = L.Grid([
+    L.Card({ kicker: 'INTERVIEW', title: 'The Longreads Questionnaire',
+             dek: '關於成長、食物與難忘的閱讀。', meta: 'by Longreads · 12 min' }),
+    L.Card({ kicker: 'ESSAY', title: 'Bucking Expectations',
+             dek: '一篇關於期待與失落的長文。', meta: 'by 小笨狗 · 20 min' }),
+    L.Card({ kicker: 'FEATURE', title: 'Speaking for the Dead',
+             dek: '法醫人類學家的日常。', meta: 'by Longreads · 28 min' })
+  ]);
+
+  $('#heroBox').innerHTML = L.Hero({
+    kicker: 'THIS WEEK',
+    title: 'The Longreads Questionnaire, Featuring Jaya Saxena',
+    dek: 'The former Eater correspondent has a new home—and a full plate. Here, she talks about growing up in NYC, favorite meals, and memorable reads.',
+    byline: 'by Longreads',
+    action: { text: 'Help Us Fund More Stories' }
+  });
+
+  L.theme.restore();
+  $('#themeBtn').addEventListener('click', function () { L.theme.toggle(); });
+  L.initMotion();
+  L.initImages();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+/* ══════════════════════════════════════════════════════════════
+   Vacant Cell — 基礎元素與版面（🔴 不准出現 :empty，見 presence.css）
+   拆解自 zachleat.com，擷取 2026-10-21。presence-driven 第 2 份。
+   ══════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  text-size-adjust: 100%;
+  background-color: var(--zp-bg);
+  color: var(--zp-heading);            /* 原站 html color = text-heading */
+  scrollbar-gutter: stable;
+}
+body {
+  margin: 0;
+  /* 原站只畫在 html 上；body 再畫一次同色，讓 audit-render 的 effBg（停在 html 前、退回白底）
+     量到真正的底 —— 否則深色主題下會報 17～28 條假低對比。視覺上完全相同。 */
+  background-color: var(--zp-bg);
+  font-family: var(--zp-font);
+  font-size: var(--zp-step-body);
+  line-height: 1.4;
+  font-variant-ligatures: common-ligatures;
+}
+
+h1, h2 {
+  font-family: var(--zp-font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--zp-heading);
+  margin: 0 0 0.25em;
+}
+h1 { font-size: var(--zp-step-h1); line-height: 1; }
+h2 { font-size: var(--zp-step-h2); line-height: 1.1; }
+h3 { font-size: 1.25rem; margin: 0 0 0.5em; color: var(--zp-heading); }
+
+p  { font-size: var(--zp-step-p); line-height: 1.65; color: var(--zp-text); margin: 0 0 1em; max-width: 45em; }
+li { font-size: var(--zp-step-li); line-height: 1.65; }
+code { font-family: var(--zp-font-mono); font-size: 0.9em; }
+
+a[href] { color: var(--zp-link); text-decoration: underline; text-underline-offset: 0.15em; }
+:link:hover, :link:focus, :link:active, :visited:hover { color: var(--zp-link-active); }
+/* 原站焦點（select[data-filter-key] 那條）推廣到全部可聚焦元素：2px 實線 link-active、offset 2px */
+:focus-visible { outline: 2px solid var(--zp-link-active); outline-offset: 2px; }
+
+/* 🔴 必須比 a[href] 更具體：第一版 .vc-skip 的 color 被 a[href]{color:link} 蓋掉，
+      淺色 #304F3E on #222 1.75、深色 #8FD08F on #F2F2F2 1.62（audit-render 抓到）。 */
+a[href].vc-skip { position: absolute; inset-inline-start: -999em; top: 0; padding: 1em; background: var(--zp-heading); color: var(--zp-bg); font-weight: 700; }
+a[href].vc-skip:focus { inset-inline-start: 0; z-index: 10; }
+
+.vc-wrap { max-width: 68rem; margin-inline: auto; padding-inline: 1em; }
+.vc-header { display: flex; justify-content: space-between; align-items: center; gap: 1em; padding-block: 1em; border-bottom: 1px solid var(--zp-border); flex-wrap: wrap; }
+.vc-header nav { display: flex; gap: 0.25em; flex-wrap: wrap; }
+.vc-header nav a { padding: 0.5em 0.625em; border-radius: var(--zp-radius-1); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.vc-header nav a[aria-current="page"] { background: var(--zp-bg-alt); }
+
+/* 文章頁：正文＋側欄（原站 ≥61.25em 才有 rail） */
+.vc-article { display: grid; gap: 2em; padding-block: 2em; }
+@media (width >= 61.25em) {
+  .vc-article { grid-template-columns: minmax(0, 1fr) 16rem; }
+  .vc-rail { position: sticky; top: 1rem; align-self: start; }
+}

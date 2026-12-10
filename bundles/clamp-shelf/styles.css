@@ -1,0 +1,21 @@
+/* ══════════════════════════════════════════════════════════════
+   Clamp Shelf — 單一入口
+   拆解自 todoist.com（Doist），擷取 2026-10-26。
+   風格分類 overflow-truncated —— 新分類，第 1 份（1/2）
+
+   > 內容的長度不是設計師能決定的。
+   > 設計師能決定的是：放不下的時候，誰讓步、讓多少、讀者怎麼拿回全文。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css          暖白底、品牌紅（按鈕用加深版過 AA）
+   2. tokens/scale.css           間距、圓角、字級、🔴 行數 token（--cs-lines-*）
+   3. components/layout.css      基礎元素與版面
+   4. components/truncate.css    🔴 本份識別度：三種截斷處置，機制只寫一次
+   5. components/components.css  元件只宣告內容角色（--lines），不寫數字
+   ══════════════════════════════════════════════════════════════ */
+
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("components/truncate.css");
+@import url("components/components.css");

@@ -1,0 +1,149 @@
+/* ══════════════════════════════════════════════════════════════
+   Rim Cut — 元件
+   🔴 本檔 0 條 mask、0 個 ::before 環 —— 要環就在 markup 加 .rc-rim（＋修飾類），
+      元件只在需要時改 token（--rc-rim-*／--rc-host-bw），不重寫遮罩。
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--rc-bg); }
+body {
+  margin: 0; background: var(--rc-bg); color: var(--rc-text);
+  font-family: var(--rc-font); font-size: 16px; line-height: 1.5; letter-spacing: var(--rc-track);
+  -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--rc-focus); outline-offset: 2px; }
+.rc-wrap { max-width: 1204px; margin-inline: auto; padding-inline: var(--rc-s-3); }
+.rc-mono { font-family: var(--rc-mono); font-size: .875em; }
+
+/* ── 頁首 ── */
+.rc-head { display: flex; align-items: center; gap: var(--rc-s-4); padding-block: var(--rc-s-2-5); }
+.rc-logo { display: inline-flex; align-items: center; gap: var(--rc-s-1); font-weight: 600; text-decoration: none; }
+.rc-logo__mark { inline-size: 24px; block-size: 24px; border-radius: var(--rc-r-sm); background: var(--rc-accent); }
+.rc-nav { display: flex; gap: var(--rc-s-3); margin-inline-start: auto; font-size: 14px; }
+.rc-nav a { color: var(--rc-muted); text-decoration: none; }
+.rc-nav a:hover { color: var(--rc-text); }
+
+/* ── 按鈕（原站 Download：#E6E6E6 底、4 層陰影含內陰影） ── */
+.rc-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--rc-s-1);
+  --rc-host-bw: 1px;   /* 宿主有框 ⇒ 環要往外蓋到框上（ghost 鈕帶 .rc-rim；不宣告的話環縮在框內 1px —— 主張 R3b／R2c 抓到） */
+  padding: 7px 11px; border: var(--rc-host-bw) solid transparent; border-radius: var(--rc-r-normal);   /* 透明框：forced-colors 下變成可見的框；padding 少 1px 補回原站 8px 12px */
+  background: var(--rc-action); color: var(--rc-on-action);
+  font: 500 14px/1.2 var(--rc-font); letter-spacing: var(--rc-track); text-decoration: none; cursor: pointer;
+  box-shadow: var(--rc-shadow-action);
+  transition: background-color .2s, box-shadow .2s ease-in-out;
+}
+.rc-btn:hover { background: #fff; }
+.rc-btn--ghost { background: transparent; color: var(--rc-text); box-shadow: none; }
+.rc-btn--ghost:hover { background: var(--rc-tile-hover); }
+
+/* ── 公告膠囊（原站「Introducing Raycast MCP」：#130D0E 膠囊） ── */
+.rc-pill {
+  display: inline-flex; align-items: center; gap: var(--rc-s-1);
+  padding: 4px 12px; border-radius: var(--rc-r-full); background: var(--rc-pill);
+  color: var(--rc-text); font-size: 14px; font-weight: 500; text-decoration: none;
+}
+.rc-pill__dot { inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--rc-accent); }
+
+/* ── Hero ── */
+.rc-hero { display: grid; justify-items: center; gap: var(--rc-s-3); padding-block: var(--rc-s-8) var(--rc-s-6); text-align: center; }
+.rc-h1 { margin: 0; font-size: 64px; font-weight: 600; line-height: 1; letter-spacing: -1.28px; text-wrap: balance; }
+.rc-lede { margin: 0; max-inline-size: 36ch; color: var(--rc-muted); font-size: 18px; }
+.rc-cta { display: flex; flex-wrap: wrap; gap: var(--rc-s-1-5); justify-content: center; }
+
+/* ── 命令面板（原站 .surface：macOS 玻璃面板，環＝--rc-rim-edge） ── */
+.rc-surface {
+  border-radius: var(--rc-r-panel);
+  background: var(--rc-panel);
+  box-shadow: var(--rc-shadow-panel);
+  max-inline-size: 760px; margin-inline: auto; overflow: hidden;
+}
+.rc-surface__search { display: flex; align-items: center; gap: var(--rc-s-1-5); padding: var(--rc-s-2) var(--rc-s-2-5); border-block-end: 1px solid var(--rc-line); color: var(--rc-muted); font-size: 18px; }
+.rc-surface__list { list-style: none; margin: 0; padding: var(--rc-s-1); }
+.rc-cmd { display: flex; align-items: center; gap: var(--rc-s-1-5); padding: 10px var(--rc-s-1-5); border-radius: var(--rc-r-md); font-size: 13px; }   /* 原站命令列 13px／400 */
+.rc-cmd__icon { inline-size: 20px; block-size: 20px; border-radius: var(--rc-r-xs); background: var(--rc-grey-400); flex: none; }
+.rc-cmd__meta { margin-inline-start: auto; color: var(--rc-faint); font-size: 13px; }
+/* 選中那一列：原站 .selectedBackdrop 底是徑向漸層＋上亮下消失的環（opacity .09） */
+.rc-cmd[aria-selected="true"] { background: radial-gradient(51.07% 92.4% at 51% 7.61%, #5a5a5a 0%, #1a1a1a 100%); }
+.rc-cmd[aria-selected="true"] .rc-cmd__meta { color: var(--rc-muted); }
+.rc-surface__foot { display: flex; justify-content: space-between; padding: var(--rc-s-1-5) var(--rc-s-2-5); border-block-start: 1px solid var(--rc-line); color: var(--rc-muted); font-size: 13px; }
+.rc-kbd { display: inline-block; min-inline-size: 20px; padding: 0 6px; border-radius: var(--rc-r-xs); background: var(--rc-grey-500); color: var(--rc-grey-100); font: 500 12px/20px var(--rc-font); text-align: center; }
+
+/* ── 區塊 ── */
+.rc-section { padding-block: var(--rc-s-10) 0; }
+.rc-h2 { margin: 0 0 var(--rc-s-1); font-size: 40px; font-weight: 600; line-height: 1.1; letter-spacing: -.4px; }
+.rc-sub { margin: 0 0 var(--rc-s-5); color: var(--rc-muted); font-size: 18px; max-inline-size: 52ch; }
+
+/* ── 分段切換（原站 .activeBackdrop：選中那一格的底，環 opacity .2） ── */
+.rc-seg { display: inline-flex; gap: 2px; padding: 4px; border-radius: 36px; background: var(--rc-tile); }
+.rc-seg [role="tab"] {
+  --rc-host-bw: 1px;
+  padding: 7px 15px; border: var(--rc-host-bw) solid transparent; border-radius: 32px; background: transparent;
+  color: var(--rc-muted); font: 500 14px/1.2 var(--rc-font); cursor: pointer;
+}
+.rc-seg [role="tab"][aria-selected="true"] { background: rgba(var(--rc-ink-rgb), .1); color: var(--rc-text); }
+.rc-seg-panel { margin-block-start: var(--rc-s-3); color: var(--rc-muted); }
+
+/* ── 特色卡（原站 .card：底 .02、環 --rc-rim-diag 常駐、圓角 30／窄層 20） ── */
+.rc-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--rc-s-2); }
+.rc-card { padding: var(--rc-s-3); border-radius: var(--rc-r-card); background: var(--rc-card); overflow: hidden; }
+.rc-card__icon { inline-size: 40px; block-size: 40px; border-radius: var(--rc-r-md); background: var(--rc-grey-600); margin-block-end: var(--rc-s-2); }
+.rc-card h3 { margin: 0 0 var(--rc-s-1); font-size: 20px; font-weight: 500; }
+.rc-card p { margin: 0; color: var(--rc-muted); font-size: 15px; }
+.rc-card--wide { grid-column: span 2; }
+
+/* ── 故事格（原站 .story／.templateCard：平時 1px 實心框，hover 框變透明、漸層環淡入、底變亮） ── */
+.rc-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--rc-s-2); }
+.rc-tile {
+  --rc-host-bw: var(--rc-rim-w);   /* 宿主有實心框 ⇒ 環往外蓋到框上 */
+  display: flex; flex-direction: column; gap: var(--rc-s-1-5); justify-content: flex-end;
+  min-block-size: 200px; padding: var(--rc-s-2-5);
+  border: var(--rc-rim-w) solid var(--rc-line); border-radius: var(--rc-r-normal);
+  background: var(--rc-tile); color: var(--rc-text); text-decoration: none;
+  font-size: 14px; font-weight: 500;
+  transition: background-color .3s ease-in-out, border-color .3s ease-in-out, transform .1s ease-in-out;
+}
+.rc-tile:hover, .rc-tile:focus-visible { background: var(--rc-tile-hover); border-color: transparent; }
+.rc-tile:active { transform: scale(.98); }   /* 原站 .cardWrapper:has(:active) 與內文連結 :active 都是 scale(.98) */
+@media (prefers-reduced-motion: reduce) { .rc-tile:active { transform: none; } }
+.rc-tile__who { color: var(--rc-muted); font-weight: 400; }
+.rc-tile__face { inline-size: 48px; block-size: 48px; border-radius: 50%; background: var(--rc-grey-400); margin-block-end: auto; }
+
+/* ── 環寬示範：同一條遮罩，只換 --rc-rim-w ── */
+.rc-widths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--rc-s-2); }
+.rc-width { display: grid; place-items: center; min-block-size: 120px; border-radius: var(--rc-r-xl); background: var(--rc-card); color: var(--rc-muted); font-size: 13px; }
+.rc-width--1 { --rc-rim-w: 1px; }
+.rc-width--2 { --rc-rim-w: 2px; }
+.rc-width--4 { --rc-rim-w: 4px; }
+.rc-width--8 { --rc-rim-w: 8px; border-radius: var(--rc-r-card); }
+.rc-width--accent { --rc-rim-paint: linear-gradient(135deg, var(--rc-accent), rgba(255, 99, 99, 0) 60%); }
+
+/* ── 淡出視覺（原站 .visual：兩條淡出取交集，右側與下方同時消失） ── */
+.rc-visual { block-size: 320px; overflow: hidden; border-radius: var(--rc-r-xl); }
+.rc-chat { display: grid; gap: var(--rc-s-1-5); padding: var(--rc-s-3); inline-size: 650px; max-inline-size: 100%; }
+.rc-bubble { padding: var(--rc-s-1-5) var(--rc-s-2); border-radius: var(--rc-r-lg); background: var(--rc-grey-600); font-size: 14px; inline-size: fit-content; max-inline-size: 90%; }
+.rc-bubble--me { justify-self: end; background: var(--rc-grey-500); }
+
+/* ── Token 表 ── */
+.rc-table { inline-size: 100%; min-inline-size: 560px; border-collapse: collapse; font-size: 14px; }   /* 窄層橫向捲動，不把 token 名擠成三行（看圖第二意見）*/
+.rc-table th, .rc-table td { padding: 10px 12px; border-block-end: 1px solid var(--rc-line); text-align: start; vertical-align: top; }
+.rc-table th { color: var(--rc-muted); font-weight: 500; }
+.rc-table code { font-family: var(--rc-mono); font-size: 13px; overflow-wrap: anywhere; }
+.rc-scroll { overflow-x: auto; }
+
+/* ── 頁尾 ── */
+.rc-foot { margin-block-start: var(--rc-s-10); padding-block: var(--rc-s-4); border-block-start: 1px solid var(--rc-line); color: var(--rc-muted); font-size: 14px; }
+.rc-foot a { color: var(--rc-muted); }
+
+/* ── 窄層（原站 .card 窄層 --card-padding 15px／--card-radius 20px） ── */
+@media (max-width: 760px) {
+  .rc-nav { display: none; }
+  .rc-h1 { font-size: 40px; letter-spacing: -.8px; }
+  .rc-h2 { font-size: 30px; }
+  .rc-cards { grid-template-columns: minmax(0, 1fr); }
+  .rc-card { --rc-r-card: 20px; padding: 15px; }
+  .rc-card--wide { grid-column: auto; }
+  .rc-widths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rc-surface__foot span:last-child { display: none; }
+  .rc-section { padding-block-start: var(--rc-s-6); }
+}

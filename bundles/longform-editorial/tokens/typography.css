@@ -1,0 +1,126 @@
+/* ==========================================================
+   Longform Editorial — Typography
+
+   ⚠ 內文 20px 是這套系統的核心決定。
+
+     比一般網站大 25%。配合 1.6 行高、40rem 行寬，
+     一行約 65-75 字元 —— 那是印刷排版累積出來的
+     閱讀舒適區。
+
+     ⚠⚠ 不要為了「一屏塞更多內容」把它改回 16px。
+        一旦改了，這套系統就只是「用了襯線字的普通部落格」。
+   ========================================================== */
+
+:root {
+  /* ---------- 字級 ---------- */
+  --text-display: 44px;   /* Hero 標題 */
+  --text-h1:      36px;
+  --text-h2:      28px;
+  --text-h3:      24px;
+  --text-body:    20px;   /* ← 核心數字 */
+  --text-small:   16px;
+  --text-xs:      14px;
+
+  /* ---------- 行高 ----------
+     字級越大，行高比值越小 */
+  --leading-display: 1.15;
+  --leading-heading: 1.2;
+  --leading-body:    1.6;   /* ← 內文的呼吸空間 */
+  --leading-tight:   1.45;
+
+  /* ---------- 行寬 ----------
+     40rem ≈ 68 字元。超過 75 字元眼睛回行會找不到位置 */
+  --measure: 40rem;
+  --measure-wide: 52rem;
+}
+
+/* ==========================================================
+   標題：字重 400，不用粗體
+   ========================================================== */
+
+.le-display,
+.le-h1, .le-h2, .le-h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;              /* ⚠ 襯線字用 700 會顯得笨重 */
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.le-display { font-size: var(--text-display); line-height: var(--leading-display); }
+.le-h1      { font-size: var(--text-h1);      line-height: var(--leading-display); }
+.le-h2      { font-size: var(--text-h2);      line-height: var(--leading-heading); }
+.le-h3      { font-size: var(--text-h3);      line-height: var(--leading-heading); }
+
+/* ==========================================================
+   內文
+   ========================================================== */
+
+.le-prose {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-ink);
+  max-width: var(--measure);
+}
+
+.le-prose p { margin: 0 0 24px; }
+.le-prose p:last-child { margin-bottom: 0; }
+
+.le-prose a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.le-prose a:hover { color: var(--color-link-hover); }
+
+.le-prose h2 { font-size: var(--text-h2); margin: 48px 0 16px; }
+.le-prose h3 { font-size: var(--text-h3); margin: 36px 0 12px; }
+
+.le-prose blockquote {
+  margin: 32px 0;
+  padding-left: 24px;
+  border-left: 3px solid var(--color-primary);
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+
+/* ==========================================================
+   導讀（dek）：斜體，這是識別點
+
+   ⚠ 導讀不換字體、只換字style。
+      用無襯線做導讀會讓它看起來像「附註」，
+      但它其實是文章的一部分。
+   ========================================================== */
+
+.le-dek {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+
+.le-byline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-small);
+  color: var(--color-ink-dim);
+}
+
+/* ==========================================================
+   介面文字：無襯線
+   ========================================================== */
+
+.le-label {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  letter-spacing: 0.02em;
+  color: var(--color-ink-dim);
+}
+
+.le-mono {
+  font-family: var(--font-mono);
+  font-size: 15px;
+}

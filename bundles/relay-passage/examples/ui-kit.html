@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay Passage — 元件</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<a class="rp-skip" href="#main">跳至內容</a>
+
+<header class="rp-header">
+  <div class="rp-header-left">
+    <a class="rp-brand" href="./home.html">Relay&nbsp;Passage</a>
+  </div>
+  <div class="rp-header-right">
+    <input class="rp-search" type="search" placeholder="搜尋…" aria-label="搜尋">
+    <nav class="rp-nav" aria-label="主導覽">
+      <a href="./home.html">首頁</a>
+      <a href="./article.html">文章</a>
+      <a href="./ui-kit.html">元件</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="rp-page">
+
+  <h1>元件</h1>
+
+  <p>
+    ⚠ 這個站的元件很少，而且是<strong>查證過的少</strong>：
+    實測全站可見互動元素只有三個，其中只有一個長得像按鈕。
+    這是個人網站，主要互動是連結不是按鈕 ——
+    所以這裡沒有 primary / secondary / ghost 三階按鈕，因為原站沒有。
+  </p>
+
+  <h2 class="rp-section-title">色票</h2>
+
+  <p>
+    第一層是 16 個具名顏料，第二層是角色對映。
+    深色主題<strong>只換角色的指向，一個顏料都不改</strong>。
+  </p>
+
+  <div class="rp-panel-thick">
+    <p><strong>顏料（深淺兩個主題共用）</strong></p>
+    <p style="font-family: var(--rp-font-code);">
+      khaki #D2C8AC　offwhite #F8F8F2　beige #DED4CC　tan #C0AB92<br>
+      lightrose #F3E8E5　peach #ECD2C5　peach-bg #FFF6F5<br>
+      lightbrown #9F8A6F　midbrown #685844<br>
+      gunmetal #2F3834　darkgunmetal #151C19<br>
+      teal #8FB6B0　forest #5D755A　darkforest #40533E<br>
+      dimgreengray #464F4E　deeppink #C61F72
+    </p>
+  </div>
+
+  <div class="rp-panel-double">
+    <p><strong>兩個被改過亮度的（色相與彩度沒動）</strong></p>
+    <p>
+      淺色主題的程式碼色 <code>--forest</code> 在頁面底上是 4.75（合格），
+      但在卡片底 #F3E8E5 上只有 4.21 —— 而程式碼多半就在卡片裡。
+      解出 <code>oklch(0.519 0.0501 141.94)</code> → 4.51 / 5.09。
+    </p>
+    <p>
+      深色主題的連結色 <code>--teal</code> 在頁面底上是 7.83，
+      在卡片底 #40533E 上只有 3.76。
+      解出 <code>oklch(0.798 0.0428 184.79)</code> → 4.50 / 4.57 / 6.55 / 9.38。
+    </p>
+    <p>
+      可重跑：<code>python3 scripts/_rp-contrast.py</code>（量）、
+      <code>python3 scripts/_rp-solve.py</code>（解）。
+    </p>
+  </div>
+
+  <h2 class="rp-section-title">主題切換</h2>
+
+  <p>
+    雙主題有<strong>兩條腿</strong>：<code>@media (prefers-color-scheme)</code>
+    跟隨作業系統，<code>:root[data-theme]</code> 讓使用者在站內覆寫。
+    🔴 後者能推翻前者是靠<strong>特異性</strong>不是書寫順序 ——
+    淺色角色掛在 <code>:root, :root[data-theme="light"]</code>（0,2,0），
+    而深色那條在 <code>@media</code> 裡只是 <code>:root</code>（0,1,0）。
+  </p>
+
+  <p>
+    ⚠ 只寫 <code>color-scheme: light</code> 是不夠的：那只會換捲軸與表單控制項，
+    角色變數停在深色，畫面幾乎沒變化<strong>而且不報錯</strong>。
+    （第一版就是這樣寫的，靠 <code>scripts/_rp-theme-switch-check.mjs</code>
+    的第三格才抓到。）
+  </p>
+
+  <p>
+    <button class="rp-button" type="button"
+            onclick="RelayPassage.theme.toggle()">切換深／淺色</button>　
+    <button class="rp-button" type="button"
+            onclick="RelayPassage.theme.reset()">清除記憶（回到跟隨系統）</button>
+  </p>
+
+  <h2 class="rp-section-title">按鈕（只有一種）</h2>
+
+  <p>
+    實測 <code>a.sign-up-btn</code>：深底白字、直角、padding 8px，
+    <code>transition: color 0.2s</code> —— <strong>只過渡顏色，不動位置</strong>。
+    這個站的按鈕不會動、不會變底色，只有文字顏色淡一下。
+  </p>
+
+  <p>
+    <a class="rp-button" href="./home.html">回首頁</a>　
+    <button class="rp-button" type="button">按鈕元素</button>
+  </p>
+
+  <h2 class="rp-section-title">搜尋框（唯一的 pill）</h2>
+
+  <p>
+    全站唯一的圓角元件，半徑 100px。
+    寬度用 <code>clamp(10ch, 100%, 20ch)</code> —— 它要容納的是文字，
+    所以尺標是字元寬不是 px。
+  </p>
+
+  <p><input class="rp-search" type="search" placeholder="搜尋…" aria-label="搜尋示範"></p>
+
+  <h2 class="rp-section-title">標籤</h2>
+
+  <p>
+    <span class="rp-tag">view-transitioned</span>
+    <span class="rp-tag">container-query</span>
+    <span class="rp-tag">two-leg-theming</span>
+  </p>
+
+  <h2 class="rp-section-title">文章卡</h2>
+
+  <p>
+    實測 525×193、底色 <code>--card-bg</code>、
+    <strong>圓角 0、無邊框、無陰影、padding 0</strong>。
+    它的「卡片感」完全來自底色與網格 —— 加圓角或陰影會讓它變成別的東西。
+  </p>
+
+  <p>
+    縮圖欄寬是<strong>算出來的</strong>：
+    <code>calc(3/2 * var(--rp-fig-size))</code>。
+    縮圖 3:2，所以欄寬 = 高 × 1.5，改一個數字整排一起對齊。
+  </p>
+
+  <ul class="rp-card-list">
+    <li>
+      <a class="rp-card" href="./article.html" data-rp-slug="ui-kit-sample">
+        <figure class="rp-card-figure">
+          <img src="../assets/demo-thumb-2.svg" alt="">
+        </figure>
+        <div class="rp-card-body">
+          <time class="rp-card-date" datetime="2026-09-26">2026 年 9 月 26 日</time>
+          <h3 class="rp-card-headline">卡片也是跨頁接力的起點</h3>
+          <p class="rp-card-summary">
+            點它會連到內頁，但這張卡片的 slug 與內頁不同 ——
+            所以它會走一般換頁。這正是「只有一邊有名字」的示範。
+          </p>
+        </div>
+      </a>
+    </li>
+  </ul>
+
+  <h2 class="rp-section-title">程式碼區塊</h2>
+
+  <p>
+    ⚠ 原站的語法高亮是 Astro（Shiki）產生的 11 個
+    <code>--astro-code-*</code> 變數 —— 那是<strong>建置工具的產物</strong>，
+    不是這個站的設計決策，所以本 bundle 不收它們。
+    這裡只保留原站自己定義的 <code>--code-color</code> 與 <code>--code-border</code>。
+  </p>
+
+  <pre><code>.rp-card {
+  display: grid;
+  grid-template-columns: calc(3 / 2 * var(--rp-fig-size)) 1fr;
+  align-items: center;
+  background-color: var(--rp-card-bg);
+  border-radius: 0;   /* 直角是主張，不是省略 */
+}</code></pre>
+
+  <h2 class="rp-section-title">導覽連結</h2>
+
+  <p>
+    底線是<strong>長出來的</strong>而不是淡入的：
+    <code>::before</code> 從 <code>scaleX(0)</code> 到 <code>scaleX(1)</code>，
+    <code>transform-origin: left</code> 決定它從哪一端長。
+    把滑鼠移到上面的導覽看看。
+  </p>
+
+  <h2 class="rp-section-title">厚邊框</h2>
+
+  <div class="rp-panel-thick">
+    <p>10px 實線（原站 <code>.events</code>）</p>
+  </div>
+
+  <div class="rp-panel-double">
+    <p>4px double（原站 <code>.newsletter</code>）——
+    只畫出兩條 1px 線加間隙，是刻意的細節。</p>
+  </div>
+
+</main>
+
+<footer class="rp-footer">
+  <p>Relay Passage — 拆解自 una.im，擷取 2026-09-26</p>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

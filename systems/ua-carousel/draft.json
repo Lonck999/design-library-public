@@ -1,0 +1,457 @@
+{
+  "slug": "ua-carousel",
+  "source": {
+    "url": "https://api.example.com/carousel/horizontal/cards/",
+    "title": "Carousel Gallery",
+    "capturedAt": "2026-10-04T19:04:13.255Z",
+    "style": "ua-generated-ui",
+    "note": "chrome.dev/carousel 官方 CSS carousel 展示庫（horizontal/cards）。選它是因為 ua-generated-ui 的六個特徵有五個在第一方 grid.css 實測到：::scroll-button() 由瀏覽器依溢出生成、其 :disabled 由 UA 算、::scroll-marker/scroll-marker-group、@container scroll-state(snapped)、:target-current、anchor-name/position-anchor。"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-10-04T19:07:45.319Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "dark",
+    "pageBackground": "#212529",
+    "pageBackgroundFrom": "html",
+    "pageBackgroundImage": "none",
+    "pageInk": "#F1F3F5",
+    "bodyContrast": 13.87
+  },
+  "palette": [
+    {
+      "hex": "#343A40",
+      "hsl": {
+        "h": 210,
+        "s": 10.3,
+        "l": 22.7
+      },
+      "usedAs": [
+        "card-bg",
+        "background",
+        "border"
+      ],
+      "weight": 1764,
+      "contrastOnPageBg": 1.34,
+      "isNeutral": true
+    },
+    {
+      "hex": "#91A7FF",
+      "hsl": {
+        "h": 228,
+        "s": 100,
+        "l": 78.4
+      },
+      "usedAs": [
+        "text",
+        "border",
+        "button-text"
+      ],
+      "weight": 535,
+      "contrastOnPageBg": 6.74,
+      "isNeutral": false
+    },
+    {
+      "hex": "#663399",
+      "hsl": {
+        "h": 270,
+        "s": 50,
+        "l": 40
+      },
+      "usedAs": [
+        "button-bg"
+      ],
+      "weight": 300,
+      "contrastOnPageBg": 1.84,
+      "isNeutral": false
+    },
+    {
+      "hex": "#CED4DA",
+      "hsl": {
+        "h": 210,
+        "s": 14,
+        "l": 83.1
+      },
+      "usedAs": [
+        "text",
+        "button-text"
+      ],
+      "weight": 290,
+      "contrastOnPageBg": 10.32,
+      "isNeutral": false
+    },
+    {
+      "hex": "#1C2024",
+      "hsl": {
+        "h": 210,
+        "s": 12.5,
+        "l": 12.5
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 272,
+      "contrastOnPageBg": 1.06,
+      "isNeutral": false
+    },
+    {
+      "hex": "#F1F3F5",
+      "hsl": {
+        "h": 210,
+        "s": 16.7,
+        "l": 95.3
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 120,
+      "contrastOnPageBg": 13.87,
+      "isNeutral": false
+    },
+    {
+      "hex": "#F8F9FA",
+      "hsl": {
+        "h": 210,
+        "s": 16.7,
+        "l": 97.6
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 50,
+      "contrastOnPageBg": 14.63,
+      "isNeutral": false
+    },
+    {
+      "hex": "#212529",
+      "hsl": {
+        "h": 210,
+        "s": 10.8,
+        "l": 14.5
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 5,
+      "contrastOnPageBg": 1,
+      "isNeutral": true
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#663399",
+      "hsl": {
+        "h": 270,
+        "s": 50,
+        "l": 40
+      },
+      "usedAs": [
+        "button-bg"
+      ]
+    },
+    {
+      "hex": "#91A7FF",
+      "hsl": {
+        "h": 228,
+        "s": 100,
+        "l": 78.4
+      },
+      "usedAs": [
+        "text",
+        "border",
+        "button-text"
+      ]
+    },
+    {
+      "hex": "#1C2024",
+      "hsl": {
+        "h": 210,
+        "s": 12.5,
+        "l": 12.5
+      },
+      "usedAs": [
+        "background"
+      ]
+    },
+    {
+      "hex": "#CED4DA",
+      "hsl": {
+        "h": 210,
+        "s": 14,
+        "l": 83.1
+      },
+      "usedAs": [
+        "text",
+        "button-text"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif",
+    "monoStack": null,
+    "allStacks": [
+      {
+        "stack": "system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif",
+        "count": 58
+      }
+    ],
+    "elements": {
+      "h1": {
+        "fontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "900",
+        "lineHeight": "30px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.25
+      },
+      "h2": {
+        "fontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "900",
+        "lineHeight": "50px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.25
+      },
+      "p": {
+        "fontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif",
+        "fontSize": "17.6px",
+        "fontWeight": "400",
+        "lineHeight": "26.4px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "a": {
+        "fontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "900",
+        "lineHeight": "30px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.25
+      },
+      "li": {
+        "fontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif",
+        "fontSize": "17.6px",
+        "fontWeight": "400",
+        "lineHeight": "26.4px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      },
+      "body": {
+        "fontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.5
+      }
+    }
+  },
+  "spacing": {
+    "base": 4,
+    "baseConfidence": 0.92,
+    "steps": [
+      4,
+      8,
+      16,
+      24,
+      45,
+      64,
+      135
+    ],
+    "sampleCount": 7,
+    "sampleWeight": 76,
+    "measured": true,
+    "containerMaxWidth": 1138
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 0.98,
+    "steps": [
+      0,
+      5,
+      16
+    ],
+    "sampleCount": 3,
+    "sampleWeight": 134,
+    "measured": true,
+    "hasPill": true,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "CSS Logo A purple square with roun",
+        "backgroundColor": "#663399",
+        "backgroundImage": null,
+        "textColor": "#91A7FF",
+        "borderRadius": "svg-shape",
+        "padding": "0px 0px 0px 0px",
+        "fontSize": "24px",
+        "fontWeight": "900",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 3.67,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Pages  Spec's Choice",
+        "backgroundColor": null,
+        "backgroundImage": null,
+        "textColor": "#CED4DA",
+        "borderRadius": "5px",
+        "padding": "1px 3px 1px 3px",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid color(srgb 0.568627 0.654902 1 / 0.5)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 10.32,
+        "contrastBasis": "page-background"
+      }
+    ],
+    "cards": [
+      {
+        "backgroundColor": "#343A40",
+        "backgroundImage": null,
+        "borderRadius": "16px",
+        "border": null,
+        "boxShadow": "rgba(3, 4, 7, 0.13) 0px 3px 5px -2px, rgba(3, 4, 7, 0.15) 0px 7px 14px -5px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#343A40",
+        "backgroundImage": null,
+        "borderRadius": "16px",
+        "border": null,
+        "boxShadow": "rgba(3, 4, 7, 0.13) 0px 3px 5px -2px, rgba(3, 4, 7, 0.15) 0px 7px 14px -5px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#343A40",
+        "backgroundImage": null,
+        "borderRadius": "16px",
+        "border": null,
+        "boxShadow": "rgba(3, 4, 7, 0.13) 0px 3px 5px -2px, rgba(3, 4, 7, 0.15) 0px 7px 14px -5px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#343A40",
+        "backgroundImage": null,
+        "borderRadius": "16px",
+        "border": null,
+        "boxShadow": "rgba(3, 4, 7, 0.13) 0px 3px 5px -2px, rgba(3, 4, 7, 0.15) 0px 7px 14px -5px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#343A40",
+        "backgroundImage": null,
+        "borderRadius": "16px",
+        "border": null,
+        "boxShadow": "rgba(3, 4, 7, 0.13) 0px 3px 5px -2px, rgba(3, 4, 7, 0.15) 0px 7px 14px -5px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      }
+    ]
+  },
+  "signature": {
+    "notes": [
+      "原站有 21 組自訂 CSS 動畫（fade-in, fade-in-bloom, fade-out, fade-out-bloom, scale-up, scale-down, slide-out-up, slide-out-down, slide-out-right, slide-out-left, slide-in-up, slide-in-down, slide-in-right, slide-in-left, shake-x, shake-y, shake-z, blink, float, scale-in-and-out, offscreen-inert）——可完整複製，務必寫進特徵 CSS",
+      "原站有 prefers-reduced-motion 支援，複製時一併保留",
+      "存在全圓角（pill）元件"
+    ],
+    "css": {
+      "shadows": [
+        "rgba(3, 4, 7, 0.19) 0px 1px 2px -1px",
+        "rgba(3, 4, 7, 0.13) 0px 3px 5px -2px, rgba(3, 4, 7, 0.15) 0px 7px 14px -5px"
+      ],
+      "transitions": [
+        "transform, opacity | 0.3s, 0.3s | cubic-bezier(0.25, 0, 0.3, 1), cubic-bezier(0.25, 0, 0.3, 1)"
+      ],
+      "keyframes": [
+        {
+          "name": "fade-in",
+          "css": "@keyframes fade-in { \n  100% { opacity: 1; }\n}"
+        },
+        {
+          "name": "fade-in-bloom",
+          "css": "@keyframes fade-in-bloom { \n  0% { filter: brightness(1) blur(20px); opacity: 0; }\n  10% { filter: brightness(2) blur(10px); opacity: 1; }\n  100% { filter: brightness(1) blur(0px); opacity: 1; }\n}"
+        },
+        {
+          "name": "fade-out",
+          "css": "@keyframes fade-out { \n  100% { opacity: 0; }\n}"
+        },
+        {
+          "name": "fade-out-bloom",
+          "css": "@keyframes fade-out-bloom { \n  100% { filter: brightness(1) blur(20px); opacity: 0; }\n  10% { filter: brightness(2) blur(10px); opacity: 1; }\n  0% { filter: brightness(1) blur(0px); opacity: 1; }\n}"
+        },
+        {
+          "name": "scale-up",
+          "css": "@keyframes scale-up { \n  100% { transform: scale(1.25); }\n}"
+        },
+        {
+          "name": "scale-down",
+          "css": "@keyframes scale-down { \n  100% { transform: scale(0.75); }\n}"
+        },
+        {
+          "name": "slide-out-up",
+          "css": "@keyframes slide-out-up { \n  100% { transform: translateY(-100%); }\n}"
+        },
+        {
+          "name": "slide-out-down",
+          "css": "@keyframes slide-out-down { \n  100% { transform: translateY(100%); }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": ":where(.carousel--offscreen-inert) &",
+          "animation": "offscreen-inert"
+        },
+        {
+          "selector": ":where(.carousel--unsnapped-inert) &",
+          "animation": "offscreen-inert"
+        },
+        {
+          "selector": "&::scroll-marker",
+          "animation": "scale-in-and-out"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 21,
+      "frameworkKeyframes": 4,
+      "jsLibs": [],
+      "svgCount": 1,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 0,
+    "colorVars": {}
+  },
+  "warnings": [
+    "1 個按鈕文字對比低於 WCAG AA 4.5:1"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

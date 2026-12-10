@@ -1,0 +1,96 @@
+/* Tategaki Column — 尺標
+ * 拆解自 www.iwanami.co.jp（擷取 2026-09-28）
+ *
+ * 🔴 根字級是 10px（實測 `html { font-size: 10px }`），
+ *    body 是 1.6em = 16px（實測）。所以原站的 3rem = 30px，
+ *    不是 48px。⚠ 看到 rem 不要用 16px 換算 —— 這一站會差 1.6 倍。
+ *    本 bundle 的 token 一律存**實測 px 換算後的 rem（以 16px 為根）**
+ *    或直接存 px，並在每一項註明來源，避免二次換算出錯。
+ */
+
+:root {
+  /* ── 字級（draft.json 的 typography.elements，全部是 computed 實測）──
+     h2 30px / h3 20px / p 20px / a 16px / li 14px / body 16px */
+  --tc-text-3xl: 30px;   /* 實測 h2：直排區塊標題 */
+  --tc-text-2xl: 24px;   /* 實測 ≤768px 的 h2（2.4rem = 24px） */
+  --tc-text-xl:  20px;   /* 實測 h3 與 p */
+  --tc-text-m:   16px;   /* 實測 body 與 a */
+  --tc-text-s:   14px;   /* 實測 li，也是原站直排副標 1.4rem */
+  --tc-text-xs:  12px;   /* 實測 #webmagazine .head 的日期 1.2rem */
+
+  /* ── 行高 ────────────────────────────────────────────────
+     實測 lineHeightRatio：h2/h3/a/li/body 都是 1.2，p 是 1.4。
+     🔴 但直排要另一套 —— 1.2 在直排會讓行與行貼在一起讀成方陣。
+        日文書籍的直排行距傳統是字身的 1.75~2 倍。
+        本 bundle 取 1.9（加法，原站沒有直排本文只有直排標題）。
+        判準：行距必須 > 1 + 字距，否則字間比行間寬，
+        眼睛會橫著讀過去。字距 0.33em 時 1.9 有明顯餘裕。 */
+  --tc-leading-tight:    1.2;   /* 實測，標題與導覽 */
+  --tc-leading-body:     1.4;   /* 實測 p */
+  --tc-leading-vertical: 1.9;   /* 🔴 加法：直排本文 */
+
+  /* ── 字距（直排的核心尺標）──────────────────────────────
+     實測原站字距分布：1px×9、12px×2、10px×1、15px×1、7px×1、3px×1、2.5px×1。
+     🔴 直排的三個大值全部在標題上：
+          #specialSite/#seriesSite h2  10px @ 30px = 0.33em
+          #webmagazine h2              15px @ 30px = 0.50em
+          ≤768px 橫排時                12px @ 24px = 0.50em
+        換算成 em 存 —— 原站存 px，改字級就得重算。
+        ⚠ 這是換算不是改值：0.33em × 30px = 9.9px ≈ 10px。 */
+  --tc-track-title:    0.33em;  /* 實測 10px @ 30px */
+  --tc-track-title-lg: 0.5em;   /* 實測 15px @ 30px */
+  --tc-track-title-sp: 0.5em;   /* 實測 12px @ 24px（窄螢幕橫排） */
+  --tc-track-body:     0.06em;  /* 實測 1px @ 16px —— 出現 9 次，全站最常見 */
+
+  /* ── 間距 ────────────────────────────────────────────────
+     🔴 extract 判定間距基數【未測得】：最佳候選 5 的整除率僅 0.28。
+        依 G-7 的規矩**不填推測的 base**，只收實測出現過的值。
+        觀測到的尺級（draft.json spacing.steps）：
+          5, 7, 10, 14, 15, 17, 20, 22, 24, 30
+        下面每一項都指名它對應哪個觀測值，沒有插補出來的數字。 */
+  --tc-space-2xs: 5px;    /* 實測 steps[0] */
+  --tc-space-xs:  7px;    /* 實測 steps[1] */
+  --tc-space-s:   10px;   /* 實測 steps[2] */
+  --tc-space-m:   15px;   /* 實測 steps[4]，原站 #webmagazine p 的 margin */
+  --tc-space-l:   20px;   /* 實測 steps[6] */
+  --tc-space-xl:  30px;   /* 實測 steps[9] */
+  /* 🔴 85px / 68px / 71px 是原站直排標題的 padding-top 與 margin-right
+     （_iw-vertical-measure.mjs 第 1 節）。它們不在 steps 裡因為
+     extract 只採樣了 12 個高權重值。這兩個是**給圖標讓位的絕對距離**，
+     不是尺標的一級 —— 收成獨立 token 而不是硬塞進 space 階。 */
+  --tc-space-2xl: 85px;   /* 實測 #specialSite h2 padding-top */
+  --tc-mark-size: 46px;   /* 實測 #webmagazine ::before width 46px
+                             （另兩處是 57px / 53px，取最小者當基準
+                             —— 本 bundle 的標記是方框不是原站 SVG，
+                             方框在同尺寸下視覺重量更重） */
+
+  /* ── 行長 ────────────────────────────────────────────────
+     實測原站 measure 448px（page-patterns.json 的 /magazine）。
+     🔴 但那是**橫排**的行長。直排的行長吃的是垂直方向，
+        單位必須是字身數 —— 日文書籍常見 30~40 字。
+        取 32em：字是方的，32em 就是 32 個字。 */
+  --tc-measure:          448px;  /* 實測，橫排用 */
+  --tc-measure-vertical: 32em;   /* 🔴 加法，直排用 */
+
+  /* ── 圓角 ────────────────────────────────────────────────
+     draft.json 的 rounded 是 null，但 extract 報告列了
+     0, 7, 8, 15, 20, 22 + pill。
+     🔴 這一份**只收 0 與 7px**：
+        直排是書籍排版的語言，紙頁沒有圓角。
+        原站的 15/20/22 與 pill 全部在導覽與搜尋框上（橫排 UI），
+        不是本 bundle 的主題。少收是刻意的，README 有列。 */
+  --tc-radius-none: 0;
+  --tc-radius-base: 7px;  /* 實測，原站搜尋框 border-radius: 7px 0 0 7px */
+
+  /* ── 字族 ────────────────────────────────────────────────
+     實測兩個堆疊（draft.json allStacks）：
+       Inter, "Noto Sans JP", sans-serif   ×236  → 本文與 UI
+       "Noto Serif JP", serif              ×40   → 標題（--subfont）
+     🔴 直排用明體（serif / Noto Serif JP）不是黑體 —— 這是原站的選擇
+        而且是對的：直排的縱向筆畫連續性靠襯線帶，黑體在直排裡
+        字與字會糊成一條。原站把 --subfont 專用於直排標題，照做。
+     ⚠ 字型檔已內嵌在 assets/fonts/（embed-fonts.mjs 產生），
+        不依賴 Google Fonts CDN。 */
+  --tc-font-body:    Inter, 'Noto Sans JP', system-ui, sans-serif;
+  --tc-font-display: 'Noto Serif JP', serif;
+}

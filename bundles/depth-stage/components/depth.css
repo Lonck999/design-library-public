@@ -1,0 +1,87 @@
+/* Depth Stage — 深度層
+ *
+ * 🔴 這是本 bundle 的核心主張，也是它跟 spatial-stage 的分界：
+ *
+ *   spatial-stage（cssbattle）：深度是**持續存在的座標系** ——
+ *     六個 perspective 容器靜止時就在跑，元素長期活在 3D 空間裡。
+ *
+ *   depth-stage（animista）：深度是**入場的那一下** ——
+ *     perspective 只開在「畫面切換的容器」上（主選單 300px、入口 500px），
+ *     元素從 Z 軸外飛進來、就位後就回到平面。
+ *     🔴 舞台感由「底色三階 ＋ 入場方向」共同建立，不是靠持續的透視。
+ *
+ * 實測依據（scripts/_anim-3d-live.mjs，線上量 computed 值）：
+ *   首頁靜止      perspective 容器 3 / preserve-3d 6 / matrix3d 0
+ *   首頁開選單    perspective 容器 4 / preserve-3d 6 / matrix3d 0
+ *   /play 點分類  perspective 容器 3 / preserve-3d 6 / matrix3d 1
+ *   → matrix3d 幾乎恆為 0，證明「平常是平的」；
+ *     perspective 容器在開選單時 3→4，證明它是**為了切換才開的**。
+ *
+ * 原站規則原文（captures/animista/styles.css）：
+ *   body.main-nav-visible .main-nav-wrapper { perspective: 300px; }
+ *   .intro-wrapper .intro { padding: 50px; perspective: 500px; }
+ *   .mobile-wrapper .intro { padding: 30px; perspective: 500px; }
+ */
+
+/* ── 視域容器：只有「會發生切換」的容器才開 ── */
+.ds-stage-near { perspective: 300px; }   /* 主選單：離鏡頭近，透視強 */
+.ds-stage-far  { perspective: 500px; }   /* 入口／主畫面：透視柔和 */
+
+/* 🔴 開了 perspective 的容器，其直接子層才吃得到 3D。
+ * 要讓孫層也共用同一個空間才加 preserve-3d —— 不要無腦加，
+ * 它會讓 overflow/z-index 行為改變。 */
+.ds-stage-near > *,
+.ds-stage-far  > * { transform-style: flat; }
+.ds-depth-group   { transform-style: preserve-3d; }
+
+/* ── 入場：從 Z 軸外進來，就位後回到平面 ──
+ * 依原站 scale-in-* / slide-in-* 家族的實際用法改寫。
+ * 🔴 終點一律 translateZ(0) —— 元素最後是平的，這是本系統的規矩。 */
+@keyframes ds-enter-near {
+  0%   { opacity: 0; transform: translateZ(-180px) scale(0.96); }
+  100% { opacity: 1; transform: translateZ(0) scale(1); }
+}
+@keyframes ds-enter-far {
+  0%   { opacity: 0; transform: translateZ(140px); }
+  100% { opacity: 1; transform: translateZ(0); }
+}
+@keyframes ds-exit-back {
+  0%   { opacity: 1; transform: translateZ(0); }
+  100% { opacity: 0; transform: translateZ(-120px); }
+}
+/* 側向切換：原站 slide-in-left-alt / slide-out-right-alt 的角色 */
+@keyframes ds-slide-in-left  { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes ds-slide-out-right{ from { transform: translateX(0); }    to { transform: translateX(100%); } }
+
+.ds-enter-near  { animation: ds-enter-near  0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+.ds-enter-far   { animation: ds-enter-far   0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+.ds-exit-back   { animation: ds-exit-back   0.2s ease both; }
+.ds-slide-in    { animation: ds-slide-in-left  0.3s ease-out both; }
+.ds-slide-out   { animation: ds-slide-out-right 0.3s ease-out both; }
+
+/* ── 底色三階：深度的主要載體 ──
+ * 🔴 這才是「遠近」平常的表達方式。實測原站陰影只有 4 條且極淺，
+ *    它不是靠投影堆層級的系統。 */
+.ds-layer-far   { background: var(--ds-stage); }
+.ds-layer-mid   { background: var(--ds-surface); }
+.ds-layer-alt   { background: var(--ds-surface-alt); }
+.ds-layer-near  { background: var(--ds-surface-deep); color: var(--ds-on-deep); }
+.ds-layer-near-2{ background: var(--ds-surface-deep-2); color: var(--ds-on-deep); }
+
+/* 需要時才用的極淺投影（原站實測值，不加碼） */
+.ds-raise-sm { box-shadow: var(--ds-shadow-sm); }
+.ds-raise-md { box-shadow: var(--ds-shadow-md); }
+.ds-raise-lg { box-shadow: var(--ds-shadow-lg); }
+
+/* ── 降級 ──
+ * 🔴 關掉動作後，Z 軸位移必須完全消失而不是變慢，
+ *    否則使用者會停在「飛到一半」的狀態。 */
+@media (prefers-reduced-motion: reduce) {
+  .ds-enter-near,
+  .ds-enter-far,
+  .ds-exit-back,
+  .ds-slide-in,
+  .ds-slide-out { animation: none; opacity: 1; transform: none; }
+  .ds-stage-near,
+  .ds-stage-far { perspective: none; }
+}

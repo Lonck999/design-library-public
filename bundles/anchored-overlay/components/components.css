@@ -1,0 +1,133 @@
+/* ============================================================
+   Anchored Overlay — 基礎元件（按鈕、卡片、表單、標籤）
+   拆解自 https://api.example.com/（2026-09-22 擷取）
+
+   這些不是本 bundle 的識別特徵，但浮層需要觸發器與內容，
+   沒有它們就示範不出錨定關係。
+   數值全部取自 captures/primer/computed.json，不是設計出來的。
+   ============================================================ */
+
+.ao-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ao-space-s);
+
+  height: 32px;
+  padding: 0 var(--ao-space-m);
+  box-sizing: border-box;
+
+  background-color: var(--ao-control-bg);
+  color: var(--ao-fg);
+  border: 1px solid var(--ao-border);
+  border-radius: var(--ao-radius-s);
+  box-shadow: var(--ao-shadow-inset);
+
+  font-family: var(--ao-font-sans);
+  font-size: var(--ao-fs-ui);
+  font-weight: var(--ao-fw-ui);
+  line-height: var(--ao-lh-ui);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+
+  /* 原站量到 0.08s cubic-bezier(.65,0,.35,1)，逐屬性列舉不用 all */
+  transition:
+    background-color var(--ao-motion-control) var(--ao-ease-control),
+    border-color var(--ao-motion-control) var(--ao-ease-control),
+    color var(--ao-motion-control) var(--ao-ease-control);
+}
+
+.ao-btn:hover { background-color: var(--ao-control-bg-hover); }
+
+.ao-btn:active {
+  /* 實體按壓感（extract 的 signature 有抓到 hover/active 位移） */
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.ao-btn:focus-visible {
+  outline: 2px solid var(--ao-accent);
+  outline-offset: -1px;
+}
+
+.ao-btn--primary {
+  /* 🔴 填色用 --ao-accent-emphasis 不是 --ao-accent（見 colors.css 的註解）。
+     兩者在淺色模式下相同，深色模式下分岔 —— 用錯只在深色模式壞掉。 */
+  background-color: var(--ao-accent-emphasis);
+  color: #ffffff;
+  border-color: transparent;
+}
+.ao-btn--primary:hover { filter: brightness(.92); }
+
+.ao-btn--icon {
+  width: 32px;
+  padding: 0;
+}
+
+/* ---- 卡片 ---- */
+.ao-card {
+  padding: var(--ao-space-2xl);
+  background-color: var(--ao-bg);
+  color: var(--ao-fg);
+  border: 1px solid var(--ao-border);
+  border-radius: var(--ao-radius-m);
+}
+
+.ao-card--feature {
+  border-radius: var(--ao-radius-xl);
+  padding: var(--ao-space-2xl);
+}
+
+/* ---- 表單 ---- */
+.ao-input {
+  height: 32px;
+  padding: 0 var(--ao-space-m);
+  box-sizing: border-box;
+  width: 100%;
+
+  background-color: var(--ao-bg);
+  color: var(--ao-fg);
+  border: 1px solid var(--ao-border);
+  border-radius: var(--ao-radius-s);
+  box-shadow: var(--ao-shadow-inset);
+
+  font-family: var(--ao-font-sans);
+  font-size: var(--ao-fs-ui);
+}
+
+.ao-input:focus-visible {
+  outline: 2px solid var(--ao-accent);
+  outline-offset: -1px;
+  border-color: var(--ao-accent);
+}
+
+.ao-label {
+  display: block;
+  margin-bottom: var(--ao-space-xs);
+  color: var(--ao-fg);
+  font-family: var(--ao-font-sans);
+  font-size: var(--ao-fs-ui);
+  font-weight: var(--ao-fw-ui);
+}
+
+/* ---- 標籤 ---- */
+.ao-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--ao-space-xs) var(--ao-space-m);
+  background-color: var(--ao-bg-muted);
+  color: var(--ao-fg-muted);
+  border-radius: var(--ao-radius-xl);
+  font-family: var(--ao-font-sans);
+  font-size: var(--ao-fs-small);
+  font-weight: var(--ao-fw-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 連結 ---- */
+.ao-link {
+  color: var(--ao-accent);
+  text-decoration: none;
+}
+.ao-link:hover { text-decoration: underline; }

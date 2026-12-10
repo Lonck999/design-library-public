@@ -1,0 +1,52 @@
+/* ============================================================
+   Layer Cascade — 尺度 token（間距 / 字級 / 行高）
+   拆解自 daisyui.com（2026-09-18）
+
+   間距基數 4px，信心 0.85，樣本 12 個（加權 3306）——
+   **measured: true**，是實際量到的等差尺標，不是推估。
+   原站尺標 [3, 4, 6, 8, 12, 16, 24, 32, 40, 80]。
+   容器最大寬 1360px（實測 containerMaxWidth）。
+
+   ⚠ 3px 那一階不納入尺標：它只出現在少數 border/outline 偏移，
+   不是版面間距。納入會讓 4 的倍數規則失效。
+   ============================================================ */
+
+@layer lc.tokens {
+  :root {
+    /* ---- 間距：4px 基數的等差尺標 ---- */
+    --lc-space-0: 0;
+    --lc-space-1: 0.25rem;   /*  4px */
+    --lc-space-2: 0.5rem;    /*  8px */
+    --lc-space-3: 0.75rem;   /* 12px */
+    --lc-space-4: 1rem;      /* 16px */
+    --lc-space-5: 1.25rem;   /* 20px — 原站 btn-lg 的 padding-inline 實測值 */
+    --lc-space-6: 1.5rem;    /* 24px */
+    --lc-space-8: 2rem;      /* 32px */
+    --lc-space-10: 2.5rem;   /* 40px */
+    --lc-space-20: 5rem;     /* 80px */
+
+    /* ---- 字級（原站實測：h2 72px 最大、body 12-14px）----
+       ⚠ 原站 h1 50.4px 小於 h2 72px —— 那不是錯，
+       是首頁 h1 被當成副標、h2 才是主視覺標語。
+       本 bundle 照語意重排成正常遞減階層，並在 README 註明落差。 */
+    --lc-text-xs: 0.75rem;    /* 12px — 原站 p / button / code */
+    --lc-text-sm: 0.875rem;   /* 14px — 原站 h3 */
+    --lc-text-base: 1rem;     /* 16px */
+    --lc-text-lg: 1.25rem;    /* 20px */
+    --lc-text-xl: 1.5rem;     /* 24px — 原站 a */
+    --lc-text-2xl: 2rem;      /* 32px */
+    --lc-text-3xl: 3.15rem;   /* 50.4px — 原站 h1 實測值 */
+    --lc-text-4xl: 4.5rem;    /* 72px — 原站 h2 實測值（首頁主標語） */
+
+    /* ---- 行高（原站實測比值）---- */
+    --lc-leading-none: 1;      /* h2 72/72 */
+    --lc-leading-tight: 1.1;   /* h1 55.44/50.4 */
+    --lc-leading-snug: 1.33;   /* a 32/24、code 16/12 */
+    --lc-leading-normal: 1.5;  /* h3 21/14、button 18/12 */
+    --lc-leading-relaxed: 1.75;/* p 21/12 */
+
+    /* ---- 版面 ---- */
+    --lc-container: 85rem;     /* 1360px 實測 */
+    --lc-measure: 65ch;
+  }
+}

@@ -1,0 +1,36 @@
+/* ══════════════════════════════════════════════════════════════
+   Dash Hang — 字型
+   原站 ia.net 用自家字型 iA Sans（Day／Night 兩套光學版本，跟著淺深色換）與 iA Serif（註腳內文），
+   從 static.ia.net 載入、沒有公開授權 ⇒ 不收。
+   本份用同一家公司開源的 iA Writer Quattro（SIL OFL 1.1，github.com/iaolo/iA-Fonts，Fontsource 5.3.1 latin 子集，
+   400／700／400 italic），字型檔原封不動，授權全文 assets/fonts/ia-writer-quattro/OFL-iA-Writer-Quattro.txt。
+   ⚠ 「iA Writer」是 Reserved Font Name：不准改檔後沿用這個名字（本份沒改檔）。
+   註腳內文原站是 iA Serif ⇒ 本份不載 serif 網路字型，用系統 serif（--dh-font-note）。
+   🔴 記號懸掛寬度 --dh-hang（tokens/marker.css）是用「這支字型」量出來的；換字型要重量（主張 H1／H2）。
+   ══════════════════════════════════════════════════════════════ */
+@font-face {
+  font-family: "iA Writer Quattro";
+  src: url("../assets/fonts/ia-writer-quattro/ia-writer-quattro-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "iA Writer Quattro";
+  src: url("../assets/fonts/ia-writer-quattro/ia-writer-quattro-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "iA Writer Quattro";
+  src: url("../assets/fonts/ia-writer-quattro/ia-writer-quattro-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --dh-font: "iA Writer Quattro", system-ui, sans-serif;
+  --dh-font-note: ui-serif, Georgia, serif;
+}

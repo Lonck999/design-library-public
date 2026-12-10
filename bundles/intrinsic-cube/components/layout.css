@@ -1,0 +1,247 @@
+/* ============================================================
+   Intrinsic Cube — 版面基元（Every Layout 式組合基元）
+   來源：set.studio，擷取 2026-09-11
+
+   原站的 class 清單就是一份版面基元目錄，實測出現次數：
+     flow ×26  wrapper ×14  cluster ×10  region ×9
+     switcher ×2  sidebar ×3  grid ×3  breakout ×1  repel
+   這不是我歸納的分類，是 page.html 裡數出來的。
+
+   🔴 這一套的核心觀念：
+   **每個基元只做一件版面的事，靠組合（compose）產生版面，
+   不靠斷點切換版面。** 所以整站只有 2 條 @media
+   （probe-responsive.mjs: 2 組 @media、0 個有效斷點），
+   換版工作全交給 flex-wrap、auto-fit、container query。
+
+   ⚠ 選擇器一律只用 class 與屬性，不加元素限定（G-24）：
+      [data-layout="grid"] ✓　div[data-layout="grid"] ✗
+      verify.mjs 的探針頁用 <span> 渲染，加元素限定永遠比對不到。
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   flow —— 相鄰兄弟間距
+   出現 26 次，是全站用最兇的基元。
+   只給「元素之間」間距，不給第一個元素上緣間距，
+   所以任何容器套上 flow 都不會多出開頭的空白。
+   單一 token --ic-flow-space 可就地覆蓋。
+   ------------------------------------------------------------ */
+.ic-flow > * + *,
+[data-layout="flow"] > * + * {
+  margin-block-start: var(--ic-flow-space, 1em);
+}
+
+/* ------------------------------------------------------------
+   wrapper —— 置中 + 左右留白 + 建立容器查詢上下文
+   🔴 原站在這裡寫 `container: hero-wrapper / inline-size`，
+   讓子元素可以問「wrapper 有多寬」而不是「視窗有多寬」。
+   這是整份 bundle 最關鍵的一行。
+   ------------------------------------------------------------ */
+.ic-wrapper,
+[data-layout="wrapper"] {
+  container: ic-wrapper / inline-size;
+  margin-inline: auto;
+  max-width: var(--ic-wrapper-max-width);
+  padding-inline: var(--ic-gutter);
+  position: relative;
+  width: 100%;
+}
+
+/* ------------------------------------------------------------
+   region —— 垂直分段
+   `.region + .region { padding-block-start: 0 }` 是原站的巧思：
+   兩個區塊相鄰時不會累加成雙倍留白。
+   ------------------------------------------------------------ */
+.ic-region,
+[data-layout="region"] {
+  padding-block: var(--ic-region-space);
+}
+.ic-region + .ic-region,
+[data-layout="region"] + [data-layout="region"] {
+  padding-block-start: 0;
+}
+.ic-region[data-flush="all"],
+[data-layout="region"][data-flush="all"] {
+  padding-block: 0;
+}
+
+/* ------------------------------------------------------------
+   cluster —— 一群東西擠在一起、自動換行
+   導覽列、標籤群、按鈕組都用它。沒有任何斷點。
+   ------------------------------------------------------------ */
+.ic-cluster,
+[data-layout="cluster"] {
+  align-items: var(--ic-cluster-align, center);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ic-cluster-gutter, var(--ic-space-s));
+  justify-content: var(--ic-cluster-justify, flex-start);
+}
+
+/* ------------------------------------------------------------
+   repel —— 兩端對齊，空間不足時換行
+   header 的 logo / nav 就是這個。
+   ------------------------------------------------------------ */
+.ic-repel,
+[data-layout="repel"] {
+  align-items: var(--ic-repel-align, center);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ic-gutter);
+  justify-content: var(--ic-repel-justify, space-between);
+}
+.ic-repel[data-nowrap],
+[data-layout="repel"][data-nowrap] { flex-wrap: nowrap; }
+
+/* ------------------------------------------------------------
+   switcher —— 「夠寬就並排、不夠寬就疊起來」
+   🔴 換版點由**內容**決定，不是由視窗決定：
+   flex-basis 決定每個子項想要多寬，擠不下就 wrap。
+   這是 Every Layout 的核心示範。
+   ------------------------------------------------------------ */
+.ic-switcher,
+[data-layout="switcher"] {
+  align-items: var(--ic-switcher-align, flex-start);
+  container: ic-switcher / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ic-gutter);
+}
+.ic-switcher > *,
+[data-layout="switcher"] > * {
+  flex-basis: var(--ic-switcher-basis, 20rem);
+  flex-grow: 1;
+}
+
+/* ------------------------------------------------------------
+   sidebar —— 一側固定意向寬度、另一側吃光剩餘
+   flex-grow: 999 是關鍵：主欄「非常想要」剩下的空間，
+   側欄只要 20rem 就滿足。空間不足時自動變上下堆疊。
+   ------------------------------------------------------------ */
+.ic-sidebar,
+[data-layout="sidebar"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ic-gutter);
+}
+.ic-sidebar > :first-child,
+[data-layout="sidebar"] > :first-child {
+  flex-basis: var(--ic-sidebar-width, 20rem);
+  flex-grow: 1;
+}
+.ic-sidebar > :last-child,
+[data-layout="sidebar"] > :last-child {
+  flex-basis: 0;
+  flex-grow: 999;
+  min-inline-size: var(--ic-sidebar-content-min, 50%);
+}
+.ic-sidebar[data-reversed],
+[data-layout="sidebar"][data-reversed] { flex-direction: row-reverse; }
+
+/* ------------------------------------------------------------
+   grid —— auto-fill / auto-fit + minmax，零斷點
+   原站三種預設：預設 16rem 起跳、halves、thirds。
+   halves/thirds 的 min-item-size 本身也是 clamp ——
+   連「每欄至少多寬」都是流體的。
+   ------------------------------------------------------------ */
+.ic-grid,
+[data-layout="grid"] {
+  display: grid;
+  gap: var(--ic-gutter, var(--ic-space-l));
+  grid-template-columns:
+    repeat(var(--ic-grid-placement, auto-fill),
+           minmax(var(--ic-grid-min, 16rem), 1fr));
+}
+.ic-grid[data-cols="halves"],
+[data-layout="grid"][data-cols="halves"] {
+  --ic-grid-placement: auto-fit;
+  --ic-grid-min: clamp(16rem, 50vi, 33rem);
+}
+.ic-grid[data-cols="thirds"],
+[data-layout="grid"][data-cols="thirds"] {
+  --ic-grid-placement: auto-fit;
+  --ic-grid-min: clamp(16rem, 33%, 20rem);
+}
+
+/* ------------------------------------------------------------
+   breakout —— 從 wrapper 裡「撐出去」
+   🔴 inline-size: calc(50% + 50cqw) 用的是 **cqw（容器寬度單位）**，
+   不是 vw。所以它撐出去的量取決於外層 wrapper 有多寬，
+   巢狀在窄容器裡時會自動變小 —— vw 做不到。
+   ------------------------------------------------------------ */
+.ic-breakout,
+[data-layout="breakout"] {
+  inline-size: calc(50% + 50cqw);
+  margin-inline: auto;
+  max-inline-size: 100vi;
+}
+
+/* ------------------------------------------------------------
+   prose / measure —— 行長限制
+   內容寬度用 ch 量。換字級、換字體，行長自動維持。
+   ------------------------------------------------------------ */
+.ic-prose,
+[data-layout="prose"] {
+  max-inline-size: var(--ic-measure);
+}
+.ic-measure-l  { max-inline-size: var(--ic-measure-l); }
+.ic-measure-m  { max-inline-size: var(--ic-measure-m); }
+.ic-measure-s  { max-inline-size: var(--ic-measure-s); }
+.ic-measure-xs { max-inline-size: var(--ic-measure-xs); }
+.ic-measure-none { max-inline-size: none; }
+
+/* ------------------------------------------------------------
+   容器查詢 —— 本 bundle 的招牌
+   🔴 這裡問的是「我的容器多寬」，不是「視窗多寬」。
+   同一個元件放在窄側欄裡會自己變成窄版，
+   即使視窗是 4K —— @media 永遠做不到這件事。
+
+   原站實測有 2 條 @container：
+     @container hero-wrapper (width <= 35rem)
+     @container team ((width < 50cqi) and (width > 48cqi))
+   ------------------------------------------------------------ */
+.ic-cq,
+[data-layout="cq"] {
+  container-type: inline-size;
+}
+
+@container ic-wrapper (width <= 35rem) {
+  .ic-hero__title {
+    font-size: var(--ic-text-h2);
+    letter-spacing: var(--ic-tracking-h2);
+  }
+  .ic-hero__lede { font-size: var(--ic-text-base); }
+}
+
+@container ic-switcher (width <= 35rem) {
+  .ic-switcher__panel { --ic-flow-space: var(--ic-space-2xs); }
+}
+
+/* 卡片自己就是容器：放在窄格子裡自動變成緊湊版
+   ⚠ 不可降到 --ic-text-h5/h6 —— 原站 h4/h5/h6 是**同一組 clamp 值**，
+     降過去等於沒降（_ic-cq-verify.mjs 實測抓到：標題 36px → 36px 沒變）。
+     要真的降階必須跨到 lede 以下。 */
+@container ic-card (width < 22rem) {
+  .ic-card__title { font-size: var(--ic-text-lede); }
+  .ic-card__body  { font-size: var(--ic-text-meta); }
+}
+
+/* ------------------------------------------------------------
+   工具
+   ------------------------------------------------------------ */
+.ic-visually-hidden {
+  block-size: 1px;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}
+.ic-overflow { overflow-x: auto; }
+
+/* 原站唯二的 @media：純粹是極端視窗的補丁，不是版面斷點。
+   保留是為了忠實 —— 但注意版面本身不依賴它們。 */
+@media (max-width: 480px) {
+  .ic-cluster, [data-layout="cluster"] {
+    --ic-cluster-gutter: var(--ic-space-2xs);
+  }
+}

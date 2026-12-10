@@ -1,0 +1,22 @@
+本 bundle 刻意不內嵌字型，用系統 UI 字體。
+
+原站（ant.design，擷取 2026-10-16）的字族實測：
+
+  -apple-system, system-ui, "Segoe UI", Roboto, …    90 處  ← 主字族
+  AlibabaSans, -apple-system, system-ui, …           89 處  ← 標題
+  Avenir, AlibabaSans, …                              6 處
+  sans-serif                                          1 處
+
+🔴 原站的主字族**本身就是系統字體堆疊**，不是 web font。
+   AlibabaSans 與 Avenir 只是堆疊裡的第一順位，後面照樣接系統字體 ——
+   所以本 bundle 走的是原站自己的 fallback 路徑，不是「少了什麼」。
+
+⚠️ AlibabaSans（阿里巴巴普惠體）不內嵌的理由是授權：
+   它的條款限制商業再散布，而本 bundle 會被當成元件庫散布。
+   ⇒ 不碰。這是刻意的取捨，不是漏做。
+
+🔴 本份的識別度完全不在字型上 —— 它在捲動邊界
+   （scrollbar-gutter: stable、overscroll-behavior 分軸）。
+
+⇒ 所以 `verify-fonts.mjs` 看到「0 個 woff2」時應該放行：
+  有這個標記 ＝ 刻意用系統字體，不是字型 404。

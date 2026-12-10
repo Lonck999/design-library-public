@@ -1,0 +1,18 @@
+/* ══════════════════════════════════════════════════════════════
+   Sweep Rim — 字型
+   原站 sentry.io 正文與按鈕用 Rubik（127 處）；h1／h2 用自有品牌字 "Dammit Sans"（9 處，授權不明 ⇒ 不收，改用 Rubik 粗體）。
+   rubik-var.woff2 取自本庫 bulkhead（Rubik wght 300–900，SIL OFL 1.1，授權全文 assets/fonts/rubik/OFL-Rubik.txt），檔案原封不動。
+   程式碼區塊用系統等寬（原站 Monaco, Menlo, "Ubuntu Mono"）。
+   ══════════════════════════════════════════════════════════════ */
+@font-face {
+  font-family: "Rubik";
+  src: url("../assets/fonts/rubik/rubik-var.woff2") format("woff2-variations"),
+       url("../assets/fonts/rubik/rubik-var.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+:root {
+  --sw-font: Rubik, -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+  --sw-font-mono: Monaco, Menlo, "Ubuntu Mono", monospace;
+}

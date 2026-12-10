@@ -1,0 +1,102 @@
+/* ══════════════════════════════════════════════════════════════
+   Ebb Numeral — 元件（全部在 @layer en-components；不寫 list-style、不寫 ::marker、不讀 --en-marker-*／--en-i）
+   清單的記號、記號色、編號欄寬都在 tokens/marker.css —— 元件只排版。
+   ══════════════════════════════════════════════════════════════ */
+@layer en-components {
+  html { font-size: 100%; }
+  @media (width > 700px) { html { font-size: 130%; } }      /* 原站 html 130%（> 700px）*/
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-flow: column;
+    background: var(--en-page);
+    color: var(--en-ink);
+    font: 1rem/1.5 var(--en-font-serif);
+    accent-color: var(--en-accent);
+  }
+  h1, h2, h3 {
+    font-family: var(--en-font-sans);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    font-variant-numeric: lining-nums;
+    text-wrap: balance;
+  }
+  h1 { font-size: 2.5rem; margin-block: 2.5rem 1.5rem; }
+  h2 { font-size: 2rem; margin-block: 2.5rem .8rem; }      /* 原站 h2 41.6px（2rem × 20.8）*/
+  h3 { font-size: .8rem; line-height: 1.2; margin-block: 1.5rem .5rem; text-transform: uppercase; }   /* 原站 h4 16.64px 大寫 */
+  a { color: var(--en-accent-ink); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--en-accent-ink); outline-offset: 3px; }
+  code { font-size: .85em; }
+
+  .en-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.5rem;
+    padding: 1rem clamp(1rem, 6vw, 3rem);
+    background: var(--en-tint);
+    font-family: var(--en-font-sans);
+  }
+  .en-head__name { font-weight: 800; font-size: 1.1rem; color: var(--en-ink); text-decoration: none; letter-spacing: -0.03em; }
+  .en-head__nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 0; font-size: .8rem; font-weight: 600; }
+  .en-head__nav a { color: var(--en-ink); text-decoration: none; }
+  .en-head__nav a:hover { color: var(--en-accent-ink); }
+
+  .en-main { flex: 1; padding: 1rem clamp(1rem, 6vw, 3rem) 3rem; }
+  .en-col { max-inline-size: 35rem; margin-inline: auto; }
+
+  .en-lede { font-size: 1.1em; }
+  .en-meta {
+    color: var(--en-meta);
+    font: 500 .77rem var(--en-font-sans);
+    white-space: nowrap;
+  }
+
+  /* 文章清單（原站 .posts.compact）：標題連結＋日期；閱讀時間只在 hover／focus 時出現 */
+  .en-posts { margin-block: .5rem 1.5rem; }
+  .en-posts > li { margin-block: .15rem; }
+  .en-post__title { text-decoration: none; }
+  .en-post__title:hover { text-decoration: underline; }
+  .en-posts .en-meta { margin-inline-start: 1em; transition: opacity .3s; }
+  .en-post__title:not(:hover, :focus-within) ~ .en-meta--more { opacity: 0; }
+  .en-posts > li:focus-within .en-meta--more { opacity: 1; }
+
+  .en-cta-row { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-block: 1.5rem 2.5rem; }
+  .en-cta {
+    display: inline-block;
+    padding-block: .62em .55em; padding-inline: 1.3em;
+    border: .1em solid transparent; border-radius: 9999px;
+    background: var(--en-btn); color: var(--en-on-btn);
+    font: 700 .8rem/1.2 var(--en-font-sans);
+    text-transform: uppercase; text-decoration: none;
+    box-shadow: var(--en-shadow-cta);
+    transition: .3s;
+    cursor: pointer;
+  }
+  .en-cta--secondary { background: transparent; border-color: var(--en-accent); color: var(--en-accent-ink); }
+  .en-cta:active { scale: .9; }
+  @media (prefers-reduced-motion: no-preference) {
+    .en-cta:hover {
+      scale: 1.05;
+      background-image: linear-gradient(to right, var(--en-btn), oklch(50% 0.17 40), var(--en-btn));
+      background-size: 200% 100%;
+      animation: en-cta-hover 2s infinite ease-in-out;
+      box-shadow: var(--en-shadow-cta-hover);
+    }
+    .en-cta--secondary:hover { background-image: none; }
+  }
+  @keyframes en-cta-hover { to { background-position: -200% 0; } }
+
+  .en-notes { margin-block-start: 3rem; padding-block-start: 1rem; border-block-start: 1px solid var(--en-rule); font-size: 80%; }
+  .en-notes li > p { margin-block: 0 .5rem; }
+
+  .en-scroll { overflow-x: auto; position: relative; }
+  .en-tokens { border-collapse: collapse; font: .8rem/1.4 var(--en-font-sans); min-inline-size: 30rem; }
+  .en-tokens :is(th, td) { padding: .4rem .6rem; border-block-end: 1px solid var(--en-rule); text-align: start; vertical-align: top; }
+
+  .en-foot { padding: 1rem clamp(1rem, 6vw, 3rem); background: hsl(var(--en-gray) 23%); color: hsl(35 15% 92%); font: .75rem var(--en-font-sans); }
+  .en-foot a { color: inherit; }
+
+  @media (forced-colors: active) {
+    .en-cta { border-color: ButtonText; }
+  }
+}

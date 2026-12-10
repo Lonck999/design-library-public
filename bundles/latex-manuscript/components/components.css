@@ -1,0 +1,636 @@
+/* ============================================================
+   LaTeX Manuscript — 正文流與元件
+   拆解自 https://latex.vercel.app/（2026-09-21 擷取）
+
+   閱讀順序：
+     ① 重設         把瀏覽器預設 margin 清乾淨（LaTeX 自己管節奏）
+     ② 正文流       🔴 本系統的主角：justify + hyphens + 首行縮排
+     ③ 標題
+     ④ 文稿環境     定理／定義／證明／摘要（counter + ::before）
+     ⑤ 引文、圖表
+     ⑥ 表格         🔴 booktabs 規則：只有橫線，沒有直線
+     ⑦ 碼區、鍵帽
+     ⑧ 腳註、參考文獻
+     ⑨ UI（按鈕、連結、輸入）
+   ============================================================ */
+
+/* ---------- ① 重設 ---------- */
+
+/* 🔴 全部歸零再自己給，這是 LaTeX 的做法：
+   垂直節奏由一套規則統一決定，不是每個元素各有各的預設值。*/
+.lx-prose h1,
+.lx-prose h2,
+.lx-prose h3,
+.lx-prose h4,
+.lx-prose p,
+.lx-prose ul,
+.lx-prose ol,
+.lx-prose li,
+.lx-prose figure,
+.lx-prose figcaption,
+.lx-prose dl,
+.lx-prose dd,
+.lx-prose blockquote {
+  margin: 0;
+}
+
+/* ---------- ② 正文流（🔴 主角）---------- */
+
+.lx-prose {
+  font-family: var(--lx-font-serif);
+  font-size: var(--lx-size-body);
+  line-height: var(--lx-leading-body);
+  color: var(--lx-ink);
+
+  /* 🔴 四個旋鈕在這裡生效 */
+  text-align: var(--lx-justify);
+  hyphens: var(--lx-hyphens);
+  -webkit-hyphens: var(--lx-hyphens);
+
+  /* 斷字細節：太短的字不斷、行首行尾不留孤兒音節 */
+  hyphenate-limit-chars: 6 3 2;
+
+  /* 舊體數字＋標準連字（正文用）*/
+  font-variant-numeric: var(--lx-numerals-body);
+  font-variant-ligatures: var(--lx-ligatures);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+/* 段落之間的預設距離（非縮排模式）*/
+.lx-prose p {
+  margin-top: var(--lx-lead-para);
+}
+
+/* 🔴 縮排模式：首行縮排取代段距（LaTeX 的預設）*/
+.lx-indent-pars p {
+  text-indent: var(--lx-indent);
+  margin-top: var(--lx-lead-indent);
+}
+
+/* 🔴 區塊的第一段不縮排 —— 用相鄰選擇器自動處理。
+   理由：縮排的意義是「這是上一段的延續」。
+   一個章節／引文／清單之後的第一段是新的開始，縮了反而錯。
+   ⚠️ 這件事**不可以交給 JS 加 class** ——
+   元件不知道自己會被插進哪裡，只有 CSS 看得到相鄰關係。*/
+.lx-indent-pars h1 + p,
+.lx-indent-pars h2 + p,
+.lx-indent-pars h3 + p,
+.lx-indent-pars h4 + p,
+.lx-indent-pars blockquote + p,
+.lx-indent-pars figure + p,
+.lx-indent-pars .lx-theorem + p,
+.lx-indent-pars .lx-definition + p,
+.lx-indent-pars .lx-proof + p,
+.lx-indent-pars .lx-abstract + p,
+.lx-indent-pars .lx-asterism + p,
+.lx-indent-pars hr + p,
+.lx-indent-pars p:first-child,
+/* 🔴 :first-child 不夠 —— 側註是三件一組（label + input + aside），
+   它們排在第一段前面，所以第一段永遠不是 :first-child。
+   實測抓到：_lx-layout-check.mjs 報「第一個 p 的 text-indent = 23.408px」。
+   ⚠️ 截圖完全看不出來（縮排 23px 在 635px 版心裡不顯眼），
+   只有量出來才知道。
+   → 改用 :first-of-type：容器裡的第一個 p，不管前面有幾個非 p 元素。*/
+.lx-indent-pars > p:first-of-type {
+  text-indent: 0;
+}
+
+/* 清單裡的段落不縮排（清單本身已經有縮排了）*/
+.lx-indent-pars li p,
+.lx-indent-pars ol p,
+.lx-indent-pars ul p,
+.lx-indent-pars dd p {
+  text-indent: 0;
+}
+
+/* 明確標記不縮排 */
+.lx-no-indent {
+  text-indent: 0 !important;
+}
+
+/* ⚠️ 碼區絕對不能斷字 —— 斷開的識別字是錯的程式碼。
+   原站也明確設 hyphens: none。*/
+.lx-prose code,
+.lx-prose pre,
+.lx-prose kbd,
+.lx-code,
+.lx-pre,
+.lx-kbd {
+  hyphens: none;
+  -webkit-hyphens: none;
+  text-align: left;
+}
+
+/* ---------- ③ 標題 ---------- */
+
+.lx-prose h1,
+.lx-prose h2,
+.lx-prose h3,
+.lx-prose h4 {
+  font-family: var(--lx-font-serif);
+  font-weight: 600;
+  line-height: var(--lx-leading-head);
+  /* 標題不兩端對齊 —— 標題通常只有一行，justify 會把它撐開 */
+  text-align: left;
+  hyphens: none;
+  margin-top: var(--lx-lead-head);
+  /* 標題一律用等高數字（章節編號要對齊）*/
+  font-variant-numeric: var(--lx-numerals-table);
+}
+
+.lx-prose h1 { font-size: var(--lx-size-h1); }
+.lx-prose h2 { font-size: var(--lx-size-h2); }
+.lx-prose h3 { font-size: var(--lx-size-h3); }
+.lx-prose h4 { font-size: var(--lx-size-h4); }
+
+/* 🔴 文稿的主標題置中 —— 這是論文/報告的慣例，不是裝飾。
+   只有「第一個 h1」才置中（後面的 h1 是章節標題，靠左）。*/
+.lx-prose h1:first-child,
+.lx-title {
+  text-align: center;
+  margin-top: 0;
+}
+
+/* 作者名：小型大寫 ＋ 置中（原站 .author 的做法）*/
+.lx-author {
+  margin: 0.85rem 0;
+  text-align: center;
+  font-variant-caps: var(--lx-caps-small);
+  letter-spacing: 0.04em;   /* 小型大寫要稍微鬆一點才好讀 */
+  color: var(--lx-ink);
+}
+
+.lx-date {
+  text-align: center;
+  color: var(--lx-ink-soft);
+  font-variant-numeric: var(--lx-numerals-body);
+}
+
+/* ---------- ④ 文稿環境（🔴 這份 bundle 的特有元件）---------- */
+
+/* 摘要：置中的一小段，上下留白比正文多 */
+.lx-abstract {
+  margin: var(--lx-space-xl) 0;
+  text-align: center;
+}
+.lx-abstract p {
+  text-align: center;
+  text-indent: 0;
+  margin-top: 0;
+}
+.lx-abstract > h2 {
+  font-size: var(--lx-size-body);
+  font-variant-caps: var(--lx-caps-small);
+  text-align: center;
+  margin-bottom: -0.2rem;
+  margin-top: 0;
+}
+
+/* 🔴 定理環境：編號由 CSS counter 產生，不寫在 HTML 裡。
+   為什麼重要：插入一個新定理時，後面的編號自動全部往後移 ——
+   這正是 LaTeX 的行為。手寫編號的話改一個要改一串。*/
+.lx-theorem {
+  counter-increment: lx-theorem;
+  display: block;
+  margin: var(--lx-lead-block) 0;
+  font-style: italic;
+  text-indent: 0;
+}
+.lx-theorem::before {
+  content: 'Theorem ' counter(lx-theorem) '. ';
+  font-weight: 600;
+  font-style: normal;
+  font-variant-numeric: var(--lx-numerals-table);
+}
+
+/* 引理與定理共用同一組編號（原站也是，LaTeX 的慣例）*/
+.lx-lemma {
+  counter-increment: lx-theorem;
+  display: block;
+  margin: var(--lx-lead-block) 0;
+  font-style: italic;
+  text-indent: 0;
+}
+.lx-lemma::before {
+  content: 'Lemma ' counter(lx-theorem) '. ';
+  font-weight: 600;
+  font-style: normal;
+  font-variant-numeric: var(--lx-numerals-table);
+}
+
+/* 定義：自己一組編號（定義跟定理是兩個序列）*/
+.lx-definition {
+  counter-increment: lx-definition;
+  display: block;
+  margin: var(--lx-lead-block) 0;
+  font-style: normal;
+  text-indent: 0;
+}
+.lx-definition::before {
+  content: 'Definition ' counter(lx-definition) '. ';
+  font-weight: 600;
+  font-variant-numeric: var(--lx-numerals-table);
+}
+
+/* 證明：不編號，但結尾有墓碑符號（Halmos tombstone）*/
+.lx-proof {
+  display: block;
+  margin: var(--lx-lead-block) 0;
+  position: relative;
+  text-indent: 0;
+}
+.lx-proof::before {
+  content: 'Proof. ' attr(title);
+  font-style: italic;
+}
+.lx-proof::after {
+  /* 🔴 用 CSS 畫實心方塊，不用 emoji。
+     原站用 '◾️'（U+25FE + VS16），那是 emoji presentation ——
+     在不同平台會變成彩色方塊、大小也不一致。
+     改用 border 畫，永遠是墨色、永遠對齊基線。*/
+  content: '';
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  background: currentColor;
+  margin-left: 0.4em;
+  vertical-align: baseline;
+  filter: var(--lx-symbol-filter);
+}
+
+/* ---------- ⑤ 引文與圖 ---------- */
+
+.lx-quote {
+  margin: var(--lx-lead-block) 0;
+  padding-left: var(--lx-space-m);
+  border-left: var(--lx-rule-w-thick) solid var(--lx-rule-faint);
+  font-style: italic;
+  text-indent: 0;
+}
+.lx-quote p {
+  text-indent: 0;
+}
+.lx-quote cite,
+.lx-cite {
+  display: block;
+  margin-top: var(--lx-space-2xs);
+  font-style: normal;
+  font-size: var(--lx-size-small);
+  color: var(--lx-ink-soft);
+  text-align: right;
+}
+.lx-quote cite::before,
+.lx-cite::before {
+  content: '— ';
+}
+
+.lx-figure {
+  counter-increment: lx-figure;
+  margin: var(--lx-lead-block) 0;
+  text-align: center;
+}
+.lx-figure img,
+.lx-figure svg {
+  max-width: 100%;
+  height: auto;
+}
+.lx-figcaption {
+  display: block;
+  margin-top: var(--lx-space-2xs);
+  font-size: var(--lx-size-small);
+  line-height: var(--lx-leading-small);
+  color: var(--lx-ink-soft);
+  text-align: center;
+  text-indent: 0;
+  hyphens: none;
+}
+.lx-figcaption::before {
+  content: 'Figure ' counter(lx-figure) '. ';
+  font-weight: 600;
+  color: var(--lx-ink);
+  font-variant-numeric: var(--lx-numerals-table);
+}
+
+/* 展示型公式：置中、上下留白（原站 dl dd 的做法）*/
+.lx-display {
+  display: block;
+  text-align: center;
+  text-indent: 0;
+  margin: var(--lx-lead-block) 0;
+  font-variant-numeric: var(--lx-numerals-table);
+}
+
+/* ---------- ⑥ 表格（🔴 booktabs 規則）---------- */
+
+/* 🔴 LaTeX 的 booktabs 套件有一條硬規矩：**不要畫直線**。
+   只有三種橫線：頂線（粗）、表頭下（細）、底線（粗）。
+   直線與格線會把表格切成一堆小格子，讓眼睛沿著格線走而不是沿著資料走。
+
+   原站的 --border-width-thin/thick（1.36px / 2.27px）就是在做這件事，
+   那兩個數字是 LaTeX \toprule / \midrule 的換算值，不是隨便挑的。*/
+.lx-table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: auto;
+  max-width: 100%;
+  margin: var(--lx-lead-block) auto;
+  counter-increment: lx-table;
+  /* 表格數字一律等寬等高，否則縱向對不齊 */
+  font-variant-numeric: var(--lx-numerals-table);
+  /* 表格不兩端對齊、不斷字 */
+  text-align: left;
+  hyphens: none;
+  border-top: var(--lx-rule-w-thick) solid var(--lx-rule);
+  border-bottom: var(--lx-rule-w-thick) solid var(--lx-rule);
+}
+
+.lx-table th,
+.lx-table td {
+  padding: var(--lx-space-3xs) var(--lx-space-xs);
+  /* 🔴 沒有 border-left / border-right，這是刻意的（booktabs）*/
+  border: 0;
+  vertical-align: baseline;
+}
+
+/* 表頭下的細線 */
+.lx-table thead th {
+  border-bottom: var(--lx-rule-w-thin) solid var(--lx-rule);
+  font-weight: 600;
+  font-variant-caps: var(--lx-caps-small);
+  letter-spacing: 0.03em;
+}
+
+/* 數字欄靠右（小數點才對得齊）*/
+.lx-table .lx-num {
+  text-align: right;
+  font-variant-numeric: var(--lx-numerals-table);
+}
+
+.lx-caption {
+  display: table-caption;
+  caption-side: top;
+  margin-bottom: var(--lx-space-2xs);
+  font-size: var(--lx-size-small);
+  color: var(--lx-ink-soft);
+  text-align: left;
+  hyphens: none;
+}
+.lx-caption::before {
+  content: 'Table ' counter(lx-table) '. ';
+  font-weight: 600;
+  color: var(--lx-ink);
+  font-variant-numeric: var(--lx-numerals-table);
+}
+
+/* ---------- ⑦ 碼區與鍵帽 ---------- */
+
+.lx-code {
+  font-family: var(--lx-font-mono);
+  font-size: var(--lx-size-code);
+  background: var(--lx-surface);
+  color: var(--lx-surface-ink);
+  padding: 0.1em 0.3em;
+  border-radius: var(--lx-radius-code);
+}
+
+.lx-pre {
+  font-family: var(--lx-font-mono);
+  font-size: var(--lx-size-code);
+  line-height: 1.5;
+  background: var(--lx-surface);
+  color: var(--lx-surface-ink);
+  padding: var(--lx-space-xs) var(--lx-space-s);
+  border-radius: var(--lx-radius-code);
+  overflow-x: auto;
+  margin: var(--lx-lead-block) 0;
+  text-indent: 0;
+  white-space: pre;
+}
+.lx-pre .lx-code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  /* 🔴 碼區內的 code 再縮一級（原站 `pre code { font-size: 95% }`）。
+     實測鏈：body 16px → pre 85% = 13.6px → pre code 95% = 12.92px。
+     ⚠️ 這不是多餘的：verify.mjs 量到原站 code 是 12.92px 而本 bundle
+     是 13.6px（差 5.3%），查出來才知道少了這一層巢狀縮減，
+     不是「行內 code 的字級訂錯」。 */
+  font-size: 95%;
+}
+
+.lx-kbd {
+  font-family: var(--lx-font-mono);
+  font-size: 0.75em;
+  background: var(--lx-kbd-bg);
+  color: var(--lx-ink);
+  border: 1px solid var(--lx-kbd-border);
+  border-radius: var(--lx-radius-kbd);
+  padding: 2px 4px;
+  white-space: nowrap;
+}
+
+/* ---------- ⑧ 腳註與參考文獻 ---------- */
+
+.lx-footnotes {
+  margin-top: var(--lx-lead-sect);
+  padding-top: var(--lx-space-s);
+  border-top: 1px solid var(--lx-rule-faint);
+  font-size: var(--lx-size-small);
+  line-height: var(--lx-leading-small);
+  color: var(--lx-ink-soft);
+}
+.lx-footnotes p,
+.lx-footnotes li {
+  text-indent: 0;
+  margin-bottom: 0.4rem;
+}
+
+/* 🔴 參考文獻用懸掛縮排（hanging indent）：
+   第一行齊左，後續行縮排 —— 這樣一眼就數得出有幾筆。
+   實作是「負的首行縮排 ＋ 等量的左內距」。*/
+.lx-bibliography {
+  margin-top: var(--lx-lead-sect);
+  font-size: var(--lx-size-small);
+  line-height: var(--lx-leading-small);
+  list-style: none;
+  padding-left: 0;
+}
+.lx-bibliography li {
+  padding-left: var(--lx-space-m);
+  text-indent: calc(-1 * var(--lx-space-m));
+  margin-bottom: var(--lx-space-2xs);
+  text-align: left;   /* 書目不兩端對齊：URL 撐不開 */
+  hyphens: none;
+  font-variant-numeric: var(--lx-numerals-body);
+}
+
+/* ---------- ⑨ UI ---------- */
+
+/* 🔴 連結與正文同色，只靠底線區分 —— LaTeX 的 hyperref 預設。
+   為什麼不用藍色：文稿是要被印出來讀的，藍色印出來是灰的，
+   底線印出來還是底線。*/
+.lx-link {
+  color: var(--lx-link);
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.16em;
+  /* 底線遇到字母下伸部（g/y/p）要讓開，否則糊在一起 */
+  text-decoration-skip-ink: auto;
+}
+.lx-link:visited {
+  color: var(--lx-link-visited);
+}
+.lx-link:hover {
+  text-decoration-thickness: 0.12em;
+}
+.lx-link:focus-visible {
+  outline: 2px solid var(--lx-focus);
+  outline-offset: 2px;
+}
+
+/* 按鈕：原站用瀏覽器預設樣式（border: 2px outset），
+   那在現代瀏覽器長得很舊。本 bundle 改成「紙上的框」——
+   直角、細框、無陰影，跟表格的線同一套語言。*/
+.lx-button {
+  font-family: var(--lx-font-serif);
+  font-size: var(--lx-size-body);
+  font-variant-caps: var(--lx-caps-small);
+  letter-spacing: 0.04em;
+  color: var(--lx-ink);
+  background: transparent;
+  border: var(--lx-rule-w-thin) solid var(--lx-rule);
+  border-radius: var(--lx-radius-none);
+  padding: var(--lx-space-3xs) var(--lx-space-xs);
+  cursor: pointer;
+  transition: background-color 120ms linear, color 120ms linear;
+}
+.lx-button:hover {
+  background: var(--lx-ink);
+  color: var(--lx-paper);
+}
+.lx-button:focus-visible {
+  outline: 2px solid var(--lx-focus);
+  outline-offset: 2px;
+}
+
+.lx-button-primary {
+  background: var(--lx-ink);
+  color: var(--lx-paper);
+}
+.lx-button-primary:hover {
+  background: transparent;
+  color: var(--lx-ink);
+}
+
+.lx-input {
+  font-family: var(--lx-font-serif);
+  font-size: var(--lx-size-body);
+  color: var(--lx-ink);
+  background: transparent;
+  /* 只有底線，像手稿上的填寫欄 */
+  border: 0;
+  border-bottom: var(--lx-rule-w-thin) solid var(--lx-rule);
+  border-radius: 0;
+  padding: var(--lx-space-3xs) 0;
+}
+.lx-input:focus-visible {
+  outline: 0;
+  border-bottom-color: var(--lx-focus);
+  border-bottom-width: var(--lx-rule-w-thick);
+}
+
+/* 目錄：階層編號由 counter 產生（1. / 1.1 / 1.1.1）*/
+.lx-toc ol {
+  counter-reset: lx-toc-item;
+  list-style: none;
+  padding-left: var(--lx-space-l);
+}
+.lx-toc > ol {
+  padding-left: 0;
+}
+.lx-toc li {
+  counter-increment: lx-toc-item;
+  text-indent: 0;
+}
+.lx-toc li::before {
+  content: counters(lx-toc-item, '.') ' ';
+  padding-right: 0.85rem;
+  font-variant-numeric: var(--lx-numerals-table);
+  color: var(--lx-ink-soft);
+}
+
+/* 清單 */
+.lx-prose ul,
+.lx-prose ol {
+  padding-left: var(--lx-space-l);
+  margin-top: var(--lx-lead-indent);
+}
+.lx-prose li {
+  margin-bottom: var(--lx-space-3xs);
+}
+
+/* 定義清單 */
+.lx-deflist dt {
+  font-weight: 600;
+  margin-top: var(--lx-space-2xs);
+}
+.lx-deflist dd {
+  margin-left: var(--lx-space-l);
+  text-indent: 0;
+}
+
+/* 分隔：星號三連（asterism）—— 印刷品用來分節而不換頁 */
+.lx-asterism {
+  border: 0;
+  text-align: center;
+  margin: var(--lx-lead-sect) 0;
+  color: var(--lx-ink-soft);
+}
+.lx-asterism::before {
+  content: '⁂';
+  font-size: 1.4em;
+}
+
+.lx-rule {
+  border: 0;
+  border-top: 1px solid var(--lx-rule-faint);
+  margin: var(--lx-lead-sect) 0;
+}
+
+.lx-meta {
+  font-size: var(--lx-size-small);
+  color: var(--lx-ink-faint);
+  font-variant-numeric: var(--lx-numerals-body);
+  text-indent: 0;
+}
+
+/* 小型大寫的行內工具類 */
+.lx-smallcaps {
+  font-variant-caps: var(--lx-caps-small);
+  letter-spacing: 0.04em;
+}
+
+/* 行內數字型態切換 */
+.lx-num-table {
+  font-variant-numeric: var(--lx-numerals-table);
+}
+.lx-num-body {
+  font-variant-numeric: var(--lx-numerals-body);
+}
+
+/* 跳至內容（鍵盤使用者的第一個 tab 停點）*/
+.lx-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--lx-paper);
+  color: var(--lx-ink);
+  padding: var(--lx-space-2xs) var(--lx-space-s);
+  border: var(--lx-rule-w-thin) solid var(--lx-rule);
+  z-index: 100;
+}
+.lx-skip:focus {
+  left: var(--lx-space-s);
+  top: var(--lx-space-s);
+}

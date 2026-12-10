@@ -1,0 +1,82 @@
+/* ============================================================
+   Fluid Measure — 色彩 token
+   來源：piccalil.li（擷取 2026-09-08）
+
+   ⚠ 原站全站使用 color(display-p3 …)。本檔的 hex 是用瀏覽器 canvas
+   （fillStyle + getImageData）轉出的實際 sRGB 值，不是拿 p3 的
+   0–1 分量直接乘 255 —— 後者會得到完全不同的顏色。
+   轉換腳本：scripts/_pic-srgb.mjs
+
+   ⚠ 主題：原站由 JS 在 runtime 加 data-user-theme="dark"（curl 看不到），
+   新訪客實際看到的是深色，故以深色為預設。機制見 theme-modes.json：
+   attrs=[data-user-theme="dark"]、storageKey=user-color-scheme、
+   prefersColorScheme=false（不跟隨系統）。
+   ============================================================ */
+
+:root {
+  /* --- 中性 --- */
+  --fm-dark: #181617;          /* 頁面底（深色模式）*/
+  --fm-dark-glare: #272426;    /* 抬升面：卡片/區塊底 */
+  --fm-dark-shade: #010101;
+  --fm-light: #edece4;         /* 主要文字（深色模式）/ 淺色模式底 */
+  --fm-light-glare: #f4f3ef;
+  --fm-light-shade: #b0afa8;
+  --fm-mid-shade: #858480;     /* 次要文字，兩個模式都可用 */
+
+  /* --- 主色：黃 --- */
+  --fm-primary: #fdd000;
+  --fm-primary-glare: #fee032;
+  --fm-primary-shade: #bf9c00;
+  --fm-primary-pale: #eeeac8;
+
+  /* --- 次色：紅 --- */
+  --fm-secondary: #ff0000;
+  --fm-secondary-glare: #ff4945;
+  --fm-secondary-shade: #c00000;
+
+  /* --- 語意別名（深色為預設）--- */
+  --fm-bg: var(--fm-dark);
+  --fm-surface: var(--fm-dark-glare);
+  --fm-ink: var(--fm-light);
+  /* 🔴 不是原站的 --color-mid-shade(#858480)。
+     那個值在頁面底 #181617 上是 4.81 ✓，但疊在抬升面 #272426 上只剩 4.10 ✗。
+     audit-render.mjs 在 home.html 抓到這一個（.fm-subtle 在 .fm-card--filled 裡）。
+     ⚠ 我自己的 _fm-contrast.mjs 初版只驗了「on 頁面底」就放行 ——
+     次要色會出現在兩種底上，只驗最寬鬆的那個等於沒驗。
+     改用 #918f8b：on surface 4.76 ✓、on bg 5.58 ✓，兩種底都達 AA。 */
+  --fm-ink-subtle: #918f8b;
+  --fm-border: var(--fm-light);
+
+  /* 🔴 疊在強調色上的文字一定要是 token（G-24 附帶條款）：
+     主色是亮黃，上面只能放深色字；翻成淺色模式時這兩個要一起換。 */
+  --fm-on-primary: var(--fm-dark);
+  --fm-on-secondary: var(--fm-light);
+
+  --fm-link: var(--fm-primary);
+  --fm-focus: var(--fm-primary);
+  --fm-code-ink: var(--fm-secondary-glare);
+}
+
+/* 淺色模式：原站用屬性切換，不用 prefers-color-scheme */
+[data-user-theme="light"] {
+  --fm-bg: var(--fm-light);
+  --fm-surface: var(--fm-light-glare);
+  --fm-ink: var(--fm-dark);
+  --fm-ink-subtle: #5f5e5b;      /* 淺底上需要更深的次要色才達 4.5:1 */
+  --fm-border: var(--fm-dark);
+  --fm-on-primary: var(--fm-dark);
+  --fm-on-secondary: var(--fm-light);
+  --fm-link: var(--fm-secondary-shade);
+  --fm-code-ink: var(--fm-secondary-shade);
+}
+
+/* ============================================================
+   實測對比（canvas 取像素，非正則解析）
+   內文 #edece4 on 底 #181617 ......... 15.20  ✓ AAA
+   深字 #181617 on 主色黃 #fdd000 ..... 12.18  ✓ AAA
+   淺字 #edece4 on 次色紅 #ff0000 ......  3.37  ✗ 未達 4.5
+
+   🔴 最後一項不達標，所以本 bundle 不把「淺字疊次色紅」列為可用組合：
+   次色只用於 code 文字（#ff4945 on #181617）與細邊框，不作按鈕底色。
+   這是原站也遵守的用法 —— 全站沒有任何紅底白字的按鈕。
+   ============================================================ */

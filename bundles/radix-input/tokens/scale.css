@@ -1,0 +1,146 @@
+/* ══════════════════════════════════════════════════════════════
+   Radix Input — 尺標 / 圓角 / 動態 / 字體
+   拆解自 www.radix-ui.com，擷取 2026-10-08。
+   風格分類 input-capability —— 新分類第 1 份（1/2）
+
+   ── 實測值 ────────────────────────────────────────────────────
+   間距基數 4（信心 0.85，樣本 10）尺標 [2,4,6,8,12,16,24,32,40,64]
+   圓角基數 8（信心 0.89，樣本 6）尺標 [0,3,4,6,8,12] ＋ pill
+   容器最大寬 1320px
+   30 組自訂 keyframes（rt-fade-*、rt-slide-*、rt-skeleton-pulse 等）
+
+   ⚠️ 原站的 30 組 keyframes 絕大多數是 Radix Themes 元件庫的
+      進出場動畫（Dialog / Popover / Select 的 slide-from-*）。
+      本 bundle **不照搬**，理由：那些是元件庫的動畫實作，
+      與「輸入裝置能力」這個主題無關，搬進來會讓識別度被稀釋
+      （同 G-88：第三方/無關元件的樣式會冒充成設計特徵）。
+      ✅ 只保留一組與本主題直接相關的：按壓光暈的浮現。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 字體：零載入（見 .no-webfonts）──────────────────────────
+        原站主堆疊實測是 -apple-system / system-ui 系列（153 次，最常見），
+        mono 是 soehneMono（Klim Type Foundry 商用零售，不可再散布）。
+        🔴 主堆疊本來就是系統字體，所以「零載入」不是妥協，是忠實還原。 */
+  --ri-font-sans: -apple-system, "system-ui", "Segoe UI", Roboto,
+                  "Helvetica Neue", system-ui, sans-serif,
+                  "Apple Color Emoji", "Segoe UI Emoji";
+  --ri-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ── 字級（實測 h1 66px / 字距 -3.9px）────────────────────── */
+  --ri-text-1: 0.75rem;
+  --ri-text-2: 0.875rem;
+  --ri-text-3: 1rem;
+  --ri-text-5: 1.25rem;
+  --ri-text-7: 1.75rem;
+  --ri-text-9: clamp(2.4rem, 1.2rem + 4vw, 4.125rem);  /* 實測 38.5px → 66px */
+
+  /* 🔴 大標的負字距要跟著字級縮放，不可寫死 -3.9px：
+        實測 66px 時是 -3.9px ＝ -0.059em，小字級下 -3.9px 會把字擠在一起。 */
+  --ri-tracking-9: -0.059em;
+  --ri-tracking-7: -0.03em;
+  --ri-tracking-3: 0em;
+
+  --ri-leading-tight: 1.1;
+  --ri-leading-body: 1.6;
+
+  /* ── 間距（實測基數 4）────────────────────────────────────── */
+  --ri-space-1: 0.25rem;   /*  4 */
+  --ri-space-2: 0.5rem;    /*  8 */
+  --ri-space-3: 0.75rem;   /* 12 */
+  --ri-space-4: 1rem;      /* 16 */
+  --ri-space-5: 1.5rem;    /* 24 */
+  --ri-space-6: 2rem;      /* 32 */
+  --ri-space-7: 2.5rem;    /* 40 */
+  --ri-space-9: 4rem;      /* 64 */
+
+  --ri-container: 1320px;  /* 實測 containerMaxWidth */
+
+  /* ── 圓角（實測基數 8，有 pill）──────────────────────────── */
+  --ri-radius-1: 3px;
+  --ri-radius-2: 4px;
+  --ri-radius-3: 6px;
+  --ri-radius-4: 8px;
+  --ri-radius-5: 12px;
+  --ri-radius-pill: 9999px;
+
+  /* ── 陰影 ────────────────────────────────────────────────────
+     🔴 原站**不用 `border` 畫卡片邊框，用 `inset` 陰影**。
+        實測 `.rt-Card.rt-variant-surface` 的 `border` 是 `0px none`，
+        而 boxShadow 的第一層是：
+          oklab(0.55714 -0.00704 -0.01706 / 0.391176) 0 0 0 1px inset
+        （count=10，是全站最常見的那一組）
+
+        ⚠️ 第一版我照「一般做法」寫成 `border: 1px solid var(--ri-border)`，
+           verify 當場報「特徵 CSS 缺少 inset 陰影／box-shadow」——
+           那個報錯是對的，而且它指出的不是風格偏好，是**機制差異**：
+
+        | | `border: 1px` | `inset 0 0 0 1px` |
+        |---|---|---|
+        | 佔版面 | ✅ 會把內容往內推 1px | ❌ 不佔，畫在既有邊界上 |
+        | 與圓角 | 要自己對齊 | 自動跟著 border-radius |
+        | 疊加 | 只能一層 | 可與外陰影寫在同一個屬性裡 |
+
+        🔴 **對本 bundle 特別重要的是第一欄**：元件的內距是
+           `var(--ri-hit-pad-*)` 的函數（由裝置能力決定），
+           用 `border` 會讓實際命中區比 token 說的多 2px，
+           於是「44px」變成「46px」—— 主張 2 量的是 getBoundingClientRect，
+           那 2px 會混進幾何證據裡。用 inset 陰影就沒有這個問題。
+
+     ⚠️ 原站的 oklab() 本份改寫成 rgb()/alpha：
+        oklab(0.55714 -0.00704 -0.01706 / 0.391) 解析後約 rgb(128 131 135 / .39)。
+        改寫的理由是 G-39（色彩解析交給瀏覽器不要自己算正則）的反面 ——
+        這裡是**要寫進 bundle 的字面值**，而 extract/audit-render 對 oklab
+        的支援在本 repo 有既有問題紀錄，寫 rgb 可以讓下游工具都讀得懂。
+        🔴 視覺上兩者在 sRGB 螢幕下是同一個灰。 */
+  --ri-ring-inset: inset 0 0 0 1px rgb(128 131 135 / 0.39);
+  --ri-ring-inset-accent: inset 0 0 0 1px rgb(91 129 254 / 0.675);
+  --ri-ring-inset-subtle: inset 0 0 0 1px rgb(217 237 255 / 0.25);
+
+  /* 外陰影：實測卡片是三層疊（inset 邊框 ＋ 兩層散射） */
+  --ri-shadow-1: 0 1px 3px rgb(0 0 0 / 0.1),
+                 0 2px 4px -1px rgb(0 0 0 / 0.05);
+  --ri-shadow-2: var(--ri-ring-inset),
+                 0 8px 40px rgb(0 0 0 / 0.15),
+                 0 12px 32px -16px rgb(0 0 0 / 0.3);
+  --ri-shadow-3: var(--ri-ring-inset),
+                 0 12px 48px rgb(0 0 0 / 0.22),
+                 0 16px 40px -16px rgb(0 0 0 / 0.38);
+
+  /* ── 焦點環 ─────────────────────────────────────────────── */
+  --ri-focus-ring-width: 2px;   /* (pointer: none) 下會被加粗，見 input.css */
+  --ri-focus-ring-offset: 2px;
+
+  /* ── 斷點（實測 mediaQueries：520 / 768 / 900 / 1000 / 1024 / 1280 / 1640）──
+        🔴 這些是「視窗寬度」斷點，與 input.css 的能力查詢是**兩套獨立的尺**。
+        不要把它們混在一起用 —— 那正是本 bundle 要反對的做法。 */
+  --ri-bp-sm: 520px;
+  --ri-bp-md: 768px;
+  --ri-bp-lg: 1024px;
+  --ri-bp-xl: 1280px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   🔴 偏好層：與能力層正交（主張 6 驗的就是這件事）
+   preference-adaptive 那一類處理的是這些；本 bundle 只做最低限度，
+   目的是證明「偏好層關掉動態時，能力層的命中區不會跟著消失」。
+   ══════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ri-transition: 0s;
+  }
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 唯一保留的 keyframes：按壓光暈浮現。
+   ⚠️ 它刻意很短（90ms）—— 手指按下與看到回饋之間若超過 100ms，
+   使用者會再按一次。 */
+@keyframes ri-press-halo-in {
+  from { outline-color: transparent; }
+  to   { outline-color: var(--ri-press-halo); }
+}

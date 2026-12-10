@@ -1,0 +1,54 @@
+/* Depth Stage — 字型 token
+ *
+ * 來源：animista.net 實測（擷取 2026-09-24）
+ *
+ * ✅ 原站主字型 TeX Gyre Adventor 是 **GUST Font License**（GFL）——
+ *    法律上等同 LPPL 1.3c，是自由授權，允許再散布。
+ *    授權原文已隨附於 assets/fonts/TeXGyreAdventor/GUST-FONT-LICENSE.txt
+ *    （2026-09-24 自 gust.org.pl 取得，http 200 / 1417 bytes）。
+ *    GFL 只「請求（requested, but not legally required）」衍生作品改名 ——
+ *    本 bundle 未修改字型檔本身，故原名沿用。
+ *
+ * ⚠ 原站 body/li 用的是 HelveticaNeue-Light 系統堆疊（非 webfont），
+ *   Adventor 只用在標題、按鈕與標籤。**照抄這個分工**，
+ *   不要把 Adventor 套到內文 —— 那會改掉原站的質感分層。
+ *
+ * 實測字級：h1 18 / h4 12 / p 12 / a 14 / li 14 / body 14 / legend 13
+ * 🔴 字級範圍只有 12~18px，本系統靠「全大寫 ＋ 字距」分層，不是靠字級。
+ */
+@font-face {
+  font-family: "TeXGyreAdventor";
+  src: url("../assets/fonts/TeXGyreAdventor/texgyreadventor-regular-webfont.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TeXGyreAdventor";
+  src: url("../assets/fonts/TeXGyreAdventor/texgyreadventor-bold-webfont.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 顯示字：標題／按鈕／標籤（原站的 TeXGyreAdventorRegular/Bold）*/
+  --ds-font-display: "TeXGyreAdventor", "Century Gothic", "Avant Garde",
+    system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* 內文：原站實測就是這串系統堆疊，照抄 */
+  --ds-font-body: "HelveticaNeue-Light", "HelveticaNeue", Helvetica,
+    "Roboto-Thin", Arial, sans-serif;
+
+  --ds-font-mono: Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  --ds-weight-body:    300;  /* 原站 body font-weight 實測 100 → 見下註 */
+  --ds-weight-regular: 400;
+  --ds-weight-bold:    700;
+}
+
+/* ⚠ 原站 body 寫的是 font-weight: 100，但它搭配的是
+ * HelveticaNeue-**Light**（字型家族本身已是細體），
+ * 在沒有 Helvetica Neue 的系統上 100 會回退成最細可用字重，
+ * 結果比原站更細、更難讀。本 bundle 用 300 —— 這是
+ * 「保留原站意圖（細體）但不複製其脆弱性」的取捨，明寫於此。 */

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Body Double — Home</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="bd-skip" href="#main">Skip to content</a>
+<main class="bd-page" id="main">
+  <header style="display:grid;gap:var(--bd-space-6);justify-items:center;text-align:center">
+    <span class="bd-badge"><b>v7.4</b>Available now — fallbacks that hold their ground</span>
+    <h1>The web framework for content-driven websites</h1>
+    <p class="bd-lead">
+      Astro powers the world's fastest marketing sites, blogs, e-commerce websites, and more. Ship less JavaScript and keep every pixel where it belongs while the fonts are still on their way.
+    </p>
+    <p style="display:flex;gap:var(--bd-space-3);flex-wrap:wrap;justify-content:center">
+      <button type="button" class="bd-btn bd-btn--light"><span>Get Started</span></button>
+      <button type="button" class="bd-btn bd-btn--primary">Read the docs</button>
+    </p>
+    <code class="bd-cmd">npm create astro@latest <button type="button" class="bd-cmd__copy" title="Copy to clipboard" aria-label="Copy to clipboard">⧉</button></code>
+  </header>
+
+  <h2 style="margin-top:var(--bd-space-16);text-align:center">Astro is a JavaScript web framework optimized for building fast, content-driven websites</h2>
+
+  <div class="bd-grid" style="margin-top:var(--bd-space-8)">
+    <article class="bd-card">
+      <h3 class="bd-card__title">Islands</h3>
+      <p class="bd-card__desc">Interactive components render on their own, the rest of the page stays plain HTML with zero JavaScript by default.</p>
+    </article>
+    <article class="bd-card">
+      <h3 class="bd-card__title">Zero lock-in</h3>
+      <p class="bd-card__desc">Bring your own UI framework. React, Preact, Svelte, Vue, Solid and more are all supported side by side.</p>
+    </article>
+    <article class="bd-card">
+      <h3 class="bd-card__title">Content collections</h3>
+      <p class="bd-card__desc">Type-safe Markdown and MDX with frontmatter validation, so a missing field fails the build instead of the page.</p>
+    </article>
+  </div>
+
+  <pre class="bd-code" style="margin-top:var(--bd-space-8)">---
+const posts = await getCollection("blog");
+---
+&lt;ul&gt;{posts.map((p) =&gt; &lt;li&gt;{p.data.title}&lt;/li&gt;)}&lt;/ul&gt;</pre>
+</main>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

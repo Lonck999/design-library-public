@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表單與狀態 — Contrast Yield</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="cy-skiplink" href="#main">跳至主要內容</a>
+
+<div class="cy-band cy-band--deep">
+  <div class="cy-container">申請案件管理</div>
+</div>
+
+<div class="cy-container">
+  <header class="cy-header">
+    <span class="cy-header__brand">Contrast Yield</span>
+    <nav class="cy-nav" aria-label="主要">
+      <a href="./ui-kit.html">UI Kit</a>
+      <a href="./article.html">文章頁</a>
+      <a href="./dashboard.html" aria-current="page">表單／狀態</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="cy-section">
+      <h1>申請表單</h1>
+      <p class="cy-prose">
+        錯誤態是最典型的「只靠紅色」設計。這裡用三個通道同時表達：
+        <strong>顏色</strong>（一般模式）、<strong>邊框粗細</strong>、
+        <strong>訊息前綴的 ✕ 符號</strong>。
+        在 forced-colors 下前者消失，後兩者仍在。
+      </p>
+
+      <div class="cy-grid">
+        <form class="cy-card" novalidate>
+          <h2 class="cy-card__title">一般狀態</h2>
+
+          <div class="cy-field">
+            <label class="cy-label" for="name">姓名</label>
+            <input class="cy-input" id="name" type="text" value="王小明">
+          </div>
+
+          <div class="cy-field">
+            <label class="cy-label" for="email">電子郵件</label>
+            <input class="cy-input" id="email" type="email" value="user@example.com">
+            <span class="cy-hint">我們只會用它寄送案件通知。</span>
+          </div>
+
+          <div class="cy-field">
+            <label class="cy-label" for="dept">受理單位</label>
+            <select class="cy-input" id="dept">
+              <option>戶政事務所</option>
+              <option>地政事務所</option>
+              <option>稅捐稽徵處</option>
+            </select>
+          </div>
+
+          <div class="cy-field">
+            <label class="cy-label" for="locked">案件編號（唯讀）</label>
+            <input class="cy-input" id="locked" type="text" value="A-2026-0929-117" disabled>
+          </div>
+
+          <p><button class="cy-btn" type="button">送出申請</button></p>
+        </form>
+
+        <form class="cy-card" novalidate>
+          <h2 class="cy-card__title">錯誤狀態</h2>
+
+          <div class="cy-field cy-field--error">
+            <label class="cy-label" for="name2">姓名</label>
+            <input class="cy-input" id="name2" type="text" value="" aria-describedby="err-name">
+            <span class="cy-error-text" id="err-name">姓名為必填欄位</span>
+          </div>
+
+          <div class="cy-field cy-field--error">
+            <label class="cy-label" for="email2">電子郵件</label>
+            <input class="cy-input" id="email2" type="email" value="ming@" aria-describedby="err-email">
+            <span class="cy-error-text" id="err-email">電子郵件格式不正確</span>
+          </div>
+
+          <div class="cy-field">
+            <label class="cy-label" for="dept2">受理單位</label>
+            <select class="cy-input" id="dept2">
+              <option>戶政事務所</option>
+            </select>
+          </div>
+
+          <div class="cy-field">
+            <label class="cy-label" for="locked2">案件編號（唯讀）</label>
+            <input class="cy-input" id="locked2" type="text" value="A-2026-0929-118" disabled>
+          </div>
+
+          <p>
+            <button class="cy-btn" type="button">送出申請</button>
+            <button class="cy-btn cy-btn--outline" type="button">取消</button>
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <section class="cy-section">
+      <h2>案件狀態</h2>
+      <p class="cy-prose">
+        狀態列表是標籤的真實用途。在 forced-colors 下四種顏色會塌成同一個，
+        所以這裡改用<strong>邊框線型</strong>區分：
+        實線 / 雙線 / 虛線 / 點線。
+      </p>
+      <table class="cy-table">
+        <thead>
+          <tr><th>案件編號</th><th>單位</th><th>狀態</th><th>更新</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A-2026-0929-117</td><td>戶政事務所</td>
+            <td><span class="cy-tag cy-tag--success">已完成</span></td>
+            <td>2026-09-29</td>
+          </tr>
+          <tr>
+            <td>A-2026-0929-118</td><td>地政事務所</td>
+            <td><span class="cy-tag cy-tag--info">審核中</span></td>
+            <td>2026-09-29</td>
+          </tr>
+          <tr>
+            <td>A-2026-0928-094</td><td>稅捐稽徵處</td>
+            <td><span class="cy-tag cy-tag--warning">待補件</span></td>
+            <td>2026-09-28</td>
+          </tr>
+          <tr>
+            <td>A-2026-0927-051</td><td>戶政事務所</td>
+            <td><span class="cy-tag cy-tag--error">已退件</span></td>
+            <td>2026-09-27</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cy-section">
+      <h2>系統通知</h2>
+      <div class="cy-stack">
+        <div class="cy-alert cy-alert--error">
+          <div class="cy-alert__body">
+            <div class="cy-alert__title">A-2026-0927-051 已退件</div>
+            <p>缺少不動產權狀影本。請於 14 日內補件，逾期須重新申請。</p>
+          </div>
+        </div>
+        <div class="cy-alert cy-alert--warning">
+          <div class="cy-alert__body">
+            <div class="cy-alert__title">A-2026-0928-094 待補件</div>
+            <p>身分證影本影像不清晰，請重新上傳。</p>
+          </div>
+        </div>
+        <div class="cy-alert cy-alert--success">
+          <div class="cy-alert__body">
+            <div class="cy-alert__title">A-2026-0929-117 已完成</div>
+            <p>證明文件已寄出，預計 3 個工作天內送達。</p>
+          </div>
+        </div>
+      </div>
+      <p class="cy-hint">
+        這三則 alert 的 <code>role</code> 由 <code>upgradeAlerts()</code> 指派：
+        error 用 <code>role="alert"</code>（打斷朗讀），
+        其餘用 <code>role="status"</code> + <code>aria-live="polite"</code>。
+        視覺上的紅框對螢幕閱讀器使用者不存在 —— 那是第四種通道。
+      </p>
+    </section>
+
+    <section class="cy-section">
+      <h2>此刻生效的偏好</h2>
+      <div id="prefs"></div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="cy-footer">
+  <div class="cy-container">
+    <p class="cy-hint">Contrast Yield — 拆解自 USWDS，擷取 2026-09-29</p>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  ContrastYield.renderPrefs('#prefs');
+  ContrastYield.upgradeAlerts();
+  ContrastYield.assertNoInlineColor();
+</script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+/* CJK Measure — 版面
+ * 拆解自 https://api.example.com/（擷取 2026-10-05，報告日 2026-10-06）
+ *
+ * 🔴 這份 bundle 的版面只有一個任務：**給斷行一個真實的行寬去作用。**
+ *    斷行的差異只有在「容器寬度剛好讓一行塞不下」時才看得出來 ——
+ *    所以行寬是本主張的量測條件，不是裝飾。
+ *
+ * 實測（probe-pages.json / responsive.json）：
+ *    容器 1080px @ 1440 視窗（mainRatio 75%）
+ *    文章行寬 measure 524px（首頁）／339px（卡片欄）
+ *    斷點 max-768 / max-992 / min-1200 / max-1200 / min-768 / min-992
+ *    有效斷點：768（div.list 一行 2 → 3 欄）、1200（容器佔比 83% → 90%）
+ */
+
+/* ── 頁面骨架 ─────────────────────────────────────────── */
+.cm-page {
+  background: var(--cm-bg);
+  color: var(--cm-ink-body);
+  margin: 0;
+}
+
+.cm-container {
+  max-inline-size: var(--cm-container);   /* 實測 1080px */
+  margin-inline: auto;
+  padding-inline: var(--cm-space-l);
+}
+
+/* ── 卡片網格（實測 div.list，768px 從 2 欄變 3 欄）───────────
+   🔴 原站的斷點是 media query，本 bundle 改用 container query 的
+      auto-fill 寫法 —— 理由是**行寬才是斷行的真正條件，不是視窗寬度**。
+      ⚠ 這是修正不是照抄：原站用 max-width:768 切欄數，
+        但同一個卡片放進側欄時行寬會變而視窗沒變，斷行就不對了。
+   ⚠ minmax 的下限 280px 是實測推來的：原站卡片在 1440 視窗下 339px 寬，
+      3 欄 ＋ 2 個 gap(16px) ＝ 1080 ⇒ (1080-32)/3 ≈ 349；
+      要讓它在 2 欄時仍 ≥280 才不會把日文標題擠成每行 3~4 個字。 */
+.cm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--cm-space-xl) var(--cm-space-l);   /* 實測 32 / 16 */
+}
+
+/* ── 文章欄寬 ────────────────────────────────────────────
+   🔴 日文的行寬單位用 **ch 不是 ex 也不是 rem**：
+      全角字的字身是正方形，所以 1ch（「0」的寬）≈ 半個字身，
+      `40ch` ≈ 20 個全角字。日文書籍一行約 20~45 字。
+   ⚠ 這裡刻意**不**用 em：改字級時 em 會跟著放大導致字數不變，
+      而日文排版在意的是「一行幾個字」。
+      （對照：fluid-intrinsic 那兩份 bundle 用的是水平 clamp，
+       問的是「容器多寬」；這裡問的是「一行幾個字」。）*/
+.cm-measure {
+  max-inline-size: 72ch;    /* ≈ 36 個全角字 */
+}
+.cm-measure-narrow {
+  max-inline-size: 44ch;    /* ≈ 22 個全角字，接近書籍排版 */
+}
+
+/* ── 卡片（🔴 刻意零塗裝 —— 這是實測結果不是遺漏）──────────
+   實測（scripts/_ics-cards-2026-10-06.mjs，CDP 逐條判定）：
+     div.entry  339x264  background rgba(0,0,0,0)  border 0px  box-shadow none
+     div.sc     524x365  同上
+   74 個 .entry 全部沒有底色、沒有邊框、沒有陰影。
+   邊界由**縮圖**界定，層次由**間距**與**字級對比**做出來。
+
+   🔴 不要因為看起來平就補陰影或邊框 ——
+      那會把一個刻意的決定當成缺漏來「修」（G-8 的反例）。
+   ⚠ 這也是 capture.mjs 報 `cards: 0` 的原因，
+      已記進 KNOWN-ISSUES 2026-10-06（濾網要求「有塗裝」）。 */
+.cm-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cm-space-s);
+  /* 沒有 background / border / box-shadow —— 實測原站就是這樣 */
+}
+
+.cm-card-thumb {
+  aspect-ratio: 16 / 9;
+  inline-size: 100%;
+  object-fit: cover;
+  border-radius: var(--cm-radius-s);   /* 實測 4px */
+  background: var(--cm-bg-raised);     /* 圖還沒載入時的佔位 */
+}
+
+/* 卡片標題：這是本 bundle 最重要的一個元件 ——
+   74 個標題全部開著 auto-phrase（實測 6/6 抽樣） */
+.cm-card-title {
+  font-size: var(--cm-text-m);
+  font-weight: 700;
+  color: var(--cm-ink);
+  line-height: var(--cm-leading-ja);
+  margin: 0;
+  /* 行數上限（實測原站 -webkit-line-clamp: 3）
+     🔴 配 auto-phrase 才有意義：被截斷的那一行若斷在詞中間，
+        「…」會跟著一個殘缺的詞，讀起來像錯字。 */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  min-inline-size: 0;      /* 實測原站有這條：避免 flex 子項不收縮 */
+}
+
+.cm-card-meta {
+  font-size: var(--cm-text-s);
+  color: var(--cm-ink-muted);
+  display: flex;
+  gap: var(--cm-space-s);
+}
+
+/* ── 區段 ────────────────────────────────────────────── */
+.cm-section {
+  padding-block: var(--cm-space-2xl);   /* 實測 48px */
+}
+.cm-section-title {
+  font-size: var(--cm-text-3xl);        /* 實測 32px */
+  font-weight: 700;
+  color: var(--cm-ink);
+  letter-spacing: var(--cm-track-h2);   /* 實測 0.05em */
+  margin-block: 0 var(--cm-space-l);
+}
+
+/* ── 頁尾（實測 footer 1440x496，--color-bg-footer #090909）──── */
+.cm-footer {
+  background: var(--cm-bg-footer);
+  color: var(--cm-ink-muted);
+  padding-block: var(--cm-space-2xl);
+}
+
+/* ── 側欄目錄（實測 --color-bg-toc #303030）────────────────── */
+.cm-toc {
+  background: var(--cm-bg-raised);
+  border-radius: var(--cm-radius-m);    /* 實測 6px */
+  padding: var(--cm-space-l);
+  font-size: var(--cm-text-s);
+}
+
+/* ── 文章內頁兩欄（實測 probe-pages 的 twoCol 為 null ⇒ 首頁是單欄）──
+   ⚠ 原站首頁沒有兩欄版面，內頁才有目錄側欄。
+     這裡提供一個 container-query 版本，**標明是加法**。 */
+.cm-article-layout {
+  display: grid;
+  gap: var(--cm-space-xl);
+  grid-template-columns: 1fr;
+}
+@container (min-inline-size: 60rem) {
+  .cm-article-layout {
+    grid-template-columns: minmax(0, 1fr) 16rem;   /* 本文 + 目錄 */
+  }
+}
+
+/* ── 斷點（實測 responsive.json 的有效斷點）────────────────
+   🔴 只保留**實測有效**的兩個（768 改欄數、1200 改容器佔比），
+      其餘四個 media query 原站有寫但沒有造成版面變化。
+   ⚠ 不要照抄「CSS 裡有幾個 media query」—— 那不是斷點，
+      斷點是「版面真的變了」的那幾個寬度。 */
+@media (min-width: 1200px) {
+  .cm-container { padding-inline: var(--cm-space-xl); }
+}

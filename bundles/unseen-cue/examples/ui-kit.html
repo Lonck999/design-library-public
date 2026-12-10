@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unseen Cue — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* ── 例頁專用：X 光（把 .uc-vh 攤開來看）── 只在 .kit-xray 裡生效；bundle 本身沒有這條。
+     必須 !important 且選擇器比 .uc-vh 重，否則贏不了工具類（那正是工具類的設計）*/
+  .kit-xray .uc-vh {
+    position: static !important; width: auto !important; height: auto !important;
+    clip: auto !important; clip-path: none !important; overflow: visible !important; white-space: normal !important;
+    display: inline-block; padding: 0 .25em !important; margin: 4px 6px !important; line-height: 1.4;
+    color: #942514; background: #FDECEA; outline: 2px dashed #942514; outline-offset: 0; user-select: text;
+  }
+  .kit-xray h2.uc-vh, .kit-xray label.uc-vh { display: block; width: max-content !important; font-size: 1rem; font-weight: 400; margin: 6px 2px 8px !important; }
+  .kit-xray .uc-vh[aria-live]::after { content: "（空的 live region：按下複製才填字）"; }
+  .kit-section { max-width: var(--uc-width); margin: 0 auto; padding: var(--uc-s5) var(--uc-s3); border-block-start: 1px solid var(--uc-border); }
+  .kit-section > h2 { margin: 0 0 var(--uc-s3); font-size: var(--uc-h3); line-height: var(--uc-h3-lh); }
+  .kit-section > p { max-inline-size: 46rem; margin: 0 0 var(--uc-s3); font-size: var(--uc-small); line-height: 1.5; color: var(--uc-text-2); }
+  .kit-table { border-collapse: collapse; inline-size: 100%; font-size: var(--uc-small); }
+  .kit-table th, .kit-table td { text-align: start; vertical-align: top; padding: var(--uc-s2); border-block-end: 1px solid var(--uc-border); }
+  .kit-table code { font-family: var(--uc-font-mono); font-size: .9em; }
+  .kit-xray { border: 2px dashed #942514; padding: var(--uc-s3); background: var(--uc-page); }
+  .kit-xray .uc-header, .kit-xray .uc-footer { margin: 0; }
+</style>
+</head>
+<body class="uc-page">
+<!-- C:Skip -->
+<a class="uc-skip uc-vh-focusable" href="#main">略過導覽，跳到主要內容</a>
+<!-- /C:Skip -->
+<!-- C:Chrome -->
+<header class="uc-header"><div class="uc-header__inner"><a class="uc-header__brand" href="#">GOV.UK <span>設計系統</span></a><form class="uc-search" role="search" action="#"><label class="uc-vh" for="uc-search-input">搜尋設計系統</label><input class="uc-search__input" id="uc-search-input" type="search" placeholder="搜尋"></form></div></header>
+<nav class="uc-servicenav" aria-label="主選單"><ul><li><a href="#">開始使用</a></li><li aria-current="true"><a href="#">樣式</a></li><li><a href="#">元件</a></li><li><a href="#">模式</a></li><li><a href="#">社群</a></li></ul></nav>
+<!-- /C:Chrome -->
+<div class="uc-split">
+<!-- C:SubNav -->
+<nav class="uc-subnav" aria-labelledby="uc-subnav-h"><h2 class="uc-vh" id="uc-subnav-h">本區頁面</h2><p class="uc-subnav__title">頁面結構</p><ul><li><a href="#">頁面範本</a></li><li aria-current="page"><a href="#">版面</a></li><li><a href="#">間距</a></li><li><a href="#">分隔線</a></li></ul><p class="uc-subnav__title">文字</p><ul><li><a href="#">字型</a></li><li><a href="#">字級</a></li><li><a href="#">標題</a></li><li><a href="#">連結</a></li></ul></nav>
+<!-- /C:SubNav -->
+<main class="uc-prose uc-skip-target" id="main" tabindex="-1">
+  <h1>Unseen Cue</h1>
+  <p>看不見但念得到的字只有一種寫法：<code>.uc-vh</code>（absolute、1px、clip 加 clip-path、不換行、不可選取、<code>!important</code>，前後各補一個空白）。可聚焦的東西用 <code>.uc-vh-focusable</code>，聚焦或按下時還原 —— 按 Tab 鍵，頁面最上方會出現一整條黃色的「略過導覽」。拆解自 GOV.UK Design System，2026-11-21。</p>
+  <h2>連結的尾巴</h2>
+  <p>下面三個範例框的工具列連結看起來一模一樣，聽起來各不相同：隱藏的尾巴補上「是哪一個範例」。</p>
+<!-- C:Examples -->
+<div class="uc-example" id="ex-2-1"><div class="uc-example__toolbar"><a class="uc-link" href="#" target="_blank">另開新分頁檢視範例<span class="uc-vh">：三分之二欄加三分之一欄</span></a></div><div class="uc-example__body"><div class="uc-grid" data-cols="2-1"><div>2 份</div><div>1 份</div></div></div><div class="uc-code"><button class="uc-copy" type="button" data-uc-copy>複製程式碼</button><span class="uc-vh" aria-live="assertive"></span><pre><code>&lt;div class=&quot;uc-grid&quot; data-cols=&quot;2-1&quot;&gt;…&lt;/div&gt;</code></pre></div></div>
+  <div class="uc-example" id="ex-1-1"><div class="uc-example__toolbar"><a class="uc-link" href="#" target="_blank">另開新分頁檢視範例<span class="uc-vh">：二分之一欄</span></a></div><div class="uc-example__body"><div class="uc-grid" data-cols="1-1"><div>1 份</div><div>1 份</div></div></div><div class="uc-code"><button class="uc-copy" type="button" data-uc-copy>複製程式碼</button><span class="uc-vh" aria-live="assertive"></span><pre><code>&lt;div class=&quot;uc-grid&quot; data-cols=&quot;1-1&quot;&gt;…&lt;/div&gt;</code></pre></div></div>
+  <div class="uc-example" id="ex-3-1"><div class="uc-example__toolbar"><a class="uc-link" href="#" target="_blank">另開新分頁檢視範例<span class="uc-vh">：四分之三欄加四分之一欄</span></a></div><div class="uc-example__body"><div class="uc-grid" data-cols="3-1"><div>3 份</div><div>1 份</div></div></div><div class="uc-code"><button class="uc-copy" type="button" data-uc-copy>複製程式碼</button><span class="uc-vh" aria-live="assertive"></span><pre><code>&lt;div class=&quot;uc-grid&quot; data-cols=&quot;3-1&quot;&gt;…&lt;/div&gt;</code></pre></div></div>
+<!-- /C:Examples -->
+</main>
+</div>
+<!-- C:Footer -->
+<footer class="uc-footer"><div class="uc-footer__inner"><h2 class="uc-vh">支援連結</h2><ul><li><a href="#">無障礙聲明</a></li><li><a href="#">網站地圖</a></li><li><a href="#">Cookie</a></li><li><a href="#">隱私</a></li><li><a href="#">聯絡我們</a></li></ul><p>內容依開放政府授權 v3.0 提供。</p></div></footer>
+<!-- /C:Footer -->
+
+<section class="kit-section" id="kit-heard">
+  <h2>看到的與聽到的</h2>
+  <p>每一列是一個角色：左欄是畫面上的字，右欄是無障礙名稱（主張腳本 U5 從無障礙樹讀回來比對）。隱藏的那段一律是「補充」—— 看得到的人從版面位置就已經懂了。</p>
+<!-- C:Heard -->
+<table class="kit-table"><thead><tr><th>角色</th><th>看到的</th><th>聽到的（無障礙名稱）</th></tr></thead><tbody><tr><td>skip link（頁面第一個可聚焦元素）</td><td>平常看不到；Tab 進來才出現整條黃底</td><td>略過導覽，跳到主要內容</td></tr><tr><td>範例框工具列連結 ×3</td><td>另開新分頁檢視範例</td><td>另開新分頁檢視範例 ：三分之二欄加三分之一欄 ／ 另開新分頁檢視範例 ：二分之一欄 ／ 另開新分頁檢視範例 ：四分之三欄加四分之一欄</td></tr><tr><td>側欄的地標標題</td><td>（無：側欄位置本身就說明了）</td><td>本區頁面</td></tr><tr><td>頁尾的地標標題</td><td>（無）</td><td>支援連結</td></tr><tr><td>搜尋框的標籤</td><td>輸入框裡的「搜尋」與放大鏡位置</td><td>搜尋設計系統</td></tr><tr><td>複製鈕旁的 live region</td><td>按鈕字變「已複製」</td><td>（按下時才播報）已複製程式碼</td></tr></tbody></table>
+<!-- /C:Heard -->
+</section>
+
+<section class="kit-section" id="kit-xray-sec">
+  <h2>X 光：把隱藏的字攤開</h2>
+  <p>同一批元件，套上例頁專用的 <code>.kit-xray</code> 把 <code>.uc-vh</code> 撐開（紅色虛線框）。這一區只給人看「藏在哪裡」，bundle 本身沒有這條規則。</p>
+  <div class="kit-xray" id="xray">
+<!-- C:Xray -->
+<header class="uc-header"><div class="uc-header__inner"><a class="uc-header__brand" href="#">GOV.UK <span>設計系統</span></a><form class="uc-search" role="search" action="#"><label class="uc-vh" for="uc-xsearch-input">搜尋設計系統</label><input class="uc-search__input" id="uc-xsearch-input" type="search" placeholder="搜尋"></form></div></header>
+<nav class="uc-servicenav" aria-label="主選單"><ul><li><a href="#">開始使用</a></li><li aria-current="true"><a href="#">樣式</a></li><li><a href="#">元件</a></li><li><a href="#">模式</a></li><li><a href="#">社群</a></li></ul></nav>
+<div class="uc-example" id="ex-xray"><div class="uc-example__toolbar"><a class="uc-link" href="#" target="_blank">另開新分頁檢視範例<span class="uc-vh">：二分之一欄</span></a></div><div class="uc-example__body"><div class="uc-grid" data-cols="1-1"><div>1 份</div><div>1 份</div></div></div><div class="uc-code"><button class="uc-copy" type="button" data-uc-copy>複製程式碼</button><span class="uc-vh" aria-live="assertive"></span><pre><code>&lt;div class=&quot;uc-grid&quot; data-cols=&quot;1-1&quot;&gt;…&lt;/div&gt;</code></pre></div></div>
+<footer class="uc-footer"><div class="uc-footer__inner"><h2 class="uc-vh">支援連結</h2><ul><li><a href="#">無障礙聲明</a></li><li><a href="#">網站地圖</a></li><li><a href="#">Cookie</a></li><li><a href="#">隱私</a></li><li><a href="#">聯絡我們</a></li></ul><p>內容依開放政府授權 v3.0 提供。</p></div></footer>
+<!-- /C:Xray -->
+  </div>
+</section>
+<script src="../components/components.bundle.js"></script>
+<script>window.UnseenCue && window.UnseenCue.wireCopy(document);</script>
+</body>
+</html>

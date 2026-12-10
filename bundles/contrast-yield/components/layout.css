@@ -1,0 +1,212 @@
+/* ══════════════════════════════════════════════════════════════
+   Contrast Yield — 版面
+   拆解自 designsystem.digital.gov（USWDS），擷取 2026-09-29
+
+   🔴 底色畫在 body 不是 html：
+      ① 原站實測就畫在 body（computed body bg = #FCFCFC，html 透明）
+      ② audit-render.mjs 的 effBg 走訪刻意排除 documentElement，
+         畫在 html 上會讓整頁文字被誤判成低對比
+         （KNOWN-ISSUES 2026-09-25 OPEN）
+   ══════════════════════════════════════════════════════════════ */
+
+body {
+  margin: 0;
+  background: var(--cy-page);
+  color: var(--cy-ink);
+  font-family: var(--cy-font);
+  font-size: var(--cy-text-s);
+  line-height: var(--cy-lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 版心 ---------- */
+.cy-container {
+  max-width: var(--cy-container);
+  margin-inline: auto;
+  padding-inline: var(--cy-gutter);
+}
+@media (min-width: 64em) {
+  .cy-container { padding-inline: var(--cy-space-m); }
+}
+
+.cy-prose { max-width: var(--cy-measure); }
+
+/* ---------- 區塊節奏 ---------- */
+.cy-section { padding-block: var(--cy-space-l); }
+.cy-section + .cy-section { border-top: var(--cy-bw-hair) solid var(--cy-border); }
+
+.cy-stack > * + * { margin-block-start: var(--cy-space-s); }
+.cy-stack-l > * + * { margin-block-start: var(--cy-space-m); }
+
+/* ---------- 網格 ----------
+   實測斷點 640px：一行欄數 1 → 2。 */
+.cy-grid {
+  display: grid;
+  gap: var(--cy-space-s);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 40em) { .cy-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64em) { .cy-grid--3 { grid-template-columns: repeat(3, 1fr); } }
+
+/* ══════════════════════════════════════════════════════════════
+   深色帶（banner / footer）
+   ══════════════════════════════════════════════════════════════
+   🔴 這是本 bundle 最容易在 forced-colors 下出事的地方，
+      因為「深色帶」這個概念**本身就是用顏色定義的** ——
+      底色一被 Canvas 接管，深色帶與頁面就長得一模一樣。
+
+   所以深色帶額外有一條 `border-block` ——
+   一般模式下它與底色同色（看不見），
+   forced-colors 下它變成 CanvasText（看得見）。
+   ⚠ 這不是「多畫一條線」，是**讓區塊界線在兩種模式下由不同屬性承載**。
+   ══════════════════════════════════════════════════════════════ */
+.cy-band {
+  background: var(--cy-band);
+  color: var(--cy-band-ink);
+  border-block: var(--cy-bw-hair) solid var(--cy-band);
+  padding-block: var(--cy-space-xs);
+}
+.cy-band--alt      { background: var(--cy-band-alt);      border-block-color: var(--cy-band-alt); }
+.cy-band--deep     { background: var(--cy-band-alt-deep); border-block-color: var(--cy-band-alt-deep); }
+.cy-band a         { color: var(--cy-band-ink); }
+.cy-band a:visited { color: var(--cy-band-ink); }
+
+@media (forced-colors: active) {
+  .cy-band,
+  .cy-band--alt,
+  .cy-band--deep { border-block-color: CanvasText; }
+  .cy-band a         { color: LinkText; }
+  .cy-band a:visited { color: VisitedText; }
+}
+
+/* ---------- 頁首 ---------- */
+.cy-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cy-space-s);
+  padding-block: var(--cy-space-s);
+  border-bottom: var(--cy-bw-hair) solid var(--cy-border);
+}
+.cy-header__brand {
+  font-size: var(--cy-text-m);
+  font-weight: var(--cy-weight-bold);
+  letter-spacing: var(--cy-tracking-tight);
+}
+
+/* ---------- 導覽 ----------
+   實測 1024px 以下 nav display: none（漢堡選單）。
+   本 bundle 保留這個行為但**不做漢堡按鈕的 JS** ——
+   改成小螢幕直排顯示，因為隱藏一個沒有替代入口的導覽
+   在任何偏好模式下都是壞的。⚠ 這是修正，列在 README。 */
+.cy-nav { display: flex; flex-direction: column; gap: var(--cy-space-3xs); }
+@media (min-width: 64em) {
+  .cy-nav { flex-direction: row; gap: var(--cy-space-s); margin-inline-start: auto; }
+}
+
+/* ---------- 頁尾 ---------- */
+.cy-footer {
+  margin-block-start: var(--cy-space-2xl);
+  padding-block: var(--cy-space-l);
+  background: var(--cy-surface-lift);
+  border-top: var(--cy-bw-strong) solid var(--cy-border-strong);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   標題
+   ══════════════════════════════════════════════════════════════ */
+h1, h2, h3, h4 {
+  margin-block: 0 var(--cy-space-2xs);
+  line-height: var(--cy-lh-tight);
+  font-weight: var(--cy-weight-bold);
+}
+h1 { font-size: var(--cy-text-2xl); line-height: var(--cy-lh-head); }
+h2 { font-size: var(--cy-text-l);  }
+h3 { font-size: var(--cy-text-m);  }
+h4 { font-size: var(--cy-text-s);  }
+
+/* 英雄標題：實測原站 h1 為 36px / weight 200。
+   🔴 只用在英雄區，且 forced-colors 下改回 bold ——
+      細字重在系統字重接管後會失去「這是大標」的訊號。 */
+.cy-hero__title {
+  font-size: var(--cy-text-2xl);
+  font-weight: var(--cy-weight-hero);
+  line-height: var(--cy-lh-head);
+}
+@media (forced-colors: active) {
+  .cy-hero__title { font-weight: var(--cy-weight-bold); }
+}
+@media (prefers-contrast: more) {
+  .cy-hero__title { font-weight: var(--cy-weight-bold); }
+}
+
+p { margin-block: 0 var(--cy-space-s); }
+
+/* ---------- 連結 ----------
+   🔴 底線不是裝飾。forced-colors 下連結色會變成 LinkText，
+      但如果周圍文字剛好也被換成同一個系統色，顏色就不再有區分力 ——
+      底線是唯一不依賴色盤的連結訊號。
+      所以這裡**不提供 `text-decoration: none` 的變體**。 */
+a {
+  color: var(--cy-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+a:visited { color: var(--cy-visited); }
+a:hover   { color: var(--cy-accent-hover); text-decoration-thickness: 2px; }
+a:active  { color: var(--cy-accent-active); }
+
+/* ══════════════════════════════════════════════════════════════
+   焦點環 —— 用 outline，不用 box-shadow
+   ══════════════════════════════════════════════════════════════
+   🔴 forced-colors 下 box-shadow 會被**整個移除**（規格要求，
+      因為陰影是裝飾性顏色），outline 則會被換成系統色並保留。
+      用 box-shadow 做焦點環的設計，在高對比模式下會完全沒有焦點指示 ——
+      而那是鍵盤使用者唯一的定位訊號。
+   ⚠ 這條與 verify.mjs 的「inset 陰影」檢查不衝突：
+      inset 陰影用在按鈕外框（裝飾），焦點環用 outline（功能）。
+   ══════════════════════════════════════════════════════════════ */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--cy-focus-width) solid var(--cy-focus);
+  outline-offset: var(--cy-focus-offset);
+}
+
+/* ---------- 跳至主要內容 ---------- */
+.cy-skiplink {
+  position: absolute;
+  inset-inline-start: -999px;
+  background: var(--cy-accent);
+  color: #FFFFFF;
+  padding: var(--cy-space-2xs) var(--cy-space-s);
+  z-index: 10;
+}
+.cy-skiplink:focus {
+  inset-inline-start: var(--cy-space-s);
+  inset-block-start: var(--cy-space-s);
+}
+@media (forced-colors: active) {
+  .cy-skiplink { background: Canvas; color: LinkText; border: var(--cy-bw) solid CanvasText; }
+}
+
+/* ---------- 分隔線 ---------- */
+hr {
+  border: 0;
+  border-top: var(--cy-bw-hair) solid var(--cy-border);
+  margin-block: var(--cy-space-m);
+}
+
+/* ---------- 表格 ----------
+   斑馬紋在 forced-colors 下會消失（底色全塌），
+   所以每一列都有一條下邊框當後備。 */
+.cy-table { width: 100%; border-collapse: collapse; }
+.cy-table th,
+.cy-table td {
+  text-align: start;
+  padding: var(--cy-space-2xs) var(--cy-space-xs);
+  border-bottom: var(--cy-bw-hair) solid var(--cy-border);
+}
+.cy-table th { font-weight: var(--cy-weight-bold); background: var(--cy-surface-lift); }
+.cy-table tbody tr:nth-child(even) { background: var(--cy-surface-lift); }
+@media (forced-colors: active) {
+  .cy-table th { border-bottom-width: var(--cy-bw); }
+}

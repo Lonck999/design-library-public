@@ -1,0 +1,87 @@
+/* ══════════════════════════════════════════════════════════════
+   Clamp Shelf — 🔴 截斷機制（本份識別度全在這支）
+   拆解自 todoist.com，擷取 2026-10-26。overflow-truncated 第 1 份（1/2）。
+
+   > 內容的長度不是設計師能決定的。
+   > 設計師能決定的是：放不下的時候，誰讓步、讓多少、讀者怎麼拿回全文。
+
+   三種處置，各對應一種內容：
+     ① 單行省略  —— 標籤、名稱（讀者靠它「認出來」，前幾個字就夠）
+     ② 多行截斷  —— 摘要、說明（並排卡片要等高；行數是 token）
+     ③ 斷而不截  —— 網址、雜湊、檔名（截掉就失去意義，寧可換行）
+
+   🔴 紅線：不准用 JS 截字（str.slice(0, 40) + "…"、clamp.js、shave）。
+      那會把全文從 DOM 拿掉 —— 螢幕閱讀器、Ctrl+F、搜尋引擎、複製貼上全部讀不到；
+      而且截點是「字數」不是「寬度」，換字型、換語言、換欄寬就全錯。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── ① 單行省略 ─────────────────────────────────────────────
+   三個宣告缺一不可：nowrap（不換行才會溢出）＋ overflow:hidden（溢出才被裁）＋ ellipsis。
+   🔴 第四個才是最常漏的：min-inline-size: 0。
+      flex／grid 子項的 min-width 預設是 auto ＝「內容最小寬」，nowrap 的內容最小寬就是整串字 ——
+      於是元素不會縮、省略號永遠不出現，而是把父層撐破（原站 ._adjacent ._title 用 inline-size:100px＋flex:1 1 0 繞過去；
+      本份直接寫 min-inline-size:0，意圖比較清楚）。
+   ⚠ 只寫在截斷元素自己身上不夠：它的每一層 flex／grid 祖先若也是子項，同樣要 min-inline-size:0
+      （見 .cs-task__body、.cs-icard__body）。 */
+.cs-ellipsis {
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ── ② 多行截斷 ─────────────────────────────────────────────
+   元件只設 --lines（從 tokens/scale.css 的內容角色拿），機制只寫在這裡一次。
+   🔴 -webkit-box 三件套（display／box-orient／line-clamp）是目前唯一跨瀏覽器的寫法；
+      標準的 line-clamp 一併寫上，等它落地時不用改元件。 */
+.cs-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines, 2);
+  line-clamp: var(--lines, 2);
+  overflow: hidden;
+}
+/* 並排卡片等高：先把 N 行的高度預留起來，內容短的卡片也不會矮一截。
+   原站 ._highlightedExcerpt 用 block-size: calc(var(--lines) * var(--font-size) * var(--line-height))；
+   本份用 1lh —— 換字級、換行高都不用重算（metric-derived-spacing 的做法）。
+   🔴 用 min-block-size 不用 block-size：後者在「展開」時要另外解除，前者不用。 */
+.cs-clamp--reserve { min-block-size: calc(var(--lines, 2) * 1lh); }
+
+/* 展開：只換 --lines，不改機制。JS 只負責切 aria-expanded（見 components.bundle.js）。 */
+.cs-clamp[data-expanded="true"] { -webkit-line-clamp: unset; line-clamp: none; }
+
+/* ── ③ 斷而不截 ─────────────────────────────────────────────
+   anywhere 與 break-word 的差別：anywhere 會把「可斷點」算進最小內容寬度 ——
+   所以在 flex／grid 子項裡它能讓元素縮，break-word 不能（還是會撐破）。 */
+.cs-breakable { overflow-wrap: anywhere; }
+
+/* ── 截斷只對看得到的人有效 ────────────────────────────────
+   🔴 截斷是視覺處理，全文永遠在 DOM 裡：螢幕閱讀器讀全文、Ctrl+F 找得到、複製會拿到全文。
+      看得到的人要拿回全文 → 單行用 title（JS 只在真的被截時補，見 wire()）、多行用「展開」按鈕。 */
+.cs-more {
+  display: none;
+  margin-block-start: var(--cs-space-8, .5rem);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cs-link, #0f66ae);
+  font: inherit;
+  font-size: var(--cs-body-xs-font-size, .875rem);
+  font-weight: 600;
+  cursor: pointer;
+}
+.cs-more:hover { text-decoration: underline; }
+/* 只有真的被截了才顯示按鈕（JS 量 scrollHeight > clientHeight 後設 data-clamped）——
+   CSS 沒有「我溢出了嗎」的選擇器，這是本份唯一一處必須靠 JS 的判斷 */
+[data-clamped="true"] + .cs-more,
+[data-expanded="true"] + .cs-more { display: inline-block; }
+
+/* ⚠ 刻意不做展開的高度動畫：line-clamp 的值不能內插，硬做會跳 —— 所以本份沒有 prefers-reduced-motion 分支要寫 */
+
+/* ── 列印 ───────────────────────────────────────────────────
+   紙上沒有「展開」、沒有 hover title ⇒ 截斷全部解除，讓全文印出來。 */
+@media print {
+  .cs-clamp { -webkit-line-clamp: unset; line-clamp: none; display: block; min-block-size: 0; }
+  .cs-ellipsis { white-space: normal; overflow: visible; }
+  .cs-more { display: none !important; }
+}

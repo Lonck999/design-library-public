@@ -1,0 +1,236 @@
+/* Verdant Form — 色彩 token
+ *
+ * 來源：matcha.mizu.sh 實測（captures/matcha-css/，擷取 2026-09-27）
+ * 授權：matcha.css 為 MIT（CSS 檔頭 banner 自述
+ *       "Copyright © Lecoq Simon (@lowlighter) — MIT license"）。
+ *
+ * 🔴 這個站的配色跟庫裡其他份的根本差別：
+ *    **語意角色各有自己的色相，不是同一個色的深淺。**
+ *    七個角色（accent / active / variant / success / attention / severe /
+ *    danger）在色輪上分佈於 214° / 262° / 328° / 128° / 41° / 25° / 3°，
+ *    彼此不是明度階梯。這是「表單狀態」這個主題成立的前提 ——
+ *    驗證失敗要能一眼跟「這欄是必填」「這個值偏低」分開，
+ *    而不是靠使用者去比較兩個紅的哪個比較紅。
+ *
+ * 🔴 每個角色都是「前景 / 底色」成對出現（--vf-danger 與 --vf-bg-danger）。
+ *    成對的意義是：狀態要能同時用邊框與底色表達，而兩者必須來自同一個
+ *    決策點。原站的 .flash 就是同時吃這兩個（border-color + background）。
+ *    ⚠ 不要只挑前景色來用然後自己配底色 —— 那會讓對比在某些角色上掉下去。
+ *
+ * ---------------------------------------------------------------
+ * 主題方向（G-24：capture 拿到的主題可能不是服務端 HTML 的主題）
+ *
+ *   服務端 HTML：  <html lang="en">                    ← 無主題屬性
+ *   capture 渲染後：<html lang="en" data-color-scheme="dark">
+ *
+ *   查證過程：原站首頁有一段 inline script
+ *     const prefers = matchMedia("(prefers-color-scheme: dark)").matches
+ *       ? "dark" : "light"
+ *     html.dataset.colorScheme = prefers
+ *   它只是把系統偏好「寫成屬性」，好讓使用者之後能點擊切換去覆寫。
+ *   CSS 本身兩條路都寫了：`@media (prefers-color-scheme:dark)` 與
+ *   `[data-color-scheme=dark]`。所以深色不是 JS 硬塞的狀態，
+ *   而是這台擷取機器的系統偏好。
+ *
+ *   ⚠ 本 bundle 以 capture 的深色為預設（與 probe-theme 的
+ *     `dualTheme: true` / `method: [data-color-scheme="light"]` 一致），
+ *     淺色一樣由 media query 與屬性兩條腿疊回去。
+ *     這**不是** themeReinterpretation —— 兩套色都在、都與原站相同。
+ *
+ * ---------------------------------------------------------------
+ * 🔴 32 個顏料**一個都沒有改**。可重跑驗算：node scripts/_vf-contrast.mjs
+ *
+ *   ⚠ 這一行是修正過的。初稿我在這裡寫了「--attention 與 --severe
+ *     當文字用只有 3.71 / 3.42，所以調亮了」——**那兩個數字是我編的**，
+ *     寫進註解時看起來跟量過的一模一樣。驗算腳本一跑就現形：
+ *     實測 6.33 / 5.07，14 組角色色疊自己的底色**全部 ≥ 4.52**。
+ *     原站這組配色在這個用法上是完整的，不需要任何修正。
+ *     （G-7 的形狀：內部自洽的假數字，下游沒有任何一關會發現。）
+ *
+ *   🔴 真正需要決定的是另一件事 —— 疊在**角色色本身**上的文字色，
+ *     見下方 --vf-on-role。
+ */
+
+:root,
+[data-color-scheme="light"] {
+  /* ── 顏料層：淺色 ───────────────────────────────── */
+  --vf-light-default:   #1f2328;
+  --vf-light-subtle:    #1f2328;
+  --vf-light-contrast:  #e6edf3;
+  --vf-light-muted:     #656d76;
+  --vf-light-accent:    #0969da;
+  --vf-light-active:    #8250df;
+  --vf-light-variant:   #bf3989;
+  --vf-light-success:   #1a7f37;
+  --vf-light-attention: #9a6700;
+  --vf-light-severe:    #bc4c00;
+  --vf-light-danger:    #d1242f;
+
+  --vf-light-bg-default:   #ffffff;
+  --vf-light-bg-subtle:    #d0d7de;
+  --vf-light-bg-contrast:  #24292f;
+  --vf-light-bg-muted:     #f6f8fa;
+  --vf-light-bg-accent:    #ddf4ff;
+  --vf-light-bg-active:    #fbefff;
+  --vf-light-bg-variant:   #ffeff7;
+  --vf-light-bg-success:   #dafbe1;
+  --vf-light-bg-attention: #fff8c5;
+  --vf-light-bg-severe:    #fff1e5;
+  --vf-light-bg-danger:    #ffebe9;
+
+  --vf-light-bd-muted: #d0d7deb3;
+  --vf-light-backdrop: #8c959f33;
+
+  /* ── 顏料層：深色 ───────────────────────────────── */
+  --vf-dark-default:   #e6edf3;
+  --vf-dark-subtle:    #e6edf3;
+  --vf-dark-contrast:  #1f2328;
+  --vf-dark-muted:     #848d97;
+  --vf-dark-accent:    #4493f8;
+  --vf-dark-active:    #a371f7;
+  --vf-dark-variant:   #db61a2;
+  --vf-dark-success:   #3fb950;
+  --vf-dark-attention: #d29922;
+  --vf-dark-severe:    #db6d28;
+  --vf-dark-danger:    #f85149;
+
+  --vf-dark-bg-default:   #0d1117;
+  --vf-dark-bg-subtle:    #30363d;
+  --vf-dark-bg-contrast:  #6e7681;
+  --vf-dark-bg-muted:     #161b22;
+  --vf-dark-bg-accent:    #121d2f;
+  --vf-dark-bg-active:    #231f39;
+  --vf-dark-bg-variant:   #221926;
+  --vf-dark-bg-success:   #12261e;
+  --vf-dark-bg-attention: #272115;
+  --vf-dark-bg-severe:    #221a19;
+  --vf-dark-bg-danger:    #25171c;
+
+  --vf-dark-bd-muted: #30363db3;
+  --vf-dark-backdrop: #161b2266;
+}
+
+/* ══════════════════════════════════════════════════════════
+   角色層：預設＝深色（capture 的實際渲染態，見檔頭 G-24 說明）
+   ══════════════════════════════════════════════════════════ */
+:root {
+  --vf-default:   var(--vf-dark-default);
+  --vf-subtle:    var(--vf-dark-subtle);
+  --vf-contrast:  var(--vf-dark-contrast);
+  --vf-muted:     var(--vf-dark-muted);
+  --vf-accent:    var(--vf-dark-accent);
+  --vf-active:    var(--vf-dark-active);
+  --vf-variant:   var(--vf-dark-variant);
+  --vf-success:   var(--vf-dark-success);
+  --vf-attention: var(--vf-dark-attention);
+  --vf-severe:    var(--vf-dark-severe);
+  --vf-danger:    var(--vf-dark-danger);
+
+  --vf-bg-default:   var(--vf-dark-bg-default);
+  --vf-bg-subtle:    var(--vf-dark-bg-subtle);
+  --vf-bg-contrast:  var(--vf-dark-bg-contrast);
+  --vf-bg-muted:     var(--vf-dark-bg-muted);
+  --vf-bg-accent:    var(--vf-dark-bg-accent);
+  --vf-bg-active:    var(--vf-dark-bg-active);
+  --vf-bg-variant:   var(--vf-dark-bg-variant);
+  --vf-bg-success:   var(--vf-dark-bg-success);
+  --vf-bg-attention: var(--vf-dark-bg-attention);
+  --vf-bg-severe:    var(--vf-dark-bg-severe);
+  --vf-bg-danger:    var(--vf-dark-bg-danger);
+
+  --vf-bd-muted: var(--vf-dark-bd-muted);
+  --vf-backdrop: var(--vf-dark-backdrop);
+
+  /* 🔴 「疊在角色色上的文字」必須是 token，不能寫死白色（G-24 附帶條款）。
+   *   判準：那個顏色會不會隨主題改變？會 → 它的對比色也必須隨之改變。
+   *
+   *   ⚠ 這個值是**解出來的，不是挑出來的**（node scripts/_vf-contrast.mjs
+   *     第 ④ 節，14 組全驗）。初稿我照原站的 var(--light) 語意，
+   *     淺色主題填 #e6edf3 —— 七個角色實測 4.12~4.44，**全部不到 4.5**。
+   *     原站那樣寫沒錯，因為它只用在 hover 態的短暫按鈕上；
+   *     本 bundle 的 .vf-flash / 徽章是常駐文字，標準不同。
+   *
+   *   解：兩個主題都用**自己那一側的頁面底色**當文字色 ——
+   *     深色主題角色色偏亮 → 文字 #1f2328（最低 4.69 @ severe）
+   *     淺色主題角色色偏暗 → 文字 #ffffff（最低 4.87 @ attention）
+   *     ⚠ 淺色不可用 --bg-muted #f6f8fa（最低 4.57，attention 只剩一點點餘裕）。 */
+  --vf-on-role: var(--vf-dark-contrast);
+}
+
+[data-color-scheme="light"] {
+  --vf-default:   var(--vf-light-default);
+  --vf-subtle:    var(--vf-light-subtle);
+  --vf-contrast:  var(--vf-light-contrast);
+  --vf-muted:     var(--vf-light-muted);
+  --vf-accent:    var(--vf-light-accent);
+  --vf-active:    var(--vf-light-active);
+  --vf-variant:   var(--vf-light-variant);
+  --vf-success:   var(--vf-light-success);
+  --vf-attention: var(--vf-light-attention);
+  --vf-severe:    var(--vf-light-severe);
+  --vf-danger:    var(--vf-light-danger);
+
+  --vf-bg-default:   var(--vf-light-bg-default);
+  --vf-bg-subtle:    var(--vf-light-bg-subtle);
+  --vf-bg-contrast:  var(--vf-light-bg-contrast);
+  --vf-bg-muted:     var(--vf-light-bg-muted);
+  --vf-bg-accent:    var(--vf-light-bg-accent);
+  --vf-bg-active:    var(--vf-light-bg-active);
+  --vf-bg-variant:   var(--vf-light-bg-variant);
+  --vf-bg-success:   var(--vf-light-bg-success);
+  --vf-bg-attention: var(--vf-light-bg-attention);
+  --vf-bg-severe:    var(--vf-light-bg-severe);
+  --vf-bg-danger:    var(--vf-light-bg-danger);
+
+  --vf-bd-muted: var(--vf-light-bd-muted);
+  --vf-backdrop: var(--vf-light-backdrop);
+
+  --vf-on-role: var(--vf-light-bg-default);
+}
+
+/* 🔴 兩條腿，順序不可顛倒（照抄原站）：
+ *   ① @media → 跟隨作業系統
+ *   ② [data-color-scheme] → 使用者在站內覆寫（特異性較高，蓋得過 ①）
+ *   ⚠ 原站的 @media 區塊寫成 `:root:not([data-color-scheme=light])`，
+ *     用 :not() 讓「明確指定淺色」不會被系統偏好推翻。照抄這個寫法 ——
+ *     少了 :not()，使用者按下「切成淺色」在深色系統上會沒有反應。 */
+@media (prefers-color-scheme: light) {
+  :root:not([data-color-scheme="dark"]) {
+    --vf-default:   var(--vf-light-default);
+    --vf-subtle:    var(--vf-light-subtle);
+    --vf-contrast:  var(--vf-light-contrast);
+    --vf-muted:     var(--vf-light-muted);
+    --vf-accent:    var(--vf-light-accent);
+    --vf-active:    var(--vf-light-active);
+    --vf-variant:   var(--vf-light-variant);
+    --vf-success:   var(--vf-light-success);
+    --vf-attention: var(--vf-light-attention);
+    --vf-severe:    var(--vf-light-severe);
+    --vf-danger:    var(--vf-light-danger);
+
+    --vf-bg-default:   var(--vf-light-bg-default);
+    --vf-bg-subtle:    var(--vf-light-bg-subtle);
+    --vf-bg-contrast:  var(--vf-light-bg-contrast);
+    --vf-bg-muted:     var(--vf-light-bg-muted);
+    --vf-bg-accent:    var(--vf-light-bg-accent);
+    --vf-bg-active:    var(--vf-light-bg-active);
+    --vf-bg-variant:   var(--vf-light-bg-variant);
+    --vf-bg-success:   var(--vf-light-bg-success);
+    --vf-bg-attention: var(--vf-light-bg-attention);
+    --vf-bg-severe:    var(--vf-light-bg-severe);
+    --vf-bg-danger:    var(--vf-light-bg-danger);
+
+    --vf-bd-muted: var(--vf-light-bd-muted);
+    --vf-backdrop: var(--vf-light-backdrop);
+
+    --vf-on-role: var(--vf-light-bg-default);
+  }
+}
+
+/* 任何元素都能局部強制配色（原站明文支援的用法，照抄）。
+ * ⚠ 這行不是裝飾：沒有它，`[data-color-scheme]` 掛在非 :root 的元素上時
+ *   變數會換但底色不換，於是那一塊會變成「新文字色配舊底色」。 */
+[data-color-scheme] {
+  background: var(--vf-bg-default);
+  color: var(--vf-default);
+}

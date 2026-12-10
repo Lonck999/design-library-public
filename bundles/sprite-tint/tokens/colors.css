@@ -1,0 +1,41 @@
+/* ══════════════════════════════════════════════════════════════
+   Sprite Tint — 色彩（單一淺色主題）
+   拆解自 ionic.io/ionicons，擷取 2026-11-08。
+   來源：captures/ionicons/styles.css 的 --color-* 宣告（逐字，名稱照原站的色名）。
+   theme-modes.json：dualTheme false —— 原站沒有暗色主題，本份不捏造一個。
+
+   🔴 圖示沒有自己的顏色 token。
+      sprite 裡的 <path> 只帶 class，顏色從 <use> 所在的那段文字繼承（currentColor）。
+      要改圖示色 ＝ 改「放圖示的那個元素」的 color。
+   ══════════════════════════════════════════════════════════════ */
+:root { color-scheme: light; }
+
+:root {
+  --st-bg:          #FFFFFF;
+  --st-bg-soft:     #F6F7F9;   /* 小搜尋框底 */
+  --st-catskill:    #ECF0F6;   /* --color-catskill-white：按鈕底、選中格子底、版本 badge */
+  --st-catskill-hi: #E3E9F3;   /* .btn:hover */
+  --st-mirage:      #171C24;   /* --color-mirage：h1 */
+  --st-shark:       #272A2F;   /* --color-shark：正文最深、toast 底 */
+  --st-lead:        #3C4B62;   /* p.lead 實測 rgb(60,75,98) */
+  --st-carbon:      #677483;   /* --c-carbon-50：h1 第二行 */
+  --st-pale-sky:    #697384;   /* --color-pale-sky：nav、次要文字 */
+  --st-oslo:        #868B95;   /* --color-oslo-gray */
+  --st-heather:     #BEC7D5;   /* --color-heather：原站搜尋圖示與 placeholder（1.70:1，本份不拿來畫必讀的東西）*/
+  --st-cell-ink:    #373737;   /* .icon-results__cell svg { color: rgb(55,55,55) } —— 格子圖示的字色 */
+  --st-melrose:     #AEC6FF;   /* toast 裡的連結 */
+  --st-melrose-dark:#4C5873;   /* --color-melrose-dark */
+  --st-blue:        #3880FF;   /* --color-dodger-blue：原站連結、toggle、logo */
+  --st-focus-ring:  #C2D8FF;   /* --c-focus（原站 box-shadow 3px）*/
+
+  /* 🔴 偏離（文字對比）：
+     ① 原站藍 #3880FF 對白 3.68 —— 連結與 toggle 都是 13–18px 文字，AA 要 4.5。
+        本份改 Ionic 自己的 primary-shade #3171E0（4.60），色相不變。
+     ② 原站按鈕字 #697384 疊 #ECF0F6 只有 4.19 —— 改原站的 melrose-dark #4C5873（6.22）。
+     ③ 搜尋圖示 #BEC7D5 對白 1.70（非文字要 3）—— 改 oslo-gray #868B95（3.42）。
+     ④ 原站焦點 = 3px #C2D8FF 光暈，對白 1.44 —— 本份改 2px #3171E0 outline（4.60）。 */
+  --st-link:        #3171E0;
+  --st-btn-ink:     #4C5873;
+  --st-search-icon: #868B95;
+  --st-focus:       #3171E0;
+}

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>申請護照 — GDS Civic</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  /* ⚠ 這是一個**內頁**範例，不是首頁。
+     依 probe-pages 實測，GOV.UK 內頁的排版規則與首頁不同：
+       h1  一律 48px（首頁在寬螢幕會長到 64px）→ 用 .ds-h1--page
+       h2  一律 24px（首頁抽到的代表樣本是 36px）→ 用 .ds-h2--section
+       行寬 630px 跨頁一致 → .ds-prose 的 --measure 已是 630px
+     只看首頁截圖做的話，這頁會被做成 64px + 36px，整個比例都會偏大。 */
+  .masthead {
+    background: var(--color-header-bg);
+    border-bottom: 10px solid var(--color-header-bg);
+    padding: var(--space-sm) 0;
+  }
+  .masthead__inner {
+    max-width: var(--container-max); margin: 0 auto; padding: 0 var(--space-md);
+    display: flex; align-items: center; gap: var(--space-lg); flex-wrap: wrap;
+  }
+  .masthead__logo {
+    color: var(--color-header-ink); font-weight: 700; font-size: var(--text-h3);
+    text-decoration: none;
+  }
+  .masthead__logo:focus { background: var(--color-focus); color: var(--color-on-focus); }
+  .masthead__nav { display: flex; gap: var(--space-lg); margin-left: auto; }
+  .masthead__nav a {
+    color: var(--color-header-ink); text-decoration: none; font-size: var(--text-body-sm); font-weight: 700;
+  }
+  .masthead__nav a:hover { text-decoration: underline; }
+  .masthead__nav a:focus { background: var(--color-focus); color: var(--color-on-focus); }
+
+  .phase {
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-sm) 0; margin-bottom: var(--space-lg);
+    font-size: var(--text-body-sm);
+  }
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  .steps li {
+    counter-increment: step;
+    border-top: 2px solid var(--color-border);
+    padding: var(--space-md) 0;
+    display: flex; gap: var(--space-md); align-items: flex-start;
+  }
+  .steps li::before {
+    content: counter(step);
+    flex: none; width: 32px; height: 32px;
+    background: var(--color-header-bg); color: var(--color-header-ink);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: var(--text-body-sm);
+  }
+  .steps h3 { margin: 0 0 4px; font-size: var(--text-h4); }
+  .steps p { margin: 0; color: var(--color-ink-muted); font-size: var(--text-body-sm); }
+</style>
+</head>
+<body>
+
+<a class="ds-skip" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <a href="#" class="masthead__logo">GOV.CIVIC</a>
+    <nav class="masthead__nav">
+      <a href="#">服務</a><a href="#">部門</a><a href="#">搜尋</a>
+    </nav>
+  </div>
+</header>
+
+<div class="ds-container">
+  <div class="phase">
+    <strong class="gds-tag">BETA</strong>
+    <span style="margin-left:var(--space-sm)">這是新服務——您的<a class="gds-link" href="#">意見回饋</a>將協助我們改進。</span>
+  </div>
+  <div id="crumb"></div>
+</div>
+
+<main id="main" class="ds-container" style="padding-bottom:var(--space-4xl)">
+
+  <div id="banner"></div>
+
+  <div class="ds-layout">
+    <div>
+      <!-- 內頁 h1 = 48px 固定，不隨斷點放大到 64px（probe-pages 實測） -->
+      <h1 class="ds-h1 ds-h1--page">申請或續期英國護照</h1>
+
+      <p class="ds-prose">
+        線上申請護照通常需要 3 週。如果您需要在 3 週內取得護照，可使用<a href="#">加急服務</a>。
+      </p>
+
+      <div id="inset"></div>
+
+      <h2 class="ds-h2 ds-h2--section">申請前準備</h2>
+      <ul class="ds-prose">
+        <li>一張數位照片（<a href="#">照片規格說明</a>）</li>
+        <li>信用卡或簽帳金融卡</li>
+        <li>舊護照（如果是續期）</li>
+        <li>推薦人的聯絡資訊</li>
+      </ul>
+
+      <h2 class="ds-h2 ds-h2--section">申請流程</h2>
+      <ol class="steps">
+        <li><div><h3>填寫線上表單</h3><p>約需 20 分鐘，可中途儲存。</p></div></li>
+        <li><div><h3>上傳照片</h3><p>系統會自動檢查照片是否符合規格。</p></div></li>
+        <li><div><h3>繳費</h3><p>成人護照 £88.50，兒童護照 £57.50。</p></div></li>
+        <li><div><h3>寄回舊護照</h3><p>使用系統提供的預付郵資標籤。</p></div></li>
+      </ol>
+
+      <h2 class="ds-h2 ds-h2--section">費用</h2>
+      <p class="ds-prose">線上申請比紙本申請便宜。以下為 2026 年 4 月起的費率：</p>
+      <ul class="ds-prose">
+        <li>成人（16 歲以上）線上申請：<strong>£88.50</strong></li>
+        <li>兒童（16 歲以下）線上申請：<strong>£57.50</strong></li>
+        <li>紙本申請另加 <strong>£12.50</strong></li>
+      </ul>
+
+      <div id="details"></div>
+
+      <div style="margin-top:var(--space-xl)" id="startBtn"></div>
+    </div>
+
+    <aside>
+      <div id="sideCard"></div>
+      <div style="margin-top:var(--space-lg)">
+        <h3 class="ds-h3" style="margin-top:0">相關服務</h3>
+        <ul style="list-style:none; padding:0; margin:0; font-size:var(--text-body)">
+          <li style="margin-bottom:var(--space-sm)"><a class="gds-link" href="#">申請簽證</a></li>
+          <li style="margin-bottom:var(--space-sm)"><a class="gds-link" href="#">出生證明副本</a></li>
+          <li style="margin-bottom:var(--space-sm)"><a class="gds-link" href="#">國民保險號碼</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="gds-footer">
+  <div class="ds-container">
+    <div style="display:flex; gap:var(--space-2xl); flex-wrap:wrap; margin-bottom:var(--space-lg)">
+      <div>
+        <h3 style="font-size:var(--text-body); margin:0 0 var(--space-sm)">服務與資訊</h3>
+        <ul style="list-style:none; padding:0; margin:0">
+          <li><a class="gds-link" href="#">福利</a></li>
+          <li><a class="gds-link" href="#">出生與死亡登記</a></li>
+          <li><a class="gds-link" href="#">護照與旅遊</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:var(--text-body); margin:0 0 var(--space-sm)">政府活動</h3>
+        <ul style="list-style:none; padding:0; margin:0">
+          <li><a class="gds-link" href="#">部門</a></li>
+          <li><a class="gds-link" href="#">政策</a></li>
+          <li><a class="gds-link" href="#">統計資料</a></li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin:0; color:var(--color-ink-muted)">
+      本頁面採用 GDS Civic Design System · 拆解自 GOV.UK
+    </p>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var G = GDSCivic, $ = function (s) { return document.querySelector(s); };
+
+  $('#crumb').innerHTML = G.Breadcrumb({
+    items:[{ label:'首頁', href:'#' }, { label:'護照與旅遊', href:'#' }, { label:'申請護照' }]
+  });
+
+  $('#banner').innerHTML = G.Banner({
+    title:'Important',
+    body:'因應暑假旺季，目前處理時間可能延長至 6 週。請提早申請。'
+  });
+
+  $('#inset').innerHTML = G.InsetText({
+    text:'如果您的舊護照在 2026 年 4 月 6 日之前簽發，需要額外提供推薦人資訊。'
+  });
+
+  $('#details').innerHTML = G.Details({
+    summary:'如果我的申請被退回怎麼辦？',
+    body:'系統會寄送電子郵件說明退回原因。您可以在 28 天內補件，不需要重新繳費。超過 28 天則需重新申請。'
+  });
+
+  $('#startBtn').innerHTML = G.Button({ label:'開始申請' });
+
+  $('#sideCard').innerHTML = G.Card({
+    title:'處理時間查詢', href:'#', tag:'Service',
+    body:'輸入申請編號即可查詢目前進度。', bar:true
+  });
+})();
+</script>
+</body>
+</html>

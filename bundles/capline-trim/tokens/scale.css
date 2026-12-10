@@ -1,0 +1,68 @@
+/* ══════════════════════════════════════════════════════════════
+   Capline Trim — 尺標 token（圓角 / 陰影 / 動態 / 斷點）
+   拆解自 glyphsapp.com，擷取 2026-10-04。
+
+   ⚠️ 本檔的值多數是「忠實但不是識別度」—— 真正的識別度在 fonts.css。
+      列在這裡是為了讓 bundle 能還原出原站的樣子。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 圓角 ───────────────────────────────────────────────────
+     extract 報 steps [0, 5, 10]，與實測按鈕一致：
+       .Button--primary / --square  → 0px（方角）
+       .Button--secondary           → 5px
+       .Testimonial / .Highlight-*  → 10px（部分只圓上緣 10px 10px 0 0）
+     🔴 沒有 pill（999px）那一階 —— 這個站刻意不用膠囊形。
+        不可因為「現代站通常有 pill」就補一階。 */
+  --ct-radius-none: 0;
+  --ct-radius-sm: 5px;
+  --ct-radius-md: 10px;
+  /* 原站 .Testimonial--regular 的實測值：只圓上緣 */
+  --ct-radius-card-top: 10px 10px 0 0;
+
+  /* ── 陰影 ───────────────────────────────────────────────────
+     ⚠️ extract 的「特徵」欄報「使用 inset 陰影做內凹/立體邊框」。
+        逐一查證後：原站的 --_image-shadow-color 與 --_overflow-shadow-color
+        是**漸層遮罩**用的顏色（捲動容器邊緣的淡出），不是元件的立體陰影。
+        🔴 卡片實測 boxShadow 全部 `none` —— 這個站用邊框與底色分層，不用陰影。
+        所以本份不提供元件陰影 token，只保留那兩個遮罩色。
+        不可「補一組陰影讓它看起來現代」—— 那是加入原站沒有的東西。 */
+  --ct-fade-color: light-dark(#E9F3EB, #0D0D0D);
+
+  /* ── 動態 ───────────────────────────────────────────────────
+     原站 --nav-underline-duration: 0.35s，另有一組自訂動畫
+     RandomGroup-reveal（extract 偵測到 1 組）。 */
+  --ct-dur-fast: 0.15s;
+  --ct-dur-base: 0.35s;   /* 原站實測值 */
+  --ct-ease: cubic-bezier(0.2, 0, 0.1, 1);
+
+  /* ── 版面 ───────────────────────────────────────────────────
+     extract 報 containerMaxWidth 1240px。
+     ⚠️ 本份另提供 ch 版本：內容欄用 ch（跟字數走），
+        外層容器用 px（跟螢幕走）—— 兩者約束的不是同一件事。 */
+  --ct-container: 1240px;
+  --ct-gutter: var(--ct-space-15);
+}
+
+/* ── 斷點（來自 probe-responsive.mjs）────────────────────────
+   ⚠️ 本份只用兩個斷點，因為原站的 RWD 主要靠 clamp() 流體縮放，
+      媒體查詢只在「版面要重排」時出現。
+      🔴 這與 fluid-intrinsic 那個分類重疊，但不是本份的主張 ——
+         本份的主張是垂直留白怎麼算，不是水平版面怎麼流動。 */
+@media (width < 48rem) {
+  :root {
+    --ct-gutter: var(--ct-space-1);
+    /* 🔴 窄螢幕不縮小 lh 倍數 —— 那些外距本來就跟著字級與行高走，
+       字級由 clamp 縮小時它們自動跟著變。
+       手動再乘一個係數會變成雙重縮放。 */
+  }
+}
+
+/* ── 🔴 prefers-reduced-motion ───────────────────────────────
+   原站有寫（蓋導覽底線與 RandomGroup-reveal），本份擴及全部 transition。 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ct-dur-fast: 0.01ms;
+    --ct-dur-base: 0.01ms;
+  }
+}

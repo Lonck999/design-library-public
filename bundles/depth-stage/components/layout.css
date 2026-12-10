@@ -1,0 +1,115 @@
+/* Depth Stage — 版面
+ *
+ * 來源：animista.net 實測（page-patterns.json / responsive.json，2026-09-24）
+ *
+ * 實測版面事實：
+ *   · 三個頁面樣式：/ 、/cookies、/play/*
+ *   · header / nav / aside 在 page-patterns 全部是 null，只有 footer(h 69)
+ *     🔴 因為這個站是**全螢幕應用式版面**：畫面由 .frame 整片切換，
+ *        不是「頁首＋內容＋頁尾」的文件式版面。照抄這個結構。
+ *   · containerMaxWidth 1400px
+ *   · 有效斷點只有兩個，而且改的都是「一行幾欄」：
+ *       768px  → 3 欄 → 4 欄
+ *       992px  → 4 欄 → 5 欄
+ *     ⚠ @media 宣告有 8 組（max-767 143 條最多），但實際造成版面換版的
+ *       只有上面兩個 —— 其餘多半是尺寸微調。不要把 8 組都當斷點。
+ */
+
+/* ── 全螢幕舞台 ──
+ * 🔴 .frame 是「整片畫面」，同一時間只有一片可見，
+ *    切換靠 depth.css 的入場／退場動畫。 */
+.ds-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--ds-stage);
+  color: var(--ds-ink);
+  font-family: var(--ds-font-body);
+  font-size: var(--ds-text-base);
+  font-weight: var(--ds-weight-body);
+  line-height: var(--ds-lh-base);
+}
+
+.ds-frame {
+  position: relative;
+  z-index: 50;
+  display: block;
+  margin: 0;
+  padding: 0;
+  opacity: 1;
+}
+.ds-frame[hidden],
+.ds-frame--out { display: none; }
+
+/* 入口區（原站 .intro：padding 50px ＋ perspective 500px）*/
+.ds-intro {
+  padding: var(--ds-space-5xl);
+  perspective: 500px;
+}
+@media (max-width: 767px) {
+  .ds-intro { padding: 30px; }   /* 原站 .mobile-wrapper .intro 實測值 */
+}
+
+/* 側出主選單（原站 .main-nav-wrapper：perspective 300px ＋ translateX）*/
+.ds-nav-drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(320px, 85vw);
+  height: 100%;
+  background: var(--ds-surface-deep);
+  color: var(--ds-on-deep);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-out;
+  perspective: 300px;
+  z-index: 100;
+}
+.ds-shell--nav-open .ds-nav-drawer { transform: translateX(0); }
+
+/* ── 物件網格：本系統唯一的重複單元 ──
+ * 實測換版：<768 → 3 欄、768~991 → 4 欄、≥992 → 5 欄 */
+.ds-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--ds-space-xl);
+  width: 100%;
+  max-width: var(--ds-container);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 768px) { .ds-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 992px) { .ds-grid { grid-template-columns: repeat(5, 1fr); } }
+
+/* 網格單元：正方形、置中、無圓角（原站 108×108 的分類鈕）*/
+.ds-grid-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  background: var(--ds-surface);   /* #DFDFDF 區塊底，站在白色頁面上 */
+  text-align: center;
+}
+
+/* 工具列（深色反轉層）*/
+.ds-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-sm);
+  padding: var(--ds-space-sm) var(--ds-space-xl);
+  background: var(--ds-surface-deep);
+  color: var(--ds-on-deep);
+}
+
+.ds-footer {
+  min-height: 69px;              /* 實測 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--ds-space-xl);
+  background: var(--ds-stage);
+  color: var(--ds-ink-mute);
+  font-size: var(--ds-text-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-nav-drawer { transition: none; }
+}

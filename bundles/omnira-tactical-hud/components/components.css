@@ -1,0 +1,271 @@
+/* ==========================================================
+   Omnira Tactical HUD — Components
+
+   ⚠ 依賴 styles.css（tokens + .om-chamfer）。
+     單獨載入本檔不會有正確外觀。
+
+   🔴 選擇器一律「class ＋ data-comp」並列，不可加元素限定。
+      探針頁用 <span> 渲染所有元件，寫 `button[data-comp="button"]`
+      會永遠比對不到（AGENT-LESSONS G-24）。
+   ========================================================== */
+
+/* ==========================================================
+   按鈕
+   ========================================================== */
+.om-btn, [data-comp="button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--om-space-2);
+  padding: 10px var(--om-space-5);
+  min-height: 44px;
+  font-family: var(--om-font-body);
+  font-size: var(--om-text-label);
+  font-weight: var(--om-weight-label);
+  text-transform: uppercase;
+  letter-spacing: var(--om-tracking);
+  text-decoration: none;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  background: var(--om-accent);
+  color: var(--om-on-accent);
+  clip-path: polygon(
+    var(--om-chamfer) 0, calc(100% - var(--om-chamfer)) 0,
+    100% var(--om-chamfer), 100% calc(100% - var(--om-chamfer)),
+    calc(100% - var(--om-chamfer)) 100%, var(--om-chamfer) 100%,
+    0 calc(100% - var(--om-chamfer)), 0 var(--om-chamfer)
+  );
+}
+
+/* 🔴 實心鈕 hover 要往「更亮」走，不是更暗。
+   按鈕文字是黑色，把底色壓暗會讓對比下降（5.07 → 3.83）。
+   深字按鈕的 hover 一律往亮的方向。 */
+.om-btn:hover, [data-comp="button"]:hover {
+  background: var(--om-white);
+  color: var(--om-black);
+}
+
+/* ---------- 外框鈕 / 幽靈鈕 ----------
+   🔴 clip-path 會把 border 一起削掉，所以描邊要用雙層偽元素：
+      ::before 是切角的色塊，::after 是內縮 1px 的底色塊，
+      兩者相減就是一圈切角描邊。
+   ⚠ 外層自己不裁（clip-path: none），交給偽元素。
+
+   🔴 outline 與 ghost 必須共用同一組結構規則。
+      2026-09-09 踩過：只把 `background` 給了 .om-btn--ghost::before，
+      而 content/position/inset/clip-path 那組只列了 outline 的選擇器 ——
+      結果 ghost 的偽元素 content 是 none（根本沒生成），
+      外框整個消失，但 CSS 語法完全合法、沒有任何錯誤訊號。
+      是截圖比對才發現的（AGENT-LESSONS「拿資料對照截圖」）。 */
+.om-btn--outline, [data-comp="button-secondary"],
+.om-btn--ghost,   [data-comp="button-ghost"] {
+  position: relative;
+  background: transparent;
+  clip-path: none;
+}
+.om-btn--outline, [data-comp="button-secondary"] { color: var(--om-accent); }
+
+.om-btn--outline::before, .om-btn--outline::after,
+[data-comp="button-secondary"]::before, [data-comp="button-secondary"]::after,
+.om-btn--ghost::before, .om-btn--ghost::after,
+[data-comp="button-ghost"]::before, [data-comp="button-ghost"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: polygon(
+    var(--om-chamfer) 0, calc(100% - var(--om-chamfer)) 0,
+    100% var(--om-chamfer), 100% calc(100% - var(--om-chamfer)),
+    calc(100% - var(--om-chamfer)) 100%, var(--om-chamfer) 100%,
+    0 calc(100% - var(--om-chamfer)), 0 var(--om-chamfer)
+  );
+}
+/* ::after 是內縮的底色塊，兩者共用 */
+.om-btn--outline::after, [data-comp="button-secondary"]::after,
+.om-btn--ghost::after,   [data-comp="button-ghost"]::after {
+  inset: 1px;
+  background: var(--om-black);
+}
+.om-btn--outline::before, [data-comp="button-secondary"]::before {
+  background: var(--om-accent);
+}
+/* hover 時整顆反相成實心 */
+.om-btn--outline:hover, [data-comp="button-secondary"]:hover {
+  color: var(--om-on-accent);
+}
+.om-btn--outline:hover::after, [data-comp="button-secondary"]:hover::after {
+  background: var(--om-accent);
+}
+
+/* ---------- 幽靈鈕（白色細框）----------
+   ⚠ 描邊用 ink-subtle 不用 ink-faint：
+     faint（白 30%）在黑底上只有 2.46，細框幾乎看不見。 */
+.om-btn--ghost, [data-comp="button-ghost"] {
+  color: var(--om-ink-muted);
+}
+.om-btn--ghost::before, [data-comp="button-ghost"]::before {
+  background: var(--om-ink-subtle);
+}
+.om-btn--ghost:hover, [data-comp="button-ghost"]:hover {
+  color: var(--om-ink);
+}
+.om-btn--ghost:hover::before, [data-comp="button-ghost"]:hover::before {
+  background: var(--om-ink);
+}
+
+/* ---------- 導覽 CTA ----------
+   實測四頁完全一致：103x36、padding 6px 16px、0.5px 橘框。 */
+.om-btn--nav {
+  min-height: 36px;
+  padding: 6px var(--om-space-4);
+}
+.om-btn--nav::after { inset: var(--om-hairline); }
+
+/* ==========================================================
+   面板 / 卡片
+   ⚠ 原站四頁的卡片樣本都是 0，已查證屬實
+     （<article> 0 個、shadow-* 工具類 0 個）。
+     作品項目是「滿版圖 + 圖下一行字」，沒有卡片容器。
+     所以 card 與 panel 在本 bundle 是同一個東西 —— 忠於原站。
+   ========================================================== */
+.om-panel, [data-comp="panel"],
+.om-card,  [data-comp="card"] {
+  background: var(--om-surface);
+  border: 1px solid var(--om-border);
+  color: var(--om-ink);
+  padding: var(--om-space-6);
+  border-radius: 0;
+  clip-path: polygon(
+    var(--om-chamfer) 0, calc(100% - var(--om-chamfer)) 0,
+    100% var(--om-chamfer), 100% calc(100% - var(--om-chamfer)),
+    calc(100% - var(--om-chamfer)) 100%, var(--om-chamfer) 100%,
+    0 calc(100% - var(--om-chamfer)), 0 var(--om-chamfer)
+  );
+}
+
+/* ==========================================================
+   標籤 / 篩選膠囊
+   ========================================================== */
+.om-tag, [data-comp="tag"] {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--om-space-2) var(--om-space-4);
+  font-family: var(--om-font-body);
+  font-size: var(--om-text-label);
+  font-weight: var(--om-weight-label);
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--om-ink-muted);
+  border: var(--om-hairline) solid var(--om-border);
+  border-radius: 0;
+  clip-path: polygon(
+    var(--om-chamfer-sm) 0, calc(100% - var(--om-chamfer-sm)) 0,
+    100% var(--om-chamfer-sm), 100% calc(100% - var(--om-chamfer-sm)),
+    calc(100% - var(--om-chamfer-sm)) 100%, var(--om-chamfer-sm) 100%,
+    0 calc(100% - var(--om-chamfer-sm)), 0 var(--om-chamfer-sm)
+  );
+}
+.om-tag--active, [data-comp="tag-active"] {
+  background: var(--om-accent);
+  color: var(--om-on-accent);
+  border-color: var(--om-accent);
+}
+
+/* ==========================================================
+   輸入框
+   實測 contact 頁：rgba(255,255,255,.05) 底、細白邊、直角。
+   ========================================================== */
+.om-input, [data-comp="input"] {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: var(--om-space-3) var(--om-space-4);
+  font-family: var(--om-font-body);
+  font-size: var(--om-text-body);
+  background: var(--om-surface);
+  color: var(--om-ink);
+  border: 1px solid var(--om-border);
+  border-radius: 0;
+  clip-path: polygon(
+    var(--om-chamfer) 0, calc(100% - var(--om-chamfer)) 0,
+    100% var(--om-chamfer), 100% calc(100% - var(--om-chamfer)),
+    calc(100% - var(--om-chamfer)) 100%, var(--om-chamfer) 100%,
+    0 calc(100% - var(--om-chamfer)), 0 var(--om-chamfer)
+  );
+}
+.om-input::placeholder { color: var(--om-ink-faint); }
+.om-input:hover, [data-comp="input"]:hover { border-color: var(--om-ink-faint); }
+
+/* ==========================================================
+   四角括號（瞄準器框）
+   標籤與區塊標題用這個代替完整邊框 —— HUD 的核心視覺語言之一。
+   只畫四個角的短線，中段留空。
+   ========================================================== */
+.om-brackets {
+  position: relative;
+  display: inline-block;
+  padding: var(--om-space-2) var(--om-space-4);
+  font-family: var(--om-font-body);
+  font-size: var(--om-text-label);
+  font-weight: var(--om-weight-label);
+  text-transform: uppercase;
+  color: var(--om-ink-muted);
+}
+.om-brackets::before, .om-brackets::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--om-accent);
+  pointer-events: none;
+}
+.om-brackets::before { top: 0; left: 0;    border-right: 0; border-bottom: 0; }
+.om-brackets::after  { bottom: 0; right: 0; border-left: 0;  border-top: 0; }
+
+/* ==========================================================
+   狀態指示點
+   唯一允許圓角的元件，也是唯一用到綠色的地方。
+   ========================================================== */
+.om-status-dot, [data-comp="status-dot"] {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--om-radius-full);
+  background: var(--om-status);
+  box-shadow: 0 0 0 4px var(--om-status-glow);
+}
+
+/* ==========================================================
+   導覽列
+   實測四頁一致：高 82px、position: relative（不是 sticky）。
+   ⚠ 容器選擇器會蓋掉裡面元件的 token，
+     所以 .om-nav a 要排除按鈕（AGENT-LESSONS 既有教訓）。
+   ========================================================== */
+.om-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 82px;
+  gap: var(--om-space-6);
+}
+.om-nav a:not(.om-btn) {
+  font-family: var(--om-font-body);
+  font-size: var(--om-text-label);
+  font-weight: var(--om-weight-label);
+  text-transform: uppercase;
+  color: var(--om-ink-muted);
+  border-bottom: 0;
+}
+.om-nav a:not(.om-btn):hover { color: var(--om-accent); }
+
+/* ── 掃描線容器 ───────────────────────────────────────────
+   ⚠ 這兩行是**版面**屬性，必須留在元件層而不是 motion 層。
+   .om-scan 的動畫（::after 的掃描線）在 motion/motion.css，
+   但「建立定位脈絡 + 裁切溢出」是容器本身的責任 ——
+   不載入 motion 時它仍然要成立，否則選配性不成立。
+   （2026-09-09 由 verify-motion.mjs 抓出，見該檔說明） */
+.om-scan {
+  position: relative;
+  overflow: hidden;
+}

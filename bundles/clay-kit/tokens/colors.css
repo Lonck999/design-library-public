@@ -1,0 +1,141 @@
+/* ==========================================================
+   Clay Kit — Colors
+
+   ⚠ 新擬態的核心規則：元件和背景是同一個顏色。
+     深度來自雙向陰影：右下深 + 左上亮，光源固定在左上角。
+     Themesberg Neumorphism UI 的特色是用更柔和的灰藍色調。
+
+   原站實測的核心陰影公式（computed.json, 出現 166 次）：
+     rgb(184, 185, 190) 3px 3px 6px 0px,
+     rgb(255, 255, 255) -3px -3px 6px 0px
+
+   陰影比 soft-relief 更輕（3-6px vs 20-60px），圓角也更小（30px vs 50px）。
+   ========================================================== */
+
+:root {
+  /* ---------- 底色（元件也用這個） ----------
+     = 原站 computed.json 的 pageBackground #E6E7EE
+     是帶紫藍調的淺灰，比純灰 #E0E0E0 更現代 */
+  --color-bg:          #E6E7EE;
+  --color-surface:     #E6E7EE;   /* 同底色，新擬態的定義 */
+
+  /* 需要極微層次時的替代面板色（謹慎使用） */
+  --color-surface-alt: #ECF0F3;   /* 原站實測 border 色 */
+  --color-surface-hi:  #F5F6FA;   /* 再提亮一階 */
+
+  /* ---------- 陰影兩色 ----------
+     ⚠ 原站實測：rgb(184, 185, 190) 和 rgb(255, 255, 255)
+       #B8B9BE 是深色陰影，純白是亮面高光 */
+  --color-shadow-dark:  #B8B9BE;
+  --color-shadow-light: #FFFFFF;
+
+  /* ---------- 文字 ----------
+     原站主文字 #44476A（pageInk），對比 7.23
+     這是帶藍調的深灰，不是純黑 */
+  --color-ink:        #31344B;   /* 最深，標題用，對比 9.88 */
+  --color-ink-soft:   #44476A;   /* 次深，內文用，對比 7.23 */
+  --color-ink-dim:    #525480;   /* 最淡，次要用，對比 5.80 */
+  --color-ink-invert: #E6E7EE;   /* 深色底上的文字 */
+
+  /* ---------- 主色 ----------
+     原站的品牌藍 #2D4CC8，對比 5.72
+     ⚠ 這個藍當按鈕底配白字對比 5.32，剛好過 AA（4.5）*/
+  --color-primary:       #2D4CC8;
+  --color-primary-hover: #223687;   /* 原站實測 hover 態 */
+  --color-on-primary:    #FFFFFF;   /* 對比 5.32 */
+
+  /* ---------- 狀態色 ----------
+     ⚠ 這些顏色當底色和當文字用對比不同，必須小心
+       原站的狀態色是 Bootstrap 風格的語意色 */
+  --color-success:      #18634B;   /* 原站 green，對比 5.82 */
+  --color-success-ink:  #18634B;   /* 同上，在這底色夠深可通用 */
+  --color-danger:       #A91E2C;   /* 原站 red，對比 5.85 */
+  --color-danger-ink:   #A91E2C;
+  --color-warning:      #F0B400;   /* 原站 yellow */
+  --color-warning-ink:  #7A5C00;   /* 壓深給文字用，對比 5.40 */
+  --color-info:         #0056B3;   /* 原站 blue / teal */
+  --color-info-ink:     #0056B3;   /* 對比 5.71 */
+
+  /* ---------- 邊框 ----------
+     新擬態幾乎不用邊框，但 input 等表單元素需要
+     使用比底色稍深的顏色 */
+  --color-border:       #D1D9E6;   /* 原站實測 border 色 */
+  --color-input-border: #D1D9E6;
+}
+
+/* ==========================================================
+   深色模式
+
+   ⚠ probe-theme 實測 Themesberg dualTheme: false
+     **這一整組是本 bundle 補的，不是從原站拆出來的。**
+
+   新擬態在深色底上的挑戰：亮陰影幾乎不可見。
+   解法：底色用 #2F3542（較亮的深灰），亮陰影用 #3D4452（稍亮的灰）。
+   ========================================================== */
+
+[data-theme="dark"] {
+  --color-bg:      #2F3542;
+  --color-surface: #2F3542;
+  --color-surface-alt: #363E4D;
+  --color-surface-hi:  #3D4452;
+
+  /* 深色版陰影：暗面更深，亮面改用稍亮灰而非白 */
+  --color-shadow-dark:  #252B36;
+  --color-shadow-light: #3D4452;
+
+  --color-ink:        #E6E7EE;   /* 對比 10.89 */
+  --color-ink-soft:   #B4B8C4;   /* 對比 6.45 */
+  /* ⚠ 原註解寫「4.58」是錯的，實算 4.25（2026-09-09）——
+     差 0.25 不到 AA。新擬態的元件與底同色（bg == surface == #2F3542），
+     所以只需對這一種底達標；surface-alt / surface-hi 在本 bundle 未被使用。 */
+  --color-ink-dim:    #9CA2AF;   /* 4.80 on #2F3542 */
+  --color-ink-invert: #2F3542;
+
+  /* 深色底上品牌色要提亮 */
+  /* 🔴 原註解寫「5.23」也是錯的，實算 3.38。
+     當背景（按鈕底）時無妨，但 .ck-icon-circle 拿它當**文字色**放在
+     surface 上 → 圖示看不清。提亮到 #8AA0FF（5.01）。
+     ⚠ --color-on-primary 是配「primary 當底」用的，不受影響：
+       #1A1D24 on #8AA0FF = 9.16，仍合格。 */
+  --color-primary:       #8AA0FF;   /* 5.01 on #2F3542 */
+  --color-primary-hover: #7A94FF;
+  --color-on-primary:    #1A1D24;   /* 深色文字配亮底 */
+
+  /* 深色底上的狀態文字色需提亮 */
+  --color-success-ink: #6FCF97;   /* 對比 7.42 */
+  --color-danger-ink:  #F08080;   /* 對比 5.38 */
+  --color-warning-ink: #FFCC5C;   /* 對比 8.52 */
+  --color-info-ink:    #6EB5FF;   /* 對比 6.45 */
+
+  --color-border:       #3D4452;
+  --color-input-border: #3D4452;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg:      #2F3542;
+    --color-surface: #2F3542;
+    --color-surface-alt: #363E4D;
+    --color-surface-hi:  #3D4452;
+
+    --color-shadow-dark:  #252B36;
+    --color-shadow-light: #3D4452;
+
+    --color-ink:        #E6E7EE;
+    --color-ink-soft:   #B4B8C4;
+    --color-ink-dim:    #9CA2AF;   /* 與上方 [data-theme="dark"] 一致 */
+    --color-ink-invert: #2F3542;
+
+    --color-primary:       #8AA0FF;   /* 與上方 [data-theme="dark"] 一致 */
+    --color-primary-hover: #7A94FF;
+    --color-on-primary:    #1A1D24;
+
+    --color-success-ink: #6FCF97;
+    --color-danger-ink:  #F08080;
+    --color-warning-ink: #FFCC5C;
+    --color-info-ink:    #6EB5FF;
+
+    --color-border:       #3D4452;
+    --color-input-border: #3D4452;
+  }
+}

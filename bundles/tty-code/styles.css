@@ -1,0 +1,80 @@
+/* ========================================
+   TTY Code — 統一入口
+   ========================================
+   
+   這個檔案是唯一需要 import 的入口。
+   順序不可調換：fonts → colors → typography → spacing → motion
+*/
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/typography.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/motion.css');
+@import url('./components/components.css');
+
+/* 基礎重設 */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* 預設的 terminal 容器樣式 */
+.tc-terminal {
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  padding: var(--space-8) var(--space-4);
+}
+
+/* 行結構（帶行號） */
+.tc-line {
+  display: flex;
+  line-height: var(--leading-normal);
+}
+
+.tc-line-content {
+  flex: 1;
+}
+
+/* 導覽列 */
+.tc-nav {
+  background: var(--color-surface);
+  padding: var(--space-2) var(--space-4);
+  display: flex;
+  gap: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tc-nav a {
+  color: var(--color-ink);
+  font-weight: var(--weight-medium);
+}
+
+.tc-nav a:hover {
+  color: var(--color-accent);
+}
+
+/* 分隔線（用邊框字元） */
+.tc-divider {
+  border: none;
+  height: auto;
+  text-align: center;
+  color: var(--color-border);
+  margin: var(--space-6) 0;
+}
+
+.tc-divider::before {
+  content: '────────────────────────────────────────';
+  display: block;
+}

@@ -1,0 +1,215 @@
+/* ==========================================================
+   Geist Precision — Colors
+   純中性色系統：黑、白、灰。沒有品牌彩色。
+
+   ⚠ 這不是「還沒挑顏色」，是刻意的決定。
+     加一個品牌紫或品牌藍當主視覺，就不是這套系統了。
+     彩色只用於狀態提示（success / warning / danger）。
+
+   ⚠ 2026-08-29 重建：所有色值改用原站 `--ds-*` 尺標的實測值。
+     出處是 `captures/vercel/styles.css` 裡的兩個規則區塊：
+       :root, .light-theme, .dark .invert-theme, .dark-theme .invert-theme   ← 淺色
+       .dark, .dark-theme, .invert-theme                                     ← 深色
+     每個 token 後面都標了它對應的原站變數名。
+     **沒有出處的值一律不留**（舊版有 6 個是自己調的，見 README 對照表）。
+
+   ⚠ 最重要的修正：**Vercel 的灰階與藍階是「整組跟著主題翻轉」的**，
+     不是一組尺標兩套主題共用。舊版把深色那組寫死在 `:root`，
+     淺色模式下 `--gray-*` / `--blue-*` 全部還是深色值。
+   ========================================================== */
+
+:root {
+  /* ---------- 頁面底層 ---------- */
+  --color-bg:            #000000;   /* --ds-background-100（深色）*/
+  --color-surface:       #0A0A0A;   /* 實測 topBackgrounds 第 1 名 */
+
+  /* ⚠ 這兩個只差 4% 亮度，是本系統的層次手法（不用陰影）。
+     注意出處不同：#000000 來自 --ds-background-100，
+     但 #0A0A0A **不是任何 --ds-* 變數** ——
+     原站深色的 --ds-background-200 也是 #000。
+     #0A0A0A 是 theme-modes 實測 topBackgrounds 的第 1 名，
+     由 Tailwind utility 直接畫在元素上。**量到的，不是變數來的。** */
+
+  /* ---------- 文字三階 ---------- */
+  --color-ink:           #EDEDED;   /* --ds-gray-1000（深色）。不是純白 */
+  --color-ink-muted:     #A0A0A0;   /* --ds-gray-900（深色）。黑底對比 8.03 */
+  --color-ink-subtle:    #8F8F8F;   /* --ds-gray-700（深色）。黑底對比 6.19 */
+
+  /* ---------- 描邊（取代陰影） ---------- */
+  --color-border:        #2E2E2E;   /* --ds-gray-400（深色）*/
+  --color-border-strong: #454545;   /* --ds-gray-500（深色）*/
+
+  /* ---------- 主色（黑白反轉） ---------- */
+  --color-primary:       #EDEDED;   /* --ds-gray-1000（深色）= 主要按鈕底 */
+  --color-on-primary:    #0A0A0A;
+
+  /* ---------- 完整 10 階灰（深色主題） ----------
+     ⚠ 原站是 100→1000 共十階，1000 是**最亮**的那一階（深色主題下）。
+     舊版只寫到 900 且把 1000 漏掉，等於少了最常用的文字色出處。 */
+  --gray-100:  #1A1A1A;
+  --gray-200:  #1F1F1F;
+  --gray-300:  #292929;
+  --gray-400:  #2E2E2E;
+  --gray-500:  #454545;
+  --gray-600:  #878787;
+  --gray-700:  #8F8F8F;
+  --gray-800:  #7D7D7D;
+  --gray-900:  #A0A0A0;   /* 舊版寫 #A1A1A1，原站是 #a0a0a0 */
+  --gray-1000: #EDEDED;
+
+  /* ---------- 藍階：只用於 focus 與連結強調（深色主題） ---------- */
+  --blue-500: #004287;   /* 舊版 #0A4380 無出處 */
+  --blue-600: #0090FF;
+  --blue-700: #0071F6;   /* focus ring。舊版 #0072F5 無出處 */
+  --blue-800: #005FD8;   /* 舊版 #0062D1 無出處 */
+  --blue-900: #50A8FF;   /* 舊版 #52A8FF 無出處。黑底對比 8.39 */
+
+  /* ---------- 狀態色（不參與版面配色） ----------
+     ⚠ 這三個在深淺兩套主題各有一組值，而且**必須拆「底色用 / 文字用」**
+       （KNOWN-ISSUES #16）。本系統的狀態色幾乎都當文字用（Tag、提示），
+       所以預設指向 -900 那一階（對比最高的），底色用另開 -surface。 */
+  --color-success:         #00CA52;   /* --ds-green-900（深色）。黑底對比 9.57 */
+  --color-success-surface: #009335;   /* --ds-green-800（深色）*/
+  --color-warning:         #FFB200;   /* --ds-amber-700（深色）。黑底對比 11.62 */
+  --color-warning-surface: #FF9900;   /* --ds-amber-800（深色）*/
+  --color-danger:          #FF5E63;   /* --ds-red-900（深色）。黑底對比 7.03 */
+  --color-danger-surface:  #E2162A;   /* --ds-red-800（深色）*/
+
+  /* ---------- 半透明（浮層專用） ----------
+     ⚠ 不要用 color-mix() 產生這些值。Chrome 會回傳
+       `color(srgb 0 0 0 / 0.5)` 這種格式，下游工具（含本專案的
+       audit-render.mjs）解析 rgb 數字時會讀成 rgb(0,0,0)，
+       量出來的對比完全是錯的。**兩套主題各寫一組 rgba 最安全。**
+     實測出處：遮罩 `oklab(… / 0.5)`、面板下緣線 rgba(…,0.1) */
+  --overlay-scrim:  rgba(0, 0, 0, .5);          /* 深色主題的遮罩 */
+  --overlay-hairline: rgba(255, 255, 255, .13); /* 深色：面板下緣 1px 亮線 */
+  --overlay-bar:    rgba(0, 0, 0, .72);         /* 深色：半透明頂欄 */
+
+  /* ---------- 程式碼 ---------- */
+  --color-code-bg:   #0A0A0A;
+  --color-code-text: #EDEDED;
+
+  /* ---------- 程式碼區塊的外框（兩套主題都維持深色） ----------
+     ⚠ KNOWN-ISSUES #15：底色不隨主題反轉的元件，文字色也不能反轉。
+       語法高亮是 GitHub Dark 調色盤，只在深色底上成立，
+       所以整個 code block（含檔名列）在淺色主題也維持深色。 */
+  --code-chrome-bg:     #161B22;
+  --code-chrome-border: #30363D;
+  --code-chrome-ink:    #C9D1D9;
+}
+
+/* ==========================================================
+   淺色模式
+   同樣是純中性，只是反過來。
+
+   ⚠ 整組尺標都要翻，不只是語意 token。
+     Vercel 的 --ds-gray-* / --ds-blue-* 在 .light-theme 區塊裡
+     是**另外一整組值**，不是同一組換個名字用。
+   ========================================================== */
+[data-theme="light"] {
+  --color-bg:            #FFFFFF;   /* --ds-background-100（淺色）*/
+  --color-surface:       #FAFAFA;   /* --ds-background-200（淺色）。也是 body 實測底色 */
+
+  --color-ink:           #171717;   /* --ds-gray-1000（淺色）*/
+  --color-ink-muted:     #4D4D4D;   /* --ds-gray-900（淺色）。白底對比 8.45
+                                       ⚠ 舊版寫 #666666 無出處。
+                                       #4D4D4D 同時是 capture 文字色統計的第 1 名
+                                       （rgb(77,77,77)，weight 81）*/
+  --color-ink-subtle:    #8F8F8F;   /* --ds-gray-700（淺色）。⚠ 白底對比僅 3.23，
+                                       只能用在大字或非必要資訊上 */
+
+  --color-border:        #EBEBEB;   /* --ds-gray-200（淺色）。與按鈕實測描邊
+                                       rgb(235,235,235) 完全吻合 */
+  --color-border-strong: #C9C9C9;   /* --ds-gray-500（淺色）。舊版 #D4D4D4 無出處 */
+
+  --color-primary:       #171717;   /* 實測「Deploy now」按鈕底 rgb(23,23,23) */
+  --color-on-primary:    #FFFFFF;
+
+  /* 灰階整組翻成淺色版 */
+  --gray-100:  #F2F2F2;
+  --gray-200:  #EBEBEB;
+  --gray-300:  #E6E6E6;
+  --gray-400:  #EAEAEA;
+  --gray-500:  #C9C9C9;
+  --gray-600:  #A8A8A8;
+  --gray-700:  #8F8F8F;
+  --gray-800:  #7D7D7D;
+  --gray-900:  #4D4D4D;
+  --gray-1000: #171717;
+
+  /* 藍階整組翻成淺色版 */
+  --blue-500: #97CCFF;
+  --blue-600: #51AEFF;
+  --blue-700: #0070F7;   /* focus ring。白底對比 4.51 */
+  --blue-800: #005EDC;
+  --blue-900: #0064E2;
+
+  /* 狀態色淺色版：文字用要選白底上過 AA 的那一階 */
+  --color-success:         #107D32;   /* --ds-green-900（淺色）。白底對比 5.25 */
+  --color-success-surface: #279141;   /* --ds-green-800（淺色）*/
+  --color-warning:         #A64F00;   /* --ds-amber-900（淺色）。白底對比 5.62
+                                         ⚠ 不能用深色那顆 #FFB200，白底只有 1.81 */
+  --color-warning-surface: #FF9900;   /* --ds-amber-800（淺色）*/
+  --color-danger:          #D60020;   /* --ds-red-900（淺色）。白底對比 5.41 */
+  --color-danger-surface:  #E70022;   /* --ds-red-800（淺色）*/
+
+  --overlay-scrim:  rgba(250, 250, 250, .5);   /* 淺色遮罩。實測 oklab(0.984799 … / .5) */
+  --overlay-hairline: rgba(0, 0, 0, .1);      /* 淺色：面板下緣線。實測 rgba(0,0,0,0.1) */
+  --overlay-bar:    rgba(255, 255, 255, .72);
+
+  /* ⚠ 程式碼區塊刻意**不**跟著淺色主題翻（見 :root 的說明）。
+     舊版翻成 #FAFAFA，導致 GitHub Dark 的語法色配亮底，
+     實測 `'edge'` 對比只有 1.47。 */
+  --color-code-bg:       #0A0A0A;
+  --color-code-text:     #EDEDED;
+}
+
+/* 自動跟隨系統偏好。
+   :not([data-theme="dark"]) 讓手動設定仍能覆蓋自動判斷。 */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --color-bg:            #FFFFFF;
+    --color-surface:       #FAFAFA;
+
+    --color-ink:           #171717;
+    --color-ink-muted:     #4D4D4D;
+    --color-ink-subtle:    #8F8F8F;
+
+    --color-border:        #EBEBEB;
+    --color-border-strong: #C9C9C9;
+
+    --color-primary:       #171717;
+    --color-on-primary:    #FFFFFF;
+
+    --gray-100:  #F2F2F2;
+    --gray-200:  #EBEBEB;
+    --gray-300:  #E6E6E6;
+    --gray-400:  #EAEAEA;
+    --gray-500:  #C9C9C9;
+    --gray-600:  #A8A8A8;
+    --gray-700:  #8F8F8F;
+    --gray-800:  #7D7D7D;
+    --gray-900:  #4D4D4D;
+    --gray-1000: #171717;
+
+    --blue-500: #97CCFF;
+    --blue-600: #51AEFF;
+    --blue-700: #0070F7;
+    --blue-800: #005EDC;
+    --blue-900: #0064E2;
+
+    --color-success:         #107D32;
+    --color-success-surface: #279141;
+    --color-warning:         #A64F00;
+    --color-warning-surface: #FF9900;
+    --color-danger:          #D60020;
+    --color-danger-surface:  #E70022;
+
+    --overlay-scrim:  rgba(250, 250, 250, .5);
+    --overlay-hairline: rgba(0, 0, 0, .1);
+    --overlay-bar:    rgba(255, 255, 255, .72);
+
+    --color-code-bg:       #0A0A0A;
+    --color-code-text:     #EDEDED;
+  }
+}

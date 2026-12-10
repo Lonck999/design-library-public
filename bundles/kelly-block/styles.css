@@ -1,0 +1,15 @@
+/* ==========================================================
+   Kelly Block — 統一入口
+
+   ⚠ import 順序不可調換：
+     typography 用到 fonts 的字族變數，
+     spacing 的 media query 會覆寫 typography 的字級，
+     components 讀前面所有變數。
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/typography.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/motion.css');
+@import url('./components/components.css');

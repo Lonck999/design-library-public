@@ -1,0 +1,155 @@
+/* ══════════════════════════════════════════════════════════════
+   Quorum Grid — 元件（只讀 token；🔴 本檔沒有任何數量偽類，也沒有寬度 @media 以外的版面分支）
+   視覺沿用 IKEA us/en 首頁（Skapa）：白底、#111 字、#F5F5F5 磚、64px 膠囊、#FFDB00 Family 標、#0058A3 藍按鈕。
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--qg-bg);
+  color: var(--qg-text);
+  font: 400 var(--qg-fs-sm) / var(--qg-lh-body) var(--qg-font);
+}
+:where(h1, h2, h3) { color: var(--qg-ink); margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--qg-focus-ring); outline-offset: 2px; box-shadow: 0 0 0 4px var(--qg-bg); }
+
+.qg-page { padding-inline: var(--qg-page-pad); max-width: 90rem; margin-inline: auto; }
+.qg-section { margin-block: var(--qg-sp-6) var(--qg-sp-7); }
+.qg-section__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--qg-sp-2) var(--qg-sp-4); margin-block-end: var(--qg-sp-4); }
+.qg-section__title { font-size: var(--qg-h2); font-weight: 700; line-height: 1.5; }
+.qg-section__note { font-size: var(--qg-fs-xs); color: var(--qg-muted); }
+
+/* ── bento 容器：模板、欄數、列高全是 token（count.css 依數量給值） ───────────── */
+.qg-bento {
+  display: grid;
+  gap: var(--qg-gap);
+  grid-template-columns: repeat(var(--qg-cols), minmax(0, 1fr));
+  grid-template-areas: var(--qg-areas);
+  grid-template-rows: var(--qg-rows);
+  grid-auto-flow: row;           /* 不用 dense：第 6 格以後照 DOM 順序排，讀屏與 Tab 順序＝視覺順序 */
+}
+
+/* ── 磚：一張圖（CSS 畫的佔位場景）＋左下角文字；本身不知道自己在第幾格、有幾格 ── */
+.qg-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--qg-tile);
+  color: var(--qg-ink);
+  text-decoration: none;
+  container: qg-tile / inline-size;
+}
+.qg-tile__scene { position: absolute; inset: 0; background: var(--qg-scene, var(--qg-tile)); }
+.qg-tile__body { position: relative; display: grid; gap: var(--qg-sp-2); justify-items: start; padding: var(--qg-sp-4); }
+.qg-tile__title { font-size: var(--qg-fs-md); font-weight: 700; line-height: var(--qg-lh-tight); background: var(--qg-bg); padding: var(--qg-sp-2) var(--qg-sp-3); max-width: 22ch; }
+.qg-tile:hover .qg-tile__title, .qg-tile:focus-visible .qg-tile__title { text-decoration: underline; }
+.qg-tile:focus-visible { outline-offset: -4px; box-shadow: inset 0 0 0 6px var(--qg-bg); }
+@container qg-tile (inline-size < 15rem) {
+  .qg-tile__body { padding: var(--qg-sp-3); gap: var(--qg-sp-1); }
+  .qg-tile__title { font-size: var(--qg-fs-xs); padding: var(--qg-sp-1) var(--qg-sp-2); }
+}
+@container qg-tile (inline-size >= 30rem) {
+  .qg-tile__body { padding: var(--qg-sp-6); }
+  .qg-tile__title { font-size: var(--qg-fs-lg); }
+}
+
+/* 文字磚（原站第一格：#007CC1 藍底白字，Save up to $100） */
+.qg-tile--promo { background: var(--qg-promo); color: var(--qg-on-dark); justify-content: space-between; }
+.qg-tile--promo .qg-tile__body { padding: var(--qg-sp-6); align-content: start; }
+.qg-tile--promo .qg-tile__headline { font-size: clamp(1.5rem, 9cqi, 4.5rem); font-weight: 700; line-height: 1; color: var(--qg-on-dark); margin: 0; max-width: 9ch; }
+.qg-tile--promo .qg-tile__text { font-size: var(--qg-fs-md); line-height: 1.5; max-width: 28ch; margin: 0; }
+.qg-tile--promo .qg-round { margin: var(--qg-sp-6); }
+
+/* 佔位場景：三種家具剪影色塊（不放照片；色取原站照片的主色，僅示意） */
+.qg-scene--sofa  { --qg-scene: linear-gradient(#E8E2D8 0 46%, #CFC6B8 46%); }
+.qg-scene--sofa::after  { content: ""; position: absolute; inset: 20% 14% 50%; background: #B5281C; border-radius: 1.5rem 1.5rem .5rem .5rem; box-shadow: 0 2.5rem 0 -1rem #8E1D14; }
+.qg-scene--bed   { --qg-scene: linear-gradient(#DDE3E6 0 44%, #C7CDD0 44%); }
+.qg-scene--bed::after   { content: ""; position: absolute; inset: 22% 10% 50%; background: #F7F4EE; border-radius: .75rem; box-shadow: inset 0 1.25rem 0 #8AA3B4; }
+.qg-scene--lamp  { --qg-scene: radial-gradient(circle at 50% 26%, #FFE9A8 0 18%, #2E3A46 19% 100%); }
+.qg-scene--shelf { --qg-scene: repeating-linear-gradient(#D7C3A3 0 2.75rem, #A88A60 2.75rem 3rem); }
+.qg-scene--plant { --qg-scene: linear-gradient(#DCE2D6 0 52%, #C5CCBE 52%); }   /* 第一版 #EEF0EA：白色標題框貼上去看不到邊（claude -p 手機版看圖） */
+.qg-scene--plant::after { content: ""; position: absolute; inset: 10% 36% 50%; background: #3F6B45; border-radius: 50% 50% 45% 45%; box-shadow: 0 3rem 0 -1.6rem #C9A77C; }
+
+/* Family 價格標（原站 #FFDB00 膠囊、12px 700） */
+.qg-family { display: inline-flex; align-items: center; min-height: 1.5rem; padding: 0 .75rem 0 1rem; border-radius: var(--qg-radius-pill); background: var(--qg-family); color: var(--qg-ink); font-size: var(--qg-fs-xs); font-weight: 700; letter-spacing: .0089em; }
+.qg-price { font-size: var(--qg-fs-lg); font-weight: 700; color: var(--qg-ink); text-shadow: 2.24px 2.24px 0 var(--qg-price-shadow); }
+
+/* ── 圓形箭頭鈕（原站文字磚右下的 56px 白圓） ── */
+.qg-round { display: inline-grid; place-items: center; inline-size: var(--qg-btn-h-lg); block-size: var(--qg-btn-h-lg); border-radius: 50%; background: var(--qg-bg); color: var(--qg-ink); border: 1px solid transparent; }
+.qg-round svg { inline-size: 1.5rem; block-size: 1.5rem; fill: currentColor; }
+
+/* ── 按鈕／chip ─────────────────────────────────────────────────── */
+.qg-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--qg-sp-2);
+  min-block-size: var(--qg-btn-h); padding-inline: 1.5rem;
+  border: 1px solid transparent; border-radius: var(--qg-radius-pill);
+  background: var(--qg-ink); color: var(--qg-on-dark);
+  font: 700 var(--qg-fs-xs) / 1 var(--qg-font);
+  text-decoration: none; cursor: pointer;
+  transition: background-color .1s cubic-bezier(.4, 0, .4, 1), transform .1s cubic-bezier(.4, 0, .4, 1);
+}
+.qg-btn:hover { background: var(--qg-primary-hover); }
+.qg-btn:active { background: var(--qg-primary-press); transform: scale(.97); }
+.qg-btn--blue { background: var(--qg-blue); }
+.qg-btn--blue:hover { background: var(--qg-blue-hover); }
+/* secondary：框是 inset 陰影不是 border（原站 .hnf-btn--secondary --box-shadow: inset 0 0 0 1px #111，hover 變 2px）；透明 border 留給 forced-colors */
+.qg-btn--ghost { background: transparent; color: var(--qg-ink); box-shadow: inset 0 0 0 1px var(--qg-ink); }
+.qg-btn--ghost:hover { background: transparent; box-shadow: inset 0 0 0 2px var(--qg-ink); }
+.qg-btn--lg { min-block-size: var(--qg-btn-h-lg); font-size: var(--qg-fs-sm); }
+
+.qg-chips { display: flex; flex-wrap: wrap; gap: var(--qg-sp-2); padding: 0; margin: 0; list-style: none; }
+.qg-chip { display: inline-flex; align-items: center; min-block-size: var(--qg-btn-h); padding: 0 1.5rem; border-radius: var(--qg-radius-pill); background: var(--qg-tile); color: var(--qg-ink); border: 2px solid transparent; font-size: var(--qg-fs-xs); text-decoration: none; }
+.qg-chip[aria-pressed="true"] { background: var(--qg-bg); border-color: var(--qg-ink); }
+
+/* ── 輪播：欄寬與導航顯示都是 token（count.css：只有一張 ⇒ 100% 寬、導航 none） ── */
+.qg-rail { display: grid; gap: var(--qg-sp-4); }
+.qg-rail__track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: var(--qg-rail-col);
+  gap: var(--qg-gap); overflow-x: auto; scroll-snap-type: inline mandatory; overscroll-behavior-inline: contain;
+  scrollbar-width: none; padding: 0; margin: 0; list-style: none;
+}
+.qg-rail__track::-webkit-scrollbar { display: none; }
+.qg-rail__track > li { scroll-snap-align: start; min-width: 0; }
+.qg-rail__card { display: grid; grid-template-rows: auto 1fr; min-block-size: 15rem; background: var(--qg-tile); text-decoration: none; color: var(--qg-ink); }
+.qg-rail__card .qg-tile__scene { position: relative; aspect-ratio: 16 / 9; }
+.qg-rail__card p { margin: 0; padding: var(--qg-sp-4); font-weight: 700; }
+.qg-rail__nav { display: var(--qg-rail-nav); align-items: center; gap: var(--qg-sp-4); }
+.qg-rail__bar { flex: 1; block-size: 2px; background: var(--qg-line); position: relative; }
+.qg-rail__bar::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 30%; background: var(--qg-ink); }
+.qg-rail__btn { display: inline-grid; place-items: center; inline-size: var(--qg-btn-h); block-size: var(--qg-btn-h); border-radius: 50%; border: 1px solid transparent; background: var(--qg-tile); color: var(--qg-ink); cursor: pointer; }
+.qg-rail__btn:hover { background: var(--qg-line); }
+.qg-rail__btn[aria-disabled="true"] { background: transparent; border-color: var(--qg-line); color: var(--qg-muted); cursor: default; }
+.qg-rail__btn svg { inline-size: 1rem; block-size: 1rem; fill: currentColor; }
+
+/* ── 麵包屑：顯示與分隔符全是 token（count.css 依位置與數量給值） ── */
+.qg-crumbs { display: flex; flex-wrap: wrap; align-items: center; row-gap: var(--qg-sp-1); padding: 0; margin: 0 0 var(--qg-sp-4); list-style: none; font-size: var(--qg-fs-xs); color: var(--qg-text); }
+.qg-crumbs > li { display: var(--qg-crumb-show); align-items: center; white-space: nowrap; }
+.qg-crumbs > li::before { content: var(--qg-crumb-back); margin-inline-end: .375rem; font-size: 1rem; line-height: 1; }
+/* ⚠ content 由兩個 token 拼：sep 為 none 時整個值無效 ⇒ normal ⇒ 不產生框（最後一項不留 .5rem 空白）；tail 預設是空字串 "" 不是 none */
+.qg-crumbs > li::after { content: var(--qg-crumb-sep) var(--qg-crumb-tail); margin-inline: .5rem; font-size: 1rem; line-height: 1; }
+.qg-crumbs a { color: var(--qg-text); text-underline-offset: .15em; }
+.qg-crumbs [aria-current="page"] { color: var(--qg-ink); font-weight: 700; }
+
+/* ── 說明區 ── */
+.qg-legend { display: grid; gap: var(--qg-sp-2); margin: 0 0 var(--qg-sp-4); padding: var(--qg-sp-4); background: var(--qg-tile); font-size: var(--qg-fs-xs); color: var(--qg-text); }
+.qg-legend code { font-size: .6875rem; color: var(--qg-ink); }
+.qg-count { display: inline-flex; align-items: center; justify-content: center; min-inline-size: 1.5rem; block-size: 1.5rem; padding-inline: .375rem; border-radius: var(--qg-radius-pill); background: var(--qg-ink); color: var(--qg-on-dark); font-size: var(--qg-fs-xs); font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .qg-btn { transition: none; }
+  .qg-btn:active { transform: none; }
+  .qg-rail__track { scroll-behavior: auto; }
+}
+@media (forced-colors: active) {
+  .qg-tile, .qg-rail__card, .qg-legend { border: 1px solid CanvasText; }
+  .qg-tile__title { border: 1px solid CanvasText; }
+}
+
+/* 例頁用：一組範例一個小標 */
+.qg-demo { display: grid; gap: var(--qg-sp-2); margin-block: var(--qg-sp-5); padding-block-start: var(--qg-sp-4); border-block-start: 1px solid var(--qg-line); }
+.qg-demo__label { margin: 0; font-size: var(--qg-fs-xs); font-weight: 700; color: var(--qg-ink); }

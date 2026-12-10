@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flyover Tier — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .kit { max-width: var(--ft-container); margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+  .kit h1 { font-size: var(--ft-h1); line-height: 1.2; margin: 1rem 0 .25rem; font-weight: 600; }
+  .kit h2 { font-size: var(--ft-h2); line-height: 1.3; margin: 2.25rem 0 .5rem; font-weight: 600; }
+  .kit p { margin: .25rem 0 .75rem; color: var(--ft-fg-2); max-width: 48rem; }
+  .kit code { font: .9em var(--ft-font-mono); }
+  .cap { font-size: var(--ft-small); font-weight: var(--ft-small-w); color: var(--ft-fg-2); margin: .375rem 0 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .ft-stage { block-size: 23rem; border: 1px dashed var(--ft-border); border-radius: var(--ft-corner); background: var(--ft-bg-2); }
+  .ft-stage .ft-header { min-height: 44px; }
+  .ft-stage .ft-dialog { inset-block-start: 4.25rem; inset-inline-start: 1.25rem; inline-size: calc(100% - 2.5rem); }
+  .ft-stage .ft-overlay { inset-block-start: 12.4rem; inset-inline-start: 2.75rem; }   /* 按鈕正下方；往下越過對話框下緣 */
+  .ft-stage .ft-toast { inset-block-end: 1.25rem; inset-inline-end: auto; inset-inline-start: 1.5rem; }
+  .ft-stage.short .ft-toast { inset-inline-start: 22%; }
+  .ft-stage .ft-tooltip { inset-block-end: 2.25rem; inset-inline-start: calc(22% + 15rem); }   /* 刻意壓進 toast 上半 */
+  .ft-stage.short { block-size: 9rem; }
+  .zoom { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .zoom .mag-box { block-size: 21rem; overflow: hidden; border: 1px dashed var(--ft-border); border-radius: var(--ft-corner); padding: .5rem; }
+  .zoom .mag { transform: scale(3); transform-origin: left top; inline-size: 9rem; }
+  .dark-box { padding: 1rem; border-radius: var(--ft-corner); background: var(--ft-bg); color: var(--ft-fg); display: grid; gap: .75rem; grid-template-columns: 1fr 1fr; }
+</style>
+</head>
+<body class="ft-provider ft-page" data-mode="light">
+<main class="kit">
+  <h1>Flyover Tier</h1>
+  <p>疊層序的階用「誰會從哪裡開出來」命名：可能從任何容器裡打開的浮層（flyover）放在最上面，高過 modal 與 drawer；元件只讀「自己的別名，沒設就回全域階」。拆解自 Salt Design System（saltdesignsystem.com），2026-11-14。</p>
+
+  <h2>階梯：語意名、間距不等</h2>
+  <p>數值由 <code>wire()</code> 從 computed 讀出來，條長按 1000～1500 這段區間的位置畫（不是從 0 起算）。遮罩不是一階，是 <code>calc(drawer − 1)</code>。</p>
+  <!-- C:Ladder -->
+<dl class="ft-ladder"><dt>--ft-z-flyover</dt><dd data-z="--ft-z-flyover"></dd><dd>選單／清單／tooltip（最高）</dd><dd><span class="ft-ladder__bar" data-bar="--ft-z-flyover"></span></dd><dt>--ft-z-contextMenu</dt><dd data-z="--ft-z-contextMenu"></dd><dd>右鍵選單</dd><dd><span class="ft-ladder__bar" data-bar="--ft-z-contextMenu"></span></dd><dt>--ft-z-dragObject</dt><dd data-z="--ft-z-dragObject"></dd><dd>拖曳中</dd><dd><span class="ft-ladder__bar" data-bar="--ft-z-dragObject"></span></dd><dt>--ft-z-notification</dt><dd data-z="--ft-z-notification"></dd><dd>通知</dd><dd><span class="ft-ladder__bar" data-bar="--ft-z-notification"></span></dd><dt>--ft-z-modal</dt><dd data-z="--ft-z-modal"></dd><dd>對話框</dd><dd><span class="ft-ladder__bar" data-bar="--ft-z-modal"></span></dd><dt>--ft-z-drawer</dt><dd data-z="--ft-z-drawer"></dd><dd>抽屜</dd><dd><span class="ft-ladder__bar" data-bar="--ft-z-drawer"></span></dd><dt>--ft-z-scrim</dt><dd data-z="--ft-z-scrim"></dd><dd>遮罩（drawer − 1，推導）</dd><dd><span class="ft-ladder__bar" data-bar="--ft-z-scrim"></span></dd><dt>--ft-z-appHeader</dt><dd data-z="--ft-z-appHeader"></dd><dd>頂列</dd><dd><span class="ft-ladder__bar" data-bar="--ft-z-appHeader"></span></dd><dt>--ft-z-docked</dt><dd data-z="--ft-z-docked"></dd><dd>停靠面板</dd><dd><span class="ft-ladder__bar" data-bar="--ft-z-docked"></span></dd><dt>--ft-z-popout</dt><dd data-z="--ft-z-popout"></dd><dd>彈出</dd><dd><span class="ft-ladder__bar" data-bar="--ft-z-popout"></span></dd></dl>
+<!-- /C:Ladder -->
+
+  <h2>對話框裡打開的選單，蓋過對話框</h2>
+  <p>兩格是同一份 markup。左：選單吃預設的 <code>--ft-z-flyover</code>（1500），從對話框（1300）裡長出來、越過對話框下緣也照樣在上面。右：同一個選單只在實例上設別名 <code>--ftOverlay-zIndex: var(--ft-z-popout)</code>（1000）—— 被遮罩與對話框蓋住。頂列（1100）在兩格都被遮罩（1199）蓋上一層白霧。</p>
+  <div class="pair">
+    <figure style="margin:0"><div class="ft-stage" id="stage-on">
+      <!-- C:StageOn -->
+<header class="ft-header"><span class="ft-header__bar" aria-hidden="true"></span><span class="ft-header__brand">Salt-style app</span><span style="flex:1"></span><button type="button" class="ft-btn ft-btn--transparent">說明</button></header>
+      <div class="ft-scrim" aria-hidden="true"></div><div class="ft-dialog" role="dialog" aria-modal="true" aria-labelledby="ft-dlg-1"><h3 id="ft-dlg-1">匯出報表</h3><div><p style="margin:0 0 .75rem">選擇排序方式後匯出。</p><button type="button" class="ft-btn" aria-haspopup="listbox" aria-expanded="true" aria-controls="ov-on">排序方式 ▾</button></div><div class="ft-dialog__actions"><button type="button" class="ft-btn">取消</button><button type="button" class="ft-btn ft-btn--solid">確定</button></div></div>
+      <div class="ft-overlay" id="ov-on"><ul class="ft-list" role="listbox" id="ft-list-2" aria-label="排序方式"><li class="ft-option" role="option" aria-selected="false">最新</li><li class="ft-option" role="option" aria-selected="true">最熱門</li><li class="ft-option" role="option" aria-selected="false">價格低到高</li><li class="ft-option" role="option" aria-selected="false">價格高到低</li></ul></div>
+<!-- /C:StageOn -->
+    </div><figcaption class="cap">預設：flyover 1500 ＞ modal 1300</figcaption></figure>
+    <figure style="margin:0"><div class="ft-stage" id="stage-off">
+      <!-- C:StageOff -->
+<header class="ft-header"><span class="ft-header__bar" aria-hidden="true"></span><span class="ft-header__brand">Salt-style app</span><span style="flex:1"></span><button type="button" class="ft-btn ft-btn--transparent">說明</button></header>
+      <div class="ft-scrim" aria-hidden="true"></div><div class="ft-dialog" role="dialog" aria-modal="true" aria-labelledby="ft-dlg-3"><h3 id="ft-dlg-3">匯出報表</h3><div><p style="margin:0 0 .75rem">選擇排序方式後匯出。</p><button type="button" class="ft-btn" aria-haspopup="listbox" aria-expanded="true" aria-controls="ov-off">排序方式 ▾</button></div><div class="ft-dialog__actions"><button type="button" class="ft-btn">取消</button><button type="button" class="ft-btn ft-btn--solid">確定</button></div></div>
+      <div class="ft-overlay" id="ov-off" style="--ftOverlay-zIndex: var(--ft-z-popout)"><ul class="ft-list" role="listbox" id="ft-list-4" aria-label="排序方式"><li class="ft-option" role="option" aria-selected="false">最新</li><li class="ft-option" role="option" aria-selected="true">最熱門</li><li class="ft-option" role="option" aria-selected="false">價格低到高</li><li class="ft-option" role="option" aria-selected="false">價格高到低</li></ul></div>
+<!-- /C:StageOff -->
+    </div><figcaption class="cap">實例別名指向 popout 1000：被遮罩吃掉（對話框下緣露出的灰塊就是同一個選單）</figcaption></figure>
+  </div>
+
+  <h2>清單：選取那格的框線歸它（段一只有一個值）</h2>
+  <p>選取格用三層 <code>box-shadow</code> 畫出左框與上下 1px 線（原站逐字），外擴那 1px 壓在下一格上。下一格正被滑過（有底色）—— 選取格 <code>z-index: var(--ft-z-default)</code> 讓那 1px 不被蓋掉。右欄把 default 設成 auto。</p>
+  <div class="zoom">
+    <figure style="margin:0"><div class="mag-box"><div class="mag" id="zoom-on">
+      <!-- C:ZoomOn -->
+<ul class="ft-list" role="listbox" id="ft-zoom-on" aria-label="放大用清單（on）"><li class="ft-option" role="option" aria-selected="true">北部</li><li class="ft-option is-active" role="option" aria-selected="false">中部</li><li class="ft-option" role="option" aria-selected="false">南部</li></ul>
+<!-- /C:ZoomOn -->
+    </div></div><figcaption class="cap">有 token：選取格下緣那條青線完整</figcaption></figure>
+    <figure style="margin:0"><div class="mag-box"><div class="mag" id="zoom-off" style="--ft-z-default:auto">
+      <!-- C:ZoomOff -->
+<ul class="ft-list" role="listbox" id="ft-zoom-off" aria-label="放大用清單（off）"><li class="ft-option" role="option" aria-selected="true">北部</li><li class="ft-option is-active" role="option" aria-selected="false">中部</li><li class="ft-option" role="option" aria-selected="false">南部</li></ul>
+<!-- /C:ZoomOff -->
+    </div></div><figcaption class="cap">default＝auto：下緣被下一格的底色切掉</figcaption></figure>
+  </div>
+
+  <h2>通知與提示</h2>
+  <p>toast 吃 notification（1400）；tooltip 也是 flyover（1500），所以 tooltip 會蓋過 toast。</p>
+  <div class="ft-stage short" id="stage-toast">
+    <!-- C:Toast -->
+<div class="ft-toast" role="status">已匯出 —— toast 吃 --ft-z-notification（1400）</div>
+    <div class="ft-tooltip" role="tooltip">tooltip 是 flyover（1500），蓋過 toast</div>
+<!-- /C:Toast -->
+  </div>
+
+  <h2>巢狀 provider：同一套階、另一個主題</h2>
+  <p>token 全宣告在 <code>.ft-provider</code>，不在 <code>:root</code>。這一格是巢狀的 <code>.ft-provider[data-mode="dark"]</code>：色彩整段換掉，疊層階照樣在。</p>
+  <div class="ft-provider dark-box" data-mode="dark" id="dark">
+    <!-- C:Dark -->
+<ul class="ft-list" role="listbox" id="ft-list-5" aria-label="暗色清單"><li class="ft-option" role="option" aria-selected="false">日</li><li class="ft-option" role="option" aria-selected="true">週</li><li class="ft-option" role="option" aria-selected="false">月</li></ul>
+    <div style="display:grid;gap:.5rem;align-content:start"><button type="button" class="ft-btn ft-btn--solid">主要動作</button><button type="button" class="ft-btn">次要動作</button><button type="button" class="ft-btn ft-btn--transparent">透明</button></div>
+<!-- /C:Dark -->
+  </div>
+</main>
+<script src="../components/components.bundle.js"></script>
+<script>FlyoverTier.wire(document)</script>
+</body>
+</html>

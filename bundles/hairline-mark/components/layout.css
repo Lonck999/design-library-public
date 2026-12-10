@@ -1,0 +1,152 @@
+/* ══════════════════════════════════════════════════════════════
+   Hairline Mark — 元件
+   拆解自 textualist.org，擷取 2026-11-16。風格分類 glyph-stroked 第 2 份。
+
+   🔴 五條紅線（主張腳本 scripts/_hm-claims-2026-11-16.mjs 逐條量）
+   1. 描邊寬只准 var(--hm-stroke-*)，而且跟字級成對（.hm-mark--display／--entry／--ornament）——
+      元件不接受自訂寬度。寫成 em 會讓 16px 星號只剩 0.43px（①③）
+   2. 空心＝ color: transparent（填色透明），字洞露出紙色；描邊色走 --hm-outline，
+      暗色主題自動換成 muted（④⑤）
+   3. 星號一律「25% 紅填色＋紅描邊」，不分大小（原站 Usage rules）
+   4. 裝飾用的星號 aria-hidden —— 原站 hero 的無障礙名稱是「textualist*」、
+      每個專案條目前面都念一次「*」（⑥）
+   5. forced-colors 下改成實心 CanvasText、描邊歸 0：系統色下 1.5px 細線比實心難讀（⑦）
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--hm-paper); }
+body.hm-page {
+  margin: 0;
+  background: var(--hm-paper);
+  color: var(--hm-ink);
+  font: 400 var(--hm-text)/var(--hm-text-lh) var(--hm-serif);
+  font-optical-sizing: auto;
+  min-height: 100vh;
+  position: relative;
+}
+/* 紙紋（原站 body::before，SVG feTurbulence；亮 multiply .3／暗 soft-light .15）*/
+body.hm-page::before {
+  content: "";
+  position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+  opacity: var(--hm-grain-opacity);
+  mix-blend-mode: var(--hm-grain-blend);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+@media (forced-colors: active) { body.hm-page::before { display: none; } }
+
+/* ── Mark：細線描邊標記 ───────────────────────────────────── */
+.hm-mark {
+  font-family: var(--hm-mono);
+  font-weight: 400;               /* 原站：品牌標記一律 400 */
+  letter-spacing: var(--hm-mark-track);
+  line-height: 1;
+  margin: 0;
+}
+.hm-mark--display {
+  font-size: var(--hm-mark-display);
+  color: transparent;             /* 🔴 空心：字洞露出紙色 */
+  -webkit-text-stroke: var(--hm-stroke-display) var(--hm-outline);
+}
+.hm-mark--entry    { font-size: var(--hm-mark-entry); }
+.hm-mark--ornament { font-size: var(--hm-mark-ornament); letter-spacing: 0; }
+
+/* 星號：不分大小都是 25% 紅填＋紅描邊；描邊寬跟著所在的階 */
+.hm-star {
+  color: var(--hm-red-tint);
+  -webkit-text-stroke-color: var(--hm-red);
+}
+.hm-mark--display  .hm-star, .hm-star.hm-mark--display  { -webkit-text-stroke-width: var(--hm-stroke-display); }
+.hm-mark--entry    .hm-star, .hm-star.hm-mark--entry    { -webkit-text-stroke-width: var(--hm-stroke-entry); }
+.hm-mark--ornament .hm-star, .hm-star.hm-mark--ornament { -webkit-text-stroke-width: var(--hm-stroke-ornament); }
+
+/* 實心導覽標記（原站：nav mark 永遠實心，不描邊）*/
+.hm-brand {
+  font: 400 var(--hm-nav)/1.375 var(--hm-mono);
+  color: var(--hm-muted);
+  text-decoration: none;
+}
+.hm-brand .hm-brand__star { color: var(--hm-red); }
+
+@media (forced-colors: active) {
+  /* 特異性 (0,2,0)＋寫在階規則之後 —— 要壓過 .hm-mark--entry .hm-star 那組 */
+  .hm-mark.hm-mark--display, .hm-mark .hm-star, .hm-mark.hm-star {
+    -webkit-text-stroke-width: 0;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+
+/* ── Nav ─────────────────────────────────────────────────── */
+.hm-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem var(--hm-gutter);
+  border-bottom: 1px solid var(--hm-rule);
+  position: sticky; top: 0; z-index: 100;
+  background: rgb(var(--hm-paper-rgb) / .92);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.hm-nav__links { display: flex; align-items: center; gap: 1.8rem; }
+.hm-link, .hm-nav__links a {
+  font: 400 var(--hm-nav)/1.4 var(--hm-sans);
+  letter-spacing: .06em; text-transform: lowercase;
+  color: var(--hm-muted); text-decoration: none;
+}
+/* 原站政策：hover 只換成紅色，無 transition、無底線 */
+.hm-link:hover, .hm-nav__links a:hover, .hm-brand:hover { color: var(--hm-red-text); }
+/* 🔴 原站 CSS 0 條 :focus 規則 —— 鍵盤使用者只看得到瀏覽器預設 outline（暖底上常不明顯）。本份補上 */
+.hm-page a:focus-visible, .hm-page button:focus-visible {
+  outline: 2px solid var(--hm-red-text);
+  outline-offset: 3px;
+  color: var(--hm-red-text);
+}
+
+/* ── Hero ────────────────────────────────────────────────── */
+.hm-hero { max-width: var(--hm-page-max); margin: 0 auto; padding: 4rem var(--hm-gutter) 2rem; }
+.hm-hero .hm-mark--display { margin-bottom: 1.4rem; }
+.hm-tagline {
+  font: italic 400 var(--hm-tagline)/1.55 var(--hm-serif);
+  color: var(--hm-muted); max-width: var(--hm-measure); margin: 0;
+}
+
+/* ── Label ───────────────────────────────────────────────── */
+.hm-label {
+  font: 500 var(--hm-label)/1.4 var(--hm-sans);
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--hm-muted); margin: 0 0 .8rem;
+}
+
+/* ── Entry：書評式條目（星號欄＋內容欄，無卡片無框線）────────── */
+.hm-list { max-width: var(--hm-page-max); margin: 0 auto; padding: 4rem var(--hm-gutter) 0; }
+.hm-entry {
+  display: grid;
+  grid-template-columns: var(--hm-mark-col) 1fr;
+  padding: var(--hm-gap-entry) 0;
+  align-items: first baseline;
+}
+.hm-entry__row { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; margin-bottom: .4rem; }
+.hm-entry__title {
+  font: italic 400 var(--hm-title)/1.3 var(--hm-serif);
+  color: var(--hm-red-text); text-decoration: none;
+}
+.hm-entry__tag, .hm-entry__soon {
+  font: 500 var(--hm-tag)/1.3 var(--hm-sans);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--hm-muted);
+}
+.hm-entry__desc { margin: 0; max-width: var(--hm-measure); color: var(--hm-muted); }
+
+/* ── Footer：星號裝飾置中 ─────────────────────────────────── */
+.hm-footer-wrap { border-top: 1px solid var(--hm-rule); margin-top: 6rem; }
+.hm-footer {
+  max-width: var(--hm-page-max); margin: 0 auto; padding: 3rem var(--hm-gutter);
+  display: flex; align-items: center; justify-content: space-between; position: relative;
+  font: 400 .75rem/1.4 var(--hm-sans); letter-spacing: .06em; color: var(--hm-muted);
+}
+.hm-footer .hm-link { font-size: .75rem; }
+.hm-footer__links { display: flex; gap: 1.4rem; }
+.hm-footer .hm-mark--ornament { position: absolute; left: 50%; transform: translateX(-50%); }
+
+/* ── Code ────────────────────────────────────────────────── */
+.hm-page code { font: var(--hm-code) var(--hm-mono); background: var(--hm-code-bg); padding: .15em .4em; border-radius: 2px; }
+
+/* 探針槽位（verify.mjs）*/
+.link, [data-comp="link"] { color: var(--hm-muted); text-decoration: none; }

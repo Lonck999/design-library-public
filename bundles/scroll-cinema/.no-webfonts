@@ -1,0 +1,14 @@
+Scroll Cinema 刻意不內嵌任何 webfont。
+
+原因（可查證，不是設計偏好）：
+原站 captures/scroll-driven-animations/computed.json 的 typography.allStacks
+四組字體堆疊全部是系統字，整份 styles.css 沒有任何 @font-face 宣告。
+
+技術上的理由：
+捲動驅動動畫在每一幀重算版面（font-size / grid-template-columns /
+clip-path 都在 keyframes 裡變動）。字型若還在下載途中，前幾百毫秒的
+版面量測是錯的，動畫會從錯誤的起點開始跑，且 FOUT 換字時整條時間軸
+的位置對應會跳掉。系統字 0ms 就位，沒有這個問題。
+
+所以 verify-fonts.mjs 看到這個檔案時，請視為「刻意使用系統字體」，
+不是「字型檔漏掉了」。

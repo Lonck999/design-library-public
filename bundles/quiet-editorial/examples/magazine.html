@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Slow Issue — Quiet Editorial</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+</head>
+<body>
+
+<div class="qe-container">
+  <div id="nav"></div>
+</div>
+
+<div id="hero"></div>
+
+<!-- 特輯：底色分區 -->
+<section class="qe-tint qe-section">
+  <div class="qe-container">
+    <div class="qe-card__kicker qe-fade">Featured</div>
+    <div class="qe-grid qe-grid--2 qe-stagger" style="margin-top:30px">
+      <div>
+        <div class="qe-img-zoom">
+          <div style="aspect-ratio:4/5;background:#C9CDBF"></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center">
+        <h2 class="qe-h2">A House in Kyoto</h2>
+        <div class="qe-text" style="margin-top:20px">
+          <p>建築師花了四年重建這棟町家。過程中他沒有增加任何東西，
+             只是把後來加上去的部分一件一件拿掉。</p>
+          <p>「留白不是剩下的地方，」他說，「是我最先決定的。」</p>
+        </div>
+        <div style="margin-top:30px">
+          <a class="qe-btn" href="#">Read the story</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 文章列表 -->
+<section class="qe-section">
+  <div class="qe-container">
+    <div class="qe-card__kicker">Latest</div>
+    <div style="margin-top:30px" id="grid"></div>
+  </div>
+</section>
+
+<!-- 引文 -->
+<div class="qe-container">
+  <div id="quote"></div>
+</div>
+
+<!-- 長文範例 -->
+<section class="qe-section">
+  <div class="qe-container">
+    <div class="qe-measure" style="margin:0 auto">
+      <div class="qe-card__kicker">Essay</div>
+      <h2 class="qe-h2" style="margin-top:12px">On Doing Less</h2>
+      <p class="qe-caption" style="margin-top:12px">by 小笨狗 · 12 min read</p>
+
+      <hr class="qe-rule">
+
+      <!-- ⚠ 這裡用 .qe-longform：17px / 1.6 / 38rem -->
+      <div class="qe-prose qe-longform qe-fade">
+        <p>這套系統用「換字體」取代了粗體、顏色、陰影這些強調手段。
+           一般網站建立階層靠 font-weight: 700 和主色，這裡全站字重都是 400，
+           沒有一個粗體字。</p>
+
+        <p>階層完全靠兩件事：換字體，與字級落差。同樣是襯線，
+           Display 的筆畫對比最強、適合大字，Text 的字腔最開、適合小字閱讀。
+           這是印刷業「字體家族」的做法，搬到網頁上就成了這套系統的個性。</p>
+
+        <p>另一個反直覺的地方是行高。<em>字級越大，行高比值要越小</em>——
+           50px 用 1.04，15px 用 1.33。大字用一般的 1.4，標題各行會離太遠、散掉。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 圖說 -->
+<div class="qe-container">
+  <div class="qe-measure-wide" style="margin:0 auto" id="fig"></div>
+</div>
+
+<!-- 訂閱：反白區塊 -->
+<section class="qe-dark qe-section">
+  <div class="qe-container">
+    <div style="max-width:34rem">
+      <h2 class="qe-h2">Subscribe</h2>
+      <p class="qe-text" style="margin-top:16px;color:inherit;opacity:.7">
+        一年四期，寄到你家。
+      </p>
+      <div style="display:flex;gap:20px;align-items:flex-end;margin-top:30px;max-width:420px">
+        <div style="flex:1">
+          <input class="qe-input" type="email" placeholder="Email address"
+                 style="color:var(--color-on-dark);border-bottom-color:rgba(255,255,255,.3)">
+        </div>
+        <a class="qe-btn qe-btn--invert" href="#">Join</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="padding:60px 0">
+  <div class="qe-container">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px">
+      <span class="qe-label">Quiet Editorial</span>
+      <span class="qe-caption">拆解自 kinfolk.com</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var Q = window.QuietEditorial;
+  var $ = function (s) { return document.querySelector(s); };
+
+  $('#nav').innerHTML = Q.Nav({
+    brand: 'KINFOLK',
+    links: [{ text: 'Magazine' }, { text: 'Books' }, { text: 'Shop' }, { text: 'Subscribe' }]
+  });
+
+  $('#hero').innerHTML = Q.Hero({
+    kicker: 'Issue 52',
+    title: 'The Slow Issue',
+    text: '關於慢下來這件事——為什麼它比我們想的更難，也更值得。',
+    action: { text: 'Browse the issue' }
+  });
+
+  $('#grid').innerHTML = Q.Grid([
+    Q.Card({ kicker: 'Interiors', title: 'Northern Light', meta: 'Iceland' }),
+    Q.Card({ kicker: 'Food', title: 'A Table for Six', meta: 'Copenhagen' }),
+    Q.Card({ kicker: 'Travel', title: 'The Long Way Round', meta: 'Photography' }),
+    Q.Card({ kicker: 'Design', title: 'Objects of Use', meta: '8 min read' })
+  ]);
+
+  $('#quote').innerHTML = Q.Quote(
+    '寧可少寫，不要把空間填滿。',
+    'Quiet Editorial');
+
+  $('#fig').innerHTML = Q.Figure({
+    caption: '圖說用 EB Garamond 13px，顏色比正文淡一階 —— 它是輔助資訊，不該跟正文搶。'
+  });
+
+  Q.theme.restore();
+  Q.initMotion();
+})();
+</script>
+</body>
+</html>

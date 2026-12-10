@@ -1,0 +1,844 @@
+{
+  "slug": "cloudscape",
+  "source": {
+    "url": "https://api.example.com/examples/react/table.html",
+    "title": "Cloudscape Demos - Table view",
+    "capturedAt": "2026-09-07T19:06:07.888Z",
+    "style": "data-dense",
+    "note": "Cloudscape 官方 React demo（真正渲染設計系統元件；docs 頁只有站台 chrome）。識別度在 scaled/static 雙尺標與 context-class 密度切換"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-09-11T10:01:49.338Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "light",
+    "pageBackground": "#FCFCFD",
+    "pageBackgroundFrom": "div.aw",
+    "pageBackgroundImage": "none",
+    "pageInk": "#000000",
+    "bodyContrast": 20.48
+  },
+  "palette": [
+    {
+      "hex": "#FCFCFD",
+      "hsl": {
+        "h": 240,
+        "s": 20,
+        "l": 99
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 1762,
+      "contrastOnPageBg": 1,
+      "isNeutral": false
+    },
+    {
+      "hex": "#0F141A",
+      "hsl": {
+        "h": 213,
+        "s": 26.8,
+        "l": 8
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 1050,
+      "contrastOnPageBg": 18.04,
+      "isNeutral": false
+    },
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "background",
+        "text",
+        "button-bg",
+        "button-text"
+      ],
+      "weight": 1038,
+      "contrastOnPageBg": 1.03,
+      "isNeutral": true
+    },
+    {
+      "hex": "#006CE0",
+      "hsl": {
+        "h": 211,
+        "s": 100,
+        "l": 43.9
+      },
+      "usedAs": [
+        "background",
+        "text",
+        "border",
+        "button-bg"
+      ],
+      "weight": 737,
+      "contrastOnPageBg": 4.85,
+      "isNeutral": false
+    },
+    {
+      "hex": "#161D26",
+      "hsl": {
+        "h": 214,
+        "s": 26.7,
+        "l": 11.8
+      },
+      "usedAs": [
+        "background",
+        "button-bg"
+      ],
+      "weight": 393,
+      "contrastOnPageBg": 16.55,
+      "isNeutral": false
+    },
+    {
+      "hex": "#00802F",
+      "hsl": {
+        "h": 142,
+        "s": 100,
+        "l": 25.1
+      },
+      "usedAs": [
+        "background",
+        "text"
+      ],
+      "weight": 353,
+      "contrastOnPageBg": 4.96,
+      "isNeutral": false
+    },
+    {
+      "hex": "#C6C6CD",
+      "hsl": {
+        "h": 240,
+        "s": 6.5,
+        "l": 79
+      },
+      "usedAs": [
+        "text",
+        "button-text"
+      ],
+      "weight": 260,
+      "contrastOnPageBg": 1.66,
+      "isNeutral": true
+    },
+    {
+      "hex": "#8C8C94",
+      "hsl": {
+        "h": 240,
+        "s": 3.6,
+        "l": 56.5
+      },
+      "usedAs": [
+        "text",
+        "border",
+        "button-text"
+      ],
+      "weight": 235,
+      "contrastOnPageBg": 3.25,
+      "isNeutral": true
+    },
+    {
+      "hex": "#424650",
+      "hsl": {
+        "h": 223,
+        "s": 9.6,
+        "l": 28.6
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 200,
+      "contrastOnPageBg": 9.21,
+      "isNeutral": true
+    },
+    {
+      "hex": "#0F1B2A",
+      "hsl": {
+        "h": 213,
+        "s": 47.4,
+        "l": 11.2
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 63,
+      "contrastOnPageBg": 16.92,
+      "isNeutral": false
+    },
+    {
+      "hex": "#656871",
+      "hsl": {
+        "h": 225,
+        "s": 5.6,
+        "l": 42
+      },
+      "usedAs": [
+        "text",
+        "border"
+      ],
+      "weight": 35,
+      "contrastOnPageBg": 5.43,
+      "isNeutral": true
+    },
+    {
+      "hex": "#F9F9FA",
+      "hsl": {
+        "h": 240,
+        "s": 9.1,
+        "l": 97.8
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 30,
+      "contrastOnPageBg": 1.03,
+      "isNeutral": true
+    },
+    {
+      "hex": "#DEDEE3",
+      "hsl": {
+        "h": 240,
+        "s": 8.2,
+        "l": 88
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 30,
+      "contrastOnPageBg": 1.31,
+      "isNeutral": true
+    },
+    {
+      "hex": "#B4B4BB",
+      "hsl": {
+        "h": 240,
+        "s": 4.9,
+        "l": 72
+      },
+      "usedAs": [
+        "border"
+      ],
+      "weight": 15,
+      "contrastOnPageBg": 2.01,
+      "isNeutral": true
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#006CE0",
+      "hsl": {
+        "h": 211,
+        "s": 100,
+        "l": 43.9
+      },
+      "usedAs": [
+        "background",
+        "text",
+        "border",
+        "button-bg"
+      ]
+    },
+    {
+      "hex": "#00802F",
+      "hsl": {
+        "h": 142,
+        "s": 100,
+        "l": 25.1
+      },
+      "usedAs": [
+        "background",
+        "text"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "\"Open Sans\", \"Helvetica Neue\", Roboto, Arial, sans-serif",
+    "monoStack": null,
+    "allStacks": [
+      {
+        "stack": "\"Open Sans\", \"Helvetica Neue\", Roboto, Arial, sans-serif",
+        "count": 200
+      }
+    ],
+    "elements": {
+      "h1": {
+        "fontFamily": "\"Open Sans\", \"Helvetica Neue\", Roboto, Arial, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "lineHeight": "30px",
+        "letterSpacing": "-0.48px",
+        "textTransform": null,
+        "lineHeightRatio": 1.25
+      },
+      "h2": {
+        "fontFamily": "\"Open Sans\", \"Helvetica Neue\", Roboto, Arial, sans-serif",
+        "fontSize": "18px",
+        "fontWeight": "700",
+        "lineHeight": "22px",
+        "letterSpacing": "-0.18px",
+        "textTransform": null,
+        "lineHeightRatio": 1.22
+      },
+      "a": {
+        "fontFamily": "\"Open Sans\", \"Helvetica Neue\", Roboto, Arial, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.43
+      },
+      "button": {
+        "fontFamily": "\"Open Sans\", \"Helvetica Neue\", Roboto, Arial, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "lineHeight": "20px",
+        "letterSpacing": "0.07px",
+        "textTransform": null,
+        "lineHeightRatio": 1.43
+      },
+      "li": {
+        "fontFamily": "\"Open Sans\", \"Helvetica Neue\", Roboto, Arial, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.43
+      },
+      "body": {
+        "fontFamily": "\"PingFang TC\"",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "18.4px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.15
+      }
+    }
+  },
+  "spacing": {
+    "base": null,
+    "baseConfidence": null,
+    "steps": [
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      20,
+      40,
+      44
+    ],
+    "sampleCount": 11,
+    "sampleWeight": 796,
+    "measured": false,
+    "reason": "最佳候選 5 的整除率僅 0.29（< 0.5），這批數值不構成等差尺標 —— 可能是 clamp(rem) 之類的流體尺標",
+    "containerMaxWidth": 1159
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 0.95,
+    "steps": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20
+    ],
+    "sampleCount": 6,
+    "sampleWeight": 1803,
+    "measured": true,
+    "hasPill": false,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "Table view",
+        "backgroundColor": "#161D26",
+        "backgroundImage": null,
+        "textColor": "#C6C6CD",
+        "borderRadius": "8px",
+        "padding": "5px 36px 5px 12px",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgb(101, 104, 113)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 9.99,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "View details",
+        "backgroundColor": "#FFFFFF",
+        "backgroundImage": null,
+        "textColor": "#8C8C94",
+        "borderRadius": "20px",
+        "padding": "4px 20px 4px 20px",
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "letterSpacing": "0.07px",
+        "textTransform": null,
+        "border": "2px solid rgb(180, 180, 187)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 3.34,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Create distribution",
+        "backgroundColor": "#006CE0",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "20px",
+        "padding": "4px 20px 4px 20px",
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "letterSpacing": "0.07px",
+        "textTransform": null,
+        "border": "2px solid rgb(0, 108, 224)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 4.97,
+        "contrastBasis": "own-background"
+      }
+    ],
+    "cards": []
+  },
+  "signature": {
+    "notes": [
+      "原站有 30 組自訂 CSS 動畫（awsui-fade-in-jiml2r, awsui-fade-out-au27m5, awsui-status-icon-error-mjjk3s, awsui-scale-popup-2m9987, awsui_awsui-motion-fade-in_xjuzf_184za_1, awsui_awsui-motion-fade-in-tooltip_1r4p6_1r0fr_1, awsui_spinner-rotator_1612d_1d74r_1, awsui_spinner-line-left_1612d_1d74r_1, awsui_spinner-line-right_1612d_1d74r_1, awsui_awsui-motion-fade-in_mx3cw_ppami_1, awsui_awsui-motion-shake-horizontally_14mhv_18omt_1, awsui_awsui-motion-scale-popup_14mhv_18omt_1, awsui_awsui-motion-fade-in-0_14mhv_18omt_1, awsui_awsui-motion-shake-horizontally_1cbgc_1fo6a_1, awsui_awsui-motion-fade-in-0_1cbgc_1fo6a_1, awsui_awsui-motion-fade-in-dropdown_9duf6_15ql4_1, awsui_awsui-motion-fade-in-0_9duf6_15ql4_1, awsui_drag-handle-entry_155yk_itebw_1, awsui_drag-handle-exit_155yk_itebw_1, awsui_awsui-motion-fade-in_155yk_itebw_1, awsui_awsui-motion-fade-out-0_155yk_itebw_1, awsui_awsui-motion-fade-in_n4qlp_fpnea_1, awsui_openNavigation_hyvsj_1oesa_1, awsui_openSplitPanelBottom_hyvsj_1oesa_1, awsui_openTools_hyvsj_1oesa_1, awsui_showButtons_hyvsj_1oesa_1, awsui_skeleton-wave_1qq5l_gcpmj_1, awsui_skeleton-wave-rtl_1qq5l_gcpmj_1, awsui_modal-slide-up_1d2i7_mgjm9_1, awsui_awsui-motion-fade-in-0_1d2i7_mgjm9_1）——可完整複製，務必寫進特徵 CSS",
+      "⚠ 使用 JS 動畫函式庫（motion-v）——這部分拆解器抓不到，需人工觀察錄影或改用 CSS 重現"
+    ],
+    "css": {
+      "shadows": [
+        "rgba(0, 7, 22, 0.1) 0px 4px 8px 0px"
+      ],
+      "transitions": [
+        "color, text-decoration, -webkit-text-decoration | 0.165s | ease",
+        "fill, stroke | 0.09s, 0.09s | linear, linear",
+        "transform | 0.135s | cubic-bezier(0.165, 0.84, 0.44, 1)",
+        "transform, opacity | 0.25s | cubic-bezier(0.84, 0, 0.16, 1)"
+      ],
+      "interactionStates": [
+        {
+          "selector": ".awsui_button_vjswe_mkip9_70.awsui_variant-normal_vjswe_mkip9_131:not(#\\9 ):hover",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": "",
+            "box-shadow": "var(--awsui-internal-style-box-shadow,var(--awsui-style-box-shadow-hover-esndbs))",
+            "color": "var(--awsui-internal-style-color,var(--awsui-style-color-hover-esndbs,var(--color-text-button-normal",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".awsui_button_vjswe_mkip9_70.awsui_variant-normal_vjswe_mkip9_131:not(#\\9 ):active",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": "",
+            "box-shadow": "var(--awsui-internal-style-box-shadow,var(--awsui-style-box-shadow-active-esndbs))",
+            "color": "var(--awsui-internal-style-color,var(--awsui-style-color-active-esndbs,var(--color-text-button-norma"
+          }
+        },
+        {
+          "selector": ".awsui_button_vjswe_mkip9_70.awsui_variant-primary_vjswe_mkip9_160:not(#\\9 ):hover",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": "",
+            "box-shadow": "var(--awsui-internal-style-box-shadow,var(--awsui-style-box-shadow-hover-esndbs))",
+            "color": "var(--awsui-internal-style-color,var(--awsui-style-color-hover-esndbs,var(--color-text-button-primar",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".awsui_button_vjswe_mkip9_70.awsui_variant-primary_vjswe_mkip9_160:not(#\\9 ):active",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": "",
+            "box-shadow": "var(--awsui-internal-style-box-shadow,var(--awsui-style-box-shadow-active-esndbs))",
+            "color": "var(--awsui-internal-style-color,var(--awsui-style-color-active-esndbs,var(--color-text-button-prima"
+          }
+        },
+        {
+          "selector": ".awsui_button_vjswe_mkip9_70.awsui_variant-link_vjswe_mkip9_189:not(#\\9 ):hover",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": "",
+            "box-shadow": "var(--awsui-internal-style-box-shadow,var(--awsui-style-box-shadow-hover-esndbs))",
+            "color": "var(--awsui-internal-style-color,var(--awsui-style-color-hover-esndbs,var(--color-text-button-link-h",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".awsui_button_vjswe_mkip9_70.awsui_variant-link_vjswe_mkip9_189:not(#\\9 ):active",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": "",
+            "box-shadow": "var(--awsui-internal-style-box-shadow,var(--awsui-style-box-shadow-active-esndbs))",
+            "color": "var(--awsui-internal-style-color,var(--awsui-style-color-active-esndbs,var(--color-text-button-link-"
+          }
+        },
+        {
+          "selector": ".awsui_button_vjswe_mkip9_70.awsui_variant-icon_vjswe_mkip9_218:not(#\\9 ):hover",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": "",
+            "box-shadow": "var(--awsui-internal-style-box-shadow,var(--awsui-style-box-shadow-hover-esndbs))",
+            "color": "var(--awsui-internal-style-color,var(--awsui-style-color-hover-esndbs,var(--color-text-button-icon-h",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".awsui_button_vjswe_mkip9_70.awsui_variant-icon_vjswe_mkip9_218:not(#\\9 ):active",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": "",
+            "box-shadow": "var(--awsui-internal-style-box-shadow,var(--awsui-style-box-shadow-active-esndbs))",
+            "color": "var(--awsui-internal-style-color,var(--awsui-style-color-active-esndbs,var(--color-text-interactive-"
+          }
+        },
+        {
+          "selector": ".awsui_button_vjswe_mkip9_70.awsui_variant-inline-icon_vjswe_mkip9_247:not(#\\9 ):hover",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": "",
+            "box-shadow": "var(--awsui-internal-style-box-shadow,var(--awsui-style-box-shadow-hover-esndbs))",
+            "color": "var(--awsui-internal-style-color,var(--awsui-style-color-hover-esndbs,var(--color-text-button-inline",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".awsui_button_vjswe_mkip9_70.awsui_variant-inline-icon_vjswe_mkip9_247:not(#\\9 ):active",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": "",
+            "box-shadow": "var(--awsui-internal-style-box-shadow,var(--awsui-style-box-shadow-active-esndbs))",
+            "color": "var(--awsui-internal-style-color,var(--awsui-style-color-active-esndbs,var(--color-text-button-inlin"
+          }
+        },
+        {
+          "selector": ".awsui_button_vjswe_mkip9_70.awsui_variant-inline-icon-pointer-target_vjswe_mkip9_276:not(#\\9 ):hover",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": "",
+            "box-shadow": "var(--awsui-internal-style-box-shadow,var(--awsui-style-box-shadow-hover-esndbs))",
+            "color": "var(--awsui-internal-style-color,var(--awsui-style-color-hover-esndbs,var(--color-text-button-inline",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".awsui_button_vjswe_mkip9_70.awsui_variant-inline-icon-pointer-target_vjswe_mkip9_276:not(#\\9 ):active",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": "",
+            "box-shadow": "var(--awsui-internal-style-box-shadow,var(--awsui-style-box-shadow-active-esndbs))",
+            "color": "var(--awsui-internal-style-color,var(--awsui-style-color-active-esndbs,var(--color-text-button-inlin"
+          }
+        },
+        {
+          "selector": ".awsui_button_vjswe_mkip9_70.awsui_variant-inline-link_vjswe_mkip9_305:not(#\\9 ):hover",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": "",
+            "box-shadow": "var(--awsui-internal-style-box-shadow,var(--awsui-style-box-shadow-hover-esndbs))",
+            "color": "var(--awsui-internal-style-color,var(--awsui-style-color-hover-esndbs,var(--color-text-button-inline",
+            "text-decoration-line": "none",
+            "text-decoration-thickness": "initial",
+            "text-decoration-style": "initial",
+            "text-decoration-color": "initial"
+          }
+        },
+        {
+          "selector": ".awsui_button_vjswe_mkip9_70.awsui_variant-inline-link_vjswe_mkip9_305:not(#\\9 ):active",
+          "declarations": {
+            "background-image": "",
+            "background-position-x": "",
+            "background-position-y": "",
+            "background-size": "",
+            "background-repeat": "",
+            "background-attachment": "",
+            "background-origin": "",
+            "background-clip": "",
+            "background-color": "",
+            "border-top-color": "",
+            "border-right-color": "",
+            "border-bottom-color": "",
+            "border-left-color": "",
+            "box-shadow": "var(--awsui-internal-style-box-shadow,var(--awsui-style-box-shadow-active-esndbs))",
+            "color": "var(--awsui-internal-style-color,var(--awsui-style-color-active-esndbs,var(--color-text-button-norma"
+          }
+        }
+      ],
+      "keyframes": [
+        {
+          "name": "awsui-fade-in-jiml2r",
+          "css": "@keyframes awsui-fade-in-jiml2r { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}"
+        },
+        {
+          "name": "awsui-fade-out-au27m5",
+          "css": "@keyframes awsui-fade-out-au27m5 { \n  0% { opacity: 1; }\n  100% { opacity: 0; }\n}"
+        },
+        {
+          "name": "awsui-status-icon-error-mjjk3s",
+          "css": "@keyframes awsui-status-icon-error-mjjk3s { \n  0% { animation-timing-function: linear; transform: translateX(-5px); }\n  50% { animation-timing-function: var(--motion-easing-refresh-only-a-ccyqaz,cubic-bezier(0,0,0,1)); transform: translateX(5px); }\n  100% { transform: translateX(0px); }\n}"
+        },
+        {
+          "name": "awsui-scale-popup-2m9987",
+          "css": "@keyframes awsui-scale-popup-2m9987 { \n  0% { transform: scale(0.95); }\n  100% { transform: scale(1); }\n}"
+        },
+        {
+          "name": "awsui_awsui-motion-fade-in_xjuzf_184za_1",
+          "css": "@keyframes awsui_awsui-motion-fade-in_xjuzf_184za_1 { \n  0% { opacity: 0.2; }\n  100% { opacity: 1; }\n}"
+        },
+        {
+          "name": "awsui_awsui-motion-fade-in-tooltip_1r4p6_1r0fr_1",
+          "css": "@keyframes awsui_awsui-motion-fade-in-tooltip_1r4p6_1r0fr_1 { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}"
+        },
+        {
+          "name": "awsui_spinner-rotator_1612d_1d74r_1",
+          "css": "@keyframes awsui_spinner-rotator_1612d_1d74r_1 { \n  0% { transform: rotate(var(--awsui-spinner-rotator-from-esndbs)); }\n  100% { transform: rotate(var(--awsui-spinner-rotator-to-esndbs)); }\n}"
+        },
+        {
+          "name": "awsui_spinner-line-left_1612d_1d74r_1",
+          "css": "@keyframes awsui_spinner-line-left_1612d_1d74r_1 { \n  0% { transform: rotate(var(--awsui-spinner-line-left-from-esndbs)); }\n  50% { transform: rotate(var(--awsui-spinner-line-left-to-esndbs)); }\n  100% { transform: rotate(var(--awsui-spinner-line-left-from-esndbs)); }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": ".awsui_container_xjuzf_184za_190:not(#\\9 )",
+          "animation": "awsui_awsui-motion-fade-in_xjuzf_184za_1 var(--motion-duration-show-paced-otsjh8,.18s) var(--motion-easing-show-paced-ym6eyn,ease-out)"
+        },
+        {
+          "selector": ".awsui_container_xjuzf_184za_190.awsui_refresh_xjuzf_184za_385:not(#\\9 )",
+          "animation": "awsui_awsui-motion-fade-in_xjuzf_184za_1 var(--motion-duration-refresh-only-fast-zfibh6,115ms) var(--motion-easing-refresh-only-a-ccyqaz,cubic-bezier(0,0,0,1))"
+        },
+        {
+          "selector": ".awsui_root_1r4p6_1r0fr_9:not(#\\9 )",
+          "animation": "awsui_awsui-motion-fade-in-tooltip_1r4p6_1r0fr_1 var(--motion-duration-tooltip-enter-8e7aex,115ms) var(--motion-easing-tooltip-enter-i9exfu,cubic-bezier(0,0,0,1"
+        },
+        {
+          "selector": ".awsui_root_1612d_1d74r_43:not(#\\9 )",
+          "animation": "0.7s linear 0s infinite normal none running awsui_spinner-rotator_1612d_1d74r_1"
+        },
+        {
+          "selector": ".awsui_circle_1612d_1d74r_108.awsui_circle-left_1612d_1d74r_136:not(#\\9 )::after",
+          "animation": "awsui_spinner-line-left_1612d_1d74r_1"
+        },
+        {
+          "selector": ".awsui_circle_1612d_1d74r_108.awsui_circle-right_1612d_1d74r_141:not(#\\9 )::after",
+          "animation": "awsui_spinner-line-right_1612d_1d74r_1"
+        },
+        {
+          "selector": ".awsui_alert_mx3cw_ppami_13:not(#\\9 )",
+          "animation": "awsui_awsui-motion-fade-in_mx3cw_ppami_1 var(--motion-duration-show-paced-otsjh8,.18s) var(--motion-easing-show-paced-ym6eyn,ease-out)"
+        },
+        {
+          "selector": ".awsui_error-icon-shake-wrapper_14mhv_18omt_13:not(#\\9 ), .awsui_warning-icon-shake-wrapper_14mhv_18omt_14:not(#\\9 )",
+          "animation": "awsui_awsui-motion-shake-horizontally_14mhv_18omt_1 var(--motion-duration-refresh-only-medium-5rbn3k,165ms)"
+        },
+        {
+          "selector": ".awsui_error-icon-scale-wrapper_14mhv_18omt_44:not(#\\9 ), .awsui_warning-icon-scale-wrapper_14mhv_18omt_45:not(#\\9 )",
+          "animation": "awsui_awsui-motion-scale-popup_14mhv_18omt_1 var(--motion-duration-refresh-only-medium-5rbn3k,165ms) var(--motion-easing-refresh-only-a-ccyqaz,cubic-bezier(0,0,"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 30,
+      "frameworkKeyframes": 0,
+      "jsLibs": [
+        "motion-v"
+      ],
+      "svgCount": 177,
+      "verdict": "partial — CSS 動畫可複製，JS 函式庫驅動的部分需人工重現"
+    }
+  },
+  "originalCssVariables": {
+    "total": 1,
+    "colorVars": {}
+  },
+  "warnings": [
+    "沒抓到卡片樣本",
+    "🔴 間距基數【未測得】：最佳候選 5 的整除率僅 0.29（< 0.5），這批數值不構成等差尺標 —— 可能是 clamp(rem) 之類的流體尺標。樣本 11 個（加權 796）。寫 DESIGN.md 時 spacing.base 留空，不要填推測值",
+    "1 個按鈕文字對比低於 WCAG AA 4.5:1"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

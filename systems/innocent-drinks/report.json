@@ -1,0 +1,290 @@
+{
+  "slug": "innocent-drinks",
+  "verifiedAt": "2026-10-07T20:12:49.246Z",
+  "source": "home",
+  "baseline": {
+    "frozen": true,
+    "capturedAt": "2026-09-09T14:00:02.999Z",
+    "ageDays": 28,
+    "updateCount": 0
+  },
+  "scores": {
+    "色彩基準": "2/2",
+    "原站主色覆蓋": "3/3",
+    "排版": "2/2（5 項原站無對應樣本，無法驗證）",
+    "圓角": "n/a（原站輪廓為 SVG 路徑，無基準）",
+    "特徵CSS": "3/3"
+  },
+  "issues": [],
+  "detail": {
+    "colorChecks": [
+      {
+        "item": "頁面底色",
+        "original": "#FFFDF1",
+        "reproduced": "#FFFDF1",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "item": "頁面文字色",
+        "original": "#212721",
+        "reproduced": "#212721",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true,
+        "inkOverride": "#212721",
+        "note": "原站基準由 DESIGN.md 的 inkOverride 指定為 #212721（自動判定在這站無解，四個判準全否決 —— 見 KNOWN-ISSUES）。理由：原站 CSS 出現 286 次（.txt-color-sharpieBlack .cmp-text{color:#212721}）。capture 量到的 #000000 是 body/li 的繼承預設值，且它進不了面積統計前三（白42/棕10/綠4）"
+      }
+    ],
+    "originalColorCoverage": [
+      {
+        "originalColor": "#FFFDF1",
+        "nearestToken": "background",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#527525",
+        "nearestToken": "primary",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      },
+      {
+        "originalColor": "#FFFFFF",
+        "nearestToken": "surface",
+        "deltaE": 0,
+        "grade": "完全一致",
+        "ok": true
+      }
+    ],
+    "typography": [
+      {
+        "item": "display",
+        "matchedAgainst": "h1",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "64px",
+          "fontWeight": "400",
+          "lineHeight": 1
+        },
+        "reproduced": {
+          "fontSize": "64px",
+          "fontWeight": "600",
+          "lineHeight": 1
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": false,
+        "ok": true
+      },
+      {
+        "item": "h1",
+        "matchedAgainst": "h3",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對且字級差距大：原站沒有這個階層的樣本",
+        "original": {
+          "fontSize": "40px",
+          "fontWeight": "400",
+          "lineHeight": 1.2
+        },
+        "reproduced": {
+          "fontSize": "48px",
+          "fontWeight": "600",
+          "lineHeight": 1
+        },
+        "fontSizeDiffPct": 20,
+        "lineHeightDiff": -0.2,
+        "weightMatch": false,
+        "ok": null
+      },
+      {
+        "item": "h2",
+        "matchedAgainst": "h3",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": false,
+        "unverifiableReason": null,
+        "original": {
+          "fontSize": "40px",
+          "fontWeight": "400",
+          "lineHeight": 1.2
+        },
+        "reproduced": {
+          "fontSize": "40px",
+          "fontWeight": "600",
+          "lineHeight": 1.2
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0,
+        "weightMatch": false,
+        "ok": true
+      },
+      {
+        "item": "h3",
+        "matchedAgainst": "h3",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "同標籤多用途，無法確定該比對哪一個",
+        "original": {
+          "fontSize": "40px",
+          "fontWeight": "400",
+          "lineHeight": 1.2
+        },
+        "reproduced": {
+          "fontSize": "25px",
+          "fontWeight": "500",
+          "lineHeight": 1.2
+        },
+        "fontSizeDiffPct": -37.5,
+        "lineHeightDiff": 0,
+        "weightMatch": false,
+        "ok": null
+      },
+      {
+        "item": "body",
+        "matchedAgainst": "body",
+        "fuzzyMatch": false,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "字級一致但行高差距大：同一標籤在原站有多種用途，擷取時只留一個代表",
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.15
+        },
+        "reproduced": {
+          "fontSize": "16px",
+          "fontWeight": "300",
+          "lineHeight": 1.5
+        },
+        "fontSizeDiffPct": 0,
+        "lineHeightDiff": 0.35,
+        "weightMatch": false,
+        "ok": null
+      },
+      {
+        "item": "small",
+        "matchedAgainst": "p",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對跨語意族（caption → body）：原站沒有這個階層的樣本，比對基準不成立",
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.5
+        },
+        "reproduced": {
+          "fontSize": "14px",
+          "fontWeight": "300",
+          "lineHeight": 1.5
+        },
+        "fontSizeDiffPct": -12.5,
+        "lineHeightDiff": 0,
+        "weightMatch": false,
+        "ok": null
+      },
+      {
+        "item": "body-xs",
+        "matchedAgainst": "p",
+        "fuzzyMatch": true,
+        "matchedSample": null,
+        "bodyTierNote": null,
+        "unverifiable": true,
+        "unverifiableReason": "模糊比對且字級差距大：原站沒有這個階層的樣本",
+        "original": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": 1.5
+        },
+        "reproduced": {
+          "fontSize": "12px",
+          "fontWeight": "300",
+          "lineHeight": 1.4
+        },
+        "fontSizeDiffPct": -25,
+        "lineHeightDiff": -0.1,
+        "weightMatch": false,
+        "ok": null
+      }
+    ],
+    "radius": {
+      "originalDominant": [
+        "0px"
+      ],
+      "reproduced": [
+        "34px 22px",
+        "0px",
+        "26px 18px",
+        "22px 16px",
+        "18px 12px",
+        "26px 20px"
+      ],
+      "originalAllZero": true,
+      "reproducedAllZero": false,
+      "svgShapedCount": 3,
+      "ok": null,
+      "note": "原站有 3 個元件的輪廓是 SVG 路徑（capture 記為 svg-shape），不進 radii 統計 —— 「全硬邊」的結論不成立，此項無從驗證"
+    },
+    "components": [
+      {
+        "item": "button",
+        "reproducedBg": "#000000",
+        "nearestOriginalBg": "#527525",
+        "deltaE": 39.77,
+        "grade": "完全不同",
+        "ok": false,
+        "radius": "0px"
+      },
+      {
+        "item": "button-primary",
+        "reproducedBg": "#000000",
+        "nearestOriginalBg": "#527525",
+        "deltaE": 39.77,
+        "grade": "完全不同",
+        "ok": false,
+        "radius": "0px"
+      }
+    ],
+    "signatureCSS": [
+      {
+        "feature": "hover/focus 狀態",
+        "present": true,
+        "applied": null,
+        "ok": true
+      },
+      {
+        "feature": "互動位移 transform",
+        "present": true,
+        "applied": null,
+        "ok": true
+      },
+      {
+        "feature": "元件邊框",
+        "present": true,
+        "applied": true,
+        "ok": true
+      }
+    ]
+  },
+  "files": {
+    "probe": "probe.html",
+    "probeScreenshot": "probe.png",
+    "originalScreenshot": "../../captures/innocent-drinks/viewport.png"
+  }
+}

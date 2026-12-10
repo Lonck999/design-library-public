@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay Passage — 首頁</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<a class="rp-skip" href="#main">跳至內容</a>
+
+<header class="rp-header">
+  <div class="rp-header-left">
+    <a class="rp-brand" href="./home.html">Relay&nbsp;Passage</a>
+  </div>
+  <div class="rp-header-right">
+    <input class="rp-search" type="search" placeholder="搜尋…" aria-label="搜尋">
+    <nav class="rp-nav" aria-label="主導覽">
+      <a href="./home.html">首頁</a>
+      <a href="./article.html">文章</a>
+      <a href="./ui-kit.html">元件</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="rp-page">
+
+  <h1>清單上的那一則，就是內頁的標題本身</h1>
+
+  <p>
+    一般網站的換頁是兩張畫面互換 —— 舊的整個消失、新的整個出現。
+    這份系統的做法不同：<strong>先宣告哪些元素在兩個頁面之間是同一個東西</strong>，
+    位移由瀏覽器自己算出來。所以這裡沒有任何一行在寫動畫，寫的全是「身分」。
+  </p>
+
+  <!-- 🔴 示範重點：點下面第一張卡片連到 article.html。
+       那張 180 寬的縮圖會「長成」內頁的滿版頭圖，
+       那行小標題會「長成」88px 的 h1 —— 不是淡出再淡入，是同一個物件在變形。
+
+       實測位移（scripts/_una-vt-live.mjs）：
+         標題 Δx=500 Δy=617 Δw=395 Δh=97，字級 16px → 88px
+         縮圖 Δx=500 Δy=1017 Δw=740 Δh=199
+
+       ⚠ 這個示範需要瀏覽器支援跨文件檢視轉場（Chrome 目前可以）。
+         不支援時就是一般換頁 —— 那是降級，不是壞掉。 -->
+
+  <h2 class="rp-section-title">最近寫的</h2>
+
+  <ul class="rp-card-list">
+
+    <li>
+      <!-- 🔴 data-rp-slug 是配對的關鍵。
+           它與 article.html 上那個 slug 必須完全一樣，
+           名字由 RelayPassage.names() 統一產生（單一來源）。 -->
+      <a class="rp-card" href="./article.html" data-rp-slug="relay-passage-demo">
+        <figure class="rp-card-figure">
+          <img src="../assets/demo-thumb.svg" alt="">
+        </figure>
+        <div class="rp-card-body">
+          <time class="rp-card-date" datetime="2026-09-26">2026 年 9 月 26 日</time>
+          <h3 class="rp-card-headline">清單上的那一則，就是內頁的標題本身</h3>
+          <p class="rp-card-summary">
+            跨文件檢視轉場配對的不是框架元素，而是內容項目 ——
+            所以名字必須由資料生成，而不是寫死在 CSS 裡。這一點決定了整個實作方式。
+          </p>
+        </div>
+      </a>
+    </li>
+
+    <li>
+      <a class="rp-card" href="./article.html" data-rp-slug="two-legs-theming">
+        <figure class="rp-card-figure">
+          <img src="../assets/demo-thumb-2.svg" alt="">
+        </figure>
+        <div class="rp-card-body">
+          <time class="rp-card-date" datetime="2026-09-20">2026 年 9 月 20 日</time>
+          <h3 class="rp-card-headline">雙主題的兩條腿：環境說的與使用者說的</h3>
+          <p class="rp-card-summary">
+            <code>@media (prefers-color-scheme)</code> 跟隨作業系統，
+            <code>:root[data-theme]</code> 讓使用者在站內覆寫。兩段內容相同但來源不同，
+            而且順序不能顛倒。
+          </p>
+        </div>
+      </a>
+    </li>
+
+    <li>
+      <a class="rp-card" href="./article.html" data-rp-slug="container-not-media">
+        <figure class="rp-card-figure">
+          <img src="../assets/demo-thumb-3.svg" alt="">
+        </figure>
+        <div class="rp-card-body">
+          <time class="rp-card-date" datetime="2026-09-14">2026 年 9 月 14 日</time>
+          <h3 class="rp-card-headline">卡片換版看的是自己有多寬，不是視窗有多寬</h3>
+          <p class="rp-card-summary">
+            同一張卡片放進側欄或主欄，各自換版。這件事媒體查詢做不到 ——
+            所以這個站的卡片列表是容器查詢的宿主。
+          </p>
+        </div>
+      </a>
+    </li>
+
+  </ul>
+
+  <h2 class="rp-section-title">關於字族分工</h2>
+
+  <div class="rp-panel-double">
+    <p>
+      這個站的內文用的是<strong>等寬字</strong>（Azeret Mono，300 重、14.4px），
+      襯線字反而只給標題層：<code>h1</code> 用 Aboreto、<code>h2</code>/<code>h3</code> 用 Gloock。
+      標題華麗、內文機械 —— 對比來自字族而不是字級。
+    </p>
+    <p>
+      <a href="./article.html">→ 點這裡換頁</a>　
+      <span class="rp-tag">view-transitioned</span>
+    </p>
+  </div>
+
+  <div class="rp-panel-thick">
+    <p>
+      <strong>厚邊框區塊</strong>：原站的 <code>.events</code> 用 10px 實線，
+      <code>.newsletter</code> 用 4px double。後者在 4px 下只畫出兩條 1px 線加間隙
+      —— 是刻意的細節，不是壞掉。
+    </p>
+    <p><a class="rp-button" href="./ui-kit.html">看完整元件</a></p>
+  </div>
+
+</main>
+
+<footer class="rp-footer">
+  <p>Relay Passage — 拆解自 una.im，擷取 2026-09-26</p>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

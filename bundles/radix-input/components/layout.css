@@ -1,0 +1,202 @@
+/* ══════════════════════════════════════════════════════════════
+   Radix Input — 版面層
+   拆解自 www.radix-ui.com，擷取 2026-10-08。
+   風格分類 input-capability —— 新分類第 1 份（1/2）
+
+   🔴 載入順序：本檔必須在 components.css **之前**。
+      元件的內距是 `var(--ri-hit-pad-block)` 這類 token 的函數，
+      而那些 token 由 tokens/input.css 依裝置能力決定 ——
+      本檔負責把它們套到基礎元素上，元件層只做變體。
+   ══════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  /* 🔴 不設 font-size —— 覆蓋它會讓使用者的瀏覽器字級偏好失效，
+        而本 bundle 的 rem 階只表達「相對關係」。 */
+  -webkit-text-size-adjust: 100%;
+
+  /* 🔴 捲軸算進版面：空間先留好，內容變長時版面不會左右跳動。
+        這取代的是 ::-webkit-scrollbar（非標準、只有 Blink 認）。
+        原站用的是 ::-webkit-scrollbar（實測 10 處）—— 本份刻意改用標準屬性，
+        理由見 README 的「刻意偏離」。 */
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ri-gray-8) transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--ri-page-bg);
+  color: var(--ri-text);
+  font-family: var(--ri-font-sans);
+  font-size: var(--ri-text-3);
+  line-height: var(--ri-leading-body);
+  /* 🔴 不在 body 設 touch-action —— 那會連帶擋掉整頁捲動（本份要反對的做法）。
+        手勢攔截只設在真的需要的容器上，見 .ri-pan-area。 */
+}
+
+/* ── 排版基礎 ───────────────────────────────────────────────── */
+h1, h2, h3, h4 {
+  margin: 0 0 var(--ri-space-3);
+  line-height: var(--ri-leading-tight);
+  font-weight: 700;
+}
+h1 { font-size: var(--ri-text-9); letter-spacing: var(--ri-tracking-9); }
+h2 { font-size: var(--ri-text-7); letter-spacing: var(--ri-tracking-7); }
+h3 { font-size: var(--ri-text-5); letter-spacing: var(--ri-tracking-3); }
+p  { margin: 0 0 var(--ri-space-4); max-width: 68ch; }
+small { font-size: var(--ri-text-2); color: var(--ri-text-muted); }
+
+code, kbd, samp, pre {
+  font-family: var(--ri-font-mono);
+  font-size: 0.9em;
+}
+code {
+  background: var(--ri-surface-bg-alt);
+  border-radius: var(--ri-radius-2);
+  padding: 0.1em 0.35em;
+}
+
+a {
+  color: var(--ri-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+/* 🔴 焦點環：唯一在**所有**輸入方式下都有意義的狀態訊號。
+      ⚠️ 絕不可寫 `:focus { outline: none }` —— 那會讓 (pointer: none)
+      的裝置（遙控器、純鍵盤）完全失去回饋。
+      用 :focus-visible 讓瀏覽器決定該不該顯示。 */
+:focus-visible {
+  outline: var(--ri-focus-ring-width) solid var(--ri-focus-ring);
+  outline-offset: var(--ri-focus-ring-offset);
+}
+
+/* ── 版面容器 ───────────────────────────────────────────────── */
+.ri-shell {
+  max-width: var(--ri-container);
+  margin-inline: auto;
+  padding-inline: var(--ri-space-4);
+  padding-block: var(--ri-space-7);
+}
+
+.ri-stack      { display: grid; gap: var(--ri-space-5); }
+.ri-stack-tight { display: grid; gap: var(--ri-space-3); }
+.ri-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ri-space-3);
+  align-items: center;
+}
+
+/* 內容網格 —— 用視窗寬度斷點（與能力查詢是兩套獨立的尺） */
+.ri-grid {
+  display: grid;
+  gap: var(--ri-space-4);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px)  { .ri-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .ri-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.ri-divider {
+  border: 0;
+  border-top: 1px solid var(--ri-border);
+  margin-block: var(--ri-space-6);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   🔴 本 bundle 的核心機制：三個 utility，元件靠它們取得能力感知
+   ══════════════════════════════════════════════════════════════ */
+
+/* ① 命中區：高度與內距由指標精度決定，不由視窗寬度決定 */
+.ri-hit {
+  min-height: var(--ri-hit-min);
+  padding-block: var(--ri-hit-pad-block);
+  padding-inline: var(--ri-hit-pad-inline);
+  /* 🔴 把 outline 的位置先定好，讓按壓光暈不需要改變幾何 */
+  outline-color: transparent;
+  outline-style: solid;
+  outline-width: 0;
+  transition: outline-color var(--ri-transition) ease-out,
+              background-color var(--ri-transition) ease-out,
+              translate var(--ri-transition) ease-out;
+}
+
+/* ② hover 回饋：值為 0 時整個效果自動不存在，不必在元件裡再寫 @media */
+.ri-liftable:hover {
+  translate: 0 calc(-1 * var(--ri-hover-lift));
+  background-color: var(--ri-hover-tint);
+}
+
+/* ③ 按壓光暈：outline 畫在元件**內側**（offset 為負或 0），所以不佔版面。
+      🔴 粗指標下 --ri-press-halo-width 才有值，細指標下是 0 ＝ 沒有這個效果。 */
+.ri-hit:active {
+  outline-width: var(--ri-press-halo-width);
+  outline-offset: var(--ri-press-halo-offset);
+  outline-color: var(--ri-press-halo);
+}
+
+/* 🔴 只有能 hover 的裝置才顯示的元件（例：只有滑過才出現的輪播箭頭）。
+      原站的做法是 (hover: none) { display: none }，本份反過來寫成
+      「預設不顯示，能 hover 才 revert」—— 理由見 tokens/input.css 的順序說明。 */
+.ri-hover-only { display: var(--ri-hover-only-display); }
+
+/* 混合裝置的提示條（滑鼠為主但也有觸控） */
+.ri-mixed-note { display: none; }
+@media (any-pointer: coarse) and (pointer: fine) {
+  .ri-mixed-note { display: block; }
+}
+
+/* ── 手勢：交給 CSS，不是 JS preventDefault ─────────────────── */
+
+/* 水平拖曳區（圖表、時間軸）：允許縱向捲動穿透，只攔橫向。
+   🔴 pan-y 的意思是「縱向的平移留給瀏覽器」—— 於是使用者在這個區塊上
+      往下滑仍然能捲動整頁，而橫向手勢給元件自己用。
+      JS preventDefault 做不到這種分軸授權。 */
+.ri-pan-area {
+  touch-action: pan-y;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+/* 內部捲動區：捲到底不要把外層一起帶走（避免「捲過頭整頁跟著動」） */
+.ri-scroll-area {
+  max-height: 14rem;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ri-gray-8) transparent;
+  /* 🔴 inset 環當邊框（原站做法，實測卡片 border: 0px none）。
+        這裡還有一個額外理由：border 會與 scrollbar-gutter 的留位疊加，
+        讓內容區的可用寬度少 2px —— 而主張 5 驗的正是「捲軸算進版面」。 */
+  border: 0;
+  box-shadow: var(--ri-ring-inset);
+  border-radius: var(--ri-radius-4);
+  padding: var(--ri-space-3);
+}
+
+/* ⚠️ 不要在可點元素上設 -webkit-tap-highlight-color: transparent 之後
+      就不給任何替代回饋 —— 那是「拿掉系統回饋卻沒補上自己的」。
+      原站在 label 上設 transparent 並**同時**給了 outline 光暈，
+      本份照同樣的配對做。 */
+@media (pointer: coarse) {
+  .ri-hit { -webkit-tap-highlight-color: transparent; }
+}
+
+/* ── 無障礙 ─────────────────────────────────────────────────── */
+.ri-visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  /* 強制色彩模式下 alpha 光暈會被系統色取代 —— 保留邊框當替代訊號 */
+  .ri-hit:active { outline-color: Highlight; }
+  :focus-visible { outline-color: Highlight; }
+}

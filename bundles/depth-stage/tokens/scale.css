@@ -1,0 +1,55 @@
+/* Depth Stage — 尺標 token
+ *
+ * 來源：animista.net 實測（systems/animista/draft.json，擷取 2026-09-24）
+ *
+ * 🔴 spacing.base 標示【未測得】：最佳候選 5 的整除率僅 0.45（< 0.5）。
+ *    依 G-3 不填推測值 —— 下面的階梯是**原站觀測到的實際值**，
+ *    不是我推導出來的等差尺標。
+ *    實測值（依出現次數）：48×15, 2×10, 10.5×10, 20×9, 3×7, 5×7,
+ *                          10×4, 14×4, 42×3, 50×2, 35×2, 21×2
+ *    ⚠ 10.5 / 21 / 42 是同一條線（×2 ×4），42/21/10.5 來自 14px 行高系統；
+ *      2/3/5 是微調用的小數階。兩套並存，所以整除率測不出單一基數。
+ */
+:root {
+  /* 間距：原站實測值，保留原樣不歸整 */
+  --ds-space-3xs: 2px;
+  --ds-space-2xs: 3px;
+  --ds-space-xs:  5px;
+  --ds-space-sm:  10px;
+  --ds-space-md:  10.5px;   /* 14px 行高系統的半階 */
+  --ds-space-lg:  14px;
+  --ds-space-xl:  20px;
+  --ds-space-2xl: 21px;     /* 10.5 × 2 */
+  --ds-space-3xl: 42px;     /* 10.5 × 4 */
+  --ds-space-4xl: 48px;     /* 最常出現（15 次），版面主節奏 */
+  --ds-space-5xl: 50px;     /* .intro 的 padding */
+
+  --ds-container: 1400px;   /* 實測 containerMaxWidth */
+
+  /* 圓角：實測 0×185、2×40、pill×29、3×1、32×1
+   * 🔴 這個系統的預設是「直角」——185 次 0px 壓倒性多數。
+   *    2px 是按鈕／輸入框的唯一柔化，pill 用在圓形控制鈕。 */
+  --ds-radius-0:    0;
+  --ds-radius-sm:   2px;
+  --ds-radius-md:   3px;
+  --ds-radius-lg:   32px;
+  --ds-radius-pill: 50%;
+
+  /* 字級：實測 h4 12 / p 12 / a 14 / li 14 / body 14
+   * 🔴 這個系統的字級範圍極窄（12~14px），靠「大小寫 ＋ 字距」分層，
+   *    不是靠字級大小。見 tokens/fonts.css。 */
+  --ds-text-xs:   12px;
+  --ds-text-sm:   13px;   /* legend 實測 */
+  --ds-text-base: 14px;
+  --ds-text-lg:   18px;   /* h1 實測 */
+
+  /* 行高：實測 h4/p 14.4px（=12×1.2）、body/li 21px（=14×1.5）、a 28px */
+  --ds-lh-tight: 1.2;
+  --ds-lh-base:  1.5;
+
+  /* 字距：實測 h4 1.44px、p 1px、按鈕 1~1.2px、legend 0.06em
+   * 🔴 全大寫的小字一律加字距，這是本系統的分層手段。 */
+  --ds-ls-label:  0.12em;  /* 12px 上 ≈1.44px（實測值）*/
+  --ds-ls-button: 0.1em;   /* 12px 上 ≈1.2px（實測值）*/
+  --ds-ls-legend: 0.06em;
+}

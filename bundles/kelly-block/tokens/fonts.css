@@ -1,0 +1,64 @@
+/* ==========================================================
+   Kelly Block — 字型
+   ⚠ 字型已內嵌，不依賴外部 CDN。
+
+   用 @import 抓 Google Fonts 的話，匯入 Claude Design 這類
+   會擋外部資源的環境時會標示「缺字型」並 fallback 到系統字體。
+   症狀不一定明顯 —— 這套系統的字距是按 Archivo 的字身寬度調的，
+   換成系統字體只會「看起來怪怪的」，不會報錯。
+   ========================================================== */
+
+/* ---------- Archivo（Omnibus-Type，SIL OFL 1.1）----------
+
+   🔴 為什麼是 Archivo：
+
+   原站用的是 Figma 專有字 figmaSans，設定為
+   font-variation-settings: "wdth" 90, "wght" 400 —— 壓窄到 90%。
+
+   「壓窄」是這套排版的核心，不是可有可無的細節：
+   標題放到 56px 但字重維持 400，全靠寬度壓縮製造密度。
+   所以替代字型的第一條件是**必須有 wdth 變寬軸**，
+   而多數開源無襯線（Inter、Manrope、Work Sans）都只有 wght。
+
+   Archivo 的變數軸：wdth 62–125、wght 100–900。
+   設定 font-stretch: 90% 即可重現原站比例。
+
+   ⚠ 換字型時請確認新字型也有 wdth 軸，否則
+      font-stretch: 90% 會被瀏覽器忽略（不會報錯，只是沒作用），
+      整套排版的密度會鬆掉。
+   ------------------------------------------------------- */
+
+/* latin-ext */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url(../assets/fonts/archivo/archivo-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url(../assets/fonts/archivo/archivo-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* ⚠ 不列具名系統字型（PingFang TC、SF Pro Display）——
+     Claude Design 會把每個具名字型都當成要上傳的品牌字型，
+     然後跳「缺字型」，但那些字型根本無法散布。
+     用 system-ui 泛型名稱，它本來就會解析到系統字體。 */
+  --kb-font-display: 'Archivo', 'Noto Sans TC', system-ui, sans-serif;
+  --kb-font-body: 'Archivo', 'Noto Sans TC', system-ui, sans-serif;
+
+  /* 🔴 這個變數決定整套系統的密度，改它等於改設計。
+     原站 figmaSans 是 "wdth" 90；Archivo 對應 font-stretch: 90%。
+     拉回 100% 會讓標題變鬆，整體氣質偏向一般企業網站。 */
+  --kb-font-stretch: 90%;
+}

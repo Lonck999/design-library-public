@@ -1,0 +1,70 @@
+/* ══════════════════════════════════════════════════════════════
+   Sprite Tint — 🔴 本份識別度：圖示住在 sprite 裡，怎麼畫由「放它的地方」決定
+   拆解自 ionic.io/ionicons，擷取 2026-11-08。分類 css-painted-icon 第 2 份。
+
+   原站線上實測（scripts/_ion-live-2026-11-08.mjs）：
+     · 頁上 522 個可見 <svg>，519 個是 <svg><use href="#name"/></svg>
+     · 隱藏的 <svg data-ionicons="8.0.13" style="display:none"> 裡有 1,357 個 <symbol class="ionicon">
+     · symbol 裡的 <path> **沒有 fill／stroke 屬性**，只有 class：
+         .ionicon             { fill: currentColor; stroke: currentColor; }
+         .ionicon-fill-none   { fill: none; }
+         .ionicon-stroke-width{ stroke-width: 32px; }   ← viewBox 512 單位
+     · 第一顆格子 color 改 #0f0 ⇒ 截圖 207 個綠像素（顏色穿過 <use> 的 shadow tree）
+
+   ── 和第 1 份 stroke-ink（lucide）差在哪 ──
+     stroke-ink：圖示是 inline <svg>，CSS **壓過** svg 上的 stroke-width 屬性。
+     sprite-tint：圖示是 <use> 複本，**外面的選擇器碰不到裡面的 path**
+                  （_tmp-st-use 實測：`.c path { stroke: red }` 對 <use> 內的 path 0 個紅像素）。
+                  能穿過邊界的只有「繼承」—— color、fill／stroke 的繼承值、自訂屬性。
+                  ⇒ 旋鈕**只能**做成可繼承的東西，這是機制逼出來的，不是風格偏好。
+
+   ── 三個旋鈕，全部掛在祖先上 ──
+     color           圖示色 ＝ currentColor
+     --st-stroke     outline 圖示的線寬（viewBox 512 單位，純數字；預設 32）
+     --st-icon-size  圖示邊長（長度；預設 1em ＝ 跟字級走）
+
+   🔴 紅線
+     1. 不准寫 `.xxx path { … }`／`.xxx use { fill: … }` 來替圖示上色 ——
+        path 選不到（shadow 邊界），use 上寫 fill 會讓 outline 圖示被灌實。改色 ＝ 改祖先的 color。
+     2. 換 outline／filled／sharp ＝ 換 href 的後綴，不是換 class、不是換顏色。
+     3. --st-stroke 是 viewBox 單位的**純數字**。寫成 2px 會變成「512 裡的 2」⇒ 細到看不見。
+     4. color 寫在 HTML 祖先上，不寫在 <svg> 上 —— Chrome 156 的 forced-colors 不強制 SVG 元素自己的 color，
+        寫在 svg 上的品牌色在高對比模式下會原封不動留著（_st-claims ⑦）。.st-icon 因此只寫 color: inherit。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --st-stroke: 32;
+  --st-icon-size: 1em;
+}
+
+/* sprite 本體：原站 style="display:none" —— 本份同樣在 markup 上寫，CSS 這條是雙保險 */
+.st-sprite { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; }
+
+/* 🔴 原站三條規則，名稱照收（貼上 Ionicons 官方 sprite 也能直接用） */
+.ionicon { fill: currentColor; stroke: currentColor; }
+.ionicon-fill-none { fill: none; }
+.ionicon-stroke-width { stroke-width: calc(var(--st-stroke) * 1px); }
+
+/* 放圖示的外框：只決定尺寸與對齊；顏色一律 inherit */
+.st-icon {
+  inline-size: var(--st-icon-size);
+  block-size: var(--st-icon-size);
+  flex: none;
+  vertical-align: -0.125em;
+  color: inherit;
+  overflow: visible;
+}
+
+/* 具名尺寸（原站實測：格子 32、大搜尋 20、小搜尋 16、清除鈕 16／14、toast 確認 14） */
+.st-icon--14 { --st-icon-size: 14px; }
+.st-icon--16 { --st-icon-size: 16px; }
+.st-icon--20 { --st-icon-size: 20px; }
+.st-icon--32 { --st-icon-size: 32px; }
+.st-icon--48 { --st-icon-size: 48px; }
+
+/* 線寬階（viewBox 512：16／32／48；32 ＝ 原站；在 32px 顯示時約 2px 螢幕線寬） */
+.st-stroke--thin  { --st-stroke: 16; }
+.st-stroke--bold  { --st-stroke: 48; }
+
+/* 高對比：不寫任何 forced-colors 規則。
+   stroke-ink 那份已實測 Chrome 156 會把 SVG 繪製強制成系統色；本份的 _st-claims ⑦ 對 <use> 複本再量一次。
+   唯一會破壞它的是 forced-color-adjust: none。 */

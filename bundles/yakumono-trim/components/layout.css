@@ -1,0 +1,59 @@
+/* ══════════════════════════════════════════════════════════════
+   Yakumono Trim — 基礎元素與版面
+   原站：html 16px、body letter-spacing .02em ＋ overflow-wrap: anywhere、:focus-visible 黑框黃暈
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; font-family: var(--ym-font-ja); }
+body {
+  margin: 0;
+  background: var(--ym-page);
+  color: var(--ym-ink);
+  /* 🔴 不在 body 設 font-family —— 那會蓋掉從 html[lang] 繼承下來的語言字型。
+        初版寫了 font-family: var(--ym-font-ja)，繁中頁因此整頁用 Hiragino 排，
+        置中的「。」被當成日文句號擠掉半格（_ym-claims ⑤⑥ 抓到）。 */
+  letter-spacing: .02em;          /* 原站 body 逐字 */
+  overflow-wrap: anywhere;        /* 原站 body 逐字 */
+  line-height: 1.7;
+}
+h1, h2, h3, h4 { margin: 0; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--ym-link); text-underline-offset: .1875rem; text-decoration-thickness: .0625rem; }
+a:hover { text-decoration-thickness: .1875rem; }
+
+/* 焦點：原站逐字（outline 4px 黑 ＋ 2px 黃暈 ＋ 2px offset）—— 用 outline 而非只用 box-shadow，forced-colors 下仍在 */
+:focus-visible {
+  outline: .25rem solid var(--ym-focus-ring);
+  outline-offset: .125rem;
+  box-shadow: 0 0 0 .125rem var(--ym-focus-halo);
+  border-radius: var(--ym-radius-s);
+}
+
+.ym-skip { position: absolute; inset-inline-start: -999px; }
+.ym-skip:focus { inset-inline-start: 1rem; inset-block-start: 1rem; background: var(--ym-focus-halo); padding: .25rem .75rem; z-index: 20; }
+
+.ym-container { max-inline-size: 72rem; margin-inline: auto; padding-inline: var(--ym-space-16); }
+@media (width >= 48rem) { .ym-container { padding-inline: var(--ym-space-32); } }
+
+.ym-header { border-block-end: 1px solid var(--ym-line-soft); }
+.ym-header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--ym-space-16); min-block-size: 4rem; }
+.ym-logo { font-weight: 700; font-size: var(--ym-text-20); color: var(--ym-ink); text-decoration: none; }
+.ym-logo span { color: var(--ym-brand); }
+
+.ym-main { padding-block: var(--ym-space-40) var(--ym-space-64); }
+.ym-article { max-inline-size: var(--ym-measure); }
+.ym-article > h1 { font-size: var(--ym-text-32); line-height: var(--ym-lh-32); letter-spacing: var(--ym-ls-32); margin-block-end: var(--ym-space-32); }
+@media (width >= 48rem) { .ym-article > h1 { font-size: var(--ym-text-45); line-height: var(--ym-lh-45); letter-spacing: var(--ym-ls-45); } }
+.ym-article > h2 { font-size: var(--ym-text-24); line-height: var(--ym-lh-24); margin-block: var(--ym-space-40) var(--ym-space-24); }
+.ym-article > p, .ym-article > ul, .ym-article > dl, .ym-article > blockquote { margin-block: var(--ym-space-16) var(--ym-space-24); }
+.ym-article > ul:not(.ym-grid) { padding-inline-start: var(--ym-space-32); }  /* ⚠ :not(.ym-grid)：卡片格也是 <ul>，初版被縮排 2rem（Claude 看預覽圖抓到）*/
+.ym-article li + li { margin-block-start: var(--ym-space-8); }
+.ym-article dt { font-weight: 700; margin-block-start: var(--ym-space-16); }
+.ym-article dd { margin-inline-start: var(--ym-space-32); margin-block: var(--ym-space-8); }
+/* 引用：原站 border-left calc(8 / 16 * 1rem) solid gray-536 —— gray-536 #767676 白底 4.54 */
+.ym-article > blockquote { border-inline-start: .5rem solid #767676; margin-inline: 0; padding: var(--ym-space-8) var(--ym-space-16) var(--ym-space-8) var(--ym-space-24); }
+code, kbd { background: var(--ym-surface-2); padding: .125em .375em; border-radius: var(--ym-radius-s); font-size: .9375em; }
+.ym-meta { color: var(--ym-ink-2); font-size: var(--ym-text-14); line-height: var(--ym-lh-14); margin-block-end: var(--ym-space-16); }
+
+.ym-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: var(--ym-space-32); padding: 0; list-style: none; margin-block: var(--ym-space-24); }
+
+.ym-footer { border-block-start: 1px solid var(--ym-line-soft); padding-block: var(--ym-space-32); color: var(--ym-ink-2); font-size: var(--ym-text-14); }

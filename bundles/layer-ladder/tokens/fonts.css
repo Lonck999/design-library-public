@@ -1,0 +1,57 @@
+/* ============================================================
+   Layer Ladder — 字體 token
+   拆解自 webawesome.com（2026-09-19 擷取）
+
+   🔴 這份刻意零 web font（見根目錄 .no-webfonts）
+
+   ⚠ 但理由要講精確：**原站其實有一個 web font，我們刻意不收。**
+
+   實測（2026-09-19）：
+     · styles.css 的 @font-face 0 筆、.woff2 引用 0 筆
+     · **但 page.html 有一行 preload：cera-round-pro-400.woff2**
+       （實抓確認存在，HTTP 200 / 26,036 bytes / WOFF2）
+     · draft.json 的 allStacks 顯示 cera-round-pro 用了 27 次
+
+   Cera Round Pro 是 TypeMates 的**商用付費字型，不是 OFL**
+   → 不得內嵌、不得轉散布（本 repo 只內嵌 OFL 字型）。
+
+   那個字型在原站只用於**行銷頁標題**（h2/h3）；
+   設計系統本身的四條字族全部是系統堆疊，用 CSS 的 **ui-* 泛型家族**：
+
+       ui-sans-serif   → 各平台的原生 UI 無襯線
+                          （macOS SF Pro／Windows Segoe／Android Roboto）
+       ui-monospace    → SF Mono／Consolas／Roboto Mono
+       ui-serif        → New York／Georgia
+
+   → 所以不收那個字型**不損失這套系統的識別度**，
+     只少掉官網行銷頁的品牌字。這是取捨，不是漏抓。
+
+   ⚠ 用系統字不是「懶得挑字型」，是一個設計決定：
+   元件庫要在別人的網站裡跟著人家的視覺走，
+   硬塞自己的 web font 會跟宿主站打架。
+   **所以不要幫這份 bundle 補字型 —— 那會消滅它的識別特徵。**
+
+   ⚠ ui-* 系列與 system-ui 的差別：
+   system-ui 只保證「系統 UI 字體」，沒有襯線／等寬的對應版本；
+   ui-serif / ui-monospace 才能拿到同一套系統的襯線與等寬。
+   堆疊裡兩者都寫，是為了舊瀏覽器（只認 system-ui）也有著落。
+   ============================================================ */
+
+@layer ll.theme {
+  :where(:root) {
+    /* ---- 四條語意字族 ---- */
+    --ll-font-family-body: ui-sans-serif, system-ui, -apple-system,
+                           "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --ll-font-family-heading: var(--ll-font-family-body);
+    --ll-font-family-code: ui-monospace, "SF Mono", SFMono-Regular, Menlo,
+                           Consolas, "Roboto Mono", monospace;
+    --ll-font-family-longform: ui-serif, "New York", Georgia,
+                               "Times New Roman", serif;
+
+    /* ---- 連結裝飾：原站用 color-mix 讓底線比文字淡
+       （已查證原文：underline color-mix(...) dotted）---- */
+    --ll-link-decoration-default: underline
+      color-mix(in oklab, currentColor 70%, transparent) dotted;
+    --ll-link-decoration-hover: underline;
+  }
+}

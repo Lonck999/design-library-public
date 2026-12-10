@@ -1,0 +1,127 @@
+/* ============================================================
+   optical-index — 字型層
+   來源：v-fonts.com（第一方 /assets/style.css，36 處 font-variation-settings）
+   字型：Roboto Flex v30（SIL OFL 1.1，assets/fonts/RobotoFlex/OFL.txt）
+
+   🔴 這個 bundle 的核心主張：
+      **階層不是「挑第幾號字重」，而是「在連續軸上取一個值」。**
+      而且 opsz（光學尺寸）軸會跟著字級一起走 ——
+      小字撐開字腔、加粗筆畫；大字收緊字距、削細筆畫。
+      這是離散字重系統**做不到**的事。
+
+   ⚠ 為什麼不是原站的 Zeitung Variable：
+      Zeitung 是 Schick Toikka 的商業字體，v-fonts.com 站上那份
+      是**試用檔**（站方自己的展示用途），不能重新散布。
+      Roboto Flex 是 OFL，且同時具備 opsz(8–144) 與 wght(100–1000)
+      兩個軸 —— 正是本 bundle 要示範的那兩軸。
+      🔴 所以「軸值尺標」照抄原站實測，「字型檔」換成可散布的。
+
+   ⚠ 與 axis-recursive 的分工（同屬 variable-type 分類）：
+      axis-recursive → MONO / CASL / slnt / CRSV，講「字型個性的連續切換」
+      optical-index  → opsz / wght，講「**字級與光學尺寸的連動**」
+      兩者軸完全不重疊，axis-recursive 沒有 opsz 軸。
+   ============================================================ */
+
+@font-face {
+  font-family: 'Roboto Flex';
+  src: url('../assets/fonts/RobotoFlex/RobotoFlex-latin.woff2') format('woff2-variations'),
+       url('../assets/fonts/RobotoFlex/RobotoFlex-latin.woff2') format('woff2');
+  /* 軸區間宣告 —— 瀏覽器據此決定 font-optical-sizing 的自動範圍 */
+  font-weight: 100 1000;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                 U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Roboto Flex';
+  src: url('../assets/fonts/RobotoFlex/RobotoFlex-latin-ext.woff2') format('woff2-variations'),
+       url('../assets/fonts/RobotoFlex/RobotoFlex-latin-ext.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+                 U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+                 U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --oi-font: 'Roboto Flex', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --oi-font-fallback: Verdana, sans-serif; /* 原站的 fallback，字腔開、小字可讀 */
+
+  /* ================================================================
+     軸值尺標 —— 全部來自 v-fonts.com 第一方 CSS 實測
+     （captures/optical-index/_axis-probe.json，瀏覽器算繪值）
+
+     🔴 這十個 wght 刻度不是「九種字重」，是連續軸上的十個取樣點。
+        320 / 360 / 650 這種數字只有連續軸才寫得出來 ——
+        離散字重系統只能給你 300 或 400，沒有中間。
+     ================================================================ */
+  --oi-wght-hairline:  200;  /* @supports 偵測失敗時的提示文字 */
+  --oi-wght-caption:   250;  /* 最小級數的說明文字 */
+  --oi-wght-faint:     300;  /* .no_sample 空狀態 */
+  --oi-wght-body:      320;  /* 🔴 內文。不是 400 —— 原站刻意比常規再細一點 */
+  --oi-wght-meta:      360;  /* 12px 的 meta / footer / tag / 控制列 */
+  --oi-wght-strong:    500;  /* strong。原站用 @supports 把 bold 換成這個值 */
+  --oi-wght-badge:     600;  /* .beta 角標 */
+  --oi-wght-nav:       650;  /* 導覽列與 h3。介於 600 與 700 之間的真實檔位 */
+  --oi-wght-emph:      700;  /* 區塊內強調 */
+  --oi-wght-display:   800;  /* h1 / 站名 */
+
+  /* ---- opsz 尺標：跟字級綁在一起，不是獨立的裝飾 ----
+     🔴 判準：opsz 值 ≈ 該階的 px 字級。
+        10px 字 → opsz 8（撐開字腔，小字才讀得到）
+        12px 字 → opsz 12
+        32px 字 → opsz 20（收緊，大字才不鬆散）
+     原站沒有為 16px 內文宣告 opsz —— 它讓 font-optical-sizing: auto
+     自己接手。那是刻意的：內文級距正好落在字型的預設光學尺寸上。 */
+  --oi-opsz-micro:      8;
+  --oi-opsz-small:     12;
+  --oi-opsz-caption:   14;
+  --oi-opsz-display:   20;
+
+  /* 目前值（改這兩個 = 改整站的字型調性）*/
+  --oi-wght: var(--oi-wght-body);
+  --oi-opsz: auto;
+}
+
+/* ================================================================
+   🔴 這條是整個 bundle 的樞紐，不要刪
+   原站的 `* { font-variation-settings: inherit }` ——
+   讓軸值像 color 一樣沿 DOM 往下繼承。
+   沒有它，每個元件都得自己重宣告一次完整的軸組合。
+   ================================================================ */
+* {
+  font-variation-settings: inherit;
+}
+
+html {
+  font-family: var(--oi-font);
+  font-variation-settings: 'wght' 320;
+  font-optical-sizing: auto;
+}
+
+/* ---- @supports：軸不支援時的降級 ----
+   🔴 原站的寫法值得照抄：它不是「隱藏 fallback」，
+      而是**反過來**——預設顯示警告，支援可變字型時才把它藏起來。
+      這樣「偵測程式本身壞掉」的情況會傾向顯示警告，而不是靜默通過。 */
+@supports (font-variation-settings: 'wght' 200) {
+  .oi-vf-warning { display: none; }
+  /* 支援可變字型時，strong 改用軸值而非 bold ——
+     bold 會讓瀏覽器去找「另一個字重檔案」或做合成粗體，
+     wght 500 則是同一個檔案上的一個點。 */
+  strong, b {
+    font-weight: normal;
+    font-variation-settings: 'wght' var(--oi-wght-strong);
+  }
+}
+
+@supports not (font-variation-settings: 'wght' 200) {
+  :root {
+    --oi-font: var(--oi-font-fallback);
+  }
+}

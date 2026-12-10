@@ -1,0 +1,40 @@
+/* ══════════════════════════════════════════════════════════════
+   plot-cell — 一般元件（探針槽位＋報表頁用）
+   原站是文件站，沒有按鈕樣本（sampleHealth buttons 0、rawButtonHints 0）；
+   唯一的 CTA 是首頁 .hero .action-button（hover rgb(255,102,133)）——白字在 #FF5577 上 3.08 不過 AA，
+   本份按鈕底改用同色相的 --pc-accent-text（5.06）。
+   ══════════════════════════════════════════════════════════════ */
+.pc-btn, .btn, [data-comp="button"] {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .55rem 1.1rem;
+  border: 1px solid transparent; border-radius: var(--pc-r-m, 6px);
+  background: #D61F4A; color: #FFFFFF;
+  font: 600 1rem/1.4 var(--pc-font);
+  cursor: pointer;
+  transition: background-color .1s ease-out, transform .1s ease-out;
+}
+.pc-btn:hover, .btn:hover { background: #B8173D; text-decoration: none; }
+.pc-btn:active, .btn:active { transform: translateY(1px); }
+/* 邊框用 border 不用 inset box-shadow：forced-colors 會丟掉陰影 ⇒ 按鈕沒有邊界（verify-forced-colors 抓到）*/
+.pc-btn--ghost { background: transparent; color: var(--pc-accent-text, #D61F4A); border: 1px solid currentColor; padding-block: calc(.55rem - 1px); }
+.pc-btn--ghost:hover { background: #FEF5F7; }  /* #FDEEF1 時字 4.50 剛好壓線，淡一階 */
+
+.pc-card, .card, [data-comp="card"] {
+  background: #FFFFFF;
+  border: 1px solid var(--pc-rule, #EAECEF);
+  border-radius: var(--pc-r-m, 6px);
+  padding: var(--pc-s4, 20px);
+}
+.pc-card h3 { margin-block-start: 0; font-size: 1.1rem; }
+.pc-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--pc-s4, 20px); }
+
+.pc-kpi { display: flex; flex-direction: column; gap: 2px; }
+.pc-kpi__label { color: var(--pc-muted, #666666); font-size: .875rem; }
+.pc-kpi__value { font: 600 1.75rem/1.2 var(--pc-font-display); white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--pc-ink-strong, #141414); }
+
+.pc-controls { display: flex; flex-wrap: wrap; gap: var(--pc-s2, 10px); align-items: center; margin-block-end: var(--pc-s3, 16px); }
+.pc-controls label { color: var(--pc-muted, #666666); font-size: .9rem; }
+.pc-controls select { font: inherit; padding: .3rem .5rem; border: 1px solid #8A8F98; border-radius: var(--pc-r-s, 3px); background: #FFFFFF; color: var(--pc-ink, #333333); }
+
+/* 原站 caption 下方沒有說明；本份加一行來源（資料圖要有出處） */
+.pc-source { color: var(--pc-muted, #666666); font-size: .8125rem; margin: var(--pc-s3, 16px) 0 0; }

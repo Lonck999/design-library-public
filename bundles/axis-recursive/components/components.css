@@ -1,0 +1,251 @@
+/* ============================================================
+   axis-recursive — 元件層
+
+   🔴 來源誠實聲明（G-7）：
+   原站 sampleHealth = 按鈕 1 / 卡片 0。這不是抓取失敗，
+   是站體性質 —— 它是字型樣本站：15 個 range 滑桿、32 個 input、
+   3 個 button、37 個連結、0 張卡片。
+
+   - 按鈕：唯一真實樣本 .get-rec-button（pill / #0050FF / 白字 /
+     2px 透明邊 / wght 700 / transition .25s）—— 一比一沿用。
+   - 滑桿：原站的招牌元件，token 來自第一方變數
+     --trackBg #bdbdbd / --thumbBg #666 / --trackHeight 1px / --thumbHeight 12px
+   - 卡片：⚠ 原站沒有卡片。此處的 .ar-card 是用原站既有的
+     border / offwhite / radius token 推導出來的，**不是量到的**。
+     需要真卡片語言時請改用 library 裡其他 bundle。
+
+   ⚠ 已排除：computed.json 的 interactionStates 含 `.editor-toolbar`
+     與 `.CodeMirror`（SimpleMDE 第三方編輯器）、FontAwesome ——
+     皆非原站設計語言，一律不抄。
+   ============================================================ */
+
+/* ---- 按鈕：唯一真實樣本 ---- */
+.ar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ar-space-xs);
+  padding: var(--ar-space-2xs) var(--ar-space-md);
+  min-height: 34px;                       /* 實測 138x34 */
+  font-family: var(--ar-font);
+  font-size: var(--ar-size-body);
+  --ar-wght: 700;
+  background: var(--ar-accent);
+  color: #FFFFFF;
+  border: var(--ar-border-w-thick) solid transparent;
+  border-radius: var(--ar-radius-pill);   /* 實測 pill/full */
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 250ms ease, color 250ms ease,
+              border-color 250ms ease, font-variation-settings 250ms ease;
+}
+
+.ar-btn:hover   { background: var(--ar-accent-hover); --ar-wght: 800; }
+.ar-btn:active  { --ar-wght: 900; }
+
+/* 🔴 反轉區塊裡的按鈕：底色是 accent-on-dark（淺藍 hsl 211 65%），
+   白字只有 2.63:1。淺底必須配深字，否則按鈕在黑區塊上讀不出來。
+   （audit-render 2026-09-14 抓到，非事後追加的理由） */
+[data-scheme="invert"] .ar-btn {
+  color: #000000;
+}
+[data-scheme="invert"] .ar-btn--ghost {
+  color: var(--ar-accent);
+  background: transparent;
+}
+[data-scheme="invert"] .ar-btn--ghost:hover {
+  background: var(--ar-accent);
+  color: #000000;
+}
+.ar-btn:focus-visible {
+  outline: var(--ar-border-w-thick) solid var(--ar-ink);
+  outline-offset: 2px;
+}
+.ar-btn[disabled] { opacity: 0.45; cursor: not-allowed; --ar-wght: 600; }
+
+.ar-btn--ghost {
+  background: transparent;
+  color: var(--ar-accent);
+  border-color: var(--ar-accent);
+}
+.ar-btn--ghost:hover { background: var(--ar-accent); color: #FFFFFF; }
+
+.ar-btn--mono { --ar-mono: 1; }           /* 等寬按鈕：寬度不隨文字跳動 */
+
+/* ---- 滑桿：原站招牌元件（軸值控制器本體）---- */
+.ar-slider {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr 3.5rem;
+  align-items: center;
+  gap: var(--ar-space-sm);
+  padding: var(--ar-space-2xs) 0;
+}
+
+.ar-slider__label {
+  --ar-mono: 1;
+  --ar-wght: 600;
+  font-size: var(--ar-size-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--ar-cap-spacing);
+  color: var(--ar-ink-muted);
+}
+
+.ar-slider__value {
+  --ar-mono: 1;                 /* 🔴 數字跳動時寬度不變 —— 等寬軸的實用理由 */
+  --ar-wght: 500;
+  font-size: var(--ar-size-sm);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ar-ink);
+}
+
+.ar-slider input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  cursor: pointer;
+}
+.ar-slider input[type="range"]::-webkit-slider-runnable-track {
+  height: var(--ar-track-h);
+  background: var(--ar-track);
+}
+.ar-slider input[type="range"]::-moz-range-track {
+  height: var(--ar-track-h);
+  background: var(--ar-track);
+}
+.ar-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--ar-thumb-h);
+  height: var(--ar-thumb-h);
+  margin-top: calc((var(--ar-track-h) - var(--ar-thumb-h)) / 2);
+  border-radius: var(--ar-radius-pill);
+  background: var(--ar-thumb);
+  border: none;
+}
+.ar-slider input[type="range"]::-moz-range-thumb {
+  width: var(--ar-thumb-h);
+  height: var(--ar-thumb-h);
+  border-radius: var(--ar-radius-pill);
+  background: var(--ar-thumb);
+  border: none;
+}
+.ar-slider input[type="range"]:focus-visible {
+  outline: var(--ar-border-w-thick) solid var(--ar-accent);
+  outline-offset: 4px;
+}
+
+/* ---- 五軸控制面板（滑桿容器）---- */
+.ar-axis-panel {
+  display: grid;
+  gap: var(--ar-space-2xs);
+  padding: var(--ar-space-md);
+  background: var(--ar-bg-sunken);
+  border: var(--ar-border-w) solid var(--ar-border);
+  border-radius: var(--ar-radius-md);
+}
+
+/* ---- 欄位 ---- */
+.ar-field { display: flex; flex-direction: column; gap: var(--ar-space-2xs); }
+.ar-field__label {
+  font-size: var(--ar-size-sm);
+  --ar-wght: 600;
+  color: var(--ar-ink);
+}
+.ar-input, .ar-select {
+  font-family: var(--ar-font);
+  font-size: var(--ar-size-body);
+  --ar-wght: 400;
+  padding: var(--ar-space-xs) var(--ar-space-sm);
+  background: var(--ar-bg);
+  color: var(--ar-ink);
+  border: var(--ar-border-w) solid var(--ar-border);
+  border-radius: var(--ar-radius-sm);
+}
+.ar-input:focus, .ar-select:focus {
+  outline: none;
+  border-color: var(--ar-accent);
+  box-shadow: 0 0 0 2px var(--ar-blue-4);
+}
+.ar-input--mono { --ar-mono: 1; }
+
+/* ---- 標籤 ---- */
+.ar-tag {
+  display: inline-block;
+  --ar-mono: 1;
+  --ar-wght: 500;
+  font-size: var(--ar-size-xs);
+  padding: 0.1em 0.55em;
+  border: var(--ar-border-w) solid var(--ar-border);
+  border-radius: var(--ar-radius-pill);
+  color: var(--ar-ink-muted);
+}
+.ar-tag--accent { border-color: var(--ar-accent); color: var(--ar-accent); }
+
+/* ---- 導覽（fixed，實測高 48px）---- */
+.ar-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ar-space-md);
+  height: var(--ar-nav-h);
+  padding: 0 var(--ar-space-md);
+  background: var(--ar-bg);
+  border-bottom: var(--ar-border-w) solid var(--ar-border);
+}
+.ar-nav__brand { --ar-wght: 800; --ar-mono: 1; font-size: var(--ar-size-h4); }
+.ar-nav__links { display: flex; gap: var(--ar-space-md); align-items: center; }
+
+@media (max-width: 767.98px) {
+  /* 實測換版點：nav 2 欄 → 1 欄 */
+  .ar-nav { flex-direction: column; height: auto; padding: var(--ar-space-xs) var(--ar-space-md); }
+  .ar-slider { grid-template-columns: 3.5rem 1fr 3rem; }
+}
+
+/* ---- 卡片 ⚠ 推導，非量測（原站 0 個樣本）---- */
+.ar-card {
+  background: var(--ar-bg);
+  border: var(--ar-border-w) solid var(--ar-border);
+  border-radius: var(--ar-radius-md);
+  padding: var(--ar-space-lg);
+}
+.ar-card__title { --ar-wght: 700; font-size: var(--ar-size-h3); margin: 0 0 var(--ar-space-xs); }
+
+/* ---- 樣本展示區（原站黑底滿版字樣區）---- */
+.ar-specimen {
+  padding: var(--ar-space-3xl) var(--ar-space-lg);
+  background: var(--ar-bg);
+  color: var(--ar-ink);
+  border-block: var(--ar-border-w) solid var(--ar-border);
+}
+.ar-specimen__word {
+  font-size: var(--ar-size-display);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+/* ---- 軸值動畫：原站 slowShift 的重製 ----
+   🔴 這是「連續軸」最直接的證據：靜態字型無法補間。 */
+@keyframes ar-axis-shift {
+  0%   { --ar-wght: 380; --ar-casl: 0;   --ar-slnt: 0;   }
+  50%  { --ar-wght: 820; --ar-casl: 1;   --ar-slnt: -8;  }
+  100% { --ar-wght: 380; --ar-casl: 0;   --ar-slnt: 0;   }
+}
+/* @property 讓自訂屬性可被補間（否則會階梯式跳動）*/
+@property --ar-wght { syntax: '<number>'; inherits: true; initial-value: 400; }
+@property --ar-casl { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --ar-slnt { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --ar-mono { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --ar-crsv { syntax: '<number>'; inherits: true; initial-value: 0.5; }
+
+.ar-axis-anim { animation: ar-axis-shift 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-axis-anim { animation: none; --ar-wght: 600; }
+  .ar-btn { transition: none; }
+}

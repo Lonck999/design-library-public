@@ -1,0 +1,121 @@
+/* ==========================================================
+   Conference Vivid — Colors
+
+   ⚠ 這套系統的視覺能量全部集中在「一條三色漸層」上，
+     其餘一律純白配深灰。
+
+   ⚠ 電光紫 #873DFF 只存在於漸層中，不可單獨拿來當色塊。
+     它在原站的色票統計裡完全抓不到 ——
+     這是「漸層色不會進 palette」的典型案例。
+   ========================================================== */
+
+:root {
+  /* ---------- 三色漸層（整套系統的主張） ----------
+     中間穿過黑色是關鍵：讓紫和綠不會混成濁色，
+     而是形成兩段清楚的色域。 */
+  --color-violet: #873DFF;   /* 電光紫，只出現在漸層裡 */
+  --color-vue:    #41B983;   /* Vue 綠 */
+  --gradient-brand: linear-gradient(160deg, var(--color-violet) 0px, #000000, var(--color-vue));
+
+  /* 較柔和的變體：用於大面積背景，避免中間的黑太搶 */
+  --gradient-soft: linear-gradient(160deg, #A66BFF 0%, #3A3A4A 50%, #5FCB9B 100%);
+
+  /* ---------- 主色 ---------- */
+  /* 🔴 Vue 綠 #41B983 當**文字**畫在白底上只有 2.47 —— 遠低於 AA。
+        它在深底上是 8.19，所以「深色沿用亮版、淺色需要壓暗版」。
+        KNOWN-ISSUES 的通則：彩色 token 要拆到三組
+        （底色用 / 亮底文字用 / 暗底文字用），這裡是「亮底文字用」那組。
+        原站的 #41B983 保留在 --color-vue，漸層仍用它，調性不變。 */
+  --color-primary:       #277A53;   /* 白底 5.26 ✓ / 淺灰底 #F1F1F1 4.65 ✓（原 #41B983 是 2.47） */
+  --color-primary-hover: #1F6544;   /* 白底 6.99 ✓ */
+  --color-secondary:     #35475A;   /* 深藍灰：次要標題 */
+  --color-accent:        #FF7800;   /* 橘：標記、警示、票種 */
+
+  /* ---------- 彩色的「底色用」變體 ----------
+     🔴 上面兩個是**文字用**的值（註解也寫了「按鈕文字、邊框、強調」），
+        但它們實際被拿去當 .cv-btn--primary / .cv-tag--* / ::selection 的
+        底色，配白字對比只有 2.47 / 2.65 —— 遠低於 AA 的 4.5。
+
+     KNOWN-ISSUES 的通則：**彩色 token 一律拆「底色用 / 文字用」兩組，
+     深淺兩套都要拆** —— 同一個值不可能同時滿足「在深底上當文字讀得到」
+     與「當底色時白字讀得到」，這兩件事要求相反的亮度。
+
+     這裡採 carbon-enterprise / longform-editorial 已驗證的修法：
+     新增 -surface 系列給底色用，原本的維持文字用不動（免得改掉調性）。 */
+  --color-primary-surface:       #2A8159;   /* 白字對比 4.79 ✓（原 #41B983 是 2.47） */
+  --color-primary-surface-hover: #20694A;   /* 白字對比 6.60 ✓ */
+  --color-accent-surface:        #C55200;   /* 白字對比 4.58 ✓（原 #FF7800 是 2.65） */
+
+  /* ---------- 中性 ---------- */
+  --color-bg:         #FFFFFF;
+  --color-surface:    #FFFFFF;
+  --color-surface-alt:#F1F1F1;
+  --color-border:     #F1F1F1;
+  --color-border-mid: #E0E0E0;
+
+  /* ---------- 文字 ---------- */
+  --color-ink:       #171717;   /* 主文，對比 17.93 */
+  --color-ink-muted: #575757;
+  --color-ink-dim:   #6E6E6E;   /* 原 #C9C9C9 在白底只有 1.66、在 --color-surface-alt #F1F1F1 上 1.47。
+                                  這個 token 用在 .cv-sponsor（贊助商名稱）與 .ds-dim，是要讀的文字。
+                                  取較嚴格的 #F1F1F1 底定值：#6E6E6E = 4.51 ✓（白底 5.10） */
+  --color-on-primary:#FFFFFF;
+  --color-on-dark:   #FFFFFF;
+
+  /* ---------- 狀態 ---------- */
+  --color-ok:    #41B983;
+  --color-warn:  #FF7800;
+  --color-error: #E03131;
+}
+
+/* ==========================================================
+   ⚠ 深色模式：原站有（實測 probe-theme）
+
+   切換方式是「在 html 加上 .dark」，底色 #020517 —— 一個很深的藍黑，
+   不是純黑也不是灰。這個藍調跟主漸層的電光紫 #873DFF 是同一個色系，
+   所以漸層放在上面不會顯得突兀。
+
+   ⚠⚠ 漸層本身不變。它是品牌識別，深淺模式都一樣。
+   ========================================================== */
+[data-theme="dark"],
+/* ⚠ 原站的切換機制實測是「在 html 加上 .dark」（theme-modes.json:
+     method="加上 .dark"、classes=["dark","light"]、attrs=[]、
+     prefersColorScheme=false、storageKeys=[]）。
+     本 bundle 主用 [data-theme]（Claude Design 的慣例），
+     但保留 .dark 別名，讓從原站 / Tailwind 專案搬過來的標記直接可用。 */
+.dark {
+  --color-bg:          #020517;   /* ← 原站實測值，深藍黑 */
+  --color-surface:     #0A0E24;
+  --color-surface-alt: #141832;
+  --color-border:      #232744;
+  --color-border-mid:  #333858;
+  --color-ink:         #FAFAFA;   /* ← 原站實測值 */
+  --color-ink-muted:   #A9A9B8;
+  --color-ink-dim:     #9295A8;   /* 原 #6A6A7A 在頁面底 #020517 上 3.82、在 #141832 上 3.28，都未達 AA。
+                                  取較嚴格的 #141832 定值：#9295A8 = 5.87 ✓（頁面底 6.84） */
+    --color-primary:       #41B983;   /* 深色沿用原站亮版：在 #020517 上 8.19 ✓（淺色用壓暗的 #277A53） */
+    --color-primary-hover: #5FCB9B;
+  --color-secondary:   #9FB3C8;
+}
+
+/* 自動跟隨系統
+   ⚠ 原站實測 prefersColorScheme: false —— 它只靠 JS 加 .dark，
+     沒有媒體查詢。這一段是本 bundle 補的（原站沒有）。
+     理由：使用者第一次進站時還沒有偏好紀錄，此時應該跟隨作業系統，
+     而不是硬套其中一套。 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) {
+    --color-bg:          #020517;
+    --color-surface:     #0A0E24;
+    --color-surface-alt: #141832;
+    --color-border:      #232744;
+    --color-border-mid:  #333858;
+    --color-ink:         #FAFAFA;
+    --color-ink-muted:   #A9A9B8;
+    --color-ink-dim:     #9295A8;   /* 原 #6A6A7A 在頁面底 #020517 上 3.82、在 #141832 上 3.28，都未達 AA。
+                                  取較嚴格的 #141832 定值：#9295A8 = 5.87 ✓（頁面底 6.84） */
+    --color-primary:       #41B983;   /* 深色沿用原站亮版：在 #020517 上 8.19 ✓（淺色用壓暗的 #277A53） */
+    --color-primary-hover: #5FCB9B;
+    --color-secondary:   #9FB3C8;
+  }
+}

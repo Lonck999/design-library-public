@@ -1,0 +1,25 @@
+/* Pin Yield — 色票（apple.com/apple-vision-pro 淺色 computed，capture short-fold draft＋styles.css；擷取 2026-11-25）
+   ⚠ draft 的按鈕前兩名（#FAFAFC「台灣」、#1D1D1F「繼續」）是 zh-TW 地區選擇橫幅（ac-ls-*，KNOWN-ISSUES 11-23），不是本頁元件 —— 不當主色。 */
+:root {
+  --py-page: #FFFFFF;
+  --py-ink: #1D1D1F;            /* body color（對比 16.83） */
+  --py-ink-2: #86868B;          /* main p computed rgb(134,134,139)；⚠ 白底 3.62 —— 21px 600 不算 WCAG 大字，本份不拿它寫字（lede 改 ink-3） */
+  --py-ink-3: #6E6E73;          /* 次要字（Apple 系統灰）—— 本份補的；對比由 _py-claims P12 實算 */
+  --py-stage: #F5F5F7;          /* .section-hero background-color rgb(245,245,247) */
+  --py-neutral: #1D1D1F;        /* .button-neutral */
+  --py-neutral-hover: #272729;  /* .button-neutral:hover rgb(39,39,41) */
+  --py-neutral-active: #18181A; /* .button-neutral:active rgb(24,24,26) */
+  --py-on-neutral: #FFFFFF;
+  --py-action: #0071E3;         /* localnav「Buy」膠囊、焦點環 */
+  --py-link: #0066CC;
+  --py-nav-bg: rgba(250, 250, 252, .8);   /* #globalnav --globalnav-background，搭 saturate(180%) blur(20px) */
+  --py-nav-ink: rgba(0, 0, 0, .8);        /* --r-globalnav-color */
+  --py-cover: #FBFBFD;          /* .section-foundation::after 的遮罩底 rgb(251,251,253) */
+  --py-line: #D2D2D7;
+  --py-scrim: 255, 255, 255;    /* .hero-gradient 白色漸層（rgba 三元組，alpha 由 tokens/height.css 給） */
+  --py-focus: #0071E3;
+  /* 舞台圖片佔位（本份自訂，非原站 token：原站是產品照片） */
+  --py-photo-a: #C9CED6;
+  --py-photo-b: #8E96A3;
+  --py-photo-c: #E9E4DC;
+}

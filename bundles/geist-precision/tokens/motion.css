@@ -1,0 +1,201 @@
+/* ==========================================================
+   Geist Precision — Motion
+
+   ⚠ 這套系統的動態原則是「幅度極小」。
+
+     所有位移都在 8px 以內，沒有任何大幅度的飛入或縮放。
+     克制是它的個性 —— 動態存在是為了「確認狀態改變了」，
+     不是為了「讓人注意到」。
+
+   ⚠ 一律用 cubic-bezier(.4,0,.2,1)（Material 標準曲線），
+     沒有任何 bounce 或 elastic。
+   ========================================================== */
+
+:root {
+  /* ---------- 曲線 ---------- */
+  --ease: cubic-bezier(.4, 0, .2, 1);
+
+  /* ---------- 時長 ----------
+     全部在 .1 ~ .3s，快到幾乎察覺不到 */
+  --dur-color:  .1s;    /* 顏色變化最快 */
+  --dur-base:   .15s;   /* 通用 */
+  --dur-fade:   .3s;    /* 淡入較慢 */
+  --dur-loop:   .8s;    /* 循環動畫 */
+}
+
+/* ==========================================================
+   1. 進場：位移只有 8px
+
+   ⚠ 預設不掛動畫。只有 JS 確認環境後加上 .gp-motion-ready
+     才進入「等待進場」狀態。
+
+     理由：animation-fill-mode: backwards + paused 會讓元素
+     永久停在 opacity: 0。JS 沒載入、爬蟲抓頁面、
+     或截圖工具跑的時候，內容會整段消失。
+   ========================================================== */
+@keyframes gp-slide-up-fade-in {
+  0%   { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.gp-motion-ready .gp-rise {
+  animation: gp-slide-up-fade-in .4s var(--ease) backwards;
+  animation-play-state: paused;
+}
+.gp-motion-ready .is-started .gp-rise,
+.gp-motion-ready .is-started.gp-rise { animation-play-state: running; }
+
+/* 依序進場：用 nth-child 錯開 */
+.gp-motion-ready .gp-stagger > * {
+  animation: gp-slide-up-fade-in .4s var(--ease) backwards;
+  animation-play-state: paused;
+}
+.gp-motion-ready .gp-stagger > *:nth-child(2) { animation-delay: .04s; }
+.gp-motion-ready .gp-stagger > *:nth-child(3) { animation-delay: .08s; }
+.gp-motion-ready .gp-stagger > *:nth-child(4) { animation-delay: .12s; }
+.gp-motion-ready .gp-stagger > *:nth-child(5) { animation-delay: .16s; }
+.gp-motion-ready .gp-stagger > *:nth-child(6) { animation-delay: .20s; }
+.gp-motion-ready .is-started .gp-stagger > *,
+.gp-motion-ready .is-started.gp-stagger > * { animation-play-state: running; }
+
+/* ==========================================================
+   2. 柔性淡入 —— 從 .3 而非 0 開始
+
+   避免內容「憑空出現」。原站用在圖片與延遲載入的區塊。
+   ========================================================== */
+@keyframes gp-soft-fade-in {
+  0%   { opacity: .3; }
+  100% { opacity: 1; }
+}
+.gp-fade { animation: gp-soft-fade-in var(--dur-fade) var(--ease); }
+
+/* ==========================================================
+   3. 載入指示 —— 縮放而非跳動
+
+   三根長條靠延遲做出波浪。scaleY 比 translateY 省效能，
+   而且不會影響版面高度。
+   ========================================================== */
+@keyframes gp-bar-pulse {
+  0%, 100% { transform: scaleY(1); }
+  50%      { transform: scaleY(.4); }
+}
+.gp-bars { display: inline-flex; align-items: center; gap: 3px; height: 16px; }
+.gp-bars > i {
+  display: block; width: 3px; height: 100%;
+  background: var(--color-ink-muted);   /* 2026-08-29：原本是 var(--color-ink-2, #A1A1A1)
+                                           —— --color-ink-2 從未定義，等於永遠吃寫死的
+                                           #A1A1A1（無出處，且不隨主題切換） */
+  animation: gp-bar-pulse var(--dur-loop) ease-in-out infinite;
+}
+.gp-bars > i:nth-child(2) { animation-delay: .25s; }
+.gp-bars > i:nth-child(3) { animation-delay: .5s; }
+
+/* ==========================================================
+   4. 跑馬燈 —— 用 CSS 變數控制間隔
+
+   無縫循環的關鍵是 calc(-100% - gap)：
+   移動距離要含間隔，否則接縫會有一格空白。
+   ========================================================== */
+@keyframes gp-marquee {
+  0%   { transform: translate(0); }
+  100% { transform: translateX(calc(-100% - var(--marquee-gap, 48px))); }
+}
+.gp-marquee {
+  display: flex;
+  overflow: hidden;
+  gap: var(--marquee-gap, 48px);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.gp-marquee > * {
+  flex: none;
+  animation: gp-marquee 24s linear infinite;
+}
+.gp-marquee:hover > * { animation-play-state: paused; }
+
+/* ==========================================================
+   5. Logo 輪播 —— 一組 keyframes 靠延遲錯開多個元素
+
+   每個 logo 只在自己的時間窗內可見（3% → 25%），
+   其餘時間 opacity: 0。四個元素各延遲 25% 就能無縫接續。
+   ========================================================== */
+@keyframes gp-logo-carousel {
+  0%   { opacity: 0; }
+  3%   { opacity: 1; }
+  22%  { opacity: 1; }
+  25%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+/* ⚠ 用 grid-area 疊在同一格，每個元素只在自己的時間窗內可見。
+
+   animation-fill-mode 要用 both：
+   沒有 both 的話，動畫開始前與結束後都會回到元素自身的 opacity，
+   四個 logo 會同時可見疊在一起。 */
+.gp-logo-cycle { position: relative; display: inline-grid; }
+.gp-logo-cycle > * {
+  grid-area: 1 / 1;
+  opacity: 0;
+  animation: gp-logo-carousel 12s linear infinite both;
+}
+.gp-logo-cycle > *:nth-child(2) { animation-delay: 3s; }
+.gp-logo-cycle > *:nth-child(3) { animation-delay: 6s; }
+.gp-logo-cycle > *:nth-child(4) { animation-delay: 9s; }
+
+/* ==========================================================
+   6. 光暈脈動 —— 全站唯一用到藍色的動態
+
+   ⚠ 只用於「需要立刻被看見」的狀態（部署完成、錯誤）。
+     這套系統平常是純中性色的。
+   ========================================================== */
+/* ⚠ 2026-08-29：改吃藍階 token。原本寫死 #52A8FF / #0072F5，
+   兩個都不是原站的值（原站深色 --ds-blue-900 是 #50A8FF、
+   --ds-blue-700 是 #0071F6），而且寫死的字面色值在淺色主題下
+   不會跟著換（KNOWN-ISSUES #12）。 */
+@keyframes gp-blue-glow {
+  0%, 100% { box-shadow: 0 0 10px var(--blue-900), 0 0 20px var(--blue-500); }
+  50%      { box-shadow: 0 0 30px var(--blue-700), 0 0 60px var(--blue-900); }
+}
+.gp-glow { animation: gp-blue-glow 2s ease-in-out infinite; }
+
+/* ==========================================================
+   7. border-trail —— 沿邊框跑的光點
+
+   原站最進階的手法：用 offset-path 讓元素沿容器邊框移動。
+
+   ⚠ offset-path: rect() 是較新語法，Safari 17.4+ 才支援。
+     不支援時光點不會出現，但不影響版面（優雅降級）。
+   ========================================================== */
+@keyframes gp-border-trail {
+  0%   { offset-distance: 0%; }
+  100% { offset-distance: 100%; }
+}
+.gp-trail { position: relative; border-radius: 12px; overflow: hidden; }
+.gp-trail::after {
+  content: '';
+  position: absolute;
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blue-700), transparent);
+  offset-path: rect(0 auto auto 0 round 12px);
+  animation: gp-border-trail 5s linear infinite;
+}
+@supports not (offset-path: rect(0 auto auto 0)) {
+  .gp-trail::after { display: none; }
+}
+
+/* ==========================================================
+   8. 降級
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .gp-fade,
+  .gp-bars > i,
+  .gp-marquee > *,
+  .gp-logo-cycle > *,
+  .gp-glow,
+  .gp-trail::after { animation: none; }
+
+  .gp-logo-cycle > *:first-child { opacity: 1; }   /* 只顯示第一個 */
+  .gp-motion-ready .gp-rise,
+  .gp-motion-ready .gp-stagger > * {
+    animation: none; opacity: 1; transform: none;
+  }
+}

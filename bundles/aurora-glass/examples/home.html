@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 暗紗合成後的平均色（= --color-bg-flat），不是原站的 #CC4755 --><meta name="theme-color" content="#9E394D">
+<title>Aurora Glass — 產品首頁</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .topbar {
+    position: sticky; top: var(--space-md); z-index: 50;
+    margin: var(--space-md) auto var(--space-3xl);
+    max-width: var(--container-wide);
+    padding: 0 var(--space-lg);
+  }
+  .topbar__inner {
+    display: flex; align-items: center; gap: var(--space-md);
+    padding: var(--space-xs) var(--space-md);
+    /* 白膜 + 暗紗兩層，跟 .ag-glass 同一組寫法 */
+    background-image:
+      linear-gradient(var(--glass), var(--glass)),
+      linear-gradient(var(--scrim-glass), var(--scrim-glass));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-glass);
+    backdrop-filter: blur(var(--blur));
+    -webkit-backdrop-filter: blur(var(--blur));
+  }
+  .brand {
+    display: flex; align-items: center; gap: var(--space-xs);
+    font-weight: 700; font-size: var(--text-h3);
+    color: var(--color-ink); text-decoration: none;
+  }
+  .brand__dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: linear-gradient(135deg, #FFF, rgba(255,255,255,.3));
+    box-shadow: 0 0 12px rgba(255,255,255,.6);
+  }
+
+  .hero { text-align: center; padding: var(--space-3xl) 0 var(--space-4xl); }
+  .hero h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); margin-bottom: var(--space-md); }
+  .hero p {
+    font-size: 1.125rem; color: var(--color-ink-soft);
+    max-width: 34rem; margin: 0 auto var(--space-xl); line-height: 1.6;
+  }
+  .hero__actions { display: flex; gap: var(--space-sm); justify-content: center; flex-wrap: wrap; }
+
+  .features { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); }
+
+  .stats {
+    display: grid; gap: var(--space-md);
+    grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+    margin: var(--space-3xl) 0;
+  }
+  .stat { text-align: center; padding: var(--space-lg); }
+  .stat__num { font-size: 2rem; font-weight: 700; display: block; }
+  .stat__label { font-size: var(--text-body-sm); color: var(--color-ink-dim); }
+
+  .cta { text-align: center; padding: var(--space-3xl) var(--space-xl); margin-top: var(--space-3xl); }
+
+  .foot {
+    max-width: var(--container-wide); margin: var(--space-4xl) auto 0;
+    padding: var(--space-xl) var(--space-lg);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-md);
+    font-size: var(--text-body-sm); color: var(--color-ink-dim);
+    border-top: 1px solid var(--glass-border-subtle);
+  }
+  .foot a { color: var(--color-ink-soft); text-decoration: none; }
+  .foot a:hover { color: var(--color-ink); }
+</style>
+</head>
+<body>
+
+<a class="ds-skip" href="#main">跳至主要內容</a>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a href="#" class="brand"><span class="brand__dot"></span>Aurora</a>
+    <div style="margin-left:auto; display:flex; gap:var(--space-xs); align-items:center" id="navActions"></div>
+  </div>
+</header>
+
+<main id="main" class="ds-container ds-container--wide">
+
+  <section class="hero">
+    <h1 class="ds-h1">看得穿的介面</h1>
+    <p>
+      深度來自光線折射，不是投影。彩色漸層打底，半透明玻璃層浮在上面——
+      這是唯一一種「背景越漂亮，介面越好看」的設計語言。
+    </p>
+    <div class="hero__actions" id="heroActions"></div>
+  </section>
+
+  <section class="features" id="features"></section>
+
+  <section class="stats" id="stats"></section>
+
+  <section>
+    <h2 class="ds-h2">怎麼做出來的</h2>
+    <div id="codeBox"></div>
+    <p class="ds-prose">
+      關鍵是 <code>backdrop-filter</code>——它模糊的是<strong>背後的內容</strong>，不是元件自己。
+      這就是玻璃擬態和「半透明卡片」的根本差異。
+    </p>
+  </section>
+
+  <section class="ag-panel cta" id="ctaBox"></section>
+
+</main>
+
+<footer class="foot">
+  <span>© 2026 Aurora Glass</span>
+  <span><a href="ui-kit.html">UI Kit</a> · <a href="#">Docs</a> · <a href="#">GitHub</a></span>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var A = AuroraGlass, $ = function (s) { return document.querySelector(s); };
+
+  $('#navActions').innerHTML =
+    A.Nav({ items:[
+      { label:'首頁', href:'#', current:true },
+      { label:'UI Kit', href:'ui-kit.html' },
+      { label:'定價', href:'#' }
+    ]}) +
+    A.Button({ label:'開始使用', variant:'primary', size:'sm' });
+
+  $('#heroActions').innerHTML =
+    A.Button({ label:'免費試用', variant:'primary' }) +
+    A.Button({ label:'看範例' });
+
+  $('#features').innerHTML =
+    A.Card({ title:'折射式深度', tag:'核心', href:'#',
+      body:'不用陰影堆疊層次。玻璃層模糊背後的漸層，深度感自然浮現。' }) +
+    A.Card({ title:'四階不透明度', tag:'系統', href:'#',
+      body:'0.10 / 0.20 / 0.40 / 0.60 對應四種層級，巢狀時內層一定要更淡。' }) +
+    A.Card({ title:'跨瀏覽器', tag:'相容', tagVariant:'success', href:'#',
+      body:'一律加 -webkit-backdrop-filter，Safari 沒有前綴就不會生效。' });
+
+  $('#stats').innerHTML = [
+    { n:'5px', l:'標準模糊半徑' },
+    { n:'0.2', l:'玻璃層不透明度' },
+    { n:'16px', l:'卡片圓角' },
+    { n:'3', l:'同畫面建議上限' }
+  ].map(function (s) {
+    return A.Panel({ raw:true, className:'stat',
+      content:'<span class="stat__num">' + s.n + '</span>' +
+              '<span class="stat__label">' + s.l + '</span>' });
+  }).join('');
+
+  $('#codeBox').innerHTML = A.CodeBlock({
+    filename:'aurora.css', raw:true,
+    code:
+      '<span class="c">/* 1. 底色漸層 —— 沒有它整套系統不成立 */</span>\n' +
+      '<span class="f">body</span> {\n' +
+      '  <span class="k">background</span>: <span class="f">linear-gradient</span>(<span class="n">320deg</span>, #F27121, #E94057, #8A2387);\n' +
+      '  <span class="k">background-attachment</span>: fixed;\n' +
+      '}\n\n' +
+      '<span class="c">/* 2. 玻璃層 —— 五個屬性缺一不可 */</span>\n' +
+      '<span class="f">.glass</span> {\n' +
+      '  <span class="k">background</span>: <span class="s">rgba(255, 255, 255, 0.2)</span>;\n' +
+      '  <span class="k">border</span>: <span class="n">1px</span> solid <span class="s">rgba(255, 255, 255, 0.3)</span>;\n' +
+      '  <span class="k">border-radius</span>: <span class="n">16px</span>;\n' +
+      '  <span class="k">box-shadow</span>: <span class="n">0 4px 30px</span> <span class="s">rgba(0, 0, 0, 0.1)</span>;\n' +
+      '  <span class="k">backdrop-filter</span>: <span class="f">blur</span>(<span class="n">5px</span>);\n' +
+      '  <span class="k">-webkit-backdrop-filter</span>: <span class="f">blur</span>(<span class="n">5px</span>);\n' +
+      '}'
+  });
+
+  $('#ctaBox').innerHTML =
+    '<h2 class="ds-h2" style="margin-top:0">開始用玻璃做設計</h2>' +
+    '<p class="ds-muted" style="max-width:28rem;margin:0 auto var(--space-lg)">' +
+    '整包 tokens、元件與範例頁，零相依，直接 import 就能用。</p>' +
+    '<div class="ds-row" style="justify-content:center">' +
+    A.Button({ label:'下載 bundle', variant:'primary' }) +
+    A.Button({ label:'看 UI Kit', href:'ui-kit.html' }) + '</div>';
+})();
+</script>
+</body>
+</html>

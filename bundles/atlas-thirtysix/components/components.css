@@ -1,0 +1,403 @@
+/* ==========================================================
+   Atlas Thirtysix — 元件
+
+   拆解自 retool.com，擷取 2026-09-12。
+
+   🔴 這套元件的兩條鐵則（實測，不是我的品味）：
+     ① 容器一律直角（radii 0px 出現 1318 次，壓倒性）
+     ② CTA 一律膠囊（pill 13 次，全部是按鈕）
+   兩個極端並存、中間值幾乎不用 —— 這讓「可以點的東西」
+   在畫面上自成一類，比「全部 8px」更有識別度。
+
+   ⚠ 選擇器一律 class / 屬性，不加元素限定（G-44）。
+      同時列出 .at36-* 與探針頁用的 .btn / [data-comp="..."]，
+      否則 verify.mjs 會報「特徵 CSS 有寫但沒生效」。
+   ========================================================== */
+
+/* ------------------------------------------------------------
+   排版
+   ------------------------------------------------------------ */
+.at36-h1, [data-type="h1"] {
+  font-family: var(--at36-font-sans);
+  font-size: var(--at36-text-h-xl);
+  font-weight: var(--at36-weight-headline);
+  line-height: var(--at36-leading-headline);
+  letter-spacing: var(--at36-track-h-xl);
+  color: var(--at36-ink);
+  text-wrap: balance;
+}
+.at36-h2, [data-type="h2"] {
+  font-family: var(--at36-font-sans);
+  font-size: var(--at36-text-h-lg);
+  font-weight: var(--at36-weight-headline);
+  line-height: var(--at36-leading-headline);
+  letter-spacing: var(--at36-track-h-lg);
+  color: var(--at36-ink);
+  text-wrap: balance;
+}
+.at36-h3, [data-type="h3"] {
+  font-family: var(--at36-font-sans);
+  font-size: var(--at36-text-h-md);
+  font-weight: var(--at36-weight-headline);
+  line-height: var(--at36-leading-headline);
+  letter-spacing: var(--at36-track-h-md);
+  color: var(--at36-ink);
+}
+.at36-h4, [data-type="h4"] {
+  font-family: var(--at36-font-sans);
+  font-size: var(--at36-text-h-xxs);
+  font-weight: var(--at36-weight-headline-xxs);
+  line-height: var(--at36-leading-ui);
+  letter-spacing: var(--at36-track-h-sm);
+  color: var(--at36-ink);
+}
+.at36-body, [data-type="body"] {
+  font-family: var(--at36-font-sans);
+  font-size: var(--at36-text-body);
+  font-weight: var(--at36-weight-body);
+  line-height: var(--at36-leading-body);
+  letter-spacing: var(--at36-track-body);
+  color: var(--at36-ink);
+}
+.at36-body-lg { font-size: var(--at36-text-body-lg); line-height: var(--at36-leading-body); }
+.at36-longform { font-size: var(--at36-text-body-lg); line-height: var(--at36-leading-longform); }
+.at36-muted { color: var(--at36-ink-subtle); }
+.at36-faint { color: var(--at36-ink-faint); }
+
+.at36-caption, [data-type="caption"] {
+  font-family: var(--at36-font-ui);
+  font-size: var(--at36-text-caption);
+  font-weight: 400;
+  line-height: var(--at36-leading-ui);
+  letter-spacing: 0;
+  color: var(--at36-ink-subtle);
+}
+.at36-caption-upper {
+  font-size: var(--at36-text-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--at36-ink-faint);
+}
+
+/* ------------------------------------------------------------
+   按鈕
+
+   實測（解析語意變數後的值，不是被佔位層污染的量測值 —— 見 DESIGN.md）：
+     primary   底 #E9EBDF / 字 #151515 / 對比 15.14 AAA
+     secondary 透明底 / 1px #8B867F 邊 / 字 #E9EBDF
+     高度固定 40px、左右 padding 20px、字級 14px
+
+   🔴 hover 換的是「底色亮一階」（#E9EBDF → #FFF），不是變暗。
+   這是深色介面的作法：靠近光源代表可互動。
+   ------------------------------------------------------------ */
+.at36-button,
+.btn, [data-comp="button"], [data-comp="button-primary"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 var(--at36-space-2xl);
+  border: 1px solid transparent;
+  border-radius: var(--at36-radius-full);
+  background-color: var(--at36-btn-primary-bg);
+  color: var(--at36-btn-primary-text);
+  font-family: var(--at36-font-ui);
+  font-size: var(--at36-text-body-sm);
+  font-weight: 400;
+  line-height: var(--at36-leading-ui);
+  letter-spacing: 0.14px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    color var(--at36-dur-base) var(--at36-ease),
+    background-color var(--at36-dur-base) var(--at36-ease),
+    border-color var(--at36-dur-base) var(--at36-ease);
+}
+.at36-button:hover,
+.btn:hover, [data-comp="button"]:hover, [data-comp="button-primary"]:hover {
+  background-color: var(--at36-btn-primary-hover-bg);
+  color: var(--at36-btn-primary-text);
+}
+.at36-button:active,
+.btn:active, [data-comp="button"]:active {
+  background-color: var(--at36-btn-primary-active-bg);
+}
+
+.at36-button[data-variant="secondary"],
+[data-comp="button-secondary"] {
+  background-color: transparent;
+  color: var(--at36-btn-secondary-text);
+  border: 1px solid var(--at36-btn-secondary-stroke);
+}
+.at36-button[data-variant="secondary"]:hover,
+[data-comp="button-secondary"]:hover {
+  background-color: transparent;
+  border-color: var(--at36-btn-secondary-hover-stroke);
+  color: var(--at36-btn-secondary-text);
+}
+
+/* 第三種：純文字動作。原站的 ActionLink，hover 時整塊往下滑 8%。 */
+.at36-button[data-variant="ghost"] {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--at36-ink);
+  padding-inline: 0;
+}
+.at36-button[data-variant="ghost"]:hover {
+  background-color: transparent;
+  transform: translateY(8%);
+}
+
+.at36-button[disabled],
+.at36-button[aria-disabled="true"] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------
+   卡片 / 面板
+
+   🔴 直角，而且**沒有邊框也沒有陰影** ——
+   分層完全靠底色差（#151515 → #242424，明度差 6%）。
+   實測 shadows 只有 2 筆，其中 1 筆是全透明的 Tailwind 預設殼。
+
+   ⚠ 不要幫它加邊框「讓層次清楚一點」。
+   低對比的分層就是這個站的樣子，加了就變成別的設計。
+   ------------------------------------------------------------ */
+.at36-card,
+.card, [data-comp="card"] {
+  background-color: var(--at36-bg-raised);
+  color: var(--at36-ink);
+  border-radius: var(--at36-radius-none);
+  padding: var(--at36-space-2xl) var(--at36-space-2xl) var(--at36-space-xl);
+}
+
+.at36-panel,
+.panel, [data-comp="panel"] {
+  background-color: var(--at36-bg-raised);
+  color: var(--at36-ink);
+  border-radius: var(--at36-radius-none);
+  padding: var(--at36-space-2xl);
+}
+
+/* 圖框是唯一有明顯圓角的容器（實測 20px）。
+   ⚠ 這是例外不是通則：圖片有圓角、內容容器沒有。 */
+.at36-figure,
+.figure, [data-comp="figure"] {
+  background-color: var(--at36-bg-raised);
+  border-radius: var(--at36-radius-xl);
+  overflow: hidden;
+  margin: 0;
+}
+.at36-figure img { display: block; width: 100%; height: auto; }
+
+.at36-dialogue,
+.dialogue, [data-comp="dialogue"] {
+  background-color: var(--at36-bg-raised);
+  color: var(--at36-ink);
+  border-radius: var(--at36-radius-lg);
+  padding: var(--at36-space-l);
+}
+
+/* ------------------------------------------------------------
+   抬升卡（elevated）—— 全站唯一用陰影的元件
+
+   🔴 實測只有一組真陰影：`0px 68px 116px 0px #00000059`
+   （所屬元素是 hero 的 role="group" aria-label="Prompt builder"
+     外框，class 含 bg-surface-background-base + backdrop-blur-sm，
+     是第一方語意變數，不是第三方 chrome）。
+
+   ⚠ 要分清楚兩件事（我差點一起排除掉，G-8）：
+     這個**外框**的陰影與模糊 → 第一方設計，要收
+     框**裡面**那套模擬編輯器的 UI 色（#D9D9D9）→ 產品截圖，不收
+
+   偏移 68px、模糊 116px、alpha 0.35 —— 極遠極柔。
+   在 #151515 上幾乎看不出「陰影」，看到的是「這塊浮起來了」。
+   ⚠ 這不是通用卡片樣式。全站 1318 個直角容器沒有一個有陰影，
+   只有 hero 這一塊有。濫用會讓整個系統走味。
+   ------------------------------------------------------------ */
+.at36-elevated {
+  position: relative;
+  background-color: var(--at36-bg-raised);
+  border-radius: 1.25rem;
+  box-shadow: 0 68px 116px 0 rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+/* 原站用 ::before 疊一層 inset 邊框（before:inset-0 + before:rounded-[1.25rem]），
+   讓邊緣在深底上有一道極淡的亮線 */
+.at36-elevated::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--at36-line);
+  pointer-events: none;
+  transition: border-color var(--at36-dur-fast) var(--at36-ease);
+}
+.at36-elevated:hover::before { border-color: var(--at36-line-strong); }
+
+/* ------------------------------------------------------------
+   表單
+   ------------------------------------------------------------ */
+.at36-input,
+.input, [data-comp="input"] {
+  display: block;
+  width: 100%;
+  background-color: var(--at36-bg-raised);
+  color: var(--at36-ink);
+  border: 1px solid var(--at36-line);
+  border-radius: var(--at36-radius-md);
+  padding: var(--at36-space-s) var(--at36-space-m);
+  font-family: var(--at36-font-sans);
+  font-size: var(--at36-text-body);
+  line-height: var(--at36-leading-body);
+  transition: border-color var(--at36-dur-fast) var(--at36-ease);
+}
+.at36-input::placeholder { color: var(--at36-ink-faint); }
+.at36-input:hover { border-color: var(--at36-line-strong); }
+
+/* ------------------------------------------------------------
+   標籤 / 徽章
+
+   原站的 Chip 在深淺兩區用不同的 alpha 底
+   （.dark → light-a12、.light → dark-a12）——
+   一樣是「同一個元件不寫兩套」的手法。
+   ------------------------------------------------------------ */
+.at36-tag, [data-comp="tag"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--at36-space-xs);
+  background-color: var(--at36-line);
+  color: var(--at36-ink);
+  border-radius: var(--at36-radius-md);
+  padding: var(--at36-space-xs) var(--at36-space-s);
+  font-family: var(--at36-font-ui);
+  font-size: var(--at36-text-caption-sm);
+  line-height: var(--at36-leading-ui);
+}
+.at36-tag[data-tone="pill"] { border-radius: var(--at36-radius-full); }
+
+/* ------------------------------------------------------------
+   連結
+
+   🔴 底線是**漸層畫的**，不是 text-decoration。
+   原站 .UnderlineText-module__* 實測：
+     background-image: linear-gradient(var(--underline-color), var(--underline-color));
+     background-size: 100% 1px;  background-position: 0 100%;
+     --underline-color: color-mix(in srgb, currentcolor 60%, transparent);
+
+   為什麼要這樣繞：因為 background-size 可以動畫，
+   text-decoration 不行。所以 hover 時底線是「長出來」的，
+   而且顏色永遠跟著文字色（currentcolor 60%），換主題不必改。
+   ⚠ 這是全站唯一的漸層用途 —— 不是裝飾性漸層。
+   ------------------------------------------------------------ */
+.at36-link,
+[data-comp="link"] {
+  --at36-underline-color: color-mix(in srgb, currentcolor 60%, transparent);
+  color: var(--at36-ink);
+  text-decoration: none;
+  background-image: linear-gradient(var(--at36-underline-color), var(--at36-underline-color));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  padding-block-end: 2px;
+  transition: background-size var(--at36-dur-slow) var(--at36-ease),
+              opacity var(--at36-dur-slow) var(--at36-ease),
+              transform var(--at36-dur-fast) var(--at36-ease);
+}
+.at36-link:hover,
+[data-comp="link"]:hover { opacity: 1; transform: translateY(8%); }
+
+/* 退場再進場的底線（原站 slide-out-in）：hover 時整條縮到 0 再長回來 */
+.at36-link[data-underline="wipe"]:hover { background-size: 0% 1px; }
+
+/* 舊瀏覽器沒有 color-mix 時，退成固定 alpha 的同色線 */
+@supports not (color: color-mix(in srgb, red 60%, transparent)) {
+  .at36-link, [data-comp="link"] { --at36-underline-color: var(--at36-line-strong); }
+}
+
+/* ------------------------------------------------------------
+   分隔線
+
+   🔴 用 alpha 版的主色，不用實色灰 ——
+   這樣同一條線在 #151515 與 #242424 上都自然。
+   ------------------------------------------------------------ */
+.at36-rule { border: 0; border-block-start: 1px solid var(--at36-line); margin: 0; }
+
+/* ------------------------------------------------------------
+   焦點環
+
+   原站實測只有一條 focus 規則（而且在第三方表單上），
+   所以這是**依系統色補的**，不是抄的。
+   ⚠ 補這個是必要的：原站的鍵盤可及性本來就不完整，
+   照抄「沒有」會讓 bundle 不可用。這一點在 README 講明。
+   ------------------------------------------------------------ */
+.at36-button:focus-visible,
+.at36-link:focus-visible,
+.at36-input:focus-visible,
+.at36-tag:focus-visible,
+.btn:focus-visible,
+[data-comp="button"]:focus-visible,
+[data-comp="button-primary"]:focus-visible,
+[data-comp="button-secondary"]:focus-visible,
+[data-comp="input"]:focus-visible,
+[data-comp="link"]:focus-visible {
+  outline: 2px solid var(--at36-focus);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------
+   動效
+
+   只收三類（見 DESIGN.md 的取捨表）：
+   跑馬燈、漸層流動、進場淡入。
+   視差與元件內部動畫不收（依賴 JS 或綁定特定語意）。
+   ------------------------------------------------------------ */
+@keyframes at36-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes at36-shimmer {
+  from { background-position: 200% center; }
+  to   { background-position: -200% center; }
+}
+@keyframes at36-fade-in-up {
+  from { opacity: 0; transform: translateY(1rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+.at36-marquee {
+  display: flex;
+  gap: var(--at36-space-3xl);
+  width: max-content;
+  animation: at36-marquee 30s linear infinite;
+}
+.at36-marquee-mask {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.at36-shimmer {
+  background-image: linear-gradient(
+    100deg,
+    var(--at36-ink-faint) 20%,
+    var(--at36-ink) 45%,
+    var(--at36-ink-faint) 70%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: at36-shimmer 4s linear infinite;
+}
+.at36-fade-in-up { animation: at36-fade-in-up var(--at36-dur-slowest) var(--at36-ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .at36-marquee,
+  .at36-shimmer,
+  .at36-fade-in-up { animation: none; }
+  .at36-link:hover,
+  .at36-button[data-variant="ghost"]:hover { transform: none; }
+}

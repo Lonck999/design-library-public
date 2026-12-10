@@ -1,0 +1,356 @@
+/* ============================================================
+   Scroll Cinema — 捲動驅動動態層（本 bundle 的識別度來源）
+
+   🔴 三條硬規矩，違反任何一條這套系統就失效：
+
+   1. 每一段捲動動畫都必須包在 `@supports (animation-timeline: …)` 裡，
+      且 `@supports not` 那一支要給**靜態的最終樣態**。
+      不支援的瀏覽器看到的是「動畫跑完的樣子」，不是空白。
+
+   2. 🔴 每一段都要尊重 `prefers-reduced-motion`。
+      ⚠ 原站 14 個示範頁 **全部 0 個 prefers-reduced-motion**
+      （`grep -c prefers-reduced-motion` 逐頁實測）。
+      一套完全靠捲動位移、縮放、旋轉表達的系統，對前庭敏感的人
+      正是最容易誘發不適的那種。**這是本 bundle 刻意不照抄原站的地方。**
+
+   3. 動畫只做「位置的視覺化」，不做「資訊的傳達」。
+      捲動位置是使用者自己控制的量 —— 動畫是它的鏡子。
+      不要把只有動畫才看得到的內容藏在裡面（關掉動畫就讀不到）。
+
+   四種時間軸機制，對應四種問題：
+
+   | 機制 | 語法 | 回答的問題 |
+   |---|---|---|
+   | 匿名 scroll timeline | `scroll()` | 最近的可捲祖先捲到哪了？ |
+   | 具名 scroll timeline | `scroll-timeline: --x` | **某個特定容器**捲到哪了？ |
+   | 匿名 view timeline   | `view()` | 我自己在視窗裡的哪個位置？ |
+   | 具名 view timeline   | `view-timeline: --x` | **某個特定元素**在視窗裡的哪？ |
+
+   `timeline-scope` 是第五個：把時間軸往上提到共同祖先，
+   讓**兄弟元素**也能引用（標記點要跟著輪播捲動變色，就靠它）。
+   ============================================================ */
+
+/* ============================================================
+   0. 全域：降低動態偏好
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  :where(.sc-reveal, .sc-stack__item, .sc-cover__item,
+         .sc-parallax, .sc-header--shrink, .sc-header--shrink *) {
+    animation: none !important;
+    /* 🔴 關掉動畫後必須把元素放回「動畫跑完」的樣子，
+       否則 from{opacity:0} 會讓內容永遠看不見 ——
+       那不是「減少動態」，那是「內容消失」。 */
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* ============================================================
+   1. 頁面捲動進度條
+      機制：根元素具名 scroll timeline
+      為什麼要具名：進度條是 position:fixed，它沒有可捲的祖先，
+      用 scroll() 會抓不到東西（匿名時間軸找的是**祖先鏈**）。
+   ============================================================ */
+@supports (animation-timeline: scroll()) {
+  html {
+    scroll-timeline: --sc-page block;
+  }
+
+  @keyframes sc-grow-progress {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+
+  .sc-progress {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 10;
+    block-size: 0.5rem;
+    background: var(--sc-progress);
+    transform-origin: 0 50%;
+
+    animation: sc-grow-progress auto linear;
+    animation-timeline: --sc-page;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* 進度條保留：它是位置指示器，不是裝飾動態。
+       但改成不動的細線，不隨捲動縮放。 */
+    .sc-progress {
+      animation: none;
+      transform: scaleX(1);
+      opacity: 0.4;
+    }
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .sc-progress { display: none; }
+}
+
+/* ============================================================
+   2. 進場揭露
+      機制：匿名 view timeline —— 元素問「我在視窗的哪裡」
+      這是最常用的一種，也是最容易做過頭的一種。
+   ============================================================ */
+@supports (animation-timeline: view()) {
+  @keyframes sc-reveal {
+    from {
+      opacity: 0;
+      translate: 0 2rem;
+      clip-path: inset(45% 20% 45% 20%);
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      clip-path: inset(0% 0% 0% 0%);
+    }
+  }
+
+  .sc-reveal {
+    animation: sc-reveal linear both;
+    animation-timeline: view();
+    animation-range: var(--sc-range-enter-early);
+  }
+
+  /* 圖片用晚收區間：圖太早顯示完就沒有「揭露」的感覺 */
+  .sc-reveal--image {
+    animation-range: var(--sc-range-enter-late);
+  }
+}
+
+/* ============================================================
+   3. 堆疊卡片（stacking cards）
+      機制：具名 view timeline + 每張卡各自的 range 切片
+
+      🔴 這裡是整套系統最精巧的地方：
+      四張卡共用**同一條**時間軸（容器的 view timeline），
+      但每張卡用 `--sc-index` 把那條軸切成自己的一段，
+      於是「第幾張卡在什麼時候縮小」由 CSS 自己算出來，
+      不需要 JS，也不需要為每張卡寫一組 keyframes。
+   ============================================================ */
+@supports (animation-timeline: view()) {
+  .sc-stack {
+    --sc-count: 4;
+    timeline-scope: --sc-stack-tl;
+    view-timeline-name: --sc-stack-tl;
+  }
+
+  .sc-stack__item {
+    --sc-index0: calc(var(--sc-index) - 1);
+    --sc-reverse: calc(var(--sc-count) - var(--sc-index0));
+    --sc-start: calc(var(--sc-index0) / var(--sc-count) * 100%);
+    --sc-end: calc(var(--sc-index) / var(--sc-count) * 100%);
+
+    position: sticky;
+    inset-block-start: var(--sc-space-6);
+
+    animation: sc-stack-scale linear forwards;
+    animation-timeline: --sc-stack-tl;
+    animation-range: exit-crossing var(--sc-start) exit-crossing var(--sc-end);
+  }
+
+  @keyframes sc-stack-scale {
+    to {
+      transform: scale(calc(1.1 - 0.1 * var(--sc-reverse)));
+    }
+  }
+}
+
+/* ============================================================
+   4. 橫向區段（把縱向捲動翻譯成橫向位移）
+      機制：具名 view timeline + sticky 釘住 + contain 區間
+
+      ⚠ 這個效果會「吃掉」捲動 —— 使用者捲了 5 個視窗高度，
+      版面只前進了一個區段。用之前先確認那段內容值得這個代價。
+   ============================================================ */
+@supports (animation-timeline: view()) {
+  @keyframes sc-move-x {
+    to { transform: translateX(calc(-100% + 100vw)); }
+  }
+
+  .sc-hscroll {
+    block-size: 500vh;
+    overflow: visible;      /* 讓內層的 position:sticky 生效 */
+    view-timeline-name: --sc-hscroll-tl;
+    view-timeline-axis: block;
+  }
+
+  .sc-hscroll__sticky {
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100vh;
+    inline-size: 100vw;
+    overflow-x: hidden;
+  }
+
+  .sc-hscroll__track {
+    block-size: 100vh;
+    inline-size: 250vmax;
+    will-change: transform;
+
+    animation: sc-move-x linear forwards;
+    animation-timeline: --sc-hscroll-tl;
+    animation-range: var(--sc-range-contain);
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  /* 退回一般橫向捲動容器 —— 內容照樣讀得到 */
+  .sc-hscroll { block-size: auto; }
+  .sc-hscroll__sticky { position: static; block-size: auto; overflow-x: auto; }
+  .sc-hscroll__track { inline-size: max-content; }
+}
+
+/* ============================================================
+   5. 捲動陰影（容器可捲動時，邊緣才出現漸層）
+      機制：具名 scroll timeline + 反向動畫 + 自訂屬性當布林值
+
+      🔴 `--sc-can-scroll` 那段是整個 CSS 裡最少見的技巧：
+      一個 keyframe 把自訂屬性設成**空值**，於是
+      `var(--sc-can-scroll) visible` 在「有捲動軸」時是 ` visible`（合法），
+      在「沒捲動軸」時整個 var() 無效 → 退回 fallback `hidden`。
+      等於用時間軸做出了「這個容器捲得動嗎」的偵測，不用 JS。
+   ============================================================ */
+@supports (animation-timeline: scroll()) {
+  @keyframes sc-edge-reveal {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes sc-detect-scroll {
+    from, to { --sc-can-scroll: ; }
+  }
+
+  .sc-scroller {
+    overflow-y: auto;
+    scroll-timeline: --sc-scroller y;
+
+    animation: sc-detect-scroll;
+    animation-timeline: --sc-scroller;
+    animation-fill-mode: none;
+  }
+
+  .sc-scroller::before,
+  .sc-scroller::after {
+    content: '';
+    position: sticky;
+    inset-inline: 0;
+    display: block;
+    block-size: var(--sc-shadow-scroll-size);
+
+    animation-name: sc-edge-reveal;
+    animation-timeline: --sc-scroller;
+    animation-fill-mode: both;
+
+    --sc-vis-yes: var(--sc-can-scroll) visible;
+    --sc-vis-no: hidden;
+    visibility: var(--sc-vis-yes, var(--sc-vis-no));
+  }
+
+  .sc-scroller::before {
+    inset-block-start: 0;
+    background: linear-gradient(to bottom, var(--sc-scroll-shadow), transparent);
+    animation-range: var(--sc-range-edge-in);
+  }
+
+  .sc-scroller::after {
+    inset-block-end: 0;
+    background: linear-gradient(to top, var(--sc-scroll-shadow), transparent);
+    animation-direction: reverse;
+    animation-range: var(--sc-range-edge-out);
+  }
+
+  /* 🔴 捲動陰影在 reduced-motion 下**保留** ——
+     它不是動態裝飾，是「下面還有內容」的可視線索。
+     移除它會讓人以為內容到此為止。 */
+}
+
+/* ============================================================
+   6. 頁首收合
+      機制：匿名 scroll timeline + 絕對像素區間（0 150px）
+
+      ⚠ 這是唯一用「絕對長度」而非百分比的區間。
+      理由：收合要在「捲了一小段」就完成，跟頁面總長無關。
+      用百分比的話，長頁面要捲很久頁首才收完。
+   ============================================================ */
+@supports (animation-timeline: scroll()) {
+  @keyframes sc-head-shrink { to { block-size: 4.75rem; } }
+  @keyframes sc-head-title  { to { font-size: var(--sc-text-xl); } }
+  @keyframes sc-head-shadow { to { box-shadow: 0 5px 5px -3px var(--sc-scroll-shadow); } }
+
+  .sc-header--shrink {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-start: 0;
+    background: var(--sc-bg-page);
+    animation: sc-head-shadow linear both;
+  }
+  .sc-header--shrink .sc-header__bar { animation: sc-head-shrink linear both; }
+  .sc-header--shrink .sc-header__title { animation: sc-head-title linear both; }
+
+  .sc-header--shrink,
+  .sc-header--shrink .sc-header__bar,
+  .sc-header--shrink .sc-header__title {
+    animation-timeline: scroll();
+    animation-range: var(--sc-range-head);
+  }
+
+  .sc-header--shrink + * { margin-block-start: 12rem; }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .sc-header--shrink { box-shadow: 0 5px 5px -3px var(--sc-scroll-shadow); }
+}
+
+/* ============================================================
+   7. 輪播標記點
+      機制：timeline-scope —— 讓兄弟元素引用彼此的時間軸
+
+      沒有 timeline-scope 的話，`.sc-carousel__markers a` 找不到
+      `.sc-carousel__track` 的時間軸（它們是兄弟不是祖孫）。
+      `timeline-scope` 把名字提到共同祖先上，兩邊就接得起來。
+   ============================================================ */
+@supports (animation-timeline: view()) {
+  .sc-carousel {
+    --sc-count: 5;
+    timeline-scope: --sc-carousel-tl;
+  }
+
+  .sc-carousel__track {
+    scroll-timeline: --sc-carousel-tl x;
+    overflow-x: auto;
+    display: flex;
+    gap: var(--sc-space-4);
+    scroll-snap-type: x mandatory;
+  }
+
+  .sc-carousel__track > * {
+    scroll-snap-align: center;
+    flex: 0 0 auto;
+  }
+
+  @keyframes sc-marker-on {
+    0%, 100% { background: var(--sc-marker-active); }
+  }
+
+  .sc-carousel__markers a {
+    background: var(--sc-marker-idle);
+    animation: sc-marker-on linear;
+    animation-timeline: --sc-carousel-tl;
+    animation-range:
+      calc((var(--sc-i) - 1) * (100% / var(--sc-count)))
+      calc(var(--sc-i) * (100% / var(--sc-count)) + 1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* 標記點保留動態：它傳達的是「你在第幾張」這個位置資訊，
+       關掉會讓輪播失去導覽線索。它也不涉及位移，不誘發不適。 */
+    .sc-carousel__markers a { animation: sc-marker-on linear; }
+  }
+}

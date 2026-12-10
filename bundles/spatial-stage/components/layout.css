@@ -1,0 +1,38 @@
+/* Spatial Stage — 版面
+ *
+ * 實測（responsive.json）：
+ *   有效斷點只有 1 個 → 600px（h1 25.6px → 32px）
+ *   媒體查詢集中在 max-600（75 條）、max-1340（13 條）、min-600（13 條）
+ *   容器最大寬 1236px
+ * ⚠ 原站沒有容器查詢（container: false），不要補。
+ */
+
+.ss-container {
+  width: 100%;
+  max-width: var(--ss-container);
+  margin-inline: auto;
+  padding-inline: var(--ss-space-lg);
+}
+
+.ss-stack > * + * { margin-top: var(--ss-space-lg); }
+
+.ss-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ss-space-lg);
+}
+
+.ss-grid {
+  display: grid;
+  gap: var(--ss-space-lg);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.ss-section { padding-block: var(--ss-space-3xl); }
+
+/* 實測斷點：600px 以下 h1 縮到 25.6px */
+@media (max-width: 600px) {
+  h1 { font-size: 25.6px; }
+  .ss-section { padding-block: var(--ss-space-2xl); }
+  .ss-podium { padding: var(--ss-space-2xl) var(--ss-space-lg) var(--ss-space-lg); }
+}

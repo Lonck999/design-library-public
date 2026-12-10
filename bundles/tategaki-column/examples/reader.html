@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>縦組みの本文 — 読む</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 這一頁是整份 bundle 唯一「本文也是直排」的頁面 ——
+     原站的本文是橫排（只有標題直排），所以這一頁是加法。
+     🔴 存在的理由：只做直排標題的話，這份 bundle 交付的是一個
+        裝飾效果而不是一套排版語言。使用者真正會問的是
+        「本文直排要怎麼排才能讀」，那必須有一頁實際回答。 */
+  .reader { min-block-size: 100vh; display: flex; flex-direction: column; }
+  .reader__bar {
+    display: flex; gap: var(--tc-space-m); align-items: center;
+    padding: var(--tc-space-m) var(--tc-space-l);
+    border-block-end: 1px solid var(--tc-rule-soft);
+    font-size: var(--tc-text-s); color: var(--tc-ink-mid);
+  }
+  .reader__bar strong { font-family: var(--tc-font-display); font-size: var(--tc-text-m); color: var(--tc-ink); }
+  .reader__stage { flex: 1; padding: var(--tc-space-l); display: flex; justify-content: flex-end; overflow: hidden; }
+  /* 直排閱讀區把整個舞台高度當行長 */
+  #book { block-size: 100%; max-inline-size: none; inline-size: auto; }
+  .hint { font-size: var(--tc-text-xs); color: var(--tc-ink-soft); padding: 0 var(--tc-space-l) var(--tc-space-m); }
+</style>
+</head>
+<body>
+<div class="reader">
+
+  <div class="reader__bar">
+    <strong><ruby>縦組<rp>(</rp><rt>たてぐみ</rt><rp>)</rp></ruby>の本文</strong>
+    <span>第<span class="tc-tcy">12</span>章</span>
+    <span>／ 全<span class="tc-tcy">24</span>章</span>
+    <span style="margin-inline-start:auto">
+      <button class="tc-btn" id="toggle">横組みに切り替え</button>
+    </span>
+  </div>
+
+  <div class="reader__stage">
+    <div id="book"></div>
+  </div>
+
+  <p class="hint">
+    滾輪往下 = 往左，也就是閱讀推進的方向。
+    ⚠ 若系統開啟「減少動態」，滾輪映射會自動停用 —— 那個偏好的其中一個理由是
+    前庭系統敏感，而「滾輪往下、畫面往左」正是會誘發不適的映射。
+  </p>
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  var T = window.TategakiColumn;
+
+  var TEXT = [
+    '縦組（たてぐみ）みは横組（よこぐみ）みを90度回（まわ）したものではない。writing-mode を変（か）えた瞬間（しゅんかん）に、行（ぎょう）の進（すす）む方向（ほうこう）が左から右ではなく上から下になり、段落（だんらく）の進む方向が上から下ではなく右から左になる。',
+    'つまり座標系（ざひょうけい）そのものが入（い）れ替（か）わる。だから top や left を書（か）いた規則（きそく）は、もう一方（いっぽう）の書字方向（しょじほうこう）では壊（こわ）れるのではなく、静（しず）かに別（べつ）の意味（いみ）になる。エラーは出（で）ない。',
+    '句読点（くとうてん）の禁則（きんそく）は line-break: strict が JIS の規則表（きそくひょう）を適用（てきよう）する。これを書（か）かないと「。」が行頭（ぎょうとう）に落（お）ちる。',
+    '傍点（ぼうてん）は日本語（にほんご）における唯一（ゆいいつ）正（ただ）しい強調（きょうちょう）手段（しゅだん）である。明朝体（みんちょうたい）を斜（なな）めにしたものはもう明朝体ではないし、合成斜体（ごうせいしゃたい）は縦組みでは軸（じく）そのものを間違（まちが）える。',
+    'ルビの ruby-position: over は、縦組みでは「字の右側」、横組みでは「上」と解釈（かいしゃく）される。同（おな）じ一語（いちご）が両方（りょうほう）の方向でそれぞれ正しい。これが logical thinking の姿（すがた）である。',
+    '行長（ぎょうちょう）は32字（じ）前後（ぜんご）。字（じ）は正方形（せいほうけい）なので 32em がそのまま32文字（もじ）になる。1913年（ねん）から変（か）わらない寸法（すんぽう）だ。'
+  ];
+
+  var book = document.getElementById('book');
+  book.innerHTML = T.columnPage(TEXT, { id: 'book-col' });
+  /* columnPage 產生的是內層的 .tc-column-page，取它來接滾輪 */
+  var col = document.getElementById('book-col');
+  T.enableWheelScroll(col);
+
+  /* 🔴 切換橫排用 class，不用 inline style 設 writing-mode ——
+     書寫方向的真相只在 CSS。assertNoWritingModeChange() 會驗這件事。 */
+  var btn = document.getElementById('toggle');
+  btn.addEventListener('click', function () {
+    T.assertNoWritingModeChange(function () {
+      var on = col.classList.toggle('tc-horizontal');
+      btn.textContent = on ? '縦組みに戻す' : '横組みに切り替え';
+      if (on) {
+        col.style.removeProperty('inline-size');
+      }
+    }, document.body);
+  });
+</script>
+</body>
+</html>

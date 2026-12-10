@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seam Rank — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; }
+  .kit { max-width: var(--sr-container); margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+  .kit h1 { font-size: var(--sr-h1); line-height: 1.2; margin: 1.5rem 0 .25rem; }
+  .kit h2 { font-size: var(--sr-h2); line-height: 1.3; margin: 2.25rem 0 .5rem; }
+  .kit p { margin: .25rem 0 .75rem; color: var(--sr-fg-2); max-width: 46rem; }
+  .kit code { font: .875em var(--sr-font-mono); }
+  .row { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: flex-start; }
+  .col { display: grid; gap: .75rem; flex: 1 1 22rem; min-width: 0; }
+  .cap { font-size: var(--sr-xs); color: var(--sr-fg-3); margin: .25rem 0 0; }
+  .bar { display: flex; align-items: center; gap: 1rem; padding: .75rem 1.5rem; }
+  .bar b { font-size: var(--sr-sm); }
+  .toast-stage { position: relative; min-height: 5rem; border: 1px dashed var(--sr-border); border-radius: var(--sr-radius); }
+  .toast-stage .sr-toast { position: absolute; }
+  .zoom { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .zoom figure { margin: 0; }
+  .zoom .mag { transform: scale(2.2); transform-origin: left top; inline-size: 12.5rem; display: grid; gap: .5rem; }
+  .zoom .mag-box { inline-size: 27.5rem; block-size: 11.5rem; overflow: hidden; border: 1px dashed var(--sr-border); border-radius: var(--sr-radius); padding: .5rem; box-sizing: content-box; }
+</style>
+</head>
+<body class="sr-page">
+<header class="sr-sticky"><div class="bar"><b>Seam Rank</b><span class="cap">sticky 列吃 --sr-z-sticky（1010）</span></div></header>
+<main class="kit">
+  <h1>Seam Rank</h1>
+  <p>疊層序是兩段有名字的階梯：元件內的個位數決定「相鄰元件共用的那條框線歸誰」，1000 起的一段決定「誰浮在誰上面」。拆解自 Bootstrap v6（getbootstrap.com/docs/6.0），2026-11-13。</p>
+
+  <h2>階梯</h2>
+  <!-- C:Ladder -->
+<dl class="sr-ladder"><dt>--sr-z-toast</dt><dd data-z="--sr-z-toast"></dd><dd>通知</dd><dt>--sr-z-tooltip</dt><dd data-z="--sr-z-tooltip"></dd><dd>提示</dd><dt>--sr-z-popover</dt><dd data-z="--sr-z-popover"></dd><dd>氣泡</dd><dt>--sr-z-dialog</dt><dd data-z="--sr-z-dialog"></dd><dd>對話框</dd><dt>--sr-z-drawer</dt><dd data-z="--sr-z-drawer"></dd><dd>抽屜</dd><dt>--sr-z-fixed</dt><dd data-z="--sr-z-fixed"></dd><dd>固定列</dd><dt>--sr-z-sticky</dt><dd data-z="--sr-z-sticky"></dd><dd>黏著列</dd><dt>--sr-z-menu</dt><dd data-z="--sr-z-menu"></dd><dd>選單</dd><div class="sr-ladder__gap">6 ～ 999：空檔 —— 元件內任何狀態都贏不了任何浮層</div><dt>--sr-z-focus</dt><dd data-z="--sr-z-focus"></dd><dd>焦點（框線與 ring 歸它）</dd><dt>--sr-z-invalid</dt><dd data-z="--sr-z-invalid"></dd><dd>驗證失敗</dd><dt>--sr-z-valid</dt><dd data-z="--sr-z-valid"></dd><dd>驗證通過</dd><dt>--sr-z-selected</dt><dd data-z="--sr-z-selected"></dd><dd>選取／平時的按鈕</dd><dt>--sr-z-hover</dt><dd data-z="--sr-z-hover"></dd><dd>懸停</dd><dt>--sr-z-rest</dt><dd data-z="--sr-z-rest"></dd><dd>平時</dd></dl>
+<!-- /C:Ladder -->
+
+  <h2>共用框線：狀態決定那 1px 歸誰</h2>
+  <p>相鄰元件用 <code>margin-inline-start: -1px</code> 壓住對方的邊框。平時按鈕（--sr-z-selected）的框蓋過輸入框；聚焦時輸入框升到 --sr-z-focus，focus ring 完整畫在按鈕上面。</p>
+  <div class="row">
+    <div class="col">
+      <!-- C:IG -->
+<div class="sr-ig"><span class="sr-addon">@</span><input class="sr-control" type="text" aria-label="使用者名稱" placeholder="使用者名稱"><button type="button" class="sr-btn">查詢</button></div>
+      <div class="sr-ig"><span class="sr-addon">https://</span><input class="sr-control is-valid" type="text" aria-label="網址（通過）" value="example.com"><button type="button" class="sr-btn">複製</button></div>
+      <div class="sr-ig"><input class="sr-control is-invalid" type="text" aria-label="Email（失敗）" value="not-an-email" aria-invalid="true"><button type="button" class="sr-btn">寄送</button></div>
+<!-- /C:IG -->
+    </div>
+    <div class="col">
+      <!-- C:BG -->
+<div class="sr-bg sr-bg--outline" role="group" aria-label="時間範圍"><button type="button" class="sr-btn" aria-pressed="false">日</button><button type="button" class="sr-btn" aria-pressed="true">週</button><button type="button" class="sr-btn" aria-pressed="false">月</button><button type="button" class="sr-btn" aria-pressed="false">年</button></div>
+<!-- /C:BG -->
+      <!-- C:Pager -->
+<nav aria-label="分頁"><ul class="sr-pager"><li><a class="sr-pager__link" href="#" aria-label="上一頁">‹</a></li><li><a class="sr-pager__link" href="#">1</a></li><li><a class="sr-pager__link" href="#">2</a></li><li><a class="sr-pager__link" href="#" aria-current="page">3</a></li><li><a class="sr-pager__link" href="#">4</a></li><li><a class="sr-pager__link" href="#">5</a></li><li><a class="sr-pager__link" href="#" aria-label="下一頁">›</a></li></ul></nav>
+<!-- /C:Pager -->
+    </div>
+  </div>
+
+  <h2>放大看接縫（左：有段一 token／右：同一份 markup 把 token 設成 auto）</h2>
+  <p>兩組都是靜態狀態，不用滑鼠也看得到：目前頁（--sr-z-focus）與驗證失敗的輸入框（--sr-z-invalid）。拿掉 token 之後，DOM 後面那顆的灰框壓住前面那顆的右緣。</p>
+  <div class="zoom">
+    <figure><div class="mag-box"><div class="mag" id="zoom-on">
+      <!-- C:ZoomOn -->
+<nav aria-label="放大用分頁"><ul class="sr-pager"><li><a class="sr-pager__link" href="#" aria-label="上一頁">‹</a></li><li><a class="sr-pager__link" href="#">1</a></li><li><a class="sr-pager__link" href="#" aria-current="page">2</a></li><li><a class="sr-pager__link" href="#">3</a></li><li><a class="sr-pager__link" href="#" aria-label="下一頁">›</a></li></ul></nav>
+      <div class="sr-ig"><input class="sr-control is-invalid" type="text" aria-label="放大用輸入" value="x@" aria-invalid="true"><button type="button" class="sr-btn">寄</button></div>
+<!-- /C:ZoomOn -->
+    </div></div><figcaption class="cap">有 token：藍框、紅框四邊完整</figcaption></figure>
+    <figure><div class="mag-box"><div class="mag" id="zoom-off" style="--sr-z-focus:auto;--sr-z-invalid:auto;--sr-z-selected:auto">
+      <!-- C:ZoomOff -->
+<nav aria-label="放大用分頁"><ul class="sr-pager"><li><a class="sr-pager__link" href="#" aria-label="上一頁">‹</a></li><li><a class="sr-pager__link" href="#">1</a></li><li><a class="sr-pager__link" href="#" aria-current="page">2</a></li><li><a class="sr-pager__link" href="#">3</a></li><li><a class="sr-pager__link" href="#" aria-label="下一頁">›</a></li></ul></nav>
+      <div class="sr-ig"><input class="sr-control is-invalid" type="text" aria-label="放大用輸入" value="x@" aria-invalid="true"><button type="button" class="sr-btn">寄</button></div>
+<!-- /C:ZoomOff -->
+    </div></div><figcaption class="cap">token＝auto：右緣被鄰居的灰框切掉</figcaption></figure>
+  </div>
+
+  <h2>浮層：段二永遠贏段一</h2>
+  <p>選單在上排打開，下排的實心分段按鈕「靠右對齊」正被選取（較深那格，z 2；實心組每格都是藍底，原站 btn-group＋btn-solid 就是這樣）、輸入框正在聚焦（z 5）—— 選單（1000）照樣蓋在它們上面。元件容器沒有 isolation，所以浮層不會被關進元件裡。</p>
+  <div class="row" style="min-height: 12rem">
+    <div class="col">
+      <!-- C:DD -->
+<div class="sr-dd"><button type="button" class="sr-btn" aria-haspopup="true" aria-expanded="true" aria-controls="sr-dd-1">排序方式 ▾</button><ul class="sr-menu" id="sr-dd-1"><li><button type="button" class="sr-menu__item" aria-current="true">最新</button></li><li><button type="button" class="sr-menu__item">最熱門</button></li><li><button type="button" class="sr-menu__item">價格低到高</button></li><li><button type="button" class="sr-menu__item">價格高到低</button></li></ul></div>
+<!-- /C:DD -->
+      <!-- C:BG2 -->
+<div class="sr-bg" role="group" aria-label="對齊"><button type="button" class="sr-btn sr-btn--solid" aria-pressed="false">靠左對齊</button><button type="button" class="sr-btn sr-btn--solid" aria-pressed="false">置中對齊</button><button type="button" class="sr-btn sr-btn--solid" aria-pressed="true">靠右對齊</button></div>
+<!-- /C:BG2 -->
+      <!-- C:IG2 -->
+<div class="sr-ig"><span class="sr-addon">#</span><input class="sr-control" type="text" aria-label="標籤" placeholder="標籤"><button type="button" class="sr-btn">新增</button></div>
+<!-- /C:IG2 -->
+    </div>
+  </div>
+
+  <h2>通知：最上層</h2>
+  <p>toast 本身是 <code>position: fixed</code>；例頁為了不擋住內容，放進一個 <code>position: relative</code> 的舞台裡、改成舞台內定位（z-index 照樣吃 --sr-z-toast）。</p>
+  <div class="toast-stage">
+    <!-- C:Toast -->
+<div class="sr-toast" role="status">已儲存 —— toast 吃 --sr-z-toast（1070），最上層</div>
+<!-- /C:Toast -->
+  </div>
+</main>
+<script src="../components/components.bundle.js"></script>
+<script>SeamRank.wire(document)</script>
+</body>
+</html>

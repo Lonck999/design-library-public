@@ -1,0 +1,192 @@
+/* ==========================================================
+   GDS Civic — Colors
+   英國政府數位服務的配色：可及性凌駕美感
+
+   ⚠ 這套系統沒有柔和的中間色調。不是疏忽，是拒絕。
+     每個顏色都能回推到一條可及性原則。
+
+   ── 2026-08-29 重建 ────────────────────────────────────────
+   本檔所有淺色值都對照 captures/gov-uk/styles.css 校正過，
+   出處分兩種，註解裡都標了：
+
+     [var]  原站 :root 的 --govuk-* 變數（GOV.UK Frontend 6.0.0）
+     [計算] 對原站元素量到的 computed style
+
+   ⚠ 舊版有 6 個色值來自 GOV.UK Frontend 舊版（3.x 時代的色板），
+     原站現行 CSS 裡**一個字都找不到**。已逐一改正，
+     對照表見 README「舊版與新資料的對照」。
+   ========================================================== */
+
+:root {
+  /* ---------- 頁面 ---------- */
+  --color-bg:          #FFFFFF;   /* [var] --govuk-body-background-colour */
+  --color-surface:     #F4F8FB;   /* [var] --govuk-template-background-colour：頁面外框／次要區塊 */
+  --color-surface-alt: #D2E2F1;   /* [計算] 搜尋列送出鍵底色 rgb(210,226,241) */
+
+  /* ---------- 文字 ---------- */
+  --color-ink:         #0B0C0C;   /* [var] --govuk-text-colour：不是純黑，純黑在白底上刺眼 */
+  --color-ink-muted:   #484949;   /* [var] --govuk-secondary-text-colour，白底對比 9.03 */
+
+  /* ---------- 品牌藍 vs 連結藍：兩個不同的顏色 ----------
+     ⚠ 這兩個很容易混為一談，但原站是分開的兩個變數：
+       --govuk-brand-colour #1d70b8 → 頁首色帶、粗色條等「品牌面積」
+       --govuk-link-colour  #1a65a6 → 連結文字（比品牌藍深一階，為了對比）
+     舊版把 #1D70B8 當連結色、#1A65A6 當 hover，兩者的角色都寫反了。 */
+  --color-primary:     #1D70B8;   /* [var] --govuk-brand-colour：面積用（頁首、色條、頭像底） */
+  --color-link:        #1A65A6;   /* [var] --govuk-link-colour，白底對比 6.08 */
+  --color-link-hover:  #0F385C;   /* [var] --govuk-link-hover-colour，白底對比 12.07 */
+  --color-link-active: #0B0C0C;   /* [var] --govuk-link-active-colour */
+  --color-visited:     #54319F;   /* [var] --govuk-link-visited-colour，白底對比 9.06 */
+
+  /* 舊名保留給既有專案，指向新的正確值，不要在新程式碼使用 */
+  --color-primary-dark: var(--color-link-hover);
+
+  /* ---------- 行動色（主要按鈕） ----------
+     ⚠ 綠色在 GOV.UK Frontend 6.0.0 換過。
+       .govuk-button 實測底色是 rgb(15,122,82) = #0F7A52，
+       與 --govuk-success-colour 同值。 */
+  --color-action:        #0F7A52;  /* [計算] .govuk-button 底色，白字對比 5.35 */
+  --color-action-dark:   #0B5C3E;  /* [計算] .govuk-button:hover，白字對比 8.03 */
+  --color-action-shadow: #083D29;  /* [計算] .govuk-button box-shadow 的實心厚度色 */
+
+  /* ⚠ 不要刪這個。#00703C 在原站確實有立足點 ——
+       它是地圖／附件元件那組 :root 裡的 --primary-button-color，
+       是舊版綠沿用下來的。錯的不是這個值，是舊版拿它當
+       「.govuk-button 的底色」。真正的按鈕底色是上面的 #0F7A52。 */
+  --color-action-legacy: #00703C;
+
+  /* ---------- 次要按鈕 ---------- */
+  --color-btn-secondary:        #F3F3F3;  /* [計算] .govuk-button--secondary 底色 */
+  --color-btn-secondary-hover:  #CECECE;  /* [計算] :hover，同 --govuk-hover-colour */
+  --color-btn-secondary-shadow: #858686;  /* [計算] 次要按鈕的厚度色 */
+
+  /* ---------- 焦點：整套系統最重要的顏色 ---------- */
+  --color-focus:       #FFDD00;   /* [var] --govuk-focus-colour，配黑字對比 14.55 */
+  --color-focus-text:  #0B0C0C;   /* [var] --govuk-focus-text-colour */
+
+  /* ---------- 邊框 ---------- */
+  --color-border:      #CECECE;   /* [var] --govuk-border-colour（舊版誤寫 #B1B4B6，原站已無此值） */
+  --color-border-dark: #0B0C0C;   /* [var] --govuk-input-border-colour */
+
+  /* ---------- 狀態 ---------- */
+  --color-error:        #CA3535;  /* [var] --govuk-error-colour，白字對比 5.16 */
+  --color-error-dark:   #982828;  /* [計算] .govuk-button--warning:hover */
+  --color-error-shadow: #651B1B;  /* [計算] .govuk-button--warning 的厚度色 */
+  --color-success:      #0F7A52;  /* [var] --govuk-success-colour */
+
+  /* ⚠ 舊版有一個 --color-warning: #F47738（橘）。
+       原站現行 CSS 裡沒有任何橘色警示色 —— 警示一律用 --color-error 的紅。
+       已移除，不另補值：補一個原站沒有的顏色就是憑空發明。 */
+
+  /* ---------- 標籤色 ----------
+     ⚠ 誠實標註：gov.uk 首頁沒有 .govuk-tag，captures/gov-uk/styles.css
+       裡 govuk-tag 出現 0 次。以下八個值**不是實測值**，是依 GDS 官方
+       色板慣例補的，用途是讓 bundle 的元件表完整。原站無對應樣本。
+
+     ⚠ 這組刻意「不隨主題反轉」（KNOWN-ISSUES #15）：
+       標籤是貼在介面上的實體物，房間變暗不會讓貼紙變色。
+       深色模式沿用同一組值 —— 亮底深字的小色塊，在深色頁面上依然可讀。 */
+  --color-tag-blue:    #0F385C;   /* 補：在 #D2E2F1 上對比 9.13 */
+  --color-tag-blue-bg: #D2E2F1;
+  --color-tag-green:   #0B5C3E;   /* 補：在 #CCE2D8 上對比 5.90 */
+  --color-tag-green-bg:#CCE2D8;
+  --color-tag-red:     #942514;   /* 補：在 #F6D7D2 上對比 6.14 */
+  --color-tag-red-bg:  #F6D7D2;
+  --color-tag-grey:    #383F43;   /* 補：在 #EEEFEF 上對比 9.30 */
+  --color-tag-grey-bg: #EEEFEF;
+
+  /* ---------- 不隨主題反轉的「實體物」色 ----------
+     ⚠ KNOWN-ISSUES #15：底色不隨主題反轉的元件，文字色也不能反轉。
+       焦點黃、頁首色帶、頭像底都屬於這一類。 */
+  --color-on-focus:      #0B0C0C;  /* 黃底上永遠是黑字，兩套主題都一樣 */
+  --color-header-bg:     #0B0C0C;  /* 頁首色帶：深色實體 */
+  --color-header-ink:    #FFFFFF;
+  --color-brand-surface: #1D70B8;  /* 品牌藍當「面積」用：色條、Banner 標題列、頁尾上緣 */
+  --color-on-brand:      #FFFFFF;  /* 品牌藍上永遠白字，對比 5.17，兩套主題都一樣 */
+  --color-avatar-bg:     #1D70B8;  /* 白字對比 5.17，兩套主題都用這個值 */
+  --color-avatar-ink:    #FFFFFF;
+  --color-action-surface:#0F7A52;  /* 按鈕底色，兩套主題都不調亮（見下方說明） */
+  --color-error-surface: #CA3535;
+}
+
+/* ==========================================================
+   深色模式
+
+   🔴 誠實聲明：**GOV.UK 原站沒有深色模式，這一整段是補的。**
+
+   probe-theme 實測（captures/gov-uk/theme-modes.json）：
+     dualTheme: false
+     prefersColorScheme: false，attrs / classes / storageKeys 全空
+     單一主題 bg #FFFFFF / ink #000000 / isDark false
+   → 原站既沒有切換器，也沒有 prefers-color-scheme 的分支。
+
+   為什麼補？
+     bundle 的定位是「可以拿去做專案的設計系統」，而現代專案幾乎都被
+     要求支援深色。不補的話使用者只能自己猜一組，猜出來的通常更糟。
+
+   補的原則（刻意保守，只做必要的反轉）：
+     1. **只反轉「頁面」與「文字」**，不反轉元件的實體色。
+        按鈕綠、警示紅、焦點黃、標籤色在兩套主題維持同值 ——
+        它們是貼在介面上的東西，不是介面本身。
+     2. **彩色 token 拆兩組**（KNOWN-ISSUES 🟡 WATCH）：
+        `--color-link`（文字用）在深色調亮，
+        `--color-action-surface`（底色用）維持不變。
+        同一個值不可能同時滿足「深底上的文字」與「白字的底」。
+     3. 焦點黃 #FFDD00 一律不動 —— 它是這套系統的可及性支柱。
+
+   ⚠ 若你要忠於原系統，移除本區塊與下方的 @media 區塊即可，
+     淺色那一套本身就是完整、可用的。
+   ========================================================== */
+[data-theme="dark"] {
+  --color-bg:          #0B0C0C;
+  --color-surface:     #1D1D1D;
+  --color-surface-alt: #1A3A56;
+
+  --color-ink:         #FFFFFF;
+  --color-ink-muted:   #B1B4B6;   /* 深底對比 9.40 */
+
+  /* 文字用的彩色：調亮，讓它在 #0B0C0C 上讀得到 */
+  --color-primary:     #5BA3DE;   /* 深底對比 7.22 */
+  --color-link:        #8FC4EC;   /* 深底對比 10.52 */
+  --color-link-hover:  #BDDDF5;
+  --color-link-active: #FFFFFF;
+  --color-visited:     #B39BE0;   /* 深底對比 8.10 */
+
+  --color-border:      #505A5F;
+  --color-border-dark: #FFFFFF;
+
+  /* 次要按鈕：深色底 + 白字 */
+  --color-btn-secondary:        #2A2E30;
+  --color-btn-secondary-hover:  #3D4245;
+  --color-btn-secondary-shadow: #0B0C0C;
+
+  /* ⚠ 底色用的彩色**不調亮**（--color-action-surface / --color-error-surface
+       / --color-avatar-bg / --color-tag-* 都不在這裡覆寫）。
+       調亮後配白字會掉到 3.2 左右，這正是 KNOWN-ISSUES 🟡 WATCH 那條。 */
+}
+
+/* 自動跟隨系統偏好。
+   :not([data-theme="light"]) 讓手動設定仍能覆蓋自動判斷。 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg:          #0B0C0C;
+    --color-surface:     #1D1D1D;
+    --color-surface-alt: #1A3A56;
+
+    --color-ink:         #FFFFFF;
+    --color-ink-muted:   #B1B4B6;
+
+    --color-primary:     #5BA3DE;
+    --color-link:        #8FC4EC;
+    --color-link-hover:  #BDDDF5;
+    --color-link-active: #FFFFFF;
+    --color-visited:     #B39BE0;
+
+    --color-border:      #505A5F;
+    --color-border-dark: #FFFFFF;
+
+    --color-btn-secondary:        #2A2E30;
+    --color-btn-secondary-hover:  #3D4245;
+    --color-btn-secondary-shadow: #0B0C0C;
+  }
+}

@@ -1,0 +1,21 @@
+/* Headroom Rung — 色票（PatternFly v6 淺色 computed，capture room-rung ＋ _rr-dump.json；擷取 2026-11-26）
+   來源頁：patternfly.org/components/page/react-demos/sticky-section-breadcrumb-with-breakpoints（全頁 demo）
+   ⚠ 左下角浮動工具列（四角箭頭＋主題下拉）是 PatternFly 文件站的全頁 demo 外框，不是 demo 本身 —— 不收。 */
+:root {
+  --hd-canvas: #F2F2F2;          /* .pf-v6-c-page／masthead／sidebar 底（--pf-t--global--background--color--secondary--default） */
+  --hd-surface: #FFFFFF;         /* main-container、section、breadcrumb、card 底（background--color--primary--default） */
+  --hd-sticky-bg: #FFFFFF;       /* --pf-t--global--background--color--sticky--default（淺色＝白） */
+  --hd-ink: #151515;             /* text--color--regular（白底 18.1） */
+  --hd-ink-2: #4D4D4D;           /* text--color--subtle：側欄連結、副標 */
+  --hd-icon: #1F1F1F;            /* masthead 圖示按鈕、breadcrumb 分隔 › */
+  --hd-link: #0066CC;            /* text--color--link--default（breadcrumb 連結，有底線） */
+  --hd-brand: #0066CC;           /* color--brand--default：primary 按鈕 */
+  --hd-brand-hover: #004D99;     /* brand--hover → blue-60 */
+  --hd-brand-clicked: #003366;   /* brand--clicked → blue-70 */
+  --hd-on-brand: #FFFFFF;
+  --hd-control-line: #8C8C8C;    /* 使用者選單 toggle ::before 1px（border--color--control--default） */
+  --hd-line: #E0E0E0;            /* border--color--default：卡片 ::before 的 1px 邊 */
+  --hd-current-bg: #FFFFFF;      /* 側欄目前項 .pf-m-current */
+  --hd-focus: #0066CC;           /* focus-ring--color--default */
+  --hd-shadow-rgb: 41, 41, 41;   /* box-shadow--X--400 的色（rgba 三元組；alpha 由 tokens/height.css 的開關乘出來） */
+}

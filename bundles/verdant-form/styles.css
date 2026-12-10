@@ -1,0 +1,70 @@
+/* Verdant Form — 基底
+ * 拆解自 matcha.mizu.sh（matcha.css v3，擷取 2026-09-27）
+ * 原站授權：MIT（Lecoq Simon / @lowlighter）
+ *
+ * 主張：**表單的狀態不是你設的，是瀏覽器已經知道的。**
+ *       CSS 的工作是去問它，不是自己記一份。
+ *
+ * ⚠ 本 bundle 的 @import 不放進 @layer —— 放進去會讓使用者無法
+ *   用自己的 layer 順序覆寫（那是 cascade-layered 分類的題目）。
+ */
+@import url("./tokens/colors.css");
+@import url("./tokens/scale.css");
+@import url("./tokens/fonts.css");
+@import url("./components/layout.css");
+@import url("./components/components.css");
+@import url("./components/forms.css");
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* 🔴 底色畫在 `body` 不是 `html` —— 照抄原站（實測 capture 的
+ *   body computed backgroundColor 就是 #0D1117，html 是透明的）。
+ *   ⚠ 另一個理由是工具鏈：`audit-render.mjs` 的 `effBg` 走訪刻意排除
+ *     documentElement，底色畫在 html 上會讓整頁文字被當成
+ *     「白底白字」誤報（KNOWN-ISSUES 2026-09-25 OPEN）。
+ *     這裡不是為了繞過檢查才這樣寫，原站本來就畫在 body。
+ *   實際的 body 規則在 components/layout.css（跟版面寫在一起）。 */
+
+/* ══════════════════════════════════════════════════════════════
+   關於陰影：全站只有兩組，而且都不在卡片上
+   ══════════════════════════════════════════════════════════════
+   captures/matcha-css/computed.json 的 shadows[] 只有 2 筆，各出現 1 次：
+     ① rgba(22,27,34,.4) 6px 0 18px 0                    → 側欄的右緣
+     ② rgb(48,54,61) 0 0 0 1px,
+        rgba(22,27,34,.4) 0 6px 12px -3px,
+        rgba(22,27,34,.4) 0 6px 18px 0                   → dialog
+
+   🔴 10 個卡片樣本的 boxShadow **全部是 none**。
+      所以這個設計的「層次」不是用陰影堆出來的，是用
+      **邊框 + 三階底色**（--bg-default / --bg-muted / --bg-subtle）。
+      ⚠ 這與 spatial-depth / neumorphism 那幾類正好相反，
+        不要因為「看起來有點平」就補陰影。
+
+   ② 的第一層 `0 0 0 1px` 是實色描邊不是投影 —— 在深色主題上
+   純投影幾乎不可見，要靠那圈 1px 才看得出 dialog 的邊界。
+   ══════════════════════════════════════════════════════════════ */
+
+/* 捲軸：細，而且不搶眼（原站有寫，照抄） */
+::-webkit-scrollbar {
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: var(--vf-radius);
+  background-color: var(--vf-muted);
+}
+
+img, video, iframe {
+  max-width: 100%;
+  border-radius: var(--vf-radius);
+  margin: auto;
+}
+iframe { width: 100%; border: 0; }
+
+b, strong { font-weight: var(--vf-weight-bold); }
+small { font-size: var(--vf-text-small); }

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090A">
+<title>Midnight Precision — 產品首頁</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .brand { display:flex; align-items:center; gap:var(--space-sm);
+    font-weight:590; letter-spacing:-0.012em; color:var(--color-ink); text-decoration:none; }
+  .brand__mark {
+    width:18px; height:18px; border-radius:var(--radius-sm);
+    background:linear-gradient(135deg,#F7F8F8,#8A8F98);
+  }
+  .hero { padding: var(--space-5xl) 0 var(--space-4xl); text-align:center; }
+  .hero .ds-h1 { margin-bottom: var(--space-lg); }
+  .hero .ds-lead { margin-left:auto; margin-right:auto; }
+  .hero__actions { display:flex; gap:var(--space-md); justify-content:center; flex-wrap:wrap; }
+
+  .features { display:grid; gap:var(--space-lg);
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); }
+
+  .metrics { display:grid; gap:var(--space-lg);
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); }
+  .metric { text-align:left; }
+  .metric__num { display:block; font-size:2rem; font-weight:510;
+    letter-spacing:-0.022em; color:var(--color-ink); }
+  .metric__label { font-size:var(--text-sm); color:var(--color-ink-4-text); }
+
+  .split { display:grid; gap:var(--space-4xl); grid-template-columns:1fr 1fr; align-items:center; }
+  @media (max-width:860px){ .split{ grid-template-columns:1fr; } }
+
+  .foot {
+    border-top:1px solid var(--color-border);
+    margin-top:var(--space-5xl); padding:var(--space-xl) 0;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-lg);
+    font-size:var(--text-sm); color:var(--color-ink-4-text);
+  }
+  .foot a { color:var(--color-ink-3); text-decoration:none; }
+  .foot a:hover { color:var(--color-ink); }
+</style>
+</head>
+<body>
+
+<a class="ds-skip" href="#main">跳至主要內容</a>
+
+<div class="ds-container ds-container--wide">
+  <div id="topbar"></div>
+</div>
+
+<main id="main" class="ds-container ds-container--wide">
+
+  <section class="hero">
+    <h1 class="ds-h1">The system for<br>product development</h1>
+    <p class="ds-lead">Plan, build, and ship. One tool, one source of truth,<br>no context switching.</p>
+    <div class="hero__actions" id="heroActions"></div>
+  </section>
+
+  <section>
+    <div style="max-width:960px;margin:0 auto" id="heroFig"></div>
+  </section>
+
+  <section class="ds-section">
+    <h2 class="ds-h2">Built for speed</h2>
+    <div class="features" id="features"></div>
+  </section>
+
+  <section class="ds-section">
+    <div class="split">
+      <div>
+        <h2 class="ds-h2" style="margin-top:0">Everything in one view</h2>
+        <p class="ds-prose">
+          高密度資訊列是這類產品的核心版面——一行一筆，靠 <code>1px</code> 細線分隔。
+          不用卡片，不用陰影，因為工程師要的是<strong>一次看到更多</strong>。
+        </p>
+        <div class="ds-row" id="splitActions"></div>
+      </div>
+      <div id="listBox"></div>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <div class="metrics" id="metrics"></div>
+  </section>
+
+  <section class="ds-section">
+    <h2 class="ds-h2">API first</h2>
+    <div id="codeBox"></div>
+  </section>
+
+  <section class="ds-section">
+    <div class="mp-panel mp-panel--lg" style="text-align:center" id="ctaBox"></div>
+  </section>
+
+  <footer class="foot">
+    <span>© 2026 Midnight Precision</span>
+    <span>
+      <a href="ui-kit.html">UI Kit</a> ·
+      <a href="#">Docs</a> ·
+      <a href="#">Changelog</a> ·
+      <a href="#">GitHub</a>
+    </span>
+  </footer>
+</main>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var M = MidnightPrecision, $ = function (s) { return document.querySelector(s); };
+
+  $('#topbar').innerHTML = M.Topbar({ raw:true,
+    content:'<a href="#" class="brand"><span class="brand__mark"></span>Midnight</a>' +
+      '<div style="flex:1"></div>' +
+      M.Nav({ items:[
+        { label:'首頁', href:'#', current:true },
+        { label:'UI Kit', href:'ui-kit.html' },
+        { label:'Pricing', href:'#' },
+        { label:'Docs', href:'#' }
+      ]}) +
+      M.Button({ label:'Log in', variant:'ghost', size:'sm' }) +
+      M.Button({ label:'Sign up', variant:'primary', size:'sm' })
+  });
+
+  $('#heroActions').innerHTML =
+    M.Button({ label:'Start building', variant:'primary' }) +
+    M.Button({ label:'Book a demo' });
+
+  $('#heroFig').innerHTML = M.Figure({ raw:true,
+    content:'<div style="aspect-ratio:16/9;background-color:#0C0D0F;background-image:linear-gradient(160deg,#16181C 0%,#0C0D0F 60%);' +
+            'display:flex;align-items:center;justify-content:center;color:#828790;font-size:13px">' +
+            'product screenshot</div>'
+  });
+
+  $('#features').innerHTML =
+    M.Card({ title:'1px 描邊分層', tag:'核心', href:'#',
+      body:'四階近黑色差不到 3%，分層真正靠的是極低對比的描邊線。' }) +
+    M.Card({ title:'零位移 hover', tag:'細節', href:'#',
+      body:'inset shadow 不佔 box model，切換描邊顏色時版面不會抖。' }) +
+    M.Card({ title:'.16s 動效', tag:'手感', href:'#',
+      body:'easeOutQuad，起步快收尾慢，沒有回彈。快到幾乎察覺不到。' });
+
+  $('#splitActions').innerHTML =
+    M.Button({ label:'看範例', href:'ui-kit.html' }) +
+    M.Button({ label:'API docs', variant:'ghost' });
+
+  $('#listBox').innerHTML = M.List({ items:[
+    { id:'ENG-142', title:'Fix rate limiting on webhook ingest',
+      tag:'In Progress', tagVariant:'warn', dot:true, avatar:'LK', href:'#' },
+    { id:'ENG-141', title:'Add OTel spans to the sync worker',
+      tag:'Done', tagVariant:'ok', dot:true, avatar:'AB', href:'#' },
+    { id:'ENG-138', title:'Migrate settings to new form primitives',
+      tag:'Backlog', avatar:'CD', href:'#' },
+    { id:'ENG-133', title:'Investigate p99 latency in EU region',
+      tag:'Blocked', tagVariant:'error', dot:true, avatar:'EF', href:'#' },
+    { id:'ENG-129', title:'Ship the new command palette',
+      tag:'Done', tagVariant:'ok', dot:true, avatar:'LK', href:'#' }
+  ]});
+
+  $('#metrics').innerHTML = [
+    { n:'4', l:'階近黑色階' },
+    { n:'1px', l:'描邊寬度' },
+    { n:'510', l:'標題字重' },
+    { n:'.16s', l:'動效時間' }
+  ].map(function (m) {
+    return M.Panel({ raw:true, className:'metric',
+      content:'<span class="metric__num mp-tnum">' + m.n + '</span>' +
+              '<span class="metric__label">' + m.l + '</span>' });
+  }).join('');
+
+  $('#codeBox').innerHTML = M.CodeBlock({
+    filename:'issues.ts', raw:true,
+    code:
+      '<span class="k">const</span> issues = <span class="k">await</span> <span class="f">client</span>.issues.<span class="f">list</span>({\n' +
+      '  team: <span class="s">"ENG"</span>,\n' +
+      '  state: <span class="s">"in_progress"</span>,\n' +
+      '  limit: <span class="n">50</span>,\n' +
+      '});\n\n' +
+      '<span class="c">// 每一筆都能直接掛上 webhook</span>\n' +
+      '<span class="f">issues</span>.<span class="f">forEach</span>((i) <span class="k">=></span> <span class="f">notify</span>(i.assignee, i.title));'
+  });
+
+  $('#ctaBox').innerHTML =
+    '<h2 class="ds-h2" style="margin-top:0">Ready when you are</h2>' +
+    '<p class="ds-muted" style="max-width:32rem;margin:0 auto var(--space-xl)">' +
+    'Free for small teams. No credit card required.</p>' +
+    '<div class="ds-row" style="justify-content:center">' +
+    M.Button({ label:'Sign up', variant:'primary' }) +
+    M.Button({ label:'Talk to sales' }) + '</div>';
+})();
+</script>
+</body>
+</html>

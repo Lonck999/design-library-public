@@ -1,0 +1,90 @@
+/* ==========================================================
+   Aurora Glass Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → spacing → typography
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/typography.css');
+@import url('./tokens/motion.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ==========================================================
+   ⚠ 底色漸層是整套系統的地基
+
+   沒有它，backdrop-filter 沒有東西可以折射，
+   所有玻璃元件都會變成一片模糊的灰白。
+   ========================================================== */
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  /* 兩層背景，順序不可調換：
+       第 1 層（上）＝ 暗紗，把最亮的橘停駐點壓到白字可讀
+       第 2 層（下）＝ 原站的三停駐點漸層（值完全照抄，沒有改動）
+
+     🔴 為什麼要暗紗：白字在 #F27121 橘上對比只有 2.93，不到 AA。
+        原站撐得住是因為它是工具站、畫面上幾乎沒有內文；
+        這份 bundle 要當通用系統用，就必須補這一層。
+        補的是「疊加層」而不是「改停駐點」—— 原站數字保持原樣。 */
+  background-color: var(--color-bg-flat);   /* 不支援漸層時的降級 */
+  background-image:
+    linear-gradient(var(--scrim-page), var(--scrim-page)),
+    var(--gradient-page);
+  background-attachment: fixed;             /* 捲動時漸層不動，玻璃滑過去才有折射感 */
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body { max-width: 100%; overflow-x: hidden; }
+
+/* 無障礙：跳至主要內容
+
+   🔴 這個元件是 KNOWN-ISSUES #「沉默失敗」的重災區，因為它平常在畫面外
+      （left: -9999px），目視截圖與人工瀏覽都看不到它 ——
+      只有鍵盤使用者按 Tab 才會出現。
+
+   兩個必做的事：
+
+   1. **基準態就要寫完整的底色與文字色。**
+      舊版基準態只有 position/left，文字色留在瀏覽器預設的連結藍 #0000EE，
+      底色透明 → 稽核量到的是「藍字配頁面漸層」，對比 2.06。
+      而它一 focus 就變成白底，兩種狀態的配色完全不同。
+
+   2. **底色用 --surface-solid 這個不透明值，不是只靠半透明白膜。**
+      白膜的真實顏色取決於底下是什麼；寫一個實色打底，
+      量到的與看到的才會是同一個東西。
+
+   → 現在基準態與 focus 態共用同一組色，量到什麼就是使用者看到什麼。 */
+.ds-skip {
+  position: absolute; left: -9999px;
+  background-color: var(--surface-solid);
+  background-image: linear-gradient(var(--glass-solid), var(--glass-solid));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-ink-inverse);
+  text-decoration: none;
+}
+.ds-skip:focus {
+  left: var(--space-md); top: var(--space-md); z-index: 99;
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+}
+
+/* 全域 focus：白色外框在彩色背景上最醒目 */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}

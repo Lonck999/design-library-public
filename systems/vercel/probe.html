@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="ink"><style>
+:root {
+  --color-primary: #171717;
+  --color-secondary: #4D4D4D;
+  --color-tertiary: #0070F7;
+  --color-neutral: #FFFFFF;
+  --color-ink: #171717;
+  --color-inkMuted: #4D4D4D;
+  --color-inkSubtle: #8F8F8F;
+  --color-surface: #FAFAFA;
+  --color-surfaceRaised: #F2F2F2;
+  --color-border: #EBEBEB;
+  --color-borderStrong: #C9C9C9;
+  --color-success: #107D32;
+  --color-warning: #A64F00;
+  --color-danger: #D60020;
+  --rounded-none: 0px;
+  --rounded-sm: 6px;
+  --rounded-pill: 9999px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-xxl: 40px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #FFFFFF;
+  color: #171717;
+  font-family: "Geist Sans", system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.43;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: "Geist Sans", system-ui, sans-serif; font-size: 4rem; font-weight: 400; line-height: 1.0; letter-spacing: -0.06em; }
+[data-typo="h2"] { font-family: "Geist Sans", system-ui, sans-serif; font-size: 3.5rem; font-weight: 450; line-height: 1.0; letter-spacing: -0.06em; }
+[data-typo="body-md"] { font-family: "Geist Sans", system-ui, sans-serif; font-size: 0.875rem; font-weight: 400; line-height: 1.43; }
+[data-typo="body-lg"] { font-family: "Geist Sans", system-ui, sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.5; }
+[data-typo="body-sm"] { font-family: "Geist Sans", system-ui, sans-serif; font-size: 0.75rem; font-weight: 400; line-height: 1.33; }
+[data-typo="ui-label"] { font-family: "Geist Sans", system-ui, sans-serif; font-size: 1rem; font-weight: 500; line-height: 1.5; }
+[data-typo="code"] { font-family: "Geist Mono", system-ui, sans-serif; font-size: 0.875rem; font-weight: 400; line-height: 1.43; }
+[data-comp="button-primary"] { background-color: #171717; color: #FAFAFA; border-radius: 9999px; padding: 12px; font-size: 1rem; font-family: "Geist Sans", system-ui, sans-serif; font-weight: 500; }
+[data-comp="button-primary-hover"] { background-color: #4D4D4D; color: #FAFAFA; }
+[data-comp="button-secondary"] { background-color: #FAFAFA; color: #171717; border-radius: 9999px; padding: 12px; font-size: 1rem; font-family: "Geist Sans", system-ui, sans-serif; font-weight: 500; }
+[data-comp="button-compact"] { background-color: #FAFAFA; color: #171717; border-radius: 6px; padding: 6px; }
+[data-comp="card"] { background-color: #FFFFFF; color: #171717; border-radius: 6px; padding: 16px; }
+[data-comp="input"] { background-color: #FAFAFA; color: #171717; border-radius: 6px; padding: 12px; }
+[data-comp="link"] { color: #4D4D4D; font-size: 0.875rem; font-family: "Geist Sans", system-ui, sans-serif; font-weight: 400; }
+[data-comp="link-hover"] { color: #171717; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+[data-comp="card"], .card {
+  background: #000000;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #2E2E2E;   /* 用 spread-only shadow 當描邊 */
+}
+[data-comp="input"]:hover {
+  box-shadow: 0 0 0 1px #454545;   /* hover 時描邊變亮，不變色 */
+}
+[data-comp="input"]:focus {
+  box-shadow: 0 0 0 1px #0071F6;   /* focus 才出現唯一的藍（--ds-blue-700，深色）*/
+  outline: none;
+}
+
+
+h1 { font-size: 64px; font-weight: 400; line-height: 1; letter-spacing: -0.06em; }
+h2 { font-size: 56px; font-weight: 450; line-height: 1; letter-spacing: -0.06em; }
+
+
+.btn-primary, [data-comp="button-primary"] {
+  background: #EDEDED;
+  color: #0A0A0A;
+  border: none;
+  border-radius: 9999px;
+  padding: 0 12px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color .15s cubic-bezier(.4,0,.2,1);
+}
+.btn-primary:hover, [data-comp="button-primary"]:hover {
+  background: #A0A0A0;             /* 只降亮度，不換色相（--ds-gray-900，深色）*/
+}
+.btn-secondary, [data-comp="button-secondary"] {
+  background: #0A0A0A;
+  color: #EDEDED;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 1px #2E2E2E;
+}
+.btn-secondary:hover { box-shadow: 0 0 0 1px #454545; }
+
+
+/* 1. 進場：位移只有 8px —— 這個系統的動態幅度極小 */
+@keyframes slideUpFadeIn {
+  0%   { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* 2. 淡入：從 0.3 而非 0 開始，避免內容「憑空出現」 */
+@keyframes soft-fade-in {
+  0%   { opacity: .3; }
+  100% { opacity: 1; }
+}
+
+/* 3. 載入指示：縮放而非跳動，配合延遲做出波浪 */
+@keyframes barPulse {
+  0%, 100% { transform: scaleY(1); }
+  50%      { transform: scaleY(.4); }
+}
+.bar:nth-child(1) { animation: barPulse .8s ease-in-out infinite; }
+.bar:nth-child(2) { animation: barPulse .8s ease-in-out .25s infinite; }
+.bar:nth-child(3) { animation: barPulse .8s ease-in-out .5s infinite; }
+
+/* 4. 跑馬燈：用 CSS 變數控制間隔，可無縫循環 */
+@keyframes marquee {
+  0%   { transform: translate(0); }
+  100% { transform: translateX(calc(-100% - var(--marquee-gap))); }
+}
+
+/* 5. Logo 輪播：一組 keyframes 靠延遲錯開多個元素 */
+@keyframes logo-carousel {
+  0%   { opacity: 0; }
+  3%   { opacity: 1; }
+  22%  { opacity: 1; }
+  25%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* 6. 光暈脈動 —— 全站唯一用到藍色的動態 */
+@keyframes blue-glow {
+  0%, 100% { box-shadow: 0 0 10px #52A8FF, 0 0 20px #EAF4FF; }
+  50%      { box-shadow: 0 0 30px #0072F5, 0 0 60px #52A8FF; }
+}
+
+
+@keyframes border-trail {
+  0%   { offset-distance: 0%; }
+  100% { offset-distance: 100%; }
+}
+
+.trail-wrap { position: relative; border-radius: 12px; overflow: hidden; }
+.trail-wrap::after {
+  content: '';
+  position: absolute;
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, transparent, #0072F5, transparent);
+  offset-path: rect(0 auto auto 0 round 12px);   /* 沿容器邊框 */
+  animation: border-trail 5s linear infinite;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+
+a, [data-comp="link"] { color: #A1A1A1; text-decoration: none; }
+a:hover, [data-comp="link"]:hover { color: #EDEDED; }
+
+
+/* 全站唯一的 transform：卡片內的圖片 hover 時放大一點點 */
+.card-link:hover .card-hero,
+[data-comp="card"]:hover img {
+  transform: scale(1.1);
+  transition: transform .3s cubic-bezier(.4,0,.2,1);
+}
+
+
+:root {
+  --color-bg:  #FAFAFA;
+  --color-ink: #171717;
+}
+
+.dark-theme {
+  --color-bg:  #000000;
+  --color-ink: #EDEDED;
+}
+
+
+:root, .light-theme, .dark .invert-theme, .dark-theme .invert-theme { … }  /* 淺色 */
+.dark, .dark-theme, .invert-theme { … }                                    /* 深色 */
+
+
+/* 第 1 層：遮罩。壓暗頁面其餘部分，但不吃點擊 */
+.nav-scrim {
+  position: fixed;
+  inset: 64px 0 0 0;              /* 從 header 下緣開始，不蓋住 header */
+  z-index: 74;
+  background: oklab(0 0 0 / 0.5);
+  pointer-events: none;           /* ⚠ 關鍵：滑鼠穿透，移開就自動關閉 */
+}
+
+/* 第 2 層：面板本體。滿版貼在 header 下方 */
+.nav-panel {
+  position: fixed;
+  top: 64px;
+  z-index: 75;                    /* 比遮罩高 1 */
+  width: 100%;
+  background: #000000;            /* 純黑，不是半透明 */
+  border-radius: 0;               /* ⚠ 零圓角：它是 header 的延伸 */
+  box-shadow: rgba(255, 255, 255, 0.13) 0px 1px 0px 0px;  /* 下緣 1px 亮線 */
+  visibility: hidden;
+}
+.nav-panel[data-open] { visibility: visible; }
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#171717"></i><b>primary</b><code>#171717</code></div>
+<div class="sw"><i style="background:#4D4D4D"></i><b>secondary</b><code>#4D4D4D</code></div>
+<div class="sw"><i style="background:#0070F7"></i><b>tertiary</b><code>#0070F7</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>neutral</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#171717"></i><b>ink</b><code>#171717</code></div>
+<div class="sw"><i style="background:#4D4D4D"></i><b>inkMuted</b><code>#4D4D4D</code></div>
+<div class="sw"><i style="background:#8F8F8F"></i><b>inkSubtle</b><code>#8F8F8F</code></div>
+<div class="sw"><i style="background:#FAFAFA"></i><b>surface</b><code>#FAFAFA</code></div>
+<div class="sw"><i style="background:#F2F2F2"></i><b>surfaceRaised</b><code>#F2F2F2</code></div>
+<div class="sw"><i style="background:#EBEBEB"></i><b>border</b><code>#EBEBEB</code></div>
+<div class="sw"><i style="background:#C9C9C9"></i><b>borderStrong</b><code>#C9C9C9</code></div>
+<div class="sw"><i style="background:#107D32"></i><b>success</b><code>#107D32</code></div>
+<div class="sw"><i style="background:#A64F00"></i><b>warning</b><code>#A64F00</code></div>
+<div class="sw"><i style="background:#D60020"></i><b>danger</b><code>#D60020</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body-md</span><span data-typo="body-md">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body-lg</span><span data-typo="body-lg">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body-sm</span><span data-typo="body-sm">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">ui-label</span><span data-typo="ui-label">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">code</span><span data-typo="code">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button-primary</span><span data-comp="button-primary" class="chip">button-primary</span></div>
+<div class="row"><span class="label">button-primary-hover</span><span data-comp="button-primary-hover" class="chip">button-primary-hover</span></div>
+<div class="row"><span class="label">button-secondary</span><span data-comp="button-secondary" class="chip">button-secondary</span></div>
+<div class="row"><span class="label">button-compact</span><span data-comp="button-compact" class="chip">button-compact</span></div>
+<div class="row"><span class="label">card</span><span data-comp="card" class="chip">card</span></div>
+<div class="row"><span class="label">input</span><span data-comp="input" class="chip">input</span></div>
+<div class="row"><span class="label">link</span><span data-comp="link" class="chip">link</span></div>
+<div class="row"><span class="label">link-hover</span><span data-comp="link-hover" class="chip">link-hover</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

@@ -1,0 +1,263 @@
+/* Relay Passage — 元件
+ *
+ * 來源：una.im 實測（captures/relay-passage/computed.json，擷取 2026-09-26）
+ *
+ * ⚠ 樣本很少，而且是查證過的少（G-7）：
+ *   sampleHealth = { buttons: 1, cards: 5, rawButtonHints: 1 }
+ *   實測全站可見互動元素只有 3 個（scripts/_una-sample-probe.mjs）：
+ *     - button.theme-toggle-btn   28×28，透明底、無邊框（是圖示不是按鈕）
+ *     - button（無 class）        12×2，「Name pronunciation」的觸發器
+ *     - a.sign-up-btn            301×40，唯一長得像按鈕的東西
+ *   🔴 「只有一顆按鈕」是這個站的事實，不是擷取失敗。
+ *      這是個人網站，主要互動是連結不是按鈕。
+ *      → 本 bundle 不憑空發明 primary/secondary/ghost 三階按鈕。
+ *        只做原站真的有的那一種，並註明其餘要自己補。
+ *
+ * 🔴 卡片是這一份的主角（5 張，其中 4 張是文章卡）。
+ *    實測 525×193、底色 --card-bg、**圓角 0、無邊框、無陰影、padding 0**。
+ *    ⚠ 它的「卡片感」完全來自底色與網格，不是來自框線或陰影。
+ *      加圓角或陰影會讓它變成別的東西。
+ */
+
+/* ==========================================================
+   文章卡 —— 跨頁接力的起點
+   ----------------------------------------------------------
+   實測結構（原站 .blog）：
+     display: grid
+     grid-template-columns: calc(3/2 * var(--blogFigSize)) 1fr
+     align-items: center
+     text-decoration: none
+     background-color: var(--blog-bg)
+
+   🔴 欄寬是算出來的不是寫死的：縮圖 3:2，所以欄寬 = 高 × 1.5。
+      改 --rp-fig-size 一個數字，整排縮圖與欄寬一起對齊。
+   ========================================================== */
+.rp-card {
+  display: grid;
+  grid-template-columns: calc(3 / 2 * var(--rp-fig-size)) 1fr;
+  align-items: center;
+  gap: var(--rp-space-sm);
+  text-decoration: none;
+  background-color: var(--rp-card-bg);
+  color: var(--rp-copy);
+  border-radius: var(--rp-radius-0);
+  /* 🔴 實測 padding: 0 —— 內距在子元素上，不在卡片上。
+   *   這讓縮圖可以貼齊卡片邊緣（滿版裁切），文字區才有內距。 */
+  padding: 0;
+}
+
+/* 🔴 卡片自己是容器查詢的對象所在容器 —— 見 layout.css 的 .rp-card-list。
+ *   卡片依「自己有多寬」換版，與視窗多寬無關。 */
+
+.rp-card-figure {
+  overflow: hidden;
+  /* 實測 `height: calc(100% - 2rem)` —— 縮圖比卡片矮 2rem，
+   * 上下各留 1rem，於是圖看起來是「嵌在」卡片裡而不是填滿。 */
+  height: calc(100% - var(--rp-space-lg));
+  margin: 0;
+}
+.rp-card-figure img {
+  inline-size: 100%;
+  block-size: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  /* 🔴 原站給每張縮圖上了同一組濾鏡，讓不同來源的圖看起來像一套：
+   *   sepia(.25) saturate(.75) hue-rotate(-10deg)
+   *   ⚠ 這是刻意的統一手法，不是修圖失誤。移除的話卡片列表會變雜。 */
+  filter: sepia(0.25) saturate(0.75) hue-rotate(-10deg);
+  transition: filter var(--rp-dur-nudge), transform var(--rp-dur-nudge);
+}
+
+/* 🔴 原站的互動狀態寫在 `:focus` 而不是 `:hover`：
+ *     .blog:focus img { filter: none; transform: scale(1.1) }
+ *   本 bundle **兩個都寫**，並說明為什麼：
+ *   只有 :focus 的話，滑鼠使用者完全看不到回饋；
+ *   只有 :hover 的話，鍵盤使用者看不到。原站漏了前者。
+ *   ⚠ 這是修正不是照抄 —— 所以標出來。 */
+.rp-card:hover .rp-card-figure img,
+.rp-card:focus-visible .rp-card-figure img {
+  filter: none;
+  transform: scale(1.1);
+}
+
+.rp-card-body {
+  padding: var(--rp-space-sm);
+  min-inline-size: 0;   /* 🔴 沒有這行，grid 子項不會讓文字省略號生效 */
+}
+
+/* 標題：實測 -webkit-line-clamp: 2（兩行截斷） */
+.rp-card-headline {
+  font-family: var(--rp-font-subhead);
+  font-size: var(--rp-text-h3);
+  line-height: var(--rp-lh-subhead);
+  margin: 0 0 var(--rp-space-2xs);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 摘要：實測等寬字、90%、三行截斷（容器 550px 以下變兩行、450px 以下四行） */
+.rp-card-summary {
+  font-family: var(--rp-font-code);
+  font-size: var(--rp-text-small);
+  line-height: var(--rp-lh-body);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 日期：實測 `font-family: var(--fontHeader); display: block` */
+.rp-card-date {
+  display: block;
+  font-family: var(--rp-font-header);
+  font-size: var(--rp-text-small);
+  color: var(--rp-subcopy);
+  margin-bottom: var(--rp-space-2xs);
+}
+
+/* ==========================================================
+   按鈕 —— 只有一種，因為原站只有一種
+   ----------------------------------------------------------
+   實測 a.sign-up-btn：301×40、底 #2f3834（--paint-gunmetal）、
+   字 #f8f8f2、border 0、radius 0、padding 8px、
+   transition: color 0.2s（🔴 只過渡顏色，不動位置）。
+   對比實測 11.35（深底白字）。
+   ========================================================== */
+.rp-button {
+  display: inline-block;
+  background-color: var(--rp-paint-gunmetal);
+  color: var(--rp-paint-offwhite);
+  border: 0;
+  border-radius: var(--rp-radius-0);
+  padding: var(--rp-space-xs);
+  font-family: var(--rp-font-code);
+  font-size: 1rem;
+  font-weight: var(--rp-weight-body);
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  /* 🔴 實測只有 `color 0.2s` —— 這個站的按鈕不會動、不會變底色，
+   *   只有文字顏色淡一下。與 transit-sequence 的「被壓扁」完全相反。 */
+  transition: color var(--rp-dur-tint);
+}
+.rp-button:hover,
+.rp-button:focus-visible {
+  color: var(--rp-paint-khaki);
+}
+
+/* ⚠ 原站沒有 secondary / ghost / danger 按鈕。
+ *   需要的話自己補，但**不要假裝它來自這個站**。 */
+
+/* ==========================================================
+   搜尋框 —— 唯一的 pill
+   ----------------------------------------------------------
+   實測：`width: clamp(10ch, 100%, 20ch)`、1px 實線、圓角 100px。
+   🔴 寬度用 ch：它要容納的是文字，所以尺標是字元寬不是 px。
+   ========================================================== */
+.rp-search {
+  inline-size: clamp(10ch, 100%, 20ch);
+  border: 1px solid var(--rp-search-outline);
+  border-radius: var(--rp-radius-pill);
+  padding: var(--rp-space-2xs) var(--rp-space-xs);
+  background: var(--rp-page-bg);
+  color: var(--rp-copy);
+  font-family: var(--rp-font-code);
+  font-size: var(--rp-text-body);
+}
+.rp-search::placeholder {
+  color: var(--rp-search-placeholder);
+  opacity: 1;   /* 🔴 Firefox 預設 placeholder opacity 0.54，會讓對比掉 */
+}
+.rp-search:focus-visible {
+  outline: 2px solid var(--rp-search-outline);
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   導覽連結 —— 底線由 scaleX 長出來
+   ----------------------------------------------------------
+   實測原站 nav a::before：
+     background: var(--nav-hover-bg); transform: scaleX(0);
+     transform-origin: <左>; transition 0.25s
+   hover/focus 時 scaleX(1)。
+   🔴 它是一條**長出來的**底線，不是淡入的底線 ——
+      所以 transform-origin 決定它從哪一端長。
+   ========================================================== */
+.rp-nav {
+  display: flex;
+  gap: var(--rp-space-sm);
+}
+.rp-nav a {
+  position: relative;
+  font-family: var(--rp-font-code);
+  font-size: var(--rp-text-body);
+  color: var(--rp-copy);
+  text-decoration: none;
+  padding: 2px 4px;
+}
+.rp-nav a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--rp-nav-hover-bg);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--rp-dur-nudge) var(--rp-ease-out);
+}
+.rp-nav a:hover::before,
+.rp-nav a:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* ==========================================================
+   標籤
+   實測 --tag-bg / --tag-color 一組。對比 5.70~7.92（見 _rp-contrast.py）。
+   ========================================================== */
+.rp-tag {
+  display: inline-block;
+  background: var(--rp-tag-bg);
+  color: var(--rp-tag-color);
+  font-family: var(--rp-font-code);
+  font-size: var(--rp-text-small);
+  padding: 2px var(--rp-space-xs);
+  border-radius: var(--rp-radius-0);
+  text-decoration: none;
+}
+
+/* ==========================================================
+   程式碼區塊
+   🔴 原站的 --code-color 在淺色主題下已由 --forest 調成
+      --paint-forest-aa（見 tokens/colors.css 的 ①）。
+   ========================================================== */
+.rp-code {
+  font-family: var(--rp-font-code);
+  color: var(--rp-code-color);
+  border: 1px solid var(--rp-code-border);
+  padding: var(--rp-space-sm);
+  border-radius: var(--rp-radius-0);
+  overflow-x: auto;
+}
+
+/* ==========================================================
+   厚邊框區塊（原站 .events / .newsletter）
+   實測 10px solid 與 4px double 兩種。
+   ⚠ 4px double 只畫出兩條 1px 線加間隙 —— 是刻意的細節，不是壞掉。
+   ========================================================== */
+.rp-panel-thick {
+  border: var(--rp-border-thick) solid var(--rp-card-border);
+  padding: var(--rp-space-md);
+  background: var(--rp-card-bg);
+}
+.rp-panel-double {
+  border: var(--rp-border-double) double var(--rp-card-border);
+  padding: var(--rp-space-md);
+  background: transparent;
+}

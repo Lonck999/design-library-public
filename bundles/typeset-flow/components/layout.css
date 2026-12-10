@@ -1,0 +1,250 @@
+/* ============================================================
+   Typeset Flow — 版面層
+   正文流、側註、多欄、版心
+
+   🔴 本檔的設計原則：**版面由正文的行長決定，不由視窗寬度決定。**
+
+   其他 bundle 的版面是「容器 → 格線 → 內容」。
+   這一份是「內容的行長 → 版心 → 其餘欄位分配剩下的空間」。
+   所以 --tf-measure（70ch）是唯一的錨點，側註欄、版心、
+   多欄全部從它推導。
+
+   ⚠️ 與 grid-composed（具名格線）和 fluid-intrinsic（容器查詢）
+   的差別：那兩類問的是「元素怎麼落位」，這一類問的是
+   「一行放幾個字最好讀，其他東西繞著它排」。
+   ============================================================ */
+
+/* ---- 版心：以行長為錨點 ---- */
+.tf-page {
+  max-width: var(--tf-container);
+  margin-inline: auto;
+  padding-inline: var(--tf-space-s);
+}
+
+/* 🔴 正文容器：寬度由 ch 決定，不是 % 也不是 px。
+   ch = 「0」字元的寬度，所以換字型、換字級，行長的**字數**不變。 */
+.tf-prose {
+  max-width: var(--tf-measure);
+  margin-inline: auto;
+}
+
+/* ============================================================
+   🔴 側註（sidenote）—— 本 bundle 的版面識別度
+
+   原站用 float 把 #TOC 和 .side-box 推到版心外側。
+   為什麼是 float 而不是 grid：**float 會讓正文繞著它流**，
+   grid 不會。側註的重點就是「正文在它旁邊繼續流」。
+
+   這是 float 在 2026 年少數仍然不可替代的用途 ——
+   庫裡 43 個 bundle 只有 3 處 float 宣告，而原站有 699 處。
+   ============================================================ */
+
+.tf-sidenote {
+  float: right;
+  clear: right;
+  width: var(--tf-side-width);
+  margin: var(--tf-lead-tight) calc(-1 * (var(--tf-side-width) + var(--tf-side-gap)))
+          var(--tf-lead-block) var(--tf-side-gap);
+  font-family: var(--tf-font-sans);
+  font-size: var(--tf-size-small);
+  line-height: 1.45;
+  color: var(--tf-sidenote-ink);
+  border-top: var(--tf-rule-width) solid var(--tf-sidenote-rule);
+  padding-top: var(--tf-space-3xs);
+  /* 側註的數字用等寬，因為它常是年份、頁碼、引用編號 */
+  font-variant-numeric: var(--tf-numerals-tabular);
+}
+
+.tf-sidenote--left {
+  float: left;
+  clear: left;
+  margin-inline: calc(-1 * (var(--tf-side-width) + var(--tf-side-gap))) var(--tf-side-gap);
+}
+
+/* ⚠️ 版心放不下側註時，退回正文內的區塊 ——
+   這是內容驅動的斷點，不是裝置斷點。
+   門檻＝版心 + 兩側側註欄 + 間距。 */
+@media (max-width: 1180px) {
+  .tf-sidenote,
+  .tf-sidenote--left {
+    float: none;
+    width: auto;
+    margin-inline: 0;
+    border-left: 3px solid var(--tf-rule);
+    border-top: none;
+    padding: 0 0 0 var(--tf-space-xs);
+  }
+}
+
+/* ---- 浮動圖片 / 圖表（正文繞流）---- */
+.tf-float-right {
+  float: right;
+  clear: right;
+  max-width: 45%;
+  margin: var(--tf-lead-tight) 0 var(--tf-lead-block) var(--tf-side-gap);
+}
+
+.tf-float-left {
+  float: left;
+  clear: left;
+  max-width: 45%;
+  margin: var(--tf-lead-tight) var(--tf-side-gap) var(--tf-lead-block) 0;
+}
+
+.tf-float-right > figcaption,
+.tf-float-left > figcaption,
+figure > figcaption {
+  font-family: var(--tf-font-sans);
+  font-size: var(--tf-size-small);
+  line-height: 1.4;
+  margin-top: var(--tf-space-3xs);
+  color: var(--tf-sidenote-ink);
+}
+
+/* 圖說裡的強調用小型大寫（原站 figcaption strong） */
+figcaption strong {
+  font-variant-caps: var(--tf-caps-small);
+  font-weight: var(--tf-weight-semibold);
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   多欄：用在清單與索引，不用在正文
+
+   🔴 判準：**多欄只適合「每一項都很短且可獨立閱讀」的內容。**
+   正文分欄會強迫讀者上下掃視，在網頁上（不像紙本可以看到整頁）
+   體驗是壞的。原站只把 column-count 用在 #TOC > ul 和索引清單，
+   正文從來沒有分欄 —— 那是有意識的選擇，照抄。
+   ============================================================ */
+
+.tf-columns {
+  column-count: 2;
+  column-gap: var(--tf-space-l);
+}
+
+.tf-columns > * {
+  /* 防止一項被切斷在兩欄之間 */
+  break-inside: avoid;
+}
+
+.tf-columns--3 { column-count: 3; }
+
+.tf-columns--rule {
+  column-rule: var(--tf-rule-width) solid var(--tf-rule);
+}
+
+/* 欄數隨可用寬度收斂（內容驅動：每欄至少要放得下 30ch） */
+@media (max-width: 900px) {
+  .tf-columns,
+  .tf-columns--3 { column-count: 2; }
+}
+
+@media (max-width: 649px) {
+  .tf-columns,
+  .tf-columns--3 { column-count: 1; }
+}
+
+/* ============================================================
+   目錄（TOC）—— 原站把它 float 在版心左側並分兩欄
+   ============================================================ */
+
+.tf-toc {
+  float: left;
+  clear: left;
+  width: var(--tf-side-width);
+  margin: 0 var(--tf-side-gap) var(--tf-lead-block)
+          calc(-1 * (var(--tf-side-width) + var(--tf-side-gap)));
+  padding: var(--tf-space-xs);
+  background: var(--tf-paper-tinted);
+  border: var(--tf-rule-width) solid var(--tf-rule);
+  font-family: var(--tf-font-sans);
+  font-size: var(--tf-size-small);
+}
+
+.tf-toc > ul {
+  column-count: 1;
+  column-gap: var(--tf-space-2xs);
+  margin: 0;
+  padding-left: 1.2em;
+  list-style: none;
+  counter-reset: tf-toc;
+}
+
+.tf-toc li {
+  counter-increment: tf-toc;
+  margin-bottom: 0.3em;
+  break-inside: avoid;
+}
+
+/* 🔴 TOC 的編號用等寬數字 —— 原站 .TOC ul > li::before 就是這樣。
+   這樣 1. / 10. / 100. 的文字起點才會對齊。 */
+.tf-toc li::before {
+  content: counter(tf-toc) '. ';
+  font-variant-numeric: var(--tf-numerals-tabular);
+  color: var(--tf-sidenote-ink);
+}
+
+@media (max-width: 1180px) {
+  .tf-toc {
+    float: none;
+    width: auto;
+    margin-inline: 0;
+  }
+  .tf-toc > ul { column-count: 2; }
+}
+
+@media (max-width: 649px) {
+  .tf-toc > ul { column-count: 1; }
+}
+
+/* ---- 清除浮動 ---- */
+.tf-clear::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+/* ============================================================
+   列印樣式
+
+   ⚠️ 這一節不是裝飾。一個講印刷排版的系統，列印出來必須是對的 ——
+   原站有 3 處 @page 宣告，庫裡 0 處。
+   ============================================================ */
+
+@page {
+  margin: 2cm 2.2cm;
+}
+
+@media print {
+  :root {
+    --tf-measure: none;
+    --tf-size-body: 11pt;
+  }
+
+  .tf-page,
+  .tf-prose {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  /* 側註在紙上回到它本來的位置：頁緣 */
+  .tf-sidenote,
+  .tf-sidenote--left {
+    float: right;
+    width: 30%;
+    font-size: 9pt;
+  }
+
+  .tf-toc { break-after: page; }
+
+  /* 連結印出 URL —— 紙上點不了 */
+  .tf-prose a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    font-family: var(--tf-font-mono);
+    word-break: break-all;
+  }
+
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, blockquote, pre, table { break-inside: avoid; }
+}

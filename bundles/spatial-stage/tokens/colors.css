@@ -1,0 +1,46 @@
+/* Spatial Stage — 色彩 token
+ *
+ * 來源：cssbattle.dev 實測（captures/cssbattle/computed.json）
+ * theme-modes.json 實測 dualTheme: false → 原站只有深色，本 bundle 不造假淺色。
+ *
+ * 🔴 對比數字是量到的，不是估的（contrastOnPageBg，底色 #07080B）：
+ *    #FFFFFF 20.03 / #FEE333 15.50 / #CBD1E1 13.11 / #6B7B8E 4.62
+ *    #0060CA 3.36、#323F4A 1.86 → 這兩個只能當「底色」，不可當文字色。
+ */
+:root {
+  /* 舞台：深度是靠這三階底色拉開的，不是靠陰影 */
+  --ss-stage:        #07080B;  /* 最遠：頁面底 */
+  --ss-surface:      #181D23;  /* 中景：卡片底 */
+  --ss-surface-lift: #252E36;  /* 近景：抬起的卡片 */
+  --ss-edge:         #27313A;  /* 2px 邊框（實測 border: 2px solid rgb(39,49,58)）*/
+  --ss-edge-deep:    #111217;  /* 3px 內凹邊框 */
+
+  /* 墨水 */
+  --ss-ink:          #CBD1E1;  /* 正文 13.11 ✓AAA */
+  --ss-ink-strong:   #FFFFFF;  /* 標題 20.03 ✓AAA */
+
+  /* 🔴 次要文字用 #91A7BE 而不是 #6B7B8E —— 兩個都是原站第一方
+   * （--clr-text-lightest / --clr-text-lightest-final），但差別在於
+   * 它們站在哪個底色上：
+   *            stage    surface   lift
+   *   #6B7B8E   4.62      3.91     3.18   ← 只有頁面底色勉強達標
+   *   #91A7BE   8.08      6.84     5.57   ← 三階底色上全部 ✓AA
+   * 本系統的次要文字（.ss-label）大量出現在卡片與抬起的卡片上，
+   * 用 #6B7B8E 會在那兩層掉到 3.91 / 3.18（audit-render 2026-09-23 實測）。
+   * 深度靠三階底色拉開的系統，文字色就必須對「最亮的那一階」達標。 */
+  --ss-ink-mute:     #91A7BE;  /* 次要 5.57~8.08 ✓AA */
+  --ss-ink-faint:    #6B7B8E;  /* 🔴 僅限直接放在 --ss-stage 上（4.62）*/
+
+  /* 強調：黃是主場，藍是次要動作 */
+  --ss-accent:       #FEE333;  /* 15.50 ✓AAA，亦用作按鈕底（配深色字）*/
+  --ss-accent-ink:   #07080B;  /* 黃底上的字 → 15.50 */
+  --ss-action:       #0060CA;  /* 3.36 → 只當底色，配白字 5.96 ✓AA */
+  --ss-action-ink:   #FFFFFF;
+  --ss-neutral-btn:  #323F4A;  /* 1.86 → 只當底色，配白字 10.77 ✓AAA */
+
+  /* 玻璃層（實測 backdrop-filter: blur(20px) ＋ 94.5deg 漸層）*/
+  --ss-glass: linear-gradient(94.5deg,
+                rgba(29, 35, 43, 0.75) 0.19%,
+                rgba(24, 29, 35, 0.56) 100%);
+  --ss-glass-blur: blur(20px);
+}

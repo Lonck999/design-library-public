@@ -1,0 +1,167 @@
+/* ══════════════════════════════════════════════════════════════
+   Agent Reel — 尺標
+   拆解自 utilitybend.com，擷取 2026-10-02
+
+   ⚠ extract 報 `間距基數 4px（信心 0.87，樣本 11）尺標 [3,4,8,12,16,24,28,32,48,64]`。
+     查證後：原站的 `--s-spacing-1..8` 實測讀出來是
+     **4 / 8 / 12 / 16 / 24 / 32 / 48 / 64** —— 與 extract 完全對上。
+     🔴 所以這裡直接用原站的尺標，不用推測的階。
+     ⚠ extract 多出來的 3 與 28 不是尺標的一階：
+       3px 是 --p-radius-xs（圓角），28px 是按鈕的 padding 合成值。
+       不假裝它們是間距階（G-7：量到的才寫實測）。
+
+   🔴 圓角是本份最容易做錯的一格 —— 見本檔末尾的「形狀語言」區。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ---------- 間距（原站 --s-spacing-1..8 的實測值）---------- */
+  --ar-space-3xs: 4px;
+  --ar-space-2xs: 8px;
+  --ar-space-xs:  12px;
+  --ar-space-s:   16px;
+  --ar-space-m:   24px;
+  --ar-space-l:   32px;
+  --ar-space-xl:  48px;
+  --ar-space-2xl: 64px;
+
+  /* ---------- 版心 ----------
+     實測 containerMaxWidth 1312px、measure 752px。
+     ⚠ 1312 = 1440 − 2×64，是「視窗減兩側 2xl」而不是一個獨立的數字。 */
+  --ar-container: 1312px;
+  --ar-measure:   68ch;
+  --ar-gutter:    var(--ar-space-s);
+
+  /* ---------- 字級（實測 computed）----------
+     🔴 h1 不用 draft 報的 18.4px：首頁的 <h1> 是 logo 的
+        視覺隱藏文字（lineHeightRatio 2.17 是指紋），
+        真正的視覺標題是 .home-hero h2 的 32px / Young Serif。
+     ⚠ 正文 21px（實測 20.96）比多數系統大，那是原站的刻意選擇。 */
+  --ar-text-2xs: 13px;
+  --ar-text-xs:  15px;   /* 按鈕 */
+  --ar-text-s:   17px;
+  --ar-text-m:   21px;   /* 正文 */
+  --ar-text-l:   24px;   /* h3 */
+  --ar-text-xl:  32px;   /* h1 / h2 */
+
+  --ar-lh-tight: 1.25;   /* 標題 */
+  --ar-lh-snug:  1.33;
+  --ar-lh-body:  1.63;   /* 正文（實測 34.08 / 20.96） */
+
+  /* ---------- 動態 ----------
+     實測原站三階，全部有名字（--s-transition-duration-*）。
+     🔴 這三個值要跟「六個機制」一起看：
+        fast  = 錨定膠囊／高亮條的移動（②③）—— 要跟得上指標
+        依預設 = 控件與邊框的顏色變化（①）
+        slow  = 展開高度與邊緣遮罩（④⑤）—— 那是版面變化，要慢 */
+  --ar-dur-fast: .2s;
+  --ar-dur:      .25s;
+  --ar-dur-slow: .35s;
+  --ar-ease:     ease;
+
+  /* ---------- 捲動控件的尺寸（機制 ①）----------
+     實測 ::scroll-button 的 inline-size = 40px、aspect-ratio = 1。
+     ⚠ 兩顆按鈕的間隔是 48px（40 + 8），寫在 translate 的計算裡。 */
+  --ar-control-size: 40px;
+  --ar-control-gap:  var(--ar-space-xs);
+  --ar-control-step: 48px;   /* = control-size + 8，第二顆往左推的距離 */
+  --ar-control-icon: 14px;
+
+  /* 邊緣漸層遮罩的厚度（機制 ⑤，實測 block-size: 24px） */
+  --ar-fade: 24px;
+
+  /* 目錄高亮條的粗細（機制 ③，原站 --s-accent-weight） */
+  --ar-accent-weight: 3px;
+
+  /* ---------- 陰影 ----------
+     🔴 `light-dark()` **只能放在 <color> 位置，不能包整條 box-shadow 值**。
+        實測（node scripts/_ar-lightdark-2026-10-02.mjs）：
+          CSS.supports('box-shadow','light-dark(0 1px 3px #000, 0 1px 3px #fff)')  → false
+          CSS.supports('box-shadow','0 1px 3px light-dark(#000, #fff)')            → true
+          包整條的 computed = **none**（整個宣告無效）
+     ⚠ 這個 bug 完全靜默：CSS 無效宣告不報錯，而 colors.css 裡
+       用 light-dark() 的地方全是純 <color>（那些是對的）——
+       「colors.css 能用」不構成「shadow 也能用」的證據。
+       我第一版就是這樣推論的，verify.mjs 報「box-shadow 有寫但沒生效」才抓到。
+     ✅ 原站（與 chriscoyier）的寫法就是只包顏色：
+          box-shadow: light-dark(rgba(0,0,0,.07), rgba(0,0,0,.28)) 0 3px 2.7px 0;
+
+     ⚠ 顏色是「暖色半透明」不是純黑（#3A342A + alpha），
+       在淺色底上才不會發灰。深色那一套改用純黑高透明度。
+     ⚠ 幾何（offset / blur / spread）兩種模式**相同** ——
+       只有顏色換。那也是本份的立場：模式只該改顏色不該改版面。 */
+  --ar-shadow-subtle:   0 1px 3px light-dark(#3A342A0A, #00000026);
+  --ar-shadow-medium:   0 2px 8px  light-dark(#3A342A0F, #00000033),
+                        0 4px 16px light-dark(#3A342A0A, #0000001F);
+  --ar-shadow-elevated: 0 4px 12px light-dark(#3A342A14, #00000040),
+                        0 8px 32px light-dark(#3A342A0F, #0000002E);
+  --ar-shadow-stuck:    0 2px 12px light-dark(#3A342A1A, #0000004D),
+                        0 4px 24px light-dark(#3A342A0F, #00000033);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   🔴 形狀語言：**缺一角**
+   ══════════════════════════════════════════════════════════════
+   這是本份最容易做錯的一格，而做錯了不會有任何錯誤訊息 ——
+   只會得到一個「配色對但完全沒有那個味道」的東西。
+
+   原站的圓角 token 長這樣（實測讀出來的字面值）：
+
+     --s-radius-btn:         100vw 100vw 100vw 0
+     --s-radius-card:        22px  22px  22px  4px
+     --s-radius-card-mirror: 4px   22px  22px  22px
+     --s-radius-badge:       14px  14px  14px  4px
+     --s-radius-code:        14px  14px  14px  3px
+
+   🔴 **它不是「圓角多大」，是「缺哪一角」。**
+      四個值永遠有一個特別小，而且位置會換（card 是右下、mirror 是左上）。
+
+   ⚠ extract 把它攤平成 `steps: [0,6,10,12,16,28,40]` 並報 `hasPill: true`。
+     照那組數字做會得到**四角都圓**的按鈕 —— 完全不是這個站。
+     🔴 這就是「token 對但味道不見了」的典型：
+        單值半徑是對的（22 確實是 2xl），但**四角不同**這件事在攤平時丟掉了。
+
+   所以這裡把兩層分開：
+     --ar-radius-*       單值階（verify.mjs 比對用，必須存在）
+     --ar-shape-*        四角寫法（識別度所在，元件實際用的是這組）
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ---------- 單值階（原站 --p-radius-*，實測）---------- */
+  --ar-radius-0:    0px;
+  --ar-radius-xs:   3px;
+  --ar-radius-sm:   4px;
+  --ar-radius-md:   10px;
+  --ar-radius-lg:   14px;
+  --ar-radius-xl:   16px;
+  --ar-radius-2xl:  22px;
+  --ar-radius-3xl:  24px;
+  --ar-radius-pill: 100vw;
+
+  /* ---------- 🔴 形狀（識別度所在）----------
+     ⚠ border-radius 的四個值順序是 **TL TR BR BL**。
+       🔴 我第一版在文件裡把卡片寫成「缺右下」—— 那是錯的，
+          第四個值是 BL（左下）。抓到它的是 _ar-claims 的形狀斷言。 */
+  /* 按鈕：三圓一方，缺**左下** */
+  --ar-shape-btn:    var(--ar-radius-pill) var(--ar-radius-pill)
+                     var(--ar-radius-pill) 0;
+  /* 卡片：缺**左下** */
+  --ar-shape-card:   var(--ar-radius-2xl) var(--ar-radius-2xl)
+                     var(--ar-radius-2xl) var(--ar-radius-sm);
+  /* 鏡像卡片：缺**左上** —— 與卡片相反，成對出現時看起來像一組 */
+  --ar-shape-mirror: var(--ar-radius-sm) var(--ar-radius-2xl)
+                     var(--ar-radius-2xl) var(--ar-radius-2xl);
+  --ar-shape-badge:  var(--ar-radius-lg) var(--ar-radius-lg)
+                     var(--ar-radius-lg) var(--ar-radius-sm);
+  --ar-shape-code:   var(--ar-radius-lg) var(--ar-radius-lg)
+                     var(--ar-radius-lg) var(--ar-radius-xs);
+  --ar-shape-surface: var(--ar-radius-3xl);
+}
+
+/* ⚠ corner-shape 是原站的漸進增強層，本份保留但**不依賴**它。
+     原站的做法是：支援 corner-shape 時把整組 --p-radius-* 換成
+     較小的數值（xs 3 / sm 4 / md 10 / lg 14 / xl 16 / 2xl 22 / 3xl 24），
+     因為 squircle 的視覺曲率比正圓大，同樣的半徑會看起來更圓。
+   🔴 不支援時拿到的是正常圓角，不是壞掉的形狀 —— 那是重點。 */
+@supports (corner-shape: squircle) {
+  :root { --ar-corner: squircle; }
+}

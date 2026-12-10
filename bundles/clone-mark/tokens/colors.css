@@ -1,0 +1,48 @@
+/* ══════════════════════════════════════════════════════════════
+   Clone Mark — 色彩
+   數值來源：captures/polypane/styles.css ＋ _cm-live-2026-11-05.mjs 線上 computed（390／1440）
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  /* 底與字（body computed：rgb(247,250,255)／rgb(51,51,56)；h1 rgb(10,21,48)）*/
+  --cm-bg: #F7FAFF;
+  --cm-surface: #FBFBFB;          /* testimonial 卡片 */
+  --cm-surface-dark: #353447;     /* 產品 demo 深色面板（capture backgrounds 權重第一）*/
+  --cm-surface-green: #E9F3F1;    /* rgba(103,178,111,.1) 疊在 bg：Full Changelog、選中分頁 */
+  --cm-ink: #333338;
+  --cm-heading: #0A1530;
+  --cm-muted: #506478;            /* Watch video 鈕的字與框，5.84:1 */
+  --cm-stroke: rgba(0, 10, 20, .2);
+
+  /* 連結：原站 .link-like, a —— 底線不是 text-decoration，是一條 2px 高的背景 */
+  --cm-link-mark: rgba(16, 175, 220, .25);   /* 逐字 */
+  --cm-link-ink: inherit;                     /* 原站 color: inherit */
+
+  /* 品牌兩色（logo 綠、藍；punchout 漸層字的起訖）*/
+  --cm-green: rgb(103, 178, 111);
+  --cm-blue: rgb(60, 176, 255);
+  --cm-teal: rgb(44, 130, 173);
+  --cm-gold-a: rgb(231, 185, 88);
+  --cm-gold-b: rgb(184, 147, 72);
+
+  /* 品牌色當「字」用時的可讀版
+     🔴 原站漸層字的停點在淺底上連大字 3:1 都不到：綠 2.46、藍 2.27、金 1.75（_cm-claims ⑧ 實算）。
+        ⇒ 亮色停點只留給非文字裝飾（.cm-flow 的帶子、色票）；漸層字在淺底一律用下面這組 ≥4.5 的停點。 */
+  --cm-blue-text: #0079B1;        /* 原站 border/button-text 實測，4.59:1 on bg */
+  --cm-green-text: #008300;       /* 原站 Full Changelog，4.73:1 on bg */
+  --cm-gold-text-a: #966900;      /* 4.65:1 —— 原站 rgb(231,185,88) 壓明度、色相不動 */
+  --cm-gold-text-b: #8A6414;      /* 5.13:1 —— 原站 rgb(184,147,72) 同上 */
+  --cm-teal-text: #1F6E92;        /* 5.42:1 —— 原站 rgb(44,130,173) 4.09 壓一階 */
+
+  /* 主要 CTA：原站 CTA-small 深墨藍實心膠囊 */
+  --cm-cta-bg: #0A1530;
+  --cm-cta-ink: #FFFFFF;
+
+  /* 螢光筆（mark）：原站沒有 —— 用連結的同一個青色，濃度提高到能當底 */
+  --cm-mark: rgba(16, 175, 220, .25);
+  --cm-mark-strong: rgba(16, 175, 220, .4);
+
+  /* inline code：原站 code { background: rgba(0,17,85,.067) } 那一組 */
+  --cm-code-bg: rgba(0, 17, 85, .067);
+
+  --cm-focus: #1E90FF;            /* 原站 a:focus { border-color: rgb(30,144,255) } */
+}

@@ -1,0 +1,131 @@
+/* ==========================================================
+   Fluid Measure Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+
+   拆解自 piccalil.li，風格分類：fluid-intrinsic
+   擷取於 2026-09-08
+
+   ⚠ import 順序不可調換：
+     colors → scale → components → layout
+     （components 用到 colors 的語意別名與 scale 的階值；
+       layout 用到 scale 的 --fm-gutter / --fm-measure / --fm-grid-min）
+
+   🔴 本 bundle 帶 .no-webfonts 標記：
+   原站用 Moderat / Rosart（商業授權字型），不得內嵌散布，
+   已改為等價的系統字體堆疊。audit-fonts.mjs 不得補 web font，
+   也不得改寫字體堆疊。
+   ========================================================== */
+
+@import url('./tokens/colors.css');
+@import url('./tokens/scale.css');
+@import url('./components/components.css');
+@import url('./components/layout.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  /* 讓錨點捲動不被固定元素蓋住，同時尊重減少動態偏好 */
+  scroll-padding-block-start: var(--fm-space-l);
+}
+
+body {
+  max-inline-size: 100%;
+  margin: 0;
+  background-color: var(--fm-bg);
+  color: var(--fm-ink);
+  font-family: var(--fm-font-body);
+  font-size: var(--fm-step-0);
+  line-height: var(--fm-leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 基礎元素（G-18：不要只掃元件清單）---------- */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--fm-font-display);
+  font-weight: 700;
+  line-height: var(--fm-leading-tight);
+  letter-spacing: var(--fm-tracking-tight);
+  text-wrap: balance;
+  margin-block: 0;
+}
+h1 { font-size: var(--fm-step-7); line-height: var(--fm-leading-flat); }
+h2 { font-size: var(--fm-step-6); }
+h3 { font-size: var(--fm-step-4); }
+h4 { font-size: var(--fm-step-2); }
+h5 { font-size: var(--fm-step-1); }
+h6 { font-size: var(--fm-step-0); }
+
+p { margin-block: 0; text-wrap: pretty; }
+
+/* 連結：原站用顏色＋底線，底線偏移讓襯線字不被切到 */
+a {
+  color: var(--fm-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible {
+  outline: 2px solid var(--fm-focus);
+  outline-offset: 2px;
+}
+
+code, kbd, samp, pre {
+  font-family: var(--fm-font-mono);
+  font-size: var(--fm-step--1);
+}
+code { color: var(--fm-code-ink); }
+pre {
+  overflow-x: auto;
+  padding: var(--fm-space-m);
+  background-color: var(--fm-surface);
+  border-radius: var(--fm-radius);
+}
+pre code { color: var(--fm-ink); }
+
+blockquote {
+  margin-inline: 0;
+  padding-inline-start: var(--fm-space-m);
+  border-inline-start: 2px solid var(--fm-primary);
+  font-size: var(--fm-step-1);
+}
+
+hr {
+  border: 0;
+  border-block-start: var(--fm-border-width) solid var(--fm-border);
+  margin-block: var(--fm-space-xl);
+}
+
+ul, ol { padding-inline-start: var(--fm-space-l); margin-block: 0; }
+li::marker { color: var(--fm-ink-subtle); }
+
+img, picture, svg, video { max-inline-size: 100%; block-size: auto; display: block; }
+
+table { border-collapse: collapse; inline-size: 100%; }
+th, td {
+  padding: var(--fm-space-2xs) var(--fm-space-s);
+  border-block-end: var(--fm-border-width) solid var(--fm-border);
+  text-align: start;
+}
+
+mark {
+  background-color: var(--fm-primary);
+  color: var(--fm-on-primary);
+}
+
+::selection {
+  background-color: var(--fm-primary);
+  color: var(--fm-on-primary);
+}
+
+/* 唯一的 media query：無障礙偏好，不是版面斷點 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

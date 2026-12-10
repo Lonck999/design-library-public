@@ -1,0 +1,336 @@
+/* ==========================================================
+   Clay Kit — Components CSS
+
+   新擬態元件樣式
+   ⚠ 元件與背景同色，差異只來自陰影
+   ========================================================== */
+
+/* ==========================================================
+   Button
+   ========================================================== */
+
+.ck-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3) var(--spacing-6);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition: all var(--transition-default);
+  /* 新擬態核心：同色 + 凸起陰影 */
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-raised);
+}
+
+.ck-btn:hover {
+  box-shadow: var(--shadow-raised-lg);
+}
+
+.ck-btn:active,
+.ck-btn.ck-btn--pressed {
+  box-shadow: var(--shadow-inset);
+}
+
+.ck-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.ck-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Primary 變體：實心色按鈕，跳出新擬態
+   ⚠ 新擬態按鈕對比太低，主要行動用實心底 */
+.ck-btn--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: 
+    rgba(0, 0, 0, 0.15) 3px 3px 6px 0px,
+    rgba(255, 255, 255, 0.3) -1px -1px 3px 0px inset;
+}
+
+.ck-btn--primary:hover {
+  background: var(--color-primary-hover);
+  box-shadow: 
+    rgba(0, 0, 0, 0.2) 4px 4px 8px 0px,
+    rgba(255, 255, 255, 0.3) -1px -1px 3px 0px inset;
+}
+
+/* Success / Danger 變體 */
+.ck-btn--success {
+  background: var(--color-success);
+  color: white;
+}
+
+.ck-btn--danger {
+  background: var(--color-danger);
+  color: white;
+}
+
+/* 尺寸變體 */
+.ck-btn--sm {
+  padding: var(--spacing-2) var(--spacing-4);
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-lg);
+}
+
+.ck-btn--lg {
+  padding: var(--spacing-4) var(--spacing-8);
+  font-size: var(--font-size-lg);
+}
+
+/* Pill 形狀 */
+.ck-btn--pill {
+  border-radius: var(--radius-pill);
+}
+
+/* ==========================================================
+   Card
+   ========================================================== */
+
+.ck-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-raised-lg);
+  padding: var(--spacing-6);
+  transition: box-shadow var(--transition-default);
+}
+
+.ck-card:hover {
+  box-shadow: 
+    var(--color-shadow-dark) 8px 8px 16px 0px,
+    var(--color-shadow-light) -8px -8px 16px 0px;
+}
+
+.ck-card__header {
+  margin-bottom: var(--spacing-4);
+}
+
+.ck-card__title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.ck-card__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-ink-dim);
+  margin-top: var(--spacing-1);
+}
+
+.ck-card__body {
+  color: var(--color-ink-soft);
+}
+
+.ck-card__footer {
+  margin-top: var(--spacing-4);
+  padding-top: var(--spacing-4);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ==========================================================
+   Input
+   ========================================================== */
+
+.ck-input {
+  display: block;
+  width: 100%;
+  padding: var(--spacing-3) var(--spacing-4);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-base);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-inset);
+  transition: all var(--transition-default);
+}
+
+.ck-input::placeholder {
+  color: var(--color-ink-dim);
+}
+
+.ck-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 
+    var(--shadow-inset),
+    0 0 0 3px rgba(45, 76, 200, 0.1);
+}
+
+.ck-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Label */
+.ck-label {
+  display: block;
+  margin-bottom: var(--spacing-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-ink);
+}
+
+/* ==========================================================
+   Toggle / Switch
+   ========================================================== */
+
+.ck-toggle {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  background: var(--color-surface);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-inset);
+  cursor: pointer;
+  transition: all var(--transition-default);
+}
+
+.ck-toggle::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  background: var(--color-surface);
+  border-radius: 50%;
+  box-shadow: var(--shadow-raised-sm);
+  transition: transform var(--transition-default);
+}
+
+.ck-toggle--on {
+  background: var(--color-primary);
+}
+
+.ck-toggle--on::after {
+  transform: translateX(24px);
+  background: white;
+}
+
+/* ==========================================================
+   Avatar
+   ========================================================== */
+
+.ck-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--color-surface);
+  border-radius: 50%;
+  box-shadow: var(--shadow-raised);
+  overflow: hidden;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-ink);
+}
+
+.ck-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ck-avatar--sm {
+  width: 32px;
+  height: 32px;
+  font-size: var(--font-size-sm);
+}
+
+.ck-avatar--lg {
+  width: 64px;
+  height: 64px;
+  font-size: var(--font-size-xl);
+}
+
+/* ==========================================================
+   Badge / Tag
+   ========================================================== */
+
+.ck-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-1) var(--spacing-3);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-raised-sm);
+}
+
+.ck-badge--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.ck-badge--success {
+  background: var(--color-success);
+  color: white;
+}
+
+.ck-badge--danger {
+  background: var(--color-danger);
+  color: white;
+}
+
+/* ==========================================================
+   Progress Bar
+   ========================================================== */
+
+.ck-progress {
+  height: 8px;
+  background: var(--color-surface);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-inset);
+  overflow: hidden;
+}
+
+.ck-progress__bar {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: var(--radius-pill);
+  transition: width var(--transition-slow);
+}
+
+/* ==========================================================
+   Icon Circle（圖示容器）
+   ========================================================== */
+
+.ck-icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: var(--color-surface);
+  border-radius: 50%;
+  box-shadow: var(--shadow-raised-lg);
+  color: var(--color-primary);
+  font-size: var(--font-size-2xl);
+}
+
+.ck-icon-circle--sm {
+  width: 40px;
+  height: 40px;
+  font-size: var(--font-size-lg);
+}
+
+.ck-icon-circle--lg {
+  width: 96px;
+  height: 96px;
+  font-size: var(--font-size-4xl);
+}

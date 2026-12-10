@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #3C603C;
+  --color-secondary: #8FD08F;
+  --color-tertiary: #FFB84D;
+  --color-neutral: #24272A;
+  --color-background: #1D1D1D;
+  --color-text: #F2F2F2;
+  --color-ink: #F2F2F2;
+  --color-body: #C7C9CB;
+  --color-surface: #24272A;
+  --color-heading: #F2F2F2;
+  --color-muted: #9A9EA1;
+  --color-border: #3A3D40;
+  --color-link: #8FD08F;
+  --color-focus: #6EE06E;
+  --color-accent: #8FD08F;
+  --color-vacant: #24272A;
+  --color-fireBg: #4A3216;
+  --color-fireText: #FFB84D;
+  --color-boostBg: #1A3D1A;
+  --color-likeBg: #3D1414;
+  --color-viewBg: #0C2F45;
+  --color-replyBg: #2E1F45;
+  --color-aboutBg: #2A372A;
+  --rounded-none: 0px;
+  --rounded-sm: 4px;
+  --rounded-md: 8px;
+  --space-tag-gap: 4px;
+  --space-leader-gap: 8px;
+  --space-np-row: 8px;
+  --space-page-gutter: 16px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #1D1D1D;
+  color: #F2F2F2;
+  font-family: "Lato, Numero, system-ui, sans-serif", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: ""Hex Franklin Tight", system-ui, sans-serif", system-ui, sans-serif; font-size: 80px; font-weight: 900; line-height: 1; }
+[data-typo="h2"] { font-family: ""Hex Franklin Tight", system-ui, sans-serif", system-ui, sans-serif; font-size: 53.2632px; font-weight: 900; line-height: 1.4; }
+[data-typo="p"] { font-family: "Lato, Numero, system-ui, sans-serif", system-ui, sans-serif; font-size: 20.125px; font-weight: 400; line-height: 1.65; }
+[data-typo="a"] { font-family: "Lato, Numero, system-ui, sans-serif", system-ui, sans-serif; font-size: 18.4px; font-weight: 400; line-height: 1.6; }
+[data-typo="li"] { font-family: "Lato, Numero, system-ui, sans-serif", system-ui, sans-serif; font-size: 18.4px; font-weight: 400; line-height: 1.65; }
+[data-typo="button"] { font-family: "Lato, Numero, system-ui, sans-serif", system-ui, sans-serif; font-size: 19px; font-weight: 600; line-height: 1.2; }
+[data-typo="body"] { font-family: "Lato, Numero, system-ui, sans-serif", system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 1.4; }
+
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+/* ① 換外觀：格子留著，畫成停用 */
+dl.nextprev dd:empty { background-color: var(--z-color-bg-alt); cursor: not-allowed; border-radius: .5em; }
+
+/* ② 父層看子層：ol 空 → 整個元件（含標題）收掉 */
+.rail-toc table-of-contents:has(.top5:last-child, ol:empty) > * { display: none; }
+
+/* ③ 只有跟內容綁定的那段間距跟著內容出現 */
+.posts li:not(.subhed) .tags { flex-grow: 999;
+  &:empty { display: inherit; }
+  &::before { content: ""; border-bottom: 1px dotted var(--z-color-border); flex-grow: 999; min-width: .75em; }
+  &:not(:empty)::before { margin-right: .5em; } }
+.tags:empty { display: none; }   /* ≥45em 的上面那條 display:inherit 蓋掉它 */
+
+
+/* 標籤：1px 實線外框、0.5em 圓角（探針槽位 button） */
+.tags a[href].tag:not(.tag-borderless), .btn, [data-comp="button"] { border: 1px solid var(--z-color-border, #3A3D40); }
+.tags .tag, .btn, [data-comp="button"] { color: var(--z-color-text-secondary, #9A9EA1); border-radius: .5em; padding: .25em .5em; }
+/* 社群徽章：各自一組底／字，兩個主題都 ≥ 6.59（python 實算） */
+.tag-social--view { color: var(--z-color-badge-view-text); background-color: var(--z-color-badge-view-bg); }
+/* 上／下一篇的縮圖：1px 外框＋唯一一組外陰影；未 hover 時 0.85 透明（探針槽位 card） */
+dl.nextprev .project_img, .card, [data-comp="card"] { border: 1px solid var(--z-color-border, #3A3D40); box-shadow: rgba(0,0,0,.2) 0 2px 12px; }
+dl.nextprev a[href]:not(:active, :focus) .project_img:not(:hover) { opacity: .85; }
+/* 留言頭像：用 inset 1px 當外框（不是內凹立體）（探針槽位 figure） */
+.static-comments-mention, .figure, [data-comp="figure"] { box-shadow: inset 0 0 0 1px var(--z-color-text-tertiary, #8A8D90); }
+/* 連結與焦點 */
+:link:active, :link:hover, :link:focus, :visited:hover { color: var(--z-color-link-active); }
+select[data-filter-key]:focus-visible { outline: 2px solid var(--z-color-link-active); outline-offset: 2px; }
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#3C603C"></i><b>primary</b><code>#3C603C</code></div>
+<div class="sw"><i style="background:#8FD08F"></i><b>secondary</b><code>#8FD08F</code></div>
+<div class="sw"><i style="background:#FFB84D"></i><b>tertiary</b><code>#FFB84D</code></div>
+<div class="sw"><i style="background:#24272A"></i><b>neutral</b><code>#24272A</code></div>
+<div class="sw"><i style="background:#1D1D1D"></i><b>background</b><code>#1D1D1D</code></div>
+<div class="sw"><i style="background:#F2F2F2"></i><b>text</b><code>#F2F2F2</code></div>
+<div class="sw"><i style="background:#F2F2F2"></i><b>ink</b><code>#F2F2F2</code></div>
+<div class="sw"><i style="background:#C7C9CB"></i><b>body</b><code>#C7C9CB</code></div>
+<div class="sw"><i style="background:#24272A"></i><b>surface</b><code>#24272A</code></div>
+<div class="sw"><i style="background:#F2F2F2"></i><b>heading</b><code>#F2F2F2</code></div>
+<div class="sw"><i style="background:#9A9EA1"></i><b>muted</b><code>#9A9EA1</code></div>
+<div class="sw"><i style="background:#3A3D40"></i><b>border</b><code>#3A3D40</code></div>
+<div class="sw"><i style="background:#8FD08F"></i><b>link</b><code>#8FD08F</code></div>
+<div class="sw"><i style="background:#6EE06E"></i><b>focus</b><code>#6EE06E</code></div>
+<div class="sw"><i style="background:#8FD08F"></i><b>accent</b><code>#8FD08F</code></div>
+<div class="sw"><i style="background:#24272A"></i><b>vacant</b><code>#24272A</code></div>
+<div class="sw"><i style="background:#4A3216"></i><b>fireBg</b><code>#4A3216</code></div>
+<div class="sw"><i style="background:#FFB84D"></i><b>fireText</b><code>#FFB84D</code></div>
+<div class="sw"><i style="background:#1A3D1A"></i><b>boostBg</b><code>#1A3D1A</code></div>
+<div class="sw"><i style="background:#3D1414"></i><b>likeBg</b><code>#3D1414</code></div>
+<div class="sw"><i style="background:#0C2F45"></i><b>viewBg</b><code>#0C2F45</code></div>
+<div class="sw"><i style="background:#2E1F45"></i><b>replyBg</b><code>#2E1F45</code></div>
+<div class="sw"><i style="background:#2A372A"></i><b>aboutBg</b><code>#2A372A</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">p</span><span data-typo="p">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">a</span><span data-typo="a">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">li</span><span data-typo="li">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">button</span><span data-typo="button">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body</span><span data-typo="body">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

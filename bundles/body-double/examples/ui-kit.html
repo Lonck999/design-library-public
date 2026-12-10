@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Body Double — UI kit</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<main class="bd-page">
+  <h1>Body Double</h1>
+  <p class="bd-lead" style="margin-top:var(--bd-space-3)">替身只改「跟正式字型不一樣」的那幾項 —— 三欄同寬同字級，看段落高度；下面一行是這組替身省掉的描述子。</p>
+
+  <h2 style="margin-top:var(--bd-space-12)">展示字：Mona Sans wdth 125 ／ 替身 ／ Verdana</h2>
+  <div style="margin-top:var(--bd-space-3)">
+    <div class="bd-swap bd-swap--display">
+      <div class="bd-swap__col"><span class="bd-swap__label">正式字型</span><p class="bd-swap__text" data-face="real">The web framework for content-driven websites</p></div>
+      <div class="bd-swap__col"><span class="bd-swap__label">替身</span><p class="bd-swap__text" data-face="fb">The web framework for content-driven websites</p></div>
+      <div class="bd-swap__col"><span class="bd-swap__label">沒有替身</span><p class="bd-swap__text" data-face="raw">The web framework for content-driven websites</p></div>
+    </div>
+    <p class="bd-swap__omitted">省略：<code>line-gap-override</code>（兩邊都 0）</p>
+  </div>
+
+  <h2 style="margin-top:var(--bd-space-12)">內文：Mona Sans wdth 100 ／ 替身 ／ Arial</h2>
+  <div style="margin-top:var(--bd-space-3)">
+    <div class="bd-swap bd-swap--sans">
+      <div class="bd-swap__col"><span class="bd-swap__label">正式字型</span><p class="bd-swap__text" data-face="real">Astro powers the world's fastest marketing sites, blogs, e-commerce websites, and more. Ship less JavaScript and keep every pixel where it belongs.</p></div>
+      <div class="bd-swap__col"><span class="bd-swap__label">替身</span><p class="bd-swap__text" data-face="fb">Astro powers the world's fastest marketing sites, blogs, e-commerce websites, and more. Ship less JavaScript and keep every pixel where it belongs.</p></div>
+      <div class="bd-swap__col"><span class="bd-swap__label">沒有替身</span><p class="bd-swap__text" data-face="raw">Astro powers the world's fastest marketing sites, blogs, e-commerce websites, and more. Ship less JavaScript and keep every pixel where it belongs.</p></div>
+    </div>
+    <p class="bd-swap__omitted">省略：無（Arial 自己的 lineGap 3.27%，要用 <code>line-gap-override: 0%</code> 壓掉）</p>
+  </div>
+
+  <h2 style="margin-top:var(--bd-space-12)">等寬：IBM Plex Mono ／ 替身 ／ Courier New</h2>
+  <div style="margin-top:var(--bd-space-3)">
+    <div class="bd-swap bd-swap--mono">
+      <div class="bd-swap__col"><span class="bd-swap__label">正式字型</span><p class="bd-swap__text" data-face="real">const posts = await getCollection("blog"); export const prerender = true;</p></div>
+      <div class="bd-swap__col"><span class="bd-swap__label">替身</span><p class="bd-swap__text" data-face="fb">const posts = await getCollection("blog"); export const prerender = true;</p></div>
+      <div class="bd-swap__col"><span class="bd-swap__label">沒有替身</span><p class="bd-swap__text" data-face="raw">const posts = await getCollection("blog"); export const prerender = true;</p></div>
+    </div>
+    <p class="bd-swap__omitted">省略：<code>size-adjust</code>（兩支 advance 都是 0.6em）、<code>line-gap-override</code>（兩邊都 0）</p>
+  </div>
+
+  <h2 style="margin-top:var(--bd-space-12)">按鈕</h2>
+  <p style="display:flex;gap:var(--bd-space-3);flex-wrap:wrap;margin-top:var(--bd-space-3)">
+    <button type="button" class="bd-btn bd-btn--light"><span>Get Started</span></button>
+    <button type="button" class="bd-btn bd-btn--primary">Launch</button>
+    <button type="button" class="bd-btn">Read the docs</button>
+    <button type="button" class="bd-btn bd-btn--small">Small</button>
+    <button type="button" class="bd-btn" disabled>Unavailable</button>
+  </p>
+
+  <h2 style="margin-top:var(--bd-space-12)">卡片 ／ 徽章 ／ 指令</h2>
+  <div class="bd-grid" style="margin-top:var(--bd-space-3)">
+    <article class="bd-card">
+      <h3 class="bd-card__title">Server islands</h3>
+      <p class="bd-card__desc">Defer the personalized parts, cache the rest.</p>
+    </article>
+    <div style="display:grid;gap:var(--bd-space-3);align-content:start">
+      <span class="bd-badge"><b>New</b>Content layer</span>
+      <code class="bd-cmd">npx astro add mdx <button type="button" class="bd-cmd__copy" title="Copy to clipboard" aria-label="Copy to clipboard">⧉</button></code>
+    </div>
+    <ul class="bd-menu" aria-label="Resources">
+      <li><a href="#">Documentation</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Showcase</a></li>
+    </ul>
+  </div>
+</main>
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

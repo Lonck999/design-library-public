@@ -1,0 +1,22 @@
+/* ══════════════════════════════════════════════════════════════
+   Genko Cell — 單一入口
+   拆解自 www.bunshun.co.jp（文藝春秋）首頁，擷取 2026-11-01。
+   風格分類 vertical-writing —— 第 2 份（2/2）
+
+   > 字距與行距不是挑好看的，是照格子量出來的。
+   > 一個字往下走一格、一行往左走一格，格子畫在同一個 em 上。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css          黑白四灰＋原稿用紙格線色（讀原站格線圖的像素）
+   2. tokens/fonts.css           明朝（內容）／角ゴ（介面）兩組系統字，逐字
+   3. tokens/scale.css           🔴 格的三個量：字步 --gc-cell、行步 --gc-lead、框寬 --gc-box
+   4. components/layout.css      橫排的地：標題、頁首頁尾、焦點
+   5. components/components.css  按鈕（白／黑／切角）、卡片、新聞列、標籤
+   6. components/genko.css       🔴 本份識別度：直排島 ＋ 原稿用紙格
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/fonts.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("components/components.css");
+@import url("components/genko.css");

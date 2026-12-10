@@ -1,0 +1,149 @@
+/* ==========================================================
+   Omnira Tactical HUD Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+
+   選配的動作層（不載入也能用，只是不會動）：
+   <link rel="stylesheet" href="motion/motion.tokens.css">
+   <link rel="stylesheet" href="motion/motion.css">
+
+   ⚠ import 順序不可調換：
+     fonts → colors → spacing → typography
+     （typography 用到 colors 的 --om-ink 與 spacing 的 --om-space-*）
+
+   拆解自 omnira.framer.website（2026-09-09，四頁全抓）
+   風格分類：dark-tech
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/typography.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { max-width: 100%; }
+
+body { margin: 0; }
+
+/* ==========================================================
+   🔴 切角八邊形 —— 這套系統的全部識別
+
+   原站是 SVG path，這裡用 clip-path 重現。
+   四角各斜切，切角尺寸隨元件高度縮放（實測 height / 7.3）。
+   ========================================================== */
+.om-chamfer {
+  clip-path: polygon(
+    var(--om-chamfer) 0,
+    calc(100% - var(--om-chamfer)) 0,
+    100% var(--om-chamfer),
+    100% calc(100% - var(--om-chamfer)),
+    calc(100% - var(--om-chamfer)) 100%,
+    var(--om-chamfer) 100%,
+    0 calc(100% - var(--om-chamfer)),
+    0 var(--om-chamfer)
+  );
+  border-radius: 0;
+}
+
+/* 小尺寸元件（高 36px 以下）用 4px */
+.om-chamfer--sm {
+  clip-path: polygon(
+    var(--om-chamfer-sm) 0,
+    calc(100% - var(--om-chamfer-sm)) 0,
+    100% var(--om-chamfer-sm),
+    100% calc(100% - var(--om-chamfer-sm)),
+    calc(100% - var(--om-chamfer-sm)) 100%,
+    var(--om-chamfer-sm) 100%,
+    0 calc(100% - var(--om-chamfer-sm)),
+    0 var(--om-chamfer-sm)
+  );
+}
+
+/* 頂邊凹槽版：原站只用在最大級 CTA（339x48）上。
+   凹槽從 14% 到 86%，深度 4px —— HUD 面板接縫的視覺語言。 */
+.om-chamfer--notched {
+  clip-path: polygon(
+    var(--om-chamfer) 0, 14% 0,
+    calc(14% + 4px) 4px, calc(86% - 4px) 4px,
+    86% 0, calc(100% - var(--om-chamfer)) 0,
+    100% var(--om-chamfer), 100% calc(100% - var(--om-chamfer)),
+    calc(100% - var(--om-chamfer)) 100%, var(--om-chamfer) 100%,
+    0 calc(100% - var(--om-chamfer)), 0 var(--om-chamfer)
+  );
+}
+
+/* ==========================================================
+   版面
+   ========================================================== */
+
+/* ⚠ 依 AGENT-LESSONS 的既有教訓：
+   .om-container 只管左右內距，.om-section 只管上下 ——
+   若 section 寫成 `padding: X 0` 會把 container 的左右內距蓋成 0，
+   內容貼到視窗邊緣。一律分開寫 padding-top / padding-bottom。 */
+.om-container {
+  width: 100%;
+  max-width: var(--om-container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--om-space-6);
+  padding-right: var(--om-space-6);
+}
+
+.om-container--narrow {
+  max-width: 800px;
+  margin-left: auto;    /* 縮窄時仍要置中，不可省 */
+  margin-right: auto;
+}
+
+.om-section {
+  padding-top: var(--om-space-24);
+  padding-bottom: var(--om-space-24);
+}
+
+/* 作品網格：實測 repeat(3, minmax(50px, 1fr))，
+   斷點 1199.98px 降為 2 欄，809.98px 降為 1 欄。 */
+.om-grid {
+  display: grid;
+  gap: var(--om-grid-gap);
+  grid-template-columns: repeat(3, minmax(50px, 1fr));
+}
+@media (max-width: 1199.98px) {
+  .om-grid { grid-template-columns: repeat(2, minmax(50px, 1fr)); }
+}
+@media (max-width: 809.98px) {
+  .om-grid { grid-template-columns: repeat(1, minmax(50px, 1fr)); }
+}
+
+/* ---------- HUD 外框 ----------
+   整個 viewport 外圍一圈細橘線、四角切開。
+   ⚠ 這是裝飾層，不可攔截點擊。 */
+.om-hud-frame {
+  position: fixed;
+  inset: var(--om-space-3);
+  border: var(--om-hairline) solid var(--om-accent);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 9999;
+  clip-path: polygon(
+    16px 0, calc(100% - 16px) 0, 100% 16px,
+    100% calc(100% - 16px), calc(100% - 16px) 100%,
+    16px 100%, 0 calc(100% - 16px), 0 16px
+  );
+}
+
+/* ---------- 分隔線 ---------- */
+.om-divider {
+  height: var(--om-hairline);
+  background: var(--om-border);
+  border: 0;
+  margin: var(--om-space-8) 0;
+}
+
+/* ---------- 焦點框 ----------
+   原站未實測到焦點樣式，本 bundle 依可及性補上。 */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--om-focus);
+  outline-offset: 2px;
+}

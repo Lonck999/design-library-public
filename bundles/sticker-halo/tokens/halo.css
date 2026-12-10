@@ -1,0 +1,13 @@
+/* ══════════════════════════════════════════════════════════════
+   Sticker Halo — 🔴 本份識別度：光暈
+   原站（captures/charm-puffy/styles.css）：
+     h3.puffy span        { -webkit-text-stroke: .65625rem <cream>; -webkit-text-fill-color: <cream>; font: 700 3.125rem … }
+     h3.puffy span::before{ content: attr(data-text); -webkit-text-stroke: 0; -webkit-text-fill-color: <violet>; position: absolute; }
+   .65625rem ÷ 3.125rem ＝ 0.21 ⇒ 寫成 em。data-puff 版 .6875rem ÷ 3.75rem ＝ 0.1833。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --sh-halo-w:      0.21em;       /* puffy：光暈寬（描邊寬，可見的外圈＝一半）*/
+  --sh-halo-w-puff: 0.1833em;     /* data-puff（大一號的標題，光暈相對細一點）*/
+  --sh-halo:        var(--sh-cream);   /* 光暈色＝底層字的描邊色＝底層字的填色 */
+  --sh-ink:         var(--sh-page);    /* 墨色：預設＝頁面底色 ⇒ 字像從貼紙上挖空 */
+}

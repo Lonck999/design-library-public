@@ -1,0 +1,36 @@
+零載入 bundle：原站 base-ui.com 的字型堆疊的 **fallback 本來就是系統字體**，
+而第一順位的三套全是商用零售字型，不可內嵌。
+
+實測 `systems/pointer-branch/draft.json` 的 `typography.allStacks`：
+
+  "Paper Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+  "Liberation Mono", "Courier New", monospace          ← 522 次（程式碼區塊）
+
+  "die grotesk a", system-ui, sans-serif               ← 416 次（正文）
+  "die grotesk b", system-ui, sans-serif               ←  21 次（標題）
+
+🔴 三套都是商用零售字型，本 repo 有版控且會推上 GitHub，
+   內嵌等於**再散布**，不可以：
+
+  die grotesk  — Dinamo（瑞士字體公司）的零售字型，web font 按網域計價
+  Paper Mono   — 同屬零售授權的等寬字
+
+✅ 替代做法（已寫進 `tokens/scale.css`）：
+   直接用原站自己寫的 fallback ——
+   `system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif`
+   與 `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`。
+
+   🔴 **這不是我編的替代方案，是原站 CSS 裡本來就寫著的降級路徑** ——
+      `"die grotesk a", system-ui, sans-serif` 的第二順位就是 `system-ui`。
+      ⇒ 使用者機器上沒有那套字型時，原站自己也會掉到系統字體。
+
+🔴 **這一份的識別度完全不在字型上**，所以零載入對主張沒有任何影響：
+   本 bundle 要證明的是「每一條依賴 hover 的樣式都有一條不能 hover 時的對應寫法」，
+   那是 `@media (hover:)` / `(pointer:)` / `(any-pointer:)` 的事，與字型無關。
+   ⇒ `audit-fonts.mjs` 不得補 web font。
+
+⚠️ 一個例外要講清楚：`--pb-text-ui: 15px` 這個值
+   （原站 `--font-size-15 = .9375rem`，用在 `.SearchTrigger`）
+   在不同字型下的視覺大小會不同，因為 x-height 不一樣。
+   但本份不做任何「字級對齊」的主張（那是 `metric-derived-spacing`
+   那一類的事，見 `capline-trim`），所以這個差異不影響可用性。

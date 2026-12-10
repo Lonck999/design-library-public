@@ -1,0 +1,125 @@
+/* ==========================================================
+   Conference Vivid — Typography
+
+   ⚠ 字級落差極大：h2 64px vs 內文 14px，4.5 倍。
+
+     標題負責喊，內文負責交代細節，中間沒有模糊地帶。
+     這是活動站的排版邏輯 —— 使用者先被標題抓住，
+     再低頭看時間地點。
+   ========================================================== */
+
+:root {
+  /* ---------- 標題 ---------- */
+  --text-h1:      4rem;        /* 64px，原站實測 */
+  --text-h1-lh:   1.2;
+  --text-h1-w:    700;
+
+  --text-h2:      2.5rem;      /* 40px */
+  --text-h2-lh:   1.2;
+  --text-h2-w:    700;
+
+  --text-h3:      1.5rem;      /* 24px，原站實測 */
+  --text-h3-lh:   1.2;
+  --text-h3-w:    700;
+
+  /* ---------- 內文 ----------
+     ⚠ 14px 比一般網站小。活動站的內文多是輔助資訊
+        （時間、地點、講者頭銜），不是長篇閱讀。 */
+  --text-body:    1rem;        /* 16px */
+  --text-body-lh: 1.5;
+
+  --text-sm:      0.875rem;    /* 14px，原站實測 */
+  --text-sm-lh:   1.6;
+
+  --text-xs:      0.75rem;     /* 12px：標籤、註記 */
+  --text-xs-lh:   1.5;
+
+  /* ---------- 介面 ---------- */
+  --text-ui:      1rem;
+  --text-ui-lh:   1.5;
+  --text-ui-ls:   0.02em;      /* 原站按鈕實測 0.32px */
+
+  --measure: 38rem;
+}
+
+/* ==========================================================
+   排版樣式
+   ========================================================== */
+
+.ds-h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(2.25rem, 7vw, var(--text-h1));
+  line-height: var(--text-h1-lh);
+  font-weight: var(--text-h1-w);
+  color: var(--color-ink);
+  margin: 0 0 var(--space-lg);
+  text-wrap: balance;
+}
+
+.ds-h2 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 5vw, var(--text-h2));
+  line-height: var(--text-h2-lh);
+  font-weight: var(--text-h2-w);
+  color: var(--color-ink);
+  margin: var(--space-xxl) 0 var(--space-lg);
+  text-wrap: balance;
+}
+
+.ds-h3 {
+  font-family: var(--font-sans);
+  font-size: var(--text-h3);
+  line-height: var(--text-h3-lh);
+  font-weight: var(--text-h3-w);
+  color: var(--color-ink);
+  margin: var(--space-lg) 0 var(--space-sm);
+}
+
+/* ==========================================================
+   漸層文字 —— 標題的高光用法
+
+   ⚠ 一頁最多用一次。用多了會變成廉價的彩虹字。
+   ========================================================== */
+.ds-gradient-text {
+  background-image: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Safari 需要，否則選取時文字會消失 */
+  -webkit-text-fill-color: transparent;
+}
+
+.ds-prose {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  color: var(--color-ink);
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+.ds-prose p { margin: 0 0 var(--space-lg); }
+
+.ds-prose a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  transition: color var(--motion-normal);
+}
+.ds-prose a:hover { color: var(--color-primary-hover); }
+
+.ds-muted { color: var(--color-ink-muted); }
+.ds-small { font-size: var(--text-sm); line-height: var(--text-sm-lh); color: var(--color-ink-muted); }
+.ds-dim   { color: var(--color-ink-dim); }
+
+/* 時間地點：活動站的關鍵資訊，永遠要顯眼 */
+.ds-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: var(--text-ui-ls);
+  color: var(--color-primary);
+  margin-bottom: var(--space-sm);
+}

@@ -1,0 +1,51 @@
+/* ══════════════════════════════════════════════════════════════
+   Tucked Label — 🔴 本份識別度：字永遠寫在按鈕裡，「只剩圖示」是父層的修飾類
+   拆解自 en.wikipedia.org/wiki/Typography（Vector 2022 ＋ Codex），擷取 2026-11-22。
+
+   原站的寫法（_wh-orig.json B／B2）：
+     每顆圖示按鈕都是 <button class="cdx-button cdx-button--icon-only"><span 圖示></span><span>Toggle History subsection</span></button>
+     ── 標籤 span 沒有任何 class；把它收起來的是父層修飾類＋結構選擇器
+        `.cdx-button.cdx-button--icon-only span + span`。
+     拿掉 --icon-only（同一份 markup 不動）⇒ 標籤長回來：6 顆實測按鈕寬 22→158、22→199、32→142…（B2）
+     ⇒ 「這顆按鈕叫什麼」寫在 markup 裡、永遠在；「要不要顯示」是版面決定，跟名稱無關。
+
+   原站的毛病（本份不照抄的那一半，A 欄）：
+     同一段 Less mixin（screen-reader-text）被 Codex、Vector、Cite 三份樣式表各自展開 ⇒ 頁上 19 個隱藏元素有 3 種簽名：
+       .mw-jump-link:not(:focus)                    margin -1px
+       .cdx-button--icon-only span + span            margin -1px（nowrap 是從按鈕繼承的，不是 mixin 寫的）
+       .cite-accessibility-label                     margin 0 ＋ top:-99999px 再推出畫面一次、padding/border 改成 !important
+     本份把三個角色併成「一條規則、一份宣告、一串選擇器」—— 要多藏一種角色就加一個選擇器，不准另抄一份宣告
+     （主張 T1：所有隱藏元素的 clip 由同一條規則提供；T11 靜態：clip 宣告全 bundle 只有 1 處）。
+
+   每一行（原站 mixin 原樣，只有 position 是 !important）：
+     display:block＋position:absolute＋1px＋margin -1px＋border/padding 0  → 不佔版面但仍在無障礙樹（不准 display:none／visibility:hidden）
+     overflow:hidden＋clip:rect(1px,1px,1px,1px)                              → 1px 盒子裡的字被裁掉（原站只寫 clip，沒有 clip-path；本份照抄，T12 量 clip 確實生效）
+     user-select:none                                                         → 選取按鈕所在那排、引用清單那條時，不會把隱藏字一起複製走（T7）
+     position:absolute !important                                             → 原站唯一的 !important（元件要是寫了 position:relative 也贏不了）
+   ⚠ 沒有 white-space:nowrap：原站 mixin 沒寫（GOV.UK 那份有）。按鈕裡的標籤靠 .tl-btn 的 nowrap 繼承；
+     引用的「跳回引用處：」在 1px 盒裡會斷行 —— 那對讀屏器有沒有影響，本機沒量（README「沒量的」）。
+
+   跟 unseen-cue（GOV.UK，visually-hidden 第 1 份）的差別：
+     那份是「一支工具類 class 掛在要藏的元素上」；本份是「要藏的元素不掛 class，由它在元件裡的位置決定」
+     （圖示按鈕的第二個 span、引用回連的說明、未聚焦的 skip link）。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --tl-vh-size: 1px;       /* 原站 1px */
+  --tl-vh-pull: -1px;      /* 原站 margin -1px：把 1px 盒子拉回原位，不多佔 1px */
+}
+
+/* 唯一的隱藏宣告 —— 三個角色共用。🔴 要加角色：加選擇器；不准另寫一份 */
+.tl-btn--icon-only > span + span,
+.tl-backlink > .tl-backlink__label,
+.tl-skip:not(:focus):not(:active) {
+  display: block;
+  position: absolute !important;
+  width: var(--tl-vh-size);
+  height: var(--tl-vh-size);
+  margin: var(--tl-vh-pull);
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  user-select: none;
+}

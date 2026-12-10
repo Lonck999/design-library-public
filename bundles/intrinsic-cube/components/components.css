@@ -1,0 +1,353 @@
+/* ============================================================
+   Intrinsic Cube — 元件
+   來源：set.studio，擷取 2026-09-11
+
+   ⚠ 選擇器一律只用 class 與屬性，不加元素限定（G-24）。
+
+   本站的元件語彙很克制：實測 6 張卡片全部 border-radius: 0、
+   box-shadow: none —— 分層靠**留白與粗邊框**，不靠陰影。
+   唯一的圓角在按鈕（流體膠囊）與輸入框。
+   ============================================================ */
+
+/* ---------- 基礎 ---------- */
+.ic-root,
+[data-comp="page"] {
+  background-color: var(--ic-bg);
+  color: var(--ic-ink);
+  font-family: var(--ic-font-base);
+  font-size: var(--ic-text-base);
+  font-weight: var(--ic-weight-normal);
+  line-height: var(--ic-leading);
+}
+
+/* ---------- 標題 ----------
+   全部用 display 字體 + 短行長 + 負字距。
+   🔴 max-inline-size 用 ch：標題行長比內文短是刻意的。 */
+.ic-h1, [data-comp="h1"] {
+  font-family: var(--ic-font-statement);
+  font-size: var(--ic-text-h1);
+  font-weight: var(--ic-weight-bold);
+  letter-spacing: var(--ic-tracking-h1);
+  line-height: var(--ic-leading-tight);
+  max-inline-size: var(--ic-measure-h1);
+  text-wrap: balance;
+}
+.ic-h2, [data-comp="h2"] {
+  font-family: var(--ic-font-display);
+  font-size: var(--ic-text-h2);
+  font-weight: var(--ic-weight-medium);
+  letter-spacing: var(--ic-tracking-h2);
+  line-height: var(--ic-leading-flat);
+  max-inline-size: var(--ic-measure-h2);
+  text-wrap: balance;
+}
+.ic-h3, [data-comp="h3"] {
+  font-family: var(--ic-font-display);
+  font-size: var(--ic-text-h3);
+  font-weight: var(--ic-weight-medium);
+  letter-spacing: var(--ic-tracking-h3);
+  line-height: var(--ic-leading-slim);
+  max-inline-size: var(--ic-measure-h3);
+  text-wrap: balance;
+}
+.ic-h4, [data-comp="h4"] {
+  font-family: var(--ic-font-display);
+  font-size: var(--ic-text-h4);
+  font-weight: var(--ic-weight-medium);
+  line-height: var(--ic-leading-fine);
+  max-inline-size: var(--ic-measure-h4);
+}
+
+/* ---------- 文字 ---------- */
+.ic-lede, [data-comp="lede"] {
+  font-size: var(--ic-text-lede);
+  line-height: var(--ic-leading-short);
+  max-inline-size: var(--ic-measure-m);
+}
+.ic-prose-text, [data-comp="prose"] {
+  font-size: var(--ic-text-prose);
+  line-height: var(--ic-leading);
+  max-inline-size: var(--ic-measure);
+}
+.ic-meta, [data-comp="meta"] {
+  color: var(--ic-ink-muted);
+  font-size: var(--ic-text-meta);
+  line-height: var(--ic-leading-fine);
+}
+/* eyebrow —— 原站實測出現 8 次，是區塊標題上方的小標 */
+.ic-eyebrow, [data-comp="eyebrow"] {
+  color: var(--ic-accent-text);
+  display: block;
+  font-family: var(--ic-font-statement);
+  font-size: var(--ic-text-meta);
+  font-weight: var(--ic-weight-bold);
+  letter-spacing: 0.02em;
+  line-height: var(--ic-leading-flat);
+  margin-block-end: var(--ic-space-2xs);
+}
+
+/* ---------- 連結 ---------- */
+.ic-link, [data-comp="link"] {
+  color: currentColor;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+.ic-link:hover, [data-comp="link"]:hover {
+  color: var(--ic-accent-text);
+  text-decoration-thickness: 4px;
+}
+
+/* ---------- 按鈕 ----------
+   原站實測：border 4px solid、border-radius 51.269px（= 流體膠囊）、
+   padding 17.09px 34.18px（= --space-xs / --space-xs×2）、
+   font-weight 700、statement 字體。
+
+   🔴 底色用 --ic-primary-shade 不是 --ic-primary：
+   原站的 #e01616 + 淺字只有 4.43，未達 AA。
+   shade 是原站自己的 token，同色系暗一階，得 5.76。 */
+.ic-button, [data-comp="button"] {
+  background-color: var(--ic-primary-shade);
+  border: var(--ic-border-width) solid var(--ic-primary-shade);
+  border-radius: var(--ic-radius-button);
+  color: var(--ic-light);
+  cursor: pointer;
+  display: inline-block;
+  font-family: var(--ic-font-statement);
+  font-size: var(--ic-text-meta);
+  font-weight: var(--ic-weight-bold);
+  line-height: var(--ic-leading-flat);
+  padding: var(--ic-space-xs) var(--ic-space-s-m);
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.ic-button:hover, [data-comp="button"]:hover {
+  background-color: var(--ic-dark);
+  border-color: var(--ic-dark);
+  color: var(--ic-light);
+}
+
+/* 次要：透明底 + 粗框。原站 --button-interact-border-color 是紅色 */
+.ic-button[data-variant="secondary"],
+[data-comp="button"][data-variant="secondary"] {
+  background-color: transparent;
+  border-color: var(--ic-ink);
+  color: var(--ic-ink);
+}
+.ic-button[data-variant="secondary"]:hover,
+[data-comp="button"][data-variant="secondary"]:hover {
+  border-color: var(--ic-primary);
+  color: var(--ic-accent-text);
+}
+
+.ic-button[data-variant="ghost"],
+[data-comp="button"][data-variant="ghost"] {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--ic-ink);
+  padding-inline: var(--ic-space-2xs);
+}
+.ic-button[data-variant="ghost"]:hover,
+[data-comp="button"][data-variant="ghost"]:hover {
+  color: var(--ic-accent-text);
+  background-color: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+}
+
+.ic-button[disabled], [data-comp="button"][disabled] {
+  background-color: var(--ic-disabled);
+  border-color: var(--ic-disabled);
+  color: var(--ic-light);
+  cursor: not-allowed;
+}
+
+/* ---------- 焦點環 ----------
+   全站統一，2px 粗、留 2px 間隙 */
+.ic-button:focus-visible,
+[data-comp="button"]:focus-visible,
+.ic-link:focus-visible,
+[data-comp="link"]:focus-visible,
+.ic-input:focus-visible,
+[data-comp="input"]:focus-visible {
+  outline: 2px solid var(--ic-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- 卡片 ----------
+   🔴 實測 6 張卡片：backgroundColor #001f35 之外 border-radius 全 0、
+   boxShadow 全 none、padding 全 0 —— 分層不靠盒子。
+   本 bundle 的卡片是**內容容器**，自己就是 container query 上下文，
+   所以放在窄欄裡會自動縮小標題（見 layout.css 的 @container ic-card）。 */
+.ic-card, [data-comp="card"] {
+  border-radius: 0;
+  box-shadow: none;
+  container: ic-card / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ic-space-xs);
+}
+.ic-card__media {
+  aspect-ratio: 4 / 3;
+  background-color: var(--ic-light-shade);
+  display: block;
+  inline-size: 100%;
+  object-fit: cover;
+}
+.ic-card__title {
+  font-family: var(--ic-font-display);
+  font-size: var(--ic-text-h4);
+  font-weight: var(--ic-weight-medium);
+  line-height: var(--ic-leading-fine);
+  margin: 0;
+  max-inline-size: var(--ic-measure-s);
+}
+.ic-card__body {
+  color: var(--ic-ink);
+  font-size: var(--ic-text-base);
+  line-height: var(--ic-leading);
+  margin: 0;
+  max-inline-size: var(--ic-measure-s);
+}
+.ic-card__meta {
+  color: var(--ic-ink-muted);
+  font-size: var(--ic-text-meta);
+  line-height: var(--ic-leading-fine);
+}
+
+/* work-card：原站實測 ×8，帶 client / statement / impact 三段結構 */
+.ic-work-card, [data-comp="work-card"] {
+  border-block-start: var(--ic-border-width) solid var(--ic-ink);
+  container: ic-card / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ic-space-2xs);
+  padding-block-start: var(--ic-space-s);
+}
+.ic-work-card__client {
+  color: var(--ic-accent-text);
+  font-family: var(--ic-font-statement);
+  font-size: var(--ic-text-meta);
+  font-weight: var(--ic-weight-bold);
+}
+.ic-work-card__statement {
+  font-family: var(--ic-font-display);
+  font-size: var(--ic-text-h4);
+  line-height: var(--ic-leading-slim);
+  max-inline-size: var(--ic-measure-s);
+}
+.ic-work-card__impact {
+  color: var(--ic-ink-muted);
+  font-size: var(--ic-text-meta);
+}
+
+/* ---------- 引言 ----------
+   原站 .quote ×7，靠左側粗線標示，不用引號圖形 */
+.ic-quote, [data-comp="quote"] {
+  border-inline-start: var(--ic-border-width) solid var(--ic-primary);
+  font-family: var(--ic-font-display);
+  font-size: var(--ic-text-h4);
+  line-height: var(--ic-leading-slim);
+  margin: 0;
+  max-inline-size: var(--ic-measure-m);
+  padding-inline-start: var(--ic-space-s);
+}
+.ic-quote__cite {
+  color: var(--ic-ink-muted);
+  display: block;
+  font-family: var(--ic-font-base);
+  font-size: var(--ic-text-meta);
+  font-style: normal;
+  margin-block-start: var(--ic-space-2xs);
+}
+
+/* ---------- 表單 ---------- */
+.ic-field { display: flex; flex-direction: column; gap: var(--ic-space-3xs); }
+.ic-label, [data-comp="label"] {
+  font-size: var(--ic-text-meta);
+  font-weight: var(--ic-weight-medium);
+  line-height: var(--ic-leading-fine);
+}
+.ic-input, [data-comp="input"] {
+  background-color: var(--ic-bg-alt);
+  border: var(--ic-border-hairline) solid var(--ic-ink);
+  border-radius: var(--ic-radius-input);
+  color: var(--ic-ink);
+  font-family: inherit;
+  font-size: var(--ic-text-base);
+  inline-size: 100%;
+  line-height: var(--ic-leading);
+  max-inline-size: var(--ic-measure-s);
+  padding: var(--ic-space-2xs) var(--ic-space-xs);
+}
+.ic-input::placeholder { color: var(--ic-ink-muted); }
+
+/* ---------- 標籤 / badge ---------- */
+.ic-badge, [data-comp="badge"] {
+  background-color: transparent;
+  border: 2px solid var(--ic-ink);
+  border-radius: var(--ic-radius-l);
+  display: inline-block;
+  font-family: var(--ic-font-statement);
+  font-size: var(--ic-text-meta);
+  font-weight: var(--ic-weight-bold);
+  line-height: var(--ic-leading-flat);
+  padding: var(--ic-space-3xs) var(--ic-space-2xs);
+}
+.ic-badge[data-variant="accent"],
+[data-comp="badge"][data-variant="accent"] {
+  background-color: var(--ic-primary-shade);
+  border-color: var(--ic-primary-shade);
+  color: var(--ic-light);
+}
+
+/* ---------- 分隔線 ---------- */
+.ic-rule, [data-comp="rule"] {
+  background-color: var(--ic-rule);
+  block-size: var(--ic-border-hairline);
+  border: 0;
+  inline-size: 100%;
+}
+.ic-rule[data-weight="heavy"], [data-comp="rule"][data-weight="heavy"] {
+  background-color: var(--ic-ink);
+  block-size: var(--ic-border-width);
+}
+
+/* ---------- 尺標樣本（示範用）----------
+   把流體尺標畫出來：每一條的寬度就是該階間距的實際值。 */
+.ic-specimen { display: flex; flex-direction: column; gap: var(--ic-space-2xs); }
+.ic-specimen__row {
+  align-items: center;
+  display: flex;
+  gap: var(--ic-space-2xs);
+}
+.ic-specimen__bar {
+  background-color: var(--ic-primary);
+  block-size: var(--ic-space-2xs);
+  flex: none;
+}
+.ic-specimen__label {
+  color: var(--ic-ink-muted);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: var(--ic-text-meta);
+}
+
+/* ---------- 動效 ----------
+   原站唯一的自訂 keyframes：hero 標點符號閃爍。
+   ⚠ extract 另報「使用 gsap」—— 那部分抓不到，本 bundle 不臆造。 */
+@keyframes ic-punctuation-blink {
+  0%, 45%  { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100%     { opacity: 1; }
+}
+.ic-blink {
+  animation: ic-punctuation-blink 1.6s steps(1, end) infinite;
+  color: var(--ic-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ic-blink { animation: none; }
+  .ic-button, [data-comp="button"],
+  .ic-link, [data-comp="link"] { transition-duration: 1ms; }
+}

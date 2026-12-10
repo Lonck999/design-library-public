@@ -1,0 +1,226 @@
+/* ==========================================================
+   Aurora Glass — Colors
+
+   ⚠ 這套系統的顏色幾乎都是「半透明白」，alpha 就是設計本身。
+     把 rgba(255,255,255,0.2) 換成 #FFFFFF，玻璃就變成白卡片。
+
+   ⚠ 底色漸層不是裝飾，是整套系統的地基。
+     沒有它，backdrop-filter 沒有東西可以折射，效果直接歸零。
+
+   🔴 半透明的對比不能直接算（2026-08-29 重建時修正）
+
+     rgba(255,255,255,0.2) 的「顏色」不是白色 —— 它是白色以 20% 的
+     權重「疊」在底色上之後的結果。直接把它當成 #FFFFFF 去算對比，
+     等於假設玻璃是不透明的白卡片，得到的數字全部是假的。
+
+     正確算法：先 alpha 合成到底色，再算對比。
+       surface = 0.2 × white + 0.8 × 底色
+
+     以原站的橘色停駐點 #F27121 為例：
+       誤算（當成純白底）：白字對比 1.00   ← 看起來「壞掉」
+       實算（合成後 rgb(245,141,77)）：白字對比 2.38  ← 真的不到 AA
+
+     ⚠ 兩個數字都不及格，但**錯的原因完全不同**：
+       前者是量錯了，後者是真的要修。
+   ========================================================== */
+
+:root {
+  /* ---------- 底色漸層三停駐點（原站實測） ----------
+     capture: div.gradient-bg-wiretap
+     linear-gradient(320deg, rgb(242,113,33), rgb(233,64,87), rgb(138,35,135)) */
+  --color-aurora-1:   #F27121;   /* 橘 */
+  --color-aurora-2:   #E94057;   /* 紅 */
+  --color-aurora-3:   #8A2387;   /* 紫 */
+  --gradient-page:    linear-gradient(320deg,
+                        var(--color-aurora-1),
+                        var(--color-aurora-2),
+                        var(--color-aurora-3));
+
+  /* 漸層的平均色（原站三停駐點的算術平均），只用於「需要單一色值」的場合。
+     ⚠ 這是**原站色**，不含暗紗 —— 引用原站數值時用這個。 */
+  --color-bg-raw:     #CC4755;
+
+  /* 平均色 **已預先合成暗紗** 的版本。
+     用於 background-color 降級、meta theme-color、對比試算。
+     算式：0.26 × rgb(26,16,53) + 0.74 × #CC4755 = #9E394D（白字 6.70） */
+  --color-bg-flat:    #9E394D;
+
+  /* ---------- 頁面暗紗（scrim） ----------
+     🔴 這一層是本 bundle 補的，原站沒有。原因：
+
+     原站三個停駐點的亮度差距極大 ——
+       白字在 #8A2387 紫上對比 7.86（過 AA）
+       白字在 #F27121 橘上對比 2.93（不到 AA 的 4.5，也不到大字的 3）
+
+     原站是工具站，畫面上幾乎沒有內文，所以撐得住；
+     但這份 bundle 要當通用設計系統用，橘色區的長文會讀不到。
+
+     解法：在漸層之上鋪一層 rgba(26,16,53,0.26) 的深紫暗紗，
+     把最亮的橘從 2.93 拉到 4.67，同時**不改動原站的停駐點色值**
+     （G-15：不為了「更好」偷改原站數字）。
+
+     ⚠ alpha 是**用最小值反推**的，不是隨手挑的：
+       0.26 是「讓最亮的橘停駐點剛好過 AA 4.5」的最小暗紗。
+       試過 0.35（白字 5.55）但目視偏灰 —— 漸層的飽和是這個風格的命，
+       壓過頭等於把 aurora 做成暗紅色，所以取剛好及格的那個值。 */
+  --scrim-page:       rgba(26, 16, 53, 0.26);
+
+  /* ---------- 玻璃層（本系統的核心） ----------
+     四階不透明度對應四種層級。**這四個值是原站實測值**：
+     原站的 .glass / .preview-panel / .panels 全部是 rgba(255,255,255,0.2)，
+     hover 態是 0.4（.copy-button:hover）。 */
+  --glass-subtle:     rgba(255, 255, 255, 0.10);  /* 最淡：巢狀內層 */
+  --glass:            rgba(255, 255, 255, 0.20);  /* 標準：卡片、按鈕（原站實測） */
+  --glass-strong:     rgba(255, 255, 255, 0.40);  /* hover、強調（原站實測） */
+  --glass-solid:      rgba(255, 255, 255, 0.60);  /* 幾乎不透明：需要深色字時 */
+
+  /* ---------- 元件暗紗 ----------
+     🔴 白色玻璃會把底色**提亮**，白字反而更難讀 ——
+        這是 glassmorphism 最反直覺的地方。
+
+        實測（暗紗後的橘停駐點，白字）：
+          裸底              5.55
+          + glass .20       3.07  ← 玻璃讓它更糟
+          + glass .40 hover 2.26  ← hover 讓它更糟
+
+        所以玻璃層底下要再墊一層深色暗紗，抵銷白膜的提亮。
+        rest 用 .25、hover 用 .50（因為白膜從 .20 加到 .40）。 */
+  --scrim-glass:        rgba(26, 16, 53, 0.25);
+  --scrim-glass-strong: rgba(26, 16, 53, 0.50);
+
+  /* ---------- 玻璃邊框（高光） ----------
+     半透明白邊模擬玻璃邊緣的折射亮線，不可省略。
+     0.3 是原站實測值（.glass 的 border）。 */
+  --glass-border:        rgba(255, 255, 255, 0.30);
+  --glass-border-subtle: rgba(255, 255, 255, 0.10);  /* 原站按鈕的 border 值 */
+  --glass-border-strong: rgba(255, 255, 255, 0.40);
+
+  /* ---------- 文字 ----------
+     彩色漸層上只能用純白系，灰字會直接消失。
+
+     ⚠ ink-soft / ink-dim 的 alpha 是**依合成後對比反推**出來的，
+       不是憑感覺挑的：
+         soft .86 → 在玻璃上最差 4.63（過 AA 4.5）
+         dim  .76 → 在玻璃上最差 4.00（只給 ≥24px 大字或非文字用途，門檻 3） */
+  --color-ink:        #FFFFFF;
+  --color-ink-soft:   rgba(255, 255, 255, 0.86);
+  --color-ink-dim:    rgba(255, 255, 255, 0.76);
+  --color-ink-cyan:   #26E6FF;   /* 原站用於程式碼高亮 */
+
+  /* 深色字：只用在 --glass-solid（.60）這種夠亮的面上。
+     實測在 --surface-solid 上對比 8.96（淺）／7.64（暗）。 */
+  --color-ink-inverse: #1A1035;
+
+  /* ---------- 實心面的不透明備援色 ----------
+     🔴 --glass-solid 是 rgba(255,255,255,.6)，它的「真實顏色」取決於底下是什麼。
+        把它寫成 background-color 的不透明近似值，有兩個好處：
+          1. 不支援 backdrop-filter 時仍然是一個能讀的面，不是一團半透明
+          2. 稽核工具（audit-render 的 effBg）量得到真正的底色，
+             不會往上找到 body 而算出假的對比數字
+        值 = .60 白 疊在 --color-bg-flat 之上。 */
+  --surface-solid:       #D8B0B8;   /* ink 對比 9.23 */
+  --surface-solid-hover: #E7CDD2;   /* ink 對比 12.05 */
+
+  /* ---------- 狀態色 ----------
+     只用於提示，不參與版面配色。三個都是原站實測值。 */
+  --color-success:      #2AEE62;
+  --color-success-dark: #008325;
+  --color-success-glow: rgba(0, 255, 72, 0.714);
+
+  /* ---------- 程式碼高亮 ----------
+     在 code 區塊的合成底（暗紗 + 玻璃 + rgba(0,0,0,.25)）上全部 ≥4.5 */
+  --code-keyword: #FFBFD8;
+  --code-string:  #B6E88A;
+  --code-number:  #FFC86B;
+  --code-fn:      #26E6FF;
+}
+
+/* ==========================================================
+   Dim 模式：偏暗版本
+
+   ⚠ 這套系統沒有一般意義的「深色模式」。
+     底色本身就是彩色漸層，沒有「亮」與「暗」的區分 ——
+     probe-theme 實測原站 dualTheme: false，
+     沒有 prefers-color-scheme、沒有 data-theme、沒有 localStorage key。
+
+   🔴 所以下面這一整組是**本 bundle 補的，不是原站拆出來的**。
+      補的方式：把三個停駐點各自壓暗到原色明度的 ~55%，
+      色相與飽和維持不變 —— 否則會變成灰階，
+      玻璃層就失去折射的意義，整個 glassmorphism 的前提沒了。
+
+   ⚠⚠ 2026-08-29 重建時修正的實作缺陷：
+      舊版這一段寫的是 --color-glass / --color-glass-strong /
+      --color-glass-border / --color-ink-muted，
+      但全 bundle 實際使用的變數名是 --glass / --glass-strong /
+      --glass-border / --color-ink-soft。
+
+      **四個變數名全部對不上 → 這段深色 CSS 一行都沒生效。**
+      這正是 AGENT-LESSONS 記載的「寫了色值卻沒真的實作」，
+      只是這次更隱蔽：它不在註解裡，它是真的 CSS，只是名字錯了。
+   ========================================================== */
+
+[data-theme="dim"],
+[data-theme="dark"] {
+  /* 壓暗後的停駐點（明度 ≈ 原色 55%，色相不變） */
+  --color-aurora-1: #8F3F12;
+  --color-aurora-2: #8A2533;
+  --color-aurora-3: #4F1450;
+  --color-bg-raw:   #72202F;
+  --color-bg-flat:  #5B1C31;   /* = 暗紗 .26 疊在 #72202F 上，ink 對比 11.36 */
+
+  --surface-solid:       #BDA4AC;   /* .60 白 疊在 #5B1C31 上，ink 對比 7.78 */
+  --surface-solid-hover: #D6C6CB;   /* ink 對比 10.97 */
+
+  /* 底色已經夠暗，暗紗維持不變即可 */
+  --scrim-page: rgba(26, 16, 53, 0.26);
+
+  /* 底色暗了，白膜要跟著降低，否則玻璃會浮得太明顯 */
+  --glass-subtle:  rgba(255, 255, 255, 0.06);
+  --glass:         rgba(255, 255, 255, 0.12);
+  --glass-strong:  rgba(255, 255, 255, 0.22);
+  --glass-solid:   rgba(255, 255, 255, 0.60);
+
+  /* 白膜變薄了，抵銷用的暗紗也要跟著變薄 */
+  --scrim-glass:        rgba(26, 16, 53, 0.12);
+  --scrim-glass-strong: rgba(26, 16, 53, 0.28);
+
+  --glass-border:        rgba(255, 255, 255, 0.22);
+  --glass-border-subtle: rgba(255, 255, 255, 0.08);
+  --glass-border-strong: rgba(255, 255, 255, 0.32);
+
+  /* 深色底上不用純白，#F2F2F5 讓大面積文字不刺眼 */
+  --color-ink:      #F2F2F5;
+  --color-ink-soft: rgba(242, 242, 245, 0.86);
+  --color-ink-dim:  rgba(242, 242, 245, 0.76);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-aurora-1: #8F3F12;
+    --color-aurora-2: #8A2533;
+    --color-aurora-3: #4F1450;
+    --color-bg-raw:   #72202F;
+    --color-bg-flat:  #5B1C31;
+
+    --surface-solid:       #BDA4AC;
+    --surface-solid-hover: #D6C6CB;
+
+    --scrim-page: rgba(26, 16, 53, 0.26);
+
+    --glass-subtle:  rgba(255, 255, 255, 0.06);
+    --glass:         rgba(255, 255, 255, 0.12);
+    --glass-strong:  rgba(255, 255, 255, 0.22);
+    --glass-solid:   rgba(255, 255, 255, 0.60);
+
+    --scrim-glass:        rgba(26, 16, 53, 0.12);
+    --scrim-glass-strong: rgba(26, 16, 53, 0.28);
+
+    --glass-border:        rgba(255, 255, 255, 0.22);
+    --glass-border-subtle: rgba(255, 255, 255, 0.08);
+    --glass-border-strong: rgba(255, 255, 255, 0.32);
+
+    --color-ink:      #F2F2F5;
+    --color-ink-soft: rgba(242, 242, 245, 0.86);
+    --color-ink-dim:  rgba(242, 242, 245, 0.76);
+  }
+}

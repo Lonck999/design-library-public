@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tint Inline — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .kit { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem 4rem; }
+  .kit > h1 { font: var(--ti-h1-w) var(--ti-h1) / var(--ti-h1-lh) var(--ti-font); letter-spacing: var(--ti-track-display); margin: 2rem 0 .5rem; }
+  .kit h2.sec { font: var(--ti-h3-w) var(--ti-h3) / var(--ti-h3-lh) var(--ti-font); letter-spacing: var(--ti-track-heading); margin: 2.5rem 0 .5rem; }
+  .kit .note { text-wrap: pretty; max-width: 46rem; margin: .25rem 0 1rem; color: var(--ti-text-2); font-size: var(--ti-sm); line-height: 1.55; }
+  .kit code { font: .9em var(--ti-font-mono); white-space: nowrap; }
+  .sizes { display: grid; gap: 1rem; }
+  .sizes .ti-prose { max-inline-size: none; }
+  .sizes .ti-prose p { margin: 0; }
+  .sizes .ti-prose > p:first-of-type { font-size: 1em; letter-spacing: normal; }   /* 導言段放大 1.1em 的規則不套到字級示範列（_ti-claims T2 第一輪量到 17.6px）*/
+  .themes { display: grid; gap: 1.5rem; }
+  .theme { border-radius: 8px; padding: 1.5rem; display: grid; gap: 1.25rem; align-content: start; border: 1px solid var(--ti-line); }
+  .theme > .tag { font: .75rem var(--ti-font-mono); color: var(--ti-text-2); }
+  /* 示範用的三個字色：只設 color，底線色一個字都沒寫（light-dark 兩主題都過 4.5，audit-render 第一輪 dark 量到寫死值 2.15～3.06）*/
+  .tint-row .tint-blue   { color: light-dark(oklch(50% .15 250deg), oklch(78% .11 250deg)); }
+  .tint-row .tint-green  { color: light-dark(oklch(48% .13 150deg), oklch(80% .13 150deg)); }
+  .tint-row .tint-purple { color: light-dark(oklch(45% .16 300deg), oklch(78% .11 300deg)); }
+  .tint-row { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: 1.25rem; }
+</style>
+</head>
+<body class="ti-page">
+<main class="kit">
+  <h1>Tint Inline</h1>
+  <p class="note">底線色不是另一個顏色，是字色的淡版：行內連結的底線 = <code>color-mix(in oklch, currentColor 45%, transparent)</code>、1px、偏移 <code>.16em</code>。hover／focus 時顏色從字移到線 —— 字退回正文色，底線變實心並加粗到 2px。致謝行是唯一借外來色相的角色。站頭、tag、文章卡標題、按鈕不畫底線。拆解自 blog.master.dev，2026-11-20。</p>
+
+  <h2 class="sec">底線跟著字色走（同一條規則）</h2>
+  <p class="note">四顆連結只改了 <code>color</code>（class 只寫字色），沒有任何一顆另外指定底線色 —— 底線各自是自己字色的 45%。</p>
+  <div class="tint-row ti-prose" id="tints">
+    <span>預設 <a class="ti-link" href="#t1">連結色</a></span>
+    <span>改成 <a class="ti-link tint-blue" href="#t2">藍</a></span>
+    <span>改成 <a class="ti-link tint-green" href="#t3">綠</a></span>
+    <span>改成 <a class="ti-link tint-purple" href="#t4">紫</a></span>
+  </div>
+
+  <h2 class="sec">偏移是純 em</h2>
+  <p class="note">16px → 2.56px；24px → 3.84px；32px → 5.12px。沒有固定下限（對照第 1 份 dash-inline 的 <code>max(5px, .28em)</code>）。</p>
+  <div class="sizes">
+    <!-- C:Sizes -->
+    <article class="ti-prose" id="sz-16" style="font-size:16px"><p>16px：<a class="ti-link" href="#s16">底線偏移跟著字級</a>長。</p></article>
+    <article class="ti-prose" id="sz-24" style="font-size:24px"><p>24px：<a class="ti-link" href="#s24">底線偏移跟著字級</a>長。</p></article>
+    <article class="ti-prose" id="sz-32" style="font-size:32px"><p>32px：<a class="ti-link" href="#s32">底線偏移跟著字級</a>長。</p></article>
+    <!-- /C:Sizes -->
+  </div>
+
+  <h2 class="sec">淺色與深色</h2>
+  <div class="themes">
+    <section class="theme ti-scheme" id="t-light" data-scheme="light"><span class="tag">data-scheme="light"</span>
+    <!-- C:Light -->
+    <header class="ti-header"><span class="ti-header__brand">Master.dev <span>Blog</span></span><a class="ti-header__link" href="#">課程</a><a class="ti-header__link" href="#">文章</a><a class="ti-header__link" href="#">電子報</a></header>
+    <article class="ti-prose" id="prose-light"><p class="ti-byline">作者 <a class="ti-link" href="#a">某位作者</a>・2026-11-20</p><h2>行內連結</h2><p>夾在句子裡的連結畫底線，底線色是<a class="ti-link" href="#c">連結字色的淡版</a>；字色一換，<a class="ti-link" href="#u">底線自動跟著換</a>，不必另外補 token。</p><ul><li>粗細預設 1px，作用中 2px，見 <a class="ti-link" href="#b">底線粗細</a>。</li><li>偏移用 <code>.16em</code>，跟字級一起長。</li></ul><div class="ti-code"><pre><code>.ti-link {
+  text-decoration-color: color-mix(in oklch, currentColor 45%, transparent);
+}</code></pre></div><p>滑過或用 Tab 走到<a class="ti-link" href="#n">這顆連結</a>時，字退回正文色，底線變實心加粗 —— 顏色從字移到線。</p></article>
+    <footer class="ti-credits"><p>本站由 <a class="ti-link--credit" href="#s1">贊助者甲</a> 與 <a class="ti-link--credit" href="#s2">贊助者乙</a> 支持。</p></footer>
+    <!-- /C:Light -->
+    </section>
+    <section class="theme ti-scheme" id="t-dark" data-scheme="dark"><span class="tag">data-scheme="dark"</span>
+    <!-- C:Dark -->
+    <header class="ti-header"><span class="ti-header__brand">Master.dev <span>Blog</span></span><a class="ti-header__link" href="#">課程</a><a class="ti-header__link" href="#">文章</a><a class="ti-header__link" href="#">電子報</a></header>
+    <article class="ti-prose" id="prose-dark"><p class="ti-byline">作者 <a class="ti-link" href="#a">某位作者</a>・2026-11-20</p><h2>行內連結</h2><p>夾在句子裡的連結畫底線，底線色是<a class="ti-link" href="#c">連結字色的淡版</a>；字色一換，<a class="ti-link" href="#u">底線自動跟著換</a>，不必另外補 token。</p><ul><li>粗細預設 1px，作用中 2px，見 <a class="ti-link" href="#b">底線粗細</a>。</li><li>偏移用 <code>.16em</code>，跟字級一起長。</li></ul><div class="ti-code"><pre><code>.ti-link {
+  text-decoration-color: color-mix(in oklch, currentColor 45%, transparent);
+}</code></pre></div><p>滑過或用 Tab 走到<a class="ti-link" href="#n">這顆連結</a>時，字退回正文色，底線變實心加粗 —— 顏色從字移到線。</p></article>
+    <footer class="ti-credits"><p>本站由 <a class="ti-link--credit" href="#s1">贊助者甲</a> 與 <a class="ti-link--credit" href="#s2">贊助者乙</a> 支持。</p></footer>
+    <!-- /C:Dark -->
+    </section>
+  </div>
+
+  <h2 class="sec">不畫底線的位置</h2>
+  <p class="note">tag 有框、文章卡標題是粗體大字（hover 才出現底線）、按鈕有框 —— 每一種都有不靠顏色的可點線索。</p>
+  <!-- C:Exceptions -->
+    <ul class="ti-tags" aria-label="標籤"><li><a class="ti-tag" href="#">CSS</a></li><li><a class="ti-tag" href="#">Interop</a></li><li><a class="ti-tag" href="#">margin-trim</a></li><li><a class="ti-tag" href="#">random()</a></li></ul>
+  <div class="ti-cards"><section class="ti-card"><h3 class="ti-card__title"><a class="ti-card__link" href="#">五個讓文字排版更輕鬆的 CSS 值</a></h3><p class="ti-card__meta">標題連結：預設無底線</p></section><section class="ti-card"><h3 class="ti-card__title"><a class="ti-card__link" href="#">用現代 CSS 畫圖表</a></h3><p class="ti-card__meta">hover 才出現底線</p></section></div>
+  <a class="ti-button" href="#">看所有課程</a>
+    <!-- /C:Exceptions -->
+</main>
+</body>
+</html>

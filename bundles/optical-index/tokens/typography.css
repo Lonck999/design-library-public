@@ -1,0 +1,216 @@
+/* ============================================================
+   optical-index — 排版層
+   來源：v-fonts.com 瀏覽器實測（scripts/_oi-axis-probe.mjs →
+   captures/optical-index/_axis-probe.json）
+
+   🔴 這一層是整個 bundle 的識別度所在。讀之前先接受一件事：
+
+      **這裡沒有 font-weight。一個都沒有。**
+
+      每一階的粗細都是 `font-variation-settings: 'wght' N`，
+      而 N 是連續軸上的任意實數，不是 100/200/…/900 那九檔。
+      原站實測用到 200 / 250 / 300 / 320 / 360 / 500 / 600 / 650 / 700 / 800
+      —— 其中 320、360、650 三個值在離散字重系統裡**根本寫不出來**。
+
+   🔴 第二件事：opsz 跟著字級走。
+
+      | 階  | font-size | opsz | 為什麼 |
+      |-----|-----------|------|--------|
+      | 角標 | 10px     | 8    | 小字要撐開字腔、加粗筆畫才讀得到 |
+      | meta | 12px     | 12   | 一比一 |
+      | 說明 | 14px     | 14   | 一比一 |
+      | 內文 | 16px     | auto | 落在字型預設光學尺寸上，交給瀏覽器 |
+      | 標題 | 32px     | 20   | 大字要收緊、削細，否則會顯得笨重 |
+
+      ⚠ 注意標題那格：字級 32 但 opsz 只給 20，**不是一比一**。
+        原站刻意壓住 —— 一比一會讓大標的筆畫細到失去份量。
+        這個「不對稱」正是人工調過的證據，照抄，不要自作聰明改成 32。
+   ============================================================ */
+
+:root {
+  /* 級距（原站實測，root = 16px）*/
+  --oi-text-micro:   0.625rem;  /* 10px  .beta 角標 */
+  --oi-text-small:   0.75rem;   /* 12px  meta / footer / tag / 控制列 */
+  --oi-text-caption: 0.875rem;  /* 14px */
+  --oi-text-body:    1rem;      /* 16px  內文 */
+  --oi-text-lead:    1.25rem;   /* 20px */
+  --oi-text-h2:      1.5rem;    /* 24px */
+  --oi-text-h1:      2rem;      /* 32px  實測 h1 = 32px */
+  --oi-text-display: 5.5rem;    /* 88px  實測 .sample 字樣展示 */
+
+  /* 行高：原站 :root 就是 1.25，而且**整站幾乎不變** ——
+     實測 body/h1/p/li 的 lineHeightRatio 全是 1.25。
+     ⚠ 只有 .tag 是 1.5（18px/12px）—— 因為它會換行成多列標籤雲。 */
+  --oi-lh-tight:  1;
+  --oi-lh-base:   1.25;
+  --oi-lh-loose:  1.5;
+}
+
+/* ================================================================
+   🔴 特徵 CSS —— 這一段就是 optical-index 的識別度
+   每一條都是「wght + opsz 一起宣告」，而且兩者互相牽制。
+   ================================================================ */
+
+body,
+.oi-body {
+  font-family: var(--oi-font);
+  font-size: var(--oi-text-body);
+  line-height: var(--oi-lh-base);
+  color: var(--oi-ink);
+  background: var(--oi-bg);
+  /* 🔴 內文不宣告 opsz，交給 auto —— 16px 正落在字型預設光學尺寸 */
+  font-optical-sizing: auto;
+  font-variation-settings: 'wght' var(--oi-wght-body);
+  text-align: left;
+}
+
+h1,
+.oi-h1 {
+  font-size: var(--oi-text-h1);
+  line-height: var(--oi-lh-base);
+  color: var(--oi-ink-display);
+  /* 🔴 32px 字配 opsz 20，不是 32 —— 見檔頭那張表 */
+  font-variation-settings: 'opsz' var(--oi-opsz-display), 'wght' var(--oi-wght-display);
+  margin-top: 0;
+}
+
+h2,
+.oi-h2 {
+  font-size: var(--oi-text-h2);
+  line-height: var(--oi-lh-base);
+  color: var(--oi-ink-display);
+  font-variation-settings: 'opsz' var(--oi-opsz-display), 'wght' var(--oi-wght-emph);
+}
+
+h3,
+.oi-h3 {
+  /* ⚠ h3 實測 16px —— 跟內文同級。
+     階層完全靠 wght 650 拉開，不靠字級。
+     這正是「連續軸取代離散字重」最直接的示範：
+     650 這個值讓它明顯比內文重、又明顯比 h1 的 800 輕，
+     而離散系統只能在 600 和 700 之間二選一。 */
+  font-size: var(--oi-text-body);
+  line-height: var(--oi-lh-base);
+  color: var(--oi-ink);
+  font-variation-settings: 'wght' var(--oi-wght-nav);
+}
+
+p,
+.oi-p {
+  font-size: var(--oi-text-body);
+  line-height: var(--oi-lh-base);
+  font-variation-settings: 'wght' var(--oi-wght-body);
+  max-width: var(--oi-measure);
+}
+
+/* ---- 🔴 12px 那一階：站上出現次數最多的排版規則（G-18）----
+   footer / meta / count / breadcrumbs / controls / figcaption / tag
+   全部共用同一組軸值。漏掉它等於漏掉半個站。 */
+footer,
+.oi-meta,
+.oi-count,
+.oi-breadcrumbs,
+.oi-controls,
+figcaption,
+.oi-caption {
+  font-size: var(--oi-text-small);
+  line-height: var(--oi-lh-base);
+  color: var(--oi-ink-muted);
+  font-variation-settings: 'opsz' var(--oi-opsz-small), 'wght' var(--oi-wght-meta);
+}
+
+/* ---- 10px 角標：opsz 8 是整站最小的光學尺寸 ---- */
+.oi-badge {
+  font-size: var(--oi-text-micro);
+  line-height: 1;
+  display: inline-block;
+  position: relative;
+  top: -1.25em;
+  margin-left: var(--oi-gap-tight);
+  color: var(--oi-ink);
+  font-variation-settings: 'opsz' var(--oi-opsz-micro), 'wght' var(--oi-wght-badge);
+}
+
+/* ---- 空狀態：用 wght 300 + opsz 20 讓它「輕下去」而不是「灰下去」----
+   🔴 這是 opsz 系統才有的手法：一般系統只能調顏色，
+      這裡是把筆畫本身變細，資訊層級靠字型自己表達。 */
+.oi-empty {
+  color: var(--oi-ink-muted);
+  font-variation-settings: 'opsz' var(--oi-opsz-display), 'wght' var(--oi-wght-faint);
+}
+
+/* ---- 導覽：與 h3 同一個 650 檔位 ---- */
+.oi-nav a,
+.oi-link-strong {
+  font-variation-settings: 'wght' var(--oi-wght-nav);
+  text-decoration: none;
+}
+
+.oi-nav a:hover,
+.oi-link-strong:hover {
+  text-decoration: underline;
+}
+
+/* ---- 連結：原站預設帶底線，hover 才換色 ---- */
+a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+a:hover,
+a:active {
+  color: var(--oi-accent);
+}
+
+/* ---- 說明文字（caption 級）---- */
+.oi-caption-sm {
+  font-size: var(--oi-text-caption);
+  font-variation-settings: 'opsz' var(--oi-opsz-caption), 'wght' var(--oi-wght-caption);
+  color: var(--oi-ink-muted);
+}
+
+/* ---- 字樣展示：88px 巨型字。
+   ⚠ 原站這裡用的是 wdth 65（窄體軸）——
+     Roboto Flex 有 wdth 軸，所以這條可以照抄。
+     但它是**展示用**，不是排版階層的一部分。 */
+.oi-specimen {
+  font-size: var(--oi-text-display);
+  line-height: var(--oi-lh-tight);
+  color: var(--oi-ink-display);
+  font-variation-settings: 'opsz' 96, 'wght' var(--oi-wght-display), 'wdth' 65;
+  padding: var(--oi-space-xl) 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ================================================================
+   🔴 opsz 對照組 —— 這是本 bundle 最值得看的一段
+   同一個字級，只差 opsz，肉眼就看得出筆畫粗細與字腔的差別。
+   保留它，它是「為什麼要用可變字型」的證據，不是裝飾。
+   ================================================================ */
+.oi-opsz-demo {
+  font-size: var(--oi-text-h1);
+  line-height: var(--oi-lh-base);
+  margin: 0;
+}
+
+.oi-opsz-demo--8   { font-variation-settings: 'opsz' 8,   'wght' 400; }
+.oi-opsz-demo--14  { font-variation-settings: 'opsz' 14,  'wght' 400; }
+.oi-opsz-demo--20  { font-variation-settings: 'opsz' 20,  'wght' 400; }
+.oi-opsz-demo--72  { font-variation-settings: 'opsz' 72,  'wght' 400; }
+.oi-opsz-demo--144 { font-variation-settings: 'opsz' 144, 'wght' 400; }
+
+/* ---- wght 連續刻度展示 ---- */
+.oi-wght-demo {
+  font-size: var(--oi-text-lead);
+  line-height: var(--oi-lh-base);
+  margin: 0;
+}
+
+.oi-wght-demo--200 { font-variation-settings: 'wght' 200; }
+.oi-wght-demo--250 { font-variation-settings: 'wght' 250; }
+.oi-wght-demo--320 { font-variation-settings: 'wght' 320; }
+.oi-wght-demo--360 { font-variation-settings: 'wght' 360; }
+.oi-wght-demo--500 { font-variation-settings: 'wght' 500; }
+.oi-wght-demo--650 { font-variation-settings: 'wght' 650; }
+.oi-wght-demo--800 { font-variation-settings: 'wght' 800; }

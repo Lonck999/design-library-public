@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depth Stage — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .kit { padding: var(--ds-space-4xl); max-width: var(--ds-container); margin: 0 auto; }
+  .kit-sec { margin-bottom: var(--ds-space-4xl); }
+  .kit-row { display: flex; gap: var(--ds-space-sm); flex-wrap: wrap; align-items: center; margin-top: var(--ds-space-lg); }
+  .swatch { width: 120px; }
+  .swatch-chip { height: 64px; border: 1px solid var(--ds-line); }
+  .swatch-name { font-size: var(--ds-text-xs); margin-top: 4px; text-transform: none; color: var(--ds-ink-mute); }
+</style>
+</head>
+<body class="ds-shell">
+<div class="kit">
+
+  <section class="kit-sec">
+    <span class="ds-label ds-label--mute">Depth Stage</span>
+    <h1 style="margin-top: var(--ds-space-sm);">UI Kit</h1>
+  </section>
+
+  <section class="kit-sec">
+    <h2>底色三階（深度的主要載體）</h2>
+    <div class="kit-row">
+      <div class="swatch"><div class="swatch-chip ds-layer-far"></div><div class="swatch-name">stage #DFDFDF</div></div>
+      <div class="swatch"><div class="swatch-chip ds-layer-mid"></div><div class="swatch-name">surface #FFFFFF</div></div>
+      <div class="swatch"><div class="swatch-chip ds-layer-alt"></div><div class="swatch-name">alt #EBEBEB</div></div>
+      <div class="swatch"><div class="swatch-chip ds-layer-near"></div><div class="swatch-name">deep #3E3E3E</div></div>
+      <div class="swatch"><div class="swatch-chip ds-layer-near-2"></div><div class="swatch-name">deep-2 #4B4B4B</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--ds-accent);"></div><div class="swatch-name">accent #FF6060</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--ds-accent-strong);"></div><div class="swatch-name">strong #C62828</div></div>
+    </div>
+  </section>
+
+  <section class="kit-sec">
+    <h2>按鈕</h2>
+    <div class="kit-row">
+      <button class="ds-btn" type="button">主要動作</button>
+      <button class="ds-btn ds-btn--secondary" type="button">次要動作</button>
+      <button class="ds-btn" type="button" disabled>停用</button>
+      <button class="ds-btn ds-btn--round" type="button" aria-label="重播">↻</button>
+      <button class="ds-btn ds-btn--round ds-btn--round-lg" type="button">Scale</button>
+    </div>
+    <p style="margin-top: var(--ds-space-lg); color: var(--ds-ink-mute); font-size: var(--ds-text-xs); text-transform: none;">
+      🔴 主要按鈕沿用原站配色（白字 on #FF6060），實測對比 2.96 未達 AA ——
+      故按鈕文字為 12px 粗體大寫，且 hover 時切到 #C62828（5.62 ✓AA）。
+    </p>
+  </section>
+
+  <section class="kit-sec">
+    <h2>文字層級</h2>
+    <div style="margin-top: var(--ds-space-lg);">
+      <h1>H1 / 18px</h1>
+      <h2 style="margin-top: var(--ds-space-sm);">H2 / 14px</h2>
+      <h4 style="margin-top: var(--ds-space-sm);">H4 / 12px</h4>
+      <span class="ds-label" style="display: block; margin-top: var(--ds-space-sm);">Label / 12px ls .12em</span>
+      <span class="ds-legend" style="margin-top: var(--ds-space-sm);">Legend / 13px</span>
+      <p style="margin-top: var(--ds-space-lg); text-transform: none;">
+        內文 14px，用系統 Helvetica Neue Light 堆疊。
+        🔴 本系統靠「全大寫 ＋ 字距」分層，不靠字級落差 ——
+        H1 到 H4 只差 6px。
+      </p>
+    </div>
+  </section>
+
+  <section class="kit-sec">
+    <h2>面板（本系統沒有卡片）</h2>
+    <div class="kit-row" style="align-items: stretch;">
+      <section class="ds-panel" style="flex: 1; min-width: 220px;">
+        <span class="ds-label ds-label--mute">Plain</span>
+        <p style="margin-top: var(--ds-space-sm); text-transform: none;">白底面板。</p>
+      </section>
+      <section class="ds-panel ds-panel--alt" style="flex: 1; min-width: 220px;">
+        <span class="ds-label ds-label--mute">Alt</span>
+        <p style="margin-top: var(--ds-space-sm); text-transform: none;">次階底色。</p>
+      </section>
+      <section class="ds-panel ds-panel--deep" style="flex: 1; min-width: 220px;">
+        <span class="ds-label" style="color: var(--ds-on-deep);">Deep</span>
+        <p style="margin-top: var(--ds-space-sm); text-transform: none;">近景反轉層。</p>
+      </section>
+    </div>
+    <p style="margin-top: var(--ds-space-lg); color: var(--ds-ink-mute); font-size: var(--ds-text-xs); text-transform: none;">
+      原站卡片樣本實測 0 個 —— 它用整片面板與底色階分區，不用圓角方塊。
+    </p>
+  </section>
+
+  <section class="kit-sec">
+    <h2>深度：入場動作</h2>
+    <div class="ds-stage-far" style="margin-top: var(--ds-space-lg); padding: var(--ds-space-xl); background: var(--ds-surface-alt);">
+      <div class="ds-panel" id="demo-frame">
+        <span class="ds-label ds-label--mute">Demo</span>
+        <p style="margin-top: var(--ds-space-sm); text-transform: none;">按下按鈕，這片會從 Z 軸外重新飛進來。</p>
+      </div>
+    </div>
+    <div class="kit-row">
+      <button class="ds-btn" type="button" id="replay-near">近景入場</button>
+      <button class="ds-btn ds-btn--secondary" type="button" id="replay-far">遠景入場</button>
+    </div>
+  </section>
+
+  <section class="kit-sec">
+    <h2>連結與陰影</h2>
+    <div class="kit-row">
+      <a class="ds-link" href="#">下劃線由中心展開</a>
+    </div>
+    <div class="kit-row">
+      <div class="ds-panel ds-raise-sm" style="min-width: 150px;"><span class="ds-label">raise-sm</span></div>
+      <div class="ds-panel ds-raise-md" style="min-width: 150px;"><span class="ds-label">raise-md</span></div>
+      <div class="ds-panel ds-raise-lg" style="min-width: 150px;"><span class="ds-label">raise-lg</span></div>
+    </div>
+    <p style="margin-top: var(--ds-space-lg); color: var(--ds-ink-mute); font-size: var(--ds-text-xs); text-transform: none;">
+      原站實測只有 4 條陰影且都極淺 —— 層級主要不靠投影。
+    </p>
+  </section>
+
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  var demo = document.getElementById('demo-frame');
+  function replay(depth) {
+    var c = depth === 'far' ? 'ds-enter-far' : 'ds-enter-near';
+    demo.classList.remove('ds-enter-near', 'ds-enter-far');
+    void demo.offsetWidth;
+    demo.classList.add(c);
+  }
+  document.getElementById('replay-near').addEventListener('click', function () { replay('near'); });
+  document.getElementById('replay-far').addEventListener('click', function () { replay('far'); });
+</script>
+</body>
+</html>

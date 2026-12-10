@@ -1,0 +1,95 @@
+/* ==========================================================
+   Geist Precision — Spacing, Radius, Shadow, Motion
+
+   ⚠ 本系統不用陰影做層次。
+     深度來自三件事：
+       1. #0A0A0A vs #000000 的 4% 亮度差
+       2. 1px 的描邊
+       3. 大量留白
+
+   ⚠ 圓角只有兩種：6px 和 pill。沒有中間值。
+     不會出現 8px、12px、16px。
+   ========================================================== */
+
+:root {
+  /* ---------- 間距 ---------- */
+  --space-2xs: 2px;
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  12px;
+  --space-lg:  16px;
+  --space-xl:  20px;
+  --space-2xl: 24px;
+  --space-3xl: 40px;
+  --space-4xl: 64px;
+
+  --container-max: 1394px;
+  --nav-height:    64px;
+
+  /* ---------- 斷點 ----------
+     2026-08-29 probe-responsive 實測（captures/vercel/responsive.json）。
+
+     原站宣告 8 個（依規則數）：
+       min-961px(470) min-601px(417) min-401px(117) max-600px(109)
+       max-960px(92)  min-1200px(76) min-600px(42)  max-768px(27)
+
+     實測「前後 1px 真的換版」的有 6 個，但**成對出現**（600/601、960/961），
+     那是同一個換版點的兩側，實際上是四個：
+       401px  → h1 48px → 64px
+       600px  → 網格 2 → 3 欄
+       960px  → 網格 3 → 4 欄
+       1200px → 網格 4 → 6 欄 */
+  --bp-xs:  401px;
+  --bp-sm:  600px;
+  --bp-md:  768px;
+  --bp-lg:  960px;
+  --bp-xl:  1200px;
+
+  /* ---------- 圓角：只有兩種 ---------- */
+  --radius-none: 0px;
+  --radius-sm:   6px;      /* 緊湊元件：小按鈕、輸入框、卡片 */
+  --radius-pill: 9999px;   /* 主要行動按鈕 */
+
+  /* ---------- 描邊（取代陰影） ----------
+
+     0 0 0 1px 是「沒有位移、沒有模糊、只有擴散」的陰影。
+     視覺效果等同 border，但不佔 box model，
+     所以 hover 切換時不會造成位移抖動。
+     這是整套系統最常用的技法。 */
+
+  --ring:        0 0 0 1px var(--color-border);
+  --ring-strong: 0 0 0 1px var(--color-border-strong);
+  --ring-focus:  0 0 0 1px var(--blue-700);
+
+  /* 唯一允許的「真」陰影：彈出層
+     即使如此也極度克制 */
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.4);
+
+  /* ---------- 動效 ----------
+     一律用 Material 標準曲線，沒有 bounce 或 elastic。
+     時間都在 .1~.3s，快到幾乎察覺不到。 */
+  --easing:        cubic-bezier(.4, 0, .2, 1);
+  --motion-color:  color .1s var(--easing), background-color .1s var(--easing);
+  --motion-all:    all .15s var(--easing);
+  --motion-fade:   opacity .3s var(--easing);
+}
+
+/* ==========================================================
+   版面
+   ========================================================== */
+.ds-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-2xl);
+}
+
+.ds-stack   { display: grid; gap: var(--space-lg); }
+.ds-stack-lg { display: grid; gap: var(--space-3xl); }
+.ds-row {
+  display: flex; align-items: center;
+  gap: var(--space-md); flex-wrap: wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

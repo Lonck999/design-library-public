@@ -1,0 +1,61 @@
+/* ============================================================
+   Typeset Flow — 主入口
+   印刷排版塑形正文流的設計系統
+
+   拆解自 https://api.example.com/（2026-09-20 擷取）
+   風格分類：typeset-flow（Library 第 1 份）
+
+   ============================================================
+   🔴 這份 bundle 跟其他 43 份最大的差別
+
+   其他 bundle 的 token 是**顏色、間距、圓角** ——
+   改 token 會改變「東西長什麼樣」。
+
+   這一份的 token 是**字型的排版行為** ——
+   改 token 會改變「文字怎麼被排出來」：
+
+       --tf-numerals-body: oldstyle-nums;    → 全站數字換型態
+       --tf-caps-small:    small-caps;       → 全站大寫換型態
+       --tf-hyphenation:   auto;             → 全站要不要斷字
+       --tf-text-indent:   1.75em;           → 全站段落縮排
+
+   一行都不用碰選擇器。
+
+   ============================================================
+   🔴 識別度來自哪裡（以及它多容易靜默消失）
+
+   把顏色全部拿掉，這套系統的識別度一點都不會掉
+   （原站 205 個變數裡只有一個非中性色）。
+
+   把 OpenType 特性拿掉，它就變成一個普通的襯線部落格 ——
+   **而且畫面上不會有任何錯誤訊息。**
+
+   這件事在做這份 bundle 時真的發生了一次：
+   第一版字型從 Google Fonts 抓，41 個檔案全部正常，
+   但 Google 的 subset **把 onum 和 smcp 整個拿掉了**。
+   CSS 照寫、瀏覽器不報錯、verify-fonts 會過 —— 只是什麼都不會發生。
+
+   👉 完整經過與防法見 tokens/fonts.css 檔頭，
+      驗證腳本：scripts/verify-otf-features.py
+
+   ============================================================
+   匯入順序
+
+   1. tokens/colors.css   紙張灰階（最不重要的一層）
+   2. tokens/fonts.css    🔴 字型 + OpenType 旋鈕（核心）
+   3. tokens/scale.css    尺標（px 版面 / em 正文，嚴格分開）
+   4. components/layout.css      版面（float 側註、多欄、列印）
+   5. components/components.css  正文流與元件
+   6. components/motion.css      特徵層（連結底線挖空、點線邊框、互動位移）
+
+   ⚠️ 順序有意義：後面的檔案會用到前面定義的變數。
+   本 bundle **不用 @layer**（那是 cascade-layered 那一類的識別度），
+   覆蓋關係就是單純的匯入順序 + 特異性。
+   ============================================================ */
+
+@import url('tokens/colors.css');
+@import url('tokens/fonts.css');
+@import url('tokens/scale.css');
+@import url('components/layout.css');
+@import url('components/components.css');
+@import url('components/motion.css');

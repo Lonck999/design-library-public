@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全球債務危機 — Monocle Editorial</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../components/components.css">
+  <style>
+    /* 範例頁專屬樣式，非設計系統的一部分 */
+    .article-header {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: var(--space-2xl) 0;
+    }
+    .article-hero {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      margin-bottom: var(--space-lg);
+    }
+    .article-content {
+      max-width: 640px;
+      margin: 0 auto;
+      padding-bottom: var(--space-2xl);
+    }
+    .article-content p {
+      margin-bottom: var(--space-md);
+    }
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-border-light);
+      z-index: 100;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-brand {
+      font-family: var(--font-sans);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--color-ink);
+    }
+    .nav-links {
+      display: flex;
+      gap: var(--space-lg);
+    }
+    .nav-links a {
+      font-family: var(--font-sans);
+      font-size: var(--text-small);
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--color-ink-muted);
+    }
+    .nav-links a:hover {
+      color: var(--color-ink);
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="me-skip">跳至主要內容</a>
+
+  <nav class="nav-bar">
+    <div class="me-container nav-inner">
+      <a href="#" class="nav-brand">MONOCLE</a>
+      <div class="nav-links">
+        <a href="#">AFFAIRS</a>
+        <a href="#">BUSINESS</a>
+        <a href="#">CULTURE</a>
+        <a href="#">DESIGN</a>
+      </div>
+      <button class="me-btn me-btn--primary" onclick="MonocleEditorial.theme.toggle()">
+        SUBSCRIBE
+      </button>
+    </div>
+  </nav>
+
+  <main id="main" class="me-container">
+    <header class="article-header">
+      <span class="me-label">AFFAIRS</span>
+      <h1 class="me-display" style="margin-top: var(--space-sm);">
+        全球債務危機：各國政府能否在崩盤前醒悟？
+      </h1>
+      <p class="me-body" style="color: var(--color-ink-muted);">
+        市場力量與 2008、2012 年金融危機的教訓正向政府發出警告。但政策制定者仍有時間採取行動。
+      </p>
+      <div class="article-meta">
+        <div class="me-byline">
+          <div class="me-avatar me-avatar--sm" style="background: var(--color-surface);"></div>
+          <div class="me-byline__text">
+            <span class="me-byline__name">Andrew Tuck</span>
+            <span class="me-byline__meta">Editor in Chief</span>
+          </div>
+        </div>
+        <span class="me-small">3 min read</span>
+      </div>
+    </header>
+
+    <img 
+      src="https://api.example.com/seed/monocle-debt/1200/675" 
+      alt="Stock market display" 
+      class="article-hero"
+    >
+
+    <article class="article-content me-prose me-longform">
+      <p>
+        當我們審視全球經濟格局時，一個令人不安的趨勢正在浮現。從華盛頓到北京，從布魯塞爾到東京，
+        各國政府的債務水平正以前所未有的速度攀升。這不僅僅是數字遊戲——它關乎我們所有人的未來。
+      </p>
+      
+      <p>
+        「市場的記憶很短，」一位資深央行官員在接受 Monocle 採訪時表示。
+        「但歷史的教訓不應被遺忘。2008 年金融危機和 2012 年歐債危機告訴我們，
+        累積的風險終將找到出口。」
+      </p>
+
+      <hr class="me-divider">
+
+      <h2 class="me-headline">警示燈已經亮起</h2>
+      
+      <p>
+        美國國債規模已突破 35 兆美元大關，相當於該國 GDP 的 130%。
+        日本的比率更高，接近 260%。即便是以財政紀律聞名的德國，
+        也在能源危機後打開了「債務煞車」的例外條款。
+      </p>
+
+      <p>
+        但數字只是故事的一部分。真正令人擔憂的是利率環境的結構性轉變。
+        在過去十五年的超低利率時代，各國政府可以輕鬆地以近乎零成本借貸。
+        如今，隨著通膨壓力迫使央行收緊貨幣政策，這種舒適區已經一去不復返。
+      </p>
+
+      <hr class="me-divider">
+
+      <h2 class="me-headline">仍有時間採取行動</h2>
+
+      <p>
+        儘管形勢嚴峻，但還沒有到絕望的地步。政策制定者手中仍有工具。
+        首先，他們可以重新審視支出優先序，將有限資源集中在能提高長期生產力的領域——
+        教育、基礎建設、綠色轉型。
+      </p>
+
+      <p>
+        其次，稅制改革長期被擱置，現在是時候認真面對了。
+        在數位經濟時代，跨國企業的逃稅漏洞需要被堵上。
+        OECD 的全球最低稅率框架是一個開始，但執行力度仍然不足。
+      </p>
+
+      <p>
+        最後，也許是最重要的一點：透明度。
+        各國政府需要誠實地向公民說明財政狀況，而不是用複雜的會計手法掩蓋真相。
+        只有當選民理解問題的嚴重性，民主社會才能做出艱難但必要的選擇。
+      </p>
+
+      <hr class="me-divider">
+
+      <p style="font-style: italic; color: var(--color-ink-muted);">
+        本文刊載於 Monocle 第 196 期（2026 年 9 月號）
+      </p>
+    </article>
+  </main>
+
+  <footer style="background: var(--color-surface-dark); color: var(--color-ink-inverse); padding: var(--space-2xl) 0;">
+    <div class="me-container">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-family: var(--font-sans); font-size: 24px; font-weight: 700;">MONOCLE</span>
+        <span class="me-caption" style="color: var(--color-ink-inverse-muted);">Read more. Live better.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../components/components.bundle.js"></script>
+  <script>
+    MonocleEditorial.theme.restore();
+  </script>
+</body>
+</html>

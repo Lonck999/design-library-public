@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<meta name="probe-ink-fellback" content="0">
+<meta name="probe-ink-key" content="text"><style>
+:root {
+  --color-primary: #41403E;
+  --color-secondary: #0B74D5;
+  --color-tertiary: #86A361;
+  --color-neutral: #FFFFFF;
+  --color-background: #FFFFFF;
+  --color-text: #41403E;
+  --color-ink: #41403E;
+  --color-surface: #FFFFFF;
+  --color-border: #41403E;
+  --color-borderSoft: #E6E7E9;
+  --color-paperEdge: #CDCCCB;
+  --color-focus: #0B74D5;
+  --color-primaryLight: #CDCCCB;
+  --color-primaryText: #272625;
+  --color-secondaryLight: #D8EBFD;
+  --color-secondaryText: #085AA5;
+  --color-success: #86A361;
+  --color-successLight: #D5DFC8;
+  --color-successText: #4A5A35;
+  --color-warning: #DDCD45;
+  --color-warningLight: #F5F0C6;
+  --color-warningText: #746A15;
+  --color-danger: #A7342D;
+  --color-dangerLight: #F0CBC9;
+  --color-dangerText: #7F2722;
+  --color-muted: #868E96;
+  --color-mutedLight: #E6E7E9;
+  --color-mutedText: #6C757D;
+  --rounded-none: 0px;
+  --rounded-wobble1: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --rounded-wobble2: 125px 10px 20px 185px / 25px 205px 205px 25px;
+  --rounded-wobble3: 15px 255px 15px 225px / 225px 15px 255px 15px;
+  --rounded-wobble4: 15px 25px 155px 25px / 225px 150px 25px 115px;
+  --rounded-wobble5: 250px 25px 15px 20px / 15px 80px 105px 115px;
+  --rounded-wobble6: 28px 100px 20px 15px / 125px 30px 205px 225px;
+  --rounded-small: 1rem 1rem 1rem 0.7rem / 1rem 0.6rem 0.9rem 1rem;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-xxl: 24px;
+  --space-xxxl: 32px;
+  --space-xxxxl: 40px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px;
+  background: #FFFFFF;
+  color: #41403E;
+  font-family: "Neucha", system-ui, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+h2 { font-size: 13px; text-transform: uppercase; opacity: .55; margin: 28px 0 10px; letter-spacing: .08em; }
+.row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.label { width: 130px; font-size: 11px; opacity: .5; flex: none; font-family: ui-monospace, monospace; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 34px; }
+.sw { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 14px 14px 0; font-size: 10px; }
+.sw i { width: 76px; height: 46px; display: block; border: 1px solid rgba(128,128,128,.45); }
+.sw code { opacity: .6; }
+#swatches { display: flex; flex-wrap: wrap; }
+[data-typo="h1"] { font-family: "Patrick Hand SC", system-ui, sans-serif; font-size: 5rem; font-weight: 400; line-height: 1.15; }
+[data-typo="h2"] { font-family: "Patrick Hand SC", system-ui, sans-serif; font-size: 3.75rem; font-weight: 400; line-height: 1.15; }
+[data-typo="h3"] { font-family: "Patrick Hand SC", system-ui, sans-serif; font-size: 2.5rem; font-weight: 400; line-height: 1.15; }
+[data-typo="h4"] { font-family: "Patrick Hand SC", system-ui, sans-serif; font-size: 1.875rem; font-weight: 400; line-height: 1.15; }
+[data-typo="body-md"] { font-family: "Neucha", system-ui, sans-serif; font-size: 1.25rem; font-weight: 400; line-height: 1.15; }
+[data-typo="ui-label"] { font-family: "Neucha", system-ui, sans-serif; font-size: 1rem; font-weight: 400; line-height: 1; }
+[data-typo="code"] { font-family: "monospace", system-ui, sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.5; }
+[data-comp="button"] { background-color: #FFFFFF; color: #41403E; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 16px; font-size: 1rem; font-family: "Neucha", system-ui, sans-serif; font-weight: 400; }
+[data-comp="button-primary"] { background-color: #D8EBFD; color: #085AA5; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 16px; font-size: 1rem; font-family: "Neucha", system-ui, sans-serif; font-weight: 400; }
+[data-comp="button-hover"] { background-color: #FFFFFF; color: #41403E; }
+[data-comp="card"] { background-color: #FFFFFF; color: #41403E; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 20px; }
+[data-comp="panel"] { background-color: #FFFFFF; color: #41403E; border-radius: 0px; padding: 32px; }
+[data-comp="input"] { background-color: #FFFFFF; color: #41403E; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 8px; }
+[data-comp="tag"] { background-color: #E6E7E9; color: #6C757D; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 4px; }
+[data-comp="link"] { color: #0B74D5; font-size: 1.25rem; font-family: "Neucha", system-ui, sans-serif; font-weight: 400; }
+[data-comp="link-hover"] { color: #085AA5; }
+
+/* ===== 特徵 CSS（由 DESIGN.md body 的 css 區塊注入） =====
+   這是雙層寫法的重點：token 只給顏色尺寸，風格識別度在這裡。
+   選擇器對應：.panel→[data-comp=panel]、.btn→[data-comp=button] 等
+
+   🔴 signature 區塊的固定槽位（G-83）：
+     panel / btn / btn-primary / card / figure / input / dialogue / link
+
+   'link' 這個槽位是 2026-09-12 補的，理由是**工具限制擋住了驗證路徑**（G-68）：
+   atlas-thirtysix（retool）的漸層只用在連結底線
+   （用 background-image 畫線，因為 background-size 可動畫、text-decoration 不行），
+   而探針頁沒有連結槽位 → verify 永遠報「漸層有寫但沒生效」。
+
+   ⚠ 當時有兩條路：把漸層硬塞進 .card 讓它變綠
+   （＝為了通過測試而扭曲設計，G-67「讓工具給我想要的答案」），
+   或補上缺的槽位。選後者。
+
+   ⚠ 補之前查過：既有 35 個 bundle 沒有任何一份對 .link / [data-comp="link"]
+   寫過 box-shadow / gradient / border，所以新槽位**不會把任何既有的紅燈變綠**
+   （G-75：防護放錯順序會用錯的理由通過測試）。 */
+:root {
+  --df-primary: #41403E;
+  --df-secondary: #0B74D5;
+  --df-paper: #FFFFFF;
+  --df-paper-edge: #CDCCCB;
+  --df-muted-light: #E6E7E9;
+  --df-border-width: 2px;
+
+  /* 六組歪邊 —— 這一段就是整套系統的識別度 */
+  --df-wobble-1: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --df-wobble-2: 125px 10px 20px 185px / 25px 205px 205px 25px;
+  --df-wobble-3: 15px 255px 15px 225px / 225px 15px 255px 15px;
+  --df-wobble-4: 15px 25px 155px 25px / 225px 150px 25px 115px;
+  --df-wobble-5: 250px 25px 15px 20px / 15px 80px 105px 115px;
+  --df-wobble-6: 28px 100px 20px 15px / 125px 30px 205px 225px;
+  --df-wobble: var(--df-wobble-1);
+
+  --df-shadow: rgba(0, 0, 0, 0.2) 15px 28px 25px -18px;
+  --df-shadow-press: rgba(0, 0, 0, 0.3) 2px 8px 8px -5px;
+  --df-shadow-sheet: rgba(0, 0, 0, 0.2) -1px 5px 35px -9px;
+  --df-transition: all 235ms ease-in-out;
+}
+
+/* 按鈕：2px 墨框 + 歪邊 + 浮起的紙影 */
+.btn, [data-comp="button"] {
+  color: var(--df-primary);
+  background-color: var(--df-paper);
+  border: var(--df-border-width) solid var(--df-primary);
+  border-radius: var(--df-wobble);
+  box-shadow: var(--df-shadow);
+  transition: var(--df-transition);
+  padding: 16px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.btn:hover, [data-comp="button"]:hover {
+  transform: translate3d(0, 2px, 0);
+  box-shadow: var(--df-shadow-press);
+}
+.btn:active, [data-comp="button"]:active {
+  border-color: rgba(0, 0, 0, 0.2);
+  transition: none;
+}
+
+/* 語意按鈕：一律「-light 底 + -text 字 + 主階框」三件套 */
+.gds-button, [data-comp="button-primary"] {
+  color: #085AA5;
+  background-color: #D8EBFD;
+  border: var(--df-border-width) solid var(--df-secondary);
+  border-radius: var(--df-wobble);
+  box-shadow: var(--df-shadow);
+  transition: var(--df-transition);
+  padding: 16px;
+  font-size: 1rem;
+}
+
+/* 卡片：框線比按鈕淡，因為它是容器不是動作 */
+.card, [data-comp="card"] {
+  background-color: var(--df-paper);
+  border: var(--df-border-width) solid var(--df-muted-light);
+  border-radius: var(--df-wobble);
+  box-shadow: var(--df-shadow);
+  transition: var(--df-transition);
+  padding: 20px;
+}
+.card:hover, [data-comp="card"]:hover {
+  transform: translate3d(0, 2px, 0);
+  box-shadow: var(--df-shadow-press);
+}
+
+/* 🔴 紙：直角、1px 淡框、大範圍柔影 —— 刻意不套歪邊。
+   紙的邊是裁出來的直邊，歪的是畫在紙上的東西。
+   ⚠️ 紙紋是替代品：原站用外部圖檔 img/geometry2.png，
+      bundle 不打包來源站資產，改用兩道 alpha .02 的斜向漸層交叉出纖維感。 */
+.panel, [data-comp="panel"] {
+  background-color: var(--df-paper);
+  background-image:
+    repeating-linear-gradient(45deg,  rgba(0,0,0,.02) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.02) 0 1px, transparent 1px 7px);
+  border: 1px solid var(--df-paper-edge);
+  border-radius: 0;
+  box-shadow: var(--df-shadow-sheet);
+  padding: 32px;
+}
+
+/* 🔴 連結底線是畫出來的：四道不同角度的漸層疊起來，
+   4px 平鋪一次抖動。換成 text-decoration 會得到完美直線。 */
+a, .link, [data-comp="link"] {
+  color: var(--df-secondary);
+  text-decoration: none;
+  background-image:
+    linear-gradient(5deg,   transparent 65%, var(--df-secondary) 80%, transparent 90%),
+    linear-gradient(165deg, transparent 5%,  var(--df-secondary) 15%, transparent 25%),
+    linear-gradient(165deg, transparent 45%, var(--df-secondary) 55%, transparent 65%),
+    linear-gradient(15deg,  transparent 25%, var(--df-secondary) 35%, transparent 50%);
+  background-position: 0 90%;
+  background-repeat: repeat-x;
+  background-size: 4px 3px;
+}
+
+/* 斜紋進度條：色鉛筆塗滿的筆觸，刻意不加 animation */
+.progress-bar-striped {
+  background: repeating-linear-gradient(45deg,
+    #CDCCCB, #CDCCCB 0.25rem, #B4B3B0 0.25rem, #B4B3B0 0.5rem);
+  border-radius: var(--df-wobble-5);
+  border: var(--df-border-width) solid var(--df-primary);
+}
+
+/* 表單：透明底、墨框、歪邊；focus 換成藍框 */
+.input, [data-comp="input"] {
+  color: var(--df-primary);
+  background: transparent;
+  border: var(--df-border-width) solid var(--df-primary);
+  border-radius: var(--df-wobble);
+  padding: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: var(--df-transition);
+}
+.input:focus, [data-comp="input"]:focus {
+  border-color: var(--df-secondary);
+}
+
+/* 標籤 */
+.figure, [data-comp="tag"] {
+  color: #6C757D;
+  background-color: var(--df-muted-light);
+  border: var(--df-border-width) solid #868E96;
+  border-radius: var(--df-wobble-1);
+  padding: 4px;
+  font-size: 75%;
+  font-weight: 700;
+}
+
+/* 提示框 */
+.dialogue, [data-comp="dialogue"] {
+  color: #272625;
+  background-color: #F2F2F2;
+  border: var(--df-border-width) solid var(--df-primary);
+  border-radius: var(--df-wobble-3);
+  padding: 16px;
+}
+
+/* 🔴 讓一組同類元件自動輪替歪邊 —— 相鄰元件不會歪成同一個樣子 */
+.hand-drawn > :nth-child(6n+1) { border-radius: var(--df-wobble-1); }
+.hand-drawn > :nth-child(6n+2) { border-radius: var(--df-wobble-2); }
+.hand-drawn > :nth-child(6n+3) { border-radius: var(--df-wobble-3); }
+.hand-drawn > :nth-child(6n+4) { border-radius: var(--df-wobble-4); }
+.hand-drawn > :nth-child(6n+5) { border-radius: var(--df-wobble-5); }
+.hand-drawn > :nth-child(6n+6) { border-radius: var(--df-wobble-6); }
+
+</style></head><body>
+<h2>Colors</h2><div id="swatches"><div class="sw"><i style="background:#41403E"></i><b>primary</b><code>#41403E</code></div>
+<div class="sw"><i style="background:#0B74D5"></i><b>secondary</b><code>#0B74D5</code></div>
+<div class="sw"><i style="background:#86A361"></i><b>tertiary</b><code>#86A361</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>neutral</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>background</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#41403E"></i><b>text</b><code>#41403E</code></div>
+<div class="sw"><i style="background:#41403E"></i><b>ink</b><code>#41403E</code></div>
+<div class="sw"><i style="background:#FFFFFF"></i><b>surface</b><code>#FFFFFF</code></div>
+<div class="sw"><i style="background:#41403E"></i><b>border</b><code>#41403E</code></div>
+<div class="sw"><i style="background:#E6E7E9"></i><b>borderSoft</b><code>#E6E7E9</code></div>
+<div class="sw"><i style="background:#CDCCCB"></i><b>paperEdge</b><code>#CDCCCB</code></div>
+<div class="sw"><i style="background:#0B74D5"></i><b>focus</b><code>#0B74D5</code></div>
+<div class="sw"><i style="background:#CDCCCB"></i><b>primaryLight</b><code>#CDCCCB</code></div>
+<div class="sw"><i style="background:#272625"></i><b>primaryText</b><code>#272625</code></div>
+<div class="sw"><i style="background:#D8EBFD"></i><b>secondaryLight</b><code>#D8EBFD</code></div>
+<div class="sw"><i style="background:#085AA5"></i><b>secondaryText</b><code>#085AA5</code></div>
+<div class="sw"><i style="background:#86A361"></i><b>success</b><code>#86A361</code></div>
+<div class="sw"><i style="background:#D5DFC8"></i><b>successLight</b><code>#D5DFC8</code></div>
+<div class="sw"><i style="background:#4A5A35"></i><b>successText</b><code>#4A5A35</code></div>
+<div class="sw"><i style="background:#DDCD45"></i><b>warning</b><code>#DDCD45</code></div>
+<div class="sw"><i style="background:#F5F0C6"></i><b>warningLight</b><code>#F5F0C6</code></div>
+<div class="sw"><i style="background:#746A15"></i><b>warningText</b><code>#746A15</code></div>
+<div class="sw"><i style="background:#A7342D"></i><b>danger</b><code>#A7342D</code></div>
+<div class="sw"><i style="background:#F0CBC9"></i><b>dangerLight</b><code>#F0CBC9</code></div>
+<div class="sw"><i style="background:#7F2722"></i><b>dangerText</b><code>#7F2722</code></div>
+<div class="sw"><i style="background:#868E96"></i><b>muted</b><code>#868E96</code></div>
+<div class="sw"><i style="background:#E6E7E9"></i><b>mutedLight</b><code>#E6E7E9</code></div>
+<div class="sw"><i style="background:#6C757D"></i><b>mutedText</b><code>#6C757D</code></div></div>
+<h2>Typography</h2><div class="row"><span class="label">h1</span><span data-typo="h1">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h2</span><span data-typo="h2">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h3</span><span data-typo="h3">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">h4</span><span data-typo="h4">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">body-md</span><span data-typo="body-md">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">ui-label</span><span data-typo="ui-label">The quick brown fox 中文範例 123</span></div>
+<div class="row"><span class="label">code</span><span data-typo="code">The quick brown fox 中文範例 123</span></div>
+<h2>Components</h2><div class="row"><span class="label">button</span><span data-comp="button" class="chip">button</span></div>
+<div class="row"><span class="label">button-primary</span><span data-comp="button-primary" class="chip">button-primary</span></div>
+<div class="row"><span class="label">button-hover</span><span data-comp="button-hover" class="chip">button-hover</span></div>
+<div class="row"><span class="label">card</span><span data-comp="card" class="chip">card</span></div>
+<div class="row"><span class="label">panel</span><span data-comp="panel" class="chip">panel</span></div>
+<div class="row"><span class="label">input</span><span data-comp="input" class="chip">input</span></div>
+<div class="row"><span class="label">tag</span><span data-comp="tag" class="chip">tag</span></div>
+<div class="row"><span class="label">link</span><span data-comp="link" class="chip">link</span></div>
+<div class="row"><span class="label">link-hover</span><span data-comp="link-hover" class="chip">link-hover</span></div>
+<h2>Signature（套用特徵 CSS）</h2>
+<div class="row"><span class="label">panel</span><span class="panel chip" data-sig="panel" data-comp="panel">panel</span></div>
+<div class="row"><span class="label">button</span><span class="btn chip" data-sig="btn" data-comp="button">button</span></div>
+<div class="row"><span class="label">button-primary</span><span class="gds-button chip" data-sig="btn-primary" data-comp="button-primary">primary</span></div>
+<div class="row"><span class="label">card</span><span class="card chip" data-sig="card" data-comp="card">card</span></div>
+<div class="row"><span class="label">figure</span><span class="figure chip" data-sig="figure" data-comp="figure">figure</span></div>
+<div class="row"><span class="label">input</span><span class="input chip" data-sig="input" data-comp="input">input</span></div>
+<div class="row"><span class="label">dialogue</span><span class="dialogue chip" data-sig="dialogue" data-comp="dialogue">dialogue</span></div>
+<div class="row"><span class="label">link</span><span class="link" data-sig="link" data-comp="link">link</span></div>
+</body></html>

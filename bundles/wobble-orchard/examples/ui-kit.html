@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wobble Orchard — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit { max-width: var(--container); margin-inline: auto; padding: var(--space-12) var(--gutter); }
+  .kit section { margin-bottom: var(--space-16); }
+  .kit h2 {
+    font-family: var(--font-display); font-size: var(--text-h2);
+    line-height: var(--lh-heading); font-weight: var(--weight-strong);
+    margin: 0 0 var(--space-6); color: var(--color-ink);
+  }
+  .kit h3 {
+    font-family: var(--font-ui); font-size: var(--text-lg);
+    font-weight: var(--weight-medium); margin: var(--space-6) 0 var(--space-3);
+    color: var(--color-ink);
+  }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-5); }
+  .swatch {
+    padding: var(--space-4); border-radius: 0;
+    font-family: var(--font-ui); font-size: var(--text-sm); font-weight: var(--weight-medium);
+  }
+  .note {
+    font-family: var(--font-body); font-weight: var(--weight-body);
+    font-size: var(--text-sm); color: var(--color-ink-dim);
+    max-width: var(--container-text); line-height: var(--lh-body);
+  }
+</style>
+</head>
+<body>
+<a class="ds-skip" href="#main">跳至主要內容</a>
+
+<header class="wo-topbar">
+  <div class="wo-topbar__inner">
+    <a class="wo-brand" href="#">wobble orchard</a>
+    <nav class="wo-nav">
+      <a class="wo-nav__link" href="#buttons">buttons</a>
+      <a class="wo-nav__link" href="#colors">colours</a>
+      <button class="wo-btn wo-btn--outline wo-btn--sm" data-wo-theme-toggle="1" type="button">day / night</button>
+    </nav>
+  </div>
+</header>
+
+<main class="kit" id="main">
+
+  <section>
+    <h1 class="ds-display">ui kit</h1>
+    <p class="ds-lead">手繪 SVG 外框配水果色票。按鈕的形狀是畫出來的，不是 border-radius。</p>
+  </section>
+
+  <section id="buttons">
+    <h2>Buttons</h2>
+    <p class="note">
+      ⚠ 外形來自原站實測的 SVG path（412 字元，完整保留）。
+      hover 時的過衝彈跳用 <code>cubic-bezier(.63,-.01,.26,1.49)</code> ——
+      換成 ease 之後動作還在，但識別度會消失。
+    </p>
+    <h3>變體</h3>
+    <div class="row">
+      <button class="wo-btn wo-btn--primary" type="button">the full story</button>
+      <button class="wo-btn wo-btn--accent" type="button">find out more</button>
+      <button class="wo-btn wo-btn--light" type="button">our drinks</button>
+      <button class="wo-btn wo-btn--outline" type="button">get in touch</button>
+    </div>
+    <h3>尺寸與狀態</h3>
+    <div class="row">
+      <button class="wo-btn wo-btn--primary wo-btn--sm" type="button">small</button>
+      <button class="wo-btn wo-btn--primary" type="button">default</button>
+      <button class="wo-btn wo-btn--primary" type="button" disabled>disabled</button>
+    </div>
+  </section>
+
+  <section id="colors">
+    <h2>Colours</h2>
+    <p class="note">
+      🔴 顏色是「水果」不是「語意」。原站有 35 個以水果命名的 token，
+      沒有 primary / danger 這種階層。深色水果配白字，淺色水果配墨字 ——
+      兩組不可互換。
+    </p>
+    <h3>深色水果（配白字，全部 ≥4.5）</h3>
+    <div class="grid">
+      <div class="swatch" style="background:#527525;color:#fff">grass #527525 · 5.34</div>
+      <div class="swatch" style="background:#007398;color:#fff">ocean #007398 · 5.38</div>
+      <div class="swatch" style="background:#8E3A80;color:#fff">grape #8E3A80 · 6.85</div>
+      <div class="swatch" style="background:#B30838;color:#fff">red #B30838 · 6.98</div>
+      <div class="swatch" style="background:#00573F;color:#fff">spinach #00573F · 8.62</div>
+      <div class="swatch" style="background:#AB5C57;color:#fff">almond #AB5C57 · 4.77</div>
+      <div class="swatch" style="background:#BD4200;color:#fff">rust #BD4200 · 5.33</div>
+      <div class="swatch" style="background:#C32439;color:#fff">berry(壓暗) #C32439 · 5.93</div>
+    </div>
+    <h3>淺色水果（配墨字，全部 ≥4.5）</h3>
+    <div class="grid">
+      <div class="swatch" style="background:#FFC845;color:#212721">banana #FFC845 · 9.88</div>
+      <div class="swatch" style="background:#CBF4A6;color:#212721">bud #CBF4A6 · 12.37</div>
+      <div class="swatch" style="background:#A1D884;color:#212721">lime #A1D884 · 9.20</div>
+      <div class="swatch" style="background:#FF9E1B;color:#212721">mango #FF9E1B · 7.38</div>
+      <div class="swatch" style="background:#71C5E8;color:#212721">sky #71C5E8 · 7.88</div>
+      <div class="swatch" style="background:#FFB1BB;color:#212721">peach #FFB1BB · 8.90</div>
+      <div class="swatch" style="background:#EED484;color:#212721">oat #EED484 · 10.45</div>
+      <div class="swatch" style="background:#FFEBC0;color:#212721">magnolia #FFEBC0 · 13.00</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Typography</h2>
+    <p class="ds-display">display 64 / 1.0</p>
+    <p class="ds-h1">heading 1 · 48px</p>
+    <p class="ds-h2">heading 2 · 40px</p>
+    <p class="ds-h3">heading 3 · 25px</p>
+    <p class="ds-lead">lead 19px —— 按鈕也用這一級，比內文大。</p>
+    <p class="ds-body">內文 16px / 1.5，字重 300（對應原站的 InnocentSans Light）。原站用「換字型檔」而不是 font-weight 來切換粗細，所以內文比一般網站更細。</p>
+    <p class="ds-small">small 14px，次要文字色 #55604F（對比 7.16）。</p>
+  </section>
+
+  <section>
+    <h2>Cards &amp; Panels</h2>
+    <p class="note">
+      ⚠ 原站首頁沒有卡片樣本（cards: 0）——它的版面單位是整片手繪色塊。
+      這組 Card 是本 bundle 設計的，不是原站實測，依 G-7 誠實標示。
+    </p>
+    <div class="grid">
+      <article class="wo-card wo-card--interactive">
+        <span class="wo-tag wo-tag--banana">smoothie</span>
+        <h3 class="wo-card__title">a bit about us</h3>
+        <p class="wo-card__body">我們把水果打成汁，然後把剩下的錢拿去種樹。就這樣。</p>
+      </article>
+      <article class="wo-card wo-card--interactive">
+        <span class="wo-tag wo-tag--sky">juice</span>
+        <h3 class="wo-card__title">things we make</h3>
+        <p class="wo-card__body">果汁、冰沙、還有一些我們自己也說不上來的東西。</p>
+      </article>
+      <article class="wo-card wo-card--interactive">
+        <span class="wo-tag wo-tag--peach">planet</span>
+        <h3 class="wo-card__title">being sustainable</h3>
+        <p class="wo-card__body">碳排放的事情講起來很長，但我們真的有在做。</p>
+      </article>
+    </div>
+    <h3>Panel</h3>
+    <div class="wo-panel">
+      <h3 class="ds-h3">大面積手繪色塊</h3>
+      <p class="ds-body">這是原站真正的版面單位：一整片淡色底，角是歪的。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Forms</h2>
+    <div style="max-width:420px">
+      <div class="wo-field">
+        <label class="wo-label" for="f-name">你的名字</label>
+        <input class="wo-input" id="f-name" type="text" placeholder="打個名字進來">
+      </div>
+      <div class="wo-field">
+        <label class="wo-label" for="f-msg">想說什麼</label>
+        <textarea class="wo-input" id="f-msg" rows="3" placeholder="都可以，我們會看"></textarea>
+      </div>
+      <button class="wo-btn wo-btn--primary" type="button">送出</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Figure &amp; Dialogue</h2>
+    <div class="row">
+      <figure class="wo-figure">
+        <div class="wo-skeleton" style="height:90px;width:220px"></div>
+        <figcaption class="ds-small">一張圖的位置</figcaption>
+      </figure>
+      <div class="wo-dialogue">「這個對話框的四個角都不一樣圓。」</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tags</h2>
+    <div class="row">
+      <span class="wo-tag">bud</span>
+      <span class="wo-tag wo-tag--banana">banana</span>
+      <span class="wo-tag wo-tag--sky">sky</span>
+      <span class="wo-tag wo-tag--peach">peach</span>
+      <span class="wo-tag wo-tag--mango">mango</span>
+      <span class="wo-tag wo-tag--oat">oat</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wo-footer">
+  <div class="ds-container">
+    <p class="ds-body">Wobble Orchard · 拆解自 innocentdrinks.co.uk（2026-08-30）</p>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omnira Tactical HUD — Home</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<link rel="stylesheet" href="../motion/motion.tokens.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<style>
+  /* 只給這頁的版面用，不屬於設計系統 */
+  .hero { padding-top: 96px; padding-bottom: 96px; max-width: 900px; }
+  .hero h1 { margin-bottom: 24px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+  .work-item img,
+  .work-thumb { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .work-thumb { background: linear-gradient(135deg, #141414, #050505); border: 1px solid var(--om-border); }
+  .work-meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; }
+  .stat-num { font-family: var(--om-font-display); font-size: 4rem; font-weight: 700;
+              line-height: 1.05; color: var(--om-accent); }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  @media (max-width: 809.98px) { .two-col { grid-template-columns: 1fr; gap: 32px; } }
+  .process-row { display: flex; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--om-border); }
+  .process-num { font-family: var(--om-font-display); color: var(--om-accent); min-width: 48px; }
+  footer { padding-top: 64px; padding-bottom: 64px; }
+</style>
+</head>
+<body>
+<div class="om-hud-frame"></div>
+
+<div class="om-container">
+
+  <!-- ============ 導覽 ============ -->
+  <nav class="om-nav">
+    <div class="om-label">OMNIRA</div>
+    <div>
+      <a href="#work">WORK</a>
+      <a href="#process">PROCESS</a>
+      <a href="#about">ABOUT</a>
+    </div>
+    <a class="om-btn om-btn--outline om-btn--nav" data-comp="button-secondary" href="#contact">LET&rsquo;S TALK</a>
+  </nav>
+
+  <!-- ============ Hero ============ -->
+  <section class="hero">
+    <span class="om-label">
+      <span class="om-status-dot" data-comp="status-dot"></span>
+      STATUS: AVAILABLE FOR HIRE
+    </span>
+    <h1>INTERFACE<br>ENGINEERED<br>FOR SPEED</h1>
+    <p>
+      我們替技術產品做介面。不是把畫面弄漂亮，而是讓複雜的東西在三秒內被讀懂 ——
+      儀表板、開發工具、硬體控制台。
+    </p>
+    <div class="hero-actions">
+      <a class="om-btn" data-comp="button" href="#work">VIEW WORKS</a>
+      <a class="om-btn om-btn--ghost" data-comp="button-ghost" href="#process">EXPLORE PROCESS</a>
+    </div>
+  </section>
+
+  <hr class="om-divider">
+
+  <!-- ============ 作品 ============ -->
+  <section class="om-section" id="work">
+    <span class="om-brackets">SELECTED WORK</span>
+    <h2>PROJECTS</h2>
+
+    <div class="om-grid om-stagger" style="margin-top:32px">
+      <a class="work-item om-enter" href="#" style="text-decoration:none;border-bottom:0">
+        <div class="work-thumb om-chamfer"></div>
+        <div class="work-meta">
+          <h4 style="margin:0">TELEMETRY OS</h4>
+          <span class="om-label">2026</span>
+        </div>
+      </a>
+      <a class="work-item om-enter" href="#" style="text-decoration:none;border-bottom:0">
+        <div class="work-thumb om-chamfer"></div>
+        <div class="work-meta">
+          <h4 style="margin:0">GRID CONSOLE</h4>
+          <span class="om-label">2026</span>
+        </div>
+      </a>
+      <a class="work-item om-enter" href="#" style="text-decoration:none;border-bottom:0">
+        <div class="work-thumb om-chamfer"></div>
+        <div class="work-meta">
+          <h4 style="margin:0">VECTOR LAB</h4>
+          <span class="om-label">2025</span>
+        </div>
+      </a>
+    </div>
+
+    <div style="margin-top:32px">
+      <a class="om-btn" data-comp="button" href="#">ALL PROJECTS</a>
+    </div>
+  </section>
+
+  <hr class="om-divider">
+
+  <!-- ============ 流程 ============ -->
+  <section class="om-section" id="process">
+    <span class="om-brackets">HOW WE WORK</span>
+    <h2>PROCESS</h2>
+
+    <div style="margin-top:24px">
+      <div class="process-row om-enter">
+        <span class="process-num">01</span>
+        <div>
+          <h4>DEFINE</h4>
+          <p>先確認要解決的是哪個問題，不是先畫圖。多數專案卡住是因為這一步跳過了。</p>
+        </div>
+      </div>
+      <div class="process-row om-enter">
+        <span class="process-num">02</span>
+        <div>
+          <h4>SYSTEM</h4>
+          <p>建立 token 與元件規則。有系統之後，後面每一頁都變快。</p>
+        </div>
+      </div>
+      <div class="process-row om-enter">
+        <span class="process-num">03</span>
+        <div>
+          <h4>SHIP</h4>
+          <p>交付可執行的程式碼，不是圖檔。設計與實作之間沒有翻譯損耗。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="om-divider">
+
+  <!-- ============ 數據 ============ -->
+  <section class="om-section">
+    <div class="stats om-stagger">
+      <div class="om-enter">
+        <div class="stat-num">48</div>
+        <div class="om-label">PROJECTS SHIPPED</div>
+      </div>
+      <div class="om-enter">
+        <div class="stat-num">12</div>
+        <div class="om-label">YEARS IN MOTION</div>
+      </div>
+      <div class="om-enter">
+        <div class="stat-num">6</div>
+        <div class="om-label">TEAM MEMBERS</div>
+      </div>
+      <div class="om-enter">
+        <div class="stat-num">98</div>
+        <div class="om-label">LIGHTHOUSE AVG</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="om-divider">
+
+  <!-- ============ 關於 / 能力 ============ -->
+  <section class="om-section" id="about">
+    <div class="two-col">
+      <div>
+        <span class="om-brackets">INTERFACE STUDIO</span>
+        <h2>ABOUT</h2>
+        <p>
+          六個人，十二年。我們只做一件事：把技術產品的介面做到能用、好讀、跑得快。
+        </p>
+        <p>
+          不接純視覺的案子 —— 沒有實作就沒有回饋，設計會漂走。
+        </p>
+      </div>
+      <div class="om-panel om-scan" data-comp="panel">
+        <h3>CAPABILITIES</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+          <span class="om-tag" data-comp="tag">DESIGN SYSTEMS</span>
+          <span class="om-tag" data-comp="tag">DASHBOARDS</span>
+          <span class="om-tag" data-comp="tag">DATA VIZ</span>
+          <span class="om-tag" data-comp="tag">MOTION</span>
+          <span class="om-tag" data-comp="tag">FRONTEND</span>
+          <span class="om-tag" data-comp="tag">ACCESSIBILITY</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="om-divider">
+
+  <!-- ============ 聯絡 ============ -->
+  <section class="om-section" id="contact">
+    <div class="two-col">
+      <div>
+        <span class="om-brackets">START A PROJECT</span>
+        <h2>CONTACT</h2>
+        <p>把問題描述清楚就好，不需要先想好解法 —— 那是我們的工作。</p>
+        <p class="om-label" style="margin-top:24px">user@example.com</p>
+      </div>
+      <form onsubmit="return false">
+        <label class="om-label" for="c-name">NAME</label>
+        <input class="om-input" data-comp="input" id="c-name" placeholder="YOUR NAME">
+        <div style="height:16px"></div>
+        <label class="om-label" for="c-mail">EMAIL</label>
+        <input class="om-input" data-comp="input" id="c-mail" type="email" placeholder="user@example.com">
+        <div style="height:16px"></div>
+        <label class="om-label" for="c-msg">MESSAGE</label>
+        <textarea class="om-input" data-comp="input" id="c-msg" rows="4"
+                  placeholder="TELL US ABOUT THE PROJECT"></textarea>
+        <div style="height:24px"></div>
+        <button class="om-btn" data-comp="button" type="submit">SEND REQUEST</button>
+      </form>
+    </div>
+  </section>
+
+  <hr class="om-divider">
+
+  <!-- ============ 頁尾 ============ -->
+  <footer>
+    <a class="om-btn om-chamfer--notched" data-comp="button" href="#contact"
+       style="width:100%;max-width:492px">GET STARTED</a>
+    <div style="display:flex;justify-content:space-between;margin-top:32px;flex-wrap:wrap;gap:16px">
+      <span class="om-label">&copy; 2026 OMNIRA STUDIO</span>
+      <span class="om-label">
+        <span class="om-status-dot" data-comp="status-dot"></span> ALL SYSTEMS OPERATIONAL
+      </span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  /* 首屏直接顯示，其餘捲到才進場 */
+  OmniraHUD.motion.reveal('.hero .om-enter');
+  OmniraHUD.motion.observe();
+</script>
+</body>
+</html>

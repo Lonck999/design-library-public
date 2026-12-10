@@ -1,0 +1,181 @@
+/* ==========================================================
+   Emerald Terminal — Colors
+
+   ⚠ 這套系統的底色是「帶綠味的近黑」，不是中性灰。
+
+     #131413 的 HSL 是 hsl(120, 2.6%, 7.6%) —— 飽和度只有 2.6%，
+     肉眼看是黑的，但翡翠綠放上去會像從底色長出來的，
+     而不是貼上去的。
+
+     換成 #121212 這種純中性灰，綠色 CTA 會立刻變成外來貼紙。
+     這是整套系統和諧感的來源，不要「順手」改掉。
+   ========================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ---------- 綠味近黑四階 ---------- */
+  --color-bg:         #131413;   /* 頁面底 */
+  --color-surface:    #181A19;   /* 卡片、次要按鈕 */
+  --color-surface-hi: #1C1E1D;   /* 懸停 */
+  --color-surface-top:#202220;   /* 彈出層、選單 */
+  --color-bg-blur:    rgba(19, 20, 19, 0.85);
+
+  /* ---------- 描邊 ---------- */
+  --color-border:        rgba(237, 239, 238, 0.13);
+  --color-border-hover:  rgba(237, 239, 238, 0.24);
+  --color-border-solid:  #2A2D2B;
+  --color-border-strong: #3D413F;
+
+  /* ---------- 文字三階 ---------- */
+  --color-ink:     #EDEFEE;   /* 標題、主要內文 (15.99) */
+  --color-ink-2:   #BCBDBC;   /* 雙色標題第一行、次要說明 (9.80) */
+  --color-ink-3:   #989A99;   /* 標籤、metadata (6.52) */
+
+  /* ---------- 綠色：兩顆，各司其職 ----------
+     ⚠ 亮綠當按鈕底會太刺眼，深綠當文字色對比只有 2.47 讀不到。
+        不要互換。 */
+  --color-brand:        #3ECF8E;   /* 亮翡翠：圖示、連結、程式碼、focus 環 */
+  --color-brand-hover:  #55DBA0;
+  --color-brand-deep:   #006239;   /* 深翡翠：主按鈕底 */
+  --color-brand-deep-hi:#007946;
+  --color-brand-edge:   rgba(62, 207, 142, 0.3);   /* 主按鈕邊框 */
+  --color-brand-dim:    #002918;   /* 極深綠：底紋、選取態 */
+  --color-on-brand:     #EDEFEE;
+
+  /* ---------- 語法高亮 ----------
+     ⚠ 紫與桃只出現在程式碼區塊，不進介面配色。 */
+  --syntax-keyword: #BDA4FF;
+  --syntax-string:  #3ECF8E;
+  --syntax-func:    #FFCDA1;
+  --syntax-comment: #989A99;
+  --syntax-number:  #FFCDA1;
+
+  /* ---------- 狀態 ---------- */
+  --color-ok:    #3ECF8E;
+  --color-warn:  #FFCDA1;
+  --color-error: #FF8B8B;
+
+  /* ---------- 程式碼區塊 ----------
+     ⚠ 深色模式用「頁面底色」，比卡片更暗 —— 程式碼是嵌進去的凹槽，
+        不是浮起來的卡片。這跟一般做法相反。
+
+        但淺色模式不能照搬：白底頁面上再放白底 code block
+        凹槽感會完全消失（實測截圖抓到）。淺色要壓暗一階。 */
+  --code-bg: var(--color-bg);
+
+  /* ---------- 卡片漸層外框（招牌手法） ---------- */
+  --card-edge-top: rgba(237, 239, 238, 0.075);
+  --card-edge-bot: #181A19;
+  --card-edge-top-hover: rgba(237, 239, 238, 0.16);
+}
+
+/* ==========================================================
+   淺色模式 —— ⚠ 這一套才是「原站實測」的那一套
+
+   probe-theme 2026-08-29 實測：`dualTheme: false`，
+   原站只有**一套主題，而且是淺色**：
+     bg  oklch(0.995 0 34) = #FDFDFD
+     ink oklch(0.1 0 34)   = #030303
+     surface oklch(1 0 34) = #FFFFFF
+     主 CTA 底 rgb(114,227,173) = #72E3AD，文字 #030303
+     主 CTA 邊框 oklab(0.685565 -0.144466 0.057858 / .75) = rgba(22,182,116,.75)
+
+   ⚠ 原站 DOM 上**確實掛著** `.dark` / `.light` class 與
+     `data-theme="dark"` 屬性（mechanism 欄位有記），
+     但 probe 實測**切不動**（`prefersColorScheme: false`、
+     `storageKeys: []`、切換前後色票不變）。
+     **「宣告了」不等於「有雙主題」** —— 不要因為看到 class 就說原站有雙主題。
+
+   ⚠ 因此本 bundle 的**深色模式是補的**（見上方 :root 區塊），
+     不是原站實測值。補法見 README「深淺主題（probe-theme 實測）」。
+
+   ⚠ 這一套與深色不是互為反轉，換掉的是「綠味」的方向：
+     深色底帶綠味、亮綠當前景；淺色底是純中性白、淺綠當按鈕底配深字。
+   ========================================================== */
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg:         #FDFDFD;
+  --color-surface:    #FFFFFF;
+  --color-surface-hi: #F7F8F7;
+  --color-surface-top:#FFFFFF;
+  --color-bg-blur:    rgba(253, 253, 253, 0.85);
+
+  --color-border:        rgba(0, 0, 0, 0.15);
+  --color-border-hover:  rgba(0, 0, 0, 0.28);
+  --color-border-solid:  #E4E6E5;
+  --color-border-strong: #C9CCCB;
+
+  --color-ink:     #030303;
+  --color-ink-2:   #4A4D4B;
+  --color-ink-3:   #6E7270;
+
+  --color-brand:        #097C4F;   /* 前景綠壓深 */
+  --color-brand-hover:  #0B6543;
+  --color-brand-deep:   #72E3AD;   /* 按鈕底轉為淺綠（原站實測 rgb(114,227,173)）*/
+  --color-brand-deep-hi:#8DEBBE;
+  --color-brand-edge:   rgba(22, 182, 116, 0.75);  /* 原站實測 oklab→#16B674 @.75 */
+  --color-brand-dim:    #D3F8E4;
+  --color-on-brand:     #030303;   /* ⚠ 淺綠底配深字（原站實測 oklch(0.1 0 34)）*/
+
+  --syntax-keyword: #6E3FD1;
+  --syntax-string:  #097C4F;
+  /* ⚠ 這兩個是在 --code-bg (#F1F3F2) 上量出來的，不是頁面底 #FDFDFD。
+     code block 的底比頁面暗一階，所以文字色要比別處再壓深：
+       #B05A16 → 4.36（不到 AA）   #9A4E13 → 5.43 ✓
+       #6E7270 → 4.38（不到 AA）   #5F6361 → 5.47 ✓
+     2026-08-29 audit-render 逐字量對比抓到並修正。 */
+  --syntax-func:    #9A4E13;
+  --syntax-comment: #5F6361;
+  --syntax-number:  #9A4E13;
+
+  --color-ok:    #097C4F;
+  --color-warn:  #B05A16;
+  --color-error: #C43A3A;
+
+  --code-bg: #F1F3F2;   /* ⚠ 淺色必須壓暗，不能用 var(--color-bg) */
+
+  --card-edge-top: rgba(0, 0, 0, 0.08);
+  --card-edge-bot: rgba(0, 0, 0, 0.04);
+  --card-edge-top-hover: rgba(0, 0, 0, 0.16);
+}
+
+/* ⚠ 深色是這套系統的預設，所以只在使用者明確偏好淺色時才自動跟隨。 */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --color-bg:         #FDFDFD;
+    --color-surface:    #FFFFFF;
+    --color-surface-hi: #F7F8F7;
+    --color-surface-top:#FFFFFF;
+    --color-bg-blur:    rgba(253, 253, 253, 0.85);
+    --color-border:        rgba(0, 0, 0, 0.15);
+    --color-border-hover:  rgba(0, 0, 0, 0.28);
+    --color-border-solid:  #E4E6E5;
+    --color-border-strong: #C9CCCB;
+    --color-ink:     #030303;
+    --color-ink-2:   #4A4D4B;
+    --color-ink-3:   #6E7270;
+    --color-brand:        #097C4F;
+    --color-brand-hover:  #0B6543;
+    --color-brand-deep:   #72E3AD;
+    --color-brand-deep-hi:#8DEBBE;
+    --color-brand-edge:   rgba(22, 182, 116, 0.75);
+    --color-brand-dim:    #D3F8E4;
+    --color-on-brand:     #030303;
+    --syntax-keyword: #6E3FD1;
+    --syntax-string:  #097C4F;
+    --syntax-func:    #9A4E13;   /* code-bg #F1F3F2 上對比 5.43 */
+    --syntax-comment: #5F6361;   /* code-bg #F1F3F2 上對比 5.47 */
+    --syntax-number:  #9A4E13;
+    --color-ok:    #097C4F;
+    --color-warn:  #B05A16;
+    --color-error: #C43A3A;
+    --code-bg: #F1F3F2;
+    --card-edge-top: rgba(0, 0, 0, 0.08);
+    --card-edge-bot: rgba(0, 0, 0, 0.04);
+    --card-edge-top-hover: rgba(0, 0, 0, 0.16);
+  }
+}

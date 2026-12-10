@@ -1,0 +1,110 @@
+/* ==========================================================
+   Fourfold Page — Typography
+   來源：captures/oddbird/styles.css 的 html{} 區塊（實測原文）
+        ＋ systems/oddbird/draft.json 的 typography.elements
+
+   ── 字級也是流體的，而且根字級本身就會動 ────────────────
+   原站實測：--root: calc(1.25em + .5vw)，**根字級隨視窗變寬**。
+   然後所有字級都是 rem（＝根字級的倍數），所以整套排版
+   是一起縮放的，不是各自套 media query。
+
+     --h1: calc(1.75rem + 1vw)   ← 自己再加一層 vw，標題放大得比內文快
+     --h2: calc(1.25rem + .5vw)
+     --h3: 1.25rem               ← 從這裡開始是固定倍數
+     --h4: 1.1rem
+
+   ⚠ 所以「h1 62px」這種數字只在某個視窗寬度下成立。
+     draft.json 量到的 62 / 41.2 / 27.2 是 1440px 視窗的結果，
+     **不要把它們寫成固定 px**，那會殺掉整個流體行為。
+
+   ── 兩種字體的分工（實測 count） ────────────────────────
+     襯線 freight-text-pro   104 次 → 內文、引言、body
+     無襯線 freight-sans-pro  49 次 → h1-h4、按鈕、導覽、meta
+
+   🔴 這是反過來的：多數網站是標題襯線、內文無襯線。
+      這個系統相反，而那正是它讀起來像「有人寫的文章」
+      而不是「產品官網」的原因。
+   ========================================================== */
+
+:root {
+  /* 🔴 根字級是流體的 —— 這一行是整套排版的源頭 */
+  --root: calc(1.25em + 0.5vw);
+
+  --line-height: 1.4;
+
+  /* 字級尺標（實測原值，關係式未改） */
+  --xxsmall: 0.6rem;
+  --xsmall:  0.7rem;
+  --small:   0.8rem;
+  --medium:  1.25rem;
+  --large:   calc(1.25rem + 0.5vw);
+  --xlarge:  calc(1.75rem + 1vw);
+
+  --h1: calc(1.75rem + 1vw);
+  --h2: calc(1.25rem + 0.5vw);
+  --h3: 1.25rem;
+  --h4: 1.1rem;
+  --code: 0.8em;
+
+  /* 行高（實測 lineHeightRatio） */
+  --lh-h1: 1.1;
+  --lh-h2: 1.2;
+  --lh-body: 1.4;
+}
+
+html {
+  font-size: var(--root);
+  line-height: var(--line-height);
+  font-family: var(--font-serif);
+}
+
+/* ---------- 標題一律無襯線、粗體 ---------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  margin-block: 0 var(--gutter);
+}
+
+h1 { font-size: var(--h1); line-height: var(--lh-h1); }
+h2 { font-size: var(--h2); line-height: var(--lh-h2); }
+h3 { font-size: var(--h3); line-height: var(--lh-body); }
+h4 { font-size: var(--h4); line-height: var(--lh-body); }
+
+/* ---------- 內文一律襯線 ---------- */
+p, li, blockquote {
+  font-family: var(--font-serif);
+  line-height: var(--lh-body);
+}
+
+p { margin-block: 0 var(--gutter); }
+
+blockquote {
+  font-size: var(--h3);
+  border-inline-start: var(--border-width) solid var(--accent);
+  margin-inline: 0;
+  padding-inline-start: var(--gutter);
+}
+
+/* ---------- 連結：底線變粗，不是變色 ----------
+   實測 transition: text-decoration-thickness 150ms ease-out
+   ⚠ 這是這個系統最小但最容易漏掉的識別特徵。
+     多數系統的連結 hover 是變色；這裡顏色只是輔助，
+     主要回饋是**底線加厚**。滑過去的感覺完全不同。 */
+a {
+  color: var(--action);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  transition: text-decoration-thickness 150ms ease-out,
+              color 150ms ease-out;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--active);
+  text-decoration-thickness: 3px;
+}
+
+/* ---------- 小字／meta ---------- */
+.ff-small  { font-size: var(--small);  font-family: var(--font-sans); }
+.ff-xsmall { font-size: var(--xsmall); font-family: var(--font-sans); }

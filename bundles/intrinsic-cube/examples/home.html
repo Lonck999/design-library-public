@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intrinsic Cube — 工作室首頁</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<div class="ic-wrapper">
+  <header class="ic-repel" style="padding-block:var(--ic-space-s)">
+    <a class="ic-link" href="#" style="font-family:var(--ic-font-statement);font-weight:700;font-size:var(--ic-text-h4);text-decoration:none">
+      Intrinsic<span class="ic-blink">.</span>Cube
+    </a>
+    <nav class="ic-cluster" aria-label="主導覽">
+      <a class="ic-link" href="#work">作品</a>
+      <a class="ic-link" href="#studio">工作室</a>
+      <a class="ic-link" href="#scale">尺標</a>
+      <a class="ic-button" data-variant="secondary" href="#contact">聯絡我們</a>
+    </nav>
+  </header>
+</div>
+
+<hr class="ic-rule" data-weight="heavy">
+
+<!-- ---------- Hero：字級由 wrapper 的容器查詢決定 ---------- -->
+<div class="ic-wrapper">
+  <section class="ic-region ic-flow" style="--ic-flow-space:var(--ic-space-s)">
+    <span class="ic-eyebrow">內在式版面</span>
+    <h1 class="ic-h1 ic-hero__title">版面問的是盒子多寬，不是螢幕多寬<span class="ic-blink">.</span></h1>
+    <p class="ic-lede ic-hero__lede">
+      整份設計系統只有兩條 media query，而且版面完全不依賴它們。
+      換版工作交給 flex-wrap、auto-fit 與容器查詢 —— 元件放進窄欄就自己變窄版。
+    </p>
+    <div class="ic-cluster">
+      <a class="ic-button" href="#work">看作品</a>
+      <a class="ic-button" data-variant="secondary" href="#scale">看尺標</a>
+    </div>
+  </section>
+</div>
+
+<!-- ---------- Switcher：夠寬並排、不夠寬疊起來 ---------- -->
+<div class="ic-wrapper">
+  <section class="ic-region" id="studio">
+    <div class="ic-switcher">
+      <div class="ic-flow ic-switcher__panel">
+        <span class="ic-eyebrow">關於</span>
+        <h2 class="ic-h2">我們做的是「會自己適應」的介面</h2>
+        <p class="ic-prose-text">
+          斷點是一種猜測：猜使用者的螢幕多寬、猜那個寬度下內容該怎麼排。
+          內在式版面不猜 —— 它讓每個元件宣告自己需要多少空間，
+          剩下的交給瀏覽器排版引擎。
+        </p>
+      </div>
+      <div class="ic-flow ic-switcher__panel">
+        <p class="ic-prose-text">
+          這個區塊本身就是示範：把瀏覽器拉窄，兩欄不是在某個像素值「跳」成一欄，
+          而是當兩欄各自的 20rem 意向寬度擠不下時自然折行。
+        </p>
+        <blockquote class="ic-quote">
+          斷點應該由內容決定，不是由裝置決定。
+          <cite class="ic-quote__cite">Every Layout 的核心主張</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ---------- Grid：auto-fit + minmax，零斷點 ---------- -->
+<div class="ic-wrapper">
+  <section class="ic-region ic-flow" id="work">
+    <span class="ic-eyebrow">作品</span>
+    <h2 class="ic-h2">每張卡片都是自己的容器</h2>
+    <p class="ic-prose-text">
+      下面的格線沒有任何斷點。每欄至少 16rem，塞得下幾欄就幾欄。
+    </p>
+    <div class="ic-grid" style="--ic-grid-min:18rem">
+      <article class="ic-work-card">
+        <span class="ic-work-card__client">Kaiho Studio</span>
+        <p class="ic-work-card__statement">把 40 個斷點縮成 0 個</p>
+        <p class="ic-work-card__impact">CSS 體積 −62%，改版時間從兩週降到兩天</p>
+      </article>
+      <article class="ic-work-card">
+        <span class="ic-work-card__client">Northline</span>
+        <p class="ic-work-card__statement">同一個卡片元件用在六種欄寬</p>
+        <p class="ic-work-card__impact">不再為每個位置各寫一份變體</p>
+      </article>
+      <article class="ic-work-card">
+        <span class="ic-work-card__client">Fold Press</span>
+        <p class="ic-work-card__statement">行長永遠落在 45–75 字</p>
+        <p class="ic-work-card__impact">閱讀完成率 +18%</p>
+      </article>
+    </div>
+  </section>
+</div>
+
+<!-- ---------- Sidebar：主欄吃光剩餘空間 ---------- -->
+<div class="ic-wrapper">
+  <section class="ic-region">
+    <div class="ic-sidebar">
+      <aside class="ic-flow">
+        <span class="ic-eyebrow">側欄</span>
+        <p class="ic-meta">
+          側欄想要 20rem，主欄 flex-grow:999 —— 主欄「非常想要」剩下的空間。
+          空間不足時整組自動變上下堆疊。
+        </p>
+        <span class="ic-badge">flex-basis</span>
+        <span class="ic-badge" data-variant="accent">flex-grow:999</span>
+      </aside>
+      <div class="ic-flow">
+        <h3 class="ic-h3">主欄內容</h3>
+        <p class="ic-prose-text">
+          這個 sidebar 基元沒有用任何 media query。
+          它的換版時機取決於「側欄的 20rem 加上主欄的最小 50% 還放不放得下」，
+          也就是取決於容器本身的寬度。
+        </p>
+        <p class="ic-prose-text">
+          把這一整組放進一個窄容器裡，它就會堆疊 ——
+          即使視窗是 4K。這是 media query 做不到的事。
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ---------- 尺標樣本 ---------- -->
+<div class="ic-wrapper">
+  <section class="ic-region ic-flow" id="scale">
+    <span class="ic-eyebrow">流體尺標</span>
+    <h2 class="ic-h2">九階間距，每一階都是 clamp</h2>
+    <p class="ic-prose-text">
+      縮放瀏覽器寬度，下面每一條的長度會**連續**改變，不會在某個寬度跳階。
+    </p>
+    <div id="specimen"></div>
+  </section>
+</div>
+
+<!-- ---------- CTA：反白區 ---------- -->
+<section class="ic-region" data-scheme="invert" id="contact">
+  <div class="ic-wrapper">
+    <div class="ic-repel">
+      <div class="ic-flow">
+        <h2 class="ic-h2">想把斷點清掉嗎？</h2>
+        <p class="ic-lede">先從一個元件開始。</p>
+      </div>
+      <a class="ic-button" href="#">聯絡我們</a>
+    </div>
+  </div>
+</section>
+
+<footer class="ic-wrapper">
+  <div class="ic-region">
+    <p class="ic-meta">
+      Intrinsic Cube — 拆解自 set.studio，2026-09-11。
+      風格分類 fluid-intrinsic。字體使用系統字體堆疊（原站字型為商業授權）。
+    </p>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  document.getElementById('specimen').innerHTML = IntrinsicCube.ScaleSpecimen({});
+</script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+/* ==========================================================
+   Fourfold Page — Components
+   搭配 components.bundle.js 使用。
+
+   🔴 按鈕的樣式來源與其他元件不同，務必看清楚：
+
+   capture 的 sampleHealth 報「9 個按鈕」，但實際檢查後
+   **8 個是客戶 logo 的 SVG 連結**（Mozilla / Django / W3C CSS WG …），
+   只有 1 個是真按鈕。extract 抽到的「按鈕色 #94CBDE」其實是
+   那些 logo 的填色。
+
+   → 這裡的按鈕 token 一律改從 captures/oddbird/styles.css 的
+     第一方 [data-btn] 規則讀，不採用 computed.json 的按鈕樣本。
+     （G-7：內部一致不等於來源正確。那 8 個樣本自洽、對比也算得出來，
+       它們只是**不是按鈕**。）
+
+   原站 [data-btn] 實測結構：
+     background: var(--btn-bg, var(--highlight));
+     border: thin solid var(--btn-border, …);
+     修飾子全部走 CSS 變數覆蓋，不是各寫一套規則：
+       [data-btn~="small"]  { --btn-padding: var(--gutter); font-size: var(--small); }
+       [data-btn~="xsmall"] { --btn-padding: var(--shim);   font-size: var(--xsmall); }
+       [data-btn~="main-menu"] { --btn-bg: transparent; --btn-border: transparent; … }
+   ========================================================== */
+
+/* ---------- Button ----------
+   🔴 用 `~=` 屬性選擇器 + 空白分隔的多重修飾子，
+      而不是 BEM class。這是原站的實際做法：
+      data-btn="secondary-menu xsmall summary" 一次疊三個修飾子，
+      每個修飾子只覆蓋自己那幾個 --btn-* 變數。 */
+[data-btn] {
+  --btn-bg:     var(--btn-bg--default, var(--accent));
+  --btn-text:   var(--btn-text--default, var(--on-accent));
+  --btn-border: var(--btn-border--default, var(--btn-bg));
+  --btn-padding: var(--shim) var(--gutter-plus);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--shim);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.2;
+  padding: var(--btn-padding);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: thin solid var(--btn-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--animate-colors);
+}
+
+[data-btn]:hover,
+[data-btn]:focus-visible {
+  --btn-bg:   var(--btn-bg-hover, var(--action));
+  --btn-text: var(--btn-text-hover, var(--on-action));
+}
+
+[data-btn]:active,
+[data-btn][aria-pressed="true"] {
+  --btn-bg:   var(--btn-bg-active, var(--active));
+  --btn-text: var(--btn-text-active, var(--on-accent));
+}
+
+[data-btn][disabled],
+[data-btn][aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 尺寸修飾子（實測原文的兩檔） */
+[data-btn~="small"]  { --btn-padding: var(--shim) var(--gutter); font-size: var(--small); }
+[data-btn~="xsmall"] { --btn-padding: var(--quarter-shim) var(--shim); font-size: var(--xsmall); }
+
+/* 語意修飾子 —— 只覆蓋變數，不重寫版面 */
+[data-btn~="ghost"] {
+  --btn-bg: transparent;
+  --btn-border: transparent;
+  --btn-text: var(--action);
+  --btn-bg-hover: transparent;
+  --btn-text-hover: var(--active);
+}
+
+[data-btn~="outline"] {
+  --btn-bg: transparent;
+  --btn-border: var(--border);
+  --btn-text: var(--text);
+  --btn-bg-hover: var(--action);
+  --btn-text-hover: var(--on-action);
+}
+
+[data-btn~="cool"] {
+  --btn-bg: var(--action);
+  --btn-text: var(--on-action);
+  --btn-bg-hover: var(--accent);
+  --btn-text-hover: var(--on-accent);
+}
+
+/* ---------- Grid（auto-fit 卡片列） ----------
+   實測 [data-grid]：grid: auto-flow / repeat(auto-fit, minmax(--grid-item, 1fr))
+   ⚠ 這是**流體的**，不是固定欄數，所以它不需要任何 media query。 */
+[data-grid] {
+  --fit-min: var(--grid-item);
+  --fit-max: 1fr;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--fit-min), 100%), var(--fit-max)));
+  gap: var(--gutter-plus);
+  align-items: var(--align, start);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-grid~="narrow"] { --fit-min: calc(var(--grid-item) * 0.75); }
+[data-grid~="wide"]   { --fit-min: calc(var(--grid-item) * 1.25); }
+[data-grid~="cards"]  { --align: stretch; grid-auto-flow: dense; }
+
+/* ---------- Field ---------- */
+.ff-field { display: grid; gap: var(--quarter-shim); font-family: var(--font-sans); }
+.ff-field__label { font-size: var(--small); }
+
+.ff-field__input {
+  font: inherit;
+  font-size: 1rem;
+  padding: var(--shim) var(--gutter);
+  background: var(--bg-raised);
+  color: var(--text);
+  border: thin solid var(--border);
+  border-radius: var(--radius);
+}
+
+.ff-field__input:focus {
+  border-color: var(--action);
+  /* 內描邊，不是外框陰影 —— 與卡片的光暈成對，兩者是這個系統
+     僅有的兩種 box-shadow 用法（實測原站 accent 色 2.55px inset）。 */
+  box-shadow: 0 0 0 var(--quarter-shim) var(--accent) inset;
+  outline: none;
+}
+
+.ff-field__hint { font-size: var(--xsmall); color: var(--text); opacity: 0.75; }
+
+/* ---------- Tag ---------- */
+.ff-tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--xsmall);
+  padding: var(--quarter-shim) var(--shim);
+  background: var(--bg-sunken);
+  color: var(--text);
+  border: thin solid var(--border-fade);
+  border-radius: var(--radius);
+}
+
+.ff-tag--accent { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.ff-tag--action { background: var(--action); color: var(--on-action); border-color: var(--action); }
+
+/* ---------- Banner / Nav ----------
+   實測原站 [data-layout="banner"] 用具名區域 ". logo menu ." / ". logo nav ."
+   —— logo 跨兩列，menu 與 nav 各佔一列。 */
+.ff-banner__inner {
+  display: grid;
+  grid-template:
+    ". logo menu ." min-content
+    ". logo nav  ." min-content
+    / var(--page-margin) minmax(5em, 7em) 1fr var(--page-margin);
+  align-items: center;
+  gap: var(--shim);
+  font-family: var(--font-sans);
+}
+
+.ff-banner__logo { grid-area: logo; font-weight: 700; font-size: var(--h3); text-decoration: none; color: var(--text); }
+.ff-banner__menu { grid-area: menu; display: flex; flex-wrap: wrap; gap: var(--shim) var(--gutter-plus); justify-content: flex-end; font-size: var(--small); }
+.ff-banner__nav  { grid-area: nav / logo / nav / nav; display: flex; flex-wrap: wrap; gap: var(--gutter); font-size: var(--small); }
+
+/* ---------- Dropdown ----------
+   實測自 probe-interactive：原站點開 Services 之後出現的面板是
+   background #172429 / border 3px solid #DE94B9 / radius 0 / padding 0。
+   🔴 3px 粉紅實框 + 直角 —— 那個組合在深底上非常顯眼，
+      而且它是**唯一一個用粗實框的元件**，其餘全走光暈。 */
+.ff-dropdown {
+  position: absolute;
+  z-index: 10;
+  min-inline-size: 16rem;
+  background: var(--bg-raised);
+  border: 3px solid var(--accent);
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ff-dropdown__item > a {
+  display: block;
+  padding: var(--shim) var(--gutter);
+  font-family: var(--font-sans);
+  font-size: var(--small);
+  text-decoration: none;
+}
+
+.ff-dropdown__item > a:hover,
+.ff-dropdown__item > a:focus-visible {
+  background: var(--bg-sunken);
+  text-decoration-thickness: 3px;
+}
+
+.ff-dropdown[hidden] { display: none; }
+
+/* ---------- Rule ---------- */
+.ff-rule { border: none; border-block-start: thin solid var(--border-fade); margin-block: var(--spacer); }

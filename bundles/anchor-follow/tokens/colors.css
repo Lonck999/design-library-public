@@ -1,0 +1,178 @@
+/* ============================================================
+   Anchor Follow — 錨定座標系 token
+   拆解自 https://api.example.com/components/dropdown/（daisyUI 5.7.47，2026-10-03 擷取）
+
+   ============================================================
+   🔴 這份的核心不是色、不是尺寸，是「兩個軸變數」
+
+   原站 `.dropdown` 只有一條定位宣告：
+
+       position-area: var(--anchor-v, block-end) var(--anchor-h, span-inline-end);
+
+   然後 12 個修飾類別**只改這兩個變數，一行定位都不再寫**：
+
+       .dropdown-top    { --anchor-v: block-start; }
+       .dropdown-bottom { --anchor-v: block-end; }
+       .dropdown-left   { --anchor-h: left;  --anchor-v: span-bottom; }
+       .dropdown-right  { --anchor-h: right; --anchor-v: span-bottom; }
+       .dropdown-center { --anchor-h: center; }
+       .dropdown-start  { --anchor-h: span-inline-end; }
+       .dropdown-end    { --anchor-h: span-inline-start; }
+       （再加 6 個 center/end/start × left/right 的組合覆寫）
+
+   🔴 所以「貼哪一邊」是**兩個正交的格子座標**，不是 12 個獨立的 case。
+      要新增一個方向 = 給兩個變數各一個值，不是寫一條新的定位規則。
+
+   實測佐證（scripts/_da-claims-2026-10-03.mjs，CDP computed 非原始碼）：
+   線上 position-area 共 29 個真值，分佈正好是兩軸的笛卡兒乘積 ——
+
+       end span-end 10 / end span-start 7 / end center 3
+       start span-end 1 / start center 1 / start span-start 1
+       left span-bottom 1 / left center 1 / left span-top 1
+       right span-bottom 1 / right center 1 / right span-top 1
+
+   ============================================================
+   🔴 這份與 anchored-overlay（primer）是**互補不是重複**
+
+   | | anchored-overlay（primer）| 本份（daisyUI）|
+   |---|---|---|
+   | 錨定在線上跑嗎 | ❌ producers=0（5 頁實測，被屬性開關擋著）| ✅ producers=4、consumers=4 |
+   | 退路機制 | `@position-try` 6 個具名退路 ＋ flip-* | ❌ **完全沒有**（實測 0，見下）|
+   | 方向怎麼表達 | 具名 fallback 清單 | **兩個軸變數的乘積** |
+   | 浮層尺寸 | 具名尺標（medium × small）| 一般 4px 尺標 ＋ w-52 之類寬度工具 |
+
+   → primer 那份是「退路階梯」的教材，本份是「**錨定真的在算位置**」
+     ＋「方向用座標系表達」的教材。兩份都要留。
+
+   ============================================================
+   🔴 誠實記錄：原站**沒有**退路（這是缺點，不要照抄這一半）
+
+   實測（同一支腳本）：
+       computedWithFallbacks   = 0
+       cssHasPositionTryAtRule = false
+       CSS.supports(position-try-fallbacks) = true   ← 瀏覽器支援，是它沒寫
+
+   擠壓測試（CDP 把視窗改成 420×420 再開浮層）：
+       viewport [420,420]  pop [164,111,144,277]  anchor [164,56,36,15]
+       popBelowAnchor = true   overflowsRight = -112   overflowsBottom = -32
+
+   這一組數字要小心讀：**沒有溢出，但也沒有翻邊** ——
+   浮層本來就小（144×277 塞得進 420×420），所以「沒出事」不等於「有退路」。
+   🔴 真正的證據是 `computedWithFallbacks = 0`：空間不夠時它沒有任何補救。
+
+   → 本 bundle **補上**退路（components/anchor.css 的 `@position-try`），
+     並在那裡明寫這是我加的、不是原站有的（G-8 的反向：
+     不要把原站的缺口當成「這個流派就是這樣」）。
+
+   ============================================================
+   🔴 色票：oklch 原生，而且深淺是兩組完整值
+
+   原站所有顏色都是 oklch()，沒有一個 hex。
+   主題切換走 `[data-theme]` 屬性，實測切到 dark 後 8 個欄位真的變：
+
+       htmlColorScheme  light                    → dark
+       base100          oklch(100% 0 0)          → oklch(25.33% .016 252.42)
+       base200          oklch(98% 0 0)           → oklch(23.26% .014 253.1)
+       baseContent      oklch(21% .006 285.885)  → oklch(97.807% .029 256.847)
+       primary          oklch(45% .24 277.023)   → oklch(58% .233 277.117)
+       cardBg           oklch(0.98 0 0)          → oklch(0.2326 0.014 253.1)
+
+   ⚠ `probe-theme.mjs` 對本站報 `dualTheme: false` —— **那是假陰性**，
+     已知問題（KNOWN-ISSUES 2026-10-02 / 2026-09-25 各一條假陰性路徑）。
+     這裡的值是 CDP 兩輪 computed 量出來的，不是讀 CSS 猜的。
+
+   🔴 primary 在深色下**不是把淺色調亮**：L 45%→58% 但 C 也從 .24→.233 微降。
+      照「同色調亮」做會得到過飽和的紫。兩組值各自寫，不要推導。
+   ============================================================ */
+
+:root,
+[data-theme="light"] {
+  /* ---- 底層（base 四階，不是「灰階」而是「表面層級」）---- */
+  --af-base-100:    oklch(100% 0 0);          /* 最上層表面：浮層、卡片內容 */
+  --af-base-200:    oklch(98% 0 0);           /* 頁面底色 */
+  --af-base-300:    oklch(95% 0 0);           /* 分隔、凹陷 */
+  --af-base-content: oklch(21% .006 285.885); /* 底層上的文字 */
+
+  /* ---- 語意色 ----
+     🔴 每個語意色都有配對的 -content（它上面的文字色），不可自己算。
+        實測原站 primary=oklch(45% .24 277.023) / primary-content=oklch(93% .034 272.788)
+        白字 on primary 的對比 = 8.32（量到的，draft palette #422AD5 的
+        contrastOnPageBg）✓ AA */
+  --af-primary:          oklch(45% .24 277.023);
+  --af-primary-content:  oklch(93% .034 272.788);
+  --af-secondary:        oklch(65% .241 354.308);
+  --af-secondary-content: oklch(94% .028 342.258);
+  --af-accent:           oklch(77% .152 181.912);
+  --af-accent-content:   oklch(38% .063 188.416);
+  --af-neutral:          oklch(14% .005 285.823);
+  --af-neutral-content:  oklch(92% .004 286.32);
+
+  /* ---- 狀態色 ---- */
+  --af-info:     oklch(74% .16 232.661);
+  --af-success:  oklch(76% .177 163.223);
+  --af-warning:  oklch(82% .189 84.429);
+  --af-error:    oklch(71% .194 13.428);
+
+  /* ---- 邊界 ----
+     實測 .dropdown-content 的邊界是 1px oklch(0.95 0 0)，
+     也就是 base-300 —— 浮層不用專屬邊界色，它用表面層級的下一階。 */
+  --af-border: var(--af-base-300);
+
+  /* ---- 浮層底色 ----
+     🔴 浮層底色是 base-200（oklch 98%）不是 base-100（100%），
+        而頁面底色也是 base-200 —— 它靠的是**邊界線＋陰影**分層，
+        不是靠底色差。拿掉邊界線浮層就跟頁面融在一起。 */
+  --af-overlay-bg: var(--af-base-200);
+
+  /* 連結色：淺色下與 primary 同值（實測 #422AD5 on #F8F8F8 = 8.32 ✓），
+     但在深色主題下必須分家 —— 理由見 dark 區塊。 */
+  --af-link: var(--af-primary);
+}
+
+[data-theme="dark"] {
+  /* 🔴 整組重寫，不是在 light 上套濾鏡。每個值都是實測來的。 */
+  --af-base-100:    oklch(25.33% .016 252.42);
+  --af-base-200:    oklch(23.26% .014 253.1);
+  --af-base-300:    oklch(21.15% .012 254.09);
+  --af-base-content: oklch(97.807% .029 256.847);
+
+  --af-primary:          oklch(58% .233 277.117);
+  /* 🔴 深色下 primary-content 必須是**純白**，不能沿用淺色那個 oklch(96%…)
+     實測（scripts/_af-fixcontrast-2026-10-03.mjs）：
+         oklch(96% .018 272.314) on primary-dark = 4.13  ✗ 不到 AA
+         #ffffff                 on primary-dark = 4.66  ✓
+     ⚠ 原站的 primary-content `oklch(93% .034 272.788)` 在深色下只有 3.78，
+       比我原本用的還差 —— 所以這裡**不照抄原站**，audit-render 會抓到。
+     （另一條路是把 primary 調暗到 L56% 以下，實測 4.51 ✓，
+       但那會改掉原站的主色；改文字色影響較小。） */
+  --af-primary-content:  #ffffff;
+  --af-secondary:        oklch(65% .241 354.308);
+  --af-secondary-content: oklch(94% .028 342.258);
+  --af-accent:           oklch(77% .152 181.912);
+  --af-accent-content:   oklch(38% .063 188.416);
+  --af-neutral:          oklch(14% .005 285.823);
+  --af-neutral-content:  oklch(92% .004 286.32);
+
+  --af-info:     oklch(74% .16 232.661);
+  --af-success:  oklch(76% .177 163.223);
+  --af-warning:  oklch(82% .189 84.429);
+  --af-error:    oklch(71% .194 13.428);
+
+  --af-border:     var(--af-base-300);
+  --af-overlay-bg: var(--af-base-200);
+
+  /* 🔴 連結色在深色下要比 primary 更亮，不能共用 primary
+     實測：primary-dark #605DFF on base200-dark #191E24 = 3.6 ✗
+           oklch(75% .18 277) #939FFF on 同底 = 6.9 ✓
+     ⚠ 原因：primary 是**填色**用的（白字壓在上面），
+       連結是**文字**用的（自己壓在底色上）——
+       兩者的對比方向相反，所以不能是同一個值。
+       淺色主題下剛好都合格（#422AD5 on #F8F8F8 = 8.32）所以看不出來，
+       深色才現形。 */
+  --af-link: oklch(75% .18 277);
+}
+
+/* 🔴 color-scheme 要跟著 data-theme 走，否則表單控件、捲軸、::backdrop
+   會停在另一個主題（UA 畫的那些東西讀 color-scheme，不讀你的變數）。 */
+:root, [data-theme="light"] { color-scheme: light; }
+[data-theme="dark"]        { color-scheme: dark; }

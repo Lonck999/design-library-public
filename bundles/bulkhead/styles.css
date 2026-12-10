@@ -1,0 +1,22 @@
+/* ══════════════════════════════════════════════════════════════
+   Bulkhead — 單一入口
+   拆解自 infrequently.org（Alex Russell「Infrequently Noted」），擷取 2026-11-02。
+   風格分類 render-contained —— 第 2 份（2/2）
+
+   > 每一塊自己宣告「什麼不會漏出去」。
+   > 隔艙不是為了效能數字，是為了讓一塊壞掉時不拖垮整艘船。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css          雙主題（prefers-color-scheme，原站逐字）
+   2. tokens/fonts.css           Rubik ＋ Playfair 兩支可變字型（OFL，內嵌）
+   3. tokens/scale.css           一個本文字級 × 倍數；焦點環三個量
+   4. components/layout.css      body 即 grid：auto 欄 ＋ 200px 側欄
+   5. components/components.css  連結、目錄、引文、程式碼、分享、影格條、腳註
+   6. tokens/bulkhead.css        🔴 本份識別度：四種艙（必須最後）
+   ══════════════════════════════════════════════════════════════ */
+@import url("tokens/colors.css");
+@import url("tokens/fonts.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("components/components.css");
+@import url("tokens/bulkhead.css");

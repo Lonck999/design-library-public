@@ -1,0 +1,15 @@
+零載入 bundle：原站（beercss.com）的**正文**實測就是系統字體堆疊
+Inter, Roboto, "Helvetica Neue", "Arial Nova", "Nimbus Sans", "Noto Sans", Arial, sans-serif
+——beer.css 的 --font 沒有任何對應的 @font-face，正文完全依賴系統既有字體。
+
+⚠ 原站確實有 4 個 @font-face，但**全部是圖示字體**
+（Material Symbols Outlined / Rounded / Sharp / Subset），
+不是正文字體。本 bundle 不收圖示字體，理由：
+  ① 圖示是素材不是設計 token，換一套圖示不影響這套系統的識別度
+  ② Material Symbols 是可變字體，完整檔數 MB，且授權與字重軸另有規範
+  ③ 本 bundle 的識別度在色調層級與形狀尺標，與圖示無關
+範例頁一律用文字或 Unicode 符號代替圖示。
+
+audit-fonts.mjs 不得補 web font，也不得改寫字體堆疊。
+（見 foundry-grid 的同名檔：2026-08-29 曾有 --fix 補進 112 個 Inter woff2
+並把原站實測堆疊整段換掉的前例。）

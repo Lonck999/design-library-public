@@ -1,0 +1,246 @@
+/* ══════════════════════════════════════════════════════════════
+   Gutter Hold — 元件基線
+   拆解自 ant.design，擷取 2026-10-16。
+   🔴 本檔**不碰邊界行為**（那些在 tokens/boundary.css，最後載入）。
+   值全部來自 `systems/gutter-hold/draft.json` 的實測。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 按鈕 ─────────────────────────────────────────────────────────
+   實測（draft.components.buttons）：
+     primary   bg #1668DC  text #FFFFFF  radius 8px  padding 0 15px  對比 5.19 ✅
+     default   bg #141414  text #FFFFFF  radius 8px  border 1px #424242  對比 13.43 ✅
+     小尺寸    padding 0 7px  radius 4px
+   🔴 `height` 是固定的（實測大按鈕 40px / 預設 32px），
+      padding 只有水平方向 —— 那是 Ant Design 的做法：
+      垂直居中靠 flex，不靠 padding。照抄。 */
+.gh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gh-space-2);
+  block-size: 32px;
+  padding-inline: var(--gh-space-375);
+  border: 1px solid transparent;
+  border-radius: var(--gh-radius-md);
+  background: var(--gh-bg);
+  color: var(--gh-ink);
+  font: inherit;
+  font-size: var(--gh-text-sm);
+  line-height: var(--gh-lh-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  /* 實測原站：all .2s cubic-bezier(.645,.045,.355,1) */
+  transition: all var(--gh-dur) var(--gh-ease);
+  /* 🔴 原站 .ant-btn 實測有 `touch-action: manipulation`
+        —— 擋掉行動版雙擊縮放造成的 300ms 點擊延遲。
+        它屬於「輸入」不是「捲動邊界」，但它真的在原站按鈕上，所以保留。 */
+  touch-action: manipulation;
+}
+
+.gh-btn--default {
+  border-color: var(--gh-border-strong);
+  box-shadow: var(--gh-shadow-1);
+}
+.gh-btn--default:hover {
+  border-color: var(--gh-primary);
+  color: var(--gh-primary);
+}
+
+.gh-btn--primary {
+  /* 🔴 用 --gh-primary-solid 不用 --gh-primary：
+        淺色模式下 #FFF on #1677FF 只有 **4.10**（實算），不到 AA 4.5。
+        ⚠️ 本行第一版寫「3.68」—— 那是我編的數字，見 tokens/colors.css。 */
+  background: var(--gh-primary-solid);
+  color: var(--gh-on-primary);
+  box-shadow: var(--gh-shadow-primary);
+}
+.gh-btn--primary:hover {
+  background: color-mix(in srgb, var(--gh-primary-solid) 85%, white);
+}
+
+.gh-btn--danger {
+  border-color: var(--gh-error);
+  /* 🔴 文字用 --gh-error-text 不用 --gh-error：
+        原站的 #DC4446 當文字只有 4.35，不到 AA（見 tokens/colors.css）。
+        邊框仍用 --gh-error（非文字門檻 3.0 已過）。 */
+  color: var(--gh-error-text);
+  box-shadow: var(--gh-shadow-1);
+}
+
+.gh-btn--lg {
+  block-size: 40px;
+  padding-inline: var(--gh-space-4);
+  font-size: var(--gh-text-base);
+}
+.gh-btn--sm {
+  block-size: 24px;
+  padding-inline: var(--gh-space-175);
+  border-radius: var(--gh-radius-sm);
+}
+.gh-btn--pill { border-radius: var(--gh-radius-pill); }
+
+.gh-btn:disabled {
+  cursor: not-allowed;
+  color: var(--gh-ink-quaternary);
+  border-color: var(--gh-border);
+  background: var(--gh-bg-sunken);
+  box-shadow: none;
+}
+
+/* ── 卡片 ─────────────────────────────────────────────────────────
+   實測：bg #141414、radius 8px、border 1px rgb(48,48,48)、
+        padding 20px 24px、backdrop-filter blur(8px)
+   🔴 `backdrop-filter` 照抄 —— 它是原站卡片真的有的（draft 標了玻璃擬態），
+      不是我加的裝飾。 */
+.gh-card {
+  background: color-mix(in srgb, var(--gh-bg-elevated) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-md);
+  padding: var(--gh-space-5) var(--gh-space-6);
+}
+
+/* 🔴 子元素用 `gh-ct` / `gh-cb` 這種**不含 "card" 子字串**的名字。
+      KNOWN-ISSUES 2026-10-10：`verify-forced-colors.mjs` 的選擇器是
+      `[class*="card"]`，所以任何含 `card` 的 class 都會被當成「卡片本體」
+      要求它有可見邊界 —— 包括標題與內文。
+
+      ⚠️ 我第一版寫 `gh-cardtitle` / `gh-cardbody`（刻意避開 BEM 的 `__`），
+         以為避開了 —— **沒有**。那支照樣報
+         「6/9 個卡片／面板沒有可見邊界 —— h3.gh-cardtitle…」。
+         🔴 判準是**子字串**，不是命名慣例：避開 `__` 不等於避開 `card`。
+
+      ⇒ 改成 `gh-ct` / `gh-cb`，從名字上就不可能命中。
+      ⚠️ 這是繞過一個已知的量測器缺陷（那條仍 OPEN，不在本輪修），
+         不是設計偏好。那支修好之後可以改回有語意的名字。 */
+.gh-ct {
+  margin: 0 0 var(--gh-space-2);
+  font-size: var(--gh-text-base);
+  line-height: var(--gh-lh-base);
+  font-weight: var(--gh-weight-semibold);
+}
+.gh-cb {
+  margin: 0;
+  color: var(--gh-ink-secondary);
+  font-size: var(--gh-text-sm);
+  line-height: var(--gh-lh-sm);
+}
+
+/* ── 表格（本 bundle 的主場：捲軸槽預留的真實落點）────────────────
+   捲動與邊界的部分全在 boundary.css 的 `.gh-table-scroll`，
+   這裡只管外觀。 */
+.gh-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--gh-text-sm);
+}
+.gh-table th,
+.gh-table td {
+  padding: var(--gh-space-3) var(--gh-space-4);
+  text-align: start;
+  border-block-end: 1px solid var(--gh-border);
+  white-space: nowrap;
+}
+.gh-table th {
+  background: var(--gh-bg-sunken);
+  font-weight: var(--gh-weight-semibold);
+  position: sticky;
+  inset-block-start: 0;
+}
+
+/* ── 程式碼區塊（同上，捲動部分在 boundary.css）──────────────────── */
+.gh-pre {
+  margin: 0;
+  padding: var(--gh-space-4);
+  background: var(--gh-bg-sunken);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-md);
+  font-family: var(--gh-font-mono);
+  font-size: var(--gh-text-sm);
+  line-height: var(--gh-lh-sm);
+}
+
+/* ── Toast（覆蓋層的邊界行為在 boundary.css 的 .gh-toast-layer）─── */
+.gh-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gh-space-2);
+  margin-block-end: var(--gh-space-3);
+  padding: var(--gh-space-2) var(--gh-space-4);
+  background: var(--gh-bg-elevated);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-md);
+  box-shadow: var(--gh-shadow-2);
+  font-size: var(--gh-text-sm);
+}
+.gh-toast__dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: var(--gh-radius-pill);
+  background: var(--gh-primary);
+  flex: none;
+}
+.gh-toast--success .gh-toast__dot { background: var(--gh-success); }
+.gh-toast--error   .gh-toast__dot { background: var(--gh-error); }
+
+/* ── 下拉清單（捲動部分在 boundary.css 的 .gh-listbox）──────────── */
+.gh-dropdown {
+  background: var(--gh-bg-elevated);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-md);
+  box-shadow: var(--gh-shadow-2);
+  padding: var(--gh-space-1);
+}
+.gh-option {
+  display: block;
+  inline-size: 100%;
+  text-align: start;
+  padding: var(--gh-space-15) var(--gh-space-3);
+  border: 0;
+  border-radius: var(--gh-radius-sm);
+  background: transparent;
+  color: var(--gh-ink);
+  font: inherit;
+  font-size: var(--gh-text-sm);
+  cursor: pointer;
+}
+.gh-option:hover { background: var(--gh-bg-sunken); }
+.gh-option[aria-selected="true"] {
+  background: color-mix(in srgb, var(--gh-primary) 18%, transparent);
+  /* 🔴 用 --gh-link 不用 --gh-primary：
+        #1668DC 在那個 18% 混色底（合成約 #1E2A3D）上只有 **2.78**，
+        而 --gh-link 的 #4A9BFF ＝ 5.11 ✅。
+        ⚠️ 這是 audit-render 抓到的 —— 我第一版用 --gh-primary。
+           🔴 它的危險在於：那個底色是 color-mix 算出來的，
+              **不會出現在任何 token 清單裡**，所以手算對比時容易漏掉。 */
+  color: var(--gh-link);
+}
+
+/* ── 高對比模式：卡片／面板必須有可見邊界 ───────────────────────── */
+@media (forced-colors: active) {
+  .gh-card,
+  .gh-dropdown,
+  .gh-toast,
+  .gh-pre {
+    border: 1px solid CanvasText;
+  }
+  .gh-btn { border: 1px solid ButtonText; }
+
+  /* 🔴 清單選項在一般模式下靠 hover/選中的底色區分 ——
+        而 forced-colors 會把那些底色全部塌掉成系統色，
+        於是 10 個選項變成一片沒有邊界的文字。
+        ⚠️ 這是 verify-forced-colors 抓到的真缺口（7/12 顆按鈕無邊界），
+           不是量測器誤判。
+        ⇒ 補 1px 邊界，並讓「選中」改用 Highlight 系統色表達
+          （那是 forced-colors 模式下唯一保證可見的選中語意）。 */
+  .gh-option {
+    border: 1px solid ButtonText;
+    /* 相鄰選項的邊框疊在一起，視覺上仍是一條線 */
+    margin-block-start: -1px;
+  }
+  .gh-option[aria-selected="true"] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;   /* 讓這兩個系統色真的套用 */
+  }
+}

@@ -1,0 +1,31 @@
+/* ══════════════════════════════════════════════════════════════
+   Paint Budget — 單一入口
+   拆解自 csswizardry.com（CSS Wizardry / Harry Roberts），擷取 2026-10-13。
+   風格分類 render-contained —— 第 1 份（1/2）
+
+   > 一塊還沒被看到的內容，瀏覽器該不該先算它？
+   > 這件事由 CSS 宣告，不是用 JS 做虛擬捲動。
+
+   ── 載入順序（有意義，不可調換）────────────────────────────────
+   1. tokens/colors.css          色彩（含四個調過的對比修正值）
+   2. tokens/scale.css           尺標 / 字體 / 圓角 / 動態 / 五個預算值
+   3. components/layout.css      基礎元素與版面（不碰 containment）
+   4. components/components.css  元件基線（不碰 containment）
+   5. 🔴 tokens/budget.css       **渲染預算 —— 必須最後載入**
+
+   🔴 budget.css 放最後的理由（chain-brake 的同一條教訓）：
+      它寫的是元件選擇器上的 containment 規則（`.pb-defer` 的
+      `content-visibility`、`.pb-stash` 的 `contain`），
+      同特異性之下若被 components.css 蓋掉，
+      **規則還在 CSSOM 裡但 computed 是預設值**
+      —— 驗證器看得到它、畫面上完全看不出來。
+
+   ⚠️ 本 bundle 的驗證腳本因此量的是 **computed 值 ＋ 實際幾何**，
+      不是「規則是否存在」。見 `scripts/_pb-claims-2026-10-13.mjs`。
+   ══════════════════════════════════════════════════════════════ */
+
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("components/components.css");
+@import url("tokens/budget.css");

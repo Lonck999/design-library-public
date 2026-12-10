@@ -1,0 +1,425 @@
+/* ==========================================================
+   Press Ledger — 元件樣式
+   拆解自 patternfly.org（Red Hat PatternFly v6），2026-09-07
+
+   🔴 全檔規則：**任何內距、間距一律用 --pl-space-<角色> token**。
+      出現字面數值（padding: 8px）就是破壞了三層間接，
+      密度開關會對那個元件失效 —— 而且不會報錯，只是靜靜地不動。
+
+   選擇器同時提供語意標籤與 .pl-* class 兩種寫法
+   （G-21：只寫自訂 class 會讓探針頁的 table/.btn 抓不到樣式）。
+   ========================================================== */
+
+/* ==========================================================
+   1. 資料表格 —— 本份的主角
+   ========================================================== */
+
+table,
+.pl-table {
+  width: 100%;
+  border-collapse: collapse;   /* 🔴 資料表格必用：儲存格邊框要合併成單線 */
+  background: var(--pl-bg-surface);
+  font-size: var(--pl-text-body);
+  /* 圓角 0 —— 實測原站 0px 出現 3640 次，表格一律直角 */
+  border-radius: var(--pl-radius-sharp);
+}
+
+/* 表頭
+   ⚠ 表頭與內容的分界靠**較粗的下邊框**，不靠背景色。
+     背景色留給斑馬紋與 hover —— 一個視覺機制只表達一件事。 */
+thead th,
+.pl-table thead th,
+.pl-table__th {
+  text-align: left;
+  font-weight: var(--pl-weight-bold);
+  font-size: var(--pl-text-body);
+  color: var(--pl-text);
+  background: var(--pl-bg-surface);
+  padding: var(--pl-space-control-v-default) var(--pl-space-control-h-default);
+  border-bottom: var(--pl-border-width) solid var(--pl-border-strong);
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+/* 儲存格
+   🔴 這一行就是密度機制的落點：
+      垂直用 control-v、水平用 control-h，
+      容器加 .pl-density-compact 時兩者各自降一階。 */
+tbody td,
+.pl-table tbody td,
+.pl-table__td {
+  padding: var(--pl-space-control-v-default) var(--pl-space-control-h-default);
+  border-bottom: var(--pl-border-width) solid var(--pl-border);
+  line-height: var(--pl-line-cell);
+  color: var(--pl-text);
+  vertical-align: top;
+}
+
+/* 斑馬紋：用 --pl-bg-row-stripe（語意上是「列」不是「表面階」）
+   ⚠ 不要同時開斑馬紋與邊框 —— 兩個都是分隔機制，疊起來很吵。
+     開了 .pl-table--striped 就把 border-bottom 拿掉。 */
+.pl-table--striped tbody tr:nth-child(even) {
+  background: var(--pl-bg-row-stripe);
+}
+.pl-table--striped tbody td {
+  border-bottom: none;
+}
+
+.pl-table--bordered tbody td,
+.pl-table--bordered thead th {
+  border-right: var(--pl-border-width) solid var(--pl-border);
+}
+.pl-table--bordered tbody td:last-child,
+.pl-table--bordered thead th:last-child {
+  border-right: none;
+}
+
+tbody tr:hover,
+.pl-table tbody tr:hover {
+  background: var(--pl-bg-row-hover);
+}
+
+.pl-table tbody tr[aria-selected="true"],
+.pl-table__row--selected {
+  background: var(--pl-bg-row-selected);
+}
+
+/* 數字欄：右對齊 + 等寬數字。表頭也要一起右對齊才對得上。 */
+.pl-table__td--num,
+.pl-table__th--num {
+  text-align: right;
+  font-variant-numeric: var(--pl-numeric);
+  letter-spacing: var(--pl-letter-spacing-tight);
+  white-space: nowrap;
+}
+
+/* 黏性表頭：長表格必備
+   ⚠ 需要外層有 max-height + overflow:auto 才會生效。 */
+.pl-table--sticky thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  /* 黏住時底下會透出內容，所以這裡必須有實底色 */
+  background: var(--pl-bg-surface);
+}
+
+.pl-table-scroll {
+  overflow: auto;
+  max-height: 420px;
+  border: var(--pl-border-width) solid var(--pl-border);
+}
+
+/* 可排序表頭 */
+.pl-table__sort {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: var(--pl-weight-bold);
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pl-space-gap-text-to-element-default);
+}
+.pl-table__sort:hover { color: var(--pl-brand); }
+.pl-table__sort-icon {
+  font-size: var(--pl-text-xs);
+  color: var(--pl-text-subtle);
+}
+.pl-table__sort[aria-sort="ascending"] .pl-table__sort-icon,
+.pl-table__sort[aria-sort="descending"] .pl-table__sort-icon {
+  color: var(--pl-brand);
+}
+
+/* 空狀態 */
+.pl-table__empty {
+  padding: var(--pl-space-gap-group-to-group-v-default) var(--pl-space-control-h-default);
+  text-align: center;
+  color: var(--pl-text-subtle);
+}
+
+/* 標題列（表格上方的工具列） */
+.pl-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pl-space-gap-action-to-action);
+  padding: var(--pl-space-control-v-default) var(--pl-space-control-h-default);
+  border-bottom: var(--pl-border-width) solid var(--pl-border);
+  background: var(--pl-bg-surface);
+  flex-wrap: wrap;
+}
+
+/* ==========================================================
+   2. 按鈕
+   實測原站：padding 8px 24px、圓角 6px、字級 14px。
+   ⚠ 水平 24px = action-h-default(lg)，垂直 8px = control-v-default(sm)。
+     水平比垂直高兩階 —— 按鈕是橫向的，這個比例決定它的長相。
+   ========================================================== */
+.pl-btn,
+button.pl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pl-space-gap-text-to-element-default);
+  padding: var(--pl-space-control-v-default) var(--pl-space-action-h-default);
+  font-family: var(--pl-font-body);
+  font-size: var(--pl-text-body);
+  font-weight: var(--pl-weight-body);
+  line-height: var(--pl-line-body);
+  border-radius: var(--pl-radius-small);
+  border: var(--pl-border-width) solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+
+.pl-btn--primary {
+  background: var(--pl-brand);
+  /* ⚠ 用 --pl-on-brand 而非寫死 #fff：深色主題的品牌色是淺藍 #92C5F9，
+     白字在上面對比只有 1.81（完全讀不到），必須改用深藍 #003366（6.95 ✓）。 */
+  color: var(--pl-on-brand);
+}
+.pl-btn--primary:hover { background: var(--pl-brand-hover); }
+.pl-btn--primary:active { background: var(--pl-brand-clicked); }
+
+/* 次級：透明底 + 品牌色框
+   ⚠ 實測原站 secondary 是透明底藍框（不是灰底），
+     這與 G-8 記的 IBM 案例是同一個坑 —— 先確認角色再寫值。 */
+.pl-btn--secondary {
+  background: transparent;
+  color: var(--pl-text-link);
+  border-color: var(--pl-brand);
+}
+.pl-btn--secondary:hover {
+  background: var(--pl-brand-subtle);
+}
+
+.pl-btn--plain {
+  background: transparent;
+  color: var(--pl-text);
+  /* plain 用專屬的窄內距階 —— 圖示鈕不該有一般按鈕的寬邊 */
+  padding: var(--pl-space-control-v-default) var(--pl-space-action-h-plain-default);
+}
+.pl-btn--plain:hover { background: var(--pl-bg-raised); }
+
+.pl-btn--danger {
+  background: var(--pl-status-danger-text);
+  color: var(--pl-bg-page);
+}
+
+.pl-btn:disabled,
+.pl-btn[aria-disabled="true"] {
+  color: var(--pl-text-disabled);
+  background: var(--pl-bg-raised);
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+/* 按鈕群組間距用 gap-action-to-action */
+.pl-btn-group {
+  display: inline-flex;
+  gap: var(--pl-space-gap-action-to-action);
+}
+.pl-btn-group--plain { gap: var(--pl-space-gap-action-to-action-plain); }
+
+/* ==========================================================
+   3. 表單控制項
+   ⚠ 用 control-* 而非 action-* —— 這是原站角色分法的重點：
+     「承載值的東西」與「觸發動作的東西」內距尺標不同。
+   ========================================================== */
+.pl-input,
+input.pl-input,
+select.pl-input,
+textarea.pl-input {
+  display: block;
+  width: 100%;
+  padding: var(--pl-space-control-v-default) var(--pl-space-control-h-default);
+  font-family: var(--pl-font-body);
+  font-size: var(--pl-text-body);
+  line-height: var(--pl-line-body);
+  color: var(--pl-text);
+  background: var(--pl-bg-surface);
+  border: var(--pl-border-width) solid var(--pl-border-bold);
+  border-radius: var(--pl-radius-small);
+}
+.pl-input:hover { border-width: var(--pl-border-width-hover); }
+.pl-input::placeholder { color: var(--pl-text-subtle); }
+
+.pl-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-gap-text-to-element-default);
+}
+.pl-field__label {
+  font-size: var(--pl-text-body);
+  font-weight: var(--pl-weight-bold);
+}
+.pl-field__help {
+  font-size: var(--pl-text-body-sm);
+  color: var(--pl-text-subtle);
+}
+.pl-field--error .pl-input { border-color: var(--pl-status-danger-border); }
+.pl-field--error .pl-field__help { color: var(--pl-status-danger-text); }
+
+/* 控制項之間用 gap-control-to-control（4px，最窄的一階）
+   ⚠ 這比按鈕之間的 16px 窄很多 —— 因為控制項通常是同一組輸入。 */
+.pl-control-group {
+  display: flex;
+  gap: var(--pl-space-gap-control-to-control);
+}
+
+/* ==========================================================
+   4. 狀態標籤
+   ⚠ 文字用 *-text（已驗過對比），圖示用 *-icon（原站原值）。
+     這兩組值在 warning 上是不同的，見 colors.css 的說明。
+   ========================================================== */
+.pl-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pl-space-gap-text-to-element-compact);
+  padding: var(--pl-space-control-v-compact) var(--pl-space-control-h-compact);
+  font-size: var(--pl-text-body-sm);
+  border-radius: var(--pl-radius-pill);
+  border: var(--pl-border-width) solid transparent;
+  white-space: nowrap;
+}
+.pl-label--success { background: var(--pl-status-success-bg); color: var(--pl-status-success-text); border-color: var(--pl-status-success-border); }
+.pl-label--warning { background: var(--pl-status-warning-bg); color: var(--pl-status-warning-text); border-color: var(--pl-status-warning-border); }
+.pl-label--danger  { background: var(--pl-status-danger-bg);  color: var(--pl-status-danger-text);  border-color: var(--pl-status-danger-border); }
+.pl-label--info    { background: var(--pl-status-info-bg);    color: var(--pl-status-info-text);    border-color: var(--pl-status-info-border); }
+.pl-label--neutral { background: var(--pl-bg-raised); color: var(--pl-text-subtle); border-color: var(--pl-border-strong); }
+
+/* 狀態圓點：表格裡最省空間的狀態表示法 */
+.pl-dot {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: var(--pl-radius-pill);
+  margin-right: var(--pl-space-gap-text-to-element-compact);
+  vertical-align: baseline;
+}
+.pl-dot--success { background: var(--pl-status-success-icon); }
+.pl-dot--warning { background: var(--pl-status-warning-icon); }
+.pl-dot--danger  { background: var(--pl-status-danger-icon); }
+.pl-dot--info    { background: var(--pl-status-info-icon); }
+
+/* ==========================================================
+   5. 面板 / 卡片
+   🔴 實測原站 Table 頁 **0 個 pf-v6-c-card**（不是抓失敗，是真的沒有）。
+      所以這裡的面板是照原站的「邊框 + 表面色」語言推出來的，
+      **不是拆到的元件** —— 標明來源，不要當成實測。
+      依據：全站陰影只有 2 種且都在浮層，分層一律靠邊框。
+   ========================================================== */
+.pl-panel {
+  background: var(--pl-bg-surface);
+  border: var(--pl-border-width) solid var(--pl-border);
+  border-radius: var(--pl-radius-sharp);
+}
+.pl-panel__header {
+  padding: var(--pl-space-control-v-default) var(--pl-space-control-h-default);
+  border-bottom: var(--pl-border-width) solid var(--pl-border);
+  font-weight: var(--pl-weight-bold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pl-space-gap-action-to-action);
+}
+.pl-panel__body {
+  padding: var(--pl-space-control-h-default);
+}
+.pl-panel__footer {
+  padding: var(--pl-space-control-v-default) var(--pl-space-control-h-default);
+  border-top: var(--pl-border-width) solid var(--pl-border);
+  background: var(--pl-bg-page);
+}
+
+/* ==========================================================
+   6. 浮層（選單）
+   實測原站：background #383838（深色模式）、radius 10px、
+   shadow rgba(0,0,0,.5) 0 4px 10px 0、padding 4px、
+   transition opacity .2s cubic-bezier(.4,0,.2,1)、z-index 9999。
+   ⚠ padding 4px = action-h-plain-compact ——
+     浮層外框幾乎不留白，留白在選項自己身上。
+   ========================================================== */
+.pl-menu {
+  background: var(--pl-bg-surface);
+  border: var(--pl-border-width) solid var(--pl-border);
+  border-radius: var(--pl-radius-float);
+  box-shadow: var(--pl-shadow-float);
+  padding: var(--pl-space-action-h-plain-compact);
+  min-width: 156px;   /* 實測原站選單寬 156px */
+  transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.pl-menu__item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: var(--pl-space-control-v-default) var(--pl-space-control-h-default);
+  font-size: var(--pl-text-body);
+  color: var(--pl-text);
+  background: none;
+  border: 0;
+  border-radius: var(--pl-radius-tiny);
+  cursor: pointer;
+  text-decoration: none;
+}
+.pl-menu__item:hover { background: var(--pl-bg-raised); }
+.pl-menu__divider {
+  height: var(--pl-border-width);
+  background: var(--pl-border);
+  margin: var(--pl-space-gap-control-to-control) 0;
+  border: 0;
+}
+
+/* ==========================================================
+   7. 分頁列
+   ========================================================== */
+.pl-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pl-space-gap-action-to-action);
+  padding: var(--pl-space-control-v-default) var(--pl-space-control-h-default);
+  border-top: var(--pl-border-width) solid var(--pl-border);
+  font-size: var(--pl-text-body);
+  flex-wrap: wrap;
+}
+.pl-pagination__info { color: var(--pl-text-subtle); }
+.pl-pagination__nav {
+  display: flex;
+  gap: var(--pl-space-gap-action-to-action-plain);
+}
+
+/* ==========================================================
+   8. 分隔線 / 說明列表
+   ========================================================== */
+.pl-divider {
+  height: var(--pl-border-width);
+  background: var(--pl-border);
+  border: 0;
+  margin: var(--pl-space-gap-group-to-group-v-default) 0;
+}
+
+.pl-dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--pl-space-gap-group-v) var(--pl-space-gap-group-h);
+  margin: 0;
+  font-size: var(--pl-text-body);
+}
+.pl-dl dt { color: var(--pl-text-subtle); }
+.pl-dl dd { margin: 0; }
+
+/* ==========================================================
+   9. 密度切換示範用的視覺輔助（僅範例頁用）
+   ========================================================== */
+.pl-density-demo {
+  display: grid;
+  gap: var(--pl-space-gap-group-to-group-v-default);
+}
+@media (min-width: 992px) {
+  .pl-density-demo { grid-template-columns: 1fr 1fr; }
+}

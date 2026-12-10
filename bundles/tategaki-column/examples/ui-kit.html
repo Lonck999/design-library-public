@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tategaki Column — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 這一頁自己的展示用版面，不屬於 bundle */
+  .kit { display: grid; gap: var(--tc-space-xl); }
+  .kit section { background: var(--tc-surface); padding: var(--tc-space-l); border: 1px solid var(--tc-rule-soft); }
+  .kit h1 { font-family: var(--tc-font-display); font-size: var(--tc-text-3xl); font-weight: 900; margin: 0 0 var(--tc-space-l); letter-spacing: var(--tc-track-body); }
+  .kit h2.label { font-family: var(--tc-font-body); font-size: var(--tc-text-s); font-weight: 700; letter-spacing: 0.12em; color: var(--tc-ink-mid); margin: 0 0 var(--tc-space-m); text-transform: uppercase; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--tc-space-m); align-items: flex-start; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: var(--tc-space-s); }
+  .sw { padding: var(--tc-space-s); font-size: var(--tc-text-xs); font-weight: 700; }
+  .note { font-size: var(--tc-text-s); color: var(--tc-ink-mid); margin: var(--tc-space-s) 0 0; line-height: var(--tc-leading-body); }
+  .vbox { block-size: 22rem; display: flex; gap: var(--tc-space-l); align-items: flex-start; }
+</style>
+</head>
+<body>
+<div class="tc-shell kit">
+
+  <h1>縦組み — Tategaki Column</h1>
+
+  <section>
+    <h2 class="label">1. 直排區塊標題（原站的實際做法）</h2>
+    <div class="vbox" id="titles"></div>
+    <p class="note">
+      實測自 <code>#specialSite h2</code>（字距 10px @ 30px = 0.33em）與
+      <code>#webmagazine .head h2</code>（15px = 0.5em）。
+      副標的界線用 <code>border-inline-end</code> —— 原站寫的是
+      <code>border-right</code>，所以窄螢幕切回橫排時得再寫一條
+      <code>border-right: none</code> 拆掉它。
+    </p>
+  </section>
+
+  <section>
+    <h2 class="label">2. 縦中横（tate-chu-yoko）與側躺</h2>
+    <div class="vbox">
+      <div class="tc-vertical" style="font-family: var(--tc-font-display); font-size: var(--tc-text-xl);">
+        平成<span class="tc-tcy">31</span>年、令和<span class="tc-tcy">7</span>年<span class="tc-tcy">10</span>月
+        <span class="tc-tcy">25</span>日発行、第<span class="tc-tcy">12</span>刷
+      </div>
+      <div class="tc-vertical" style="font-size: var(--tc-text-m);">
+        規格上限は<span class="tc-tcy">4</span>桁まで。それを超えると
+        <span class="tc-sideways">123456789</span> のように横に寝かせる。
+      </div>
+    </div>
+    <p class="note">
+      🔴 全庫 46 份 bundle 的 <code>text-combine-upright</code> 實測 0 次 ——
+      這是本份補進來的第一個缺席能力。
+      不處理的話直排裡的「2026」會變成一個數字一行。
+    </p>
+  </section>
+
+  <section>
+    <h2 class="label">3. ルビ與傍点</h2>
+    <div class="vbox">
+      <div class="tc-vertical" style="font-family: var(--tc-font-display); font-size: var(--tc-text-xl);" id="ruby-demo"></div>
+      <div class="tc-vertical" style="font-size: var(--tc-text-m);">
+        これは<span class="tc-em">実線の丸</span>による傍点、
+        こちらは<span class="tc-em--open">白抜き</span>、
+        そして<span class="tc-em--term">専門用語</span>は三角。
+      </div>
+    </div>
+    <p class="note">
+      🔴 <code>text-emphasis</code> 與 <code>ruby-position</code> 全庫都是 0 次，
+      原站也沒有 —— 兩者都是加法。理由：日文沒有斜體傳統
+      （明體斜了就不是明體），強調靠字旁加點；而
+      <code>ruby-position: over</code> 在直排時瀏覽器解讀成「字的右側」，
+      橫排時是「上方」，同一個關鍵字兩種方向各自正確。
+    </p>
+  </section>
+
+  <section>
+    <h2 class="label">4. 直排欄文（滾輪已映射到水平捲軸）</h2>
+    <div id="column"></div>
+    <p class="note">
+      直排的溢出是水平的，但滾輪是垂直的 —— 瀏覽器不會自動映射。
+      <code>enableWheelScroll()</code> 處理這件事，但
+      <strong>它不改 <code>writing-mode</code></strong>：書寫方向的真相只在 CSS。
+      ⚠ <code>prefers-reduced-motion: reduce</code> 時不接管
+      （「滾輪往下、畫面往左」正是會誘發前庭不適的映射）。
+    </p>
+  </section>
+
+  <section>
+    <h2 class="label">5. 書籍卡與叢書色</h2>
+    <div class="tc-grid" id="cards"></div>
+    <p class="note">
+      原站 <code>--color-*</code> 變數 15 個，去重後只有 12 個不同色值
+      （bunkei / tan / zensho / jiten 四個共用 #E5901C）。
+      🔴 這不是「同一色的深淺」，是每一套叢書一個色相 ——
+      「這本屬於哪一套」用顏色就讀得出來。
+      ⚠ 白字疊上去有 9 個不到 3.0（實算），那 9 個一律改 <code>.tc-tag--ink</code>。
+    </p>
+  </section>
+
+  <section>
+    <h2 class="label">6. 叢書色盤（全部 14 個，標出需要墨字的）</h2>
+    <div class="swatches" id="swatches"></div>
+  </section>
+
+  <section>
+    <h2 class="label">7. 按鈕</h2>
+    <div class="row">
+      <button class="tc-btn">詳しく見る</button>
+      <button class="tc-btn tc-btn--solid">購入する</button>
+      <button class="tc-btn" disabled style="opacity:.5">品切れ</button>
+    </div>
+    <p class="note">
+      🔴 extract 報「3 個按鈕文字對比低於 AA」—— 那是原站的事實不是要照抄的東西。
+      本份的處理：小字按鈕用 <code>--tc-accent-ink</code>（#017780，對紙面實算 4.62）
+      配透明底；accent 底色版強制 24px/700 走 large-text 的 3.0 門檻
+      （白字疊 #01A3B0 實算 3.06，小字用必定不合格）。
+    </p>
+  </section>
+
+  <section>
+    <h2 class="label">8. 墨階（全部實算過對比）</h2>
+    <div class="swatches" id="inks"></div>
+  </section>
+
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+  var T = window.TategakiColumn;
+
+  /* 1. 標題 */
+  document.getElementById('titles').innerHTML =
+    T.sectionTitle({ title: '特設サイト', sub: '全13巻 2026年刊' }) +
+    T.sectionTitle({ title: '連載', sub: '第12回' });
+
+  /* 3. ルビ —— 用「親字（よみ）」的寫法，inline() 會轉成真 ruby 標記 */
+  document.getElementById('ruby-demo').innerHTML =
+    T.inline('岩波書店（いわなみしょてん）の縦組（たてぐみ）は、明治（めいじ）から続く。');
+
+  /* 4. 直排欄文 */
+  document.getElementById('column').innerHTML = T.columnPage([
+    '縦組みは横組みを90度回したものではない。writing-mode を変えた瞬間、行の進む方向と段落の進む方向の両方が入れ替わる。',
+    'だから top や left を書いた規則は、もう一方の書字方向では壊れるのではなく、静かに別の意味になる。エラーも出ない。',
+    '2026年の時点で、logical properties を使えばこの問題は起きない。padding-block-start は「行の始まり側」を常に指す。'
+  ], { id: 'demo-column' });
+  T.enableWheelScroll(document.getElementById('demo-column'));
+
+  /* 5. 卡片 —— 門檻是 4.5 不是 3.0（標籤是 12px 小字）
+     🔴 這 12 個色白字疊上去 < 4.5，由 _tc-contrast.mjs 實算列出。
+        ⚠ 初稿只列 9 個（用了 large-text 的 3.0），audit-render 用正確的
+          4.5 抓到 bun / genbun / booklet 三個漏網的。 */
+  var INK_SERIES = ['jr','jidou','bun','genbun','bunkei','rikei','science','junista','zensho','jiten','ondemand'];
+  /* booklet #C85179 白字 4.28、墨字 3.72 —— 兩種都不行，只能走 outline */
+  var OUTLINE_SERIES = ['booklet'];
+  var books = [
+    { series: 'shin',   tag: '新書',     title: '日本語（にほんご）の歴史', meta: '2026年9月 第3刷 定価1200円' },
+    { series: 'bun',    tag: '文庫',     title: '坊（ぼっ）ちゃん',         meta: '全1巻 2026年' },
+    { series: 'jidou',  tag: '児童書',   title: '星（ほし）の王子（おうじ）さま', meta: '第15刷' },
+    { series: 'genbun', tag: '現代文庫', title: '読書（どくしょ）について', meta: '2026年 全2巻' },
+    { series: 'jr',     tag: 'ジュニア', title: '科学（かがく）の考（かんが）え方', meta: '第7刷 980円' },
+    { series: 'booklet',tag: 'ブックレット', title: '縦書（たてが）きの未来', meta: '2026年10月刊' }
+  ];
+  document.getElementById('cards').innerHTML = books.map(function (b) {
+    b.tagInk = INK_SERIES.indexOf(b.series) >= 0;
+    b.tagOutline = OUTLINE_SERIES.indexOf(b.series) >= 0;
+    return T.card(b);
+  }).join('');
+
+  /* 6. 色盤 */
+  var SERIES = ['shin','jr','jidou','bun','genbun','bunkei','rikei','degi','science','junista','booklet','zensho','jiten','ondemand'];
+  document.getElementById('swatches').innerHTML = SERIES.map(function (s) {
+    var out = OUTLINE_SERIES.indexOf(s) >= 0;
+    var ink = INK_SERIES.indexOf(s) >= 0;
+    /* 🔴 色票本身也要達標 —— 不能為了展示色就讓它變成低對比樣本。
+       無解的色用白底 + 該色邊框（跟 .tc-tag--outline 同一個出路）。 */
+    if (out) {
+      return '<div class="sw" style="background: var(--tc-surface); color: var(--tc-ink);' +
+             ' border: 2px solid var(--tc-series-' + s + ')">--tc-series-' + s + '<br>邊框式</div>';
+    }
+    return '<div class="sw" style="background: var(--tc-series-' + s + '); color: ' +
+           (ink ? 'var(--tc-ink)' : 'var(--tc-on-accent)') + '">--tc-series-' + s +
+           (ink ? '<br>墨字' : '<br>白字') + '</div>';
+  }).join('');
+
+  /* 8. 墨階 */
+  var INKS = [
+    ['--tc-ink', '13.84 / 15.91'],
+    ['--tc-ink-strong', '10.99 / 12.63'],
+    ['--tc-ink-mid', '6.48 / 7.46'],
+    ['--tc-ink-soft', '4.70 / 5.41'],
+    ['--tc-accent-ink', '4.62 / 5.11']
+  ];
+  document.getElementById('inks').innerHTML = INKS.map(function (p) {
+    return '<div class="sw" style="background: var(--tc-surface); color: var(' + p[0] + '); border:1px solid var(--tc-rule-soft)">' +
+           p[0] + '<br>紙/白 ' + p[1] + '</div>';
+  }).join('');
+</script>
+</body>
+</html>

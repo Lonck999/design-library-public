@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<!-- ⚠ 刻意不寫 data-theme：讓 CSS 的 prefers-color-scheme 決定初始主題。
+     寫死 data-theme="dark" 會讓系統偏好淺色的使用者永遠看不到淺色版。 -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emerald Terminal — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit-sec { padding: var(--space-xxl) 0; border-bottom: 1px solid var(--color-border-solid); }
+  .kit-sec:last-child { border-bottom: none; }
+  .kit-label { font-size: var(--text-sm); letter-spacing: .08em; text-transform: uppercase;
+    color: var(--color-ink-3); margin-bottom: var(--space-lg); }
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--space-md); }
+  .sw div { font-size: var(--text-sm); }
+  .sw i { display: block; height: 56px; border-radius: var(--radius-md);
+    box-shadow: var(--ring); margin-bottom: var(--space-xxs); }
+  .sw b { display: block; color: var(--color-ink-2); font-weight: 500; }
+  .sw code { color: var(--color-ink-3); font-size: 11px; }
+</style>
+</head>
+<body>
+<a class="ds-skip" href="#main">跳至主要內容</a>
+<div id="topbar"></div>
+
+<main id="main" class="ds-container">
+
+  <section class="kit-sec">
+    <p class="kit-label">Headline — 雙色分行</p>
+    <div id="heads"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">Colors</p>
+    <div class="sw" id="swatches"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">Typography</p>
+    <h1>h1 46/500 The quick brown fox 中文範例</h1>
+    <h2>h2 34/600 The quick brown fox 中文範例</h2>
+    <h3>h3 24/600 The quick brown fox 中文範例</h3>
+    <h4>h4 14/500 The quick brown fox 中文範例</h4>
+    <p class="ds-lead">lead 18px — 帶綠味的近黑介面，幾乎不用顏色。</p>
+    <p class="ds-copy">copy 15px — 內文用 Inter，因為 Manrope 在小字級的可讀性不如它。</p>
+    <p class="ds-small">small 12px — 標籤與 metadata。</p>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">Buttons</p>
+    <div class="ds-row" id="btns"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">Menu（下拉面板）</p>
+    <div id="menu" style="position:relative;max-width:240px"></div>
+    <p class="ds-small" style="margin-top:var(--space-md)">
+      幾何來自原站「Toggle theme」下拉實測（radius 6px / padding 4px /
+      z-index 50 / 雙層陰影 / .15s ease 淡入），顏色改吃 token。
+      ⚠ 該筆 probe 資料 looksReal 為 false，未經人工複驗。</p>
+  </section>
+
+
+  <section class="kit-sec">
+    <p class="kit-label">Tabs</p>
+    <div id="tabs"></div>
+    <p class="ds-small" style="margin-top:var(--space-md)">
+      選中態的邊框刻意用純亮白，跟全站的低對比描邊相反。</p>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">Cards — 1px 漸層外框</p>
+    <div class="ds-cards" id="cards"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">Tags</p>
+    <div class="ds-row" id="tags"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">Form</p>
+    <div class="ds-stack" style="max-width:420px" id="form"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">Code</p>
+    <div id="code"></div>
+  </section>
+
+  <section class="kit-sec">
+    <p class="kit-label">Skeleton</p>
+    <div class="ds-stack" id="skel"></div>
+  </section>
+
+</main>
+<div id="footer"></div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var E = EmeraldTerminal, $ = function (s) { return document.querySelector(s); };
+
+  $('#topbar').innerHTML = E.Topbar({
+    brand: 'emerald', links: [
+      { text: 'Product', href: '#' }, { text: 'Docs', href: '#' }, { text: 'Pricing', href: '#' }
+    ],
+    action: { text: 'Start your project', href: '#' }
+  });
+  // 主題切換鈕放左下角固定位置。
+  // ⚠ 不要放右上角 —— 那是 CTA / 使用者選單的地盤，一定會撞到。
+  document.body.insertAdjacentHTML('beforeend',
+    E.ThemeToggle({ className: 'et-theme-toggle--fixed' }));
+
+  $('#heads').innerHTML =
+    E.Headline({ level: 2, lead: 'Stay productive and manage your app', main: 'without leaving the dashboard' }) +
+    E.Headline({ level: 2, lead: 'Build in a weekend', main: 'Scale to millions', variant: 'brand' });
+
+  var names = ['bg','surface','surface-hi','surface-top','ink','ink-2','ink-3',
+               'brand','brand-deep','brand-dim','border-solid','border-strong'];
+  $('#swatches').innerHTML = names.map(function (n) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue('--color-' + n).trim();
+    return '<div><i style="background:' + v + '"></i><b>' + n + '</b><code>' + v + '</code></div>';
+  }).join('');
+
+  $('#btns').innerHTML =
+    E.Button({ label: 'Start your project', variant: 'primary' }) +
+    E.Button({ label: 'Request a demo' }) +
+    E.Button({ label: 'Read docs', variant: 'ghost' }) +
+    E.Button({ label: 'Small', size: 'sm' }) +
+    E.Button({ label: 'Disabled', disabled: true });
+
+  $('#tabs').innerHTML = E.Tabs({ items: [
+    { label: 'Table Editor' }, { label: 'SQL Editor' }, { label: 'RLS Policies' }
+  ]});
+  E.Tabs.bind($('#tabs .et-tabs'));
+
+  $('#menu').innerHTML = E.Menu({ items: [
+    { label: 'Light', value: 'light' },
+    { label: 'Dark', value: 'dark', selected: true },
+    { label: 'System', value: 'system' }
+  ]});
+
+  $('#cards').innerHTML = [
+    { title: 'Postgres Database', body: 'Every project is a full Postgres database, the world\'s most trusted relational database.', tag: 'Database' },
+    { title: 'Authentication', body: 'Add user sign ups and logins, securing your data with Row Level Security.', tag: 'Auth' },
+    { title: 'Edge Functions', body: 'Easily write custom code without deploying or scaling servers.', tag: 'Compute', tagVariant: 'brand' }
+  ].map(function (c) { return E.Card(c); }).join('');
+
+  $('#tags').innerHTML =
+    E.Tag({ label: 'Stable' }) + E.Tag({ label: 'Beta', variant: 'brand' }) +
+    E.Tag({ label: 'Running', dot: true, variant: 'brand' });
+
+  $('#form').innerHTML =
+    E.Field({ label: 'Project name', placeholder: 'my-app' }) +
+    E.Field({ label: 'Description', multiline: true, placeholder: '這個專案在做什麼？' }) +
+    E.Button({ label: 'Create project', variant: 'primary', block: true });
+
+  $('#code').innerHTML = E.CodeBlock({
+    code: "import { createClient } from '@supabase/supabase-js'\n\nconst db = createClient(URL, KEY)\nconst { data } = await db.from('todos').select()",
+    tokens: [
+      { text: 'import', type: 'keyword' }, { text: 'const', type: 'keyword' },
+      { text: 'await', type: 'keyword' },
+      { text: "'@supabase/supabase-js'", type: 'string' }, { text: "'todos'", type: 'string' },
+      { text: 'createClient', type: 'fn' }
+    ]
+  });
+
+  $('#skel').innerHTML = E.Skeleton({ height: '20px', width: '60%' }) +
+    E.Skeleton({ height: '14px' }) + E.Skeleton({ height: '14px', width: '80%' });
+
+  $('#footer').innerHTML = E.Footer({ text: 'Emerald Terminal — 拆解自 supabase.com' });
+})();
+</script>
+</body>
+</html>

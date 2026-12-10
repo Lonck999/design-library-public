@@ -1,0 +1,123 @@
+/* ==========================================================
+   ⚠ 字型已內嵌 —— 不依賴外部 CDN
+
+   原本用 @import 抓 Google Fonts，但匯入 Claude Design 這類
+   會擋外部資源的環境時會標示「缺字型」，fallback 到系統字體。
+
+   症狀不一定明顯：可能只是「字距看起來怪怪的」——
+   因為字距是為原字型的字身寬度調的。
+
+   字型檔在 assets/fonts/，用 embed-fonts.mjs 產生。
+   ========================================================== */
+
+/* ---------- Outfit ----------
+   2 個 woff2 檔，46KB
+   由 embed-fonts.mjs 從 Google Fonts 下載，路徑已改為本地。
+   ⚠ 不要手動編輯這段，重跑腳本會覆蓋。 */
+/* latin-ext */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../assets/fonts/outfit/QGYvz_MVcBeNP4NJuktqUYLkn8BJ.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../assets/fonts/outfit/QGYvz_MVcBeNP4NJtEtqUYLknw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ============================================================
+   Anchor Follow — 字型 token
+   拆解自 https://api.example.com/components/dropdown/（2026-10-03 擷取）
+
+   ============================================================
+   🔴 這份是「一支 webfont ＋ 兩組系統堆疊」，不是全 webfont
+
+   實測原站三組堆疊的使用次數（extract 量到的 allStacks）：
+
+       ui-sans-serif, system-ui, -apple-system, …    136 次   ← 內文／UI
+       ui-monospace, SFMono-Regular, Menlo, …         53 次   ← 程式碼
+       Outfit, "Noto Sans JP", "Noto Sans", …         37 次   ← 標題
+
+   🔴 只有 **Outfit**（標題）是真的 webfont，另兩組是系統字堆疊。
+      → 所以本 bundle 只內嵌 Outfit，`ui-sans-serif` / `ui-monospace`
+        刻意**不**換成 webfont。
+
+   ⚠ 這不是偷懶，是原站的選擇：UI 文字用系統字（零載入、立刻可讀），
+     只有標題值得等一支 webfont。照抄「全部換成 webfont」會改掉這個決策。
+
+   ⚠ 原站 CSS 裡有 274 個 `@font-face`，但那幾乎全是 Noto Sans／Noto Sans JP
+     的 unicode-range 分片（CJK 要切幾百個 subset，見 README 的體積說明）。
+     本 bundle **不收 Noto**：它是為日文／多語系頁面準備的 fallback，
+     拉丁內容用不到，收了會讓 bundle 從幾百 KB 變成好幾 MB。
+     🔴 要做日文內容時再補 —— 那時請連 `font-feature-settings` 一起查。
+
+   ============================================================
+   🔴 標題與內文是兩個不同的字族，不要統一
+
+   實測 computed：
+
+       h1  Outfit  36px / 40px (1.11)  wght 800
+       h2  Outfit  24px / 32px (1.33)  wght 700
+       h3  Outfit
+       內文 ui-sans-serif 系統堆疊       wght 400
+       按鈕 ui-sans-serif                wght 600   ← 比內文重兩階
+
+   🔴 h1 的 line-height ratio 是 **1.11**（幾乎貼著字身），
+      內文則鬆得多。把標題的行高調到「舒服」會失去這個對比。
+
+   🔴 按鈕 wght 600 是實測值（6 顆按鈕全部 600），不是 500 也不是 bold。
+   ============================================================ */
+
+/* Outfit — SIL Open Font License 1.1
+   由 scripts/embed-fonts.mjs 內嵌成本地 woff2（見 assets/fonts/）。
+   🔴 下面這行 @import 是給 embed-fonts.mjs 讀的來源宣告；
+      它跑完會把這裡換成本地 @font-face。 */
+
+
+:root {
+  /* ---- 標題：唯一的 webfont ----
+     🔴 Outfit 是可變字型（wght 100..900）。
+        後面接 Noto Sans JP / Noto Sans 是原站的多語系退路，保留。 */
+  --af-font-display: Outfit, "Noto Sans JP", "Noto Sans", sans-serif;
+
+  /* ---- 內文／UI：系統堆疊，零載入 ----
+     🔴 `ui-sans-serif` 要放第一個（它是 UA 的 UI 字體，
+        在 macOS 上是 SF Pro Text 而不是 Helvetica）。
+        Vazirmatn 是原站為波斯文留的，保留不動。 */
+  --af-font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Vazirmatn, Arial, "Noto Sans", sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* ---- 程式碼 ---- */
+  --af-font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", Vazirmatn, "Courier New", monospace;
+
+  /* ---- 字級（實測值）---- */
+  --af-text-xs:  0.75rem;    /* 12px — 小按鈕 */
+  --af-text-sm:  0.875rem;   /* 14px — 按鈕、menu item */
+  --af-text-base: 1rem;      /* 16px */
+  --af-text-h3:  1.25rem;
+  --af-text-h2:  1.5rem;     /* 24px / lh 32px */
+  --af-text-h1:  2.25rem;    /* 36px / lh 40px */
+
+  /* ---- 行高：標題緊、內文鬆（這個對比是識別度的一部分）---- */
+  --af-lh-display: 1.11;
+  --af-lh-heading: 1.33;
+  --af-lh-body:    1.6;
+
+  /* ---- 字重 ---- */
+  --af-weight-body:    400;
+  --af-weight-button:  600;   /* 實測 6/6 顆按鈕都是 600 */
+  --af-weight-heading: 700;
+  --af-weight-display: 800;
+}

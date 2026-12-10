@@ -1,0 +1,117 @@
+/* ══════════════════════════════════════════════════════════════
+   Unseen Cue — 元件版面
+   拆解自 design-system.service.gov.uk/styles/layout/（GOV.UK Design System 文件站），擷取 2026-11-21。
+   🔴 本檔不寫任何「隱藏」規則 —— 隱藏只准用 tokens/hidden.css 的 .uc-vh／.uc-vh-focusable。
+      元件要藏字就在 markup 掛那兩個 class（components.bundle.js 產），不在這裡另寫 left:-9999px、font-size:0、opacity:0。
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+.uc-page {
+  margin: 0;
+  font-family: var(--uc-font);
+  font-size: var(--uc-body); line-height: var(--uc-body-lh);
+  color: var(--uc-text); background: var(--uc-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── skip link：還原之後的樣子（隱藏由 .uc-vh-focusable 負責）────
+   原站 _gh-orig E.focus：display block、padding 10px 15px、#FFDD00 底、#0B0C0C 字、outline 3px 同色、底線 1px、16/20。
+   它在文件流的最上方：還原時把整頁往下推一條（原站同；不是浮在頁首上）。 */
+.uc-skip {
+  display: block;
+  padding: var(--uc-skip-pad-block) var(--uc-skip-pad-inline);
+  font-size: var(--uc-small); line-height: var(--uc-small-lh);
+  color: var(--uc-text);
+  text-decoration: underline max(1px, .0625rem);
+  text-underline-offset: .1578em;
+}
+.uc-skip:is(:focus, :active) {
+  color: var(--uc-reveal-text);
+  background-color: var(--uc-reveal-bg);
+  outline: var(--uc-reveal-ring) solid var(--uc-reveal-bg);
+  outline-offset: 0;
+}
+/* skip link 的落點：<main tabindex="-1">。被程式聚焦時不畫框（原站 .govuk-skip-link-focused-element:focus { outline: none }）*/
+.uc-skip-target:focus { outline: none; }
+
+/* ── 頁首 ───────────────────────────────────────────────────── */
+.uc-header { background: var(--uc-brand); color: var(--uc-inverse); }
+.uc-header__inner { max-width: var(--uc-width); margin: 0 auto; padding: var(--uc-s3) var(--uc-s3); display: flex; flex-wrap: wrap; gap: var(--uc-s3) var(--uc-s5); align-items: center; justify-content: space-between; }
+.uc-header__brand { font-weight: var(--uc-weight-bold); font-size: 1.5rem; line-height: 1; color: inherit; text-decoration: none; }
+.uc-header__brand span { font-weight: 400; }
+.uc-search { position: relative; flex: 0 1 18rem; }
+.uc-search__input {
+  inline-size: 100%; block-size: 2.5rem; margin: 0; padding: 5px 5px 5px 10px;
+  font: inherit; font-size: var(--uc-small); color: var(--uc-text); background: var(--uc-page);
+  border: 2px solid var(--uc-page); border-radius: var(--uc-radius); appearance: none;
+}
+.uc-search__input::placeholder { color: var(--uc-text-2); }
+.uc-search__input:focus { outline: 3px solid var(--uc-focus); outline-offset: 0; box-shadow: inset 0 0 0 2px var(--uc-input-border); }
+
+.uc-servicenav { border-block-end: 1px solid var(--uc-border); background: var(--uc-template); }
+.uc-servicenav ul { max-width: var(--uc-width); margin: 0 auto; padding: 0 var(--uc-s3); list-style: none; display: flex; flex-wrap: wrap; gap: 0 var(--uc-s5); }
+/* ⚠ 非目前項不寫 transparent 邊框佔位：forced-colors 下 transparent 邊框會被畫成系統色（G-218①）⇒ 改用 padding 補同高 */
+.uc-servicenav li { padding: var(--uc-s3) 0; font-size: var(--uc-small); }
+.uc-servicenav li[aria-current="true"] { padding-block-end: calc(var(--uc-s3) - 5px); border-block-end: 5px solid var(--uc-brand); font-weight: var(--uc-weight-bold); }
+
+/* ── 連結（原站 .govuk-link）────────────────────────────────── */
+.uc-link, .uc-prose a, .uc-servicenav a, .uc-subnav a, .uc-footer a, .uc-example__toolbar a {
+  color: var(--uc-link);
+  text-decoration: underline max(1px, .0625rem);
+  text-underline-offset: .1578em;
+}
+:is(.uc-link, .uc-prose a, .uc-subnav a, .uc-footer a, .uc-example__toolbar a):visited { color: var(--uc-link-visited); }
+:is(.uc-link, .uc-prose a, .uc-servicenav a, .uc-subnav a, .uc-footer a, .uc-example__toolbar a):hover { color: var(--uc-link-hover); text-decoration-thickness: max(3px, .1875rem, .12em); text-decoration-skip-ink: none; }
+:is(.uc-link, .uc-prose a, .uc-servicenav a, .uc-subnav a, .uc-footer a, .uc-example__toolbar a):active { color: var(--uc-link-active); }
+:is(.uc-link, .uc-prose a, .uc-servicenav a, .uc-subnav a, .uc-footer a, .uc-example__toolbar a):focus {
+  outline: 3px solid transparent;
+  color: var(--uc-focus-text); background-color: var(--uc-focus);
+  box-shadow: 0 -2px var(--uc-focus), 0 4px var(--uc-focus-text);
+  text-decoration: none;
+  box-decoration-break: clone;
+}
+.uc-servicenav a { color: var(--uc-link); }
+
+/* ── 版心：側欄＋內文 ──────────────────────────────────────── */
+.uc-split { max-width: var(--uc-width); margin: 0 auto; display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0 var(--uc-s6); padding: 0 var(--uc-s3); }
+@media (width <= 48.0625rem) { .uc-split { grid-template-columns: minmax(0, 1fr); } }
+.uc-subnav { padding: var(--uc-s5) var(--uc-s3) var(--uc-s5) 0; font-size: var(--uc-small); line-height: var(--uc-small-lh); }
+.uc-subnav__title { margin: 0 0 var(--uc-s2); font-size: var(--uc-small); font-weight: var(--uc-weight-bold); }
+.uc-subnav ul { list-style: none; margin: 0 0 var(--uc-s4); padding: 0; }
+.uc-subnav li { padding: 2px 0; }
+.uc-subnav li[aria-current="page"] { margin-inline-start: -14px; padding-inline-start: 10px; border-inline-start: 4px solid var(--uc-brand); font-weight: var(--uc-weight-bold); }
+@media (width <= 48.0625rem) { .uc-subnav li[aria-current="page"] { margin-inline-start: 0; } }
+
+.uc-prose { padding: var(--uc-s5) 0 var(--uc-s7); max-inline-size: 48rem; }
+.uc-prose h1 { margin: 0 0 var(--uc-s5); font-size: var(--uc-h1); line-height: var(--uc-h1-lh); font-weight: var(--uc-weight-bold); }
+.uc-prose h2 { margin: var(--uc-s5) 0 var(--uc-s4); font-size: var(--uc-h2); line-height: var(--uc-h2-lh); font-weight: var(--uc-weight-bold); }
+.uc-prose h3 { margin: var(--uc-s5) 0 var(--uc-s3); font-size: var(--uc-h3); line-height: var(--uc-h3-lh); font-weight: var(--uc-weight-bold); }
+.uc-prose p { margin: 0 0 var(--uc-s4); max-inline-size: var(--uc-measure); }
+.uc-prose code { font-family: var(--uc-font-mono); font-size: .9em; color: var(--uc-text); background: var(--uc-template); padding: 0 .2em; }
+
+/* ── 範例框（原站 .app-example-wrapper／__toolbar）────────────
+   🔴 工具列那顆「另開新分頁檢視範例」每一框都長得一樣；差別只在隱藏尾巴（components: Example） */
+.uc-example { margin: var(--uc-s4) 0 var(--uc-s5); border: 1px solid var(--uc-border); }
+.uc-example__toolbar { padding: var(--uc-s2); border-block-end: 1px solid var(--uc-border); background: var(--uc-page); font-size: var(--uc-small); line-height: var(--uc-small-lh); }
+.uc-example__body { padding: var(--uc-s4); background: var(--uc-template); }
+.uc-grid { display: grid; gap: var(--uc-s4); }
+.uc-grid[data-cols="2-1"] { grid-template-columns: 2fr 1fr; }
+.uc-grid[data-cols="1-1"] { grid-template-columns: 1fr 1fr; }
+.uc-grid[data-cols="3-1"] { grid-template-columns: 3fr 1fr; }
+.uc-grid > div { padding: var(--uc-s2); border: 1px dashed var(--uc-text-2); background: var(--uc-page); font-size: var(--uc-small); }
+
+/* ── 程式碼＋複製鈕（原站 .app-copy-button：綠框綠字、底部 2px 陰影）── */
+.uc-code { position: relative; border-block-start: 1px solid var(--uc-border); background: var(--uc-page); }
+.uc-code pre { margin: 0; padding: var(--uc-s4) var(--uc-s4) var(--uc-s4); overflow-x: auto; font: var(--uc-small)/1.5 var(--uc-font-mono); }
+.uc-copy {
+  position: absolute; z-index: 1; inset-block-start: 10px; inset-inline-end: 10px; min-inline-size: 110px;
+  padding: 3px 10px; font: inherit; font-family: var(--uc-font); font-size: var(--uc-small); line-height: var(--uc-small-lh);
+  color: var(--uc-copy); background: var(--uc-page); border: 1px solid var(--uc-copy); border-radius: var(--uc-radius);
+  box-shadow: 0 2px 0 0 var(--uc-success); cursor: pointer;
+}
+.uc-copy:focus:not(:hover) { outline: 3px solid transparent; color: var(--uc-focus-text); background: var(--uc-focus); box-shadow: 0 2px 0 0 var(--uc-focus-text); }
+
+/* ── 頁尾 ───────────────────────────────────────────────────── */
+.uc-footer { border-block-start: 1px solid var(--uc-border); background: var(--uc-template); }
+.uc-footer__inner { max-width: var(--uc-width); margin: 0 auto; padding: var(--uc-s6) var(--uc-s3); font-size: var(--uc-small); }
+.uc-footer ul { list-style: none; margin: 0 0 var(--uc-s4); padding: 0; display: flex; flex-wrap: wrap; gap: var(--uc-s2) var(--uc-s4); }
+

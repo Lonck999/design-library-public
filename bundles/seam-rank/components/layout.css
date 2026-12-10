@@ -1,0 +1,117 @@
+/* ══════════════════════════════════════════════════════════════
+   Seam Rank — 元件
+   🔴 紅線（主張腳本逐條量）：
+     1. 元件 CSS 不准出現 z-index 數字字面值 —— 一律 var(--sr-z-*)（例外只有 0／auto 重設）
+     2. 相鄰元件靠 margin-inline-start: calc(-1 * border-w) 共用一條框線；
+        共用那條線「歸誰」只由段一 token 決定（狀態越重要 z 越高）
+     3. 浮層／固定列只用段二 token；元件容器不准 isolation、不准自己開 z-index 堆疊脈絡
+        （開了，浮層就被關進元件裡，選單會被下一排元件蓋住）
+     4. z-index 只對 position 非 static 的元素有效 ⇒ 每個吃段一 token 的子元素都要 position: relative
+   ══════════════════════════════════════════════════════════════ */
+
+.sr-page { font: 400 var(--sr-body)/var(--sr-body-lh) var(--sr-font); color: var(--sr-fg-body); background: var(--sr-bg-body); }
+
+/* ── 控制項共用 ─────────────────────────────────────────────── */
+.sr-control, .sr-btn, .sr-addon {
+  box-sizing: border-box; min-height: var(--sr-control-h);
+  padding: var(--sr-pad-y) var(--sr-pad-x);
+  font: inherit; font-size: var(--sr-body); line-height: var(--sr-body-lh);
+  border: var(--sr-border-w) solid var(--sr-border); border-radius: var(--sr-radius);
+  position: relative;                                   /* 紅線 4 */
+}
+.sr-control { flex: 1 1 auto; min-width: 0; width: 1%; color: var(--sr-fg-body); background: var(--sr-bg-body); box-shadow: var(--sr-shadow-inset); }
+.sr-control::placeholder { color: var(--sr-fg-3); opacity: 1; }
+.sr-control:focus-visible { outline: var(--sr-ring-w) solid var(--sr-focus-ring); outline-offset: -1px; }   /* 原站 offset −1px */
+.sr-control.is-valid   { border-color: var(--sr-success-border); }
+.sr-control.is-valid:focus-visible   { outline-color: var(--sr-success-ring); }
+.sr-control.is-invalid { border-color: var(--sr-danger-border); }
+.sr-control.is-invalid:focus-visible { outline-color: var(--sr-danger-ring); }
+
+.sr-addon { display: flex; align-items: center; white-space: nowrap; color: var(--sr-fg-body); background: var(--sr-bg-2); }
+
+.sr-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .375rem;
+  cursor: pointer; white-space: nowrap; user-select: none;
+  color: var(--sr-fg-body); background: transparent; border-color: var(--sr-border-strong);
+}
+.sr-btn:hover { background: var(--sr-bg-3); }
+.sr-btn:focus-visible { outline: var(--sr-ring-w) solid var(--sr-focus-ring); outline-offset: 1px; }   /* 原站 offset 1px */
+.sr-btn--solid { color: var(--sr-on-solid); background: var(--sr-solid-bg); border-color: var(--sr-solid-bg); }
+.sr-btn--solid:hover { background: var(--sr-solid-bg-hover); border-color: var(--sr-solid-bg-hover); }
+.sr-btn--solid:active, .sr-btn--solid[aria-pressed="true"], .sr-btn--solid.is-checked {
+  background: var(--sr-solid-bg-active); border-color: var(--sr-solid-bg-active);
+}
+
+/* ── InputGroup：輸入框＋附加文字＋按鈕，共用框線 ─────────────── */
+.sr-ig { display: flex; align-items: stretch; width: 100%; position: relative; }
+.sr-ig > :not(:first-child) { margin-inline-start: calc(-1 * var(--sr-border-w)); border-start-start-radius: 0; border-end-start-radius: 0; }
+.sr-ig > :not(:last-child)  { border-start-end-radius: 0; border-end-end-radius: 0; }
+.sr-ig > .sr-btn            { z-index: var(--sr-z-selected); }   /* 原站 .input-group-btn { z-index: 2 }：按鈕框比輸入框深，平時歸按鈕 */
+.sr-ig > .sr-control.is-valid:not(:focus)   { z-index: var(--sr-z-valid); }
+.sr-ig > .sr-control.is-invalid:not(:focus) { z-index: var(--sr-z-invalid); }
+.sr-ig > .sr-control:focus,
+.sr-ig > .sr-btn:focus      { z-index: var(--sr-z-focus); }
+
+/* ── ButtonGroup：分段按鈕 ──────────────────────────────────── */
+.sr-bg { display: inline-flex; vertical-align: middle; position: relative; }
+.sr-bg > .sr-btn { flex: 1 1 auto; }
+.sr-bg > .sr-btn:not(:first-child) { margin-inline-start: calc(-1 * var(--sr-border-w)); border-start-start-radius: 0; border-end-start-radius: 0; }
+.sr-bg > .sr-btn:not(:last-child)  { border-start-end-radius: 0; border-end-end-radius: 0; }
+.sr-bg > .sr-btn:hover { z-index: var(--sr-z-hover); }
+.sr-bg > .sr-btn:active, .sr-bg > .sr-btn[aria-pressed="true"], .sr-bg > .sr-btn.is-checked { z-index: var(--sr-z-selected); }
+.sr-bg > .sr-btn:focus-visible { z-index: var(--sr-z-focus); }
+/* 選取中的 outline 鈕：原站 .menu-item:hover 那組配對（fg-emphasis on bg-subtle）。第一版用 primary-fg 只有 4.28，audit-render 抓到 */
+.sr-bg--outline > .sr-btn[aria-pressed="true"] { color: var(--sr-primary-fg-emphasis); background: var(--sr-primary-subtle); border-color: var(--sr-primary-border); }
+
+/* ── Pagination ─────────────────────────────────────────────── */
+.sr-pager { display: flex; list-style: none; margin: 0; padding: 0; }
+.sr-pager__link {
+  display: flex; align-items: center; justify-content: center; min-width: var(--sr-control-h); min-height: var(--sr-control-h);
+  box-sizing: border-box; padding: var(--sr-pad-y) var(--sr-pad-x); position: relative;
+  color: var(--sr-primary-fg); background: var(--sr-bg-body); text-decoration: none;
+  border: var(--sr-border-w) solid var(--sr-border);
+}
+.sr-pager > li:not(:first-child) .sr-pager__link { margin-inline-start: calc(-1 * var(--sr-border-w)); }
+.sr-pager > li:first-child .sr-pager__link { border-start-start-radius: var(--sr-radius); border-end-start-radius: var(--sr-radius); }
+.sr-pager > li:last-child  .sr-pager__link { border-start-end-radius: var(--sr-radius); border-end-end-radius: var(--sr-radius); }
+.sr-pager__link:hover { z-index: var(--sr-z-selected); background: var(--sr-bg-1); border-color: var(--sr-border-strong); }   /* 原站 hover 2 */
+.sr-pager__link[aria-current="page"] { z-index: var(--sr-z-focus); color: var(--sr-on-solid); background: var(--sr-solid-bg); border-color: var(--sr-solid-bg); }
+.sr-pager__link:focus-visible { z-index: var(--sr-z-focus); outline: var(--sr-ring-w) solid var(--sr-focus-ring); outline-offset: -1px; }
+
+/* ── Menu：段二浮層。容器（.sr-dd）不開堆疊脈絡 —— 紅線 3 ─────── */
+.sr-dd { position: relative; display: inline-flex; }
+.sr-menu {
+  position: absolute; inset-block-start: calc(100% + .125rem); inset-inline-start: 0;
+  z-index: var(--sr-z-menu);
+  min-width: 10rem; margin: 0; padding: .25rem; list-style: none; box-sizing: border-box;
+  font-size: var(--sr-sm); color: var(--sr-fg-body); background: var(--sr-bg-body);
+  border: var(--sr-border-w) solid var(--sr-border); border-radius: var(--sr-radius); box-shadow: var(--sr-shadow-lg);
+}
+.sr-menu[hidden] { display: none; }
+.sr-menu__item { display: flex; width: 100%; box-sizing: border-box; padding: .25rem .75rem; border: 0; border-radius: var(--sr-radius); background: transparent; font: inherit; color: inherit; text-align: start; cursor: pointer; }
+.sr-menu__item:hover, .sr-menu__item:focus-visible { background: var(--sr-bg-1); outline: none; }
+.sr-menu__item[aria-current="true"] { color: var(--sr-on-solid); background: var(--sr-solid-bg); }
+
+/* ── 固定列與提示：段二 ─────────────────────────────────────── */
+.sr-sticky { position: sticky; inset-block-start: 0; z-index: var(--sr-z-sticky); background: var(--sr-bg-body); border-block-end: var(--sr-border-w) solid var(--sr-border); }
+.sr-toast {
+  position: fixed; inset-block-end: 1.5rem; inset-inline-end: 1.5rem; z-index: var(--sr-z-toast);
+  max-width: 350px; padding: .75rem 1rem; font-size: var(--sr-sm);
+  color: var(--sr-fg-body); background: var(--sr-bg-body);
+  border: var(--sr-border-w) solid var(--sr-border); border-radius: var(--sr-radius-lg); box-shadow: var(--sr-shadow-lg);
+}
+.sr-toast[hidden] { display: none; }
+
+/* ── 階梯圖（例頁用）────────────────────────────────────────── */
+.sr-ladder { display: inline-grid; grid-template-columns: auto auto 1fr; gap: .25rem .75rem; font: var(--sr-xs)/1.4 var(--sr-font-mono); color: var(--sr-fg-2); }
+.sr-ladder dt { color: var(--sr-fg-body); }
+.sr-ladder__gap { grid-column: 1 / -1; padding: .25rem 0; color: var(--sr-fg-3); border-block: 1px dashed var(--sr-border); text-align: center; }
+
+@media (forced-colors: active) {
+  .sr-menu__item { border: 1px solid ButtonText; }   /* 原站 menu-item border 0；高對比下按鈕要有可見邊界（verify-forced-colors 抓到）*/
+  .sr-control:focus-visible, .sr-btn:focus-visible, .sr-pager__link:focus-visible { outline-color: Highlight; }
+  .sr-pager__link[aria-current="page"], .sr-btn--solid { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sr-btn, .sr-control, .sr-pager__link { transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out; }   /* 原站 --bs-btn-transition-* */
+}

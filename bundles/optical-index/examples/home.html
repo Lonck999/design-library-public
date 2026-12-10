@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optical Index — 可變字型索引</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .stack { display: grid; gap: var(--oi-space-2xl); }
+  .lede { max-width: var(--oi-measure); }
+  .filters { display: grid; grid-template-columns: 1fr; gap: var(--oi-space-md); }
+  @media (min-width: 768px) {
+    .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .btnwrap { max-width: 26rem; margin-inline: auto; }
+</style>
+</head>
+<body>
+
+<a class="oi-skip" href="#main">跳至主要內容</a>
+
+<div class="oi-page stack">
+
+  <nav class="oi-nav">
+    <ul>
+      <li><a href="#" aria-current="page">Home</a></li>
+      <li><a href="ui-kit.html">UI Kit</a></li>
+      <li><a href="#index">Index</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+
+  <main id="main" class="stack">
+
+  <header class="oi-header">
+    <h1 class="oi-h1">Optical Index<span class="oi-badge">beta</span></h1>
+    <p class="oi-caption-sm">一個可變字型的索引站。階層由軸值表達，不是字重名。</p>
+  </header>
+
+  <section>
+    <p class="lede">
+      這一整頁沒有任何一條 <code>font-weight</code>。
+      你看到的每一級粗細，都是 <code>font-variation-settings</code> 在
+      <strong>連續軸</strong>上取的一個值 —— 內文是 320、導覽是 650、標題是 800。
+      這些數字在離散字重系統裡有一半寫不出來。
+    </p>
+    <p class="lede">
+      而且 <code>opsz</code> 會跟著字級走：10px 的角標用 opsz 8 撐開字腔，
+      32px 的標題用 opsz 20 收緊筆畫。同一個字型檔，兩種完全不同的長相。
+    </p>
+  </section>
+
+  <section>
+    <p class="oi-specimen">Variable</p>
+    <p class="oi-caption-sm">
+      88px 字樣：opsz 96 / wght 800 / wdth 65 —— 三個軸同時作用。
+    </p>
+  </section>
+
+  <section id="index">
+    <h2 class="oi-h2">索引</h2>
+
+    <div class="filters">
+      <label class="oi-field" for="f-search">
+        <span class="oi-field__label">搜尋</span>
+        <input class="oi-field__input" id="f-search" type="text" placeholder="字型名稱">
+      </label>
+      <label class="oi-field" for="f-designer">
+        <span class="oi-field__label">設計者</span>
+        <input class="oi-field__input" id="f-designer" type="text" placeholder="任何人">
+      </label>
+      <label class="oi-field" for="f-axis">
+        <span class="oi-field__label">軸</span>
+        <input class="oi-field__input" id="f-axis" type="text" placeholder="opsz / wght / wdth">
+      </label>
+    </div>
+
+    <div class="oi-tags">
+      <a class="oi-tag" href="#">optical-sizes</a>
+      <a class="oi-tag" href="#">multiplexed-weight</a>
+      <a class="oi-tag" href="#">variable-posture</a>
+      <a class="oi-tag" href="#">feature-variations</a>
+      <a class="oi-tag" href="#">neo-grotesque</a>
+      <a class="oi-tag" href="#">humanist</a>
+      <a class="oi-tag" href="#">monoline</a>
+      <a class="oi-tag" href="#">wedge-serif</a>
+    </div>
+
+    <article class="oi-entry">
+      <h3 class="oi-entry__title">Roboto Flex</h3>
+      <div class="oi-entry__meta">
+        <span>Google Fonts</span><span>13 軸</span>
+        <span>opsz 8–144</span><span>wght 100–1000</span><span>SIL OFL 1.1</span>
+      </div>
+      <p class="oi-specimen">Hamburgefonstiv</p>
+      <div class="oi-tags">
+        <a class="oi-tag" href="#">optical-sizes</a>
+        <a class="oi-tag" href="#">neo-grotesque</a>
+      </div>
+    </article>
+
+    <article class="oi-entry">
+      <h3 class="oi-entry__title">軸值即時試玩</h3>
+      <div class="oi-entry__meta"><span>拖滑桿看字型怎麼變</span></div>
+
+      <section class="oi-axis-panel" data-oi-axes>
+        <p class="oi-specimen" data-oi-preview>Type</p>
+        <div class="oi-axis-row" data-axis="opsz">
+          <label class="oi-axis-row__tag" for="h-opsz">Optical</label>
+          <input class="oi-slider" type="range" id="h-opsz" min="8" max="144" step="1"
+                 value="96" data-axis-tag="opsz" aria-label="Optical size 軸">
+          <output class="oi-axis-row__val" for="h-opsz">96</output>
+        </div>
+        <div class="oi-axis-row" data-axis="wght">
+          <label class="oi-axis-row__tag" for="h-wght">Weight</label>
+          <input class="oi-slider" type="range" id="h-wght" min="100" max="1000" step="1"
+                 value="800" data-axis-tag="wght" aria-label="Weight 軸">
+          <output class="oi-axis-row__val" for="h-wght">800</output>
+        </div>
+      </section>
+    </article>
+
+    <article class="oi-entry">
+      <h3 class="oi-entry__title">尚未收錄的字型</h3>
+      <div class="oi-entry__meta"><span>no sample</span></div>
+      <p class="oi-empty">
+        還沒有字樣可以顯示 —— 注意這一行不是變灰，是<strong>筆畫變細</strong>了。
+      </p>
+    </article>
+
+    <div class="btnwrap">
+      <a class="oi-btn" href="#">Load more</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="oi-h2">關於</h2>
+    <div class="oi-note">
+      <p>
+        原站 v-fonts.com 的四個品牌色全部低於 WCAG 4.5 對比。
+        本 bundle 保留色相、壓低明度到合規 —— 詳見 tokens/colors.css。
+      </p>
+    </div>
+    <p class="lede">
+      載入中的狀態用軸值動畫表示：
+      <span class="oi-pulse">字重在呼吸</span>。
+      這是可變字型獨有的動效 —— 一般字型只能動 opacity 或 transform。
+    </p>
+  </section>
+
+  </main>
+
+  <footer class="oi-footer">
+    optical-index · 來源 v-fonts.com · 字型 Roboto Flex（SIL OFL 1.1）
+  </footer>
+
+</div>
+
+<script src="../components/components.bundle.js"></script>
+</body>
+</html>

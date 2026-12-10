@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Reel — 首頁示範</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .hero { padding-block: var(--ar-space-2xl) var(--ar-space-xl); }
+  .hero .ar-h1 { max-inline-size: 22ch; }
+  .meta-row {
+    display: flex; flex-wrap: wrap; gap: var(--ar-space-2xs);
+    margin-block-start: var(--ar-space-s);
+  }
+  .colophon {
+    font-size: var(--ar-text-2xs); color: var(--ar-ink-light);
+    max-inline-size: var(--ar-measure);
+  }
+</style>
+</head>
+<body>
+<a class="ar-skip" href="#main">跳至主要內容</a>
+
+<header class="ar-sticky" data-comp="sticky">
+  <div class="ar-sticky-inner ar-container" data-comp="sticky-inner">
+    <div class="ar-header-inner">
+      <a class="ar-logo" href="#main">Agent&nbsp;Reel</a>
+      <nav class="ar-nav" data-comp="nav" aria-label="主導覽">
+        <a class="ar-nav-link is-current" data-comp="nav-link" href="#main" aria-current="page">首頁</a>
+        <a class="ar-nav-link" data-comp="nav-link" href="#latest">最新</a>
+        <a class="ar-nav-link" data-comp="nav-link" href="#reel">相簿</a>
+        <a class="ar-nav-link" data-comp="nav-link" href="#faq">問答</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<div class="ar-container">
+<main id="main">
+
+  <section class="hero">
+    <h1 class="ar-h1">把狀態交還給瀏覽器</h1>
+    <p class="ar-lede">
+      這一頁示範的不是配色，是<strong>誰擁有狀態</strong>。
+      每一個互動的細節背後都少了一段 JavaScript。
+    </p>
+    <div class="meta-row">
+      <span class="ar-badge is-active">ua-generated-ui</span>
+      <span class="ar-badge">六個機制</span>
+      <span class="ar-badge">零 scroll 事件</span>
+      <span class="ar-badge">零 IntersectionObserver</span>
+    </div>
+  </section>
+
+  <!-- 捲到頁面中段再往上看一眼頁首：它黏住時會長出陰影。
+       那是 @container scroll-state(stuck: top)，不是 scroll 事件。 -->
+  <section class="ar-section" id="latest">
+    <h2 class="ar-h2">最新</h2>
+    <div class="ar-grid" id="latest-grid"></div>
+    <p class="colophon" style="margin-block-start: var(--ar-space-s)">
+      ⚠ 卡片的缺角位置是交替的（第一張缺左下、第二張缺左上）——
+      那是原站的形狀語言，不是裝飾。
+    </p>
+  </section>
+
+  <section class="ar-section" id="reel">
+    <h2 class="ar-h2">相簿</h2>
+    <p class="ar-prose">
+      左右兩顆箭頭不在 HTML 裡 —— 它們是
+      <code>::scroll-button()</code>，由瀏覽器在容器真的溢出時生成。
+      <strong>捲到最邊邊，那一側的箭頭會自己變淡。</strong>
+    </p>
+    <div id="photo-reel"></div>
+  </section>
+
+  <section class="ar-section" id="faq">
+    <h2 class="ar-h2">問答</h2>
+    <div class="ar-stack" id="faq-list"></div>
+  </section>
+
+  <section class="ar-section">
+    <h2 class="ar-h2">此刻這個瀏覽器的支援度</h2>
+    <div class="ar-panel" data-comp="panel" id="support"></div>
+  </section>
+
+  <section class="ar-section">
+    <div class="ar-alert" data-comp="alert">
+      想親眼看到機制 ⑥：改系統的淺色／深色偏好，這一頁會跟著變 ——
+      <strong>而這份 CSS 裡 <code>prefers-color-scheme</code> 出現 0 次。</strong>
+      切換的是 <code>color-scheme</code>，挑哪一個值是 UA 的事。
+    </div>
+  </section>
+
+</main>
+</div>
+
+<footer class="ar-footer">
+  <div class="ar-container">
+    <p class="ar-prose" style="margin-block-end: var(--ar-space-2xs)">
+      Agent Reel — 拆解自
+      <a class="ar-link" data-comp="link" href="https://api.example.com/">utilitybend.com</a>，
+      擷取 2026-10-02。
+    </p>
+    <p class="colophon" style="margin:0">
+      風格分類 <code>ua-generated-ui</code>（新分類第 1 份）。
+      完整說明與「不做的事」見 bundle 的 README.md。
+    </p>
+  </div>
+</footer>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var A = window.AgentReel;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var POSTS = [
+    ['少一段 JavaScript', '輪播的 prev/next 按鈕、disabled 狀態、邊緣遮罩全部由 CSS 與 UA 處理。'],
+    ['兩個真相的代價', '複製一份狀態的版本跑起來是對的 —— 只有邊界條件才會分岔，所以那種 bug 不會在示範頁上出現。'],
+    ['@supports 不是裝飾', '六個機制全部包在偵測式裡。不支援時拿到可用的版面，不是壞掉的畫面。'],
+    ['缺一角', '形狀語言不是「圓角多大」，是「缺哪一角」。攤平成單一半徑就不是這個站了。'],
+    ['UA 畫的那一部分', 'color-scheme 連捲軸與表單預設樣式都換掉 —— 那是 .dark class 拿不到的東西。'],
+    ['無障礙的那一行', '偽元素掛不上 aria-label，所以 content: "" / "slide next" 的斜線後面就是它的名字。']
+  ];
+  var grid = '';
+  for (var i = 0; i < POSTS.length; i++) {
+    grid += A.Card({ title: POSTS[i][0], body: POSTS[i][1], mirror: i % 2 === 1 });
+  }
+  $('latest-grid').innerHTML = grid;
+
+  $('photo-reel').innerHTML = A.Reel({
+    label: '相簿',
+    items: [
+      { title: '一', body: '捲到最左，左箭頭會自己 disabled。', meta: '2026' },
+      { title: '二', body: '那個狀態 UA 算，不是 JS 設。', meta: '2026' },
+      { title: '三', body: 'scroll-snap-stop: always 讓它一次只過一張。', meta: '2026' },
+      { title: '四', body: '邊緣遮罩由 scroll-state(scrollable) 控制。', meta: '2026' },
+      { title: '五', body: '容器變寬變窄都不用改任何座標。', meta: '2026' },
+      { title: '六', body: '控件的位置由 anchor() 從容器算出來。', meta: '2026' }
+    ]
+  });
+
+  var FAQ = [
+    ['為什麼不自己做 prev/next 按鈕？',
+     '因為那會把「能不能往左捲」變成兩份資料：一份在 scrollLeft，一份在 button.disabled。' +
+     '兩邊靠程式碼同步，而同步失敗沒有錯誤訊息 —— 只會有一顆按了沒反應的按鈕。'],
+    ['不支援的瀏覽器會怎樣？',
+     '拿到一個可以用手指、捲軸、方向鍵捲動的容器。功能完整，只是沒有那兩顆箭頭。' +
+     '這就是為什麼整段包在 @supports (scroll-marker-group: after) 裡。'],
+    ['那 JS 還剩什麼事可做？',
+     '產生帶正確結構的 DOM，以及把 @supports 的結果寫成文字給人看（CSS 做不到）。' +
+     '本 bundle 的 components.bundle.js 在載入時會掃描自己的原始碼，' +
+     '出現任何一種「複製瀏覽器狀態」的寫法就直接 throw，不是 warn。']
+  ];
+  var faq = '';
+  for (var j = 0; j < FAQ.length; j++) {
+    faq += A.Disclosure({ summary: FAQ[j][0], html: '<p class="ar-prose">' + FAQ[j][1] + '</p>' });
+  }
+  $('faq-list').innerHTML = faq;
+
+  $('support').innerHTML = A.SupportPanel();
+})();
+</script>
+</body>
+</html>

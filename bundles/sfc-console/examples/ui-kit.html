@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SFC Console — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .kit-section { margin: 40px 0; }
+  .kit-label {
+    font-family: var(--font-ui); font-size: 11px;
+    -webkit-font-smoothing: none; font-smooth: never;
+    color: var(--color-ink-dim); text-transform: uppercase;
+    letter-spacing: .1em; margin-bottom: 10px;
+  }
+  .kit-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .kit-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .kit-swatches { display: flex; flex-wrap: wrap; gap: 12px; }
+  .kit-sw { font-family: var(--font-ui); font-size: 10px; -webkit-font-smoothing: none; text-align: center; }
+  .kit-sw i {
+    display: block; width: 76px; height: 48px;
+    border: 2px solid var(--color-edge);
+    box-shadow: var(--shadow-chip); margin-bottom: 4px;
+  }
+  .kit-type-row { display: flex; align-items: baseline; gap: 16px; margin-bottom: 12px; }
+  .kit-type-row .kit-label { width: 90px; flex: none; margin: 0; }
+</style>
+</head>
+<body>
+
+<div class="ds-container" style="padding-top: 32px; padding-bottom: 60px;">
+
+  <header style="margin-bottom: 32px;">
+    <div class="kit-row">
+      <span class="sfc-avatar sfc-avatar--lg"></span>
+      <div>
+        <h1 class="ds-h1" style="margin:0">SFC CONSOLE</h1>
+        <p class="kit-label" style="margin-top:6px">超任 16-bit 設計系統 ・ UI Kit</p>
+      </div>
+      <button class="sfc-btn sfc-btn--gold" id="themeBtn" style="margin-left:auto">☾ 夜間</button>
+      <button class="sfc-btn" id="sfxBtn" aria-pressed="false">♪ 音效：OFF</button>
+    </div>
+  </header>
+
+  <!-- ============ Colors ============ -->
+  <section class="kit-section">
+    <h2 class="ds-h2">Colors</h2>
+    <p class="kit-label" style="margin-top:16px">面板三階（必須成組使用）</p>
+    <div class="kit-swatches" id="swPanel"></div>
+    <p class="kit-label" style="margin-top:20px">邊框三色</p>
+    <div class="kit-swatches" id="swEdge"></div>
+    <p class="kit-label" style="margin-top:20px">主色與輔色</p>
+    <div class="kit-swatches" id="swAccent"></div>
+    <p class="kit-label" style="margin-top:20px">文字三階</p>
+    <div class="kit-swatches" id="swInk"></div>
+  </section>
+
+  <!-- ============ Typography ============ -->
+  <section class="kit-section">
+    <h2 class="ds-h2">Typography</h2>
+    <div style="margin-top:20px">
+      <div class="kit-type-row"><span class="kit-label">h1 / 33px</span><span class="ds-h1">像素標題 Pixel</span></div>
+      <div class="kit-type-row"><span class="kit-label">h3 / 22px</span><span class="ds-h3">小節標題 Section</span></div>
+      <div class="kit-type-row"><span class="kit-label">ui / 16px</span><span class="px">介面文字 Interface</span></div>
+      <div class="kit-type-row"><span class="kit-label">ui-sm / 12px</span><span class="px" style="font-size:12px">標籤與 meta</span></div>
+      <div class="kit-type-row" style="align-items:flex-start">
+        <span class="kit-label">body / 17px</span>
+        <p class="ds-prose" style="margin:0">
+          內文刻意<strong>不用像素字</strong>。全站套像素字會讓長文完全不能讀——
+          SNES 的氣氛放在「框架」上，可讀性放在「內容」上，這是這套系統能同時成立的原因。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Buttons ============ -->
+  <section class="kit-section">
+    <h2 class="ds-h2">Button</h2>
+    <p class="kit-label" style="margin-top:16px">按下去會真的沉 4px，亮暗邊對調做出內凹</p>
+    <div class="kit-row" id="btnRow"></div>
+    <div class="kit-row" id="btnRow2"></div>
+  </section>
+
+  <!-- ============ Tags ============ -->
+  <section class="kit-section">
+    <h2 class="ds-h2">Tag</h2>
+    <div class="kit-row" id="tagRow" style="margin-top:16px"></div>
+  </section>
+
+  <!-- ============ Avatar ============ -->
+  <section class="kit-section">
+    <h2 class="ds-h2">Avatar</h2>
+    <div class="kit-row" id="avatarRow" style="margin-top:16px"></div>
+  </section>
+
+  <!-- ============ Card ============ -->
+  <section class="kit-section">
+    <h2 class="ds-h2">Card</h2>
+    <div class="kit-grid" id="cardGrid" style="margin-top:16px"></div>
+  </section>
+
+  <!-- ============ Breadcrumb ============ -->
+  <section class="kit-section">
+    <h2 class="ds-h2">Breadcrumb</h2>
+    <div style="margin-top:16px" id="crumbBox"></div>
+  </section>
+
+  <!-- ============ Motion ============ -->
+  <section class="kit-section">
+    <h2 class="ds-h2">Motion — steps() 的格數</h2>
+    <p style="color:var(--color-ink-dim);font-size:13px;margin:8px 0 16px">
+      16-bit 主機沒有補間動畫，所有動態都是一格一格切換的
+    </p>
+    <div style="display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start;
+                border:2px solid var(--color-edge-dark);padding:20px">
+      <div>
+        <p class="kit-label">游標閃爍 · steps(2, jump-none)</p>
+        <div style="display:flex;align-items:center;gap:8px;height:40px">
+          <span style="font-size:14px">按下繼續</span>
+          <span class="sfc-caret" style="display:inline-block;width:0;height:0;
+                border:6px solid transparent;border-top:8px solid var(--color-gold)"></span>
+        </div>
+      </div>
+
+      <div>
+        <p class="kit-label">星光 · steps(3)</p>
+        <div style="display:flex;gap:14px;align-items:center;height:40px">
+          <span class="sfc-sparkle" style="color:var(--color-gold);font-size:18px">✦</span>
+          <span class="sfc-sparkle" style="color:var(--color-gold);font-size:14px">✦</span>
+          <span class="sfc-sparkle" style="color:var(--color-gold);font-size:20px">✦</span>
+          <span class="sfc-sparkle" style="color:var(--color-gold);font-size:12px">✦</span>
+        </div>
+      </div>
+
+      <div>
+        <p class="kit-label">選單游標 · steps(2)</p>
+        <div style="display:flex;align-items:center;gap:6px;height:40px">
+          <span class="sfc-menu-cursor" style="color:var(--color-gold)">▶</span>
+          <span style="font-size:14px">開始遊戲</span>
+        </div>
+      </div>
+
+      <div>
+        <p class="kit-label">錯誤震動 · steps(4)</p>
+        <div class="sfc-shake" style="height:40px;display:flex;align-items:center;
+             padding:0 12px;border:2px solid #C4453F;color:#E8938E;font-size:13px">
+          HP 0 — GAME OVER
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Dialogue ============ -->
+  <section class="kit-section">
+    <h2 class="ds-h2">Dialogue</h2>
+    <div style="margin-top:16px" id="dlgBox"></div>
+  </section>
+
+  <!-- ============ Meter ============ -->
+  <section class="kit-section">
+    <h2 class="ds-h2">Meter</h2>
+    <div class="kit-row" id="meterRow" style="margin-top:16px"></div>
+  </section>
+
+  <!-- ============ Panel ============ -->
+  <section class="kit-section">
+    <h2 class="ds-h2">Panel</h2>
+    <p class="kit-label" style="margin-top:16px">一切的基礎：卡片、對話框、按鈕都是它的變體</p>
+    <div class="sfc-panel">
+      三階漸層 + 亮暗雙 inset 邊框 + 硬邊落影（<code>0 4px 0</code>，第三個值是 0，沒有模糊半徑）
+    </div>
+  </section>
+
+  <!-- ============ CodeBlock ============ -->
+  <section class="kit-section">
+    <h2 class="ds-h2">CodeBlock</h2>
+    <div id="codeBox"></div>
+  </section>
+
+</div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var S = SFCConsole;
+  var $ = function (s) { return document.querySelector(s); };
+
+  /* 色票 */
+  function swatches(el, list) {
+    $(el).innerHTML = list.map(function (c) {
+      return '<span class="kit-sw"><i style="background:var(' + c[0] + ')"></i>' + c[1] + '</span>';
+    }).join('');
+  }
+  swatches('#swPanel', [['--color-surface','surface'],['--color-neutral','neutral'],['--color-surface-low','surface-low']]);
+  swatches('#swEdge', [['--color-edge','edge'],['--color-edge-light','edge-light'],['--color-edge-dark','edge-dark']]);
+  swatches('#swAccent', [['--color-primary','primary'],['--color-secondary','secondary'],['--color-accent','accent'],['--color-success','success'],['--color-danger','danger']]);
+  swatches('#swInk', [['--color-ink','ink'],['--color-ink-soft','ink-soft'],['--color-ink-dim','ink-dim']]);
+
+  /* Buttons */
+  $('#btnRow').innerHTML =
+    S.Button({ label: '一般按鈕' }) +
+    S.Button({ label: '主要行動', variant: 'gold' }) +
+    S.Button({ label: '選中狀態', current: true }) +
+    S.Button({ label: '停用', disabled: true });
+
+  $('#btnRow2').innerHTML =
+    S.Button({ label: '小按鈕', size: 'sm' }) +
+    S.Button({ label: '小金鈕', size: 'sm', variant: 'gold' });
+
+  /* Tags */
+  $('#tagRow').innerHTML =
+    S.Tag({ label: '技術', variant: 'primary' }) +
+    S.Tag({ label: '筆記', variant: 'success' }) +
+    S.Tag({ label: '雜記', variant: 'accent' }) +
+    S.Tag({ label: '精選', variant: 'gold' });
+
+  /* Avatar */
+  $('#avatarRow').innerHTML =
+    S.Avatar({ alt: '寶石' }) + S.Avatar({ alt: '大寶石', size: 'lg' });
+
+  /* Cards */
+  $('#cardGrid').innerHTML =
+    S.Card({
+      title: '從 Options API 搬到 Composition API',
+      tag: '技術', date: '2026-08-12', readTime: '約 12 分鐘',
+      excerpt: '把三年前的 Vue 2 專案整包搬過來，重點不是它有多好，而是什麼時候該搬、什麼時候不必搬。'
+    }) +
+    S.Card({
+      title: 'Git rebase 實戰',
+      tag: '筆記', tagVariant: 'success', date: '2026-05-24',
+      excerpt: 'interactive rebase 的 squash、fixup、reword 各自的時機，以及什麼情況絕對不要 rebase。'
+    }) +
+    S.Card({
+      title: '在台北當前端的第五年',
+      tag: '雜記', tagVariant: 'accent', date: '2026-05-02',
+      excerpt: '從切版仔到能決定技術選型，中間最有用的能力其實不是寫程式，是把問題講清楚。'
+    });
+
+  /* Breadcrumb */
+  $('#crumbBox').innerHTML = S.Breadcrumb({
+    items: [{ label: '首頁', href: '#' }, { label: '技術', href: '#' }, { label: '這篇文章' }]
+  });
+
+  /* Dialogue */
+  $('#dlgBox').innerHTML = S.Dialogue({
+    text: ['歡迎來到像素開發日誌。', '這裡記錄 Vue 3 與 Nuxt 的實戰筆記，偶爾寫點生活雜記。']
+  });
+
+  /* Meter */
+  $('#meterRow').innerHTML =
+    S.Meter({ label: 'HP', value: 78, text: '78/100' }) +
+    S.Meter({ label: 'MP', value: 54, text: '54/100', variant: 'mp' });
+
+  /* CodeBlock */
+  $('#codeBox').innerHTML = S.CodeBlock({
+    filename: 'composables/usePagination.ts',
+    raw: true,
+    code:
+      '<span class="k">import</span> { ref, computed } <span class="k">from</span> <span class="s">\'vue\'</span>\n\n' +
+      '<span class="c">// 泛型讓呼叫端保留原本的資料型別</span>\n' +
+      '<span class="k">export function</span> <span class="f">usePagination</span>&lt;<span class="t">T</span>&gt;(pageSize = <span class="n">20</span>) {\n' +
+      '  <span class="k">const</span> page = <span class="f">ref</span>(<span class="n">1</span>)\n' +
+      '  <span class="k">return</span> { page }\n}'
+  });
+
+  /* 主題切換 */
+  S.theme.restore();
+  var tb = $('#themeBtn');
+  function syncTheme() {
+    tb.textContent = S.theme.get() === 'dark' ? '☾ 夜間' : '☀ 白天';
+  }
+  syncTheme();
+  tb.addEventListener('click', function () { S.theme.toggle(); syncTheme(); });
+
+  /* 音效開關 */
+  var sb = $('#sfxBtn');
+  sb.addEventListener('click', function () {
+    var on = S.sfx.toggle();
+    sb.textContent = on ? '♪ 音效：ON' : '♪ 音效：OFF';
+    sb.setAttribute('aria-pressed', String(on));
+  });
+
+  /* 綁定 hover/click 音效與鍵盤按壓 */
+  S.bindInteractions();
+})();
+</script>
+</body>
+</html>

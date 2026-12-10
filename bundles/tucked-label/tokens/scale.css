@@ -1,0 +1,28 @@
+/* ══════════════════════════════════════════════════════════════
+   Tucked Label — 字型與尺寸
+   原站字型：正文 sans-serif（系統字，draft.json allStacks 1109 次）、h1／h2 "Linux Libertine", Georgia, Times, "Source Serif 4", serif。
+   ⇒ 不內嵌任何字型（.no-webfonts），中文補 PingFang TC／Microsoft JhengHei／Noto Serif TC。
+   字級取自原站 1280 寬 computed（draft.json typography.elements）：h1 28.8/39.6、h2 24/33（襯線、400）、h3 19.2 粗、正文 16/26。
+   間距：extract 判「未測得」（候選 6 整除率 .43）⇒ 不造等差尺標，只列原站量到的幾個值（4／6／8／12／16）。
+   按鈕：Codex 的 medium 32×32（min-width/height，I.menu）、目錄展開鈕 22×22（I.toc）；圖示 20px／12px；圓角 2px（radius steps 0／2）。
+   斷點 1120（responsive.json：min-width 1120 31 條規則，唯一有效斷點：容器 96%→73%、頁首 2 欄→1 欄）。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --tl-font: sans-serif;
+  --tl-font-zh: "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --tl-font-serif: "Linux Libertine", Georgia, Times, "Source Serif 4", "Noto Serif TC", "Songti TC", serif;
+  --tl-h1: 1.8rem;     --tl-h1-lh: 1.375;
+  --tl-h2: 1.5rem;     --tl-h2-lh: 1.375;
+  --tl-h3: 1.2rem;     --tl-h3-lh: 1.6;
+  --tl-body-size: 1rem; --tl-body-lh: 1.625;
+  --tl-small: .875rem; --tl-small-lh: 1.5714;
+  --tl-s1: 4px; --tl-s2: 6px; --tl-s3: 8px; --tl-s4: 12px; --tl-s5: 16px; --tl-s6: 24px;
+  --tl-btn: 32px;      /* Codex medium 圖示按鈕 min 32×32 */
+  --tl-btn-sm: 22px;   /* 目錄展開鈕 min 22×22 */
+  --tl-icon-size: 20px;
+  --tl-icon-size-sm: 12px;
+  --tl-radius: 2px;
+  --tl-measure: 57em;  /* page-patterns measure 912px ÷ 16 */
+  --tl-width: 1352px;  /* draft spacing.containerMaxWidth */
+  --tl-toc-w: 15.5rem;
+}

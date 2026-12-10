@@ -1,0 +1,90 @@
+/* ============================================================
+   LaTeX Manuscript — 尺標 token
+   拆解自 https://latex.vercel.app/（2026-09-21 擷取）
+
+   ============================================================
+   🔴 間距基數：本 bundle 不用「基數 × 倍數」的尺標
+
+   extract.mjs 量到 base 8 / confidence 0.68 / sampleCount 9，
+   steps 是 [2.61, 3.00, 3.69, 3.69, 8, 12, 12.8, 13.6, 15.6]。
+
+   **信心 0.68 偏低是對的，不是量壞了。**
+   因為這套系統的間距根本不是 8 的倍數 —— 它是 rem/em 的分數：
+       1rem = 16px、0.85rem = 13.6px、0.8rem = 12.8px
+   那些 2.61 / 3.69 是 em 換算後的小數殘值，不是尺標階。
+
+   → 硬套一個 8px 尺標會做出一個原站沒有的東西。
+     本 bundle 的間距全部用 rem/em，理由在下面。
+
+   ============================================================
+   🔴 為什麼間距要跟著字級，不跟著版面
+
+   文稿排版的垂直節奏是**行**，不是像素。
+   段落之間空 1rem，在 16px 正文是 16px、在 20px 正文是 20px ——
+   視覺上「空一行」的感覺才一致。寫死 16px 在大字級下會顯得太擠。
+
+   兩組，用途嚴格分開：
+       --lx-space-*   版面層（rem，跟著根字級）
+       --lx-lead-*    正文流（em，跟著**當前元素**字級）
+
+   ⚠️ 混用的後果：側註（0.8rem）裡若用了 --lx-space-*，
+   它的內距會跟 1rem 的正文一樣大，看起來會比正文鬆。
+
+   ============================================================
+   🔴 段落之間「沒有」margin —— 這是 LaTeX 的核心約定
+
+   原站 `body, h1, h2, h3, h4, p, … { margin: 0; }` 把所有
+   預設 margin 清成 0，然後只給 `p { margin-top: 1rem; }`。
+
+   而真正區隔段落的是**首行縮排**（--lx-indent），不是空白。
+   這兩者擇一，不要都做 —— 都做的話段落之間會又空又縮，
+   那是 web 的習慣，不是文稿的習慣。
+
+   本 bundle 的 .lx-indent-pars 開啟縮排模式時，
+   p 的 margin-top 會降到 --lx-lead-indent（0.25em），
+   實作見 components/prose.css。
+   ============================================================ */
+
+:root {
+  /* ---- 版面層（rem，跟根字級）---- */
+  --lx-space-3xs: 0.25rem;   /*  4px */
+  --lx-space-2xs: 0.5rem;    /*  8px */
+  --lx-space-xs:  0.75rem;   /* 12px */
+  --lx-space-s:   1rem;      /* 16px 原站 p margin-top 實值 */
+  --lx-space-m:   1.25rem;   /* 20px 原站 body padding 左右實值 */
+  --lx-space-l:   2rem;      /* 32px 原站 body padding 上下實值 */
+  --lx-space-xl:  2.25rem;   /* 36px 原站 .abstract margin 實值 */
+  --lx-space-2xl: 3.5rem;
+
+  /* ---- 正文流（em，跟當前字級）---- */
+  --lx-lead-indent: 0.25em;  /* 縮排模式下的段距（幾乎貼在一起）*/
+  --lx-lead-para:   1em;     /* 非縮排模式下的段距（原站 1rem）*/
+  --lx-lead-head:   1.5em;   /* 標題之前 */
+  --lx-lead-block:  1.25em;  /* 引文、圖表、碼區上下 */
+  --lx-lead-sect:   2em;     /* 章節之間 */
+
+  /* ---- 版心與側註幾何 ---- */
+  /* 🔴 --lx-measure 定義在 tokens/fonts.css（80ch），
+     因為它是排版行為不是尺寸。這裡只放由它推導的值。*/
+  --lx-page-pad-block:  2rem;      /* 原站 body padding 上下 */
+  --lx-page-pad-inline: 1.25rem;   /* 原站 body padding 左右 */
+
+  /* 側註：浮到版心外側。
+     原站用 vw 單位（width 18vw / margin-right -20vw）——
+     那是刻意的：側註欄要跟著**視窗**寬度走，
+     因為版心是 ch 固定的，視窗變寬時多出來的空間全歸側註。*/
+  --lx-side-width:  18vw;
+  --lx-side-offset: -20vw;
+  --lx-side-offset-quote: -24vw;   /* 引文內的側註要再往外推（原站實值）*/
+
+  /* 🔴 側註折疊的斷點：1050px（原站唯一的 @media 值，實測）*/
+  --lx-bp-sidenote: 1050px;
+
+  /* ---- 圓角：幾乎全 0 ---- */
+  /* 實測 radii [0, 2, 4, 4.08]，加權 2189 裡 2160 是 0。
+     那個 2px 是 <kbd> 鍵帽、4px 是 Prism 的碼區 —— 都是元件層，
+     版面層一律直角（紙上沒有圓角）。*/
+  --lx-radius-none: 0;
+  --lx-radius-kbd:  2px;    /* 原站 kbd border-radius 實值 */
+  --lx-radius-code: 4px;    /* 原站 pre border-radius 實值 */
+}

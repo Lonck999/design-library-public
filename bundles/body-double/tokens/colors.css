@@ -1,0 +1,35 @@
+/* ══════════════════════════════════════════════════════════════
+   Body Double — 色彩（單一深色主題）
+   拆解自 astro.build，擷取 2026-10-23。值是原站 Tailwind 色票 astro-* 的逐字值
+   （captures/astro/styles.css 的 .bg-astro-* / .border-astro-* 規則）。
+
+   ── 原站沒有淺色主題 ──────────────────────────────────────────────
+   theme-modes.json：dualTheme:false、prefersColorScheme:false、
+   只有 html.dark ＋ .bg-astro-dark-900 —— 深色是唯一的主題，不是預設值之一。
+   本份照做：只有一套，`color-scheme: dark` 讓表單控制項與捲軸也跟著深。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  color-scheme: dark;
+  --bd-bg:        #060913;  /* astro-dark-900（html 底色實測） */
+  --bd-bg-raised: #0c0f19;  /* astro-dark-800（卡片／按鈕底，palette weight 最高） */
+  --bd-bg-sunk:   #17191e;  /* astro-gray-700（code 區底，--ec-codeBg） */
+  --bd-bg-chip:   #23262d;  /* astro-gray-600 */
+  --bd-line:      rgba(133, 139, 152, .2);  /* astro-dark-100/20（卡片框、下拉面板框） */
+  --bd-line-strong: #545864;               /* astro-gray-400 */
+  --bd-ink:       #f2f6fa;  /* astro-gray-100（內文，對 bg 18.31） */
+  --bd-ink-2:     #bfc1c9;  /* 次要文字（palette weight 第 3，對 bg 11.06） */
+  --bd-ink-3:     #858b98;  /* astro-gray-300（說明、標籤，對 bg 5.82） */
+  --bd-on-primary:#ffffff;
+  /* 品牌漸層：.button-primary 逐字 */
+  --bd-primary-from: #3245ff;  /* astro-blue */
+  --bd-primary-to:   #ad29ea;  /* 🔴 偏離：原站 #b845ed，見下 */
+  /* 🔴 原站 #b845ed 兩種用法都不到 AA 4.5（16px 文字，python WCAG 公式算）：
+       白字在它上面（.button-primary 漸層底）4.11
+       它當字色在白底上（.primary 的 bg-clip-text 漸層字）4.11、hover 底 #f2f6fa 上 3.78
+     同色相只降明度到 #ad29ea ⇒ 4.90／4.90／4.52。藍端 #3245ff 對白 6.12，不動。
+     ⚠ 16px／500 不算 WCAG「大字」（要 ≥ 18.66px 粗體），不能拿大字門檻 3:1 當理由不改。 */
+  --bd-primary: linear-gradient(83.21deg, var(--bd-primary-from) 0%, var(--bd-primary-to) 100%);
+  /* 第二道漸層（原站 3 處）：綠 → 藍 */
+  --bd-accent: linear-gradient(247.23deg, #4af2c8 0%, #2f4cb3 100%);
+  --bd-focus:  #00daef;  /* --ec-focusBrd（原站唯一明寫的焦點色） */
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- ⚠ 刻意不寫 data-theme：讓 CSS 的 prefers-color-scheme 決定初始主題。 -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marginalia — 首頁範例</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  .hero { padding: var(--space-xxl) 0 var(--space-xl); }
+  .hero h1 { max-width: 12em; }
+  .hero-grid { display: grid; gap: var(--space-xl); align-items: start; }
+  @media (min-width: 880px) { .hero-grid { grid-template-columns: 1.3fr .7fr; } }
+  .notes-row { display: flex; gap: var(--space-md); flex-wrap: wrap;
+    align-items: flex-start; }
+</style>
+</head>
+<body>
+<a class="ds-skip" href="#main">跳至主要內容</a>
+<div id="topbar"></div>
+
+<main id="main">
+  <section class="hero ds-container">
+    <div class="hero-grid">
+      <div>
+        <h1 id="title"></h1>
+        <p class="ds-lead" id="lead"></p>
+        <div class="ds-row" style="margin-top:var(--space-lg)" id="cta"></div>
+      </div>
+      <div id="hero-sticky"></div>
+    </div>
+  </section>
+
+  <hr class="ds-container" style="max-width:var(--container-max)">
+
+  <section class="ds-section ds-container">
+    <h2>能做什麼</h2>
+    <div class="ds-cards m-motion-target" id="features"
+         style="margin-top:var(--space-lg)"></div>
+  </section>
+
+  <section class="ds-section ds-container ds-container--text">
+    <h2>寫在邊緣的話</h2>
+    <div id="quote"></div>
+    <p class="ds-copy">這套系統的名字來自 <em>marginalia</em> ——
+      書頁邊緣的手寫註記。那些字通常寫得很快、有點歪、偶爾畫線圈起來，
+      但它們往往比正文更誠實。</p>
+    <p class="ds-copy">介面也可以是這樣：<span class="m-hl">不必每一條線都筆直</span>，
+      不必每個角都精準。<span id="note1"></span></p>
+  </section>
+
+  <section class="ds-section ds-container">
+    <h2>隨手記</h2>
+    <div class="notes-row" id="stickies" style="margin-top:var(--space-lg)"></div>
+  </section>
+
+  <section class="ds-section ds-container ds-container--text">
+    <h2>訂閱筆記</h2>
+    <div class="ds-stack" id="form" style="margin-top:var(--space-md)"></div>
+  </section>
+</main>
+
+<div id="footer"></div>
+
+<script src="../components/components.bundle.js"></script>
+<script>
+(function () {
+  var M = Marginalia, $ = function (s) { return document.querySelector(s); };
+
+  $('#topbar').innerHTML = M.Topbar({
+    brand: 'Marginalia',
+    links: [{ text: '筆記', href: '#' }, { text: '書架', href: '#' },
+            { text: '關於', href: '#' }],
+    action: { text: '開始寫', href: '#' }
+  });
+  document.body.insertAdjacentHTML('beforeend',
+    M.ThemeToggle({ className: 'm-theme-toggle--fixed' }));
+
+  $('#title').innerHTML = '寫在邊緣的' + M.Underline({ text: '筆記', seed: 1 });
+  $('#lead').textContent =
+    '一套手繪風格的設計系統。歪邊、抖動線、紙張紋理，全部用純 CSS 與 SVG 做成 —— 沒有一張圖片。';
+
+  $('#cta').innerHTML =
+    M.Button({ label: '開始寫筆記', variant: 'primary', href: '#' }) +
+    M.Button({ label: '看看範例', href: '#' });
+
+  $('#hero-sticky').innerHTML = M.Sticky({
+    text: '提醒自己：手繪風不是「把線畫歪」，是讓介面看起來像人做的。'
+  });
+
+  $('#features').innerHTML = [
+    { title: '歪邊卡片', body: 'border-radius 四值加斜線，每個角的水平與垂直半徑不同。三組值輪替，避免「規律的歪」。', tag: '零成本', className: 'm-drop' },
+    { title: '真抖動邊線', body: 'feTurbulence 加 feDisplacementMap，邊線是真的位移了，不是視覺錯覺。', tag: '主按鈕限定', tagVariant: 'sage', className: 'm-drop' },
+    { title: '紙張紋理', body: 'SVG 即時生成的 noise，檔案大小 0 KB，可無限縮放，換色不用重出圖。', tag: '全域', tagVariant: 'dusty', className: 'm-drop' },
+    { title: '黑板深色版', body: '深色版不是反轉的紙，是黑板與粉筆 —— 換的是整個隱喻，不只是色值。', tag: '雙主題', tagVariant: 'terra', className: 'm-drop' }
+  ].map(function (c) { return M.Card(c); }).join('');
+
+  $('#quote').innerHTML = M.Quote({
+    text: '手繪風的載體是圖片素材、SVG 形狀、自訂字體，不是 CSS token。所以要嘛放棄這個分類，要嘛自己畫。',
+    cite: 'KNOWN-ISSUES.md'
+  });
+
+  $('#note1').innerHTML = M.Note({ text: '← 但可讀性不能妥協', right: true });
+
+  $('#stickies').innerHTML =
+    M.Sticky({ text: '內文用文楷，標題才用手寫字。整頁手寫 = 讀者三行就放棄。' }) +
+    M.Sticky({ text: '沒有純黑也沒有純白。真實的紙不是 #FFFFFF。', variant: 'sage' }) +
+    M.Sticky({ text: '彩色墨水當底色和當文字色，是兩組不同的值。', variant: 'pink' });
+
+  $('#form').innerHTML =
+    M.Field({ label: '你的信箱', type: 'email', placeholder: 'you@example.com' }) +
+    M.Button({ label: '訂閱', variant: 'primary' });
+
+  $('#footer').innerHTML = M.Footer({
+    text: 'Marginalia — 合成款設計系統，非拆解自單一網站'
+  });
+})();
+</script>
+</body>
+</html>

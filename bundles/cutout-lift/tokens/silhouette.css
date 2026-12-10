@@ -1,0 +1,76 @@
+/* ══════════════════════════════════════════════════════════════
+   Cutout Lift — 🔴 本份識別度：去背媒體的影子沿 alpha 剪影走
+
+   原站（dropbox.com，線上 cssRules 逐字）：
+     @media (min-width: 768px)  { ._mediaDropShadow_aez5p_127 { filter: drop-shadow(rgba(0,0,0,.1) 0 16px 32px) } }
+     @media (min-width: 1024px) { ._shareUiMedia_thadj_42      { filter: drop-shadow(rgba(0,0,0,.3) 0 16px 32px) } }
+   兩個都掛在**包住透明媒體的那層 div**（本身 background 透明、box-shadow none），不是掛在 img／video 上。
+   媒體是 RGBA PNG（security plank：alpha=0 佔 24.9%）與 *-ui-transparent-*.webm（帶 alpha 的影片）。
+
+   為什麼是 filter 不是 box-shadow：box-shadow 沿 border box 畫（只畫在框外）⇒ 圖檔透明的那一側，框外照樣一條方影；
+   drop-shadow 作用在「畫完所有子孫後的 alpha」⇒ 三層錯開的 UI 疊成的階梯剪影只有一道外輪廓影子，
+   層與層重疊的地方不會互相投影（每層各寫 box-shadow 就會）。
+   實測（_ds-svelte-2026-11-10.mjs <dropbox>）：分享 UI 合成圖 drop vs 同參數 box-shadow 差 42,615 px。
+
+   🔴 紅線（README「四條紅線」，_cl-claims 有對應主張）：
+     1. 影子只能寫在 .cl-cutout 的 filter，不准 box-shadow
+     2. .cl-cutout 不准有 background —— 有底色＝剪影變回矩形
+     3. 不准把 filter 寫在 .cl-cutout 裡面的 img／子層上 —— 會變成每層各一道影子、重疊處互相投影
+     4. <768 不投影（原站斷點）；>=768 柔影 .1；--firm 的 .3 要 >=1024
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --cl-cast-x: 0px;
+  --cl-cast-y: 16px;
+  --cl-cast-blur: 32px;
+  --cl-cast-color: var(--cl-cast-color-soft);
+}
+
+.cl-cutout {
+  display: block;
+  position: relative;
+  background: none;          /* 紅線 2 */
+  box-shadow: none;          /* 紅線 1 */
+  filter: none;              /* 窄螢幕原站不投影 */
+  max-inline-size: 100%;
+}
+.cl-cutout > img,
+.cl-cutout > video { display: block; inline-size: 100%; block-size: auto; }
+.cl-cutout--firm { --cl-cast-color: var(--cl-cast-color-firm); }
+
+@media (min-width: 768px) {
+  .cl-cutout {
+    filter: drop-shadow(var(--cl-cast-x) var(--cl-cast-y) var(--cl-cast-blur) var(--cl-cast-color));
+  }
+  /* 原站 firm（.3）只在 >=1024 才開；768–1023 用柔影 */
+  .cl-cutout--firm { --cl-cast-color: var(--cl-cast-color-soft); }
+}
+@media (min-width: 1024px) {
+  .cl-cutout--firm { --cl-cast-color: var(--cl-cast-color-firm); }
+}
+
+/* 巢狀：剪影裡面再放一個 .cl-cutout 不要再投一次 */
+.cl-cutout .cl-cutout { filter: none; }
+
+/* ── DOM 疊層版：不用圖片，三層 UI 用 DOM 錯開疊（原站合成圖的「可編輯」版本）──
+   影子仍寫在外層 .cl-cutout；子層只有底色與圓角，沒有任何影子。 */
+/* 🔴 grid-template-columns 必須寫死 minmax(0,1fr)：隱式 auto 欄會被子層的 % 寬／% margin 反推撐大，
+      三層超出 .cl-stack 右緣（例頁三格對照被切掉，Claude 看預覽圖抓到；實測 stack 348 寬、選單畫到 442）*/
+.cl-stack { display: grid; grid-template-areas: "s"; grid-template-columns: minmax(0, 1fr); inline-size: min(100%, 520px); padding-block-end: var(--cl-space-12); }
+.cl-stack > * { grid-area: s; }
+.cl-stack__layer { background: var(--cl-white); border-radius: var(--cl-radius-cta); box-shadow: none; }
+.cl-stack__layer--photo { inline-size: 62%; aspect-ratio: 4 / 3; background: linear-gradient(160deg, #F2A35E 0 40%, #E8733D 40% 70%, #7A2A1A 70%); }
+.cl-stack__layer--dialog { inline-size: 64%; margin-block-start: 22%; margin-inline-start: 26%; padding: var(--cl-space-6); }
+.cl-stack__layer--menu { inline-size: 40%; margin-block-start: 62%; margin-inline-start: 58%; padding: var(--cl-space-2); border: 1px solid var(--cl-border-faint); border-radius: var(--cl-radius-control); }
+
+/* 原站分享 UI 的入場：translateY(300px) → 0，.75s、略帶回彈的 cubic-bezier；reduced-motion 直接到位 */
+.cl-rise { transform: translateY(300px); transition: transform .75s var(--cl-ease-rise); }
+.cl-rise.is-visible { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cl-rise { transform: none; transition: none; }
+}
+
+/* 高對比：影子在 forced-colors 下沒有意義且會糊 —— 拿掉，改用 1px 外框讓層次仍可辨 */
+@media (forced-colors: active) {
+  .cl-cutout { filter: none; }
+  .cl-stack__layer { border: 1px solid CanvasText; }
+}

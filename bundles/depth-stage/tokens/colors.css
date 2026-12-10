@@ -1,0 +1,64 @@
+/* Depth Stage — 色彩 token
+ *
+ * 來源：animista.net 實測（captures/animista/computed.json，擷取 2026-09-24）
+ * theme-modes.json 實測 dualTheme: false、prefersColorScheme: false
+ *   → 原站只有淺色一套，本 bundle 不造假深色（G-7：不補原站沒有的東西）。
+ *
+ * 🔴 下面每個對比數字都由 scripts/_ds-contrast.mjs 算出並可重跑，
+ *    不是我手寫的（第一版手寫時 6 個數字裡錯了 4 個）。
+ *
+ * 🔴 底色的層級順序是 scripts/_ds-bg-probe.mjs 線上量出來的，
+ *    不是讀 computed.json 的 backgrounds 陣列排序 ——
+ *    那個陣列的第一名 #DFDFDF 是**元件底色**（面積 777600），
+ *    真正的頁面底是 #FFFFFF（面積 4665724，且 body 的 computed
+ *    backgroundColor 就是 rgb(255,255,255)）。
+ *    我第一版把兩者對調，verify.mjs 當場報 ΔE=6.72 抓到。
+ */
+:root {
+  /* 舞台三階：這套系統的「遠近」是靠底色階序拉開的，
+   * perspective 只負責入場那一下（見 components/depth.css）。
+   * 實測面積：#FFFFFF 4665724（頁面底）> #DFDFDF 777600（區塊底）
+   *           > #EEEEEE 441600 > #3E3E3E 383977（深色反轉）*/
+  --ds-stage:         #FFFFFF;  /* 最遠：頁面底 */
+  --ds-surface:       #DFDFDF;  /* 中景：區塊／面板底 */
+  --ds-surface-alt:   #EEEEEE;  /* 中景次階 */
+  --ds-surface-alt-2: #EBEBEB;  /* 中景微階（實測 49853）*/
+  --ds-surface-deep:  #3E3E3E;  /* 近景反轉：深色工具列與 code 區 */
+  --ds-surface-deep-2:#4B4B4B;  /* 深色面板上的抬升階（實測 rgb(75,75,75)）*/
+
+  /* 墨水（實測值）
+   *   ink      on stage(白) 10.70 ✓AAA ／ on surface 8.03 ✓AAA ／ on alt 9.22 ✓AAA
+   *   ink-mute on stage(白)  7.11 ✓AAA ／ on surface 5.34 ✓AA
+   *   on-deep  on deep      10.70 ✓AAA ／ on deep-2 8.72 ✓AAA */
+  --ds-ink:         #3E3E3E;
+  --ds-ink-mute:    #585858;
+  --ds-on-deep:     #FFFFFF;
+
+  /* 🔴 #7E7E7E 實測 on 白 4.06、on #DFDFDF 3.05 —— 兩者都不到 AA 4.5。
+   * 原站拿它當 disabled／輔助說明。保留但限定用途：
+   * 只能用在「非必要資訊」，不可當正文或標籤。 */
+  --ds-ink-faint:   #7E7E7E;
+
+  /* 強調：珊瑚紅是這個系統的識別色，但它是「面積色」不是「文字底」。
+   * 🔴 實測：白字 2.96、深灰字 3.61 —— 兩個方向都不到 AA 4.5。
+   *    原站用白字。本 bundle 照實保留原站用法並標明限制，
+   *    需要小字達 AA 時改用 --ds-accent-strong（白字實測 5.62 ✓AA）。 */
+  --ds-accent:       #FF6060;
+  --ds-accent-on:    #FFFFFF;  /* ⚠ 2.96：僅限 ≥24px 或 ≥19px 粗體 */
+  --ds-accent-strong:#C62828;  /* 小字情境的替代底色，白字 5.62 ✓AA */
+
+  /* 連結色：#C62828 on 白 5.62 ✓AA，但 on --ds-surface(#DFDFDF) 只有 4.22 ✗。
+   * 🔴 放在 surface 上的連結要用 --ds-link-on-surface（實測 4.93 ✓AA）。 */
+  --ds-link:            #C62828;
+  --ds-link-on-surface: #B71C1C;
+
+  /* 邊界：這個系統幾乎不用 border，用底色差階代替。 */
+  --ds-line:        #DFDFDF;
+
+  /* 陰影：實測只有 4 條且都很淺 —— 深度主要不是靠陰影（見 README）。
+   * 🔴 含一條 inset：原站用它做「凹下去」的內縮邊，不是外投影。 */
+  --ds-shadow-sm:    0 1px 4px rgba(0, 0, 0, 0.09);
+  --ds-shadow-md:    0 1px 5px rgba(0, 0, 0, 0.10);
+  --ds-shadow-lg:    0 4px 8px rgba(0, 0, 0, 0.15);
+  --ds-shadow-inset: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+}

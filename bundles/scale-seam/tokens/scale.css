@@ -1,0 +1,24 @@
+/* ══════════════════════════════════════════════════════════════
+   Scale Seam — 字型與尺寸
+   原站：PingFang SC, Microsoft YaHei, Arial Regular（系統字）。本份同為系統字堆疊，台灣用字放 PingFang TC 第一順位，見 .no-webfonts。
+   字級取自 draft.json：h1 24/32 600、h2 18/26 600、p 14、表單 16/24（--td-font-body-large）。
+   圓角取自 draft.json radius.steps [0,3,6,14,20] ＋ pill；--td-radius-default 6px、extraLarge 12px、round 999px。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --ss-font: "PingFang TC", "PingFang SC", "Microsoft JhengHei", "Microsoft YaHei", "Noto Sans TC", "Helvetica Neue", Arial, sans-serif;
+  --ss-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ss-h1: 1.5rem;    --ss-h1-lh: 2rem;
+  --ss-h2: 1.125rem;  --ss-h2-lh: 1.625rem;
+  --ss-body: 1rem;    --ss-body-lh: 1.5rem;
+  --ss-small: .875rem; --ss-small-lh: 1.375rem;
+  --ss-tiny: .75rem;
+  --ss-w-semibold: 600;
+  --ss-radius-sm: 3px;
+  --ss-radius: 6px;
+  --ss-radius-lg: 12px;
+  --ss-radius-pill: 999px;
+  --ss-space-1: 4px; --ss-space-2: 8px; --ss-space-3: 12px; --ss-space-4: 16px; --ss-space-6: 24px;
+  --ss-cell-pad-y: 16px;   /* --td-cell-vertical-padding */
+  --ss-ease: cubic-bezier(.38, 0, .24, 1);   /* --td-anim-time-fn-easing */
+  --ss-shadow-1: 0 1px 10px rgba(0, 0, 0, .05), 0 4px 5px rgba(0, 0, 0, .08), 0 2px 4px -1px rgba(0, 0, 0, .12);   /* --td-shadow-1（淺色）*/
+}

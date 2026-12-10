@@ -1,0 +1,94 @@
+/* Hex Floor — ③ 角色 token 與尺標
+   元件只讀這一層（--hf-*）；--hf-* 只讀 tokens/gamut.css 的 ② 色階（--blue-600），🔴 不讀 ① 色盤（--color-blue-600）。
+   色盤只有 hex：讀它就永遠拿地板值，P3 螢幕也不升級 —— 原站的 h1 橘線與焦點框就是這樣漏掉的。
+   🔴 本檔與 components/ 不寫任何顏色字面值、也不寫 color-gamut／oklch：分級只發生在 tokens/gamut.css。 */
+:root {
+  /* ── 字：原站全站一個字族 —— 系統等寬（ui-monospace 開頭），不載任何字型檔（bundle 根目錄 .no-webfonts）── */
+  --hf-font: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --hf-body: 1rem;           /* 原站 --text-base 16px；h1～h3 也都是 16px，層級靠字重與底線 */
+  --hf-lg: 1.125rem;
+  --hf-xl: 1.25rem;
+  --hf-small: .875rem;
+  --hf-leading: 1.5;
+
+  /* ── 尺標：原站 --spacing: 8px，間距一律 calc(var(--spacing) * n)；圓角全 0 ── */
+  --hf-s: 8px;
+  --hf-s1: calc(var(--hf-s) * .5);
+  --hf-s2: var(--hf-s);
+  --hf-s3: calc(var(--hf-s) * 2);
+  --hf-s4: calc(var(--hf-s) * 3);
+  --hf-s5: calc(var(--hf-s) * 6);
+  --hf-btn-h: calc(var(--hf-s) * 5);   /* 原站 .btn height: calc(var(--spacing) * 5) */
+  --hf-max: 1280px;                    /* draft.json containerMaxWidth */
+  --hf-measure: 80ch;
+  --hf-gutter: clamp(16px, 4vw, 32px);
+  --hf-ease: cubic-bezier(.4, 0, .2, 1);
+}
+
+/* ── 顏色角色（照原站 ③ 角色層：--text-blue: var(--blue-600)、深色 var(--blue-400)…）──
+   🔴 選擇器把每個主題入口都列進來（:root／.light／.dark／prefers-color-scheme）：
+      var() 在宣告它的元素上就解析完，往下繼承的是解析後的值 ⇒ 只寫 :root 的話，深色頁裡的 .light 孤島拿到的是深色值。 */
+:root, .light {
+  --hf-bg: var(--gray-50);
+  --hf-bg-2: var(--gray-100);
+  --hf-text: var(--gray-700);
+  --hf-text-strong: var(--black);
+  --hf-text-2: var(--gray-550);
+  --hf-line: var(--gray-700);
+  --hf-line-soft: var(--gray-300);
+  --hf-inverted: var(--gray-900);
+  --hf-on-inverted: var(--gray-50);
+  --hf-link: var(--blue-600);
+  --hf-focus: var(--blue-600);         /* 原站焦點框讀 --color-blue-500（色盤 ⇒ 永遠 hex，淺色底 #FAFAFA 上 2.86 不到 3）⇒ 淺色改 blue-600（主張 H12l 第一輪紅）*/
+  --hf-red: var(--red-600);
+  --hf-green: var(--green-600);
+  --hf-purple: var(--purple-600);
+}
+.dark {
+  --hf-bg: var(--gray-900);
+  --hf-bg-2: var(--gray-850);
+  --hf-text: var(--gray-200);
+  --hf-text-strong: var(--white);
+  --hf-text-2: var(--gray-400);
+  --hf-line: var(--gray-300);
+  --hf-line-soft: var(--gray-700);
+  --hf-inverted: var(--white);
+  --hf-on-inverted: var(--gray-900);
+  --hf-link: var(--blue-400);
+  --hf-focus: var(--blue-500);         /* 深色底 6.32；讀色階，P3 螢幕會升級 */
+  --hf-red: var(--red-400);
+  --hf-green: var(--green-500);
+  --hf-purple: var(--purple-400);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --hf-bg: var(--gray-900);
+    --hf-bg-2: var(--gray-850);
+    --hf-text: var(--gray-200);
+    --hf-text-strong: var(--white);
+    --hf-text-2: var(--gray-400);
+    --hf-line: var(--gray-300);
+    --hf-line-soft: var(--gray-700);
+    --hf-inverted: var(--white);
+    --hf-on-inverted: var(--gray-900);
+    --hf-link: var(--blue-400);
+  --hf-focus: var(--blue-500);         /* 深色底 6.32；讀色階，P3 螢幕會升級 */
+    --hf-red: var(--red-400);
+    --hf-green: var(--green-500);
+    --hf-purple: var(--purple-400);
+  }
+}
+
+/* 兩個主題共用（原站深色也不換的那幾個）——一樣列每個入口，理由同上 */
+:root, .light, .dark {
+  --hf-accent: var(--orange-500);      /* 主按鈕底、按鈕框、h1 左側強調線：同一個 token ⇒ P3 螢幕上三者同時升級 */
+  --hf-on-accent: var(--gray-900);     /* 本份決定：原站白字（#fff on #f35815 = 3.3，extract 的低對比警告就是它）⇒ 改近黑 */
+  --hf-announce: var(--yellow-500);    /* 公告條：黃色原站 0 階分級 ⇒ 兩種螢幕同一個色 */
+  --hf-on-announce: var(--gray-900);
+  /* 圖表系列（原站儀表板截圖的圖例：p50 綠、p95 藍、p99 紫、p99.9 橘）—— 圖形不是字，取最飽和的那一階 */
+  --hf-series-1: var(--green-500);
+  --hf-series-2: var(--blue-500);
+  --hf-series-3: var(--purple-500);
+  --hf-series-4: var(--orange-500);
+  --hf-alert: var(--red-500);
+}

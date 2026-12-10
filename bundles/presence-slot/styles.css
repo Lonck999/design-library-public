@@ -1,0 +1,26 @@
+/* ══════════════════════════════════════════════════════════════
+   Presence Slot — 單一入口
+   拆解自 sarasoueidan.com（/speaking/ 與 /newsletter/），擷取 2026-10-20。
+   風格分類 presence-driven —— 第 1 份（1/2）
+
+   > 留白、外框、底色、圖示只在有內容時出現 ——
+   > 「要不要渲染」交給 UA 的 :empty，不交給模板條件或 JS。
+
+   ── 載入順序 ────────────────────────────────────────────────────
+   1. tokens/colors.css          色彩（單一淺色主題）
+   2. tokens/scale.css           流體字級與間距
+   3. components/layout.css      基礎元素與版面（不碰 :empty）
+   4. components/components.css  元件骨架（不碰 :empty）
+   5. tokens/presence.css        存在驅動 —— 本份的識別度全在這裡
+
+   ⚠️ 順序不是靠「最後載入才不會被蓋」（gutter-hold G-185 的教訓：
+      那種主張要先驗它是不是冗餘）。這裡靠的是**結構性保證**：
+      :empty 只准出現在 presence.css，由 scripts/_ps-claims-2026-10-20.mjs
+      主張群 ⑤ 守著。
+   ══════════════════════════════════════════════════════════════ */
+
+@import url("tokens/colors.css");
+@import url("tokens/scale.css");
+@import url("components/layout.css");
+@import url("components/components.css");
+@import url("tokens/presence.css");

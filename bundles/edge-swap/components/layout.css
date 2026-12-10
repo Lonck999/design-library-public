@@ -1,0 +1,223 @@
+/* ══════════════════════════════════════════════════════════════
+   Edge Swap — 元件版面
+   拆解自 apple.com/ae-ar，擷取 2026-11-23。風格分類 direction-mirrored 第 1 份。
+
+   🔴 三條規則（主張腳本 _es-claims 逐條量）：
+     1. 這份檔沒有任何 left／right 屬性、margin-left 類、text-align: left|right、float: left|right ——
+        起點終點全寫邏輯屬性，瀏覽器依 direction 自己翻（原站 main.built.css：left 0／right 0、邏輯屬性 242 處）。
+     2. 邏輯屬性碰不到的東西（translate、env 安全區、transform-origin）只准吃 tokens/direction.css 的 token；
+        這份檔沒有任何 [dir] 或 :dir() 選擇器 —— 方向分支只存在 token 那一份。
+     3. 只有「有方向意義」的圖示翻面（.es-icon--dir：返回、前往、麵包屑分隔）；放大鏡、購物袋、關閉、播放永遠不翻。
+        原站翻面的也只有這三類：globalnav 返回 chevron、搜尋結果箭頭、頁尾麵包屑 ::before（_fa-orig／styles.css）。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 頁面與文字 ───────────────────────────────────────────── */
+.es-page {
+  margin: 0;
+  background: var(--es-page);
+  color: var(--es-ink);
+  font: 400 var(--es-body) / var(--es-body-lh) var(--es-font);
+  -webkit-font-smoothing: antialiased;
+}
+/* 阿拉伯文是連寫字：任何 letter-spacing 都會把字母之間的連筆拉斷。
+   原站 /mideast/…/main.rtl.css 整份就做兩件事：換 SF Pro AR 字族、letter-spacing: 0。 */
+:lang(ar) { font-family: var(--es-font-ar); letter-spacing: 0; }
+:lang(zh-Hant) { font-family: var(--es-font), var(--es-font-zh); }
+
+/* 圖示鈕的名字（看不見、念得到；寫法同 visually-hidden 分類的 tucked-label） */
+.es-sr { position: absolute !important; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+/* ── 全域導覽 ─────────────────────────────────────────────── */
+.es-nav {
+  position: relative;
+  z-index: 2;
+  block-size: var(--es-nav-h);
+  background: var(--es-nav-bg);
+  -webkit-backdrop-filter: saturate(1.8) blur(20px);
+  backdrop-filter: saturate(1.8) blur(20px);
+}
+.es-nav__inner {
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  max-inline-size: calc(var(--es-content) + 2 * var(--es-nav-pad));
+  block-size: 100%;
+  margin-inline: auto;
+  /* 🔴 env() 只有 left／right ⇒ 起點的安全區由 token 對調（原站 max(22px, var(--r-globalnav-safe-area-inset-start))） */
+  padding-inline-start: max(var(--es-nav-pad), var(--es-safe-start));
+  padding-inline-end: max(var(--es-nav-pad), var(--es-safe-end));
+}
+.es-nav__list { display: flex; align-items: stretch; flex: 1; justify-content: space-between; margin: 0; padding: 0; list-style: none; }
+.es-nav__item { position: relative; display: flex; }
+.es-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-inline: 8px;
+  color: var(--es-nav-ink);
+  font-size: var(--es-nav);
+  line-height: 1;
+  letter-spacing: var(--es-track-latin-nav);
+  text-decoration: none;
+  background: none;
+  border: 1px solid transparent;   /* 透明框：forced-colors 下變成看得到的按鈕邊界（verify-forced-colors 第一輪 11/12 顆沒邊界） */
+  cursor: pointer;
+  font-family: inherit;
+  transition: color .32s var(--es-ease);
+}
+.es-nav__link:lang(ar) { letter-spacing: 0; }
+.es-nav__link:hover, .es-nav__link[aria-expanded="true"] { color: var(--es-nav-ink-hover); }
+.es-nav__brand { font-size: 17px; font-weight: 600; letter-spacing: 0; }
+
+/* 子選單：從「終點」那一側長出來 —— transform-origin 只收關鍵字，邏輯值 inline-end 不存在（原站 transform-origin: var(--r-globalnav-end)） */
+.es-flyout {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  min-inline-size: 13rem;
+  margin: 0;
+  padding-block: 12px;
+  padding-inline: 20px;
+  list-style: none;
+  background: var(--es-page);
+  border-radius: 8px;
+  /* 陰影的 X 偏移也是邏輯屬性碰不到的東西 ⇒ 乘 factor（光從起點那側打過來）。
+     原站同一組陰影 rgba(0,0,0,.22) 3px 5px 30px 在 gallery 的 .media-gallery-bg-music 上，旁邊還有 margin-left: 19px ——
+     那份是 /autopush/us/ 的樣式表，整份 styles.css 沒有它的 [dir] 覆寫（原站漏網；只查了樣式表、沒量畫面）。 */
+  box-shadow: calc(3px * var(--es-factor)) 5px 30px rgba(0, 0, 0, .22);
+  transform-origin: var(--es-start) top;
+  transform: scale(.96);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform .24s var(--es-ease), opacity .24s var(--es-ease), visibility 0s .24s;
+}
+.es-nav__link[aria-expanded="true"] + .es-flyout { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
+.es-flyout a { display: block; padding-block: 6px; color: var(--es-ink); font-size: var(--es-body); font-weight: 600; text-decoration: none; }
+.es-flyout a:hover { color: var(--es-link); }
+
+/* ── 圖示 ────────────────────────────────────────────────── */
+.es-icon { display: inline-block; inline-size: 1em; block-size: 1em; fill: currentColor; flex: none; vertical-align: middle; }
+/* 🔴 唯一的翻面規則：數值乘 factor，不寫 [dir="rtl"] 分支（原站是分支 + scaleX(-1)，結果相同） */
+.es-icon--dir { scale: var(--es-factor) 1; }
+
+/* ── 返回鈕（子選單回上一層）── */
+.es-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding-block: 6px; padding-inline: 0 8px;
+  background: none; border: 0; color: var(--es-ink-2); font: inherit; font-size: var(--es-small); cursor: pointer;
+}
+
+/* ── 「了解更多 ›」連結：chevron 在終點那一側，hover 往終點推 nudge ── */
+.es-more { display: inline-flex; align-items: center; gap: .2em; color: var(--es-link); text-decoration: none; }
+.es-more .es-icon { inline-size: .7em; block-size: .7em; transition: translate .24s var(--es-ease); }
+.es-more:hover { text-decoration: underline; }
+/* 🔴 位移的 X 只能寫成「數值 × factor」：translate 沒有邏輯版本（原站 translate(calc(-4px * var(--r-globalnav-logical-factor)))） */
+.es-more:hover .es-icon { translate: calc(var(--es-nudge) * var(--es-factor)) 0; }
+
+/* ── 膠囊按鈕 ─────────────────────────────────────────────── */
+.es-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  box-sizing: border-box; min-inline-size: 26px;
+  padding: var(--es-pill-pad);
+  border: 1px solid transparent; border-radius: var(--es-pill-radius);
+  background: var(--es-action); color: var(--es-on-action);
+  font-family: inherit; font-size: var(--es-body); font-weight: 400; line-height: 1.17648;
+  text-decoration: none; cursor: pointer;
+  transition: background-color .24s var(--es-ease), color .24s var(--es-ease), border-color .24s var(--es-ease);
+}
+.es-pill:hover { background: #0076DF; }   /* --sk-button-background-hover 最常見值（32 處） */
+.es-pill--outline { background: transparent; color: var(--es-link); border-color: var(--es-link); }
+.es-pill--outline:hover { background: var(--es-link); color: var(--es-on-action); }
+
+/* ── 主視覺 tile ──────────────────────────────────────────── */
+.es-tiles { display: grid; gap: var(--es-gap); padding-block-end: var(--es-gap); }
+.es-tile {
+  display: grid; justify-items: center; align-content: start; gap: 6px;
+  padding-block: 52px 40px; padding-inline: 24px;
+  text-align: center; background: var(--es-surface); color: var(--es-ink);
+}
+.es-tile--warm { background: var(--es-tile-warm); color: var(--es-ink-on-dark); }
+.es-tile__headline { margin: 0; font: 600 var(--es-hero) / var(--es-hero-lh) var(--es-font-display); }
+.es-tile__headline:lang(ar) { font-family: var(--es-font-ar-display); }
+.es-tile__sub { margin: 0; font: 400 var(--es-sub) / var(--es-sub-lh) var(--es-font-display); }
+.es-tile__sub:lang(ar) { font-family: var(--es-font-ar-display); }
+.es-tile__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-block-start: 14px; }
+/* 產品圖佔位（原站是照片；漸層色是本份自訂，不是原站 token） */
+.es-tile__art { inline-size: min(100%, 36rem); block-size: 18rem; margin-block-start: 28px; border-radius: 18px; background: linear-gradient(90deg, #F5A28B, #E9C46A 50%, #8EC5FC); }
+.es-tile--warm .es-more { color: #2997FF; }
+.es-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: var(--es-gap); }
+.es-pair .es-tile__headline { font-size: var(--es-tile-h); line-height: var(--es-tile-h-lh); }
+.es-pair .es-tile__sub { font-size: 21px; line-height: 25px; }
+
+/* ── 點狀分頁（gallery dotnav）── */
+.es-dotnav {
+  --es-dotnav-factor: var(--es-factor, 1);   /* 元件別名：原站 --sk-dotnav-logical-factor: var(--r-sk-logical-factor, 1) */
+  display: flex; justify-content: center; gap: var(--es-dot-gap);
+  inline-size: fit-content; margin-inline: auto; padding-block: 8px; padding-inline: 12px;
+  border-radius: 999px; background: var(--es-dot-scrim);
+  list-style: none; margin-block: 18px 0;
+}
+.es-dotnav__dot {
+  display: block; inline-size: var(--es-dot-size); block-size: var(--es-dot-size);
+  box-sizing: border-box; padding: 0; border: 1px solid transparent; border-radius: 50%;
+  background: var(--es-dot); cursor: pointer;
+}
+.es-dotnav__dot:hover { background: var(--es-dot-hover); }
+.es-dotnav__dot[aria-current="true"] { background: var(--es-dot-current); }
+/* 切換時整排往「新目前項」的反方向補位：keyframes 裡的 X 乘 factor（原站 dotnav-shift-start-1 … expand 8 組都這樣寫） */
+.es-dotnav[data-shift="start"] .es-dotnav__dot { animation: es-dot-shift-start .32s var(--es-ease); }
+.es-dotnav[data-shift="end"] .es-dotnav__dot { animation: es-dot-shift-end .32s var(--es-ease); }
+@keyframes es-dot-shift-start { from { translate: calc(16px * var(--es-dotnav-factor)) 0; } to { translate: 0 0; } }
+@keyframes es-dot-shift-end { from { translate: calc(-16px * var(--es-dotnav-factor)) 0; } to { translate: 0 0; } }
+
+/* ── 頁尾與麵包屑 ─────────────────────────────────────────── */
+.es-footer { background: var(--es-surface); color: var(--es-footer-ink); font-size: var(--es-small); line-height: 1.33337; }
+.es-footer__inner { box-sizing: border-box; max-inline-size: calc(var(--es-content) - 44px); margin-inline: auto; padding-block: 17px 21px; padding-inline: max(22px, var(--es-safe-start)) max(22px, var(--es-safe-end)); }
+.es-footer__note { margin: 0 0 14px; padding-block-end: 14px; border-block-end: 1px solid var(--es-footer-line); }
+.es-footer__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 20px; margin-block-end: 18px; }
+.es-footer__cols h3 { margin: 0 0 8px; color: var(--es-ink); font-size: var(--es-small); font-weight: 600; }
+.es-footer__cols ul { margin: 0; padding: 0; list-style: none; }
+.es-footer__cols li { margin-block-end: 6px; }
+.es-footer a { color: inherit; text-decoration: none; }
+.es-footer a:hover { color: var(--es-ink); text-decoration: underline; }
+.es-crumbs { display: flex; flex-wrap: wrap; align-items: center; margin: 0 0 14px; padding: 0; list-style: none; }
+.es-crumbs li + li::before {
+  content: "";
+  display: inline-block; vertical-align: middle;
+  inline-size: 6px; block-size: 11px; margin-inline: 9px;
+  background-color: var(--es-sep);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 11'%3E%3Cpath d='M.5 .5 5.5 5.5 .5 10.5' fill='none' stroke='%23000' stroke-width='1.1'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 11'%3E%3Cpath d='M.5 .5 5.5 5.5 .5 10.5' fill='none' stroke='%23000' stroke-width='1.1'/%3E%3C/svg%3E") center / contain no-repeat;
+  scale: var(--es-factor) 1;   /* 分隔符是「往下一層」的箭頭 ⇒ 有方向意義、要翻（原站 [dir=rtl] ::before scaleX(-1)） */
+}
+.es-crumbs .es-crumbs__home { font-weight: 600; color: var(--es-ink); }
+
+/* ── LTR 孤島：RTL 頁裡的地區選擇橫幅（zh-Hant、dir="ltr"）── */
+.es-banner { position: relative; background: var(--es-banner-bg); color: var(--es-banner-ink); font-size: 14px; line-height: 1.43; }
+.es-banner__inner { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; max-inline-size: calc(var(--es-content) + 44px); margin-inline: auto; padding-block: 14px; padding-inline: max(22px, var(--es-safe-start)) calc(56px + var(--es-safe-end)); }
+.es-banner__copy { flex: 1 1 18rem; margin: 0; }
+.es-banner__select { padding-block: 8px; padding-inline: 14px 30px; border: 3px solid rgba(255, 255, 255, .08); border-radius: 11px; background: #161617; color: #FFFFFF; font: inherit; }
+.es-banner__go { padding-block: 8px; padding-inline: 15px; border: 1px solid transparent; border-radius: 8px; background: var(--es-surface); color: #000000; font: inherit; cursor: pointer; }
+/* 關閉鈕固定在終點，安全區由 token 給（原站 inset-inline-end: max(16px, var(--localeswitcher-safe-area-inset-end))） */
+.es-banner__close { position: absolute; inset-block-start: 50%; inset-inline-end: max(16px, var(--es-safe-end)); translate: 0 -50%; inline-size: 28px; block-size: 28px; padding: 6px; border: 1px solid transparent; border-radius: 50%; background: none; color: var(--es-banner-ink); cursor: pointer; }
+
+/* ── 焦點、動態偏好、高對比 ─────────────────────────────── */
+.es-page :focus-visible { outline: 2px solid var(--es-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .es-more .es-icon, .es-flyout, .es-pill, .es-nav__link { transition: none; }
+  .es-dotnav[data-shift] .es-dotnav__dot { animation: none; }   /* 要贏過 .es-dotnav[data-shift="start"] 的特異度（主張 E16 第一輪抓到：寫成 .es-dotnav .es-dotnav__dot 時動畫照跑） */
+}
+@media (forced-colors: active) {
+  .es-crumbs li + li::before { background-color: CanvasText; }
+  .es-dotnav__dot { background: ButtonText; }
+  .es-dotnav__dot[aria-current="true"] { background: Highlight; }
+  .es-pill { border-color: ButtonText; }
+}
+
+/* ── 斷點 833px（原站 globalheader／main.rtl.css 的 @media (max-width: 833px)；本份只把導覽改成可捲、字級降一階）── */
+@media (max-width: 833px) {
+  .es-nav__list { overflow-x: auto; justify-content: flex-start; }
+  .es-tile__headline { font-size: 40px; line-height: 44px; }
+  .es-tile__sub { font-size: 21px; line-height: 25px; }
+}

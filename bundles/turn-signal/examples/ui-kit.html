@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn Signal — UI Kit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* ── 例頁專用（bundle 本身沒有這些）：說明區是 zh-Hant 的 LTR 孤島，本身也是一個示範 ── */
+  .kit-section { max-inline-size: 1240px; margin-inline: auto; padding-block: 48px; padding-inline: 48px; border-block-start: 1px solid #D4D6D6; }
+  .kit-section > h2 { margin-block-end: 8px; font: 700 28px/1.3 var(--ts-font); }
+  .kit-section > p { max-inline-size: 48rem; margin-block-end: 20px; color: #474747; font-size: 14px; line-height: 1.7; }
+  .kit-mirror { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr)); gap: 20px; }
+  .kit-col { min-inline-size: 0; display: grid; gap: 16px; align-content: start; padding: 16px; border: 1px dashed #8A8F8E; border-radius: 12px; background: #FFFFFF; }
+  .kit-cap { font: 600 12px/1.4 ui-monospace, menlo, monospace; color: #474747; }
+  .kit-col .ts-chevron { max-inline-size: 62%; min-block-size: 220px; padding-block: 28px; }
+  .kit-col .ts-split { min-block-size: 220px; }
+  .kit-col .ts-chevron__title { font-size: 28px; line-height: 36px; }
+  .kit-table { border-collapse: collapse; inline-size: 100%; font-size: 13px; }
+  .kit-table th, .kit-table td { text-align: start; vertical-align: top; padding: 8px 10px; border-block-end: 1px solid #E8EBEA; }
+  .kit-section code, .kit-table code { font-family: ui-monospace, menlo, consolas, monospace; font-size: .9em; }
+</style>
+</head>
+<body class="ts-page">
+<!-- C:Header -->
+<header class="ts-header"><div class="ts-header__inner">
+  <a class="ts-brand" href="#" lang="en">careem</a>
+  <nav class="ts-nav" aria-label="الخدمات الرئيسية"><a class="ts-nav__link" href="#" aria-current="page">رحلات</a><a class="ts-nav__link" href="#">طعام</a><a class="ts-nav__link" href="#">كويك</a><a class="ts-nav__link" href="#">كل الخدمات</a></nav>
+  <div class="ts-header__actions">
+    <a class="ts-btn ts-btn--primary" href="#">حمّل التطبيق</a>
+    <a class="ts-btn ts-btn--tertiary" href="#">تسجيل الدخول</a>
+    <a class="ts-locale" href="#" hreflang="en-AE" lang="en"><svg class="ts-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.3 2.2 12.7 0 15M10 2.5c-2.2 2.3-2.2 12.7 0 15"/></svg>EN</a>
+  </div>
+</div></header>
+<!-- /C:Header -->
+
+<!-- C:Hero -->
+<section class="ts-hero"><div class="ts-hero__stack">
+  <p class="ts-hero__kicker">تطبيق كل شيء</p>
+  <p class="ts-hero__mark" lang="en">careem</p>
+  <p class="ts-hero__line">احصل على <span class="ts-hero__word">البقالة</span> وكل شيء آخر</p>
+  <div class="ts-hero__actions"><a class="ts-btn ts-btn--primary" href="#">احصل على التطبيق</a><a class="ts-btn ts-btn--tertiary" href="#">تسجيل الدخول</a></div>
+</div><span class="ts-cue">مرر للأسفل</span></section>
+<!-- /C:Hero -->
+
+<main>
+<!-- C:Services -->
+<section class="ts-section"><div class="ts-container">
+  <h2 class="ts-h2">كريم واحد، كل يوم</h2>
+  <ul class="ts-cards">
+    <li><a class="ts-card" href="#"><div><h3 class="ts-card__title">رحلات</h3><p class="ts-card__desc">سائقك على بعد دقائق — في أكثر من 70 مدينة.</p></div><span class="ts-card__cta"><span>اطلب رحلة</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></span></a></li>
+    <li><a class="ts-card" href="#"><div><h3 class="ts-card__title">طعام</h3><p class="ts-card__desc">المطاعم التي تحبها، تصلك ساخنة.</p></div><span class="ts-card__cta"><span>اطلب الآن</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></span></a></li>
+    <li><a class="ts-card" href="#"><div><h3 class="ts-card__title">كويك</h3><p class="ts-card__desc">البقالة في دقائق، لا ساعات.</p></div><span class="ts-card__cta"><span>تسوّق الآن</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></span></a></li>
+    <li><a class="ts-card" href="#"><div><h3 class="ts-card__title">دفع</h3><p class="ts-card__desc">أرسل الأموال، قسّم الفواتير، وادفع في أي مكان.</p></div><span class="ts-card__cta"><span>افتح محفظتك</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></span></a></li>
+    <li><a class="ts-card" href="#"><div><h3 class="ts-card__title">بوكس</h3><p class="ts-card__desc">أرسل طرودك داخل المدينة بسرعة.</p></div><span class="ts-card__cta"><span>أرسل طردًا</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></span></a></li>
+    <li><a class="ts-card" href="#"><div><h3 class="ts-card__title">دراجة</h3><p class="ts-card__desc">تنقّل في المدينة بدراجة.</p></div><span class="ts-card__cta"><span>احجز دراجة</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></span></a></li>
+  </ul>
+</div></section>
+<!-- /C:Services -->
+
+<!-- C:Chevron -->
+<section class="ts-section" style="padding-block-start: 0"><div class="ts-container">
+  <div class="ts-split" id="ts-split-main"><div class="ts-chevron"><h2 class="ts-chevron__title">الرحلات</h2><p class="ts-chevron__sub">اطلب مشوارك مع كريم، وانطلق أبعد وأسرع.</p><div><a class="ts-btn ts-btn--primary" href="#">اطلب رحلة</a></div></div><div class="ts-split__art" aria-hidden="true"></div></div>
+</div></section>
+<!-- /C:Chevron -->
+
+<!-- C:Rail -->
+<section class="ts-section" style="padding-block-start: 0"><div class="ts-container">
+  <div class="ts-stats">
+    <div class="ts-stat"><span class="ts-stat__num">+50 مليون</span><span class="ts-stat__label">عميل — أكثر تطبيق شامل استخدامًا في المنطقة</span></div>
+    <div class="ts-stat"><span class="ts-stat__num">24/7</span><span class="ts-stat__label">دعم بشري — مساعدة حقيقية بالعربية والإنجليزية على مدار الساعة</span></div>
+    <div class="ts-stat"><span class="ts-stat__num">%99</span><span class="ts-stat__label">في الوقت المحدد — خدمة موثوقة في كل مرة</span></div>
+  </div>
+  <div class="ts-rail" id="ts-rail-main" style="margin-block-start: 64px">
+    <div class="ts-rail__head"><h2 class="ts-h2">كل الخدمات</h2><div class="ts-rail__ctrl"><button class="ts-rail__btn ts-rail__btn--prev" type="button"><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg><span class="ts-sr">السابق</span></button><button class="ts-rail__btn ts-rail__btn--next" type="button"><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg><span class="ts-sr">التالي</span></button></div></div>
+    <ul class="ts-rail__track ts-fade">
+      <li class="ts-rail__item"><a class="ts-chip" href="#"><span>رحلات</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li>
+      <li class="ts-rail__item"><a class="ts-chip" href="#"><span>طعام</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li>
+      <li class="ts-rail__item"><a class="ts-chip" href="#"><span>كويك</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li>
+      <li class="ts-rail__item"><a class="ts-chip" href="#"><span>دفع</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li>
+      <li class="ts-rail__item"><a class="ts-chip" href="#"><span>بوكس</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li>
+      <li class="ts-rail__item"><a class="ts-chip" href="#"><span>دراجة</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li>
+      <li class="ts-rail__item"><a class="ts-chip" href="#"><span>تاكسي</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li>
+      <li class="ts-rail__item"><a class="ts-chip" href="#"><span>الصيدلية</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li>
+      <li class="ts-rail__item"><a class="ts-chip" href="#"><span>الزهور</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li>
+      <li class="ts-rail__item"><a class="ts-chip" href="#"><span>داين أوت</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li>
+    </ul>
+  </div>
+</div></section>
+<!-- /C:Rail -->
+
+<!-- C:Promo -->
+<section class="ts-section" style="padding-block-start: 0"><div class="ts-container">
+  <div class="ts-promo" id="ts-promo-main"><div class="ts-promo__copy"><h2 class="ts-promo__title">كل شيء يحدث في التطبيق</h2><p class="ts-promo__text">كل ما في هذه الصفحة، بالإضافة إلى Pay وBox وأكثر. على بُعد تحميل واحد.</p></div><a class="ts-btn ts-btn--primary" href="#">احصل على التطبيق</a></div>
+</div></section>
+<!-- /C:Promo -->
+
+<!-- C:Island -->
+<section class="ts-section" style="padding-block-start: 0"><div class="ts-container">
+  <h2 class="ts-h2">قالوا عنا</h2>
+  <figure class="ts-quote" dir="ltr" lang="en" id="ts-island"><blockquote class="ts-quote__text">“One app for rides, food, groceries and payments across the region.”</blockquote><figcaption class="ts-quote__src">Press coverage, English edition</figcaption><a class="ts-quote__link" href="#"><span>Read the article</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></figure>
+</div></section>
+<!-- /C:Island -->
+</main>
+
+<section class="kit-section" lang="zh-Hant" dir="ltr" id="kit-mirror">
+  <h2>同一份 markup，換一個 dir</h2>
+  <p>兩欄的結構與 class 完全相同，只差外層 <code>dir</code>／<code>lang</code>。卡片箭頭、箭頭面板的多邊形與內距、軌道淡出端全部由 <code>:dir(rtl)</code> 換元件 token 得到；元件與 <code>components.bundle.js</code> 都沒有收方向參數。這一整區本身也是 RTL 頁裡的 LTR 孤島（zh-Hant）。</p>
+  <div class="kit-mirror">
+<!-- C:Mirror -->
+<div class="kit-col" dir="rtl" lang="ar" data-col="rtl"><div class="kit-cap" dir="ltr" lang="en">dir="rtl" lang="ar"</div>
+  <a class="ts-card" href="#"><div><h3 class="ts-card__title">رحلات</h3><p class="ts-card__desc">سائقك على بعد دقائق — في أكثر من 70 مدينة.</p></div><span class="ts-card__cta"><span>اطلب رحلة</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></span></a>
+  <div class="ts-split"><div class="ts-chevron"><h2 class="ts-chevron__title">الرحلات</h2><p class="ts-chevron__sub">اطلب مشوارك مع كريم.</p></div><div class="ts-split__art" aria-hidden="true"></div></div>
+  <div class="ts-promo" style="padding: 28px 24px"><div class="ts-promo__copy"><h2 class="ts-promo__title" style="font-size: 24px; line-height: 32px">كل شيء يحدث في التطبيق</h2></div></div>
+  <div class="ts-rail"><ul class="ts-rail__track ts-fade"><li class="ts-rail__item"><a class="ts-chip" href="#"><span>رحلات</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li><li class="ts-rail__item"><a class="ts-chip" href="#"><span>طعام</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li><li class="ts-rail__item"><a class="ts-chip" href="#"><span>كويك</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li><li class="ts-rail__item"><a class="ts-chip" href="#"><span>دفع</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li><li class="ts-rail__item"><a class="ts-chip" href="#"><span>بوكس</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li></ul></div>
+</div>
+<div class="kit-col" dir="ltr" lang="en" data-col="ltr"><div class="kit-cap" dir="ltr" lang="en">dir="ltr" lang="en"</div>
+  <a class="ts-card" href="#"><div><h3 class="ts-card__title">Rides</h3><p class="ts-card__desc">Hail a ride in seconds and reach your destination.</p></div><span class="ts-card__cta"><span>Book a ride</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></span></a>
+  <div class="ts-split"><div class="ts-chevron"><h2 class="ts-chevron__title">Rides</h2><p class="ts-chevron__sub">Order a ride with Careem.</p></div><div class="ts-split__art" aria-hidden="true"></div></div>
+  <div class="ts-promo" style="padding: 28px 24px"><div class="ts-promo__copy"><h2 class="ts-promo__title" style="font-size: 24px; line-height: 32px">Everything happens in the app</h2></div></div>
+  <div class="ts-rail"><ul class="ts-rail__track ts-fade"><li class="ts-rail__item"><a class="ts-chip" href="#"><span>Rides</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li><li class="ts-rail__item"><a class="ts-chip" href="#"><span>Food</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li><li class="ts-rail__item"><a class="ts-chip" href="#"><span>Quik</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li><li class="ts-rail__item"><a class="ts-chip" href="#"><span>Pay</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li><li class="ts-rail__item"><a class="ts-chip" href="#"><span>Box</span><svg class="ts-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H3a.75.75 0 0 1 0-1.5h16.19l-4.72-4.72a.75.75 0 0 1 0-1.06Z"/></svg></a></li></ul></div>
+</div>
+<!-- /C:Mirror -->
+  </div>
+</section>
+
+<section class="kit-section" lang="zh-Hant" dir="ltr" id="kit-branches">
+  <h2>整份 bundle 的方向分支（全部列在這裡）</h2>
+  <table class="kit-table">
+    <thead><tr><th>規則</th><th>改什麼</th><th>為什麼邏輯屬性做不到</th></tr></thead>
+    <tbody>
+      <tr><td><code>.ts-arrow:dir(rtl)</code></td><td><code>--ts-arrow-x: -1</code>（→ <code>scale</code>）</td><td>圖示的「指向」不是盒子的起點終點；沒有 <code>scale-inline</code></td></tr>
+      <tr><td><code>.ts-chevron:dir(rtl)</code></td><td><code>--ts-chev-f: -1</code>（→ <code>clip-path</code> 多邊形每個 X）</td><td><code>polygon()</code> 的座標只有物理 X；乘 ±1 讓一個公式產出兩個方向的鏡像</td></tr>
+      <tr><td><code>.ts-fade:dir(rtl)</code></td><td><code>--ts-fade-angle: 270deg</code>（→ <code>mask-image</code>）</td><td><code>linear-gradient</code> 沒有 <code>to inline-start</code></td></tr>
+      <tr><td><code>.ts-promo:dir(rtl)</code></td><td><code>--ts-promo-f: -1</code>（→ 漸層角度 180°＋60°×f、光暈 X 50%−38%×f）</td><td>角度與 <code>at X Y</code> 都只有物理座標</td></tr>
+      <tr><td><code>.ts-split:dir(rtl)</code></td><td><code>--ts-split-angle: 270deg</code>（→ 背景漸層）</td><td>同上</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- C:Footer -->
+<footer class="ts-footer"><div class="ts-container">
+  <div class="ts-footer__grid">
+    <div><a class="ts-footer__brand" href="#" lang="en">careem</a><p class="ts-footer__tag">التطبيق اليومي الشامل.</p></div>
+    <div><h2>الخدمات</h2><ul><li><a href="#">رحلات</a></li><li><a href="#">طعام</a></li><li><a href="#">كويك</a></li><li><a href="#">دفع</a></li></ul></div>
+    <div><h2>الشركاء</h2><ul><li><a href="#">كريم للأعمال</a></li><li><a href="#">توصيل المطاعم</a></li><li><a href="#">التوصيل بين الشركات</a></li><li><a href="#">شريك داين أوت</a></li></ul></div>
+    <div><h2>انضم إلى فريقنا</h2><ul><li><a href="#">الوظائف</a></li><li><a href="#">الهندسة في كريم</a></li></ul></div>
+  </div>
+  <div class="ts-footer__legal"><span>© 2026 كريم</span><nav class="ts-footer__links" aria-label="روابط قانونية"><a href="#">من نحن</a><a href="#">سياسة الخصوصية</a><a href="#">شروط الخدمة</a></nav></div>
+</div></footer>
+<!-- /C:Footer -->
+<script src="../components/components.bundle.js"></script>
+<script>window.TurnSignal.wire(document);</script>
+</body>
+</html>

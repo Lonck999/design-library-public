@@ -1,0 +1,634 @@
+{
+  "slug": "webawesome",
+  "source": {
+    "url": "https://api.example.com/",
+    "title": "Web Awesome",
+    "capturedAt": "2026-09-18T19:14:59.532Z",
+    "style": "cascade-layered",
+    "note": "cascade-layered 第2份：3 個手寫具名層 wa-theme(4)→wa-site(364)→wa-app(179) 共 547 條規則；181 個第一方 --wa-* token，含 loud/normal/quiet 強度階與 brand/danger 語意軸"
+  },
+  "generatedBy": "design-library/extract.mjs",
+  "generatedAt": "2026-09-18T19:28:32.954Z",
+  "extractorVersion": 2,
+  "theme": {
+    "mode": "dark",
+    "pageBackground": "#101219",
+    "pageBackgroundFrom": "wa-page",
+    "pageBackgroundImage": "none",
+    "pageInk": "#F1F2F3",
+    "bodyContrast": 16.69
+  },
+  "palette": [
+    {
+      "hex": "#101219",
+      "hsl": {
+        "h": 227,
+        "s": 22,
+        "l": 8
+      },
+      "usedAs": [
+        "card-bg",
+        "background",
+        "text",
+        "border",
+        "button-text",
+        "button-bg"
+      ],
+      "weight": 3856,
+      "contrastOnPageBg": 1,
+      "isNeutral": false
+    },
+    {
+      "hex": "#F1F2F3",
+      "hsl": {
+        "h": 210,
+        "s": 7.7,
+        "l": 94.9
+      },
+      "usedAs": [
+        "text",
+        "border",
+        "button-text"
+      ],
+      "weight": 695,
+      "contrastOnPageBg": 16.69,
+      "isNeutral": true
+    },
+    {
+      "hex": "#CB4B27",
+      "hsl": {
+        "h": 13,
+        "s": 67.8,
+        "l": 47.5
+      },
+      "usedAs": [
+        "button-bg",
+        "text"
+      ],
+      "weight": 630,
+      "contrastOnPageBg": 4.08,
+      "isNeutral": false
+    },
+    {
+      "hex": "#9194A2",
+      "hsl": {
+        "h": 229,
+        "s": 8.4,
+        "l": 60.2
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 470,
+      "contrastOnPageBg": 6.2,
+      "isNeutral": true
+    },
+    {
+      "hex": "#ABAEB9",
+      "hsl": {
+        "h": 227,
+        "s": 9.1,
+        "l": 69.8
+      },
+      "usedAs": [
+        "button-text",
+        "text"
+      ],
+      "weight": 440,
+      "contrastOnPageBg": 8.45,
+      "isNeutral": true
+    },
+    {
+      "hex": "#2F323F",
+      "hsl": {
+        "h": 229,
+        "s": 14.5,
+        "l": 21.6
+      },
+      "usedAs": [
+        "border",
+        "button-bg"
+      ],
+      "weight": 370,
+      "contrastOnPageBg": 1.47,
+      "isNeutral": false
+    },
+    {
+      "hex": "#F46A45",
+      "hsl": {
+        "h": 13,
+        "s": 88.8,
+        "l": 61.4
+      },
+      "usedAs": [
+        "text",
+        "button-bg"
+      ],
+      "weight": 310,
+      "contrastOnPageBg": 6.23,
+      "isNeutral": false
+    },
+    {
+      "hex": "#090A0F",
+      "hsl": {
+        "h": 230,
+        "s": 25,
+        "l": 4.7
+      },
+      "usedAs": [
+        "background"
+      ],
+      "weight": 274,
+      "contrastOnPageBg": 1.06,
+      "isNeutral": false
+    },
+    {
+      "hex": "#FFFFFF",
+      "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 100
+      },
+      "usedAs": [
+        "text",
+        "button-text"
+      ],
+      "weight": 270,
+      "contrastOnPageBg": 18.71,
+      "isNeutral": true
+    },
+    {
+      "hex": "#FD8F90",
+      "hsl": {
+        "h": 359,
+        "s": 96.5,
+        "l": 77.6
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 80,
+      "contrastOnPageBg": 8.47,
+      "isNeutral": false
+    },
+    {
+      "hex": "#FA9378",
+      "hsl": {
+        "h": 12,
+        "s": 92.9,
+        "l": 72.5
+      },
+      "usedAs": [
+        "text"
+      ],
+      "weight": 50,
+      "contrastOnPageBg": 8.47,
+      "isNeutral": false
+    }
+  ],
+  "accentCandidates": [
+    {
+      "hex": "#2F323F",
+      "hsl": {
+        "h": 229,
+        "s": 14.5,
+        "l": 21.6
+      },
+      "usedAs": [
+        "border",
+        "button-bg"
+      ]
+    },
+    {
+      "hex": "#CB4B27",
+      "hsl": {
+        "h": 13,
+        "s": 67.8,
+        "l": 47.5
+      },
+      "usedAs": [
+        "button-bg",
+        "text"
+      ]
+    },
+    {
+      "hex": "#F46A45",
+      "hsl": {
+        "h": 13,
+        "s": 88.8,
+        "l": 61.4
+      },
+      "usedAs": [
+        "text",
+        "button-bg"
+      ]
+    }
+  ],
+  "typography": {
+    "primaryStack": "ui-sans-serif, system-ui, sans-serif",
+    "monoStack": "ui-monospace, monospace",
+    "allStacks": [
+      {
+        "stack": "ui-sans-serif, system-ui, sans-serif",
+        "count": 61
+      },
+      {
+        "stack": "cera-round-pro",
+        "count": 27
+      },
+      {
+        "stack": "ui-monospace, monospace",
+        "count": 14
+      }
+    ],
+    "elements": {
+      "h2": {
+        "fontFamily": "cera-round-pro",
+        "fontSize": "32px",
+        "fontWeight": "600",
+        "lineHeight": "38.4px",
+        "letterSpacing": "-0.32px",
+        "textTransform": null,
+        "lineHeightRatio": 1.2
+      },
+      "h3": {
+        "fontFamily": "cera-round-pro",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "19.2px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.2
+      },
+      "h4": {
+        "fontFamily": "ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "lineHeight": "16.8px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.2
+      },
+      "p": {
+        "fontFamily": "ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "25.6px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.6
+      },
+      "a": {
+        "fontFamily": "ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "25.6px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.6
+      },
+      "button": {
+        "fontFamily": "ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "16.8px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.2
+      },
+      "code": {
+        "fontFamily": "ui-monospace, monospace",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "22.4px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.6
+      },
+      "pre": {
+        "fontFamily": "ui-monospace, monospace",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "22.4px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.6
+      },
+      "li": {
+        "fontFamily": "ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "25.6px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.6
+      },
+      "body": {
+        "fontFamily": "ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "25.6px",
+        "letterSpacing": null,
+        "textTransform": null,
+        "lineHeightRatio": 1.6
+      }
+    }
+  },
+  "spacing": {
+    "base": 4,
+    "baseConfidence": 0.91,
+    "steps": [
+      2,
+      3.9375,
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      40,
+      80.625
+    ],
+    "sampleCount": 12,
+    "sampleWeight": 253,
+    "measured": true,
+    "containerMaxWidth": 1360
+  },
+  "radius": {
+    "base": 8,
+    "baseConfidence": 0.94,
+    "steps": [
+      0,
+      3,
+      6,
+      11,
+      12
+    ],
+    "sampleCount": 5,
+    "sampleWeight": 452,
+    "measured": true,
+    "hasPill": true,
+    "allZero": false
+  },
+  "components": {
+    "buttons": [
+      {
+        "sample": "Preview",
+        "backgroundColor": "#CB4B27",
+        "backgroundImage": null,
+        "textColor": "#101219",
+        "borderRadius": "pill/full",
+        "padding": "0px 12.25px 0px 12.25px",
+        "fontSize": "12px",
+        "fontWeight": "500",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "boxShadow": null,
+        "transition": "background-color 0.075s, border-color 0.075s",
+        "contrast": 4.08,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Pro",
+        "backgroundColor": "#F46A45",
+        "backgroundImage": null,
+        "textColor": "#FFFFFF",
+        "borderRadius": "pill/full",
+        "padding": "4.5px 7.5px 4.5px 7.5px",
+        "fontSize": "12px",
+        "fontWeight": "500",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 3,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Whoaaa, we're half way there…",
+        "backgroundColor": "#101219",
+        "backgroundImage": null,
+        "textColor": "#F1F2F3",
+        "borderRadius": "12px",
+        "padding": "0px 0px 0px 0px",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": null,
+        "boxShadow": null,
+        "transition": "all",
+        "contrast": 16.69,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Preview\n            Code",
+        "backgroundColor": "#CB4B27",
+        "backgroundImage": null,
+        "textColor": "#ABAEB9",
+        "borderRadius": "pill/full",
+        "padding": "0px 12.25px 0px 12.25px",
+        "fontSize": "12px",
+        "fontWeight": "500",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "boxShadow": null,
+        "transition": "background-color 0.075s, border-color 0.075s",
+        "contrast": 2.07,
+        "contrastBasis": "own-background"
+      },
+      {
+        "sample": "Code",
+        "backgroundColor": "#2F323F",
+        "backgroundImage": null,
+        "textColor": "#ABAEB9",
+        "borderRadius": "0px 9999px 9999px 0px",
+        "padding": "0px 12.25px 0px 12.25px",
+        "fontSize": "12px",
+        "fontWeight": "500",
+        "letterSpacing": null,
+        "textTransform": null,
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "boxShadow": null,
+        "transition": "background-color 0.075s, border-color 0.075s",
+        "contrast": 5.75,
+        "contrastBasis": "own-background"
+      }
+    ],
+    "cards": [
+      {
+        "backgroundColor": "#101219",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgb(47, 50, 63)",
+        "boxShadow": "oklab(0.146735 0.000504202 -0.0117588 / 0.72) 0px 2px 2px -1px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#101219",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgb(47, 50, 63)",
+        "boxShadow": "oklab(0.146735 0.000504202 -0.0117588 / 0.72) 0px 2px 2px -1px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#101219",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgb(47, 50, 63)",
+        "boxShadow": "oklab(0.146735 0.000504202 -0.0117588 / 0.72) 0px 2px 2px -1px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#101219",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgb(47, 50, 63)",
+        "boxShadow": "oklab(0.146735 0.000504202 -0.0117588 / 0.72) 0px 2px 2px -1px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#101219",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgb(47, 50, 63)",
+        "boxShadow": "oklab(0.146735 0.000504202 -0.0117588 / 0.72) 0px 2px 2px -1px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#101219",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgb(47, 50, 63)",
+        "boxShadow": "oklab(0.146735 0.000504202 -0.0117588 / 0.72) 0px 2px 2px -1px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#101219",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgb(47, 50, 63)",
+        "boxShadow": "oklab(0.146735 0.000504202 -0.0117588 / 0.72) 0px 2px 2px -1px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#101219",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgb(47, 50, 63)",
+        "boxShadow": "oklab(0.146735 0.000504202 -0.0117588 / 0.72) 0px 2px 2px -1px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#101219",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgb(47, 50, 63)",
+        "boxShadow": "oklab(0.146735 0.000504202 -0.0117588 / 0.72) 0px 2px 2px -1px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      },
+      {
+        "backgroundColor": "#101219",
+        "backgroundImage": null,
+        "borderRadius": "12px",
+        "border": "1px solid rgb(47, 50, 63)",
+        "boxShadow": "oklab(0.146735 0.000504202 -0.0117588 / 0.72) 0px 2px 2px -1px",
+        "padding": "0px 0px 0px 0px",
+        "backdropFilter": null
+      }
+    ]
+  },
+  "signature": {
+    "notes": [
+      "原站有 3 組自訂 CSS 動畫（purchase-reveal, badge-pulse, pro-marquee-scroll）——可完整複製，務必寫進特徵 CSS",
+      "存在全圓角（pill）元件"
+    ],
+    "css": {
+      "shadows": [
+        "oklab(0.146735 0.000504202 -0.0117588 / 0.72) 0px 2px 2px -1px",
+        "rgba(220, 49, 70, 0) 0px 0px 0px 8px"
+      ],
+      "transitions": [
+        "--secondary-opacity | 0.3s | ease-in-out",
+        "transform | 0.3s | ease",
+        "background-color, border-color | 0.075s, 0.075s | ease, ease",
+        "background, border, box-shadow, color | 0.075s | ease"
+      ],
+      "keyframes": [
+        {
+          "name": "purchase-reveal",
+          "css": "@keyframes purchase-reveal { \n  0% { opacity: 0; transform: translateY(var(--wa-space-s)); }\n}"
+        },
+        {
+          "name": "badge-pulse",
+          "css": "@keyframes badge-pulse { \n  0% { box-shadow: 0 0 0 0 var(--wa-color-brand-fill-loud); }\n  35% { box-shadow: transparent 0px 0px 0px 0.25rem; }\n  50%, 100% { box-shadow: transparent 0px 0px 0px 0px; }\n}"
+        },
+        {
+          "name": "pro-marquee-scroll",
+          "css": "@keyframes pro-marquee-scroll { \n  100% { translate: 0 calc(-50% - var(--marquee-gap) / 2); }\n}"
+        }
+      ],
+      "animationRules": [
+        {
+          "selector": "& #team-inquiry.is-revealing, & #checkout-fields.is-revealing",
+          "animation": "purchase-reveal var(--wa-transition-slow) var(--wa-transition-easing)"
+        },
+        {
+          "selector": "& wa-badge.avatar-badge",
+          "animation": "2s ease-in-out 0s infinite normal none running badge-pulse"
+        },
+        {
+          "selector": "& .pro-marquee-track",
+          "animation": "75s linear 0s infinite normal none running pro-marquee-scroll"
+        }
+      ]
+    },
+    "animationCopyability": {
+      "cssKeyframes": 3,
+      "frameworkKeyframes": 0,
+      "jsLibs": [],
+      "svgCount": 1,
+      "verdict": "full — 動畫皆為純 CSS，可完整複製"
+    }
+  },
+  "originalCssVariables": {
+    "total": 116,
+    "colorVars": {
+      "--wa-form-control-background-color": "#101219",
+      "--wa-form-control-border-color": "#545868",
+      "--wa-form-control-activated-color": "#cb4b27",
+      "--wa-form-control-label-color": "#f1f2f3",
+      "--wa-form-control-value-color": "#f1f2f3",
+      "--wa-form-control-hint-color": "#9194a2",
+      "--wa-form-control-placeholder-color": "#717584",
+      "--wa-tooltip-background-color": "#f1f2f3",
+      "--wa-tooltip-border-color": "#f1f2f3",
+      "--wa-tooltip-content-color": "#101219",
+      "--wa-brand-orange": "#f46a45"
+    }
+  },
+  "warnings": [
+    "3 個按鈕文字對比低於 WCAG AA 4.5:1"
+  ],
+  "todoForAgent": {
+    "name": null,
+    "description": null,
+    "colorRoles": "把 palette 對應到 primary/secondary/tertiary/neutral，並說明每個色的用途",
+    "rationale": "為什麼這些選擇成立？寫進 Markdown body",
+    "signatureCSS": "把 signature.css 整理成可直接貼的 CSS 片段",
+    "dosAndDonts": "用這套系統時該做/不該做什麼"
+  }
+}

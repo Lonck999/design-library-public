@@ -1,0 +1,44 @@
+/* ══════════════════════════════════════════════════════════════
+   tally-strip — 色彩 token
+   拆解自 2024.stateofcss.com/en-US/features/（Devographics，程式碼 MIT），擷取 2026-10-30。
+
+   原站實測（captures/stateofcss/theme-modes.json 的 :root 變數 ＋ 行內 style）：
+     --backgroundColor #272325／--textColor #FFF6E6（14.47）
+     --textAltColor rgba(255,246,229,.5) —— 疊在 #272325 上 = #938C86（4.68）
+     --backgroundAltColor #314448／--backgroundBackgroundColor #224149／--backgroundAlt2Color #07657D
+     --linkColor #68F177（10.67）
+     經驗色（每段行內 --experienceColor1）：#129DC0 用過／#AEEFFF 聽過／#8B8085 沒聽過
+     情緒色（每段行內 --sentimentColor1）：#5CE593 正面／#8B8085 中性／#E45959 負面
+
+   🔴 偏離原站（理由見 README「偏離」）：
+     ① 「沒聽過」經驗色 #8B8085 → #9A9095：段內要放深色數值字，原色只有 4.08，改後 5.02
+        （同色相、只提亮度；以 python WCAG 公式算，見 README）
+     ③ 情緒中性／負面 #8B8085／#E45959 → #9A9095／#E86464：依評價分組時段內放深色字（4.08／4.34 → 5.02／4.76）
+     ② 原站段內沒有文字（數值只在 svg role=img aria-label 裡）；本份段內放 #272325 數值字，
+        三個經驗色對它：4.88／12.26／5.02，全部 ≥ 4.5
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --ts-bg: #272325;
+  --ts-ink: #FFF6E6;            /* 14.47 */
+  --ts-ink-alt: #938C86;        /* 原站 textAltColor .5 疊底後的實色，4.68 */
+  --ts-ink-on-fill: #272325;    /* 段內數值字 */
+  --ts-surface: #314448;        /* backgroundAltColor —— 圖例、控制列、選中按鈕 */
+  --ts-surface-deep: #224149;   /* backgroundBackgroundColor */
+  --ts-surface-teal: #07657D;   /* backgroundAlt2Color —— 留言框 */
+  --ts-border: #FFF6E6;
+  --ts-border-alt: rgba(255, 246, 229, 0.35);  /* 格線、軸線 —— 裝飾，不承載資料 */
+  --ts-link: #68F177;           /* 10.67 */
+
+  /* 經驗（段的填色）：同一列由左到右 用過 → 聽過 → 沒聽過 */
+  --ts-exp-used: #129DC0;
+  --ts-exp-heard: #AEEFFF;
+  --ts-exp-never: #9A9095;      /* 原站 #8B8085，見偏離 ① */
+
+  /* 情緒（段下方 6px 細條；「依評價分組」時整段改填這個色並放深色數值字 ⇒ 要對 #272325 ≥4.5）
+     原站 #5CE593／#8B8085／#E45959 —— 後兩者對深色字只有 4.08／4.34，見偏離 ③ */
+  --ts-sent-pos: #5CE593;       /* 9.67（原站） */
+  --ts-sent-neu: #9A9095;       /* 5.02（原站 #8B8085；與「沒聽過」同色，原站也是同色） */
+  --ts-sent-neg: #E86464;       /* 4.76（原站 #E45959） */
+
+  color-scheme: dark;
+}

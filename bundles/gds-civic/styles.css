@@ -1,0 +1,62 @@
+/* ==========================================================
+   GDS Civic Design System
+   統一入口 —— 只要 import 這一支
+
+   <link rel="stylesheet" href="styles.css">
+   ========================================================== */
+
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/typography.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+}
+
+html, body { max-width: 100%; overflow-x: hidden; }
+
+/* ==========================================================
+   跳至主要內容 —— 可及性必備
+
+   鍵盤使用者第一個 Tab 就會碰到它，
+   讓他們不用逐一 Tab 過整個導覽列。
+
+   ⚠ color 用 --color-on-focus（固定黑）不用 --color-ink。
+     深色模式下 --color-ink 是白色 → 黃底白字，對比 1.35，
+     而且這個元件平常在畫面外（left:-9999px），目視截圖看不到。
+     這是 KNOWN-ISSUES「容器級規則害到 skip link」的同型陷阱。
+   ========================================================== */
+.ds-skip {
+  display: block;
+  position: absolute;
+  left: -9999px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-focus);
+  color: var(--color-on-focus);
+  font-weight: 700;
+  text-decoration: underline;
+  box-shadow: var(--shadow-focus);
+}
+.ds-skip:focus { left: var(--space-md); top: var(--space-md); z-index: 99; }
+
+/* ==========================================================
+   全域焦點樣式 —— 這套系統的靈魂
+
+   黃底黑字 + 底部黑線，在任何背景上都醒目。
+   #FFDD00 配 #0B0C0C 實算對比 14.55（舊版寫「接近 19:1」是誇大了 ——
+   19.59 是純黑白的對比值，不是這一組）。
+   ========================================================== */
+:focus-visible {
+  outline: var(--border-width-focus) solid transparent;
+  background-color: var(--color-focus);
+  color: var(--color-focus-text);
+  box-shadow: var(--shadow-focus);
+}

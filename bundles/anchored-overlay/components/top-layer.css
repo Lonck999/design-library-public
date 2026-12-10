@@ -1,0 +1,202 @@
+/* ============================================================
+   Anchored Overlay — 頂層元件（popover / dialog / tooltip）
+   拆解自 https://api.example.com/（2026-09-22 擷取）
+
+   ============================================================
+   🔴 top layer 跟 z-index 是兩套互斥的機制
+
+   原站實測：庫裡既有 45 個 bundle 用 z-index 64 處硬排層級。
+   這套系統改用瀏覽器的 top layer ——
+   popover / <dialog> 一旦開啟就跳到整份文件的最上層，
+   **完全不參與 z-index 的比較**。
+
+   於是「浮層被某個 z-index: 9999 蓋住」這個經典問題在定義上消失。
+
+   ⚠ 代價：top layer 裡的元素**離開了原本的堆疊脈絡**，
+     所以它也不會被祖先的 overflow: hidden 裁切 ——
+     這通常是好事，但如果你本來靠祖先裁切來做捲動區域，會失效。
+
+   ============================================================
+   🔴 ::backdrop 的兩種用法差很多
+
+   原站兩條 ::backdrop 規則，一條是**透明的**：
+
+       [data-variant="anchored"]::backdrop { background-color: transparent; }
+       [data-variant="modal"]::backdrop    { background-color: <遮罩色>; }
+
+   為什麼要有一個透明的遮罩？
+   → 因為 backdrop 仍然**接住點擊**（點外面關閉），
+     只是視覺上不遮。錨定浮層要「點外面關掉」但不該讓畫面變暗。
+
+   這是同一個機制的兩種用途：modal 要「阻斷」，anchored 只要「偵測」。
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   popover：錨定型（下拉選單、tooltip）
+   ------------------------------------------------------------ */
+[popover].ao-overlay {
+  /* popover 預設 display:none，開啟時才 block */
+  display: none;
+  /* 🔴 這裡**不可以**寫 inset: auto —— 見 overlay.css 的註解。
+     那是簡寫，在這個檔案（載入順序在後）會吃掉 [data-side] 的 top/bottom，
+     特異性相同、只是順序在後，完全不報錯。
+     inset 的重設已經放在 .ao-overlay 的基礎規則裡了。 */
+}
+
+[popover].ao-overlay:popover-open {
+  display: block;
+  animation: ao-overlay-appear var(--ao-motion-overlay) var(--ao-ease-in) forwards;
+}
+
+/* 🔴 透明但會接點擊的 backdrop —— 點外面關閉，畫面不變暗 */
+[popover].ao-overlay::backdrop {
+  background-color: transparent;
+}
+
+@keyframes ao-overlay-appear {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------------------------------------------
+   dialog：模態型
+   ------------------------------------------------------------ */
+.ao-dialog {
+  /* 模態不錨定任何東西 —— 它對齊的是視窗 */
+  position: fixed;
+  margin: auto;
+  padding: var(--ao-space-xl);
+  box-sizing: border-box;
+
+  width: var(--ao-overlay-width, var(--ao-overlay-w-medium));
+  max-width: calc(100vw - var(--ao-space-2xl));
+  max-height: var(--ao-overlay-height, var(--ao-overlay-h-large));
+  overflow: auto;
+
+  background-color: var(--ao-overlay-bg);
+  color: var(--ao-fg);
+  border: 0;
+  border-radius: var(--ao-radius-l);
+  box-shadow: var(--ao-shadow-medium);
+  font-family: var(--ao-font-sans);
+  font-size: var(--ao-fs-body);
+  line-height: var(--ao-lh-body);
+}
+
+.ao-dialog::backdrop {
+  background-color: var(--ao-backdrop-bg);
+  animation: ao-backdrop-appear var(--ao-motion-backdrop) var(--ao-ease-out) forwards;
+}
+
+.ao-dialog[open] {
+  animation: ao-dialog-appear var(--ao-motion-backdrop) var(--ao-ease-out) forwards;
+}
+
+@keyframes ao-backdrop-appear { from { opacity: 0; } to { opacity: 1; } }
+
+/* 四種入場動作（原站有這四個 keyframes，各對應一種對話框用途） */
+@keyframes ao-dialog-appear {
+  from { opacity: 0; transform: scale(.5); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes ao-dialog-slide-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+@keyframes ao-dialog-slide-in-right {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+@keyframes ao-dialog-slide-in-left {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+.ao-dialog--slide-up[open]    { animation-name: ao-dialog-slide-up; }
+.ao-dialog--slide-right[open] { animation-name: ao-dialog-slide-in-right; }
+.ao-dialog--slide-left[open]  { animation-name: ao-dialog-slide-in-left; }
+
+/* ------------------------------------------------------------
+   tooltip：最小的錨定浮層
+   ------------------------------------------------------------ */
+.ao-tooltip {
+  position: absolute;
+  position-anchor: var(--ao-anchor-name, --ao-default-anchor);
+
+  display: none;
+  width: max-content;
+  max-width: 250px;
+  margin: 0;
+  padding: var(--ao-overlay-padblk-condensed) var(--ao-overlay-pad-condensed);
+  box-sizing: border-box;
+
+  background-color: var(--ao-tooltip-bg);
+  color: var(--ao-tooltip-fg);
+  border: 0;
+  border-radius: var(--ao-radius-s);
+  font-family: var(--ao-font-sans);
+  font-size: var(--ao-fs-small);
+  line-height: 1.4;
+  text-align: center;
+  word-wrap: break-word;
+  white-space: normal;
+
+  top: calc(anchor(bottom) + var(--ao-overlay-offset));
+  left: anchor(center);
+  translate: -50% 0;
+  position-try-fallbacks: flip-block, --ao-inline-end-center, --ao-inline-start-center;
+}
+
+.ao-tooltip:popover-open {
+  display: block;
+  animation: ao-tooltip-appear var(--ao-motion-overlay) var(--ao-ease-in) forwards;
+}
+
+.ao-tooltip::backdrop { background-color: transparent; }
+
+@keyframes ao-tooltip-appear {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ------------------------------------------------------------
+   浮層內的選單列表
+   ------------------------------------------------------------ */
+.ao-menu { list-style: none; margin: 0; padding: 0; }
+
+.ao-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--ao-space-s);
+  padding: var(--ao-space-s) var(--ao-space-s);
+  border-radius: var(--ao-radius-s);
+  color: var(--ao-fg);
+  font-size: var(--ao-fs-ui);
+  font-weight: var(--ao-fw-body);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--ao-motion-control) var(--ao-ease-control);
+}
+
+.ao-menu__item:hover,
+.ao-menu__item:focus-visible {
+  background-color: var(--ao-bg-muted);
+  outline: none;
+}
+
+.ao-menu__item[aria-selected="true"] { font-weight: var(--ao-fw-ui); }
+
+.ao-menu__shortcut {
+  margin-left: auto;
+  color: var(--ao-fg-muted);
+  font-family: var(--ao-font-mono);
+  font-size: var(--ao-fs-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.ao-menu__divider {
+  height: 1px;
+  margin: var(--ao-space-s) 0;
+  background-color: var(--ao-border-muted);
+  border: 0;
+}

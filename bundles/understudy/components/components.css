@@ -1,0 +1,119 @@
+/* ══════════════════════════════════════════════════════════════
+   Understudy — 元件
+   原站元件逐字的部分標「原站」，本份補的標「補」。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 卡片（原站 .ds-card：無底無陰影，只有上框線；資訊卡才有淡藍底 9px 圓角）── */
+.us-card {
+  display: grid;
+  gap: var(--us-space-2, .5rem);
+  padding: var(--us-space-6, 1.5rem) 0 var(--us-space-8, 2.5rem);
+  border-top: 1px solid var(--us-line-soft, rgba(0, 0, 0, .2));
+}
+.us-card__kicker {
+  font: 600 var(--us-kicker-size, .875rem)/var(--us-kicker-lh, 1rem) var(--us-font-sans, "Understudy Sans", "Understudy Sans Fallback", Arial, sans-serif);
+  letter-spacing: .2px;
+  color: var(--us-ink-2, #565e70);
+}
+.us-card__kicker--live { color: var(--us-live, #c72929); }
+.us-card__title {
+  font: 600 var(--us-card-title-size, 1.125rem)/var(--us-card-title-lh, 1.3125rem) var(--us-font-serif, "Understudy Serif", "Understudy Serif Fallback", Georgia, serif);
+  color: var(--us-ink, #2a303c);
+  margin: 0;
+}
+.us-card__desc {
+  font: 400 var(--us-body-size, .9375rem)/var(--us-body-lh, 1.3125rem) var(--us-font-sans, "Understudy Sans", "Understudy Sans Fallback", Arial, sans-serif);
+  color: var(--us-ink-2, #565e70);
+}
+.us-card--info {
+  background: var(--us-info-bg, #e9f3fb);
+  color: var(--us-info-ink, #0f1116);
+  border: 1px solid transparent;   /* 同按鈕：forced-colors 下底色塌掉時靠它留邊界 */
+  border-radius: var(--us-radius-l, 9px);
+  padding: calc(var(--us-space-4, 1rem) - 1px);
+}
+.us-card--info .us-card__title,
+.us-card--info .us-card__desc { color: var(--us-info-ink, #0f1116); }
+
+/* ── 大標與導言（原站 .ds-title / .ds-chapo）── */
+.us-title {
+  font: 600 var(--us-title-size, 1.5rem)/var(--us-title-lh, 1.75rem) var(--us-font-serif, "Understudy Serif", "Understudy Serif Fallback", Georgia, serif);
+  letter-spacing: .02rem;
+  color: var(--us-ink, #2a303c);
+  margin: 0;
+}
+.us-chapo {
+  font: 500 var(--us-chapo-size, 1rem)/var(--us-chapo-lh, 1.375rem) var(--us-font-sans, "Understudy Sans", "Understudy Sans Fallback", Arial, sans-serif);
+  color: var(--us-ink, #2a303c);
+  margin-top: var(--us-space-3, .75rem);
+}
+@media (min-width: 768px) {
+  .us-title { font-size: var(--us-title-size-md, 2.25rem); line-height: var(--us-title-lh-md, 2.625rem); }
+  .us-chapo { font-size: var(--us-chapo-size-md, 1.125rem); line-height: var(--us-chapo-lh-md, 1.5rem); }
+}
+
+/* ── 按鈕（原站 .ds-btn：無框、3px 圓角、gap .8rem、字型 marr-sans-medium）── */
+.us-btn {
+  display: inline-flex; align-items: center; gap: var(--us-space-2, .5rem);
+  /* 🔴 透明 1px 邊框（不是 border: 0）：forced-colors 下底色會被拿掉，
+     透明邊框會被 UA 換成 CanvasText，按鈕才有邊界（verify-forced-colors 報出）。
+     padding 各減 1px 抵銷，外觀尺寸與原站 8px 16px 相同。 */
+  border: 1px solid transparent;
+  border-radius: var(--us-radius-s, 3px);
+  padding: calc(var(--us-space-2, .5rem) - 1px) calc(var(--us-space-4, 1rem) - 1px);   /* 原站「S’abonner」實測 8px 16px */
+  font: 500 1rem/1.25rem var(--us-font-sans, "Understudy Sans", "Understudy Sans Fallback", Arial, sans-serif);
+  background: var(--us-cta-bg, #2a303c);
+  color: var(--us-cta-ink, #ffffff);
+  cursor: pointer;
+  transition: background-color .15s ease-in-out;     /* 原站 transitions 實測 0.15s ease-in-out */
+}
+.us-btn:hover { background: var(--us-cta-bg-hover, #000a15); }
+.us-btn--subscribe { background: var(--us-sub-bg, #ffc700); color: var(--us-sub-ink, #140f00); }
+.us-btn--subscribe:hover { background: var(--us-sub-bg-hover, #eab002); }
+.us-btn--ghost {
+  background: transparent;
+  color: var(--us-ink, #2a303c);
+  box-shadow: inset 0 0 0 1px var(--us-line, #bdc1c8);   /* 原站 secondary：.1rem solid border-lighter（補：改 inset 不佔盒寬） */
+}
+.us-btn--ghost:hover { background: var(--us-bg-alt, #f5f6f8); }
+.us-btn:disabled { cursor: not-allowed; opacity: .5; }  /* 補：原站 .ds-btn 無 disabled 規則 */
+
+/* ── 直播流（原站 .ds-live-feed：15px/16px、gap 1.6rem）── */
+.us-live-feed {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: var(--us-space-4, 1rem);
+  font: 500 var(--us-body-size, .9375rem)/1rem var(--us-font-sans, "Understudy Sans", "Understudy Sans Fallback", Arial, sans-serif);
+}
+.us-live-feed time { color: var(--us-live, #c72929); font-variant-numeric: tabular-nums; margin-inline-end: var(--us-space-1, .25rem); }
+
+/* ═══ 教學元件（補：原站沒有） ══════════════════════════════════
+   為什麼要加：本份的識別度在一般瀏覽下**完全看不見**——
+   字型一旦載入完，替身就退場，截圖、目視、verify 全部看不到它（同 capline-trim 的 G-6 理由）。
+   所以做一個把三種排法並排的元件，讓差別看得見：
+     real ＝ 正式字型   fb ＝ 只剩替身   raw ＝ 沒有替身、直接掉到系統字
+   三欄同寬、同字級、同行高；看哪一欄的段落高度跟 real 不一樣。 */
+.us-swap {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--us-space-4, 1rem);
+  align-items: start;
+}
+.us-swap__col {
+  border-top: 3px solid var(--us-ink, #2a303c);
+  padding-top: var(--us-space-2, .5rem);
+}
+.us-swap__label {
+  display: block;
+  font: 600 .75rem/1rem var(--us-font-sans, "Understudy Sans", "Understudy Sans Fallback", Arial, sans-serif);
+  color: var(--us-ink-3, #6e7787);
+  letter-spacing: .04em; text-transform: uppercase;
+  margin-bottom: var(--us-space-2, .5rem);
+}
+.us-swap__text { background: var(--us-bg-alt, #f5f6f8); }
+.us-swap__text[data-face="real"] { font-family: "Understudy Serif", serif; }
+.us-swap__text[data-face="fb"]   { font-family: "Understudy Serif Fallback", serif; }
+.us-swap__text[data-face="raw"]  { font-family: Georgia, serif; }
+.us-swap--sans .us-swap__text[data-face="real"] { font-family: "Understudy Sans", sans-serif; }
+.us-swap--sans .us-swap__text[data-face="fb"]   { font-family: "Understudy Sans Fallback", sans-serif; }
+.us-swap--sans .us-swap__text[data-face="raw"]  { font-family: Arial, sans-serif; }
+.us-swap__h { font: inherit; color: var(--us-ink-3, #6e7787); font-size: .75rem; }

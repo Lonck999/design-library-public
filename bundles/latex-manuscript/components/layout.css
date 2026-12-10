@@ -1,0 +1,214 @@
+/* ============================================================
+   LaTeX Manuscript — 版面
+   拆解自 https://latex.vercel.app/（2026-09-21 擷取）
+
+   三件事：
+     ① 版心由 80ch 決定（不是 px，不是 %）
+     ② 側註 float 到版心外，正文繞著它流
+     ③ 窄螢幕（<1050px）側註折成可展開的行內註
+
+   🔴 為什麼側註用 float 不用 grid：
+   grid 會把側註放進一個「格子」，正文是另一個格子 ——
+   兩者互不相干，側註旁邊的正文不會知道它在那裡。
+   float 的語意是「文字繞著它流」，側註下緣以後的正文會自動補回全寬。
+   這是 float 到今天仍不可被 grid 取代的用途。
+
+   實測（全庫）：44 個 bundle 裡只有 3 處 float 宣告。
+   ============================================================ */
+
+/* ---------- 版心 ---------- */
+
+.lx-page {
+  max-width: var(--lx-measure);        /* 🔴 80ch —— 行長驅動 */
+  margin-inline: auto;
+  padding-block: var(--lx-page-pad-block);
+  padding-inline: var(--lx-page-pad-inline);
+  min-height: 100vh;
+  /* ⚠️ overflow-x: hidden 是必要的，不是保險：
+     側註 margin-right: -20vw 會凸出到版心外，
+     在窄視窗時可能超出 body 造成橫向捲動。原站也這麼做。*/
+  overflow-x: hidden;
+  background-color: var(--lx-paper);
+  color: var(--lx-ink);
+  /* 定理／定義／圖／表的計數器在這裡歸零 —— 一篇文稿一組編號 */
+  counter-reset: lx-theorem 0 lx-definition 0 lx-figure 0 lx-table 0 lx-sidenote 0;
+}
+
+/* ---------- 側註 ---------- */
+
+.lx-sidenote {
+  float: right;
+  clear: right;
+  width: var(--lx-side-width);
+  margin-right: var(--lx-side-offset);
+  margin-bottom: 1em;
+  font-size: var(--lx-size-side);
+  line-height: var(--lx-leading-small);
+  color: var(--lx-ink-soft);
+  /* 🔴 側註不縮排 —— 縮排是「段落的開始」的訊號，
+     側註是註解不是段落。原站也明確設 text-indent: 0。*/
+  text-indent: 0;
+  /* 右側註靠左對齊：外緣參差朝版面外，內緣齊版心 */
+  text-align: left;
+  /* 側註夠窄，兩端對齊會出現大縫 —— 這裡刻意不跟隨 --lx-justify */
+  hyphens: auto;
+}
+
+.lx-sidenote.lx-left {
+  float: left;
+  clear: left;
+  margin-left: var(--lx-side-offset);
+  margin-right: 0;
+  text-align: right;
+}
+
+/* 引文裡的側註要再往外推，否則會壓到引文的左內距 */
+.lx-quote .lx-sidenote {
+  margin-right: var(--lx-side-offset-quote);
+  width: var(--lx-side-width);
+}
+
+/* 點擊側註編號跳過來時，框一下讓人找得到（原站 :target 的做法）*/
+.lx-sidenote:target {
+  border: 1.5px solid var(--lx-mark);
+  padding: 0 0.5rem;
+  scroll-margin-block-start: 10rem;
+}
+
+/* 側註編號（上標的小數字）*/
+.lx-sidenote-ref {
+  counter-increment: lx-sidenote;
+  font-size: 0.8em;
+  vertical-align: super;
+  line-height: 0;
+  cursor: pointer;
+  color: var(--lx-ink);
+  text-decoration: none;
+}
+.lx-sidenote-ref::after {
+  content: counter(lx-sidenote);
+}
+
+/* 折疊用的 checkbox：預設藏起來，只在窄螢幕才當開關 */
+.lx-sidenote-toggle {
+  display: none;
+}
+.lx-sidenote-toggle-label {
+  display: none;
+}
+
+/* ============================================================
+   🔴 窄螢幕：側註折成可展開的行內註（原站唯一的 @media）
+
+   實測原站 @media (max-width: 1050px) 共 6 條規則。
+   做法是純 CSS：一個隱藏的 checkbox + label，
+   :checked + .lx-sidenote 才顯示 —— 不需要 JS。
+
+   ⚠️ 為什麼是 1050px 而不是常見的 1024/1200：
+   那是「版心 80ch（約 600px）＋ 兩側各 18vw 側註」剛好放得下的寬度。
+   斷點是從版面幾何推出來的，不是抄別人的裝置表。
+   ============================================================ */
+
+@media (max-width: 1050px) {
+  .lx-sidenote-toggle-label {
+    display: inline;
+    cursor: pointer;
+    font-size: 0.8em;
+    vertical-align: super;
+    line-height: 0;
+    color: var(--lx-link-visited);
+  }
+
+  .lx-sidenote {
+    display: none;
+  }
+
+  .lx-sidenote-toggle:checked + .lx-sidenote,
+  .lx-sidenote-toggle:checked + .lx-sidenote.lx-left {
+    display: block;
+    float: left;
+    clear: both;
+    width: 95%;
+    margin: 0.5rem 1.25rem 1rem 0.5rem;
+    /* 展開時回到左對齊 —— 行內註已經在正文流裡，不需要外緣參差 */
+    text-align: left;
+    border-left: var(--lx-rule-w-thick) solid var(--lx-rule-faint);
+    padding-left: 0.75rem;
+  }
+}
+
+/* ---------- 多欄（參考文獻、索引）---------- */
+
+.lx-columns {
+  column-count: 2;
+  column-gap: var(--lx-space-l);
+  /* ⚠️ 多欄裡的項目不可以被切斷在欄尾 */
+  orphans: 2;
+  widows: 2;
+}
+.lx-columns > * {
+  break-inside: avoid;
+}
+
+@media (max-width: 700px) {
+  .lx-columns {
+    column-count: 1;
+  }
+}
+
+/* ============================================================
+   🔴 列印：文稿排版的終點常常是紙
+
+   這不是裝飾性的加分項 —— 一套 LaTeX 風格的系統若印出來會爛掉，
+   那它只是「長得像 LaTeX」而已。
+
+   四件事：
+     ① 側註回到頁邊（不折疊、不隱藏）
+     ② 標題不落在頁尾（break-after: avoid）
+     ③ 連結印出網址
+     ④ 碼區不被切成兩頁
+   ============================================================ */
+
+@media print {
+  .lx-page {
+    max-width: none;
+    padding: 0;
+    min-height: 0;
+  }
+
+  .lx-sidenote {
+    display: block;
+    float: right;
+    width: 30%;
+    margin-right: -35%;
+    border: 0;
+  }
+  .lx-sidenote-toggle-label {
+    display: none;
+  }
+
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    break-inside: avoid;
+  }
+
+  p, blockquote, figure, table, pre {
+    orphans: 3;
+    widows: 3;
+  }
+  figure, table, pre {
+    break-inside: avoid;
+  }
+
+  /* 印出來看不到連結目標，把網址補在後面 */
+  .lx-prose a[href^="http"]::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    color: var(--lx-ink-faint);
+  }
+
+  /* 導覽、按鈕這類螢幕專用的東西不印 */
+  .lx-noprint {
+    display: none !important;
+  }
+}

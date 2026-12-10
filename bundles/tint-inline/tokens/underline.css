@@ -1,0 +1,30 @@
+/* ══════════════════════════════════════════════════════════════
+   Tint Inline — 底線（🔴 本份識別度）
+   原站規則（blog.master.dev 文章頁，_md-orig-2026-11-20 實測 computed）：
+     行內連結（.article-content a）＝ underline ／ solid ／ 1px ／ offset .16em（22px 字 → 3.52px）
+       ／ 底線色 color-mix(in oklch, var(--link-color), transparent 55%) —— computed 是「字色同 RGB、alpha .45」
+     hover、focus ＝ 字色 → 正文色（--text）、底線色 → currentColor、thickness 1px → 2px；offset 不動
+       ⇒ 🔴 顏色從「字」移到「線」：作用中的連結字變回正文色，識別改由一條實心、加粗的底線承擔
+     transition 只有 color、text-decoration-color .15s（thickness 是整數跳，不過場）
+     致謝（.contributions a）＝ 字色繼承正文、底線 = 品牌紅 × 50%、offset .25em；hover → 品牌紅實色
+     其他位置（站頭、頁尾、tag 雲、文章標題）＝ none；站頭／一般 a hover 才出現 underline
+
+   🔴 本份的三條：
+     ① 底線色永遠從某個字色「混」出來（color-mix ＋ transparent），不是另一個獨立色 token
+        —— 行內角色混自己的 currentColor；致謝角色混品牌色（唯一例外，因為那條線本來就要跟字不同色相）
+     ② 混的比例是 token（--ti-ul-mix 45%、--ti-ul-mix-credit 50%），不是寫死在每條規則裡
+     ③ 偏移是純 em（.16em／.25em）—— 沒有 dash-inline 的 max() 下限；原站小字最小 12.8px → 2.05px，仍離字腳
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --ti-ul-thin:        1px;      /* 預設粗細 */
+  --ti-ul-thick:       2px;      /* hover／focus：加粗是作用中的主要訊號（字色反而退回正文色）*/
+  --ti-ul-mix:         45%;      /* 行內連結：底線 = 字色 45%（原站 transparent 55%）*/
+  --ti-ul-mix-credit:  50%;      /* 致謝：底線 = 品牌紅 50% */
+  --ti-ul-offset:        .16em;
+  --ti-ul-offset-credit: .25em;
+  --ti-ul-dur:  .15s;
+  --ti-ul-ease: ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --ti-ul-dur: 0s; }
+}
